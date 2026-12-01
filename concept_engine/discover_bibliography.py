@@ -7,7 +7,10 @@ import time
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode, unquote
-from reconcile_sources import get_json
+if __package__:
+    from .reconcile_sources import get_json
+else:
+    from reconcile_sources import get_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -87,7 +90,7 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
                     item=found[existing]
                     if category not in item["categories"]: item["categories"].append(category)
                     if query not in item["queries"]: item["queries"].append(query)
-                    if existing not in coverage[category]: coverage[category].append(existing)
+                    if existing not in coverage.setdefault(category, []): coverage[category].append(existing)
                 time.sleep(pause)
     return {"schema":"keum.discovery.v1","mode":"online" if online else "offline","candidate_count":len(found),"errors":errors,"candidates":list(found.values()),"concept_queue":[{"id":c["id"],"name":c["name"],"candidate_ids":coverage[c["category"]],"status":"manual_review_required"} for c in catalog]}
 

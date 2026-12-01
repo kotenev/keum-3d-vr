@@ -24,9 +24,16 @@ services:
       KEUM_LLM_BASE_URL: http://ollama:11434/v1
       KEUM_LLM_MODEL: ${KEUM_LLM_MODEL:-qwen2.5:7b}
       HF_HOME: /models
+      KEUM_API_TOKEN: ${KEUM_API_TOKEN:-}
     ports: ["127.0.0.1:8000:8000"]
     volumes: [model_cache:/models]
     depends_on: [neo4j,qdrant,ollama]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 30s
 volumes:
   neo4j_data:
   qdrant_data:

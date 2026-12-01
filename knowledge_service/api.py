@@ -1,6 +1,7 @@
-import os, hashlib, json
+import os, hashlib, json, secrets, urllib.request
 from functools import lru_cache
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from knowledge_graph import build, retrieve
 from knowledge_platform import synthesize, review_candidates
@@ -9,6 +10,32 @@ from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
 
 app=FastAPI(title="KEUM Knowledge API")
+@app.middleware("http")
+async def protect_mutations(request: Request, call_next):
+    token=os.getenv("KEUM_API_TOKEN")
+    protected=request.method not in ("GET","HEAD","OPTIONS") or request.query_params.get("llm","").lower() in ("true","1","yes","on")
+    if token and protected:
+        supplied=request.headers.get("Authorization","")
+        if not secrets.compare_digest(supplied.encode(),("Bearer "+token).encode()):
+            return JSONResponse({"detail":"Unauthorized"},status_code=401)
+    return await call_next(request)
+@app.get("/ready")
+def ready():
+    checks={}
+    try: checks["graph"]=bool(graph()["nodes"])
+    except Exception: checks["graph"]=False
+    try: client().get_collections(); checks["qdrant"]=True
+    except Exception: checks["qdrant"]=False
+    try:
+        with GraphDatabase.driver(os.getenv("NEO4J_URI","bolt://localhost:7687"),auth=("neo4j",os.environ["NEO4J_PASSWORD"]),connection_timeout=5) as d: d.verify_connectivity()
+        checks["neo4j"]=True
+    except Exception: checks["neo4j"]=False
+    try:
+        base=os.getenv("KEUM_LLM_BASE_URL","http://localhost:11434/v1").rstrip("/")
+        with urllib.request.urlopen(base+"/models",timeout=5) as res: checks["llm_api"]=res.status==200
+    except Exception: checks["llm_api"]=False
+    return JSONResponse({"ready":all(checks.values()),"checks":checks},status_code=200 if all(checks.values()) else 503)
+
 @lru_cache
 def graph(): return build()
 @lru_cache

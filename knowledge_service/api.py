@@ -53,3 +53,12 @@ def search(q:str=Query(min_length=1,max_length=500),semantic:bool=False,llm:bool
         result={"query":q,"results":[{"score":h.score,"concept":lookup[h.payload["node_id"]],"neighbors":[{"edge":e,"node":lookup[e["target"] if e["source"]==h.payload["node_id"] else e["source"]]} for e in g["edges"] if h.payload["node_id"] in (e["source"],e["target"])]} for h in hits]}
     if llm: result["answer"]=synthesize(result)
     return result
+
+@app.get("/xr")
+def xr(): return FileResponse("knowledge-xr.html")
+@app.get("/claims/conflicts")
+def conflicts():
+    from knowledge_service.claims import contradictions
+    from pathlib import Path
+    rows=json.loads(Path("data/knowledge_claims.json").read_text(encoding="utf-8"))["claims"]
+    return {"approved_claims":sum(c.get("review_status")=="approved" for c in rows),"conflicts":contradictions(rows)}

@@ -22,6 +22,10 @@ jobs:
           python-version: '3.12'
       - name: Validate canonical bibliography
         run: python3 concept_engine/validate_bibliography.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s concept_engine -p 'test_*.py' -v
+      - name: Generate page review queue
+        run: python3 concept_engine/page_review.py
       - name: Query Crossref and Open Library
         run: python3 concept_engine/reconcile_sources.py --online --timeout 12 --pause 0.5 --output build/bibliography/reconciliation-online.json
       - name: Discover new literature

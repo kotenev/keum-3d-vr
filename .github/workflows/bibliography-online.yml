@@ -11,7 +11,7 @@ concurrency:
 jobs:
   reconcile:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,9 +21,15 @@ jobs:
         run: python3 concept_engine/validate_bibliography.py
       - name: Query Crossref and Open Library
         run: python3 concept_engine/reconcile_sources.py --online --timeout 12 --pause 0.5 --output build/bibliography/reconciliation-online.json
+      - name: Discover new literature
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 concept_engine/discover_bibliography.py --online --size 20
+      - name: Export bibliography
+        run: python3 concept_engine/export_bibliography.py
       - name: Upload editorial candidate queue
         uses: actions/upload-artifact@v4
         with:
           name: keum-bibliography-online-candidates
-          path: build/bibliography/reconciliation-online.json
+          path: build/bibliography/
           retention-days: 90

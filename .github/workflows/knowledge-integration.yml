@@ -1,0 +1,72 @@
+name: KEUM knowledge integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NEO4J_PASSWORD: ci-local-test-password
+      PYTHONPATH: concept_engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Graph and claim unit tests
+        run: |
+          python -m unittest discover -s concept_engine -p 'test_*.py' -v
+          python -m unittest knowledge_service.test_claims -v
+          python concept_engine/knowledge_platform.py
+          python knowledge_service/extract_claims.py
+      - name: Validate RDF structure
+        run: |
+          pip install rdflib==7.1.4 pyshacl==0.30.1
+          python knowledge_service/validate_ontology.py
+      - name: Build and start stack
+        run: docker compose -f compose.knowledge.yml up -d --build
+      - name: API and Neo4j smoke tests
+        run: |
+          curl --retry 30 --retry-all-errors --retry-delay 4 -fsS http://localhost:8000/health
+          curl -fsS http://localhost:8000/graph > /tmp/graph.json
+          python -c "import json; g=json.load(open('/tmp/graph.json')); assert sum(n['kind']=='concept' for n in g['nodes'])==581"
+          curl -fsS 'http://localhost:8000/search?q=Merkaba'
+          curl -fsS http://localhost:8000/xr
+          curl -fsS http://localhost:8000/claims/conflicts
+          curl --retry 12 --retry-all-errors --retry-delay 5 -fsS -X POST http://localhost:8000/neo4j/import
+      - name: Qdrant semantic retrieval smoke test
+        run: |
+          curl --max-time 600 -fsS -X POST http://localhost:8000/index > /tmp/index.json
+          python -c "import json; assert json.load(open('/tmp/index.json'))['indexed']==581"
+          curl --max-time 120 -fsS 'http://localhost:8000/search?q=Merkaba&semantic=true&k=3' > /tmp/semantic.json
+          python -c "import json; assert len(json.load(open('/tmp/semantic.json'))['results'])==3"
+      - name: Local LLM smoke test
+        env:
+          KEUM_LLM_MODEL: qwen2.5:0.5b
+        run: |
+          docker compose -f compose.knowledge.yml up -d --no-deps api
+          docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:0.5b
+          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/health
+          curl --max-time 180 -fsS 'http://localhost:8000/search?q=Merkaba&llm=true&k=1' > /tmp/llm.json
+          python -c "import json; assert json.load(open('/tmp/llm.json'))['answer'].strip()"
+      - name: Logs
+        if: always()
+        run: docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keum-integration
+          path: |
+            build/knowledge/
+            /tmp/keum-compose.log
+            /tmp/index.json
+            /tmp/semantic.json
+            /tmp/llm.json
+      - name: Stop stack
+        if: always()
+        run: docker compose -f compose.knowledge.yml down -v

@@ -1,0 +1,41 @@
+services:
+  neo4j:
+    image: neo4j:5.26
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+    ports: ["127.0.0.1:7474:7474","127.0.0.1:7687:7687"]
+    volumes: [neo4j_data:/data]
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: [ollama_data:/root/.ollama]
+  api:
+    build:
+      context: .
+      dockerfile: knowledge_service/Dockerfile
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+      KEUM_LLM_BASE_URL: http://ollama:11434/v1
+      KEUM_LLM_MODEL: ${KEUM_LLM_MODEL:-qwen2.5:7b}
+      HF_HOME: /models
+      KEUM_API_TOKEN: ${KEUM_API_TOKEN:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [model_cache:/models]
+    depends_on: [neo4j,qdrant,ollama]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 30s
+volumes:
+  neo4j_data:
+  qdrant_data:
+  ollama_data:
+  model_cache:

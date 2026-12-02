@@ -94,7 +94,10 @@ def reconcile(refs, online=False, timeout=18, pause=0.35, limit=0):
         if top:
             m=top["match"]
             entry["decision"]="high_confidence_candidate_not_verified" if m["title_similarity"]>=0.94 and m["score"]>=0.84 else "ambiguous_candidate_manual_review"
-        elif online: entry["decision"]="no_candidate_or_lookup_failed"
+        elif online and limit and len(out)>=limit: entry["decision"]="not_queried_limit"
+        elif online and any("error" in c for c in entry["candidates"]): entry["decision"]="provider_error"
+        elif online and not ("doi.org" in ref.get("url","") or ref.get("verification")=="bibliographic-search"): entry["decision"]="not_queried_unsupported"
+        elif online: entry["decision"]="no_candidate"
         else: entry["decision"]="not_queried_offline"
         out.append(entry)
     return out

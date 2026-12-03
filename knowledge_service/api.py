@@ -4,7 +4,8 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from knowledge_graph import build, retrieve
-from knowledge_platform import synthesize, review_candidates, LLMUnavailable
+from knowledge_platform import review_candidates
+from grounded_answer import grounded_answer, select_evidence
 from qdrant_client import QdrantClient, models
 from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
@@ -79,13 +80,7 @@ def search(q:str=Query(min_length=1,max_length=500),semantic:bool=False,llm:bool
         lookup={n["id"]:n for n in g["nodes"]}
         result={"query":q,"results":[{"score":h.score,"concept":lookup[h.payload["node_id"]],"neighbors":[{"edge":e,"node":lookup[e["target"] if e["source"]==h.payload["node_id"] else e["source"]]} for e in g["edges"] if h.payload["node_id"] in (e["source"],e["target"])]} for h in hits]}
     if llm:
-        try:
-            result["answer"]=synthesize(result)
-            result["answer_status"]="generated"
-        except LLMUnavailable:
-            result["answer"]=None
-            result["answer_status"]="llm_unavailable"
-            return JSONResponse(result,status_code=503)
+        result.update(grounded_answer(result,select_evidence))
     return result
 
 @app.get("/xr")

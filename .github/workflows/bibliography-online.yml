@@ -53,7 +53,9 @@ jobs:
         run: python3 concept_engine/check_page_sources.py --online
       - name: Recount artifacts and reject API failures or incomplete exports
         if: always()
-        run: python3 concept_engine/audit_online_bibliography.py --fail-on-error
+        run: >-
+          python3 concept_engine/audit_online_bibliography.py --fail-on-error
+          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
       - name: Upload editorial candidate queue
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

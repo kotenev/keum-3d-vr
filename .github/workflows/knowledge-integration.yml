@@ -44,13 +44,16 @@ jobs:
           curl --max-time 600 -fsS -X POST http://localhost:8000/index > /tmp/index.json
           python -c "import json; assert json.load(open('/tmp/index.json'))['indexed']==581"
           curl --max-time 120 -fsS 'http://localhost:8000/search?q=Merkaba&semantic=true&k=3' > /tmp/semantic.json
-          python -c "import json; assert len(json.load(open('/tmp/semantic.json'))['results'])==3"
+          python -c "import json; r=json.load(open('/tmp/semantic.json')); assert len(r['results'])==3; assert r['results'][0]['concept']['id']=='concept:41'"
       - name: Local LLM smoke test
         env:
           KEUM_LLM_MODEL: qwen2.5:0.5b
         run: |
           docker compose -f compose.knowledge.yml up -d --no-deps api
           docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:0.5b
+          curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:0.5b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
+          python -c "import json; assert json.load(open('/tmp/llm-warmup.json'))['done'] is True"
+          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/ready
           curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/health
           curl --max-time 180 -sS 'http://localhost:8000/search?q=Merkaba&llm=true&k=1' > /tmp/llm.json
           python -c "import json; r=json.load(open('/tmp/llm.json')); assert r['answer_status']=='generated'; a=r['answer'].lower(); assert 'merkaba' in a and 'concept:41' in a, a"
@@ -67,6 +70,7 @@ jobs:
             /tmp/index.json
             /tmp/semantic.json
             /tmp/llm.json
+            /tmp/llm-warmup.json
       - name: Stop stack
         if: always()
         run: docker compose -f compose.knowledge.yml down -v

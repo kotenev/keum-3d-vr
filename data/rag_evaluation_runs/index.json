@@ -1,0 +1,99 @@
+{
+  "schema": "keum.rag-evaluation-history.v1",
+  "reviewed_at": "2026-12-03",
+  "runs": [
+    {
+      "commit": "288c42656c14ffaeb3577e504792fd983a0fafb3",
+      "workflow_run_id": 47109934427,
+      "workflow_url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47109934427",
+      "artifact_id": 15722146204,
+      "artifact_zip_sha256": "21e779fce6de09ffd7c1d8125cb1a8c41a038414537176b6d87b72769eb60075",
+      "file_sha256": {
+        "2026-12-03-qwen05b-live.json": "95e92b82cde37eea384851f2722369d082b4e89b1fa9dfd9b76590374ba754d7",
+        "2026-12-03-qwen05b-model-info.json": "ddb10a4a7f7c16da0d20662606971b6aecb319a873dd013bf61cca87aa46d7e1",
+        "2026-12-03-qwen05b-models.json": "2f1b4acf21ef16dbf0c9510297cbb5e83e6070c957226a37f2020f54e91eac4a"
+      },
+      "model": "qwen2.5:0.5b",
+      "selection_quality": {
+        "attempted_cases": 32,
+        "completed_responses": 32,
+        "valid_responses": 10,
+        "invalid_outputs": 22,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.6875,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.08385416666666667,
+          "recall": 0.3125,
+          "f1": 0.1293154761904762,
+          "exact_match": 0.0
+        },
+        "quality_given_complete_context": {
+          "precision": 0.08385416666666667,
+          "recall": 0.3125,
+          "f1": 0.1293154761904762,
+          "exact_match": 0.0
+        },
+        "complete_context_evaluated_cases": 32,
+        "valid_output_quality": {
+          "precision": 0.26833333333333337,
+          "recall": 1.0,
+          "f1": 0.41380952380952385,
+          "exact_match": 0.0
+        },
+        "correct_abstention_rate": 0.0,
+        "false_abstention_rate": 0.0,
+        "latency_p50_seconds": 2.3239694999999996,
+        "latency_max_seconds": 3.060349
+      },
+      "fallback_rate": 0.6875
+    },
+    {
+      "commit": "0a371cc05d9b00508e0c481e5c3598105256e3ce",
+      "workflow_run_id": 47112179605,
+      "workflow_url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47112179605",
+      "artifact_id": 15724205888,
+      "artifact_zip_sha256": "066865fcf1d36210375e7355be0a122a1f5d56484dc3a4b7c2278b7e9ed77e77",
+      "file_sha256": {
+        "2026-12-03-qwen3b-live.json": "021f38ffc8a143e858841fc0f135a390f88713ae9eca4724f7e8267a70d200c7",
+        "2026-12-03-qwen3b-model-info.json": "206107f9fed83880d729d1a271bb878c0f041a695d0664ce0c53eff97d656798",
+        "2026-12-03-qwen3b-models.json": "63507e5231a71d39b6ef31d75b3be164d9943aab00ee0194705f2edea9dbcd01"
+      },
+      "model": "qwen2.5:3b",
+      "selection_quality": {
+        "attempted_cases": 32,
+        "completed_responses": 32,
+        "valid_responses": 32,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1": 0.9375,
+          "exact_match": 0.9375
+        },
+        "quality_given_complete_context": {
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1": 0.9375,
+          "exact_match": 0.9375
+        },
+        "complete_context_evaluated_cases": 32,
+        "valid_output_quality": {
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1": 0.9375,
+          "exact_match": 0.9375
+        },
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.08333333333333333,
+        "latency_p50_seconds": 3.7011884999999998,
+        "latency_max_seconds": 4.551414
+      },
+      "fallback_rate": 0.0
+    }
+  ],
+  "interpretation": "Development-set comparison after changing model, prompt and response constraint together; not an ablation or independent generalization estimate. Gold questions and labels are unchanged. Added abstention gates were fixed before retrieving the qwen3b result and passed when replayed with e809619."
+}

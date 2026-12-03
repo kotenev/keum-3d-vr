@@ -79,7 +79,7 @@ jobs:
           KEUM_LLM_RETRIES: '0'
         run: |
           python concept_engine/evaluate_selection.py --mode offline --retrieval lexical --out build/rag-evaluation/offline.json
-          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --out build/rag-evaluation/live.json
+          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --min-correct-abstention-rate 0.75 --max-false-abstention-rate 0.10 --out build/rag-evaluation/live.json
       - name: Logs
         if: always()
         run: docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log

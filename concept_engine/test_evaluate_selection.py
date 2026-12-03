@@ -41,6 +41,8 @@ class SelectionEvaluationTests(unittest.TestCase):
         self.assertEqual(report["fallback_rate"], 0)
         self.assertEqual(report["registry_citation_coverage"], 1)
         self.assertEqual(report["model_execution"], "recorded_responses_not_live")
+        self.assertEqual(check_gates(report, min_correct_abstention_rate=0.75,
+                                    max_false_abstention_rate=0.10), [])
 
     def test_fallback_never_rescues_invalid_model_score(self):
         one = self.benchmark()["cases"][:1]
@@ -148,6 +150,87 @@ class SelectionEvaluationTests(unittest.TestCase):
     def test_quality_gate_cannot_pass_on_offline_baseline(self):
         report = evaluate(self.graph, self.benchmark())
         self.assertEqual(check_gates(report, min_exact_match=0), ["selection exact match is not measured"])
+
+    def test_correct_positive_answers_cannot_hide_failed_abstention(self):
+        graph = build()
+        benchmark = load_benchmark(ROOT / "data/rag_selection_benchmark.json", graph)
+        responses = {c["id"]: json.dumps({"concept_ids": c["relevant_ids"] or [c["candidate_ids"][0]]})
+                     for c in benchmark["cases"]}
+        report = evaluate(graph, benchmark, mode="replay", retrieval="fixture", responses=responses)
+        previous = dict(min_exact_match=0.50, max_invalid_rate=0.10,
+                        max_unavailable_rate=0.10, max_fallback_rate=0.10)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0.75)
+        self.assertEqual(report["selection_quality"]["correct_abstention_rate"], 0)
+        self.assertEqual(check_gates(report, **previous), [])
+        failures = check_gates(report, **previous, min_correct_abstention_rate=0.75,
+                               max_false_abstention_rate=0.10)
+        self.assertEqual(len(failures), 1)
+        self.assertIn("correct abstention rate = 0.0000", failures[0])
+
+    def test_high_exact_match_cannot_hide_excessive_false_abstention(self):
+        graph = build()
+        benchmark = load_benchmark(ROOT / "data/rag_selection_benchmark.json", graph)
+        false_refusals = {c["id"] for c in benchmark["cases"] if c["relevant_ids"]}
+        false_refusals = set(sorted(false_refusals)[:3])
+        responses = {c["id"]: json.dumps({"concept_ids": [] if c["id"] in false_refusals else c["relevant_ids"]})
+                     for c in benchmark["cases"]}
+        report = evaluate(graph, benchmark, mode="replay", retrieval="fixture", responses=responses)
+        previous = dict(min_exact_match=0.50, max_invalid_rate=0.10,
+                        max_unavailable_rate=0.10, max_fallback_rate=0.10)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 29 / 32)
+        self.assertEqual(report["selection_quality"]["correct_abstention_rate"], 1)
+        self.assertEqual(report["selection_quality"]["false_abstention_rate"], 3 / 24)
+        self.assertEqual(check_gates(report, **previous), [])
+        failures = check_gates(report, **previous, min_correct_abstention_rate=0.75,
+                               max_false_abstention_rate=0.10)
+        self.assertEqual(len(failures), 1)
+        self.assertIn("false abstention rate = 0.1250", failures[0])
+
+    def test_abstention_gates_fail_when_their_rate_is_not_measured(self):
+        offline = evaluate(self.graph, self.benchmark())
+        failures = check_gates(offline, min_correct_abstention_rate=0.75,
+                               max_false_abstention_rate=0.10)
+        self.assertEqual(failures, ["correct abstention rate is not measured",
+                                    "false abstention rate is not measured"])
+        positive = self.benchmark()["cases"][:1]
+        negative = self.benchmark()["cases"][1:]
+        for cases, responses, gate, expected in (
+            (positive, {"positive": '{"concept_ids":["concept:2"]}'},
+             {"min_correct_abstention_rate": 0.75}, "correct abstention rate is not measured"),
+            (negative, {"negative": '{"concept_ids":[]}'},
+             {"max_false_abstention_rate": 0.10}, "false abstention rate is not measured"),
+        ):
+            with self.subTest(gate=gate):
+                report = evaluate(self.graph, self.benchmark(cases), mode="replay",
+                                  retrieval="fixture", responses=responses)
+                self.assertEqual(check_gates(report, **gate), [expected])
+        unavailable = evaluate(self.graph, self.benchmark(), mode="replay", retrieval="fixture",
+                               responses={"positive": {"status": "unavailable"},
+                                          "negative": {"status": "unavailable"}})
+        self.assertEqual(check_gates(unavailable, min_correct_abstention_rate=0.75,
+                                     max_false_abstention_rate=0.10), failures)
+
+    def test_cli_wires_both_abstention_thresholds(self):
+        import contextlib
+        import io
+        from evaluate_selection import main
+        responses = {"positive": '{"concept_ids":[]}', "negative": '{"concept_ids":["concept:1"]}'}
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            benchmark_path = directory / "benchmark.json"
+            responses_path = directory / "responses.json"
+            output_path = directory / "report.json"
+            benchmark_path.write_text(json.dumps(self.benchmark()), encoding="utf-8")
+            responses_path.write_text(json.dumps(responses), encoding="utf-8")
+            with patch("evaluate_selection.build", return_value=self.graph), contextlib.redirect_stdout(io.StringIO()):
+                code = main(["--benchmark", str(benchmark_path), "--mode", "replay", "--retrieval", "fixture",
+                             "--responses", str(responses_path), "--out", str(output_path),
+                             "--min-correct-abstention-rate", "0.75", "--max-false-abstention-rate", "0.10"])
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(report["gate_failures"]), 2)
+        self.assertTrue(any("correct abstention rate" in x for x in report["gate_failures"]))
+        self.assertTrue(any("false abstention rate" in x for x in report["gate_failures"]))
 
     def test_total_budget_skips_further_calls_and_restores_environment(self):
         with patch("evaluate_selection.time.monotonic", side_effect=[10, 11, 12, 13, 14]), \

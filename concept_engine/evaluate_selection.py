@@ -324,7 +324,8 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
 
 
 def check_gates(report, *, min_exact_match=None, max_invalid_rate=None,
-                max_fallback_rate=None, max_unavailable_rate=None):
+                max_fallback_rate=None, max_unavailable_rate=None,
+                min_correct_abstention_rate=None, max_false_abstention_rate=None):
     failures = []
     quality = report.get("selection_quality") or {}
     metrics = [
@@ -332,6 +333,8 @@ def check_gates(report, *, min_exact_match=None, max_invalid_rate=None,
         ("invalid output rate", quality.get("invalid_output_rate"), max_invalid_rate, "max"),
         ("fallback rate", report.get("fallback_rate"), max_fallback_rate, "max"),
         ("unavailable rate", quality.get("unavailable_rate"), max_unavailable_rate, "max"),
+        ("correct abstention rate", quality.get("correct_abstention_rate"), min_correct_abstention_rate, "min"),
+        ("false abstention rate", quality.get("false_abstention_rate"), max_false_abstention_rate, "max"),
     ]
     for name, value, threshold, direction in metrics:
         if threshold is None:
@@ -366,6 +369,7 @@ def markdown_report(report):
         f"| Invalid output rate among responses | {fmt(quality.get('invalid_output_rate'))} |",
         f"| Unavailable rate among attempts | {fmt(quality.get('unavailable_rate'))} |",
         f"| Correct model abstention rate | {fmt(quality.get('correct_abstention_rate'))} |",
+        f"| False model abstention rate | {fmt(quality.get('false_abstention_rate'))} |",
         f"| Deterministic fallback rate | {fmt(report['fallback_rate'])} |",
         f"| Rendered registry citation coverage | {fmt(report['registry_citation_coverage'])} |", "",
         "Fallback results do not contribute to any LLM quality metric. An offline run has no LLM score.", "",
@@ -398,6 +402,10 @@ def main(argv=None):
     parser.add_argument("--max-invalid-rate", type=float)
     parser.add_argument("--max-fallback-rate", type=float)
     parser.add_argument("--max-unavailable-rate", type=float)
+    parser.add_argument("--min-correct-abstention-rate", type=float,
+                        help="Minimum explicit abstention rate on completed unanswerable cases")
+    parser.add_argument("--max-false-abstention-rate", type=float,
+                        help="Maximum explicit abstention rate on completed answerable cases")
     args = parser.parse_args(argv)
     try:
         graph = build()
@@ -409,7 +417,9 @@ def main(argv=None):
         report["gate_failures"] = check_gates(report, min_exact_match=args.min_exact_match,
                                               max_invalid_rate=args.max_invalid_rate,
                                               max_fallback_rate=args.max_fallback_rate,
-                                              max_unavailable_rate=args.max_unavailable_rate)
+                                              max_unavailable_rate=args.max_unavailable_rate,
+                                              min_correct_abstention_rate=args.min_correct_abstention_rate,
+                                              max_false_abstention_rate=args.max_false_abstention_rate)
     except (ValueError, KeyError, OSError) as exc:
         parser.error(str(exc))
     args.out.parent.mkdir(parents=True, exist_ok=True)

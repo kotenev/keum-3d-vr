@@ -12,7 +12,7 @@
     "scientific_claim_flags": 0
   },
   "local_validation": {
-    "concept_tests_passed": 129,
+    "concept_tests_passed": 133,
     "claim_tests_passed": 6,
     "rdf_shacl_conforms": true,
     "mkdocs_strict_build": "passed",
@@ -34,7 +34,7 @@
     "f1": 0.65625,
     "exact_match": 0.59375
   },
-  "llm_selection_quality": "First live run is preserved in data/rag_evaluation_runs: qwen2.5:0.5b scored exact match 0/32, invalid output 22/32, and failed the predeclared gate. Schema-constrained qwen2.5:3b is evaluated next with unchanged questions and thresholds.",
+  "llm_selection_quality": "Measured by live CI with raw replies and model digest retained in its artifact; current results are recorded in PR #2. The failing qwen2.5:0.5b baseline remains in data/rag_evaluation_runs and replays exactly. Standard Compose and CI use qwen2.5:3b with JSON Schema.",
   "limits": [
     "Metadata review covers titles, authors, identifiers, publication types and dates; not whole-text review.",
     "Four passages are AI-assisted source reviews, not human approvals or evidence for KEUM metaphysical claims.",
@@ -46,5 +46,14 @@
     "data/references.json": "940f3b9ed5fb8d4a60537f0a12336c74f97bfb4ed71ff507d6cda6733cf2133c",
     "data/page_attributions.json": "2751f046a3eaa2d3d97464de4b9d011d51c846958a48c0abd807a19143ac6a18",
     "data/bibliography_identity_decisions.json": "f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e"
+  },
+  "llm_selection_gate_thresholds": {
+    "min_exact_match": 0.5,
+    "max_invalid_rate": 0.1,
+    "max_unavailable_rate": 0.1,
+    "max_fallback_rate": 0.1,
+    "min_correct_abstention_rate": 0.75,
+    "max_false_abstention_rate": 0.1,
+    "abstention_gates_fixed_before_second_live_results": true
   }
 }

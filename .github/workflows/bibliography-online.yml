@@ -24,6 +24,8 @@ jobs:
         run: python3 concept_engine/validate_bibliography.py
       - name: Unit tests
         run: python3 -m unittest discover -s concept_engine -p 'test_*.py' -v
+      - name: Audit duplicate works and editions
+        run: python3 concept_engine/bibliography_dedup.py
       - name: Generate page review queue
         run: python3 concept_engine/page_review.py
       - name: Query Crossref and Open Library

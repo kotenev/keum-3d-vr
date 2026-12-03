@@ -28,3 +28,12 @@ class KnowledgeTests(unittest.TestCase):
         with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test"}), patch("knowledge_platform.urllib.request.urlopen",side_effect=TimeoutError):
             with self.assertRaises(LLMUnavailable):
                 synthesize({"query":"test","results":[]})
+    def test_llm_retry_success(self):
+        import io
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO('{"choices":[{"message":{"content":"Merkaba concept:41"}}]}')
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test","KEUM_LLM_RETRIES":"1"}), patch("knowledge_platform.urllib.request.urlopen",side_effect=[ConnectionResetError(),response]) as call, patch("knowledge_platform.time.sleep"):
+            self.assertEqual(synthesize({"query":"Merkaba","results":[]}),"Merkaba concept:41")
+            self.assertEqual(call.call_count,2)

@@ -1,5 +1,5 @@
 """Portable graph exports and optional semantic retrieval / LLM synthesis."""
-import argparse, csv, json, os, re, urllib.request, urllib.error
+import argparse, csv, json, os, re, urllib.request, urllib.error, time
 from pathlib import Path
 from knowledge_graph import build, retrieve
 
@@ -62,14 +62,28 @@ def synthesize(context):
     headers={"Content-Type":"application/json"}
     if os.getenv("KEUM_LLM_API_KEY"): headers["Authorization"]="Bearer "+os.environ["KEUM_LLM_API_KEY"]
     req=urllib.request.Request(base+"/chat/completions",data=json.dumps(payload).encode(),headers=headers)
-    try:
-        with urllib.request.urlopen(req,timeout=float(os.getenv("KEUM_LLM_TIMEOUT","120"))) as res:
-            answer=json.load(res)["choices"][0]["message"]["content"]
-        if not isinstance(answer,str) or not answer.strip():
-            raise ValueError("empty response")
-        return answer
-    except (OSError,ValueError,KeyError,IndexError,TypeError) as exc:
-        raise LLMUnavailable("LLM request failed") from exc
+    timeout=float(os.getenv("KEUM_LLM_TIMEOUT","120"))
+    retries=max(0,min(2,int(os.getenv("KEUM_LLM_RETRIES","1"))))
+    deadline=time.monotonic()+timeout
+    for attempt in range(retries+1):
+        try:
+            remaining=deadline-time.monotonic()
+            if remaining<=0: raise TimeoutError("LLM deadline exceeded")
+            with urllib.request.urlopen(req,timeout=remaining) as res:
+                answer=json.load(res)["choices"][0]["message"]["content"]
+            if not isinstance(answer,str) or not answer.strip():
+                raise ValueError("empty response")
+            return answer
+        except (OSError,ValueError,KeyError,IndexError,TypeError) as exc:
+            transient=isinstance(exc,(TimeoutError,ConnectionError,urllib.error.URLError))
+            if isinstance(exc,urllib.error.HTTPError):
+                transient=exc.code in (429,502,503,504)
+            delay=1.0*(attempt+1)
+            if not transient or attempt>=retries or time.monotonic()+delay>=deadline:
+                raise LLMUnavailable("LLM request failed") from exc
+            time.sleep(delay)
+    raise LLMUnavailable("LLM request failed")
+
 
 def review_candidates(g):
     """Flag explicit negation and shared labels for review, not logical contradictions."""

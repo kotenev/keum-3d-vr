@@ -288,12 +288,27 @@ def main():
     p.add_argument("--fail-on-provider-error",action="store_true",
                    help="Write the complete result, then fail if any provider call failed")
     p.add_argument("--audit-discovery",type=Path,help="Recount an existing v1/v2 snapshot offline; do not re-identify or import candidates")
+    p.add_argument("--rerank-discovery",type=Path,help="Rebuild review queues from a historical snapshot without altering it")
     p.add_argument("--size",type=int,default=20,choices=range(1,51))
     p.add_argument("--output",type=Path,default=ROOT/"build/bibliography/discovery.json")
     a=p.parse_args()
     c=json.loads((ROOT/"data/catalog.json").read_text(encoding="utf-8"))
     r=json.loads((ROOT/"data/references.json").read_text(encoding="utf-8"))["records"]
-    if a.audit_discovery:
+    if a.rerank_discovery:
+        if a.online or a.audit_discovery:
+            p.error("--rerank-discovery is an exclusive offline operation")
+        if a.output.resolve() == a.rerank_discovery.resolve():
+            p.error("refusing to overwrite the input snapshot")
+        import hashlib
+        raw = a.rerank_discovery.read_bytes()
+        snapshot = json.loads(raw)
+        report = {"schema": "keum.discovery.routing.v1", "mode": "offline-rerank",
+                  "source_sha256": hashlib.sha256(raw).hexdigest(),
+                  "candidate_count": len(snapshot["candidates"]),
+                  "concept_queue": rank_concept_queue(c, snapshot["candidates"]),
+                  "evidence_promotions": 0}
+        report["empty_queue_count"] = sum(not q["candidate_ids"] for q in report["concept_queue"])
+    elif a.audit_discovery:
         if a.online:
             p.error("--audit-discovery is offline and cannot be combined with --online")
         snapshot=json.loads(a.audit_discovery.read_text(encoding="utf-8"))

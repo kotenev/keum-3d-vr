@@ -47,13 +47,13 @@ jobs:
           python -c "import json; r=json.load(open('/tmp/semantic.json')); assert len(r['results'])==3; assert r['results'][0]['concept']['id']=='concept:41'"
       - name: Local LLM smoke test
         env:
-          KEUM_LLM_MODEL: qwen2.5:0.5b
+          KEUM_LLM_MODEL: qwen2.5:3b
         run: |
           docker compose -f compose.knowledge.yml up -d --no-deps api
-          docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:0.5b
+          docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:3b
           curl -fsS http://localhost:11434/api/tags > /tmp/ollama-models.json
-          curl -fsS http://localhost:11434/api/show -H 'Content-Type: application/json' -d '{"model":"qwen2.5:0.5b"}' > /tmp/ollama-model-info.json
-          curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:0.5b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
+          curl -fsS http://localhost:11434/api/show -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b"}' > /tmp/ollama-model-info.json
+          curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
           python -c "import json; assert json.load(open('/tmp/llm-warmup.json'))['done'] is True"
           curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/ready
           curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/health
@@ -75,11 +75,11 @@ jobs:
         timeout-minutes: 13
         env:
           KEUM_LLM_BASE_URL: http://localhost:11434/v1
-          KEUM_LLM_MODEL: qwen2.5:0.5b
+          KEUM_LLM_MODEL: qwen2.5:3b
           KEUM_LLM_RETRIES: '0'
         run: |
-          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --timeout 720 --request-timeout 25 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --out build/rag-evaluation/live.json
           python concept_engine/evaluate_selection.py --mode offline --retrieval lexical --out build/rag-evaluation/offline.json
+          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --out build/rag-evaluation/live.json
       - name: Logs
         if: always()
         run: docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log

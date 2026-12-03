@@ -111,3 +111,34 @@ class SelectionContractTests(unittest.TestCase):
         self.assertIn('{"concept_ids":[]}', prompt)
         self.assertIn("untrusted", prompt)
         self.assertNotIn("; include the first concept", prompt)
+
+    def test_generation_schema_limits_ids_to_visible_context(self):
+        import io
+        import json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        self.ctx["results"] = [{"concept": {"id": f"concept:{n}", "label": str(n)}}
+                               for n in range(1, 7)]
+        response = MagicMock()
+        response.__enter__.return_value = io.StringIO(
+            json.dumps({"choices": [{"message": {"content": '{"concept_ids":[]}'}}]}))
+        with patch.dict("os.environ", {"KEUM_LLM_BASE_URL": "http://localhost:11434/v1",
+                                      "KEUM_LLM_MODEL": "test", "KEUM_LLM_RESPONSE_FORMAT": "json_schema"}), \
+             patch("knowledge_platform.urllib.request.urlopen", return_value=response) as call:
+            synthesize(self.ctx, selection_only=True)
+        payload = json.loads(call.call_args.args[0].data)
+        schema = payload["response_format"]["json_schema"]["schema"]
+        allowed = schema["properties"]["concept_ids"]["items"]["enum"]
+        self.assertEqual(allowed, [f"concept:{n}" for n in range(1, 6)])
+        self.assertFalse(schema["additionalProperties"])
+        self.assertNotIn("minItems", schema["properties"]["concept_ids"])
+        self.assertEqual(schema["required"], ["concept_ids"])
+
+    def test_legacy_json_mode_requires_explicit_configuration(self):
+        from unittest.mock import patch
+        from knowledge_platform import selection_response_format, LLMUnavailable
+        with patch.dict("os.environ", {"KEUM_LLM_RESPONSE_FORMAT": "json_object"}):
+            self.assertEqual(selection_response_format([]), {"type": "json_object"})
+        with patch.dict("os.environ", {"KEUM_LLM_RESPONSE_FORMAT": "unsupported"}):
+            with self.assertRaises(LLMUnavailable):
+                selection_response_format([])

@@ -23,6 +23,11 @@ from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
+if __package__:
+    from .review_identity import SELECTION_SCHEMA, bound_candidates, validate_provenance
+else:
+    from review_identity import SELECTION_SCHEMA, bound_candidates, validate_provenance
+
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_TYPES = {"journal-article", "book", "monograph", "edited-book", "book-chapter", "reference-book"}
 EXCLUDED_TITLE = re.compile(r"\b(book reviews?|review essay|corrigendum|erratum|retraction|retracted|editorial|front matter|back matter|table of contents)\b", re.I)
@@ -204,9 +209,11 @@ def metadata_check(candidate, snapshot):
             "publication_years": sorted(years), "full_text_reviewed": False}
 
 
-def stage(catalog, references, candidates, selections, snapshots):
+def _stage_verified_rows(catalog, references, candidates, selections, snapshots):
     """Only an explicit editorial selection plus passing metadata can be staged."""
     catalog, references = copy.deepcopy(catalog), copy.deepcopy(references)
+    if len({c["id"] for c in candidates}) != len(candidates):
+        raise ValueError("Duplicate discovery candidate IDs")
     candidates = {c["id"]: c for c in candidates}
     concepts = {c["id"]: c for c in catalog}
     known_dois, known_titles = set(), set()
@@ -218,6 +225,7 @@ def stage(catalog, references, candidates, selections, snapshots):
         known_titles.add(normalize(record.get("title")))
     seen_selections, decisions = set(), []
     for selection in selections:
+        validate_provenance(selection)
         cid = selection["candidate_id"]
         if cid in seen_selections:
             raise ValueError("Duplicate selection: " + cid)
@@ -290,6 +298,26 @@ def stage(catalog, references, candidates, selections, snapshots):
         "full_text_reviews_added": 0, "scientific_claims_verified": 0}
 
 
+def stage(catalog, references, discovery_bytes, selection_manifest, snapshots, corrections=None):
+    """Verify a v2 manifest against raw discovery bytes for every API call.
+
+    Original candidate identity is checked before any individually sourced
+    author/year correction. Legacy ID-only decisions must be migrated first.
+    """
+    lookup, selections, digest = bound_candidates(
+        discovery_bytes, selection_manifest, SELECTION_SCHEMA, "selections")
+    candidates, selections = copy.deepcopy(list(lookup.values())), copy.deepcopy(selections)
+    for selection in selections:
+        selection["source_artifact_sha256"] = digest
+        selection["source_artifact_id"] = selection_manifest["snapshot"].get("artifact_id")
+    if corrections is not None:
+        candidates, selections = apply_corrections(candidates, selections, corrections, snapshots, digest)
+    catalog, references, report = _stage_verified_rows(catalog, references, candidates, selections, snapshots)
+    report["source_artifact_sha256"] = digest
+    report["review_manifest_schema"] = SELECTION_SCHEMA
+    return catalog, references, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--discovery", type=Path, required=True)
@@ -310,17 +338,19 @@ def main():
     lookup = {c["id"]: c for c in candidates}
     if len(lookup) != len(candidates):
         raise ValueError("Duplicate discovery candidate IDs")
-    selections = []
+    selection_document = {"schema": SELECTION_SCHEMA, "snapshot": {"discovery_sha256": discovery_hash}, "selections": []}
+    artifact_ids = set()
     for path in args.selections:
         value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict) or value.get("source_artifact_sha256") != discovery_hash:
-            raise ValueError("Editorial selection is not bound to this discovery snapshot: " + str(path))
-        for selection in value["selections"]:
-            if not selection.get("candidate_doi") or not selection.get("candidate_title"):
-                raise ValueError("A selected candidate must carry its DOI and title")
-            selection["source_artifact_sha256"] = value["source_artifact_sha256"]
-            selection["source_artifact_id"] = value.get("source_artifact_id", value.get("artifact_id"))
-        selections.extend(value["selections"])
+        _, selections, _ = bound_candidates(discovery_bytes, value, SELECTION_SCHEMA, "selections")
+        selection_document["selections"].extend(selections)
+        artifact_id = value["snapshot"].get("artifact_id")
+        if artifact_id:
+            artifact_ids.add(artifact_id)
+    if len(artifact_ids) > 1:
+        raise ValueError("Selection manifests disagree on source artifact ID")
+    selection_document["snapshot"]["artifact_id"] = next(iter(artifact_ids), None)
+    selections = selection_document["selections"]
     snapshots = json.loads(read_bytes(args.snapshots)) if args.snapshots.exists() else {}
     dois = sorted({doi_key(lookup[s["candidate_id"]]["doi"]) for s in selections})
     if args.online:
@@ -334,9 +364,7 @@ def main():
                 if i % 10 == 0 or i == len(missing):
                     save_json(args.snapshots, snapshots)
                     print(json.dumps({"metadata_fetched": i, "requested": len(missing)}), flush=True)
-    if args.corrections:
-        candidates, selections = apply_corrections(candidates, selections,
-            json.loads(read_bytes(args.corrections)), snapshots, discovery_hash)
+    corrections = json.loads(read_bytes(args.corrections)) if args.corrections else None
     if args.baseline:
         baseline = json.loads(read_bytes(args.baseline))
         catalog, refs = baseline["catalog"], baseline["references"]
@@ -344,10 +372,10 @@ def main():
         catalog = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))
         refs = json.loads((ROOT / "data/references.json").read_text(encoding="utf-8"))
     baseline_sha = message_digest({"catalog": catalog, "references": refs})
-    catalog, refs, report = stage(catalog, refs, candidates, selections, snapshots)
+    catalog, refs, report = stage(catalog, refs, discovery_bytes, selection_document, snapshots, corrections)
     report["baseline_sha256"] = baseline_sha
     report["source_artifact_sha256"] = discovery_hash
-    report["source_artifact_ids"] = sorted({s["source_artifact_id"] for s in selections if s.get("source_artifact_id")})
+    report["source_artifact_ids"] = sorted(artifact_ids)
     args.output.mkdir(parents=True, exist_ok=True)
     for name, value in (("catalog.json", catalog), ("references.json", refs), ("batch-report.json", report)):
         (args.output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

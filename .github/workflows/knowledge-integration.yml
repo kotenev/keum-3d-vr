@@ -9,7 +9,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     env:
       NEO4J_PASSWORD: ci-local-test-password
       PYTHONPATH: concept_engine
@@ -46,6 +46,7 @@ jobs:
           curl --max-time 120 -fsS 'http://localhost:8000/search?q=Merkaba&semantic=true&k=3' > /tmp/semantic.json
           python -c "import json; r=json.load(open('/tmp/semantic.json')); assert len(r['results'])==3; assert r['results'][0]['concept']['id']=='concept:41'"
       - name: Local LLM smoke test
+        id: llm-smoke
         env:
           KEUM_LLM_MODEL: qwen2.5:3b
         run: |
@@ -72,6 +73,7 @@ jobs:
           print(r['answer_status'], r['selection_status'])
           PY
       - name: Measure LLM evidence-selection quality independently of fallback
+        id: established-selection
         timeout-minutes: 13
         env:
           KEUM_LLM_BASE_URL: http://localhost:11434/v1
@@ -79,7 +81,53 @@ jobs:
           KEUM_LLM_RETRIES: '0'
         run: |
           python concept_engine/evaluate_selection.py --mode offline --retrieval lexical --out build/rag-evaluation/offline.json
-          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --min-correct-abstention-rate 0.75 --max-false-abstention-rate 0.10 --out build/rag-evaluation/live.json
+          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --min-correct-abstention-rate 0.75 --max-false-abstention-rate 0.10 --out build/rag-evaluation/live.json
+      - name: Diagnose frozen holdout with live lexical retrieval and selection
+        id: holdout-diagnostic
+        if: always() && steps.llm-smoke.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 13
+        env:
+          KEUM_LLM_BASE_URL: http://localhost:11434/v1
+          KEUM_LLM_MODEL: qwen2.5:3b
+          KEUM_LLM_RETRIES: '0'
+        run: |
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/holdout-offline.json
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/holdout-live.json
+      - name: Report selection and holdout outcomes separately
+        if: always()
+        env:
+          FIXTURE_OUTCOME: ${{ steps.established-selection.outcome }}
+          HOLDOUT_OUTCOME: ${{ steps.holdout-diagnostic.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          results = {"established_fixture_step": os.environ["FIXTURE_OUTCOME"],
+                     "holdout_diagnostic_step": os.environ["HOLDOUT_OUTCOME"],
+                     "holdout_role": "AI-authored diagnostic, not independent human validation"}
+          for name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json")):
+              path = Path("build/rag-evaluation") / filename
+              results[name] = {"status": "not_produced"}
+              if path.exists():
+                  report = json.loads(path.read_text())
+                  results[name] = {key: report.get(key) for key in (
+                      "status", "gates_passed", "gate_failures", "registry_drift", "case_count",
+                      "retrieval", "selection_quality", "end_to_end_quality", "benchmark_sha256", "model_identity")}
+          out = Path("build/rag-evaluation/workflow-outcomes.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## RAG evaluations\n\n")
+              summary.write("Established fixture: **" + results["established_fixture_step"] + "**.\n\n")
+              summary.write("Frozen lexical holdout diagnostic: **" + results["holdout_diagnostic_step"] + "**.\n\n")
+              summary.write("A successful integration job does not imply the diagnostic passed; see its gate failures and raw responses. The holdout is AI-authored, not independently human validated.\n")
+              for name in ("fixture", "holdout"):
+                  for failure in results[name].get("gate_failures") or []:
+                      summary.write("- " + name + ": " + failure + "\n")
+          if results["holdout_diagnostic_step"] != "success":
+              print("::warning::Holdout diagnostic did not pass; inspect workflow-outcomes.json and holdout-live.json.")
+          PY
       - name: Logs
         if: always()
         run: docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log
@@ -90,6 +138,8 @@ jobs:
           path: |
             build/knowledge/
             build/rag-evaluation/
+            data/rag_selection_benchmark_current.json
+            data/rag_selection_holdout_2026-12-03.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

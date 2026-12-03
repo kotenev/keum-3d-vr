@@ -4,6 +4,11 @@ from pathlib import Path
 import argparse
 import re
 
+if __package__:
+    from .bibliography_dedup import doi_values
+else:
+    from bibliography_dedup import doi_values
+
 ROOT = Path(__file__).resolve().parents[1]
 
 def publication_kind(record):
@@ -29,12 +34,19 @@ def export(records, target):
         escapes = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_", "$": r"\$", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
         return "".join(escapes.get(c, c) for c in str(s))
     for r in records:
+        # Use the same identifier extraction as the identity audit. Older
+        # canonical records sometimes store a DOI only in the resolver URL.
+        # An export must not silently choose between conflicting identifiers.
+        dois = doi_values(r)
+        if len(dois) > 1:
+            raise ValueError("Conflicting DOI fields for " + r["id"])
+        doi = dois[0] if dois else None
         kind = publication_kind(r)
         author_role = "editor" if r.get("contributor_role") == "editor" else "author"
         contributors = names(r.get(author_role, r.get("author", "")))
         container = r.get("container_title") or r.get("journal") or r.get("booktitle")
         fields = {author_role: " and ".join(contributors), "title":r["title"], "year":r["year"], "url":r["url"], "note":r["verification"]}
-        if r.get("doi"): fields["doi"] = r["doi"]
+        if doi: fields["doi"] = doi
         if container and kind in ("article", "chapter"):
             fields["journal" if kind == "article" else "booktitle"] = container
         for key in ("publisher", "pages", "volume", "edition"):
@@ -46,7 +58,7 @@ def export(records, target):
         lines = ["TY  - "+{"article":"JOUR", "chapter":"CHAP", "book":"BOOK", "document":"GEN"}[kind],"ID  - "+r["id"]]
         lines.extend(("A2  - " if author_role == "editor" else "AU  - ") + name for name in contributors)
         lines.extend(["TI  - "+r["title"],"PY  - "+str(r["year"]),"UR  - "+r["url"],"N1  - "+r["verification"]])
-        if r.get("doi"): lines.append("DO  - "+r["doi"])
+        if doi: lines.append("DO  - "+doi)
         if container: lines.append("T2  - " + container)
         for key, tag in (("publisher", "PB"), ("volume", "VL"), ("issue", "IS"), ("edition", "ET")):
             if r.get(key): lines.append(tag + "  - " + str(r[key]))
@@ -57,7 +69,7 @@ def export(records, target):
         ris.append("\n".join(lines+["ER  - "]))
         item={"id":r["id"],"type":"article-journal" if kind == "article" else kind,"title":r["title"],author_role:[{"literal":name} for name in contributors],"URL":r["url"],"note":r["verification"]}
         if str(r["year"]).isdigit(): item["issued"]={"date-parts":[[int(r["year"])]]}
-        if r.get("doi"): item["DOI"]=r["doi"]
+        if doi: item["DOI"]=doi
         if container: item["container-title"] = container
         for key, target_key in (("publisher", "publisher"), ("pages", "page"), ("volume", "volume"), ("issue", "issue"), ("edition", "edition")):
             if r.get(key): item[target_key] = r[key]

@@ -1,7 +1,24 @@
 import copy
+import hashlib
+import json
 import unittest
 
-from concept_engine.verify_bibliography_batch import metadata_check, stage, doi_key, message_digest, apply_corrections
+from concept_engine.verify_bibliography_batch import metadata_check, stage as bound_stage, doi_key, message_digest, apply_corrections
+
+
+def stage(catalog, references, candidates, selections, snapshots):
+    """Build an explicit bound test fixture; production callers provide a manifest."""
+    raw = json.dumps({"candidates": candidates}, sort_keys=True).encode()
+    lookup = {row["id"]: row for row in candidates}
+    reviews = []
+    for selection in selections:
+        row = lookup[selection["candidate_id"]]
+        reviews.append({**selection, "expected_doi": selection.get("candidate_doi", row.get("doi")),
+                        "expected_title": selection.get("candidate_title", row.get("title")),
+                        "expected_author": row.get("author", ""), "expected_year": row.get("year")})
+    manifest = {"schema": "keum.bibliography.editorial-selection.v2",
+                "snapshot": {"discovery_sha256": hashlib.sha256(raw).hexdigest()}, "selections": reviews}
+    return bound_stage(catalog, references, raw, manifest, snapshots)
 
 
 class BatchVerificationTest(unittest.TestCase):
@@ -87,7 +104,7 @@ class BatchVerificationTest(unittest.TestCase):
 
     def test_drifting_candidate_id_cannot_import_different_work(self):
         selection = {**self.selection, "candidate_doi": "10.1234/previous-artifact"}
-        with self.assertRaisesRegex(ValueError, "DOI changed"):
+        with self.assertRaisesRegex(ValueError, "DOI mismatch"):
             stage(self.catalog, {"records": [], "count": 0}, [self.candidate], [selection], {"10.1234/abc": self.snapshot})
 
     def test_different_volume_and_same_surname_are_not_exact_matches(self):

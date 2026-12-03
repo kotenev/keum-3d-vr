@@ -7,25 +7,25 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 594 |
-| Тематические связи «концепция — запись» | 7299 |
-| Записи с editor-reviewed-metadata | 536 |
-| Локализованные отрывки, прошедшие структурную проверку | 4 |
-| Пары «концепция — запись» с локализованным отрывком | 4 |
+| Библиографические записи | 596 |
+| Тематические связи «концепция — запись» | 7304 |
+| Записи с editor-reviewed-metadata | 538 |
+| Локализованные отрывки, прошедшие структурную проверку | 6 |
+| Пары «концепция — запись» с локализованным отрывком | 6 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 592 |
+| Предварительные группы произведений | 594 |
 
 | Дополнительный показатель | Значение |
 | --- | ---: |
 | Концепции без ссылок | 0 |
 | Записи без связей с концепциями | 2 |
-| Концепции с найденными отрывками | 3 |
-| Записи с найденными отрывками | 4 |
-| Тематические пары, ещё не имеющие отрывка | 7295 |
+| Концепции с найденными отрывками | 5 |
+| Записи с найденными отрывками | 6 |
+| Тематические пары, ещё не имеющие отрывка | 7298 |
 | Отрывки: проверка человеком | 0 |
-| Отрывки: проверка с участием ИИ | 4 |
+| Отрывки: проверка с участием ИИ | 6 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
-| Предварительные группы изданий/публикаций | 594 |
+| Предварительные группы изданий/публикаций | 596 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
 
 ## Как различать уровни проверки
@@ -42,9 +42,9 @@
 
 | Категория | Концепций | Связей | Разных записей | Метаданные проверены | Пар с отрывком | Научных флагов |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Алхимия и символические соответствия | 20 | 374 | 83 | 70 | 0 | 0 |
+| Алхимия и символические соответствия | 20 | 378 | 85 | 72 | 1 | 0 |
 | ДНК и коды | 8 | 100 | 27 | 18 | 0 | 0 |
-| Дыхание и циклы | 18 | 167 | 27 | 19 | 0 | 0 |
+| Дыхание и циклы | 18 | 167 | 27 | 19 | 1 | 0 |
 | Коды и Christos | 9 | 102 | 24 | 15 | 0 | 0 |
 | Космология | 73 | 1628 | 122 | 107 | 0 | 0 |
 | Кристаллическое тело | 87 | 886 | 32 | 22 | 0 | 0 |
@@ -57,7 +57,7 @@
 | Сакральная геометрия | 50 | 738 | 116 | 98 | 3 | 0 |
 | Спирали и вихри | 39 | 346 | 54 | 46 | 0 | 0 |
 | Тела Hova | 13 | 115 | 19 | 11 | 0 | 0 |
-| Энергетическая анатомия | 72 | 705 | 48 | 31 | 1 | 0 |
+| Энергетическая анатомия | 72 | 706 | 49 | 32 | 1 | 0 |
 
 Одна запись может относиться к нескольким категориям; числа разных записей по строкам не суммируются в общий размер библиографии.
 
@@ -68,7 +68,7 @@
 | `author-hosted-full-text` | 1 |
 | `bibliographic-pointer` | 1 |
 | `bibliographic-search` | 36 |
-| `editor-reviewed-metadata` | 536 |
+| `editor-reviewed-metadata` | 538 |
 | `institution-homepage` | 1 |
 | `text-collection` | 1 |
 | `user-image-visible; attribution unverified` | 2 |
@@ -88,7 +88,9 @@
 | Запись проверки | Концепция | Источник | Наблюдаемый локатор | Метод | Характер связи |
 | --- | ---: | --- | --- | --- | --- |
 | <a id="passage-page-jonsson-2006-1633"></a>PAGE-JONSSON-2006-1633 | [577](references-by-concept.md#concept-577) | [REV-JONSSON-AUXIN] | [печатная с. 1633; PDF 1/6; Opening paragraph of the main text](<https://computableplant.ics.uci.edu/PNAS.103.5.1533(2006)/fullpaper.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-page-kuramoto-2005-139"></a>PAGE-KURAMOTO-2005-139 | [74](references-by-concept.md#concept-74) | [MATH-KURAMOTO] | [печатная с. 139; PDF 3/49; II. The Kuramoto Model, equation (1)](<https://diposit.ub.edu/server/api/core/bitstreams/62e31955-cfc1-4a30-b136-75e1f9791864/content>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 | <a id="passage-page-smith-2006-1304"></a>PAGE-SMITH-2006-1304 | [577](references-by-concept.md#concept-577) | [REV-SMITH-PHYLLOTAXIS] | [печатная с. 1304; PDF 4/6; Model of Phyllotactic Patterning](<https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-page-versluis-2007-3"></a>PAGE-VERSLUIS-2007-3 | [494](references-by-concept.md#concept-494) | [REV-DOI-3f9cf11b5c08ab52] | [печатная с. 3; PDF 11/19; Chapter One: Introduction — Magic and Mysticism](<https://api.pageplace.de/preview/DT0400.9798765175101_A63334660/preview-9798765175101_A63334660.pdf>) | `ai\_assisted\_source\_review` | `historical\_context` |
 | <a id="passage-section-nhgri-dna-double-helix"></a>SECTION-NHGRI-DNA-DOUBLE-HELIX | [88](references-by-concept.md#concept-88) | [BIO-NHGRI] | [HTML: What is the DNA double helix?; First paragraph under the heading](<https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-section-nist-fibonacci-definition"></a>SECTION-NIST-FIBONACCI-DEFINITION | [570](references-by-concept.md#concept-570) | [MATH-NIST] | [HTML: 24.15(iv) Fibonacci and Lucas Numbers; Definition paragraph before equation 24.15.11](<https://dlmf.nist.gov/24.15#iv>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 
@@ -98,9 +100,17 @@
 
 Граница интерпретации: Биологическая типология и моделирование расположения органов растений. Не утверждает всеобщность чисел Фибоначчи или мистические свойства символа. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
 
+**PAGE-KURAMOTO-2005-139:** В модели Курамото система описывается фазовыми осцилляторами с собственными частотами и синусоидальной связью через разности фаз; определяющее уравнение (1) приведено на с. 139.
+
+Граница интерпретации: Математический ориентир для сравнения с термином Dimensional Harmonics. Уравнение не устанавливает физическую реальность дополнительных измерений, частотных уровней KEUM или причинную связь с символической схемой. Проверяющий: ChatGPT visual PDF source-passage review; 2026-12-03T16:53:49.055078+00:00.
+
 **PAGE-SMITH-2006-1304:** В описанных авторами симуляциях один транспортный механизм не обеспечивал устойчивый спиральный филлотаксис; модель дополнили другими факторами.
 
 Граница интерпретации: Ограничение конкретной модели Arabidopsis в статье Smith et al.; не универсальное опровержение транспортных моделей и не подтверждение эзотерических аналогий. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
+
+**PAGE-VERSLUIS-2007-3:** Верслёйс предлагает рассматривать алхимические тексты как сочетание магического и мистического направлений; это авторская историко-религиоведческая интерпретация.
+
+Граница интерпретации: Локализована только эта классификационная мысль на с. 3. Не установлено, что изображение Alchemical Key, четыре элементные оси или конкретные подписи KEUM происходят из этой книги. Чтение всего произведения и научная проверка алхимических утверждений не заявляются. Проверяющий: ChatGPT visual PDF source-passage review; 2026-12-03T16:53:49.055078+00:00.
 
 **SECTION-NHGRI-DNA-DOUBLE-HELIX:** В справочном описании NHGRI двойная спираль ДНК является двухцепочечной химической структурой.
 
@@ -137,9 +147,9 @@
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e` |
-| `data/catalog.json` | `c1b901d3e41e2fee9e1846e48c3ffa091a86ec3a4f0d955b1f6fdc7193f98e48` |
-| `data/page_attributions.json` | `2751f046a3eaa2d3d97464de4b9d011d51c846958a48c0abd807a19143ac6a18` |
-| `data/references.json` | `940f3b9ed5fb8d4a60537f0a12336c74f97bfb4ed71ff507d6cda6733cf2133c` |
+| `data/catalog.json` | `3ddc595d27bc00acb105a390f6ef6d4828765d7a49d5fff56c02d9520995a75b` |
+| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
+| `data/references.json` | `edd2e37516516587a0305b7db09df364a07690eea4306054548da07e91b71e8f` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -383,6 +393,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-3f1b94112d98b2bd]: <https://doi.org/10.1093/oxfordhb/9780199271566.003.0011>
 [REV-DOI-3f4304fd76999288]: <https://doi.org/10.1093/oso/9780190082734.001.0001>
 [REV-DOI-3f729cf8e78f97f3]: <https://doi.org/10.1051/jphys:0198800490110183500>
+[REV-DOI-3f9cf11b5c08ab52]: <https://doi.org/10.5040/9798216402510>
 [REV-DOI-42bbd2e6facc75b2]: <https://doi.org/10.5040/9781350137721>
 [REV-DOI-42ef792c1487e3e3]: <https://doi.org/10.1007/bf01235799>
 [REV-DOI-4356698e41503942]: <https://doi.org/10.1007/bf00413757>
@@ -502,6 +513,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-95a6e8697ea9a250]: <https://doi.org/10.1017/cbo9780511564697.009>
 [REV-DOI-95b96bef0dada429]: <https://doi.org/10.1007/978-94-011-7548-7>
 [REV-DOI-966e622ce8621a7a]: <https://doi.org/10.4324/9781003417798-7>
+[REV-DOI-9701b57973d9e3ec]: <https://doi.org/10.1163/ej.9789004184220.i-240>
 [REV-DOI-97bdacda1b4728f2]: <https://doi.org/10.1016/0191-8869(84)90059-x>
 [REV-DOI-97d06075b4bcbf21]: <https://doi.org/10.1063/1.4921449>
 [REV-DOI-97dd1a96d49a0a77]: <https://doi.org/10.1016/s0021-9258(19)57268-4>

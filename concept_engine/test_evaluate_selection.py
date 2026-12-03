@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from evaluate_selection import check_gates, digest, evaluate, load_benchmark, markdown_report, score_ids
+from evaluate_selection import (check_gates, digest, evaluate, load_benchmark, markdown_report,
+                                model_identity, registry_text, score_ids)
 from knowledge_graph import ROOT, build
 from knowledge_platform import LLMUnavailable
 
@@ -276,3 +277,157 @@ class SelectionEvaluationTests(unittest.TestCase):
         text = markdown_report(evaluate(self.graph, self.benchmark()))
         self.assertIn("LLM selection exact match | not measured", text)
         self.assertIn("Fallback results do not contribute", text)
+
+    def test_pinned_registry_cannot_be_bypassed_by_direct_evaluate(self):
+        benchmark = self.benchmark()
+        benchmark["registry_policy"] = "require_exact_snapshot"
+        benchmark["registry_text_sha256_at_authoring"] = digest(registry_text(self.graph))
+        self.assertFalse(evaluate(self.graph, benchmark)["registry_drift"])
+        changed = json.loads(json.dumps(self.graph))
+        changed["nodes"][1]["description"] = "Target no longer has the old meaning."
+        with self.assertRaisesRegex(ValueError, "Pinned registry text differs"):
+            evaluate(changed, benchmark)
+
+    def test_reviewed_snapshot_preserves_development_questions_and_history(self):
+        import hashlib
+        graph = build()
+        old_path = ROOT / "data/rag_selection_benchmark.json"
+        old = load_benchmark(old_path, graph)
+        reviewed = load_benchmark(ROOT / "data/rag_selection_benchmark_current.json", graph)
+        self.assertEqual(old["cases"], reviewed["cases"])
+        self.assertEqual(reviewed["review"]["predecessor_file_sha256"], hashlib.sha256(old_path.read_bytes()).hexdigest())
+        self.assertEqual(reviewed["review"]["predecessor_benchmark_sha256"], digest(old))
+        self.assertFalse(evaluate(graph, reviewed)["registry_drift"])
+        self.assertTrue(evaluate(graph, old)["registry_drift"])
+        saved = json.loads((ROOT / "data/rag_evaluation_runs/2026-12-03-qwen3b-live.json").read_text())
+        replay = evaluate(graph, old, mode="replay", retrieval="fixture", responses=saved)
+        self.assertEqual(replay["selection_quality"]["quality"]["exact_match"], 30 / 32)
+
+    def test_holdout_has_disjoint_gold_and_explicit_annotation_limits(self):
+        graph = build()
+        development = load_benchmark(ROOT / "data/rag_selection_benchmark.json", graph)
+        holdout = load_benchmark(ROOT / "data/rag_selection_holdout_2026-12-03.json", graph)
+        used = {cid for case in development["cases"] for cid in case["candidate_ids"]}
+        positives = {cid for case in holdout["cases"] for cid in case["relevant_ids"]}
+        self.assertFalse(used & positives)
+        self.assertFalse({c["query"] for c in development["cases"]} & {c["query"] for c in holdout["cases"]})
+        self.assertEqual(len(holdout["cases"]), 28)
+        self.assertEqual(sum(not c["relevant_ids"] for c in holdout["cases"]), 8)
+        self.assertIn("not_independently_human_validated", holdout["annotation_status"])
+        self.assertEqual(holdout["pre_registration"]["retrieval"], "lexical")
+        self.assertEqual(holdout["pre_registration"]["thresholds"]["min_end_to_end_exact_match"], 0.5)
+        self.assertTrue(all(c["annotation_rationale"] and c["annotation_source_sha256"] for c in holdout["cases"]))
+
+    def test_annotation_source_hash_is_verified(self):
+        benchmark = self.benchmark()
+        benchmark["cases"][0]["annotation_source_sha256"] = {"concept:2": "changed"}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "benchmark.json"
+            path.write_text(json.dumps(benchmark))
+            with self.assertRaisesRegex(ValueError, "Annotation source text changed"):
+                load_benchmark(path, self.graph)
+
+    def test_direct_evaluate_rejects_bad_annotations_and_duplicate_cases_before_model_call(self):
+        scenarios = [
+            ("duplicate", lambda b: b["cases"].append(dict(b["cases"][0])), "Case IDs must be unique"),
+            ("labels", lambda b: b["cases"][0].update(relevant_labels=["Incorrect label"]), "Relevant label drift"),
+            ("hash", lambda b: b["cases"][0].update(annotation_source_sha256={"concept:2": "tampered"}),
+             "Annotation source text changed"),
+            ("unknown", lambda b: b["cases"][0].update(candidate_ids=["concept:999"]), "Duplicate or unknown ID"),
+        ]
+        for name, tamper, message in scenarios:
+            with self.subTest(name=name):
+                benchmark = self.benchmark()
+                benchmark["registry_policy"] = "require_exact_snapshot"
+                benchmark["registry_text_sha256_at_authoring"] = digest(registry_text(self.graph))
+                tamper(benchmark)
+                with patch("evaluate_selection.retrieve", side_effect=AssertionError("No retrieval before validation")), \
+                        patch("evaluate_selection.select_evidence", side_effect=AssertionError("No model before validation")), \
+                        self.assertRaisesRegex(ValueError, message):
+                    evaluate(self.graph, benchmark, mode="live", retrieval="lexical")
+
+    def test_end_to_end_denominator_includes_positive_empty_retrieval(self):
+        cases = self.benchmark()["cases"][:1]
+        cases.append(dict(cases[0], id="miss", query="zzzxqv987654"))
+        benchmark = self.benchmark(cases)
+        report = evaluate(self.graph, benchmark, mode="live", retrieval="lexical",
+                          selector=lambda _: '{"concept_ids":["concept:2"]}')
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 1)
+        self.assertEqual(report["no_context_cases"], 1)
+        self.assertEqual(report["end_to_end_quality"]["exact_match"], 0.5)
+        self.assertTrue(check_gates(report, min_end_to_end_exact_match=0.75))
+        replay = evaluate(self.graph, benchmark, mode="replay", retrieval="lexical", responses=report)
+        self.assertEqual(replay["end_to_end_quality"], report["end_to_end_quality"])
+
+    def test_empty_negative_context_is_not_a_model_abstention(self):
+        cases = self.benchmark()["cases"][1:]
+        cases[0]["query"] = "zzzxqv987654"
+        report = evaluate(self.graph, self.benchmark(cases), mode="live", retrieval="lexical",
+                          selector=lambda _: self.fail("No context must not call a model"))
+        self.assertEqual(report["end_to_end_quality"]["exact_match"], 1)
+        self.assertIsNone(report["selection_quality"]["correct_abstention_rate"])
+        self.assertEqual(report["status"], "no_model_calls")
+        self.assertIsNone(evaluate(self.graph, self.benchmark(cases))["end_to_end_quality"])
+
+    def test_fallback_and_unavailable_never_raise_pipeline_score(self):
+        cases = self.benchmark()["cases"][:1]
+        cases[0]["candidate_ids"] = ["concept:2", "concept:1"]
+        report = evaluate(self.graph, self.benchmark(cases), mode="replay", retrieval="fixture",
+                          responses={"positive": {"status": "unavailable"}})
+        self.assertEqual(report["returned_evidence_quality"]["exact_match"], 1)
+        self.assertEqual(report["end_to_end_quality"]["exact_match"], 0)
+        self.assertTrue(check_gates(report, min_end_to_end_exact_match=0.1))
+
+    def test_replay_rejects_retrieval_algorithm_drift_without_text_changes(self):
+        benchmark = self.benchmark()
+        report = evaluate(self.graph, benchmark, mode="live", retrieval="lexical",
+                          selector=lambda _: '{"concept_ids":[]}')
+        with patch("evaluate_selection.retrieve", return_value={"results": [], "query": "Target"}):
+            with self.assertRaisesRegex(ValueError, "Replay retrieval/visible context differs"):
+                evaluate(self.graph, benchmark, mode="replay", retrieval="lexical", responses=report)
+
+    def test_live_and_replay_bind_captured_model_digest(self):
+        metadata = {"models": [{"name": "test:3b", "digest": "sha256:test-digest"}]}
+        with patch.dict("os.environ", {"KEUM_LLM_MODEL": "test:3b"}):
+            live = evaluate(self.graph, self.benchmark(), mode="live", retrieval="fixture",
+                            selector=lambda _: '{"concept_ids":[]}', model_metadata=metadata)
+        self.assertEqual(live["model_identity"]["digest"], "sha256:test-digest")
+        self.assertEqual(live["model_identity"]["metadata_sha256"], digest(metadata))
+        replay = evaluate(self.graph, self.benchmark(), mode="replay", retrieval="fixture", responses=live)
+        self.assertEqual(replay["model_identity"], live["model_identity"])
+        with self.assertRaisesRegex(ValueError, "one digest"):
+            model_identity(metadata, "other:3b")
+        with self.assertRaisesRegex(ValueError, "one digest"):
+            model_identity({"models": metadata["models"] * 2}, "test:3b")
+
+    def test_preregistered_gates_reject_changed_threshold_or_subset(self):
+        import contextlib
+        import io
+        from evaluate_selection import main
+        benchmark = self.benchmark()
+        benchmark["pre_registration"] = {"retrieval": "lexical", "k": 8, "thresholds": {
+            "min_exact_match": 0.5, "max_invalid_rate": 0.1, "max_fallback_rate": 0.1,
+            "max_unavailable_rate": 0.1, "min_correct_abstention_rate": 0.75,
+            "max_false_abstention_rate": 0.1, "min_end_to_end_exact_match": 0.5}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "benchmark.json"
+            path.write_text(json.dumps(benchmark))
+            for overrides in (["--min-exact-match", "0.1"], ["--limit", "1"],
+                              ["--retrieval", "fixture"], ["--suite", "ci"], ["--k", "3"]):
+                with self.subTest(overrides=overrides), patch("evaluate_selection.build", return_value=self.graph), \
+                        patch("evaluate_selection.select_evidence", side_effect=AssertionError("No model call before validation")), \
+                        contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+                    main(["--benchmark", str(path), "--mode", "live", "--preregistered-gates", *overrides])
+                self.assertEqual(caught.exception.code, 2)
+
+    def test_holdout_lexical_report_replays_every_pipeline_case(self):
+        graph = build()
+        benchmark = load_benchmark(ROOT / "data/rag_selection_holdout_2026-12-03.json", graph)
+        # A deterministic stub checks capture/replay plumbing, not model quality.
+        live = evaluate(graph, benchmark, mode="live", retrieval="lexical",
+                        selector=lambda _: '{"concept_ids":[]}')
+        replay = evaluate(graph, benchmark, mode="replay", retrieval="lexical", responses=live)
+        self.assertEqual(live["case_count"], 28)
+        self.assertEqual(live["retrieval"], replay["retrieval"])
+        self.assertEqual(live["end_to_end_quality"], replay["end_to_end_quality"])
+        self.assertEqual(live["selection_status_counts"], replay["selection_status_counts"])

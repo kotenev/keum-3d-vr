@@ -42,7 +42,9 @@ python concept_engine/discover_bibliography.py --online --size 50
 - `source_type`, `domain`, `relevance_note` с границами использования;
 - `reviewer`, `reviewed_at` и происхождение решения.
 
-Файл подборки связывается с точными байтами `discovery.json` через `source_artifact_sha256`; сохраняется также идентификатор исходного артефакта. `candidate_id` может обозначать разные записи в разных запусках поиска, поэтому один ID недостаточен. Скрипт проверяет контрольную сумму снимка и соответствие DOI/названия выбранного кандидата.
+Исполняемая подборка использует схему `keum.bibliography.editorial-selection.v2`, поле `snapshot.discovery_sha256` и явные `expected_doi`, `expected_title`, `expected_author`, `expected_year`. Проверяются точные исходные байты, а не повторно сериализованный объект. И CLI, и программный `stage()` выполняют одну и ту же проверку до исправлений метаданных. `candidate_id` может обозначать разные публикации в разных запусках, поэтому один ID недостаточен. Явный `expected_doi: null` допускается только в общем импортере для источника без DOI.
+
+Новый поиск выдаёт стабильные идентификаторы на основе DOI либо идентификатора провайдера/полной сигнатуры метаданных. Это сохраняет адресуемость наблюдений при перестановке результатов, но не доказывает тождество работ. Конфликтующие DOI не объединяются по названию и году; исходные варианты реквизитов и провайдеры сохраняются. Подзаголовки, совпадения названий и рецензии образуют отдельную очередь тождества. Контрольная сумма снимка остаётся обязательной и для стабильных ID.
 
 Обзоры книг не подменяют сами книги. Редакционные заметки, исправления, отозванные материалы, неполные записи и возможные повторные публикации выделяются для дополнительного рассмотрения. Одинаковое название не позволяет автоматически признать два произведения тождественными.
 
@@ -53,13 +55,13 @@ python concept_engine/discover_bibliography.py --online --size 50
 ```bash
 python concept_engine/verify_bibliography_batch.py \
   --discovery build/bibliography/discovery.json \
-  --selections data/bibliography_selection_reviewed.json \
+  --selections data/bibliography_selection_reviewed.v2.json \
   --snapshots build/bibliography/crossref-snapshots.json \
   --online --workers 3 \
   --output build/bibliography/staged-batch
 ```
 
-Имя `bibliography_selection_reviewed.json` здесь обозначает заранее подготовленный файл, соответствующий указанному discovery-снимку. Можно передать несколько файлов после `--selections`.
+Имя `bibliography_selection_reviewed.v2.json` здесь обозначает заранее подготовленный манифест v2, соответствующий указанному discovery-снимку. Можно передать несколько файлов после `--selections`.
 
 Сверка проверяет DOI, точное нормализованное название с учётом подзаголовка, весь список авторов/редакторов и представление их имён, год среди зарегистрированных дат и допустимый тип публикации. Части и тома I/II не сливаются по приблизительному сходству. Результат с несовпадением, неподдерживаемым типом, уведомлением об обновлении или ошибкой провайдера сохраняется с причиной. Повторный DOI или уже имеющееся нормализованное название отправляются на проверку тождества, а не автоматически увеличивают число работ.
 
@@ -68,7 +70,7 @@ python concept_engine/verify_bibliography_batch.py \
 ```bash
 python concept_engine/verify_bibliography_batch.py \
   --discovery build/bibliography/discovery.json \
-  --selections data/bibliography_selection_reviewed.json \
+  --selections data/bibliography_selection_reviewed.v2.json \
   --snapshots build/bibliography/crossref-snapshots.json \
   --output build/bibliography/staged-replay
 ```
@@ -80,7 +82,7 @@ python concept_engine/verify_bibliography_batch.py \
 ```bash
 python concept_engine/verify_bibliography_batch.py \
   --discovery data/bibliography_discovery_batch45_2026-12-03.json.gz \
-  --selections data/bibliography_selection_batch45_2026-12-03.json \
+  --selections data/bibliography_selection_batch45_2026-12-03.v2.json \
   --snapshots data/bibliography_metadata_batch45_2026-12-03.json.gz \
   --corrections data/bibliography_editorial_corrections_batch45_2026-12-03.json \
   --baseline data/bibliography_baseline_batch45_2026-12-03.json.gz \
@@ -88,6 +90,22 @@ python concept_engine/verify_bibliography_batch.py \
 ```
 
 Сохранённый `--baseline` позволяет точно воспроизвести все 412 решений: 381 принятие и 31 удержание. Без этого аргумента существующие в текущем реестре DOI при повторном запуске получают статус дубликата. Исходный результат импорта сохранён в `data/bibliography_discovery_review_2026-12-03_batch45.json`. Исправления DOI и названия этим механизмом запрещены; каждое разрешённое исправление имени/года повторно проходит весь gate и сохраняется в provenance записи. Последующие 13 привязок уже существовавших источников и уточнения русских описаний отделены от воспроизведения данного импорта.
+
+Миграция `migrate_bibliography_reviews.py` разрешена только при наличии закреплённого исходного снимка и совпадающих исторических DOI/названия. Миграция не добавляет редакторских проверок. Пять подборок имеют сохранённые версии `.v2.json`; 36 старых результирующих отчётов инвентаризированы в `data/bibliography_historical_migration_audit_2026-12-03.json`. Отчёт без исходной привязки и исполняемых решений не превращается в разрешение на импорт.
+
+### Две монографии: общий защищённый импортер
+
+`data/bibliography_import_books_2026-12-03.json` связывает решения по Versluis и von Stuckrad с исходным артефактом 15722779759, исходным реестром и отдельно сохранёнными метаданными Crossref. Импорт добавил две записи и пять тематических ссылок. Проверены DOI, автор, год, издатель и ISBN; варианты подзаголовка Versluis явно объяснены в `metadata_note`.
+
+```bash
+python concept_engine/import_reviewed_bibliography.py \
+  --discovery data/bibliography_discovery_books_2026-12-03.json.gz \
+  --reviews data/bibliography_import_books_2026-12-03.json \
+  --metadata-snapshot data/bibliography_metadata_books_2026-12-03.json \
+  --output build/bibliography/books-repeat
+```
+
+На текущем реестре этот повторный запуск удерживает обе уже импортированные записи. Регрессионный тест воспроизводит исходные два принятия по сохранённому baseline и сравнивает новые записи с каноническими. Программный API принимает `stage(catalog, references, discovery_bytes, review_manifest, metadata_bytes=...)`. Изменённые байты метаданных, неверные DOI/авторы/год и подмена полей через overrides отклоняются. Ни один путь не устанавливает флаги постраничной или научной проверки.
 
 ## 4. Произведения, издания и страницы
 
@@ -123,6 +141,10 @@ python concept_engine/render_bibliography_docs.py --check
 ```
 
 `export_bibliography.py` создаёт BibTeX, RIS и CSL-JSON для библиографических менеджеров. Неизвестные реквизиты остаются неизвестными.
+
+DOI из отдельного поля и DOI из resolver URL обрабатываются одинаково во всех трёх форматах; конфликт разных DOI останавливает экспорт. В записи `MATH-KURAMOTO` нормализован DOI, уже присутствовавший в URL, и уточнены пять авторов и выходные данные по Crossref/APS. Новое произведение из этого исправления не создаётся.
+
+После онлайн-поиска `audit_online_bibliography.py --fail-on-error` пересчитывает фактическое содержимое discovery, полноту reconciliation, вложенные ошибки провайдеров, тождество канонических идентификаторов и совпадение DOI в CSL. Ошибка API либо неполный набор больше не маскируются успешным выходом отдельных скриптов. Итоговый JSON и остальные артефакты сохраняются даже при падении gate. Числа кандидатов, DOI, нормализованных названий и предварительных групп работ публикуются раздельно; окончательное число независимо проверенных произведений остаётся `null`.
 
 `render_bibliography_docs.py` детерминированно формирует три страницы:
 

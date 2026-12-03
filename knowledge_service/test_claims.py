@@ -60,7 +60,7 @@ class ClaimsTests(unittest.TestCase):
         data = json.loads((ROOT / "data/knowledge_claims.json").read_text())
         reviews = json.loads((ROOT / "data/page_attributions.json").read_text())["reviews"]
         report = audit_claims(data["claims"], reviews)
-        self.assertEqual(report["pending_claims"], 4)
+        self.assertEqual(report["pending_claims"], 6)
         self.assertEqual(report["approved_claims"], 0)
         self.assertEqual(report["invalid_claims"], [])
 

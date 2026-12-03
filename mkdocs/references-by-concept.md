@@ -7,13 +7,13 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 594 |
-| Тематические связи «концепция — запись» | 7299 |
-| Записи с editor-reviewed-metadata | 536 |
-| Локализованные отрывки, прошедшие структурную проверку | 4 |
-| Пары «концепция — запись» с локализованным отрывком | 4 |
+| Библиографические записи | 596 |
+| Тематические связи «концепция — запись» | 7304 |
+| Записи с editor-reviewed-metadata | 538 |
+| Локализованные отрывки, прошедшие структурную проверку | 6 |
+| Пары «концепция — запись» с локализованным отрывком | 6 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 592 |
+| Предварительные группы произведений | 594 |
 
 Каждый ID источника в таблице ведёт на точный URL из `references.json`. Полные реквизиты и ограничения приведены в [реестре источников](bibliography-expanded.md). Тематическая связь сохранена точно из `catalog.json` и не означает подтверждения утверждения.
 
@@ -32,13 +32,13 @@
 | <a id="concept-419"></a>419 | Atma–Buddhi–Manas | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8b800670e3981fdf], [REV-DOI-ccc70fab390894c2], [REV-DOI-ce9ea3178d3c73e7], [REV-DOI-10ee8b4caecdfd17], [REV-DOI-3dd4a55b398121ff], [REV-DOI-b6f82dd46775a9c9], [REV-DOI-70aea71a74072edc], [REV-DOI-93c03b8fa83eae16], [REV-DOI-25af2b9e443d26f1], [REV-DOI-65554be2cc11f926], [REV-DOI-9d758a7aaf60200c], [REV-DOI-81f775ed8c5c4679], [REV-DOI-662eec1f81864b00], [REV-DOI-c14f3c183410ab01], [REV-DOI-0cce925b7dd95d10], [ESOT-BLAVATSKY] | нет | нет |
 | <a id="concept-420"></a>420 | Antahkarana and Sutratma | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8b800670e3981fdf], [REV-DOI-ccc70fab390894c2], [REV-DOI-ce9ea3178d3c73e7], [REV-DOI-10ee8b4caecdfd17], [REV-DOI-3dd4a55b398121ff], [REV-DOI-b6f82dd46775a9c9], [REV-DOI-70aea71a74072edc], [REV-DOI-93c03b8fa83eae16], [REV-DOI-25af2b9e443d26f1], [REV-DOI-65554be2cc11f926], [REV-DOI-9d758a7aaf60200c], [REV-DOI-81f775ed8c5c4679], [REV-DOI-662eec1f81864b00], [REV-DOI-c14f3c183410ab01], [REV-DOI-0cce925b7dd95d10], [ESOT-BLAVATSKY] | нет | нет |
 | <a id="concept-421"></a>421 | Thirty-Three Degree Symbol | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
-| <a id="concept-494"></a>494 | Alchemical Key: four elemental axes | [IMG-ALCHEMICAL-KEY], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-EBELING-HERMES], [REV-YATES-BRUNO-HERMETIC], [REV-FAIVRE-CONCISE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b] | нет | нет |
+| <a id="concept-494"></a>494 | Alchemical Key: four elemental axes | [IMG-ALCHEMICAL-KEY], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-EBELING-HERMES], [REV-YATES-BRUNO-HERMETIC], [REV-FAIVRE-CONCISE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b], [REV-DOI-3f9cf11b5c08ab52] | [PAGE-VERSLUIS-2007-3](bibliography-coverage-audit.md#passage-page-versluis-2007-3) | нет |
 | <a id="concept-495"></a>495 | Zodiacal triplicities and four elements | [IMG-ALCHEMICAL-KEY], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-97bdacda1b4728f2], [REV-DOI-1525f76472675167], [REV-DOI-17711eed3fc414cc], [REV-DOI-e8c11e56d2391543], [REV-DOI-a92766a31bd72162], [REV-DOI-f5a4fb1ec0f25221], [REV-DOI-4364f5aadb0ec879], [REV-DOI-443f9cf086f1944c], [REV-DOI-7d40f2107f2f05a2], [REV-DOI-85736ab162e106a6], [REV-DOI-5312ed08eb6cf60d], [REV-DOI-2f46fa6165ad5985], [REV-DOI-b87498811152c0b6], [REV-DOI-ed77b7144b951dfe], [REV-DOI-f029812488488c20], [REV-DOI-3cb135e89fff587a], [REV-DOI-966e622ce8621a7a] | нет | нет |
 | <a id="concept-496"></a>496 | Carbon–Earth and Oxygen–Water symbolic correspondences | [IMG-ALCHEMICAL-KEY], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
 | <a id="concept-497"></a>497 | Nitrogen–Air and Hydrogen–Fire symbolic correspondences | [IMG-ALCHEMICAL-KEY], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
-| <a id="concept-498"></a>498 | Alchemical Tree of Life composite iconography | [IMG-ALCHEMICAL-COLLAGE], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-GOODRICK-CLARKE], [REV-EBELING-HERMES], [REV-YATES-BRUNO-HERMETIC], [REV-FAIVRE-CONCISE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-fec7dcecbe5841b7] | нет | нет |
+| <a id="concept-498"></a>498 | Alchemical Tree of Life composite iconography | [IMG-ALCHEMICAL-COLLAGE], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-GOODRICK-CLARKE], [REV-EBELING-HERMES], [REV-YATES-BRUNO-HERMETIC], [REV-FAIVRE-CONCISE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-fec7dcecbe5841b7], [REV-DOI-3f9cf11b5c08ab52], [REV-DOI-9701b57973d9e3ec] | нет | нет |
 | <a id="concept-499"></a>499 | Interlocking triangular seals | [IMG-ALCHEMICAL-COLLAGE], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-JOSWIG-THEOBALD], [REV-DOI-9e9b942d602e30e1] | нет | нет |
-| <a id="concept-500"></a>500 | Rosicrucian seal ring and inscription | [IMG-ALCHEMICAL-COLLAGE], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-GOODRICK-CLARKE], [REV-MAGEE-HANDBOOK], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485] | нет | нет |
+| <a id="concept-500"></a>500 | Rosicrucian seal ring and inscription | [IMG-ALCHEMICAL-COLLAGE], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-GOODRICK-CLARKE], [REV-MAGEE-HANDBOOK], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-3f9cf11b5c08ab52] | нет | нет |
 | <a id="concept-578"></a>578 | Symbolic outward spiral | [ESOT-MILLER-FIB], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
 | <a id="concept-579"></a>579 | Symbolic inward spiral | [ESOT-MILLER-FIB], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
 | <a id="concept-580"></a>580 | Fibonacci talismanic stages | [ESOT-MILLER-FIB], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER] | нет | нет |
@@ -74,7 +74,7 @@
 | <a id="concept-71"></a>71 | Accretion | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-72"></a>72 | Time Cycle Rotation | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-73"></a>73 | Universal Veca Octaves | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [ESOT-DEANE-I], [ESOT-KATHARA], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-afc29acb7aea039f] | нет | нет |
-| <a id="concept-74"></a>74 | Dimensional Harmonics | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-afc29acb7aea039f] | нет | нет |
+| <a id="concept-74"></a>74 | Dimensional Harmonics | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-afc29acb7aea039f] | [PAGE-KURAMOTO-2005-139](bibliography-coverage-audit.md#passage-page-kuramoto-2005-139) | нет |
 | <a id="concept-75"></a>75 | Frequency Bands | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-557"></a>557 | Babbitt: compound sound vibrations | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-558"></a>558 | Babbitt: concentric progressive rings | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
@@ -663,7 +663,7 @@
 | <a id="concept-471"></a>471 | Temple of Solomon–Castle of Camelot Pairing | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
 | <a id="concept-472"></a>472 | AUM Symbolism | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
 | <a id="concept-473"></a>473 | Tree of Life Body Overlay | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-474"></a>474 | Kabbalistic Sephirot Body Mapping | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-FISHBANE-ZOHAR], [REV-MAGEE-HANDBOOK], [ESOT-BAHIR], [HIST-GARB] | нет | нет |
+| <a id="concept-474"></a>474 | Kabbalistic Sephirot Body Mapping | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-FISHBANE-ZOHAR], [REV-MAGEE-HANDBOOK], [ESOT-BAHIR], [HIST-GARB], [REV-DOI-9701b57973d9e3ec] | нет | нет |
 | <a id="concept-475"></a>475 | Occult Anatomical Correspondences | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-COX-SUBTLE], [REV-DOI-e0c12e99672a79c5] | нет | нет |
 | <a id="concept-476"></a>476 | Body–Cosmos Correspondence | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-DOI-8948eae7fd7ab1ee], [REV-DOI-e0c12e99672a79c5] | нет | нет |
 | <a id="concept-510"></a>510 | Babbitt: iris and ciliary processes anatomy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
@@ -687,9 +687,9 @@
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e` |
-| `data/catalog.json` | `c1b901d3e41e2fee9e1846e48c3ffa091a86ec3a4f0d955b1f6fdc7193f98e48` |
-| `data/page_attributions.json` | `2751f046a3eaa2d3d97464de4b9d011d51c846958a48c0abd807a19143ac6a18` |
-| `data/references.json` | `940f3b9ed5fb8d4a60537f0a12336c74f97bfb4ed71ff507d6cda6733cf2133c` |
+| `data/catalog.json` | `3ddc595d27bc00acb105a390f6ef6d4828765d7a49d5fff56c02d9520995a75b` |
+| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
+| `data/references.json` | `edd2e37516516587a0305b7db09df364a07690eea4306054548da07e91b71e8f` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -933,6 +933,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-3f1b94112d98b2bd]: <https://doi.org/10.1093/oxfordhb/9780199271566.003.0011>
 [REV-DOI-3f4304fd76999288]: <https://doi.org/10.1093/oso/9780190082734.001.0001>
 [REV-DOI-3f729cf8e78f97f3]: <https://doi.org/10.1051/jphys:0198800490110183500>
+[REV-DOI-3f9cf11b5c08ab52]: <https://doi.org/10.5040/9798216402510>
 [REV-DOI-42bbd2e6facc75b2]: <https://doi.org/10.5040/9781350137721>
 [REV-DOI-42ef792c1487e3e3]: <https://doi.org/10.1007/bf01235799>
 [REV-DOI-4356698e41503942]: <https://doi.org/10.1007/bf00413757>
@@ -1052,6 +1053,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-95a6e8697ea9a250]: <https://doi.org/10.1017/cbo9780511564697.009>
 [REV-DOI-95b96bef0dada429]: <https://doi.org/10.1007/978-94-011-7548-7>
 [REV-DOI-966e622ce8621a7a]: <https://doi.org/10.4324/9781003417798-7>
+[REV-DOI-9701b57973d9e3ec]: <https://doi.org/10.1163/ej.9789004184220.i-240>
 [REV-DOI-97bdacda1b4728f2]: <https://doi.org/10.1016/0191-8869(84)90059-x>
 [REV-DOI-97d06075b4bcbf21]: <https://doi.org/10.1063/1.4921449>
 [REV-DOI-97dd1a96d49a0a77]: <https://doi.org/10.1016/s0021-9258(19)57268-4>

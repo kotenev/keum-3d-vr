@@ -6,6 +6,25 @@ from concept_engine.export_bibliography import export
 
 
 class CitationExportTest(unittest.TestCase):
+    def test_url_only_doi_is_exported_in_every_format_without_status_promotion(self):
+        record = {"id": "legacy", "author": "A. Author", "title": "Legacy paper",
+                  "year": "2005", "url": "https://doi.org/10.1103/RevModPhys.77.137?ref=library#abstract",
+                  "verification": "bibliographic-search", "source_type": "peer-reviewed"}
+        with tempfile.TemporaryDirectory() as tmp:
+            export([record], Path(tmp))
+            self.assertIn("doi = {10.1103/revmodphys.77.137}", (Path(tmp)/"keum.bib").read_text())
+            self.assertIn("DO  - 10.1103/revmodphys.77.137", (Path(tmp)/"keum.ris").read_text())
+            item = json.loads((Path(tmp)/"keum.csl.json").read_text())[0]
+        self.assertEqual(item["DOI"], "10.1103/revmodphys.77.137")
+        self.assertEqual(item["note"], "bibliographic-search")
+        self.assertNotIn("doi", record)
+
+    def test_conflicting_doi_is_not_silently_exported(self):
+        record = {"id": "conflict", "doi": "10.1234/one", "url": "https://doi.org/10.1234/two"}
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Conflicting DOI"):
+                export([record], Path(tmp))
+
     def test_chapter_is_not_exported_as_book_or_generic_document(self):
         record = {"id":"chapter", "author":"Ada Smith; Bob Jones", "title":"A {chapter}", "year":"2020", "url":"https://doi.org/10.1234/x", "doi":"10.1234/x", "source_type":"scientific-chapter", "publication_type":"book-chapter", "container_title":"Collected papers", "pages":"25–40", "verification":"editor-reviewed-metadata", "container_isbn":["9780306406157"]}
         with tempfile.TemporaryDirectory() as tmp:

@@ -7,13 +7,13 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 594 |
-| Тематические связи «концепция — запись» | 7299 |
-| Записи с editor-reviewed-metadata | 536 |
-| Локализованные отрывки, прошедшие структурную проверку | 4 |
-| Пары «концепция — запись» с локализованным отрывком | 4 |
+| Библиографические записи | 596 |
+| Тематические связи «концепция — запись» | 7304 |
+| Записи с editor-reviewed-metadata | 538 |
+| Локализованные отрывки, прошедшие структурную проверку | 6 |
+| Пары «концепция — запись» с локализованным отрывком | 6 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 592 |
+| Предварительные группы произведений | 594 |
 
 ## Как различать уровни проверки
 
@@ -96,6 +96,7 @@
 | history-of-astronomy | 15 | 15 | 0 |
 | history-of-cosmology | 19 | 19 | 0 |
 | history-of-esotericism | 12 | 12 | 0 |
+| history-of-western-esotericism | 2 | 2 | 1 |
 | holographic duality | 1 | 1 | 0 |
 | holographic-principle | 6 | 6 | 0 |
 | holography | 1 | 1 | 0 |
@@ -127,7 +128,7 @@
 | optical holography and phase imaging | 1 | 1 | 0 |
 | optical-holography | 8 | 8 | 0 |
 | orbital mechanics | 1 | 1 | 0 |
-| oscillators | 1 | 0 | 0 |
+| oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
 | philosophy of science | 1 | 0 | 0 |
 | phyllotaxis | 25 | 24 | 1 |
@@ -989,11 +990,15 @@ Thomas Koshy (2001). [Источник / библиографическая за
 <a id="ref-math-kuramoto"></a>
 ### MATH-KURAMOTO — The Kuramoto model: A simple paradigm for synchronization phenomena
 
-Acebrón et al. (2005). [Источник / библиографическая запись](<https://doi.org/10.1103/RevModPhys.77.137>).
+Juan A. Acebrón; L. L. Bonilla; Conrad J. Pérez Vicente; Félix Ritort; Renato Spigler (2005). [Источник / библиографическая запись](<https://doi.org/10.1103/RevModPhys.77.137>).
 
-Тип: `peer-reviewed`; статус: `verified-article`; область: `oscillators`. Связей с концепциями: **110**; локализованных отрывков: **0**.
+Тип: `peer-reviewed`; статус: `verified-article`; область: `oscillators`. Связей с концепциями: **110**; локализованных отрывков: **1**.
+
+издание: Reviews of Modern Physics; издатель: American Physical Society (APS); том: 77; выпуск: 1; страницы записи: 137-185; DOI: 10.1103/revmodphys.77.137.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [PAGE-KURAMOTO-2005-139](bibliography-coverage-audit.md#passage-page-kuramoto-2005-139).
 
 <a id="ref-math-mandelbrot"></a>
 ### MATH-MANDELBROT — The Fractal Geometry of Nature
@@ -3031,6 +3036,21 @@ L.S. Levitov; J. Rhyner (1988). [Источник / библиографичес
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1051/jphys%3A0198800490110183500>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-3f9cf11b5c08ab52"></a>
+### REV-DOI-3f9cf11b5c08ab52 — Magic and Mysticism: An Introduction to Western Esoteric Traditions
+
+Arthur Versluis (2007). [Источник / библиографическая запись](<https://doi.org/10.5040/9798216402510>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-western-esotericism`. Связей с концепциями: **3**; локализованных отрывков: **1**.
+
+издатель: Rowman &amp; Littlefield Publishers; DOI: 10.5040/9798216402510.
+
+**Границы использования:** Publisher description covers alchemy, Hermeticism and Rosicrucianism. Historical context only; not attribution of the specific images, ring or elemental axes. The linked KEUM diagrams and inscriptions have not been attributed to this book.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.5040/9798216402510>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-VERSLUIS-2007-3](bibliography-coverage-audit.md#passage-page-versluis-2007-3).
+
 <a id="ref-rev-doi-42bbd2e6facc75b2"></a>
 ### REV-DOI-42bbd2e6facc75b2 — Gnosticism and the History of Religions
 
@@ -4577,6 +4597,19 @@ Paul Kurtz; Andrew Fraknoi (2023). [Источник / библиографич�
 **Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Scientific Tests of Astrology
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781003417798-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9701b57973d9e3ec"></a>
+### REV-DOI-9701b57973d9e3ec — Locations of Knowledge in Medieval and Early Modern Europe: Esoteric Discourse and Western Identities
+
+Kocku von Stuckrad (2010). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004184220.i-240>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-western-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/ej.9789004184220.i-240.
+
+**Границы использования:** Historical research into esoteric discourse, Kabbalah and Hermeticism. Context only; no validation of the specific body mapping or composite iconography. The linked KEUM diagrams and inscriptions have not been attributed to this book.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004184220.i-240>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-97bdacda1b4728f2"></a>
 ### REV-DOI-97bdacda1b4728f2 — An empirical test of the astrological theory of personality
@@ -7682,9 +7715,9 @@ W3C (n.d.). [Источник / библиографическая запись]
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e` |
-| `data/catalog.json` | `c1b901d3e41e2fee9e1846e48c3ffa091a86ec3a4f0d955b1f6fdc7193f98e48` |
-| `data/page_attributions.json` | `2751f046a3eaa2d3d97464de4b9d011d51c846958a48c0abd807a19143ac6a18` |
-| `data/references.json` | `940f3b9ed5fb8d4a60537f0a12336c74f97bfb4ed71ff507d6cda6733cf2133c` |
+| `data/catalog.json` | `3ddc595d27bc00acb105a390f6ef6d4828765d7a49d5fff56c02d9520995a75b` |
+| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
+| `data/references.json` | `edd2e37516516587a0305b7db09df364a07690eea4306054548da07e91b71e8f` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

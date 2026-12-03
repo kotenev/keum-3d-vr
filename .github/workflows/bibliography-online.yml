@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Install PDF extraction tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Validate canonical bibliography
         run: |
           python3 concept_engine/validate_bibliography.py
@@ -38,6 +40,11 @@ jobs:
         run: python3 concept_engine/discover_bibliography.py --online --size 50
       - name: Export bibliography
         run: python3 concept_engine/export_bibliography.py
+      - name: Recheck located source text (diagnostic, no claim promotion)
+        run: python3 concept_engine/check_page_sources.py --online
+      - name: Recount artifacts and reject API failures or incomplete exports
+        if: always()
+        run: python3 concept_engine/audit_online_bibliography.py --fail-on-error
       - name: Upload editorial candidate queue
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

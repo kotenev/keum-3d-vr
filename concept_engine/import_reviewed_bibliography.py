@@ -1,87 +1,203 @@
-"""Stage reviewed bibliography additions without modifying canonical files."""
+"""Stage snapshot-bound editorial bibliography additions without canonical writes.
+
+The library and CLI use the same exact-byte, identity and provenance checks.
+Candidate IDs are local to one discovery snapshot and never authorize an import
+by themselves. Page locators and scientific claim approvals are separate work.
+"""
+from __future__ import annotations
+
 import argparse
+import copy
+import gzip
 import hashlib
 import json
 from pathlib import Path
-from urllib.parse import urlparse
+
 if __package__:
-    from .discover_bibliography import keys, normalize
+    from .bibliography_dedup import isbn13
+    from .review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
+        normalize, normalize_doi, require_https, validate_candidate,
+        validate_provenance, validate_snapshot)
     from .validate_bibliography import validate
+    from .verify_bibliography_batch import metadata_check
 else:
-    from discover_bibliography import keys, normalize
+    from bibliography_dedup import isbn13
+    from review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
+        normalize, normalize_doi, require_https, validate_candidate,
+        validate_provenance, validate_snapshot)
     from validate_bibliography import validate
+    from verify_bibliography_batch import metadata_check
 
-ROOT=Path(__file__).resolve().parents[1]
-
-def validate_snapshot(discovery_bytes, expected_sha256):
-    if not expected_sha256 or hashlib.sha256(discovery_bytes).hexdigest() != expected_sha256.lower():
-        raise ValueError("Discovery snapshot SHA-256 mismatch")
-
-
-def validate_candidate(row, review):
-    expected = review.get("expected_doi")
-    if "expected_doi" not in review:
-        raise ValueError("Approval lacks expected DOI (explicit null required for DOI-less sources)")
-    actual = next((k[1] for k in keys(row) if k[0] == "doi"), None)
-    if actual != (str(expected).lower().removeprefix("https://doi.org/") if expected else None):
-        raise ValueError("Candidate DOI mismatch")
-    for field in ("title", "author"):
-        value = review.get("expected_" + field)
-        if not value or normalize(value) != normalize(row.get(field, "")):
-            raise ValueError("Candidate " + field + " mismatch")
-    if not review.get("expected_year") or str(review["expected_year"]) != str(row.get("year")):
-        raise ValueError("Candidate year mismatch")
+ROOT = Path(__file__).resolve().parents[1]
+OVERRIDE_FIELDS = {"title", "author", "year", "url", "doi", "publisher", "isbn", "isbns",
+                   "publication_type", "container_title", "container_isbn", "pages", "volume", "issue",
+                   "article_number", "contributor_role", "editor"}
 
 
-def stage(catalog, references, discovery, reviews):
-    import copy
-    catalog, references=copy.deepcopy(catalog),copy.deepcopy(references)
-    candidates={x["id"]:x for x in discovery["candidates"]}
-    if len(candidates) != len(discovery["candidates"]):
-        raise ValueError("Duplicate candidate IDs")
-    concepts={x["id"]:x for x in catalog}
-    known={k for r in references["records"] for k in keys(r)}
-    accepted=[]
+def reviewed_record(row, review):
+    """Apply explicit metadata corrections only after raw identity validation."""
+    validate_provenance(review)
+    sources = review.get("metadata_sources") or [review.get("metadata_source")]
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("Metadata source URLs required")
+    for url in sources:
+        require_https(url)
+    updates = review.get("reviewed_metadata", {})
+    if not isinstance(updates, dict) or set(updates) - OVERRIDE_FIELDS:
+        raise ValueError("Unsupported reviewed metadata override")
+    if updates and (not isinstance(review.get("metadata_note"), str) or not review["metadata_note"].strip()):
+        raise ValueError("Reviewed metadata overrides require an explicit sourced rationale")
+    result = {key: copy.deepcopy(row[key]) for key in OVERRIDE_FIELDS if row.get(key) is not None}
+    result.update(copy.deepcopy(updates))
+    if "doi" in updates and normalize_doi(updates["doi"]) != candidate_doi(row):
+        raise ValueError("DOI identity changes require a separate editorial identity review")
+    if candidate_doi(result) != candidate_doi(row):
+        raise ValueError("Reviewed metadata changes DOI identity")
+    for key in ("title", "author", "year", "url"):
+        if not result.get(key) or isinstance(result[key], bool):
+            raise ValueError("Incomplete reviewed metadata: " + key)
+    require_https(result["url"])
+    for key in ("isbns", "container_isbn"):
+        if key in result and (not isinstance(result[key], list) or not result[key] or any(not isbn13(i) for i in result[key])):
+            raise ValueError("Invalid reviewed ISBN list")
+    if "isbn" in result and not isbn13(result["isbn"]):
+        raise ValueError("Invalid reviewed ISBN")
+    if result.get("publication_type") == "book-chapter" and ("isbn" in result or "isbns" in result):
+        raise ValueError("A chapter's container ISBN cannot identify the chapter")
+    doi = candidate_doi(result)
+    if doi:
+        result["doi"] = doi
+    result["year"] = str(result["year"])
+    return result
+
+
+def duplicate_candidates(row, records):
+    """Hold possible duplicates for work/edition review; never merge by title."""
+    doi = candidate_doi(row)
+    title, author = normalize(row.get("title")), normalize(row.get("author"))
+    found = []
+    for existing in records:
+        existing_doi = candidate_doi(existing)
+        old_title, old_author = normalize(existing.get("title")), normalize(existing.get("author"))
+        if doi and existing_doi == doi:
+            found.append({"reference_id": existing["id"], "reason": "existing_doi_requires_identity_review"})
+        elif title and old_title == title and author == old_author:
+            found.append({"reference_id": existing["id"], "reason": "same_title_author_requires_work_review"})
+        elif author and author == old_author and str(row.get("year")) == str(existing.get("year")):
+            short, long = sorted((title, old_title), key=len)
+            if len(short.split()) >= 3 and long.startswith(short + " "):
+                found.append({"reference_id": existing["id"], "reason": "possible_subtitle_variant_requires_work_review"})
+    return found
+
+
+def verified_metadata_snapshots(manifest, metadata_bytes):
+    binding = manifest.get("metadata_snapshot")
+    if binding is None:
+        if metadata_bytes is not None:
+            raise ValueError("Metadata bytes require a manifest digest binding")
+        return None
+    if not isinstance(binding, dict):
+        raise ValueError("Invalid metadata snapshot binding")
+    try:
+        validate_snapshot(metadata_bytes, binding.get("sha256"))
+    except ValueError as exc:
+        raise ValueError("Metadata snapshot integrity failure: " + str(exc)) from exc
+    value = json.loads(metadata_bytes)
+    snapshots = value.get("snapshots", value)
+    if not isinstance(snapshots, dict):
+        raise ValueError("Metadata snapshots must be a DOI mapping")
+    return snapshots
+
+
+def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_bytes=None):
+    """Stage approved rows from the exact snapshot named by a v2 manifest.
+
+    Callers must pass the original (decompressed, if stored as gzip) JSON bytes.
+    A parsed discovery object or an unbound review list fails closed.
+    """
+    candidates, reviews, digest = bound_candidates(discovery_bytes, review_manifest, REVIEW_SCHEMA, "reviews")
+    metadata_snapshots = verified_metadata_snapshots(review_manifest, metadata_bytes)
+    catalog, references = copy.deepcopy(catalog), copy.deepcopy(references)
+    concepts = {x["id"]: x for x in catalog}
+    accepted, decisions = [], []
     for review in reviews:
-        if review.get("status")!="approved": continue
-        if not all(str(review.get(k) or "").strip() for k in ("reviewer","reviewed_at","metadata_source","relevance_note")):
-            raise ValueError("Approval lacks editorial provenance")
-        row=candidates[review["candidate_id"]]
-        validate_candidate(row, review)
-        ids=review.get("concept_ids",[])
-        if not ids or any(i not in concepts for i in ids):
-            raise ValueError("Explicit valid concept IDs required")
-        if not all(row.get(k) for k in ("title","author","year","url")) or urlparse(row["url"]).scheme!="https":
-            raise ValueError("Incomplete metadata")
-        ks=keys(row)
-        if not ks or any(k in known for k in ks): continue
-        rid="REV-"+hashlib.sha256(repr(ks).encode()).hexdigest()[:20]
-        record={"id":rid,"title":row["title"],"author":row["author"],"year":str(row["year"]),"url":row["url"],
-                "source_type":review["source_type"],"domain":review["domain"],"verification":"editor-reviewed-metadata",
-                "scope":"Editorially reviewed thematic relevance; not page-level evidence",
-                "review":review}
-        if row.get("doi"): record["doi"]=row["doi"]
+        if review.get("status") != "approved":
+            decisions.append({"candidate_id": review["candidate_id"], "status": "not_approved"})
+            continue
+        ids = review.get("concept_ids", [])
+        if not ids or any(type(i) is not int or i not in concepts for i in ids) or len(set(ids)) != len(ids):
+            raise ValueError("Explicit unique valid concept IDs required")
+        original = candidates[review["candidate_id"]]
+        if metadata_snapshots is not None:
+            snapshot = metadata_snapshots.get(candidate_doi(original), {})
+            verdict = metadata_check(original, snapshot)
+            if verdict["status"] != "metadata_verified":
+                raise ValueError("Candidate fails bound metadata verification: " + repr(verdict["reasons"]))
+            for review_field, snapshot_field in (("metadata_response_sha256", "response_sha256"),
+                                                  ("metadata_message_sha256", "message_sha256"),
+                                                  ("metadata_retrieved_at", "retrieved_at")):
+                if review.get(review_field) != snapshot.get(snapshot_field):
+                    raise ValueError("Editorial review disagrees with bound metadata: " + review_field)
+            if snapshot.get("metadata_source") not in (review.get("metadata_sources") or [review.get("metadata_source")]):
+                raise ValueError("Editorial review does not cite the bound metadata source")
+        row = reviewed_record(original, review)
+        if metadata_snapshots is not None:
+            verdict = metadata_check(row, snapshot)
+            if verdict["status"] != "metadata_verified":
+                raise ValueError("Reviewed metadata overrides fail bound verification: " + repr(verdict["reasons"]))
+            if row.get("publication_type") and row["publication_type"] != snapshot["message"].get("type"):
+                raise ValueError("Reviewed publication type disagrees with bound metadata")
+        duplicates = duplicate_candidates(row, references["records"])
+        if duplicates:
+            decisions.append({"candidate_id": review["candidate_id"], "status": "held_identity_review", "matches": duplicates})
+            continue
+        doi = candidate_doi(row)
+        identity = doi or json.dumps([normalize(row["title"]), normalize(row["author"]), row["year"], row["url"]], ensure_ascii=False)
+        rid = ("REV-DOI-" if doi else "REV-META-") + hashlib.sha256(identity.encode()).hexdigest()[:16]
+        if any(record["id"] == rid for record in references["records"]):
+            raise ValueError("Generated reference ID collision")
+        record = {**row, "id": rid, "source_type": review["source_type"], "domain": review["domain"],
+                  "verification": "editor-reviewed-metadata", "scope": review["relevance_note"],
+                  "review": {**copy.deepcopy(review), "source_artifact_sha256": digest,
+                             "review_method": "AI-assisted metadata and thematic relevance review",
+                             "locator": "Bibliographic metadata only; no page-level evidence",
+                             "full_text_reviewed": False, "scientific_evidence_for_claim": False}}
         references["records"].append(record)
-        known.update(ks)
-        for i in set(ids): concepts[i]["bibliography"]["reference_ids"].append(rid)
+        for concept_id in ids:
+            concepts[concept_id]["bibliography"]["reference_ids"].append(rid)
         accepted.append(rid)
-    references["count"]=len(references["records"])
-    summary=validate(catalog,references)
-    return catalog,references,{"accepted":accepted,**summary}
+        decisions.append({"candidate_id": review["candidate_id"], "status": "accepted", "reference_id": rid})
+    references["count"] = len(references["records"])
+    summary = validate(catalog, references)
+    return catalog, references, {"schema": "keum.bibliography.import.v2", "source_artifact_sha256": digest,
+        "accepted": accepted, "accepted_count": len(accepted), "held_count": sum(d["status"] == "held_identity_review" for d in decisions),
+        "decisions": decisions, "full_text_reviews_added": 0, "scientific_claims_verified": 0, **summary}
+
 
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument("--discovery",type=Path,required=True)
-    p.add_argument("--discovery-sha256",required=True)
-    p.add_argument("--reviews",type=Path,required=True)
-    p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args()
-    def load(p): return json.loads(p.read_text(encoding="utf-8"))
-    raw=a.discovery.read_bytes()
-    validate_snapshot(raw,a.discovery_sha256)
-    c,r,s=stage(load(ROOT/"data/catalog.json"),load(ROOT/"data/references.json"),json.loads(raw),load(a.reviews))
-    a.output.mkdir(parents=True,exist_ok=False)
-    for name,value in (("catalog.json",c),("references.json",r),("import-report.json",s)):
-        (a.output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps(s,ensure_ascii=False))
-if __name__=="__main__": main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--discovery", type=Path, required=True)
+    parser.add_argument("--discovery-sha256", help="Optional additional digest; the manifest binding is always required")
+    parser.add_argument("--reviews", type=Path, required=True)
+    parser.add_argument("--metadata-snapshot", type=Path, help="Required when the review manifest binds a metadata snapshot")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.resolve().is_relative_to((ROOT / "data").resolve()):
+        parser.error("Staging output must not overwrite the canonical data directory")
+    raw = args.discovery.read_bytes()
+    if args.discovery.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    if args.discovery_sha256:
+        validate_snapshot(raw, args.discovery_sha256)
+    def load(path):
+        return json.loads(path.read_text(encoding="utf-8"))
+    catalog, references, report = stage(load(ROOT / "data/catalog.json"), load(ROOT / "data/references.json"), raw, load(args.reviews),
+                                        metadata_bytes=args.metadata_snapshot.read_bytes() if args.metadata_snapshot else None)
+    args.output.mkdir(parents=True, exist_ok=False)
+    for name, value in (("catalog.json", catalog), ("references.json", references), ("import-report.json", report)):
+        (args.output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -116,7 +116,7 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
 
 def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
                              resolution_registry_sha256, expected_resolution_ids,
-                             record_count):
+                             record_count, additional_registry_bindings=()):
     """Recount the diagnostic queue and bind it to this run's actual inputs.
 
     Unresolved editorial findings are expected and do not mean provider failure.
@@ -134,6 +134,10 @@ def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
     if (not isinstance(registry_input, dict) or registry_input.get("mode") != "checked"
             or registry_input.get("sha256") != resolution_registry_sha256):
         problems.append("metadata_conflict_resolution_registry_binding_mismatch")
+    # Additional ledgers are explicit inputs, not inferred from untrusted report rows.
+    actual_additional = report.get("additional_resolution_registries", [])
+    if actual_additional != list(additional_registry_bindings):
+        problems.append("metadata_conflict_additional_registry_binding_mismatch")
     findings = report.get("findings")
     resolutions = report.get("resolution_audit")
     errors = report.get("input_errors")
@@ -208,6 +212,8 @@ def main(argv=None):
     parser.add_argument("--directory", type=Path, default=ROOT / "build/bibliography")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--fail-on-error", action="store_true")
+    parser.add_argument("--additional-resolutions", type=Path, action="append", default=[],
+                        help="Exact additional ledger(s) used by metadata_conflicts, in the same order")
     args = parser.parse_args(argv)
     paths = {
         "references": ROOT / "data/references.json",
@@ -218,6 +224,8 @@ def main(argv=None):
         "metadata_conflict_resolutions": ROOT / "data/metadata_conflict_resolutions_2026-12-03.json",
         "metadata_conflicts": args.directory / "metadata-conflicts.json",
     }
+    for index, path in enumerate(args.additional_resolutions):
+        paths[f"additional_resolution_registry_{index}"] = path
     missing = [key for key, path in paths.items() if not path.is_file()]
     if missing:
         result = {"schema": "keum.bibliography.online-audit.v1", "status": "blocked_or_incomplete",
@@ -227,12 +235,22 @@ def main(argv=None):
         values = {key: json.loads(value) for key, value in raw.items()}
         conflict_report = values.pop("metadata_conflicts")
         resolution_registry = values.pop("metadata_conflict_resolutions")
+        additional_bindings = []
+        registries = [resolution_registry]
+        for index, path in enumerate(args.additional_resolutions):
+            key = f"additional_resolution_registry_{index}"
+            registries.append(values.pop(key))
+            try:
+                label = path.resolve().relative_to(ROOT.resolve()).as_posix()
+            except ValueError:
+                label = str(path.resolve())
+            additional_bindings.append({"path": label, "sha256": hashlib.sha256(raw[key]).hexdigest()})
         expected_resolution_ids = None
-        if (isinstance(resolution_registry, dict)
-                and resolution_registry.get("schema") == "keum.bibliography.metadata-conflict-resolutions.v1"
-                and isinstance(resolution_registry.get("decisions"), list)):
+        if all(isinstance(registry, dict)
+                and registry.get("schema") == "keum.bibliography.metadata-conflict-resolutions.v1"
+                and isinstance(registry.get("decisions"), list) for registry in registries):
             expected_resolution_ids = [row.get("conflict_id") if isinstance(row, dict) else None
-                                       for row in resolution_registry["decisions"]]
+                                       for registry in registries for row in registry["decisions"]]
         values["identity_decisions"] = values["identity_decisions"]["decisions"]
         result = audit(**values)
         result["input_sha256"] = {key: hashlib.sha256(value).hexdigest() for key, value in raw.items()}
@@ -241,7 +259,7 @@ def main(argv=None):
             discovery_sha256=result["input_sha256"]["discovery"],
             resolution_registry_sha256=result["input_sha256"]["metadata_conflict_resolutions"],
             expected_resolution_ids=expected_resolution_ids,
-            record_count=result["canonical_records"])
+            record_count=result["canonical_records"], additional_registry_bindings=additional_bindings)
         result["metadata_conflicts"] = conflict_counts
         result["problems"] = sorted(set(result["problems"] + conflict_problems))
         if result["problems"]:

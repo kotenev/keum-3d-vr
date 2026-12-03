@@ -179,5 +179,30 @@ class OnlineAuditTests(unittest.TestCase):
         self.assertEqual(report["status"], "checked_editorial_queue")
 
 
+
+    def test_additional_registry_requires_exact_binding_and_complete_union(self):
+        value = self.conflict_report()
+        binding = {"path": "data/followup.json", "sha256": "e" * 64}
+        value["additional_resolution_registries"] = [binding]
+        value["resolution_audit"] = [
+            {"conflict_id": "BASE", "status": "not_observed_in_this_input"},
+            {"conflict_id": "EXTRA", "status": "not_observed_in_this_input"},
+        ]
+        def check(ids, bindings):
+            return audit_metadata_conflicts(
+                value, references_sha256="a" * 64, discovery_sha256="b" * 64,
+                resolution_registry_sha256="d" * 64, expected_resolution_ids=ids,
+                record_count=1, additional_registry_bindings=bindings)[1]
+        self.assertEqual(check(["BASE", "EXTRA"], [binding]), [])
+        self.assertIn("metadata_conflict_resolution_audit_coverage_mismatch",
+                      check(["BASE"], [binding]))
+        self.assertIn("metadata_conflict_additional_registry_binding_mismatch",
+                      check(["BASE", "EXTRA"], []))
+        self.assertIn("metadata_conflict_additional_registry_binding_mismatch",
+                      check(["BASE", "EXTRA"], [{**binding, "sha256": "f" * 64}]))
+        self.assertIn("metadata_conflict_resolution_registry_invalid",
+                      check(["BASE", "BASE"], [binding]))
+
+
 if __name__ == "__main__":
     unittest.main()

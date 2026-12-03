@@ -9,11 +9,13 @@
 | Концепции | 581 |
 | Библиографические записи | 605 |
 | Тематические связи «концепция — запись» | 7319 |
-| Записи с editor-reviewed-metadata | 548 |
-| Локализованные отрывки, прошедшие структурную проверку | 6 |
-| Пары «концепция — запись» с локализованным отрывком | 6 |
+| Записи с editor-reviewed-metadata | 585 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
+| Различные проверенные PDF-страницы | 34 |
+| Различные проверенные HTML-разделы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 75 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 603 |
+| Предварительные группы произведений | 602 |
 
 ## Как различать уровни проверки
 
@@ -31,42 +33,42 @@
 | --- | ---: | ---: | ---: |
 | 3d-graphics | 1 | 0 | 0 |
 | Jewish mysticism and literature | 1 | 1 | 0 |
-| alchemy | 1 | 0 | 0 |
+| alchemy | 1 | 1 | 0 |
 | alchemy-iconography | 2 | 0 | 0 |
-| alchemy-psychology | 1 | 0 | 0 |
+| alchemy-psychology | 1 | 1 | 0 |
 | alternative-cosmology | 1 | 0 | 0 |
-| analytical-psychology | 1 | 0 | 0 |
-| anthroposophy | 1 | 0 | 0 |
+| analytical-psychology | 1 | 1 | 0 |
+| anthroposophy | 1 | 1 | 0 |
 | astrology-history-and-tests | 17 | 17 | 0 |
-| astronomical-coordinates | 1 | 0 | 0 |
-| astronomy | 2 | 1 | 0 |
-| astronomy-history | 2 | 1 | 0 |
+| astronomical-coordinates | 1 | 1 | 0 |
+| astronomy | 2 | 2 | 0 |
+| astronomy-history | 2 | 2 | 0 |
 | authored-model | 1 | 0 | 0 |
 | celestial mechanics | 3 | 3 | 0 |
 | celestial-mechanics | 35 | 35 | 0 |
-| cell biology | 1 | 0 | 0 |
-| ceremonial-magic | 1 | 0 | 0 |
+| cell biology | 1 | 1 | 0 |
+| ceremonial-magic | 1 | 1 | 0 |
 | chaos | 1 | 1 | 0 |
 | christian-esotericism | 14 | 14 | 0 |
 | classical electromagnetism | 1 | 1 | 0 |
 | classical-physics | 1 | 1 | 0 |
-| color-optics-history | 1 | 0 | 0 |
-| color-theory-history | 1 | 0 | 0 |
-| comparative religion | 1 | 0 | 0 |
+| color-optics-history | 1 | 1 | 1 |
+| color-theory-history | 1 | 1 | 0 |
+| comparative religion | 1 | 1 | 0 |
 | computational geometry | 2 | 2 | 0 |
 | computational-geometry | 10 | 10 | 0 |
 | contemporary-symbolism | 1 | 0 | 0 |
 | cosmology | 2 | 2 | 0 |
-| critical thinking | 1 | 0 | 0 |
+| critical thinking | 1 | 1 | 0 |
 | crystallographic group theory | 1 | 1 | 0 |
 | crystallographic symmetry | 1 | 1 | 0 |
-| crystallography | 13 | 12 | 0 |
+| crystallography | 13 | 13 | 0 |
 | crystallography and molecular symmetry | 1 | 1 | 0 |
 | dynamical systems and celestial mechanics | 1 | 1 | 0 |
 | dynamical-systems | 1 | 1 | 0 |
-| dynamics | 2 | 1 | 0 |
+| dynamics | 2 | 2 | 0 |
 | electromagnetic-theory | 8 | 8 | 0 |
-| electromagnetism | 3 | 2 | 0 |
+| electromagnetism | 3 | 3 | 0 |
 | empirical test of astrology | 1 | 1 | 0 |
 | empirical test of therapeutic touch | 1 | 1 | 0 |
 | euclidean-geometry | 1 | 0 | 0 |
@@ -78,12 +80,12 @@
 | genetic-code | 1 | 1 | 0 |
 | geometric algebra and celestial mechanics | 1 | 1 | 0 |
 | geometric celestial mechanics | 1 | 1 | 0 |
-| geometry | 2 | 1 | 0 |
+| geometry | 2 | 2 | 0 |
 | geometry and group theory | 1 | 1 | 0 |
 | graph-theory | 1 | 0 | 0 |
 | gravity | 1 | 1 | 0 |
 | group theory | 1 | 1 | 0 |
-| hermeticism | 2 | 0 | 0 |
+| hermeticism | 2 | 2 | 0 |
 | history of Western esotericism | 1 | 1 | 0 |
 | history of alchemy | 1 | 1 | 0 |
 | history of astrophysics | 1 | 1 | 0 |
@@ -101,37 +103,37 @@
 | holographic duality | 1 | 1 | 0 |
 | holographic-principle | 6 | 6 | 0 |
 | holography | 1 | 1 | 0 |
-| humanistic-psychology | 1 | 0 | 0 |
+| humanistic-psychology | 1 | 1 | 0 |
 | image-processing | 1 | 1 | 0 |
-| jewish-mysticism | 3 | 0 | 0 |
-| keylontic | 3 | 0 | 0 |
+| jewish-mysticism | 3 | 1 | 0 |
+| keylontic | 3 | 2 | 0 |
 | logarithmic-spirals | 12 | 12 | 0 |
 | materials crystallography | 1 | 1 | 0 |
 | math-markup | 1 | 0 | 0 |
 | mathematical biology | 1 | 1 | 0 |
-| mathematical physics | 1 | 0 | 0 |
+| mathematical physics | 1 | 1 | 0 |
 | mathematical symmetry | 1 | 1 | 0 |
 | mathematical-functions | 1 | 0 | 1 |
 | mathematical-symmetry | 5 | 5 | 0 |
 | mechanistic plant phyllotaxis | 1 | 1 | 0 |
 | merkabah-mysticism | 11 | 11 | 0 |
 | methodology of esotericism studies | 1 | 1 | 0 |
-| modern esotericism | 1 | 0 | 0 |
+| modern esotericism | 1 | 1 | 0 |
 | molecular biology and genetic information | 23 | 23 | 0 |
 | molecular-biology | 3 | 1 | 1 |
 | morphogenesis | 1 | 1 | 0 |
-| mythology | 1 | 0 | 0 |
+| mythology | 1 | 1 | 0 |
 | networks | 1 | 1 | 0 |
 | new-age-studies | 15 | 15 | 0 |
 | nonlinear dynamics and symmetry | 1 | 1 | 0 |
-| occultism | 1 | 0 | 0 |
+| occultism | 1 | 1 | 0 |
 | optical holography | 3 | 3 | 0 |
 | optical holography and phase imaging | 1 | 1 | 0 |
 | optical-holography | 8 | 8 | 0 |
 | orbital mechanics | 1 | 1 | 0 |
 | oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
-| philosophy of science | 1 | 0 | 0 |
+| philosophy of science | 1 | 1 | 0 |
 | phyllotaxis | 25 | 24 | 1 |
 | phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
 | phyllotaxis and developmental dynamics | 1 | 1 | 0 |
@@ -154,42 +156,46 @@
 | quantum phase | 1 | 1 | 0 |
 | quantum theory | 1 | 1 | 0 |
 | radiative-transfer | 17 | 17 | 0 |
-| relativity | 3 | 2 | 0 |
+| relativity | 3 | 3 | 0 |
 | religious studies | 6 | 6 | 0 |
 | religious-experience | 1 | 1 | 0 |
-| religious-studies | 4 | 2 | 0 |
+| religious-studies | 4 | 3 | 0 |
 | religious-symbolism | 10 | 10 | 0 |
 | respiratory physiology and psychophysiology | 14 | 14 | 0 |
-| russell-cosmology | 1 | 0 | 0 |
+| russell-cosmology | 1 | 1 | 0 |
 | solar-astronomy | 1 | 0 | 0 |
 | solid-state-physics | 8 | 8 | 0 |
 | spiral lattice geometry and circle packing | 1 | 1 | 0 |
 | subtle-body history and evidence appraisal | 3 | 3 | 0 |
 | subtle-body-history | 10 | 10 | 0 |
 | superfluid dynamics | 1 | 1 | 0 |
-| symbolism | 1 | 0 | 0 |
+| symbolism | 1 | 1 | 0 |
 | symmetry | 1 | 1 | 0 |
-| tantra | 1 | 0 | 0 |
-| theosophy | 2 | 0 | 0 |
+| tantra | 1 | 1 | 0 |
+| theosophy | 2 | 2 | 0 |
 | theosophy-history | 15 | 15 | 0 |
 | topology | 1 | 1 | 0 |
-| transpersonal psychology | 1 | 0 | 0 |
+| transpersonal psychology | 1 | 1 | 0 |
 | vector-graphics | 1 | 0 | 0 |
 | vortex-dynamics | 32 | 32 | 0 |
-| western-esotericism | 2 | 1 | 0 |
+| western-esotericism | 2 | 2 | 0 |
 
 ## Записи и границы использования
 
 Ссылки на каталоги или поисковую выдачу сохраняют исходный статус. Диапазон страниц в библиографических реквизитах не равен постраничной атрибуции конкретного утверждения.
 
 <a id="ref-astro-iau"></a>
-### ASTRO-IAU — Astronomical coordinate and reference systems (overview)
+### ASTRO-IAU — Resolution B1.3: Definition of Barycentric Celestial Reference System and Geocentric Celestial Reference System
 
-International Astronomical Union (n.d.). [Источник / библиографическая запись](<https://www.iau.org/>).
+International Astronomical Union (2000). [Источник / библиографическая запись](<https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf#page=2>).
 
-Тип: `scientific-reference`; статус: `institution-homepage`; область: `astronomy`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+Тип: `scientific-reference`; статус: `editor-reviewed-metadata`; область: `astronomy`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издатель: International Astronomical Union.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-astro-kepler"></a>
 ### ASTRO-KEPLER — Harmonices Mundi
@@ -227,31 +233,45 @@ NOAA Global Monitoring Laboratory (n.d.). [Источник / библиогра
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
 <a id="ref-astro-ptolemy"></a>
-### ASTRO-PTOLEMY — Almagest
+### ASTRO-PTOLEMY — Ptolemy's Almagest
 
-Claudius Ptolemy (2nd century). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Ptolemy+Almagest>).
+Claudius Ptolemy (1998). [Источник / библиографическая запись](<https://press.princeton.edu/books/paperback/9780691002606/ptolemys-almagest>).
 
-Тип: `historical-astronomy`; статус: `bibliographic-search`; область: `astronomy-history`. Связей с концепциями: **95**; локализованных отрывков: **0**.
+Тип: `historical-astronomy`; статус: `editor-reviewed-metadata`; область: `astronomy-history`. Связей с концепциями: **95**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; редакция: Princeton reprint of the Toomer translation.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
 
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
 <a id="ref-astro-sofa"></a>
-### ASTRO-SOFA — Standards of Fundamental Astronomy
+### ASTRO-SOFA — Standards of Fundamental Astronomy: SOFA Library for ANSI C, Issue 2023-10-11
 
-IAU SOFA Board (ongoing). [Источник / библиографическая запись](<https://www.iausofa.org/>).
+IAU SOFA Board (2023). [Источник / библиографическая запись](<https://www.iausofa.org/2023-10-11c>).
 
-Тип: `scientific-standard`; статус: `bibliographic-search`; область: `astronomical-coordinates`. Связей с концепциями: **33**; локализованных отрывков: **0**.
+Тип: `scientific-standard`; статус: `editor-reviewed-metadata`; область: `astronomical-coordinates`. Связей с концепциями: **33**; локализованных отрывков: **0**.
+
+издатель: IAU SOFA Center, HM Nautical Almanac Office, UK Hydrographic Office.
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-babb-plc"></a>
 ### BABB-PLC — The Principles of Light and Color
 
-Edwin D. Babbitt (nineteenth century; supplied scan indicates second edition). [Источник / библиографическая запись](<https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>).
+Edwin D. Babbitt (1896). [Источник / библиографическая запись](<https://archive.org/details/principlesofligh00babb>).
 
-Тип: `historical-esoteric-primary`; статус: `user-supplied-scanned-pages`; область: `color-optics-history`. Связей с концепциями: **69**; локализованных отрывков: **0**.
+Тип: `historical-esoteric-primary`; статус: `editor-reviewed-metadata`; область: `color-optics-history`. Связей с концепциями: **69**; локализованных отрывков: **69**.
+
+издатель: Published by the author, College of Fine Forces, East Orange, New Jersey; London: Kegan Paul, Trench, Trübner &amp; Co.; редакция: Second edition.
 
 **Границы использования:** Primary evidence of Babbitt's historical claims and illustrations, not scientific verification.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic and visual source review; дата: 2026-12-03; метод: Metadata and selected-page review of a specific public scan; no whole-book or human review.
+
+**Отдельные проверки отрывков:** [PAGE-BABBITT-1896-501](bibliography-coverage-audit.md#passage-page-babbitt-1896-501), [PAGE-BABBITT-1896-502](bibliography-coverage-audit.md#passage-page-babbitt-1896-502), [PAGE-BABBITT-1896-503](bibliography-coverage-audit.md#passage-page-babbitt-1896-503), [PAGE-BABBITT-1896-504](bibliography-coverage-audit.md#passage-page-babbitt-1896-504), [PAGE-BABBITT-1896-505](bibliography-coverage-audit.md#passage-page-babbitt-1896-505), [PAGE-BABBITT-1896-506](bibliography-coverage-audit.md#passage-page-babbitt-1896-506), [PAGE-BABBITT-1896-507](bibliography-coverage-audit.md#passage-page-babbitt-1896-507), [PAGE-BABBITT-1896-508](bibliography-coverage-audit.md#passage-page-babbitt-1896-508), [PAGE-BABBITT-1896-509](bibliography-coverage-audit.md#passage-page-babbitt-1896-509), [PAGE-BABBITT-1896-510](bibliography-coverage-audit.md#passage-page-babbitt-1896-510), [PAGE-BABBITT-1896-511](bibliography-coverage-audit.md#passage-page-babbitt-1896-511), [PAGE-BABBITT-1896-512](bibliography-coverage-audit.md#passage-page-babbitt-1896-512), [PAGE-BABBITT-1896-513](bibliography-coverage-audit.md#passage-page-babbitt-1896-513), [PAGE-BABBITT-1896-514](bibliography-coverage-audit.md#passage-page-babbitt-1896-514), [PAGE-BABBITT-1896-515](bibliography-coverage-audit.md#passage-page-babbitt-1896-515), [PAGE-BABBITT-1896-516](bibliography-coverage-audit.md#passage-page-babbitt-1896-516), [PAGE-BABBITT-1896-517](bibliography-coverage-audit.md#passage-page-babbitt-1896-517), [PAGE-BABBITT-1896-518](bibliography-coverage-audit.md#passage-page-babbitt-1896-518), [PAGE-BABBITT-1896-519](bibliography-coverage-audit.md#passage-page-babbitt-1896-519), [PAGE-BABBITT-1896-520](bibliography-coverage-audit.md#passage-page-babbitt-1896-520), [PAGE-BABBITT-1896-521](bibliography-coverage-audit.md#passage-page-babbitt-1896-521), [PAGE-BABBITT-1896-522](bibliography-coverage-audit.md#passage-page-babbitt-1896-522), [PAGE-BABBITT-1896-523](bibliography-coverage-audit.md#passage-page-babbitt-1896-523), [PAGE-BABBITT-1896-524](bibliography-coverage-audit.md#passage-page-babbitt-1896-524), [PAGE-BABBITT-1896-525](bibliography-coverage-audit.md#passage-page-babbitt-1896-525), [PAGE-BABBITT-1896-526](bibliography-coverage-audit.md#passage-page-babbitt-1896-526), [PAGE-BABBITT-1896-527](bibliography-coverage-audit.md#passage-page-babbitt-1896-527), [PAGE-BABBITT-1896-528](bibliography-coverage-audit.md#passage-page-babbitt-1896-528), [PAGE-BABBITT-1896-529](bibliography-coverage-audit.md#passage-page-babbitt-1896-529), [PAGE-BABBITT-1896-530](bibliography-coverage-audit.md#passage-page-babbitt-1896-530), [PAGE-BABBITT-1896-531](bibliography-coverage-audit.md#passage-page-babbitt-1896-531), [PAGE-BABBITT-1896-532](bibliography-coverage-audit.md#passage-page-babbitt-1896-532), [PAGE-BABBITT-1896-533](bibliography-coverage-audit.md#passage-page-babbitt-1896-533), [PAGE-BABBITT-1896-534](bibliography-coverage-audit.md#passage-page-babbitt-1896-534), [PAGE-BABBITT-1896-535](bibliography-coverage-audit.md#passage-page-babbitt-1896-535), [PAGE-BABBITT-1896-536](bibliography-coverage-audit.md#passage-page-babbitt-1896-536), [PAGE-BABBITT-1896-537](bibliography-coverage-audit.md#passage-page-babbitt-1896-537), [PAGE-BABBITT-1896-538](bibliography-coverage-audit.md#passage-page-babbitt-1896-538), [PAGE-BABBITT-1896-539](bibliography-coverage-audit.md#passage-page-babbitt-1896-539), [PAGE-BABBITT-1896-540](bibliography-coverage-audit.md#passage-page-babbitt-1896-540), [PAGE-BABBITT-1896-541](bibliography-coverage-audit.md#passage-page-babbitt-1896-541), [PAGE-BABBITT-1896-542](bibliography-coverage-audit.md#passage-page-babbitt-1896-542), [PAGE-BABBITT-1896-543](bibliography-coverage-audit.md#passage-page-babbitt-1896-543), [PAGE-BABBITT-1896-544](bibliography-coverage-audit.md#passage-page-babbitt-1896-544), [PAGE-BABBITT-1896-545](bibliography-coverage-audit.md#passage-page-babbitt-1896-545), [PAGE-BABBITT-1896-546](bibliography-coverage-audit.md#passage-page-babbitt-1896-546), [PAGE-BABBITT-1896-547](bibliography-coverage-audit.md#passage-page-babbitt-1896-547), [PAGE-BABBITT-1896-548](bibliography-coverage-audit.md#passage-page-babbitt-1896-548), [PAGE-BABBITT-1896-549](bibliography-coverage-audit.md#passage-page-babbitt-1896-549), [PAGE-BABBITT-1896-550](bibliography-coverage-audit.md#passage-page-babbitt-1896-550), [PAGE-BABBITT-1896-551](bibliography-coverage-audit.md#passage-page-babbitt-1896-551), [PAGE-BABBITT-1896-552](bibliography-coverage-audit.md#passage-page-babbitt-1896-552), [PAGE-BABBITT-1896-553](bibliography-coverage-audit.md#passage-page-babbitt-1896-553), [PAGE-BABBITT-1896-554](bibliography-coverage-audit.md#passage-page-babbitt-1896-554), [PAGE-BABBITT-1896-555](bibliography-coverage-audit.md#passage-page-babbitt-1896-555), [PAGE-BABBITT-1896-556](bibliography-coverage-audit.md#passage-page-babbitt-1896-556), [PAGE-BABBITT-1896-557](bibliography-coverage-audit.md#passage-page-babbitt-1896-557), [PAGE-BABBITT-1896-558](bibliography-coverage-audit.md#passage-page-babbitt-1896-558), [PAGE-BABBITT-1896-559](bibliography-coverage-audit.md#passage-page-babbitt-1896-559), [PAGE-BABBITT-1896-560](bibliography-coverage-audit.md#passage-page-babbitt-1896-560), [PAGE-BABBITT-1896-561](bibliography-coverage-audit.md#passage-page-babbitt-1896-561), [PAGE-BABBITT-1896-562](bibliography-coverage-audit.md#passage-page-babbitt-1896-562), [PAGE-BABBITT-1896-563](bibliography-coverage-audit.md#passage-page-babbitt-1896-563), [PAGE-BABBITT-1896-564](bibliography-coverage-audit.md#passage-page-babbitt-1896-564), [PAGE-BABBITT-1896-565](bibliography-coverage-audit.md#passage-page-babbitt-1896-565), [PAGE-BABBITT-1896-566](bibliography-coverage-audit.md#passage-page-babbitt-1896-566), [PAGE-BABBITT-1896-567](bibliography-coverage-audit.md#passage-page-babbitt-1896-567), [PAGE-BABBITT-1896-568](bibliography-coverage-audit.md#passage-page-babbitt-1896-568), [PAGE-BABBITT-1896-569](bibliography-coverage-audit.md#passage-page-babbitt-1896-569).
 
 <a id="ref-bio-douady"></a>
 ### BIO-DOUADY — Phyllotaxis as a Physical Self-Organized Growth Process
@@ -335,103 +355,145 @@ John Canny (1986). [Источник / библиографическая зап
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://ieeexplore.ieee.org/abstract/document/4767851/authors>); флаг полного текста: нет.
 
 <a id="ref-esot-agrippa"></a>
-### ESOT-AGRIPPA — Three Books of Occult Philosophy
+### ESOT-AGRIPPA — De occulta philosophia libri tres
 
-Heinrich Cornelius Agrippa (1533). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Agrippa+Three+Books+of+Occult+Philosophy>).
+Heinrich Cornelius Agrippa (1533). [Источник / библиографическая запись](<https://www.loc.gov/item/20007812/>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `occultism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `occultism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-babb-plc"></a>
 ### ESOT-BABB-PLC — The Principles of Light and Color
 
-Edwin D. Babbitt (1878). [Источник / библиографическая запись](<https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>).
+Edwin D. Babbitt (1878). [Источник / библиографическая запись](<https://archive.org/details/gri_c00033125011227010>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `color-theory-history`. Связей с концепциями: **68**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `color-theory-history`. Связей с концепциями: **68**; локализованных отрывков: **0**.
+
+издатель: Babbitt &amp; Co..
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
 <a id="ref-esot-bahir"></a>
-### ESOT-BAHIR — Sefer HaBahir
+### ESOT-BAHIR — The Bahir
 
-Traditional (medieval). [Источник / библиографическая запись](<https://www.sefaria.org/Sefer_HaBahir>).
+Anonymous; traditional attribution (1989). [Источник / библиографическая запись](<https://redwheelweiser.com/book/the-bahir-9780877286189/>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-pointer`; область: `jewish-mysticism`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `jewish-mysticism`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Red Wheel Weiser; редакция: Aryeh Kaplan English translation, publisher listing dated 1989.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-blavatsky"></a>
-### ESOT-BLAVATSKY — The Secret Doctrine
+### ESOT-BLAVATSKY — The Secret Doctrine: The Synthesis of Science, Religion, and Philosophy
 
-H. P. Blavatsky (1888). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=H.P.+Blavatsky+The+Secret+Doctrine>).
+H. P. Blavatsky (1888). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000424975/TOC>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `theosophy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `theosophy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: The Theosophical Publishing Company; том: I–II.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-campbell"></a>
 ### ESOT-CAMPBELL — The Hero with a Thousand Faces
 
-Joseph Campbell (1949). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Joseph+Campbell+Hero+with+a+Thousand+Faces>).
+Joseph Campbell (1949). [Источник / библиографическая запись](<https://iucat.iu.edu/iub/3848746>).
 
-Тип: `comparative-mythology`; статус: `bibliographic-search`; область: `mythology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+Тип: `comparative-mythology`; статус: `editor-reviewed-metadata`; область: `mythology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: Pantheon Books.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-deane-i"></a>
 ### ESOT-DEANE-I — Voyagers, Volume I: The Sleeping Abductees
 
-Ashayana Deane (n.d.). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Ashayana+Deane+Voyagers+Sleeping+Abductees>).
+Anna Hayes (Ashayana Deane) (1999–). [Источник / библиографическая запись](<https://lccn.loc.gov/99023148>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `keylontic`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `keylontic`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+
+издатель: Granite Publishing; том: 1; редакция: Original multi-volume Granite publication as catalogued by the Library of Congress.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-deane-ii"></a>
 ### ESOT-DEANE-II — Voyagers, Volume II: The Secrets of Amenti
 
-Ashayana Deane (n.d.). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Ashayana+Deane+Secrets+of+Amenti>).
+Anna Hayes (Ashayana Deane) (1999–). [Источник / библиографическая запись](<https://lccn.loc.gov/99023148>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `keylontic`. Связей с концепциями: **347**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `keylontic`. Связей с концепциями: **347**; локализованных отрывков: **0**.
+
+издатель: Granite Publishing; том: 2; редакция: Original multi-volume Granite publication as catalogued by the Library of Congress.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-fortune"></a>
 ### ESOT-FORTUNE — The Mystical Qabalah
 
-Dion Fortune (1935). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Dion+Fortune+The+Mystical+Qabalah>).
+Dion Fortune (1935). [Источник / библиографическая запись](<https://theosofie.nl/bibliotheek/collectie/esoterie/eso-2-3-dion-fortune/>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `western-esotericism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `western-esotericism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: Williams &amp; Norgate.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
 
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
 <a id="ref-esot-hermetic-search"></a>
-### ESOT-HERMETIC-SEARCH — Corpus Hermeticum (edition search)
+### ESOT-HERMETIC-SEARCH — Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius in a New English Translation, with Notes and Introduction
 
-Various ancient authors (ancient corpus). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Corpus+Hermeticum>).
+Hermetic corpus; various ancient authors (1992). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>).
 
-Тип: `historical-primary`; статус: `bibliographic-search`; область: `hermeticism`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `hermeticism`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; редакция: Copenhaver English translation, 1992 paperback.
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
 <a id="ref-esot-hermetica"></a>
-### ESOT-HERMETICA — Corpus Hermeticum
+### ESOT-HERMETICA — Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius in a New English Translation, with Notes and Introduction
 
-Hermetic corpus (antiquity). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Corpus+Hermeticum+Brian+Copenhaver>).
+Hermetic corpus; various ancient authors (1992). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `hermeticism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `hermeticism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; редакция: Copenhaver English translation, 1992 paperback.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-jung"></a>
 ### ESOT-JUNG — Psychology and Alchemy
 
-C. G. Jung (1944). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Jung+Psychology+and+Alchemy>).
+C. G. Jung (1968). [Источник / библиографическая запись](<https://press.princeton.edu/books/hardcover/9780691097718/collected-works-of-c-g-jung-volume-12>).
 
-Тип: `historical-psychology`; статус: `bibliographic-search`; область: `alchemy-psychology`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+Тип: `historical-psychology`; статус: `editor-reviewed-metadata`; область: `alchemy-psychology`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; том: 12; редакция: Second, completely revised edition.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-kathara"></a>
 ### ESOT-KATHARA — Kathara Bio-Spiritual Healing System (materials)
@@ -443,13 +505,17 @@ Ashayana Deane / MCEO (n.d.). [Источник / библиографическ
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
 <a id="ref-esot-leadbeater"></a>
-### ESOT-LEADBEATER — The Chakras
+### ESOT-LEADBEATER — The Chakras: A Monograph
 
-C. W. Leadbeater (1927). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Leadbeater+The+Chakras>).
+C. W. Leadbeater (1938). [Источник / библиографическая запись](<https://siris-libraries.si.edu/ipac20/ipac.jsp?index=BC&term=39088015980089>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `theosophy`. Связей с концепциями: **72**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `theosophy`. Связей с концепциями: **72**; локализованных отрывков: **0**.
+
+издатель: Theosophical Publishing House; редакция: Second edition.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-miller-fib"></a>
 ### ESOT-MILLER-FIB — Принцип Фибоначчи в магии и эзотерике: тайна золотой спирали и закон приумножения
@@ -461,13 +527,17 @@ C. W. Leadbeater (1927). [Источник / библиографическая 
 **Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
 
 <a id="ref-esot-regardie"></a>
-### ESOT-REGARDIE — The Golden Dawn
+### ESOT-REGARDIE — The Golden Dawn: An Account of the Teachings, Rites, and Ceremonies of the Hermetic Order of the Golden Dawn
 
-Israel Regardie (1937–1940). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Israel+Regardie+The+Golden+Dawn>).
+Israel Regardie (1937–1940). [Источник / библиографическая запись](<https://www.finna.fi/Record/abo.994087063405972>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `ceremonial-magic`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `ceremonial-magic`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+
+издатель: Aries Press; том: 1–4.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-russell"></a>
 ### ESOT-RUSSELL — The Universal One
@@ -481,11 +551,15 @@ Walter Russell (1926). [Источник / библиографическая з
 <a id="ref-esot-russell-light"></a>
 ### ESOT-RUSSELL-LIGHT — The Secret of Light
 
-Walter Russell (1947). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Walter+Russell+The+Secret+of+Light>).
+Walter Russell (1994). [Источник / библиографическая запись](<https://lccn.loc.gov/94242531>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `russell-cosmology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `russell-cosmology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: University of Science and Philosophy; редакция: 3rd edition.
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-sefer"></a>
 ### ESOT-SEFER — Sefer Yetzirah
@@ -497,13 +571,17 @@ Traditional (ancient/medieval). [Источник / библиографичес
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
 <a id="ref-esot-steiner"></a>
-### ESOT-STEINER — Occult Science: An Outline
+### ESOT-STEINER — An Outline of Occult Science
 
-Rudolf Steiner (1910). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Rudolf+Steiner+Occult+Science+Outline>).
+Rudolf Steiner (1914). [Источник / библиографическая запись](<https://www.rudolfsteinerelib.org/Books/GA013/English/index.php>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `anthroposophy`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `anthroposophy`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+
+издатель: Theosophical Publishing Society; редакция: English edition translated from the fourth German edition of 1913.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-esot-zohar"></a>
 ### ESOT-ZOHAR — Zohar
@@ -517,20 +595,28 @@ Traditional (13th century corpus). [Источник / библиографич�
 <a id="ref-exp-alberts"></a>
 ### EXP-ALBERTS — Molecular Biology of the Cell
 
-Bruce Alberts et al. (2022). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Bruce%20Alberts%20et%20al.%20Molecular%20Biology%20of%20the%20Cell>).
+Bruce Alberts; Rebecca Heald; Alexander Johnson; David Morgan; Martin Raff; Keith Roberts; Peter Walter (2022). [Источник / библиографическая запись](<https://wwnorton.co.uk/books/9780393884852-molecular-biology-of-the-cell>).
 
-Тип: `textbook`; статус: `bibliographic-search`; область: `cell biology`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `cell biology`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+
+издатель: W. W. Norton &amp; Company; редакция: Seventh edition, international edition.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-avalon"></a>
 ### EXP-AVALON — The Serpent Power
 
-Arthur Avalon (1919). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Arthur%20Avalon%20The%20Serpent%20Power>).
+Arthur Avalon (1919). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000501491>).
 
-Тип: `historical-primary`; статус: `bibliographic-search`; область: `tantra`. Связей с концепциями: **90**; локализованных отрывков: **0**.
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `tantra`. Связей с концепциями: **90**; локализованных отрывков: **0**.
+
+издатель: Luzac &amp; Co..
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-bekenstein"></a>
 ### EXP-BEKENSTEIN — Black Holes and Entropy
@@ -624,13 +710,17 @@ H. S. M. Coxeter (1961). [Источник / библиографическая 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://obnb.uk/p12213767-introduction-to-geometry>); флаг полного текста: нет.
 
 <a id="ref-exp-critchlow"></a>
-### EXP-CRITCHLOW — Order in Space
+### EXP-CRITCHLOW — Order in Space: A Design Source Book
 
-Keith Critchlow (1969). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Keith%20Critchlow%20Order%20in%20Space>).
+Keith Critchlow (1969). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA19026987>).
 
-Тип: `book`; статус: `bibliographic-search`; область: `geometry`. Связей с концепциями: **137**; локализованных отрывков: **0**.
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `geometry`. Связей с концепциями: **137**; локализованных отрывков: **0**.
+
+издатель: Thames and Hudson.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-einstein-1905"></a>
 ### EXP-EINSTEIN-1905 — Zur Elektrodynamik bewegter Körper
@@ -646,22 +736,30 @@ DOI: 10.1002/andp.19053221004.
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19053221004>); флаг полного текста: нет.
 
 <a id="ref-exp-eliade-forge"></a>
-### EXP-ELIADE-FORGE — The Forge and the Crucible
+### EXP-ELIADE-FORGE — The Forge and the Crucible: The Origins and Structure of Alchemy
 
-Mircea Eliade (1956). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Mircea%20Eliade%20The%20Forge%20and%20the%20Crucible>).
+Mircea Eliade (1979). [Источник / библиографическая запись](<https://press.uchicago.edu/ucp/books/book/chicago/F/bo3643675.html>).
 
-Тип: `historical-secondary`; статус: `bibliographic-search`; область: `alchemy`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `alchemy`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+
+издатель: University of Chicago Press; редакция: Second edition.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-frazer"></a>
-### EXP-FRAZER — The Golden Bough
+### EXP-FRAZER — The Golden Bough: A Study in Comparative Religion
 
-James George Frazer (1890). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=James%20George%20Frazer%20The%20Golden%20Bough>).
+James George Frazer (1890). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA35567128>).
 
-Тип: `historical-secondary`; статус: `bibliographic-search`; область: `comparative religion`. Связей с концепциями: **54**; локализованных отрывков: **0**.
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `comparative religion`. Связей с концепциями: **54**; локализованных отрывков: **0**.
+
+издатель: Macmillan; том: 1–2.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-gabor"></a>
 ### EXP-GABOR — A New Microscopic Principle
@@ -679,38 +777,54 @@ Dennis Gabor (1948). [Источник / библиографическая за
 <a id="ref-exp-griffiths"></a>
 ### EXP-GRIFFITHS — Introduction to Electrodynamics
 
-David J. Griffiths (2013). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=David%20J.%20Griffiths%20Introduction%20to%20Electrodynamics>).
+David J. Griffiths (2013). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BB11401820>).
 
-Тип: `textbook`; статус: `bibliographic-search`; область: `electromagnetism`. Связей с концепциями: **116**; локализованных отрывков: **0**.
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **116**; локализованных отрывков: **0**.
+
+издатель: Pearson; редакция: 4th edition, international edition.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-grof"></a>
-### EXP-GROF — Beyond the Brain
+### EXP-GROF — Beyond the Brain: Birth, Death, and Transcendence in Psychotherapy
 
-Stanislav Grof (1985). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Stanislav%20Grof%20Beyond%20the%20Brain>).
+Stanislav Grof (1985). [Источник / библиографическая запись](<https://lccn.loc.gov/85014882>).
 
-Тип: `historical-secondary`; статус: `bibliographic-search`; область: `transpersonal psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `transpersonal psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: State University of New York Press.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-kittel"></a>
 ### EXP-KITTEL — Introduction to Solid State Physics
 
-Charles Kittel (1953). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Charles%20Kittel%20Introduction%20to%20Solid%20State%20Physics>).
+Charles Kittel (1953). [Источник / библиографическая запись](<https://katalog.bibliothek.kit.edu/bib/778257>).
 
-Тип: `textbook`; статус: `bibliographic-search`; область: `crystallography`. Связей с концепциями: **87**; локализованных отрывков: **0**.
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **87**; локализованных отрывков: **0**.
+
+издатель: Wiley.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-lawlor"></a>
 ### EXP-LAWLOR — Sacred Geometry: Philosophy and Practice
 
-Robert Lawlor (1982). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Robert%20Lawlor%20Sacred%20Geometry%3A%20Philosophy%20and%20Practice>).
+Robert Lawlor (1982). [Источник / библиографическая запись](<https://lib.huflit.edu.vn/en/tai-lieu/21155>).
 
-Тип: `historical-secondary`; статус: `bibliographic-search`; область: `symbolism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `symbolism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: Thames and Hudson.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-lorenz"></a>
 ### EXP-LORENZ — Deterministic Nonperiodic Flow
@@ -739,40 +853,56 @@ DOI: 10.1023/A:1026654312961.
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://link.springer.com/article/10.1023/A:1026654312961>); флаг полного текста: нет.
 
 <a id="ref-exp-melchizedek"></a>
-### EXP-MELCHIZEDEK — The Ancient Secret of the Flower of Life
+### EXP-MELCHIZEDEK — The Ancient Secret of the Flower of Life, Volume One
 
-Drunvalo Melchizedek (1999). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Drunvalo%20Melchizedek%20The%20Ancient%20Secret%20of%20the%20Flower%20of%20Life>).
+Drunvalo Melchizedek (1999). [Источник / библиографическая запись](<https://www.lighttechnology.com/store/books/ancient-secret-flower-life-volume-one>).
 
-Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `modern esotericism`. Связей с концепциями: **100**; локализованных отрывков: **0**.
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `modern esotericism`. Связей с концепциями: **100**; локализованных отрывков: **0**.
+
+издатель: Light Technology Publishing; том: 1.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-penrose-road"></a>
-### EXP-PENROSE-ROAD — The Road to Reality
+### EXP-PENROSE-ROAD — The Road to Reality: A Complete Guide to the Laws of the Universe
 
-Roger Penrose (2004). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Roger%20Penrose%20The%20Road%20to%20Reality>).
+Roger Penrose (2004). [Источник / библиографическая запись](<https://ndlsearch.ndl.go.jp/books/R100000002-I000007674737>).
 
-Тип: `book`; статус: `bibliographic-search`; область: `mathematical physics`. Связей с концепциями: **73**; локализованных отрывков: **0**.
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `mathematical physics`. Связей с концепциями: **73**; локализованных отрывков: **0**.
+
+издатель: Jonathan Cape.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-popper"></a>
 ### EXP-POPPER — The Logic of Scientific Discovery
 
-Karl Popper (1959). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Karl%20Popper%20The%20Logic%20of%20Scientific%20Discovery>).
+Karl R. Popper (1959). [Источник / библиографическая запись](<https://www.finna.fi/Record/helka.994275753506253>).
 
-Тип: `book`; статус: `bibliographic-search`; область: `philosophy of science`. Связей с концепциями: **103**; локализованных отрывков: **0**.
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `philosophy of science`. Связей с концепциями: **103**; локализованных отрывков: **0**.
+
+издатель: Hutchinson.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-prigogine"></a>
-### EXP-PRIGOGINE — Order Out of Chaos
+### EXP-PRIGOGINE — Order Out of Chaos: Man's New Dialogue with Nature
 
-Ilya Prigogine and Isabelle Stengers (1984). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Ilya%20Prigogine%20and%20Isabelle%20Stengers%20Order%20Out%20of%20Chaos>).
+Ilya Prigogine; Isabelle Stengers (1984). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA07522507>).
 
-Тип: `book`; статус: `bibliographic-search`; область: `dynamics`. Связей с концепциями: **57**; локализованных отрывков: **0**.
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `dynamics`. Связей с концепциями: **57**; локализованных отрывков: **0**.
+
+издатель: Bantam Books.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-rosa"></a>
 ### EXP-ROSA — A Close Look at Therapeutic Touch
@@ -788,13 +918,17 @@ DOI: 10.1001/jama.279.13.1005.
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/9533499/>); флаг полного текста: нет.
 
 <a id="ref-exp-sagan"></a>
-### EXP-SAGAN — The Demon-Haunted World
+### EXP-SAGAN — The Demon-Haunted World: Science as a Candle in the Dark
 
-Carl Sagan (1995). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Carl%20Sagan%20The%20Demon-Haunted%20World>).
+Carl Sagan (1995). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA2765956X?l=en>).
 
-Тип: `book`; статус: `bibliographic-search`; область: `critical thinking`. Связей с концепциями: **84**; локализованных отрывков: **0**.
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `critical thinking`. Связей с концепциями: **84**; локализованных отрывков: **0**.
+
+издатель: Random House; редакция: 1st edition.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-exp-weyl"></a>
 ### EXP-WEYL — Symmetry
@@ -810,13 +944,17 @@ Hermann Weyl (1952). [Источник / библиографическая за
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://obnb.uk/p7652121-symmetry>); флаг полного текста: нет.
 
 <a id="ref-hist-eliade"></a>
-### HIST-ELIADE — The Sacred and the Profane
+### HIST-ELIADE — The Sacred and the Profane: The Nature of Religion
 
-Mircea Eliade (1957). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Mircea+Eliade+The+Sacred+and+the+Profane>).
+Mircea Eliade (1959). [Источник / библиографическая запись](<https://www.si.edu/object/sacred-and-profane-nature-religion-translated-french-willard-r-trask%3Asiris_sil_824507>).
 
-Тип: `religious-studies`; статус: `bibliographic-search`; область: `religious-studies`. Связей с концепциями: **76**; локализованных отрывков: **0**.
+Тип: `religious-studies`; статус: `editor-reviewed-metadata`; область: `religious-studies`. Связей с концепциями: **76**; локализованных отрывков: **0**.
+
+издатель: Harcourt, Brace; редакция: First American edition.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-hist-faivre"></a>
 ### HIST-FAIVRE — Access to Western Esotericism
@@ -1070,13 +1208,17 @@ Steven Vajda (1989). [Источник / библиографическая за
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.finna.fi/Record/abo.9913751347705972>); флаг полного текста: нет.
 
 <a id="ref-phys-einstein"></a>
-### PHYS-EINSTEIN — Relativity: The Special and General Theory
+### PHYS-EINSTEIN — Relativity: The Special &amp; the General Theory, a Popular Exposition
 
-Albert Einstein (1916). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Einstein+Relativity+Special+General+Theory>).
+Albert Einstein (1920). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000479949/HoldingsILS>).
 
-Тип: `physics-classic`; статус: `bibliographic-search`; область: `relativity`. Связей с концепциями: **67**; локализованных отрывков: **0**.
+Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **67**; локализованных отрывков: **0**.
+
+издатель: Methuen &amp; Co.; редакция: 2nd edition.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-phys-jackson"></a>
 ### PHYS-JACKSON — Classical Electrodynamics
@@ -1159,11 +1301,15 @@ DOI: 10.1207/S15327965PLI1104\_01.
 <a id="ref-psy-jung-arch"></a>
 ### PSY-JUNG-ARCH — The Archetypes and the Collective Unconscious
 
-C. G. Jung (1959). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Jung+Archetypes+Collective+Unconscious>).
+C. G. Jung (1959). [Источник / библиографическая запись](<https://sheffield.contentdm.oclc.org/digital/api/collection/p15847coll6/id/8581/download>).
 
-Тип: `psychology-classic`; статус: `bibliographic-search`; область: `analytical-psychology`. Связей с концепциями: **70**; локализованных отрывков: **0**.
+Тип: `psychology-classic`; статус: `editor-reviewed-metadata`; область: `analytical-psychology`. Связей с концепциями: **70**; локализованных отрывков: **0**.
+
+издатель: Routledge &amp; Kegan Paul; том: 9, part 1.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-psy-maslow"></a>
 ### PSY-MASLOW — A Theory of Human Motivation
@@ -1188,13 +1334,17 @@ Zoran Minov (2012). [Источник / библиографическая за�
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
 <a id="ref-psy-rogers"></a>
-### PSY-ROGERS — On Becoming a Person
+### PSY-ROGERS — On Becoming a Person: A Therapist's View of Psychotherapy
 
-Carl R. Rogers (1961). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Carl+Rogers+On+Becoming+a+Person>).
+Carl R. Rogers (1961). [Источник / библиографическая запись](<https://catalog.williamjames.edu/bib/611>).
 
-Тип: `psychology-classic`; статус: `bibliographic-search`; область: `humanistic-psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+Тип: `psychology-classic`; статус: `editor-reviewed-metadata`; область: `humanistic-psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: Houghton Mifflin.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
 <a id="ref-rev-adler-barabe-jean-history"></a>
 ### REV-ADLER-BARABE-JEAN-HISTORY — A History of the Study of Phyllotaxis
@@ -7837,10 +7987,10 @@ W3C (n.d.). [Источник / библиографическая запись]
 
 | Канонический файл | SHA-256 |
 | --- | --- |
-| `data/bibliography_identity_decisions.json` | `9f0db2b855dc6eaaee2363c023955c7c8ae0f90643d24e54653f999bb41d03d3` |
+| `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
-| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
-| `data/references.json` | `e6984cf81a802124005198baea4c0e43af31e7b7d1c1217f3e78b204566c3e85` |
+| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
+| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

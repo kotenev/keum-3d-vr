@@ -9,23 +9,25 @@
 | Концепции | 581 |
 | Библиографические записи | 605 |
 | Тематические связи «концепция — запись» | 7319 |
-| Записи с editor-reviewed-metadata | 548 |
-| Локализованные отрывки, прошедшие структурную проверку | 6 |
-| Пары «концепция — запись» с локализованным отрывком | 6 |
+| Записи с editor-reviewed-metadata | 585 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
+| Различные проверенные PDF-страницы | 34 |
+| Различные проверенные HTML-разделы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 75 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 603 |
+| Предварительные группы произведений | 602 |
 
 | Дополнительный показатель | Значение |
 | --- | ---: |
 | Концепции без ссылок | 0 |
 | Записи без связей с концепциями | 2 |
-| Концепции с найденными отрывками | 5 |
-| Записи с найденными отрывками | 6 |
-| Тематические пары, ещё не имеющие отрывка | 7313 |
+| Концепции с найденными отрывками | 74 |
+| Записи с найденными отрывками | 7 |
+| Тематические пары, ещё не имеющие отрывка | 7244 |
 | Отрывки: проверка человеком | 0 |
-| Отрывки: проверка с участием ИИ | 6 |
+| Отрывки: проверка с участием ИИ | 75 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
-| Предварительные группы изданий/публикаций | 605 |
+| Предварительные группы изданий/публикаций | 604 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
 
 ## Как различать уровни проверки
@@ -42,22 +44,22 @@
 
 | Категория | Концепций | Связей | Разных записей | Метаданные проверены | Пар с отрывком | Научных флагов |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Алхимия и символические соответствия | 20 | 379 | 86 | 73 | 1 | 0 |
-| ДНК и коды | 8 | 100 | 27 | 19 | 0 | 0 |
-| Дыхание и циклы | 18 | 167 | 27 | 19 | 1 | 0 |
-| Коды и Christos | 9 | 102 | 24 | 15 | 0 | 0 |
-| Космология | 73 | 1632 | 125 | 110 | 0 | 0 |
-| Кристаллическое тело | 87 | 886 | 32 | 22 | 0 | 0 |
-| Матрицы излучения | 41 | 373 | 47 | 39 | 0 | 0 |
-| Меркаба и поля | 50 | 655 | 30 | 20 | 0 | 0 |
-| Пламена и Eukatharista | 25 | 207 | 23 | 16 | 0 | 0 |
-| Планетарные модели | 33 | 438 | 121 | 109 | 0 | 0 |
-| Проекции и голография | 32 | 330 | 60 | 51 | 0 | 0 |
-| Психологические модели | 11 | 143 | 29 | 23 | 0 | 0 |
-| Сакральная геометрия | 50 | 740 | 118 | 100 | 3 | 0 |
-| Спирали и вихри | 39 | 346 | 54 | 46 | 0 | 0 |
-| Тела Hova | 13 | 115 | 19 | 11 | 0 | 0 |
-| Энергетическая анатомия | 72 | 706 | 49 | 32 | 1 | 0 |
+| Алхимия и символические соответствия | 20 | 379 | 86 | 82 | 1 | 0 |
+| ДНК и коды | 8 | 100 | 27 | 23 | 0 | 0 |
+| Дыхание и циклы | 18 | 167 | 27 | 25 | 4 | 0 |
+| Коды и Christos | 9 | 102 | 24 | 22 | 0 | 0 |
+| Космология | 73 | 1632 | 125 | 121 | 6 | 0 |
+| Кристаллическое тело | 87 | 886 | 32 | 26 | 0 | 0 |
+| Матрицы излучения | 41 | 373 | 47 | 43 | 11 | 0 |
+| Меркаба и поля | 50 | 655 | 30 | 26 | 0 | 0 |
+| Пламена и Eukatharista | 25 | 207 | 23 | 22 | 0 | 0 |
+| Планетарные модели | 33 | 438 | 121 | 116 | 5 | 0 |
+| Проекции и голография | 32 | 330 | 60 | 53 | 11 | 0 |
+| Психологические модели | 11 | 143 | 29 | 28 | 0 | 0 |
+| Сакральная геометрия | 50 | 740 | 118 | 108 | 13 | 0 |
+| Спирали и вихри | 39 | 346 | 54 | 51 | 10 | 0 |
+| Тела Hova | 13 | 115 | 19 | 16 | 0 | 0 |
+| Энергетическая анатомия | 72 | 706 | 49 | 42 | 14 | 0 |
 
 Одна запись может относиться к нескольким категориям; числа разных записей по строкам не суммируются в общий размер библиографии.
 
@@ -66,13 +68,10 @@
 | Статус verification | Записей |
 | --- | ---: |
 | `author-hosted-full-text` | 1 |
-| `bibliographic-pointer` | 1 |
-| `bibliographic-search` | 35 |
-| `editor-reviewed-metadata` | 548 |
-| `institution-homepage` | 1 |
+| `bibliographic-search` | 1 |
+| `editor-reviewed-metadata` | 585 |
 | `text-collection` | 1 |
 | `user-image-visible; attribution unverified` | 2 |
-| `user-supplied-scanned-pages` | 1 |
 | `user-supplied-text-not-independent-source` | 1 |
 | `verified-article` | 1 |
 | `verified-chapter` | 1 |
@@ -85,54 +84,87 @@
 
 ## Очередь уточнения библиографических реквизитов
 
-**37 записей** имеют статус поискового, библиографического или институционального указателя. Для них требуется установить конкретное издание, перевод, документ или версию и подтвердить реквизиты. Это не число ошибок API, ложных источников или неустановленных произведений; само отсутствие DOI не является ошибкой.
+**1 записей** имеют статус поискового, библиографического или институционального указателя. Для них требуется установить конкретное издание, перевод, документ или версию и подтвердить реквизиты. Это не число ошибок API, ложных источников или неустановленных произведений; само отсутствие DOI не является ошибкой.
 
 Счётчик включает `bibliographic-search`, `bibliographic-pointer`, `doi-pointer` и `institution-homepage`. Ранее `bibliographic-pointer` пропускался; теперь Sefer HaBahir явно включён в очередь. Проверка метаданных и поиск подтверждающего отрывка остаются разными задачами.
 
 | Запись | Название | Текущий статус |
 | --- | --- | --- |
-| [ASTRO-IAU] | Astronomical coordinate and reference systems (overview) | `institution-homepage` |
-| [ASTRO-PTOLEMY] | Almagest | `bibliographic-search` |
-| [ASTRO-SOFA] | Standards of Fundamental Astronomy | `bibliographic-search` |
-| [ESOT-AGRIPPA] | Three Books of Occult Philosophy | `bibliographic-search` |
-| [ESOT-BABB-PLC] | The Principles of Light and Color | `bibliographic-search` |
-| [ESOT-BAHIR] | Sefer HaBahir | `bibliographic-pointer` |
-| [ESOT-BLAVATSKY] | The Secret Doctrine | `bibliographic-search` |
-| [ESOT-CAMPBELL] | The Hero with a Thousand Faces | `bibliographic-search` |
-| [ESOT-DEANE-I] | Voyagers, Volume I: The Sleeping Abductees | `bibliographic-search` |
-| [ESOT-DEANE-II] | Voyagers, Volume II: The Secrets of Amenti | `bibliographic-search` |
-| [ESOT-FORTUNE] | The Mystical Qabalah | `bibliographic-search` |
-| [ESOT-HERMETIC-SEARCH] | Corpus Hermeticum (edition search) | `bibliographic-search` |
-| [ESOT-HERMETICA] | Corpus Hermeticum | `bibliographic-search` |
-| [ESOT-JUNG] | Psychology and Alchemy | `bibliographic-search` |
 | [ESOT-KATHARA] | Kathara Bio-Spiritual Healing System (materials) | `bibliographic-search` |
-| [ESOT-LEADBEATER] | The Chakras | `bibliographic-search` |
-| [ESOT-REGARDIE] | The Golden Dawn | `bibliographic-search` |
-| [ESOT-RUSSELL-LIGHT] | The Secret of Light | `bibliographic-search` |
-| [ESOT-STEINER] | Occult Science: An Outline | `bibliographic-search` |
-| [EXP-ALBERTS] | Molecular Biology of the Cell | `bibliographic-search` |
-| [EXP-AVALON] | The Serpent Power | `bibliographic-search` |
-| [EXP-CRITCHLOW] | Order in Space | `bibliographic-search` |
-| [EXP-ELIADE-FORGE] | The Forge and the Crucible | `bibliographic-search` |
-| [EXP-FRAZER] | The Golden Bough | `bibliographic-search` |
-| [EXP-GRIFFITHS] | Introduction to Electrodynamics | `bibliographic-search` |
-| [EXP-GROF] | Beyond the Brain | `bibliographic-search` |
-| [EXP-KITTEL] | Introduction to Solid State Physics | `bibliographic-search` |
-| [EXP-LAWLOR] | Sacred Geometry: Philosophy and Practice | `bibliographic-search` |
-| [EXP-MELCHIZEDEK] | The Ancient Secret of the Flower of Life | `bibliographic-search` |
-| [EXP-PENROSE-ROAD] | The Road to Reality | `bibliographic-search` |
-| [EXP-POPPER] | The Logic of Scientific Discovery | `bibliographic-search` |
-| [EXP-PRIGOGINE] | Order Out of Chaos | `bibliographic-search` |
-| [EXP-SAGAN] | The Demon-Haunted World | `bibliographic-search` |
-| [HIST-ELIADE] | The Sacred and the Profane | `bibliographic-search` |
-| [PHYS-EINSTEIN] | Relativity: The Special and General Theory | `bibliographic-search` |
-| [PSY-JUNG-ARCH] | The Archetypes and the Collective Unconscious | `bibliographic-search` |
-| [PSY-ROGERS] | On Becoming a Person | `bibliographic-search` |
 
 ## Локализованные отрывки
 
 | Запись проверки | Концепция | Источник | Наблюдаемый локатор | Метод | Характер связи |
 | --- | ---: | --- | --- | --- | --- |
+| <a id="passage-page-babbitt-1896-501"></a>PAGE-BABBITT-1896-501 | [501](references-by-concept.md#concept-501) | [BABB-PLC] | [печатная с. 6; PDF 30/600; Unity, paragraphs 4–6; figures 21–22](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-502"></a>PAGE-BABBITT-1896-502 | [502](references-by-concept.md#concept-502) | [BABB-PLC] | [печатная с. 6; PDF 30/600; Unity, paragraphs 4–6; figures 21–22](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-503"></a>PAGE-BABBITT-1896-503 | [503](references-by-concept.md#concept-503) | [BABB-PLC] | [печатная с. 6; PDF 30/600; Unity, paragraphs 4–6; figures 21–22](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-504"></a>PAGE-BABBITT-1896-504 | [504](references-by-concept.md#concept-504) | [BABB-PLC] | [печатная с. 102; PDF 126/600; Etherio-atomic philosophy; figure 135](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-505"></a>PAGE-BABBITT-1896-505 | [505](references-by-concept.md#concept-505) | [BABB-PLC] | [печатная с. 102; PDF 126/600; Etherio-atomic philosophy; figure 135](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-506"></a>PAGE-BABBITT-1896-506 | [506](references-by-concept.md#concept-506) | [BABB-PLC] | [печатная с. 102; PDF 126/600; Etherio-atomic philosophy; figure 135](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-507"></a>PAGE-BABBITT-1896-507 | [507](references-by-concept.md#concept-507) | [BABB-PLC] | [печатная с. unnumbered Plate II; PDF 15/600; Plate II: chromatic gradation and chromatic contrast](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-508"></a>PAGE-BABBITT-1896-508 | [508](references-by-concept.md#concept-508) | [BABB-PLC] | [печатная с. unnumbered Plate II; PDF 15/600; Plate II: chromatic gradation and chromatic contrast](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-509"></a>PAGE-BABBITT-1896-509 | [509](references-by-concept.md#concept-509) | [BABB-PLC] | [печатная с. unnumbered Plate II; PDF 15/600; Plate II: chromatic gradation and chromatic contrast](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-510"></a>PAGE-BABBITT-1896-510 | [510](references-by-concept.md#concept-510) | [BABB-PLC] | [печатная с. 536; PDF 564/600; Vision, paragraphs 3–5; figures 198–199](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-511"></a>PAGE-BABBITT-1896-511 | [511](references-by-concept.md#concept-511) | [BABB-PLC] | [печатная с. 536; PDF 564/600; Vision, paragraphs 3–5; figures 198–199](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-512"></a>PAGE-BABBITT-1896-512 | [512](references-by-concept.md#concept-512) | [BABB-PLC] | [печатная с. 536; PDF 564/600; Vision, paragraphs 3–5; figures 198–199](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-513"></a>PAGE-BABBITT-1896-513 | [513](references-by-concept.md#concept-513) | [BABB-PLC] | [печатная с. unnumbered Plate III; PDF 459/600; Plate III: terrestrial dynamics and magnet diagram](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-514"></a>PAGE-BABBITT-1896-514 | [514](references-by-concept.md#concept-514) | [BABB-PLC] | [печатная с. unnumbered Plate III; PDF 459/600; Plate III: terrestrial dynamics and magnet diagram](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-515"></a>PAGE-BABBITT-1896-515 | [515](references-by-concept.md#concept-515) | [BABB-PLC] | [печатная с. 8; PDF 32/600; Unity, paragraphs 10–12; figure 29](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-516"></a>PAGE-BABBITT-1896-516 | [516](references-by-concept.md#concept-516) | [BABB-PLC] | [печатная с. 8; PDF 32/600; Unity, paragraphs 10–12; figure 29](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-517"></a>PAGE-BABBITT-1896-517 | [517](references-by-concept.md#concept-517) | [BABB-PLC] | [печатная с. 8; PDF 32/600; Unity, paragraphs 10–12; figure 29](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-518"></a>PAGE-BABBITT-1896-518 | [518](references-by-concept.md#concept-518) | [BABB-PLC] | [печатная с. unnumbered title page; PDF 17/600; Title, subtitle and edition statement](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-519"></a>PAGE-BABBITT-1896-519 | [519](references-by-concept.md#concept-519) | [BABB-PLC] | [печатная с. unnumbered title page; PDF 17/600; Title, subtitle and edition statement](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-520"></a>PAGE-BABBITT-1896-520 | [520](references-by-concept.md#concept-520) | [BABB-PLC] | [печатная с. 410; PDF 434/600; Chromo-philosophy; figure 181 and paragraph below](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-521"></a>PAGE-BABBITT-1896-521 | [521](references-by-concept.md#concept-521) | [BABB-PLC] | [печатная с. 410; PDF 434/600; Chromo-philosophy; figure 181 and paragraph below](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-522"></a>PAGE-BABBITT-1896-522 | [522](references-by-concept.md#concept-522) | [BABB-PLC] | [печатная с. unnumbered Plate I; PDF 13/600; Plate I: solar spectrum, grays and therapeutics](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-523"></a>PAGE-BABBITT-1896-523 | [523](references-by-concept.md#concept-523) | [BABB-PLC] | [печатная с. unnumbered Plate I; PDF 13/600; Plate I: solar spectrum, grays and therapeutics](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-524"></a>PAGE-BABBITT-1896-524 | [524](references-by-concept.md#concept-524) | [BABB-PLC] | [печатная с. unnumbered Plate I; PDF 13/600; Plate I: solar spectrum, grays and therapeutics](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-525"></a>PAGE-BABBITT-1896-525 | [525](references-by-concept.md#concept-525) | [BABB-PLC] | [печатная с. 479; PDF 507/600; Colors and forces of the brain; figure 185](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-526"></a>PAGE-BABBITT-1896-526 | [526](references-by-concept.md#concept-526) | [BABB-PLC] | [печатная с. 479; PDF 507/600; Colors and forces of the brain; figure 185](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-527"></a>PAGE-BABBITT-1896-527 | [527](references-by-concept.md#concept-527) | [BABB-PLC] | [печатная с. 497; PDF 525/600; Interior machinery of life; magnetic-plate narrative and figure 195](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-528"></a>PAGE-BABBITT-1896-528 | [528](references-by-concept.md#concept-528) | [BABB-PLC] | [печатная с. 497; PDF 525/600; Interior machinery of life; magnetic-plate narrative and figure 195](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-529"></a>PAGE-BABBITT-1896-529 | [529](references-by-concept.md#concept-529) | [BABB-PLC] | [печатная с. 504; PDF 532/600; Chromo-mentalism; quoted discussion and figure 196](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-530"></a>PAGE-BABBITT-1896-530 | [530](references-by-concept.md#concept-530) | [BABB-PLC] | [печатная с. 504; PDF 532/600; Chromo-mentalism; quoted discussion and figure 196](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-531"></a>PAGE-BABBITT-1896-531 | [531](references-by-concept.md#concept-531) | [BABB-PLC] | [печатная с. 8; PDF 32/600; Unity, paragraphs 10–12; figure 29](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-532"></a>PAGE-BABBITT-1896-532 | [532](references-by-concept.md#concept-532) | [BABB-PLC] | [печатная с. 534; PDF 562/600; Chapter XI Vision, paragraphs 1–2; figure 197](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-533"></a>PAGE-BABBITT-1896-533 | [533](references-by-concept.md#concept-533) | [BABB-PLC] | [печатная с. 534; PDF 562/600; Chapter XI Vision, paragraphs 1–2; figure 197](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-534"></a>PAGE-BABBITT-1896-534 | [534](references-by-concept.md#concept-534) | [BABB-PLC] | [печатная с. 4; PDF 28/600; Unity; figures 6–14 and paragraph 2](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-535"></a>PAGE-BABBITT-1896-535 | [535](references-by-concept.md#concept-535) | [BABB-PLC] | [печатная с. 4; PDF 28/600; Unity; figures 6–14 and paragraph 2](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-536"></a>PAGE-BABBITT-1896-536 | [536](references-by-concept.md#concept-536) | [BABB-PLC] | [печатная с. 4; PDF 28/600; Unity; figures 6–14 and paragraph 2](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-537"></a>PAGE-BABBITT-1896-537 | [537](references-by-concept.md#concept-537) | [BABB-PLC] | [печатная с. 543; PDF 571/600; Perception of colors; figure 202 and preceding argument](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-538"></a>PAGE-BABBITT-1896-538 | [538](references-by-concept.md#concept-538) | [BABB-PLC] | [печатная с. 543; PDF 571/600; Perception of colors; figure 202 and preceding argument](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-539"></a>PAGE-BABBITT-1896-539 | [539](references-by-concept.md#concept-539) | [BABB-PLC] | [печатная с. 495; PDF 523/600; Interior machinery of life; figure 192](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-540"></a>PAGE-BABBITT-1896-540 | [540](references-by-concept.md#concept-540) | [BABB-PLC] | [печатная с. 495; PDF 523/600; Interior machinery of life; figure 192](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-541"></a>PAGE-BABBITT-1896-541 | [541](references-by-concept.md#concept-541) | [BABB-PLC] | [печатная с. 407; PDF 431/600; Polarized light; figure 179 and optical-path description](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-542"></a>PAGE-BABBITT-1896-542 | [542](references-by-concept.md#concept-542) | [BABB-PLC] | [печатная с. 407; PDF 431/600; Polarized light; figure 179 and optical-path description](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-543"></a>PAGE-BABBITT-1896-543 | [543](references-by-concept.md#concept-543) | [BABB-PLC] | [печатная с. 220; PDF 244/600; Chromo-chemistry IV The Spectrum; figure 167](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-544"></a>PAGE-BABBITT-1896-544 | [544](references-by-concept.md#concept-544) | [BABB-PLC] | [печатная с. 220; PDF 244/600; Chromo-chemistry IV The Spectrum; figure 167](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-545"></a>PAGE-BABBITT-1896-545 | [545](references-by-concept.md#concept-545) | [BABB-PLC] | [печатная с. 406; PDF 430/600; Chromo-philosophy, Double Refraction; figures 177–178](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-546"></a>PAGE-BABBITT-1896-546 | [546](references-by-concept.md#concept-546) | [BABB-PLC] | [печатная с. 406; PDF 430/600; Chromo-philosophy, Double Refraction; figures 177–178](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-547"></a>PAGE-BABBITT-1896-547 | [547](references-by-concept.md#concept-547) | [BABB-PLC] | [печатная с. unnumbered Plate IV; PDF 503/600; Plate IV: psychic lights and cerebral-color caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-548"></a>PAGE-BABBITT-1896-548 | [548](references-by-concept.md#concept-548) | [BABB-PLC] | [печатная с. unnumbered Plate IV; PDF 503/600; Plate IV: psychic lights and cerebral-color caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-549"></a>PAGE-BABBITT-1896-549 | [549](references-by-concept.md#concept-549) | [BABB-PLC] | [печатная с. 189; PDF 213/600; Faculae and spots on the sun; figure 157](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-550"></a>PAGE-BABBITT-1896-550 | [550](references-by-concept.md#concept-550) | [BABB-PLC] | [печатная с. 189; PDF 213/600; Faculae and spots on the sun; figure 157](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-551"></a>PAGE-BABBITT-1896-551 | [551](references-by-concept.md#concept-551) | [BABB-PLC] | [печатная с. 186; PDF 210/600; Sources of light; figure 156 and text on prominences](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-552"></a>PAGE-BABBITT-1896-552 | [552](references-by-concept.md#concept-552) | [BABB-PLC] | [печатная с. 186; PDF 210/600; Sources of light; figure 156 and text on prominences](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-553"></a>PAGE-BABBITT-1896-553 | [553](references-by-concept.md#concept-553) | [BABB-PLC] | [печатная с. 156; PDF 180/600; Etherio-atomic philosophy; heat table and Dulong–Petit paragraph](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-554"></a>PAGE-BABBITT-1896-554 | [554](references-by-concept.md#concept-554) | [BABB-PLC] | [печатная с. 156; PDF 180/600; Etherio-atomic philosophy; heat table and Dulong–Petit paragraph](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-555"></a>PAGE-BABBITT-1896-555 | [555](references-by-concept.md#concept-555) | [BABB-PLC] | [печатная с. 133; PDF 157/600; Diamagnetism; figures 142–144](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-556"></a>PAGE-BABBITT-1896-556 | [556](references-by-concept.md#concept-556) | [BABB-PLC] | [печатная с. 133; PDF 157/600; Diamagnetism; figures 142–144](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-557"></a>PAGE-BABBITT-1896-557 | [557](references-by-concept.md#concept-557) | [BABB-PLC] | [печатная с. 19; PDF 43/600; Gradation or progression; figures 53–56](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-558"></a>PAGE-BABBITT-1896-558 | [558](references-by-concept.md#concept-558) | [BABB-PLC] | [печатная с. 19; PDF 43/600; Gradation or progression; figures 53–56](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-559"></a>PAGE-BABBITT-1896-559 | [559](references-by-concept.md#concept-559) | [BABB-PLC] | [печатная с. 19; PDF 43/600; Gradation or progression; figures 53–56](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-560"></a>PAGE-BABBITT-1896-560 | [560](references-by-concept.md#concept-560) | [BABB-PLC] | [печатная с. 7; PDF 31/600; Unity, paragraphs 6–8; figures 23–28](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-561"></a>PAGE-BABBITT-1896-561 | [561](references-by-concept.md#concept-561) | [BABB-PLC] | [печатная с. 7; PDF 31/600; Unity, paragraphs 6–8; figures 23–28](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-562"></a>PAGE-BABBITT-1896-562 | [562](references-by-concept.md#concept-562) | [BABB-PLC] | [печатная с. 3; PDF 27/600; III Unity; opening proposition and figures 1–5](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-563"></a>PAGE-BABBITT-1896-563 | [563](references-by-concept.md#concept-563) | [BABB-PLC] | [печатная с. 3; PDF 27/600; III Unity; opening proposition and figures 1–5](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-564"></a>PAGE-BABBITT-1896-564 | [564](references-by-concept.md#concept-564) | [BABB-PLC] | [печатная с. 18; PDF 42/600; Gradation of direction; figures 48–52](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-565"></a>PAGE-BABBITT-1896-565 | [565](references-by-concept.md#concept-565) | [BABB-PLC] | [печатная с. 18; PDF 42/600; Gradation of direction; figures 48–52](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-566"></a>PAGE-BABBITT-1896-566 | [566](references-by-concept.md#concept-566) | [BABB-PLC] | [печатная с. 18; PDF 42/600; Gradation of direction; figures 48–52](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-567"></a>PAGE-BABBITT-1896-567 | [567](references-by-concept.md#concept-567) | [BABB-PLC] | [печатная с. 185; PDF 209/600; XI The Solar Atmosphere; figures 154–155](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-568"></a>PAGE-BABBITT-1896-568 | [568](references-by-concept.md#concept-568) | [BABB-PLC] | [печатная с. 179; PDF 203/600; Segment of the sun; figure 153 and long caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-babbitt-1896-569"></a>PAGE-BABBITT-1896-569 | [569](references-by-concept.md#concept-569) | [BABB-PLC] | [печатная с. 179; PDF 203/600; Segment of the sun; figure 153 and long caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-jonsson-2006-1633"></a>PAGE-JONSSON-2006-1633 | [577](references-by-concept.md#concept-577) | [REV-JONSSON-AUXIN] | [печатная с. 1633; PDF 1/6; Opening paragraph of the main text](<https://computableplant.ics.uci.edu/PNAS.103.5.1533(2006)/fullpaper.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-page-kuramoto-2005-139"></a>PAGE-KURAMOTO-2005-139 | [74](references-by-concept.md#concept-74) | [MATH-KURAMOTO] | [печатная с. 139; PDF 3/49; II. The Kuramoto Model, equation (1)](<https://diposit.ub.edu/server/api/core/bitstreams/62e31955-cfc1-4a30-b136-75e1f9791864/content>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 | <a id="passage-page-smith-2006-1304"></a>PAGE-SMITH-2006-1304 | [577](references-by-concept.md#concept-577) | [REV-SMITH-PHYLLOTAXIS] | [печатная с. 1304; PDF 4/6; Model of Phyllotactic Patterning](<https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
@@ -141,6 +173,282 @@
 | <a id="passage-section-nist-fibonacci-definition"></a>SECTION-NIST-FIBONACCI-DEFINITION | [570](references-by-concept.md#concept-570) | [MATH-NIST] | [HTML: 24.15(iv) Fibonacci and Lucas Numbers; Definition paragraph before equation 24.15.11](<https://dlmf.nist.gov/24.15#iv>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 
 Нумерация PDF в этой таблице показана с единицы для чтения; в JSON сохраняется нулевой `pdf_page_index`. HTML-разделы не получают вымышленных номеров страниц.
+
+**PAGE-BABBITT-1896-501:** Babbitt описывает ствол, ветви и листья как вложенные центры единства; ссылка на рисунок 20 находится в тексте этой страницы, сам рисунок 20 здесь не воспроизведён.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-502:** В пункте 5 мозг и спинной столб названы центром нервной системы, сердце — центром сосудистой; на странице помещён рисунок 21 нервной системы.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-503:** Рисунок 22 изображает освещение блока льда солнечным светом и кристаллические формы; текст описывает их как результат солнечного воздействия.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-504:** Рисунок 135 представляет историческую модель атома Babbitt со спиралями и входящими и выходящими потоками эфира.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-505:** На рисунке 135 надписи разделяют спирали и цвета на thermal и electrical; это классификация внутри модели автора.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-506:** На рисунке 135 верхний конец подписан negative end, нижний — positive end; рядом обозначены vortex и torrent.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-507:** Верхняя часть таблицы II содержит круговую цветовую градацию с подписями основных и промежуточных оттенков.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-508:** Нижняя часть таблицы II показывает лепестковую композицию контрастных цветов.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-509:** В лепестковой композиции таблицы II подписаны normal gray и цветные серые смеси; это визуальные подписи, большей частью отсутствующие в OCR.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-510:** Рисунок 198 и пункт 3 обозначают радужку, зрачок, ресничные отростки и края оболочек глаза.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-511:** Рисунок 199 показывает сосудистую оболочку и радужку; сопровождающий текст описывает сосуды и прилежащую сетчатку.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-512:** В пункте 4 Babbitt приписывает сосудам действие vital ethers на сетчатку и ciliary nerves — проведение vital electricity.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-513:** Таблица III представляет круговую схему odic lights and colors в рамках terrestrial dynamics автора.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-514:** Нижняя схема таблицы III изображает невидимые цветные пламена от полюсов подковообразного магнита; пояснение связывает их цвета с ориентацией магнита.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-515:** В пунктах 10–11 Babbitt обсуждает исходящие от центра световые лучи и объединение цветов в белый свет как примеры единства.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-516:** На странице расположен рисунок 29 The Solar Family с концентрическими орбитами вокруг Солнца.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-517:** В пункте 12 гравитация представлена как сила, объединяющая атомы и астрономические тела в одну систему.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-518:** Титул называет The Principles of Light and Color, Edwin D. Babbitt и Second Edition; год 1896 виден на обороте титула, PDF-страница 18.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-519:** Подзаголовок включает chromo chemistry, chromo therapeutics, etherio-atomic philosophy и philosophy of the fine forces как программу книги.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-520:** Рисунок 181 изображает распространение и отражение круговых волн в жидкости.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-521:** Под рисунком Babbitt предлагает объяснять цвет определённым размером спиральных color-channels в своей эфирно-атомной модели.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-522:** Таблица I содержит цветовой солнечный спектр с буквенными линиями Фраунгофера и подписями веществ.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-523:** Таблица I отдельно показывает цветные серые смеси и ахроматические чёрный, серый и белый.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-524:** Раздел therapeutics на таблице I приписывает разным цветам согревающее, возбуждающее или успокаивающее действие на кровь и нервы.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-525:** Рисунок 185 распределяет odic colors по направлениям при вращении северного полюса магнита в магнитном меридиане; текст ссылается на Reichenbach.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-526:** Текст сопоставляет направления магнитной цветовой схемы с лицом, затылком, верхом и низом головы.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-527:** Текст описывает намагничивание пластины и картину железных опилок, после чего сравнивает её с предполагаемыми полюсами мозга; рядом находится рисунок 195 открытого мозга.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-528:** Автор сопоставляет центральный и периферические полюса пластины с полюсами мозга и отсылает к стрелкам рисунка 192.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-529:** На странице отвергается объяснение выступлений Brown как muscle reading и приводятся утверждения о spiritual sense и чтении скрытой информации.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-530:** Рисунок 196 представляет вертикальный разрез мозга в профиль; он расположен рядом с обсуждением chromo-mentalism.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-531:** На с. 8 найден рисунок 29 The Solar Family, соответствующий названию карточки; наличие второго пользовательского файла и различия его варианта по этому PDF не установлены.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-532:** Глава XI начинается разделом General Machinery of the Eye и рисунком 197 общей структуры глаза.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-533:** Пункт 2 описывает роговицу, радужку, отверстие зрачка и прохождение света внутрь глаза.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-534:** Babbitt описывает центры организации листьев, цветков и раковин; на странице находятся рисунки 6–14.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-535:** Рисунок 11 и пункт 2 интерпретируют контур листа через части двух овалов и отличают их от эллипсов.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-536:** Рисунки 8–9 показывают Echinus и морскую звезду; текст обсуждает линии и лучи, сходящиеся к центру.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-537:** Рисунок 202 показывает перевёрнутое изображение внешнего объекта на сетчатке.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-538:** Babbitt объясняет восприятие более тонким внутренним светом, отражением вблизи третьего желудочка и последующим распространением по мозгу.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-539:** Babbitt сообщает о пяти ведущих полюсах мозга по предполагаемым наблюдениям clairvoyants, включая центр и парные области.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-540:** Рисунок 192 изображает внутренние лучевые линии мозга; текст связывает их с гипотезой полюсов и внутренними ethers.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-541:** Рисунок 179 показывает поляризатор и анализатор; Babbitt прямо указывает заимствование из Forces of Nature Guillemin.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-542:** Текст под рисунком 179 различает ordinary и extraordinary rays после прохождения кристаллов и описывает вращение второго кристалла.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-543:** Рисунок 167 изображает спектр с кривыми heat, light и electricity; автор указывает использование Roscoe с собственными добавлениями.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-544:** На странице обсуждаются спектральные открытия веществ и показаны буквенные линии спектра; фактическая точность каждого исторического сообщения здесь не перепроверена.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-545:** Раздел Double Refraction и рисунок 177 показывают двойное изображение через кристалл исландского шпата.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-546:** Рисунок 178 и текст предлагают эфирно-атомное объяснение двойного преломления через линии и спирали атомов.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-547:** Таблица IV показывает профиль головы с предполагаемыми psychic lights and colors.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-548:** Подписи и пояснение таблицы IV распределяют цветовые и психологические силы по областям головы; они относятся к авторской исторической системе.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-549:** На рисунке 157 поверхность Солнца показана с пятнами и неоднородной текстурой.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-550:** Рисунок 157 сопоставляет размеры Солнца и планет; подпись указывает Guillemin как источник изображения.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-551:** Текст описывает протуберанцы и корону во время затмения, рядом помещён рисунок 156.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-552:** Подпись рисунка 156 относит изображение корональных выступов к затмению 1868 года; OCR искажает последнюю цифру, поэтому год прочитан визуально.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-553:** Под таблицей Babbitt формулирует историческое правило Dulong–Petit о связи удельной теплоёмкости и атомного веса.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-554:** Таблица содержит элементы, обозначения, атомные веса, удельные теплоёмкости и произведения двух последних величин; это исторические значения, не современный справочник.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-555:** В тексте и рисунке 142 показано поперечное расположение диамагнитного образца между полюсами; объяснение через два электрических потока принадлежит Babbitt.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-556:** Рисунок 143 показывает линии, образуемые железными опилками у магнита; рисунок 144 отдельно подписан как предполагаемые диамагнитные линии.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-557:** Рисунки 53–54 представляют сложные звуковые вибрации и сочетание двух параллельных колебательных движений.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-558:** Рисунок 55 показывает последовательность колец; текст передаёт историческое субъективное сообщение об ощущениях при электрическом воздействии на глаз.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-559:** Рисунок 56 изображает овоид; сопровождающий текст рассматривает градацию формы, кривизну и центр тяжести.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-560:** Текст описывает сухой песок на вибрирующих пластинах и ссылается на Chladni и Savart; рисунки 24–28 показывают узловые формы.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-561:** В начале страницы снежные кристаллы описаны как обычно шестиугольные или имеющие шесть лучей с углами 60 градусов.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-562:** Раздел III начинает философский Law of Unity и определяет его через целостность, единство, централизацию и организацию.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-563:** Рисунки 1–5 и текст используют треугольник, снежные кристаллы и microzoa как иллюстрации центров единства.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-564:** Рисунок 49 и текст связывают линию красоты с Hogarth и изменением направления кривой.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-565:** Рисунок 50 и текст называют спираль линией грации и приводят примеры вьющихся растений, раковин и волос.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-566:** Пункт 4 определяет градацию направления через кривизну; рисунки 48–52 иллюстрируют параболу, изгибы, волну и папоротник.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-567:** Рисунки 154–155 подписаны как затмение 1858 года и затмение 18 июля 1860 года, с атрибуциями Liais и Feilitzsch.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-568:** Рисунок 153 представляет Солнце, Землю и предполагаемый эфирный путь между ними.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
+
+**PAGE-BABBITT-1896-569:** Подпись рисунка 153 описывает предполагаемые термоэлектрические токи и магнитные полюса Земли в модели автора.
+
+Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
 
 **PAGE-JONSSON-2006-1633:** Авторы различают мутовчатый филлотаксис с одновременным образованием нескольких примордиев и спиральный с последовательным образованием; связь спиралей с числами Фибоначчи описана как частая.
 
@@ -170,14 +478,16 @@
 
 | Показатель | Значение |
 | --- | ---: |
-| Принятые связи тождества | 2 |
+| Принятые связи тождества | 4 |
 | Конфликтующие попытки объединения | 0 |
 | Проблемы DOI/ISBN | 0 |
 | Пары с недостаточными реквизитами | 0 |
 
 | Левая запись | Правая запись | Решение | Основание и происхождение |
 | --- | --- | --- | --- |
+| [BABB-PLC] | [ESOT-BABB-PLC] | `distinct_manifestation` | Explicit edition selection: BABB-PLC now identifies the 1896 second edition (title PDF17 and visually read copyright PDF18); ESOT-BABB-PLC identifies 1878. Do not copy page locators between editions or assert user-image byte identity. [свидетельство 1](<https://archive.org/details/principlesofligh00babb>), [свидетельство 2](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf#page=18>), [свидетельство 3](<https://library.si.edu/digital-library/book/principlesoflig00babb>); 2026-12-03 |
 | [BABB-PLC] | [ESOT-BABB-PLC] | `same_work` | Same named historical work by Edwin D. Babbitt; original 1878 edition corroborated. Supplied scan edition and text identity remain unverified; preserve both records. [свидетельство 1](<https://library.si.edu/digital-library/book/principlesoflig00babb>), [свидетельство 2](<https://openlibrary.org/books/OL25537908M/The_principles_of_light_and_color>); 2026-12-03 |
+| [ESOT-HERMETICA] | [ESOT-HERMETIC-SEARCH] | `same_manifestation` | Both retained historical placeholder IDs now explicitly select Brian P. Copenhaver's 1992 Cambridge paperback, ISBN9780521425438. Identity follows that documented editorial selection, not an inference that the original unspecified placeholders always meant this translation. The 2013 digital edition DOI is kept separate. No rows or concept links are deleted. [свидетельство 1](<https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>); 2026-12-03 |
 | [REV-DOI-da05758d63502fdf] | [PHYS-WEINBERG] | `distinct_work` | Edward Grant’s 2013 historical chapter on medieval cosmology and Steven Weinberg’s 2008 monograph are distinct bibliographic works with different authors, containers and dates. [свидетельство 1](<https://doi.org/10.1017/cho9780511974007.020>), [свидетельство 2](<https://academic.oup.com/book/53040>), [свидетельство 3](<https://api.crossref.org/works/10.1017/cho9780511974007.020>), [свидетельство 4](<https://www.cambridge.org/core/books/abs/cambridge-history-of-science/cosmology/C7A65FE55ED52DC2BC1D69663C467FD1>); 2026-12-03 |
 | [REV-DOI-f5d19da3794f5bbb] | [PHYS-WEINBERG] | `distinct_work` | David Leverington’s 1995 chapter in A History of Astronomy and Steven Weinberg’s 2008 monograph have different authors, publication forms, containers and identifiers. The generic title Cosmology is not work identity. [свидетельство 1](<https://doi.org/10.1007/978-1-4471-2124-4_12>), [свидетельство 2](<https://academic.oup.com/book/53040>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4_12>), [свидетельство 4](<https://link.springer.com/book/10.1007/978-1-4471-2124-4>); 2026-12-03 |
 | [REV-CROWDY-VORTEX-CALCULUS-JOURNAL] | [REV-CROWDY-VORTEX-CALCULUS-CHAPTER] | `distinct_manifestation` | The journal article and proceedings chapter have distinct DOI identifiers, containers and pagination (9–24 versus 25–40). Keep both publication records and edition-specific page locators. [свидетельство 1](<https://link.springer.com/content/pdf/10.1007/s00162-009-0178-6.pdf>), [свидетельство 2](<https://api.crossref.org/works/10.1007/s00162-009-0098-5>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-90-481-8584-9_4>), [свидетельство 4](<https://link.springer.com/article/10.1007/s00162-009-0098-5>), [свидетельство 5](<https://www.ma.imperial.ac.uk/~dgcrowdy/_publications/PubFiles/Crowdy2.pdf>); 2026-12-03 |
@@ -200,10 +510,10 @@
 
 | Канонический файл | SHA-256 |
 | --- | --- |
-| `data/bibliography_identity_decisions.json` | `9f0db2b855dc6eaaee2363c023955c7c8ae0f90643d24e54653f999bb41d03d3` |
+| `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
-| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
-| `data/references.json` | `e6984cf81a802124005198baea4c0e43af31e7b7d1c1217f3e78b204566c3e85` |
+| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
+| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -211,13 +521,13 @@ python concept_engine/render_bibliography_docs.py --check
 ```
 
 
-[ASTRO-IAU]: <https://www.iau.org/>
+[ASTRO-IAU]: <https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf#page=2>
 [ASTRO-KEPLER]: <https://www.digitale-sammlungen.de/en/details/bsb00142910>
 [ASTRO-MEEUS]: <https://openlibrary.org/books/OL24327734M/Astronomical_Algorithms>
 [ASTRO-NOAA]: <https://gml.noaa.gov/grad/solcalc/>
-[ASTRO-PTOLEMY]: <https://search.worldcat.org/search?q=Ptolemy+Almagest>
-[ASTRO-SOFA]: <https://www.iausofa.org/>
-[BABB-PLC]: <https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>
+[ASTRO-PTOLEMY]: <https://press.princeton.edu/books/paperback/9780691002606/ptolemys-almagest>
+[ASTRO-SOFA]: <https://www.iausofa.org/2023-10-11c>
+[BABB-PLC]: <https://archive.org/details/principlesofligh00babb>
 [BIO-DOUADY]: <https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.68.2098>
 [BIO-NCBI]: <https://www.ncbi.nlm.nih.gov/books/NBK538241/>
 [BIO-NHGRI]: <https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>
@@ -225,28 +535,28 @@ python concept_engine/render_bibliography_docs.py --check
 [BIO-PRUSINKIEWICZ]: <https://algorithmicbotany.org/papers/abop/abop.pdf>
 [BIO-WATSON-CRICK]: <https://doi.org/10.1038/171737a0>
 [CV-CANNY]: <https://ieeexplore.ieee.org/abstract/document/4767851/authors>
-[ESOT-AGRIPPA]: <https://search.worldcat.org/search?q=Agrippa+Three+Books+of+Occult+Philosophy>
-[ESOT-BABB-PLC]: <https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>
-[ESOT-BAHIR]: <https://www.sefaria.org/Sefer_HaBahir>
-[ESOT-BLAVATSKY]: <https://search.worldcat.org/search?q=H.P.+Blavatsky+The+Secret+Doctrine>
-[ESOT-CAMPBELL]: <https://search.worldcat.org/search?q=Joseph+Campbell+Hero+with+a+Thousand+Faces>
-[ESOT-DEANE-I]: <https://search.worldcat.org/search?q=Ashayana+Deane+Voyagers+Sleeping+Abductees>
-[ESOT-DEANE-II]: <https://search.worldcat.org/search?q=Ashayana+Deane+Secrets+of+Amenti>
-[ESOT-FORTUNE]: <https://search.worldcat.org/search?q=Dion+Fortune+The+Mystical+Qabalah>
-[ESOT-HERMETIC-SEARCH]: <https://search.worldcat.org/search?q=Corpus+Hermeticum>
-[ESOT-HERMETICA]: <https://search.worldcat.org/search?q=Corpus+Hermeticum+Brian+Copenhaver>
-[ESOT-JUNG]: <https://search.worldcat.org/search?q=Jung+Psychology+and+Alchemy>
+[ESOT-AGRIPPA]: <https://www.loc.gov/item/20007812/>
+[ESOT-BABB-PLC]: <https://archive.org/details/gri_c00033125011227010>
+[ESOT-BAHIR]: <https://redwheelweiser.com/book/the-bahir-9780877286189/>
+[ESOT-BLAVATSKY]: <https://catalogue.nli.ie/Record/vtls000424975/TOC>
+[ESOT-CAMPBELL]: <https://iucat.iu.edu/iub/3848746>
+[ESOT-DEANE-I]: <https://lccn.loc.gov/99023148>
+[ESOT-DEANE-II]: <https://lccn.loc.gov/99023148>
+[ESOT-FORTUNE]: <https://theosofie.nl/bibliotheek/collectie/esoterie/eso-2-3-dion-fortune/>
+[ESOT-HERMETIC-SEARCH]: <https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>
+[ESOT-HERMETICA]: <https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>
+[ESOT-JUNG]: <https://press.princeton.edu/books/hardcover/9780691097718/collected-works-of-c-g-jung-volume-12>
 [ESOT-KATHARA]: <https://search.worldcat.org/search?q=Kathara+Bio-Spiritual+Healing+System>
-[ESOT-LEADBEATER]: <https://search.worldcat.org/search?q=Leadbeater+The+Chakras>
+[ESOT-LEADBEATER]: <https://siris-libraries.si.edu/ipac20/ipac.jsp?index=BC&term=39088015980089>
 [ESOT-MILLER-FIB]: <https://github.com/kotenev/keum-3d-vr/blob/main/mkdocs/encyclopedia/fibonacci-sacred-geometry.md>
-[ESOT-REGARDIE]: <https://search.worldcat.org/search?q=Israel+Regardie+The+Golden+Dawn>
+[ESOT-REGARDIE]: <https://www.finna.fi/Record/abo.994087063405972>
 [ESOT-RUSSELL]: <https://www.loc.gov/item/27004508/>
-[ESOT-RUSSELL-LIGHT]: <https://search.worldcat.org/search?q=Walter+Russell+The+Secret+of+Light>
+[ESOT-RUSSELL-LIGHT]: <https://lccn.loc.gov/94242531>
 [ESOT-SEFER]: <https://www.sefaria.org/Sefer_Yetzirah>
-[ESOT-STEINER]: <https://search.worldcat.org/search?q=Rudolf+Steiner+Occult+Science+Outline>
+[ESOT-STEINER]: <https://www.rudolfsteinerelib.org/Books/GA013/English/index.php>
 [ESOT-ZOHAR]: <https://www.sefaria.org/Zohar>
-[EXP-ALBERTS]: <https://search.worldcat.org/search?q=Bruce%20Alberts%20et%20al.%20Molecular%20Biology%20of%20the%20Cell>
-[EXP-AVALON]: <https://search.worldcat.org/search?q=Arthur%20Avalon%20The%20Serpent%20Power>
+[EXP-ALBERTS]: <https://wwnorton.co.uk/books/9780393884852-molecular-biology-of-the-cell>
+[EXP-AVALON]: <https://catalogue.nli.ie/Record/vtls000501491>
 [EXP-BEKENSTEIN]: <https://doi.org/10.1103/PhysRevD.7.2333>
 [EXP-BERRY]: <https://doi.org/10.1098/rspa.1984.0023>
 [EXP-BOHM-1952]: <https://doi.org/10.1103/PhysRev.85.166>
@@ -254,25 +564,25 @@ python concept_engine/render_bibliography_docs.py --check
 [EXP-CARLSON]: <https://doi.org/10.1038/318419a0>
 [EXP-CARROLL]: <https://katalog.bibliothek.kit.edu/bib/251497>
 [EXP-COXETER-GEOM]: <https://obnb.uk/p12213767-introduction-to-geometry>
-[EXP-CRITCHLOW]: <https://search.worldcat.org/search?q=Keith%20Critchlow%20Order%20in%20Space>
+[EXP-CRITCHLOW]: <https://ci.nii.ac.jp/ncid/BA19026987>
 [EXP-EINSTEIN-1905]: <https://doi.org/10.1002/andp.19053221004>
-[EXP-ELIADE-FORGE]: <https://search.worldcat.org/search?q=Mircea%20Eliade%20The%20Forge%20and%20the%20Crucible>
-[EXP-FRAZER]: <https://search.worldcat.org/search?q=James%20George%20Frazer%20The%20Golden%20Bough>
+[EXP-ELIADE-FORGE]: <https://press.uchicago.edu/ucp/books/book/chicago/F/bo3643675.html>
+[EXP-FRAZER]: <https://ci.nii.ac.jp/ncid/BA35567128>
 [EXP-GABOR]: <https://www.nature.com/articles/161777a0>
-[EXP-GRIFFITHS]: <https://search.worldcat.org/search?q=David%20J.%20Griffiths%20Introduction%20to%20Electrodynamics>
-[EXP-GROF]: <https://search.worldcat.org/search?q=Stanislav%20Grof%20Beyond%20the%20Brain>
-[EXP-KITTEL]: <https://search.worldcat.org/search?q=Charles%20Kittel%20Introduction%20to%20Solid%20State%20Physics>
-[EXP-LAWLOR]: <https://search.worldcat.org/search?q=Robert%20Lawlor%20Sacred%20Geometry%3A%20Philosophy%20and%20Practice>
+[EXP-GRIFFITHS]: <https://ci.nii.ac.jp/ncid/BB11401820>
+[EXP-GROF]: <https://lccn.loc.gov/85014882>
+[EXP-KITTEL]: <https://katalog.bibliothek.kit.edu/bib/778257>
+[EXP-LAWLOR]: <https://lib.huflit.edu.vn/en/tai-lieu/21155>
 [EXP-LORENZ]: <https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml>
 [EXP-MALDACENA]: <https://doi.org/10.1023/A:1026654312961>
-[EXP-MELCHIZEDEK]: <https://search.worldcat.org/search?q=Drunvalo%20Melchizedek%20The%20Ancient%20Secret%20of%20the%20Flower%20of%20Life>
-[EXP-PENROSE-ROAD]: <https://search.worldcat.org/search?q=Roger%20Penrose%20The%20Road%20to%20Reality>
-[EXP-POPPER]: <https://search.worldcat.org/search?q=Karl%20Popper%20The%20Logic%20of%20Scientific%20Discovery>
-[EXP-PRIGOGINE]: <https://search.worldcat.org/search?q=Ilya%20Prigogine%20and%20Isabelle%20Stengers%20Order%20Out%20of%20Chaos>
+[EXP-MELCHIZEDEK]: <https://www.lighttechnology.com/store/books/ancient-secret-flower-life-volume-one>
+[EXP-PENROSE-ROAD]: <https://ndlsearch.ndl.go.jp/books/R100000002-I000007674737>
+[EXP-POPPER]: <https://www.finna.fi/Record/helka.994275753506253>
+[EXP-PRIGOGINE]: <https://ci.nii.ac.jp/ncid/BA07522507>
 [EXP-ROSA]: <https://doi.org/10.1001/jama.279.13.1005>
-[EXP-SAGAN]: <https://search.worldcat.org/search?q=Carl%20Sagan%20The%20Demon-Haunted%20World>
+[EXP-SAGAN]: <https://ci.nii.ac.jp/ncid/BA2765956X?l=en>
 [EXP-WEYL]: <https://obnb.uk/p7652121-symmetry>
-[HIST-ELIADE]: <https://search.worldcat.org/search?q=Mircea+Eliade+The+Sacred+and+the+Profane>
+[HIST-ELIADE]: <https://www.si.edu/object/sacred-and-profane-nature-religion-translated-french-willard-r-trask%3Asiris_sil_824507>
 [HIST-FAIVRE]: <https://openlibrary.org/books/OL1078774M/Access_to_Western_esotericism>
 [HIST-GARB]: <https://content-webapi.tuni.fi/proxy/public/2025-01/prism-background-volume_0.pdf>
 [HIST-HANEGRAAFF]: <https://kansalliskirjasto.finna.fi/Record/helka.999620353506253>
@@ -294,17 +604,17 @@ python concept_engine/render_bibliography_docs.py --check
 [MATH-NIST]: <https://dlmf.nist.gov/>
 [MATH-STROGATZ]: <https://katalog.bibliothek.kit.edu/bib/1012130>
 [MATH-VAJDA-FIB]: <https://www.finna.fi/Record/abo.9913751347705972>
-[PHYS-EINSTEIN]: <https://search.worldcat.org/search?q=Einstein+Relativity+Special+General+Theory>
+[PHYS-EINSTEIN]: <https://catalogue.nli.ie/Record/vtls000479949/HoldingsILS>
 [PHYS-JACKSON]: <https://www.wiley.com/en-us/Classical%2BElectrodynamics%2C%2B3rd%2BEdition-p-9780471309321>
 [PHYS-MAXWELL]: <https://www.loc.gov/item/03015568/>
 [PHYS-NEWTON]: <https://library.si.edu/digital-library/book/philosophiaenat00newt>
 [PHYS-SAFFMAN]: <https://katalog.bibliothek.kit.edu/bib/165716>
 [PHYS-WEINBERG]: <https://academic.oup.com/book/53040>
 [PSY-DECI-RYAN]: <https://doi.org/10.1207/S15327965PLI1104_01>
-[PSY-JUNG-ARCH]: <https://search.worldcat.org/search?q=Jung+Archetypes+Collective+Unconscious>
+[PSY-JUNG-ARCH]: <https://sheffield.contentdm.oclc.org/digital/api/collection/p15847coll6/id/8581/download>
 [PSY-MASLOW]: <https://doi.org/10.1037/h0054346>
 [PSY-MINOV]: <https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/sources/additional_10/66285.jpg>
-[PSY-ROGERS]: <https://search.worldcat.org/search?q=Carl+Rogers+On+Becoming+a+Person>
+[PSY-ROGERS]: <https://catalog.williamjames.edu/bib/611>
 [REV-ADLER-BARABE-JEAN-HISTORY]: <https://academic.oup.com/aob/article-abstract/80/3/231/2587655>
 [REV-ADLER-CONTACT-PRESSURE-1974]: <https://pubmed.ncbi.nlm.nih.gov/4836880/>
 [REV-ADLER-CONTACT-PRESSURE-1977]: <https://doi.org/10.1016/0022-5193(77)90077-7>

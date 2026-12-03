@@ -16,10 +16,12 @@ from functools import cached_property
 import gzip
 import hashlib
 import html
+from html.parser import HTMLParser
 from itertools import combinations
 import json
 from pathlib import Path
 import re
+import subprocess
 import unicodedata
 from urllib.parse import urlsplit, urlunsplit
 
@@ -35,6 +37,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "keum.bibliography.metadata-conflicts.v1"
 RESOLUTION_SCHEMA = "keum.bibliography.metadata-conflict-resolutions.v1"
+EVIDENCE_SCHEMA = "keum.bibliography.metadata-conflict-primary-evidence.v1"
 FIELDS = ("doi", "title", "author", "type", "year", "edition")
 UNKNOWN = {"", "n d", "nd", "unknown", "none", "null", "ongoing", "not available"}
 TYPE_LABELS = {"article", "journal article", "proceedings article", "review", "review article", "book review",
@@ -113,6 +116,228 @@ def load_source(path):
     return Source(label, raw, value)
 
 
+class _MetadataHTML(HTMLParser):
+    """Minimal deterministic extraction for explicit metadata locators only."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.meta = defaultdict(list)
+        self.text = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in {"script", "style"}:
+            self.skip += 1
+        if tag == "meta" and "content" in attrs:
+            key = attrs.get("name") or attrs.get("property")
+            if key:
+                self.meta[key.casefold()].append(attrs["content"])
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"} and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip and data.strip():
+            self.text.append(data.strip())
+
+
+def reviewed_extraction(entry):
+    return {key: entry.get(key) for key in ("evidence_id", "doi", "title", "source_url",
+            "source_representation", "raw_source_sha256", "identity_locators", "assertions")}
+
+
+def _assertion_matches_literal(entry, claim):
+    """Bind the asserted value to its typed locator, not merely to nearby text.
+
+    These are syntactic checks on an explicitly reviewed extraction. They do
+    not infer person identity or establish that a source's assertion is true.
+    """
+    field, value, role, loc = claim["field"], claim["value"], claim["qualifier"], claim["locator"]
+    kind = loc.get("type")
+    supported = False
+    if kind == "retrieved_metadata":
+        if not isinstance(loc.get("reported_values"), list) or not loc["reported_values"]:
+            raise ValueError("primary_metadata_locator_values_invalid")
+        supported = any(_normal_value(field, claim) == _normal_value(field, {"value": item})
+                        for item in loc.get("reported_values", []))
+    elif kind == "publisher_url_path":
+        allowed = {"/books/mono/": {"book", "monograph", "reference book", "textbook"},
+                   "/chapters/edit/": {"chapter", "book chapter", "book part"}}
+        prefix = loc.get("prefix")
+        supported = (field == "type" and type_label(value) in allowed.get(prefix, set())
+                     and urlsplit(entry["source_url"]).path.startswith(prefix))
+    elif kind == "html_meta":
+        name, expected = str(loc.get("name", "")).casefold(), loc.get("expected")
+        if not isinstance(expected, list) or not expected or not all(isinstance(item, str) for item in expected):
+            raise ValueError("primary_metadata_locator_values_invalid")
+        if field == "author":
+            author_tags = {"citation_author", "bepress_citation_author", "author", "dc.creator", "dc.creator.personalname", "dc.contributor.author"}
+            editor_tags = {"citation_editor", "dc.contributor.editor"}
+            typed_role = name in (author_tags if role == "author" else editor_tags if role == "editor" else set())
+            supported = typed_role and _normal_value(field, claim) == _normal_value(field, {"value": expected})
+        elif field == "year":
+            date_roles = {"citation_online_date": {"published-online"},
+                          "citation_publication_date": {"published-print", "published"},
+                          "citation_date": {"published"}, "copyright_year": {"copyright_year"}}
+            years = [re.match(r"^(\d{4})(?=[-/]|$)", item.strip()) for item in expected]
+            supported = role in date_roles.get(name, set()) and all(match and int(match[1]) == int(value) for match in years)
+        else:
+            tags = {"title": {"citation_title", "dc.title", "bepress_citation_title"},
+                    "doi": {"citation_doi", "dc.identifier", "prism.doi"},
+                    "edition": {"citation_edition", "edition"},
+                    "type": {"citation_type", "dc.type", "prism.aggregationtype"}}
+            supported = name in tags.get(field, set()) and any(
+                _normal_value(field, claim) == _normal_value(field, {"value": item}) for item in expected)
+    elif kind in {"html_text", "pdf_text"}:
+        literal = " ".join(str(loc.get("exact_text", "")).split())
+        if field == "author":
+            byline = re.fullmatch(r"(Authors?|Editors?)\s*:\s*(.+)", literal, re.I)
+            supported = (byline is not None and role == ("editor" if byline[1].casefold().startswith("editor") else "author")
+                         and normalize(byline[2]) == normalize("; ".join(value)))
+        elif field == "year":
+            date_text = None
+            if role in {"published-online", "published-print"}:
+                marker = "online" if role == "published-online" else "print"
+                match = re.search(r"\bPublished[\s-]+" + marker + r"\s*:?\s*(.+)", literal, re.I)
+                if match:
+                    date_text = match[1]
+                elif kind == "html_text":
+                    book = re.fullmatch(r"(eBook|Softcover|Hardcover|Paperback)\s+ISBN\s*:\s*.+?\s+Published\s*:\s*(.+)", literal, re.I)
+                    if book and role == ("published-online" if book[1].casefold() == "ebook" else "published-print"):
+                        date_text = book[2]
+                    elif role == "published-print" and re.fullmatch(r"(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}", literal, re.I):
+                        # A reviewed issue-month label: the year is literal;
+                        # the editorial interpretation of the role is retained.
+                        date_text = literal
+            elif role == "copyright_year" and re.search(r"\bcopyright\b|©", literal, re.I):
+                date_text = literal
+            elif role == "original_edition_year" and re.fullmatch(r"Reprint of the \d{4} Edition", literal, re.I):
+                date_text = literal
+            supported = date_text is not None and set(re.findall(r"(?<!\d)\d{4}(?!\d)", date_text)) == {str(value)}
+        elif field == "title" and claim.get("main_title") is not None:
+            subtitle = re.fullmatch(r"(?:Book\s+)?subtitle\s*:\s*(.+)", literal, re.I)
+            supported = (subtitle is not None and normalize(claim["main_title"]) == normalize(entry["title"])
+                         and normalize(value) == normalize(claim["main_title"] + ": " + subtitle[1]))
+        elif field in {"title", "edition", "type"}:
+            label = {"title": r"(?:Book\s+)?title", "edition": r"(?:Book\s+)?edition", "type": r"(?:Publication\s+)?type"}[field]
+            text = re.sub(r"^" + label + r"\s*:\s*", "", literal, flags=re.I)
+            supported = _normal_value(field, claim) == _normal_value(field, {"value": text})
+        elif field == "doi":
+            supported = doi(literal) == doi(value)
+    if not supported:
+        raise ValueError("primary_" + field + "_assertion_not_supported_by_locator")
+
+
+def verify_review_evidence(entry, root=ROOT, mode="raw_source"):
+    """Verify a reviewed metadata extraction, never the truth of its contents.
+
+    The default requires the original bytes. Offline replay is explicit and
+    reports that those bytes have not been re-read. An external retrieval
+    excerpt is separately labelled and never presented as the publisher HTML.
+    """
+    if mode not in {"raw_source", "pinned_metadata_extraction"}:
+        raise ValueError("unsupported_primary_evidence_mode")
+    if not isinstance(entry, dict) or not doi(entry.get("doi")) or not known(entry.get("title")):
+        raise ValueError("primary_evidence_identity_missing")
+    if not safe_url(entry.get("source_url")) or not entry["source_url"].startswith("https://"):
+        raise ValueError("primary_evidence_source_url_invalid")
+    if not entry.get("reviewer") or not entry.get("reviewed_at"):
+        raise ValueError("primary_evidence_review_missing")
+    datetime.fromisoformat(entry["reviewed_at"].replace("Z", "+00:00"))
+    if entry.get("extraction_sha256") != digest(reviewed_extraction(entry)):
+        raise ValueError("primary_extraction_digest_mismatch")
+    claims = entry.get("assertions")
+    locators = entry.get("identity_locators")
+    if not isinstance(claims, list) or not claims or not isinstance(locators, list) or not locators:
+        raise ValueError("primary_evidence_assertions_or_locators_missing")
+    if not any(loc.get("identity_field") == "doi" and doi(loc.get("identity_value")) == doi(entry["doi"]) for loc in locators):
+        raise ValueError("primary_evidence_doi_locator_missing")
+    if not any(loc.get("identity_field") == "title" and normalize(loc.get("identity_value")) == normalize(entry["title"]) for loc in locators):
+        raise ValueError("primary_evidence_title_locator_missing")
+    for loc in locators:
+        literals = (loc.get("expected", []) if loc.get("type") == "html_meta" else
+                    loc.get("reported_values", []) if loc.get("type") == "retrieved_metadata" else [loc.get("exact_text")])
+        if loc.get("identity_field") == "doi" and not any(doi(value) == doi(entry["doi"]) for value in literals):
+            raise ValueError("primary_doi_locator_does_not_bind_identity")
+        if loc.get("identity_field") == "title" and not any(normalize(value) == normalize(entry["title"]) for value in literals):
+            raise ValueError("primary_title_locator_does_not_bind_identity")
+    for claim in claims:
+        if claim.get("field") not in FIELDS or not known(claim.get("value")) or not claim.get("qualifier") or not isinstance(claim.get("locator"), dict):
+            raise ValueError("primary_evidence_assertion_invalid")
+        if claim["field"] == "year" and not re.fullmatch(r"\d{4}", str(claim["value"])):
+            raise ValueError("primary_evidence_year_invalid")
+        if claim["field"] == "author" and (not isinstance(claim["value"], list) or not all(isinstance(n, str) and known(n) for n in claim["value"])):
+            raise ValueError("primary_evidence_contributors_invalid")
+        if claim["field"] == "doi" and doi(claim["value"]) != doi(entry["doi"]):
+            raise ValueError("primary_evidence_asserted_doi_mismatch")
+        if claim["field"] == "type" and type_label(claim["value"]) not in TYPE_LABELS:
+            raise ValueError("primary_evidence_type_invalid")
+    representation = entry.get("source_representation")
+    if representation not in {"raw_html", "raw_pdf", "retrieved_publisher_excerpt"}:
+        raise ValueError("primary_evidence_representation_invalid")
+    if representation in {"raw_html", "raw_pdf"} and not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("raw_source_sha256"))):
+        raise ValueError("primary_evidence_raw_hash_missing")
+    if representation == "retrieved_publisher_excerpt" and (entry.get("raw_source_sha256") is not None or not entry.get("retrieval_reference")):
+        raise ValueError("retrieval_excerpt_cannot_claim_raw_source_hash")
+    all_locators = [*locators, *(claim["locator"] for claim in claims)]
+    if representation == "retrieved_publisher_excerpt" and any(loc.get("type") != "retrieved_metadata" for loc in all_locators):
+        raise ValueError("retrieval_excerpt_cannot_claim_raw_html_locator")
+    if representation == "raw_html" and any(loc.get("type") not in {"html_meta", "html_text", "publisher_url_path"} for loc in all_locators):
+        raise ValueError("primary_raw_locator_invalid")
+    if representation == "raw_pdf" and any(loc.get("type") != "pdf_text" or type(loc.get("page")) is not int or loc["page"] < 1 or not known(loc.get("exact_text")) for loc in all_locators):
+        raise ValueError("primary_pdf_metadata_locator_invalid")
+    for claim in claims:
+        _assertion_matches_literal(entry, claim)
+    if mode == "raw_source":
+        if representation not in {"raw_html", "raw_pdf"}:
+            raise ValueError("original_publisher_bytes_not_available")
+        path = _repo_path(entry.get("raw_source_path"), root)
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["raw_source_sha256"]:
+            raise ValueError("primary_raw_source_digest_mismatch")
+        if representation == "raw_pdf":
+            if not raw.startswith(b"%PDF-"):
+                raise ValueError("primary_pdf_header_invalid")
+            try:
+                info = subprocess.run(["pdfinfo", str(path)], capture_output=True, check=True, timeout=15).stdout.decode("utf-8")
+                count = re.search(r"^Pages:\s+(\d+)", info, re.M)
+                if not count or any(loc["page"] > int(count[1]) for loc in all_locators):
+                    raise ValueError("primary_pdf_metadata_page_out_of_range")
+                texts = {page: " ".join(subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), "-layout", str(path), "-"],
+                    capture_output=True, check=True, timeout=15).stdout.decode("utf-8").split()) for page in {loc["page"] for loc in all_locators}}
+            except (subprocess.SubprocessError, UnicodeError) as exc:
+                raise ValueError("primary_pdf_metadata_extraction_failed") from exc
+            if any(" ".join(loc["exact_text"].split()) not in texts[loc["page"]] for loc in all_locators):
+                raise ValueError("primary_pdf_metadata_text_locator_mismatch")
+            if path.read_bytes() != raw:
+                raise ValueError("primary_raw_source_changed_during_extraction")
+            return {"raw_source_revalidated": True, "mode": mode, "source_representation": representation,
+                "extraction_sha256": entry["extraction_sha256"], "pdf_pages_checked": sorted(texts),
+                "scope": "Exact bibliographic metadata text locators only; no scientific passage approval or visual content review"}
+        parser = _MetadataHTML()
+        parser.feed(raw.decode("utf-8"))
+        text = " ".join(" ".join(parser.text).split())
+        for loc in [*locators, *(claim["locator"] for claim in claims)]:
+            if loc.get("type") == "html_meta":
+                actual = parser.meta.get(str(loc.get("name", "")).casefold(), [])
+                if actual != loc.get("expected"):
+                    raise ValueError("primary_html_meta_locator_mismatch")
+            elif loc.get("type") == "html_text":
+                excerpt = " ".join(str(loc.get("exact_text", "")).split())
+                if not excerpt or excerpt not in text:
+                    raise ValueError("primary_html_text_locator_mismatch")
+            elif loc.get("type") == "publisher_url_path":
+                prefix = loc.get("prefix")
+                if not isinstance(prefix, str) or not prefix.startswith("/") or not urlsplit(entry["source_url"]).path.startswith(prefix):
+                    raise ValueError("primary_publisher_route_locator_mismatch")
+            else:
+                raise ValueError("primary_locator_type_not_replayable")
+    return {"raw_source_revalidated": mode == "raw_source", "mode": mode,
+            "source_representation": representation, "extraction_sha256": entry["extraction_sha256"],
+            "scope": "Explicitly reviewed bibliographic metadata only; no page-level scientific claim or author authority certification"}
+
+
 def _names(people):
     if not isinstance(people, list):
         return []
@@ -135,6 +360,15 @@ def assertions(row, provider_metadata=None):
         state = "known" if known(value) else "unknown"
         if field == "author" and known(value) and re.search(r"\bet\s+al\b", str(value), re.I):
             state = "partial"
+        if field == "author" and isinstance(value, list) and any(not known(name) for name in value):
+            state = "partial"
+            extra["representation"] = "contains_unknown_contributor_slots"
+        if field == "author" and re.search(r"(?:BEGIN\s*:\s*vCard|<[^>]*vcard\b)", str(value), re.I):
+            # A contact record is not an asserted personal name. Retain the
+            # complete payload for a parser/source review instead of comparing
+            # its semicolons as if they separated individual contributors.
+            state = "partial"
+            extra["representation"] = "structured_vcard_not_parsed"
         if field == "year" and known(value) and not re.fullmatch(r"\d{4}", str(value)):
             state = "partial"
         if field == "type" and known(value) and type_label(value) not in TYPE_LABELS:
@@ -231,7 +465,8 @@ def observation(row, document, pointer, kind, *, provider=None, provider_metadat
                             "pointer": pointer, **(provenance or {})}]}
 
 
-def collect_observations(discovery=None, references=None, metadata=(), primary=(), corrections=()):
+def collect_observations(discovery=None, references=None, metadata=(), primary=(), corrections=(),
+                         review_evidence=(), root=ROOT, evidence_mode="raw_source"):
     observations, errors, legacy = [], [], {}
     if discovery:
         candidates = discovery.data.get("candidates", [])
@@ -309,6 +544,33 @@ def collect_observations(discovery=None, references=None, metadata=(), primary=(
             observations.append(observation(row, document, "/" + part, "historical_correction_" + part,
                 subject=subject, reference_id=value.get("reference_id"),
                 provenance={"identity_assignment": "explicit existing-record correction ledger; not inferred by title"}))
+    for document in review_evidence:
+        if document.data.get("schema") != EVIDENCE_SCHEMA or not isinstance(document.data.get("records"), list):
+            errors.append({"document": document.label, "reason": "unsupported_primary_review_schema"})
+            continue
+        seen = set()
+        for index, entry in enumerate(document.data["records"]):
+            try:
+                if entry.get("evidence_id") in seen or not entry.get("evidence_id"):
+                    raise ValueError("duplicate_or_missing_primary_evidence_id")
+                seen.add(entry["evidence_id"])
+                validation = verify_review_evidence(entry, root, evidence_mode)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                reason = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r"[a-z_]+", str(exc)) else type(exc).__name__
+                errors.append({"document": document.label, "record": entry.get("evidence_id"), "reason": reason})
+                continue
+            row = {"doi": entry["doi"], "title": entry["title"], "url": entry["source_url"], "provider_id": entry["evidence_id"]}
+            obs = observation(row, document, f"/records/{index}", "reviewed_publisher_metadata",
+                provider="publisher_primary", provenance={"raw_source_sha256": entry.get("raw_source_sha256"),
+                    "extraction_sha256": entry["extraction_sha256"], "reviewer": entry["reviewer"],
+                    "reviewed_at": entry["reviewed_at"], **validation})
+            for field in {claim["field"] for claim in entry["assertions"]}:
+                obs["fields"][field] = [{key: value for key, value in claim.items() if key != "field"} | {"state": "known"}
+                                        for claim in entry["assertions"] if claim["field"] == field]
+            obs["record_sha256"] = entry["extraction_sha256"]
+            obs["observation_id"] = "observation-" + digest({"subject": obs["subject"], "kind": obs["kind"],
+                "provider_id": obs["provider_id"], "fields": obs["fields"], "record_sha256": obs["record_sha256"]})
+            observations.append(obs)
     # A repeated snapshot does not constitute a second independent observation.
     merged = {}
     for item in observations:
@@ -370,6 +632,16 @@ def classify(field, values):
     if field == "doi":
         return "conflict", "critical", "Different DOI assertions within one record require explicit identity review; no identifiers are merged."
     if field == "title":
+        by_deposit = defaultdict(list)
+        for value in active:
+            by_deposit[value["observation_id"]].append(value)
+        for deposited in by_deposit.values():
+            alternatives = {normalize(t) for v in deposited for t in v.get("declared_title_set", [])}
+            if alternatives:
+                alternatives.update(v["normalized"] for v in deposited if v.get("qualifier") in {
+                    "deposited_main_title", "deposited_title_alternative", "deposited_title_with_subtitle"})
+                if set(normalized_values) <= alternatives:
+                    return "documented_variant", "info", "One deposit explicitly supplies the title alternatives and subtitle form. Their coexistence is retained without choosing or concatenating a canonical title."
         declared_sets = [{normalize(t) for t in v.get("declared_title_set", [])} for v in active if v.get("declared_title_set")]
         if any(set(normalized_values) <= alternatives for alternatives in declared_sets):
             return "documented_variant", "info", "The provider explicitly deposits multiple title alternatives. They are retained separately, not concatenated into a new title."
@@ -409,6 +681,16 @@ def classify(field, values):
         return "conflict", "error", "Publication years disagree without sufficient explicit print/online date-role evidence."
     if field == "type":
         kinds = set(normalized_values)
+        # Format labels and content subtypes are different levels of detail.
+        # This establishes vocabulary compatibility, not the truth of a
+        # particular subtype, author role, peer-review status or work identity.
+        article_general = {"article", "journal article"}
+        article_subtypes = {"review", "review article", "book review", "editorial", "erratum", "retraction"}
+        specific = kinds - article_general
+        if kinds & article_general and len(specific) == 1 and specific <= article_subtypes:
+            return "documented_variant", "info", "A general article-format label and one narrower content subtype are compatible. No subtype, author identity, peer-review status or scientific claim is certified by this vocabulary comparison."
+        if kinds <= {"book", "edited book"}:
+            return "documented_variant", "info", "An edited book is a narrower book format. Contributor roles are audited separately; this type comparison does not certify editorship or merge editions."
         if kinds <= {"article", "journal article"} or kinds <= {"book", "monograph", "textbook", "reference book"} or kinds <= {"chapter", "book chapter", "book part", "reference entry"} or kinds <= {"thesis", "dissertation"}:
             return "documented_variant", "info", "These type labels use different levels of publication-format detail; this does not establish work identity."
         if kinds <= {"article", "journal article", "proceedings article", "review", "review article", "book review"}:
@@ -453,6 +735,8 @@ def field_assertions(values):
             item["declared_title_set"] = sorted(normalize(t) for t in value["declared_title_set"])
         if value.get("edition_context"):
             item["edition_context"] = value["edition_context"]
+        if value.get("identity_context"):
+            item["identity_context"] = value["identity_context"]
     return sorted({digest(item): item for item in items}.values(), key=digest)
 
 
@@ -499,6 +783,12 @@ def audit_observations(observations):
     for left, right in sorted(pairs):
         subject = "distinct-doi-pair:" + digest([left, right])
         values = _field_values(groups[left] + groups[right], "doi")
+        pair_observations = {o["observation_id"]: o for o in groups[left] + groups[right]}
+        for value in values:
+            obs = pair_observations[value["observation_id"]]
+            value["identity_context"] = {field: sorted({digest(_normal_value(field, item)): _normal_value(field, item)
+                for item in obs["fields"][field] if item["state"] == "known"}.values(), key=digest)
+                for field in ("title", "author", "type", "year", "edition")}
         finding = _finding(subject, "doi", "identity_review", "warning",
             "The same title/author signature occurs under different DOI. This is a review cue for editions, chapters, reviews or independent works, never a merge instruction.", values)
         finding["subjects"] = [left, right]
@@ -515,7 +805,7 @@ def _repo_path(value, root):
     return path
 
 
-def verify_resolution(decision, finding, root=ROOT):
+def verify_resolution(decision, finding, root=ROOT, evidence_mode="raw_source"):
     """Recheck exact reviewed evidence; failures reopen rather than hide a finding."""
     reviewed = decision.get("reviewed_field_assertions")
     if reviewed is None:
@@ -614,10 +904,86 @@ def verify_resolution(decision, finding, root=ROOT):
             raise ValueError("editorial_value_not_present_in_supporting_observation")
         return {"type": kind, "raw_source_revalidated": False,
                 "scope": "Hashes and explicit editorial decision verified; no provider selected automatically"}
+    if kind == "publisher_metadata_review":
+        evidence_path = verification.get("evidence")
+        if evidence_path not in checked:
+            raise ValueError("publisher_review_evidence_not_hash_bound")
+        evidence = json.loads(checked[evidence_path])
+        if evidence.get("schema") != EVIDENCE_SCHEMA:
+            raise ValueError("publisher_review_evidence_schema_invalid")
+        ids = verification.get("evidence_ids")
+        if not isinstance(ids, list) or not ids or len(ids) != len(set(ids)):
+            raise ValueError("publisher_review_evidence_ids_invalid")
+        records = [entry for entry in evidence.get("records", []) if entry.get("evidence_id") in ids]
+        if len(records) != len(ids):
+            raise ValueError("publisher_review_evidence_record_missing")
+        validations = [verify_review_evidence(entry, root, evidence_mode) for entry in records]
+        outcome = verification.get("outcome")
+        if outcome == "distinct_editions":
+            subjects = {"doi:" + doi(entry["doi"]) for entry in records}
+            editions = [{normalize(claim["value"]) for claim in entry["assertions"] if claim["field"] == "edition"} for entry in records]
+            if (finding["classification"] != "identity_review" or finding["field"] != "doi"
+                    or subjects != set(finding.get("subjects", [])) or len(subjects) != 2 or len(records) != 2
+                    or not all(editions) or not editions[0].isdisjoint(editions[1]) or decision.get("selected_value") is not None):
+                raise ValueError("publisher_distinct_edition_resolution_invalid")
+            return {"type": kind, "outcome": outcome, "raw_source_revalidated": all(v["raw_source_revalidated"] for v in validations),
+                    "evidence_ids": ids, "evidence_validation": validations, "merge_permitted": False,
+                    "scope": "Two explicitly reviewed publisher editions remain separate DOI records; no work-count inference"}
+        if finding["subject"] != "doi:" + doi(records[0]["doi"]) or len({doi(entry["doi"]) for entry in records}) != 1:
+            raise ValueError("publisher_review_identity_mismatch")
+        field = finding["field"]
+        claims = [claim for entry in records for claim in entry["assertions"] if claim["field"] == field]
+        if not claims:
+            raise ValueError("publisher_review_field_not_supported")
+        bound_date_roles = []
+        date_bindings = verification.get("bound_crossref_dates", [])
+        if not isinstance(date_bindings, list) or not all(isinstance(value, dict) for value in date_bindings):
+            raise ValueError("crossref_date_bindings_invalid")
+        for date_binding in date_bindings:
+            if field != "year" or outcome != "documented_date_roles":
+                raise ValueError("crossref_date_binding_cannot_resolve_other_fields")
+            path = date_binding.get("path")
+            if path not in checked:
+                raise ValueError("crossref_date_snapshot_not_hash_bound")
+            snapshots = json.loads(checked[path]); snapshots = snapshots.get("snapshots", snapshots)
+            identifier = doi(records[0]["doi"])
+            snapshot = snapshots.get(identifier, {})
+            message = snapshot.get("message", {})
+            if (snapshot.get("_error") or snapshot.get("error") or doi(snapshot.get("doi")) != identifier
+                    or doi(message.get("DOI")) != identifier or snapshot.get("message_sha256") != message_digest(message)
+                    or date_binding.get("message_sha256") != message_digest(message)
+                    or snapshot.get("metadata_source") != "https://api.crossref.org/works/" + identifier
+                    or not re.fullmatch(r"[0-9a-f]{64}", str(snapshot.get("response_sha256")))):
+                raise ValueError("crossref_date_snapshot_identity_or_digest_invalid")
+            if not any(normalize(title) == normalize(records[0]["title"]) for title in message.get("title", [])):
+                raise ValueError("crossref_date_snapshot_title_mismatch")
+            role = date_binding.get("role")
+            year = _year(message.get(role))
+            if role not in {"published-print", "published-online"} or type(year) is not int or not 1000 <= year <= 9999 or year != date_binding.get("year"):
+                raise ValueError("crossref_explicit_date_role_mismatch")
+            claims.append({"field": "year", "value": year, "qualifier": role})
+            bound_date_roles.append({"path": path, "doi": identifier, "message_sha256": message_digest(message), "role": role, "year": year})
+        selected = decision.get("selected_value")
+        if outcome == "selected_metadata_value":
+            if not any(_normal_value(field, {"value": selected}) == _normal_value(field, claim) for claim in claims):
+                raise ValueError("publisher_review_selected_value_not_supported")
+        elif outcome == "documented_date_roles":
+            if field != "year" or selected is not None or len({claim["qualifier"] for claim in claims}) < 2:
+                raise ValueError("publisher_date_role_resolution_invalid")
+            supported = {_normal_value(field, claim) for claim in claims}
+            current = {v["normalized"] for v in finding["observed_values"] if v["state"] == "known"}
+            if not current <= supported:
+                raise ValueError("publisher_date_roles_do_not_explain_all_years")
+        else:
+            raise ValueError("publisher_review_outcome_invalid")
+        return {"type": kind, "outcome": outcome, "raw_source_revalidated": all(v["raw_source_revalidated"] for v in validations),
+                "evidence_ids": ids, "evidence_validation": validations,
+                "bound_crossref_date_roles": bound_date_roles,
+                "scope": "Explicit source-specific bibliographic review; publisher excerpts are replayed, no author authority or scientific/page promotion"}
     raise ValueError("unsupported_resolution_verification")
 
 
-def apply_resolutions(findings, document=None, root=ROOT):
+def apply_resolutions(findings, document=None, root=ROOT, evidence_mode="raw_source"):
     if document is None:
         return findings, []
     if document.get("schema") != RESOLUTION_SCHEMA or not isinstance(document.get("decisions"), list):
@@ -635,7 +1001,7 @@ def apply_resolutions(findings, document=None, root=ROOT):
                           "reason": "No applicable finding; this is not counted as resolved"})
             continue
         try:
-            validation = verify_resolution(decision, finding, root)
+            validation = verify_resolution(decision, finding, root, evidence_mode)
         except (ValueError, OSError, KeyError, TypeError, StopIteration, json.JSONDecodeError) as exc:
             reason = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r"[a-z_]+", str(exc)) else type(exc).__name__
             finding["status"] = "resolution_stale"
@@ -652,10 +1018,12 @@ def apply_resolutions(findings, document=None, root=ROOT):
     return findings, audit
 
 
-def build_audit(discovery=None, references=None, metadata=(), primary=(), corrections=(), resolutions=None, root=ROOT):
-    observations, errors, legacy = collect_observations(discovery, references, metadata, primary, corrections)
+def build_audit(discovery=None, references=None, metadata=(), primary=(), corrections=(), resolutions=None, root=ROOT,
+                review_evidence=(), evidence_mode="raw_source"):
+    observations, errors, legacy = collect_observations(discovery, references, metadata, primary, corrections,
+        review_evidence, root, evidence_mode)
     findings, incomplete = audit_observations(observations)
-    findings, resolution_audit = apply_resolutions(findings, resolutions, root)
+    findings, resolution_audit = apply_resolutions(findings, resolutions, root, evidence_mode)
     unresolved = [f for f in findings if f["status"] in {"unresolved", "resolution_stale"}]
     original_flag_review = []
     if discovery:
@@ -679,7 +1047,7 @@ def build_audit(discovery=None, references=None, metadata=(), primary=(), correc
                       else "original_flag_not_reproduced_in_current_inputs")
             original_flag_review.append({"candidate_id": candidate["id"], "original_flags": flags,
                 "status": status, "finding_ids": sorted(f["conflict_id"] for f in relevant)})
-    inputs = [s for s in [discovery, references, *metadata, *primary, *corrections] if s]
+    inputs = [s for s in [discovery, references, *metadata, *primary, *corrections, *review_evidence] if s]
     return {"schema": SCHEMA, "policy": "Assertions are retained. No automatic provider preference, DOI merge, canonical edit, page attribution or scientific-claim approval.",
             "input_manifest": [{"document": s.label, "sha256": s.sha256, "schema": s.data.get("schema")} for s in inputs],
             "references_input": {"sha256": references.sha256, "record_count": len(references.data.get("records", []))} if references else None,
@@ -696,6 +1064,8 @@ def build_audit(discovery=None, references=None, metadata=(), primary=(), correc
                 "original_flagged_candidate_review": dict(sorted(Counter(r["status"] for r in original_flag_review).items())),
                 "independent_work_count": None, "canonical_records_changed": 0, "claims_promoted": 0},
             "observations": observations, "findings": findings, "incomplete_observations": incomplete,
+            "reviewed_primary_evidence": {"mode": evidence_mode, "source_files": len(review_evidence),
+                "raw_source_revalidated": evidence_mode == "raw_source" and bool(review_evidence)},
             "input_errors": errors, "resolution_audit": resolution_audit,
             "original_flagged_candidates": sorted(original_flag_review, key=lambda x: x["candidate_id"])}
 
@@ -713,6 +1083,9 @@ def main():
     parser.add_argument("--metadata", type=Path, action="append")
     parser.add_argument("--primary-evidence", type=Path, action="append")
     parser.add_argument("--correction", type=Path, action="append")
+    parser.add_argument("--review-evidence", type=Path, action="append", default=[])
+    parser.add_argument("--evidence-mode", choices=("raw_source", "pinned_metadata_extraction"), default="raw_source")
+    parser.add_argument("--additional-resolutions", type=Path, action="append", default=[])
     resolutions = parser.add_mutually_exclusive_group()
     resolutions.add_argument("--resolutions", type=Path, default=ROOT / "data/metadata_conflict_resolutions_2026-12-03.json")
     resolutions.add_argument("--no-resolutions", action="store_true", help="Deliberate diagnostic audit without applying editorial decisions")
@@ -724,17 +1097,27 @@ def main():
         parser.error("The required resolution registry is missing; use --no-resolutions only for a deliberate diagnostic audit")
     if args.no_resolutions and args.fail_on_stale_resolutions:
         parser.error("A stale-resolution gate cannot disable the resolution registry")
+    if args.no_resolutions and args.additional_resolutions:
+        parser.error("Disabled resolutions cannot include additional resolution registries")
     if args.output.resolve().is_relative_to((ROOT / "data").resolve()):
         parser.error("The audit output cannot overwrite canonical data or resolution ledgers")
     defaults = default_sources()
     resolution_source = None if args.no_resolutions else load_source(args.resolutions)
+    additional = [load_source(path) for path in args.additional_resolutions]
+    registries = ([resolution_source] if resolution_source else []) + additional
+    resolution_data = None
+    if registries:
+        if any(src.data.get("schema") != RESOLUTION_SCHEMA or not isinstance(src.data.get("decisions"), list) for src in registries):
+            parser.error("Unsupported additional resolution registry")
+        resolution_data = {"schema": RESOLUTION_SCHEMA, "decisions": [d for src in registries for d in src.data["decisions"]]}
     report = build_audit(load_source(args.discovery) if args.discovery else None, load_source(args.references),
         [load_source(p) for p in (args.metadata if args.metadata is not None else defaults["metadata"])],
         [load_source(p) for p in (args.primary_evidence if args.primary_evidence is not None else defaults["primary"])],
         [load_source(p) for p in (args.correction if args.correction is not None else defaults["corrections"])],
-        None if resolution_source is None else resolution_source.data)
+        resolution_data, review_evidence=[load_source(path) for path in args.review_evidence], evidence_mode=args.evidence_mode)
     report["resolution_registry"] = ({"mode": "disabled_explicitly"} if args.no_resolutions else
         {"mode": "checked", "path": resolution_source.label, "sha256": resolution_source.sha256})
+    report["additional_resolution_registries"] = [{"path": src.label, "sha256": src.sha256} for src in additional]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "discovery_input": report["discovery_input"], **report["summary"]}, ensure_ascii=False))

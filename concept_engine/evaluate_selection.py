@@ -17,6 +17,7 @@ import time
 from grounded_answer import evidence, grounded_answer, select_evidence
 from knowledge_graph import ROOT, build, retrieve
 from knowledge_platform import LLMUnavailable
+from selection_policy import POLICY_VERSION, selection_contract
 
 
 SCHEMA = "keum.rag_selection_evaluation.v1"
@@ -186,6 +187,9 @@ def replay_responses(payload, graph, benchmark, retrieval, k):
         context_digest = digest({"query": case["query"], "evidence": visible})
         if row.get("selector_context_sha256", context_digest) != context_digest:
             raise ValueError("Replay selector context differs for " + row["id"])
+        analysis_digest = row.get("selector_request_analysis_sha256")
+        if analysis_digest is not None and analysis_digest != digest(selection_contract(context)):
+            raise ValueError("Replay request analysis differs for " + row["id"])
         captured[row["id"]] = response
     return captured
 
@@ -211,9 +215,11 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
     if mode == "replay" and isinstance(responses, dict) and responses.get("schema") == SCHEMA:
         identity = responses.get("model_identity")
     replay_source_sha256 = None
+    replay_source_implementation = None
     if mode == "replay":
         if isinstance(responses, dict) and responses.get("schema") == SCHEMA:
             replay_source_sha256 = digest(responses)
+            replay_source_implementation = responses.get("implementation_sha256")
         responses = replay_responses(responses, graph, benchmark, retrieval, k)
         missing = [c["id"] for c in cases if c["id"] not in responses]
         if missing:
@@ -287,7 +293,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         pipeline_scores = None
         if mode != "offline":
             if status in VALID_SELECTION or (not visible and status == "not_attempted"):
-                pipeline_scores = score_ids(answer["selected_concept_ids"], expected)
+                pipeline_scores = score_ids(answer["effective_concept_ids"], expected)
             else:
                 pipeline_scores = dict.fromkeys(("precision", "recall", "f1", "exact_match"), 0.0)
         available_lookup = {r["concept_id"]: r for r in available_rows}
@@ -307,7 +313,10 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
             "selection_attempted": answer["selection_attempted"], "selection_status": status,
             "selector_response": captured,
             "selector_context_sha256": digest({"query": case["query"], "evidence": available_rows}),
+            "selector_request_analysis_sha256": digest(selection_contract(context)),
             "selected_ids": answer["selected_concept_ids"], "selection_scores": selection_scores,
+            "effective_selected_ids": answer["effective_concept_ids"],
+            "selection_policy": answer["selection_policy"],
             "end_to_end_scores": pipeline_scores,
             "answer_status": answer["answer_status"], "fallback_reason": answer["fallback_reason"],
             "returned_ids": output_ids, "returned_evidence_scores": score_ids(output_ids, expected),
@@ -357,13 +366,17 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "model": os.getenv("KEUM_LLM_MODEL") if mode == "live" else None,
         "model_identity": identity,
         "implementation_sha256": {name: hashlib.sha256((ROOT / "concept_engine" / name).read_bytes()).hexdigest()
-                                  for name in ("grounded_answer.py", "knowledge_platform.py", "evaluate_selection.py")},
+                                  for name in ("grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py",
+                                               "selection_policy.py", "evaluate_selection.py")},
         "model_configuration": {"temperature": 0, "max_tokens": 96,
+                                "selection_policy_version": POLICY_VERSION,
                                 "response_format": os.getenv("KEUM_LLM_RESPONSE_FORMAT", "json_schema"),
                                 "request_timeout_seconds": request_timeout or float(os.getenv("KEUM_LLM_TIMEOUT", "120")),
                                 "retries": max(0, min(2, int(os.getenv("KEUM_LLM_RETRIES", "1"))))} if mode == "live" else None,
         "model_execution": {"offline": "not_run", "live": "configured_endpoint", "replay": "recorded_responses_not_live"}[mode],
         "replay_source_report_sha256": replay_source_sha256,
+        "replay_source_implementation_sha256": replay_source_implementation,
+        "replay_scope": "recorded_model_responses_scored_with_current_pipeline_policy_not_a_new_model_run" if mode == "replay" else None,
         "retrieval": {
             "mean_precision_at_k": mean([r["retrieval_precision"] for r in answerable]),
             "mean_recall_at_k": mean([r["retrieval_recall"] for r in answerable]),
@@ -373,6 +386,11 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         },
         "selection_status_counts": dict(counts), "selection_quality": llm,
         "end_to_end_quality": mean_scores(per_case, "end_to_end_scores"),
+        "pipeline_policy": {"version": POLICY_VERSION,
+                            "applied_cases": sum(r["selection_policy"]["applied"] for r in per_case),
+                            "corrected_cases": sum(r["selection_policy"]["changed"] for r in per_case),
+                            "correction_reasons": dict(Counter(r["selection_policy"]["reason"] for r in per_case
+                                                               if r["selection_policy"]["changed"]))},
         "no_context_cases": sum(not r["visible_ids"] for r in per_case),
         "registry_binding_policy": benchmark.get("registry_policy", "historical_drift_reported"),
         "benchmark_independent_human_validation": benchmark.get("independent_human_validation", False),
@@ -384,7 +402,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "registry_citation_coverage": sum(r["valid_registry_citations"] for r in per_case) / citations if citations else None,
         "rendered_citation_count": citations,
         "scientific_source_attribution": "not_evaluated_registry_ids_are_not_page_level_citations",
-        "metric_policy": "Retrieval averages use answerable cases. LLM quality averages completed responses; invalid outputs count as zero, unavailable responses are reported separately. Fallback evidence never enters LLM quality. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention. Fixture metrics concern the fixed candidate pool, not retrieval performance.",
+        "metric_policy": "Retrieval averages use answerable cases. LLM quality averages raw completed model selections before deterministic policy: invalid outputs count as zero, unavailable responses are reported separately. Exact-name scope completion and dimensional-calibration refusals never improve a raw model metric or its existing gate. They are logged separately and affect end-to-end quality only after a valid model response. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Fallback evidence never enters LLM or end-to-end quality. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention for the LLM metric; policy abstention is a distinct pipeline result. Fixture metrics concern the fixed candidate pool, not retrieval performance. Replay scores recorded model responses with the current pipeline policy, retaining the source report and implementation digests; it is not a new inference or a rewrite of a historical report.",
         "cases": per_case,
     }
 
@@ -436,18 +454,20 @@ def markdown_report(report):
         f"| LLM selection F1 | {fmt(selected.get('f1'))} |",
         f"| LLM selection exact match | {fmt(selected.get('exact_match'))} |",
         f"| End-to-end exact match, all cases | {fmt((report.get('end_to_end_quality') or {}).get('exact_match'))} |",
+        f"| Deterministic policy corrections | {report.get('pipeline_policy', {}).get('corrected_cases', 0)} |",
         f"| Invalid output rate among responses | {fmt(quality.get('invalid_output_rate'))} |",
         f"| Unavailable rate among attempts | {fmt(quality.get('unavailable_rate'))} |",
         f"| Correct model abstention rate | {fmt(quality.get('correct_abstention_rate'))} |",
         f"| False model abstention rate | {fmt(quality.get('false_abstention_rate'))} |",
         f"| Deterministic fallback rate | {fmt(report['fallback_rate'])} |",
         f"| Rendered registry citation coverage | {fmt(report['registry_citation_coverage'])} |", "",
-        "Fallback results do not contribute to any LLM quality metric. An offline run has no LLM score.", "",
-        "## Cases", "", "| Case | Expected IDs | Returned IDs | Selector status | Exact selection |",
-        "| --- | --- | --- | --- | ---: |",
+        "Fallback results do not contribute to any LLM quality metric. Policy corrections affect the pipeline metric only; all selection and abstention gates still use the raw model output. An offline run has no LLM score.", "",
+        "## Cases", "", "| Case | Expected IDs | Raw selected IDs | Returned IDs | Selector status | Policy correction | Exact raw selection |",
+        "| --- | --- | --- | --- | --- | --- | ---: |",
     ]
     for case in report["cases"]:
-        rows.append(f"| {case['id']} | {', '.join(case['expected_ids']) or 'abstain'} | {', '.join(case['returned_ids']) or 'none'} | {case['selection_status']} | {fmt((case.get('selection_scores') or {}).get('exact_match'))} |")
+        policy = case.get("selection_policy", {})
+        rows.append(f"| {case['id']} | {', '.join(case['expected_ids']) or 'abstain'} | {', '.join(case['selected_ids']) or 'none'} | {', '.join(case['returned_ids']) or 'none'} | {case['selection_status']} | {policy.get('reason') if policy.get('changed') else 'none'} | {fmt((case.get('selection_scores') or {}).get('exact_match'))} |")
     rows += ["", "## Metric definitions", "", report["metric_policy"], "",
              "## Reproduction", "", f"Benchmark SHA-256: `{report['benchmark_sha256']}`.",
              f"Registry text SHA-256: `{report['registry_text_sha256']}`.", ""]

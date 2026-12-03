@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import shutil
 import subprocess
 import sys
 import unittest
@@ -10,9 +11,10 @@ import unittest
 from concept_engine.metadata_conflicts import (
     RESOLUTION_SCHEMA, ROOT, apply_resolutions, audit_observations, build_audit,
     collect_observations, default_sources, digest, field_assertions, load_source,
-    source, verify_resolution,
+    source, verify_resolution, EVIDENCE_SCHEMA, reviewed_extraction, verify_review_evidence,
 )
 from concept_engine.verify_bibliography_batch import message_digest
+from concept_engine.test_check_page_sources import minimal_pdf
 
 
 def row(author="Alice Smith", title="A Study of Crystals", year=2009, identifier="10.1234/one", **extra):
@@ -29,9 +31,254 @@ def discovery(variants, **extra):
                         "identity_conflicts": [{"field": "author"}]}], **extra})
 
 
+def primary_fixture(root):
+    raw = b'<meta name="citation_doi" content="10.1234/one"><meta name="citation_title" content="A Study of Crystals"><meta name="citation_author" content="Alice Smith">'
+    (root / "primary.html").write_bytes(raw)
+    entry = {"evidence_id": "fixture-evidence", "doi": "10.1234/one", "title": "A Study of Crystals",
+        "source_url": "https://publisher.example/article/one", "source_representation": "raw_html",
+        "raw_source_path": "primary.html", "raw_source_sha256": hashlib.sha256(raw).hexdigest(),
+        "reviewer": "fixture reviewer", "reviewed_at": "2026-12-03",
+        "identity_locators": [{"type": "html_meta", "name": "citation_doi", "expected": ["10.1234/one"],
+            "identity_field": "doi", "identity_value": "10.1234/one"},
+            {"type": "html_meta", "name": "citation_title", "expected": ["A Study of Crystals"],
+            "identity_field": "title", "identity_value": "A Study of Crystals"}],
+        "assertions": [{"field": "author", "value": ["Alice Smith"], "qualifier": "author",
+            "locator": {"type": "html_meta", "name": "citation_author", "expected": ["Alice Smith"]}}]}
+    entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+    return entry
+
+
 class MetadataConflictTest(unittest.TestCase):
     def field(self, report, name):
         return next(f for f in report["findings"] if f["field"] == name)
+
+    def test_primary_review_requires_original_bytes_unless_replay_is_explicit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            entry = primary_fixture(root)
+            self.assertTrue(verify_review_evidence(entry, root)["raw_source_revalidated"])
+            (root / "primary.html").unlink()
+            with self.assertRaises(OSError):
+                verify_review_evidence(entry, root)
+            self.assertFalse(verify_review_evidence(entry, root, "pinned_metadata_extraction")["raw_source_revalidated"])
+
+    def test_primary_review_rejects_tampered_bytes_and_unrelated_identity_locators(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            (root / "primary.html").write_text("changed publisher response")
+            with self.assertRaisesRegex(ValueError, "primary_raw_source_digest_mismatch"):
+                verify_review_evidence(entry, root)
+            entry = primary_fixture(root)
+            for kind in ("doi", "title", "meta", "extraction", "path"):
+                with self.subTest(kind=kind):
+                    changed = copy.deepcopy(entry)
+                    if kind == "doi": changed["identity_locators"][0]["expected"] = ["10.1234/unrelated"]
+                    if kind == "title": changed["identity_locators"][1]["expected"] = ["Another Work"]
+                    if kind == "meta": changed["assertions"][0]["locator"]["expected"] = ["Another Author"]
+                    if kind == "path": changed["raw_source_path"] = "../outside.html"
+                    if kind != "extraction": changed["extraction_sha256"] = digest(reviewed_extraction(changed))
+                    else: changed["assertions"][0]["value"] = ["Tampered Author"]
+                    with self.assertRaises((ValueError, OSError)):
+                        verify_review_evidence(changed, root)
+
+    def test_primary_author_assertion_cannot_borrow_a_correct_but_different_byline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            for value in (["A Completely Different Person"], ["Alice Smith", "Invented Coauthor"]):
+                changed = copy.deepcopy(entry)
+                changed["assertions"][0]["value"] = value
+                changed["extraction_sha256"] = digest(reviewed_extraction(changed))
+                for mode in ("raw_source", "pinned_metadata_extraction"):
+                    with self.subTest(value=value, mode=mode):
+                        with self.assertRaisesRegex(ValueError, "primary_author_assertion_not_supported_by_locator"):
+                            verify_review_evidence(changed, root, mode)
+            # A title string is not an author simply because it occurs in HTML.
+            changed = copy.deepcopy(entry)
+            changed["assertions"][0].update(value=[entry["title"]], locator=entry["identity_locators"][1])
+            changed["extraction_sha256"] = digest(reviewed_extraction(changed))
+            with self.assertRaisesRegex(ValueError, "primary_author_assertion_not_supported_by_locator"):
+                verify_review_evidence(changed, root)
+
+    def test_retrieved_excerpt_cannot_claim_original_html_or_implicit_raw_verification(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            entry.update(source_representation="retrieved_publisher_excerpt", raw_source_sha256=None,
+                         retrieval_reference="fixture-primary-retrieval")
+            for loc in entry["identity_locators"]:
+                loc.update(type="retrieved_metadata", reported_values=loc.pop("expected"))
+            entry["assertions"][0]["locator"] = {"type": "retrieved_metadata", "reported_values": [["Alice Smith"]], "field_label": "author"}
+            entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+            self.assertFalse(verify_review_evidence(entry, root, "pinned_metadata_extraction")["raw_source_revalidated"])
+            with self.assertRaisesRegex(ValueError, "original_publisher_bytes_not_available"):
+                verify_review_evidence(entry, root)
+            entry["raw_source_sha256"] = "a" * 64
+            entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+            with self.assertRaisesRegex(ValueError, "retrieval_excerpt_cannot_claim_raw_source_hash"):
+                verify_review_evidence(entry, root, "pinned_metadata_extraction")
+
+    def test_source_specific_resolution_is_field_bound_and_reopens_when_proof_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); entry=primary_fixture(root)
+            path=root / "evidence.json"; document={"schema": EVIDENCE_SCHEMA, "records": [entry]}
+            path.write_text(json.dumps(document))
+            report=build_audit(discovery([row(author="Other Writer")]),review_evidence=[source("evidence.json",document)],root=root)
+            finding=self.field(report,"author")
+            self.assertEqual(finding["status"],"unresolved")
+            decision={"conflict_id":finding["conflict_id"],"reviewed_field_assertions":field_assertions(finding["observed_values"]),
+                "evidence_sha256":finding["evidence_sha256"],"reviewer":"fixture reviewer","reviewed_at":"2026-12-03", "rationale":"Checked exact primary byline",
+                "selected_value":["Alice Smith"],"required_bindings":[{"path":"evidence.json","sha256":hashlib.sha256(path.read_bytes()).hexdigest()}],
+                "verification":{"type":"publisher_metadata_review","evidence":"evidence.json","evidence_ids":[entry["evidence_id"]],"outcome":"selected_metadata_value"}}
+            result=verify_resolution(decision,finding,root)
+            self.assertTrue(result["raw_source_revalidated"])
+            for wrong in (["Unsupported Person"],None,2000):
+                altered={**decision,"selected_value":wrong}
+                with self.assertRaises(ValueError): verify_resolution(altered,finding,root)
+            (root/"primary.html").write_text("changed bytes")
+            reopened,_=apply_resolutions(report["findings"],{"schema":RESOLUTION_SCHEMA,"decisions":[decision]},root)
+            self.assertEqual(self.field({"findings":reopened},"author")["status"],"resolution_stale")
+            path.write_text(json.dumps({**document,"new_unreviewed_field":True}))
+            with self.assertRaisesRegex(ValueError,"resolution_evidence_hash_mismatch"):
+                verify_resolution(decision,finding,root,"pinned_metadata_extraction")
+
+    def test_primary_date_roles_must_explain_every_observed_year(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            entry["assertions"] = [{"field": "year", "value": year, "qualifier": role,
+                "locator": {"type": "html_text", "exact_text": f"{role} {year}"}}
+                for year, role in [(2009, "published-print"), (2022, "published-online")]]
+            entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+            document = {"schema": EVIDENCE_SCHEMA, "records": [entry]}
+            path = root / "evidence.json"; path.write_text(json.dumps(document))
+            report = build_audit(discovery([row(), row(year=2022)]), root=root,
+                review_evidence=[source("evidence.json", document)], evidence_mode="pinned_metadata_extraction")
+            finding = self.field(report, "year")
+            decision = {"evidence_sha256": finding["evidence_sha256"], "reviewer": "fixture reviewer",
+                "reviewed_at": "2026-12-03", "rationale": "Separate print and online roles", "selected_value": None,
+                "required_bindings": [{"path": "evidence.json", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}],
+                "verification": {"type": "publisher_metadata_review", "evidence": "evidence.json",
+                    "evidence_ids": [entry["evidence_id"]], "outcome": "documented_date_roles"}}
+            result = verify_resolution(decision, finding, root, "pinned_metadata_extraction")
+            self.assertFalse(result["raw_source_revalidated"])
+            for change in ("unexplained_year", "same_role", "select_year"):
+                with self.subTest(change=change):
+                    changed = copy.deepcopy(document); altered = copy.deepcopy(decision)
+                    if change == "unexplained_year": changed["records"][0]["assertions"][1]["value"] = 2021
+                    if change == "same_role": changed["records"][0]["assertions"][1]["qualifier"] = "published-print"
+                    if change == "select_year": altered["selected_value"] = 2009
+                    changed["records"][0]["extraction_sha256"] = digest(reviewed_extraction(changed["records"][0]))
+                    path.write_text(json.dumps(changed))
+                    altered["required_bindings"][0]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                    with self.assertRaises(ValueError):
+                        verify_resolution(altered, finding, root, "pinned_metadata_extraction")
+
+    @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfinfo"), "Poppler required")
+    def test_exact_pdf_metadata_is_page_bound_and_never_promotes_a_passage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            raw = minimal_pdf(["10.1234/one A Study of Crystals", "Published online March 18, 2009"])
+            (root / "primary.pdf").write_bytes(raw)
+            entry.update(source_representation="raw_pdf", raw_source_path="primary.pdf", raw_source_sha256=hashlib.sha256(raw).hexdigest())
+            entry["identity_locators"] = [{"type": "pdf_text", "page": 1, "exact_text": value,
+                "identity_field": key, "identity_value": value} for key, value in [("doi", "10.1234/one"), ("title", "A Study of Crystals")]]
+            entry["assertions"] = [{"field": "year", "value": 2009, "qualifier": "published-online",
+                "locator": {"type": "pdf_text", "page": 2, "exact_text": "Published online March 18, 2009"}}]
+            entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+            original = copy.deepcopy(entry)
+            result = verify_review_evidence(entry, root)
+            self.assertEqual(result["pdf_pages_checked"], [1, 2])
+            self.assertIn("no scientific passage approval", result["scope"])
+            self.assertEqual(entry, original)
+            for change in ("year", "role"):
+                changed = copy.deepcopy(entry)
+                changed["assertions"][0]["value" if change == "year" else "qualifier"] = 2099 if change == "year" else "published-print"
+                changed["extraction_sha256"] = digest(reviewed_extraction(changed))
+                for mode in ("raw_source", "pinned_metadata_extraction"):
+                    with self.subTest(change=change, mode=mode):
+                        with self.assertRaisesRegex(ValueError, "primary_year_assertion_not_supported_by_locator"):
+                            verify_review_evidence(changed, root, mode)
+            for page in (1, 3):
+                changed = copy.deepcopy(entry); changed["assertions"][0]["locator"]["page"] = page
+                changed["extraction_sha256"] = digest(reviewed_extraction(changed))
+                with self.assertRaises(ValueError): verify_review_evidence(changed, root)
+            (root / "primary.pdf").write_bytes(raw + b"modified")
+            with self.assertRaisesRegex(ValueError, "primary_raw_source_digest_mismatch"):
+                verify_review_evidence(entry, root)
+
+    def test_primary_online_and_bound_crossref_print_dates_need_exact_identity_roles_and_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            entry["assertions"] = [{"field": "year", "value": 2009, "qualifier": "published-online",
+                "locator": {"type": "html_text", "exact_text": "Published online 2009"}}]
+            entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+            document = {"schema": EVIDENCE_SCHEMA, "records": [entry]}
+            proof = root / "evidence.json"; proof.write_text(json.dumps(document))
+            msg = {"DOI": "10.1234/one", "title": ["A Study of Crystals"], "published-print": {"date-parts": [[2022, 1, 1]]}}
+            snapshot = {"doi": "10.1234/one", "message": msg, "message_sha256": message_digest(msg),
+                "metadata_source": "https://api.crossref.org/works/10.1234/one", "response_sha256": "a" * 64}
+            path = root / "crossref.json"; path.write_text(json.dumps({"10.1234/one": snapshot}))
+            finding = self.field(build_audit(discovery([row(), row(year=2022)]), root=root,
+                review_evidence=[source("evidence.json", document)], evidence_mode="pinned_metadata_extraction"), "year")
+            decision = {"evidence_sha256": finding["evidence_sha256"], "reviewer": "fixture", "reviewed_at": "2026-12-03",
+                "rationale": "Separate publisher online date and unmodified Crossref print date", "selected_value": None,
+                "required_bindings": [{"path": "evidence.json", "sha256": hashlib.sha256(proof.read_bytes()).hexdigest()},
+                    {"path": "crossref.json", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}],
+                "verification": {"type": "publisher_metadata_review", "evidence": "evidence.json", "evidence_ids": [entry["evidence_id"]],
+                    "outcome": "documented_date_roles", "bound_crossref_dates": [{"path": "crossref.json", "role": "published-print",
+                        "year": 2022, "message_sha256": message_digest(msg)}]}}
+            result = verify_resolution(decision, finding, root, "pinned_metadata_extraction")
+            self.assertEqual(result["bound_crossref_date_roles"][0]["year"], 2022)
+            for change in ("role", "year", "provider_error", "doi", "title", "message_hash", "unbound"):
+                with self.subTest(change=change):
+                    altered = copy.deepcopy(decision); snap = copy.deepcopy(snapshot)
+                    if change == "role": altered["verification"]["bound_crossref_dates"][0]["role"] = "issued"
+                    if change == "year": altered["verification"]["bound_crossref_dates"][0]["year"] = 2021
+                    if change == "provider_error": snap["error"] = "HTTP_503"
+                    if change == "doi": snap["message"]["DOI"] = "10.1234/other"
+                    if change == "title": snap["message"]["title"] = ["Another Work"]
+                    if change in {"doi", "title"}:
+                        snap["message_sha256"] = message_digest(snap["message"])
+                        altered["verification"]["bound_crossref_dates"][0]["message_sha256"] = snap["message_sha256"]
+                    if change == "message_hash": snap["message_sha256"] = "b" * 64
+                    path.write_text(json.dumps({"10.1234/one": snap}))
+                    altered["required_bindings"][1]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                    if change == "unbound": altered["required_bindings"].pop()
+                    with self.assertRaises(ValueError):
+                        verify_resolution(altered, finding, root, "pinned_metadata_extraction")
+
+    def test_distinct_edition_review_keeps_dois_separate_and_rejects_same_edition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entries = []
+            for suffix, edition in [("one", "First online edition"), ("two", "Second online edition")]:
+                entry = primary_fixture(root)
+                entry.update(evidence_id="edition-" + suffix, doi="10.1234/" + suffix)
+                entry["identity_locators"][0].update(expected=[entry["doi"]], identity_value=entry["doi"])
+                entry["assertions"] = [{"field": "edition", "value": edition, "qualifier": "publisher_edition",
+                    "locator": {"type": "html_text", "exact_text": edition}}]
+                entry["extraction_sha256"] = digest(reviewed_extraction(entry)); entries.append(entry)
+            document = {"schema": EVIDENCE_SCHEMA, "records": entries}
+            path = root / "evidence.json"; path.write_text(json.dumps(document))
+            report = build_audit(discovery([row(), row(identifier="10.1234/two")]), root=root,
+                review_evidence=[source("evidence.json", document)], evidence_mode="pinned_metadata_extraction")
+            finding = next(f for f in report["findings"] if f["classification"] == "identity_review")
+            decision = {"conflict_id": finding["conflict_id"], "evidence_sha256": finding["evidence_sha256"],
+                "reviewer": "fixture reviewer", "reviewed_at": "2026-12-03", "rationale": "Explicitly separate editions",
+                "selected_value": None, "required_bindings": [{"path": "evidence.json", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}],
+                "verification": {"type": "publisher_metadata_review", "evidence": "evidence.json",
+                    "evidence_ids": [entry["evidence_id"] for entry in entries], "outcome": "distinct_editions"}}
+            result = verify_resolution(decision, finding, root, "pinned_metadata_extraction")
+            self.assertFalse(result["merge_permitted"])
+            self.assertEqual(report["summary"]["subjects"], 2)
+            entries[1]["assertions"][0]["value"] = "First online edition"
+            entries[1]["assertions"][0]["locator"]["exact_text"] = "First online edition"
+            entries[1]["extraction_sha256"] = digest(reviewed_extraction(entries[1]))
+            path.write_text(json.dumps(document))
+            decision["required_bindings"][0]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            with self.assertRaisesRegex(ValueError, "publisher_distinct_edition_resolution_invalid"):
+                verify_resolution(decision, finding, root, "pinned_metadata_extraction")
+            changed_report = build_audit(discovery([row(), row(identifier="10.1234/two")]), root=root,
+                review_evidence=[source("evidence.json", document)], evidence_mode="pinned_metadata_extraction",
+                resolutions={"schema": RESOLUTION_SCHEMA, "decisions": [decision]})
+            self.assertEqual(next(f for f in changed_report["findings"] if f["conflict_id"] == finding["conflict_id"])["status"], "resolution_stale")
 
     def test_conflicting_doi_fields_are_retained_without_identifier_merge(self):
         report = build_audit(discovery([row(url="https://doi.org/10.1234/two")]))
@@ -84,9 +331,44 @@ class MetadataConflictTest(unittest.TestCase):
         report = build_audit(discovery([row(type="book"), row(type="book-review")]))
         self.assertEqual(self.field(report, "type")["classification"], "conflict")
         broad = build_audit(discovery([row(type="journal-article"), row(type="review")]))
-        self.assertEqual(self.field(broad, "type")["classification"], "possible_variant")
+        self.assertEqual(self.field(broad, "type")["classification"], "documented_variant")
         alias = build_audit(discovery([row(type="journal-article"), row(type="article")]))
         self.assertEqual(self.field(alias, "type")["classification"], "documented_variant")
+
+    def test_article_subtypes_and_edited_book_only_establish_type_compatibility(self):
+        for parent, child in [("journal-article", "editorial"), ("article", "book-review"),
+                              ("journal-article", "erratum"), ("book", "edited-book")]:
+            with self.subTest(parent=parent, child=child):
+                finding = self.field(build_audit(discovery([row(type=parent), row(type=child)])), "type")
+                self.assertEqual(finding["classification"], "documented_variant")
+                self.assertIsNone(finding["selected_value"])
+        for first, second in [("editorial", "review"), ("reference-book", "reference-entry"),
+                              ("dataset", "reference-entry"), ("book", "book-review")]:
+            with self.subTest(first=first, second=second):
+                finding = self.field(build_audit(discovery([row(type=first), row(type=second)])), "type")
+                self.assertEqual(finding["status"], "unresolved")
+
+    def test_blank_author_slots_and_structured_contacts_remain_partial(self):
+        partial = row(provider_metadata={"author": [{}, {"given": "Alice", "family": "Smith"}]})
+        report = build_audit(discovery([partial]))
+        self.assertFalse(any(f["field"] == "author" for f in report["findings"]))
+        fields = [v for o in report["observations"] for v in o["fields"]["author"]]
+        self.assertTrue(any(v["value"] == ["", "Alice Smith"] and v["state"] == "partial" for v in fields))
+        card = "<ns0:vcard>BEGIN:vCardVERSION:3.0FN:Alice SmithTITLE:ORG:Example University</ns0:vcard>"
+        report = build_audit(discovery([row(author=card)]))
+        self.assertFalse(any(f["field"] == "author" for f in report["findings"]))
+        self.assertTrue(any("author" in item["partial_fields"] for item in report["incomplete_observations"]))
+        self.assertTrue(any(card in v["value"] for o in report["observations"] for v in o["fields"]["author"]))
+
+    def test_multilingual_title_and_deposited_subtitle_are_jointly_preserved(self):
+        first, second = "Opções Terapêuticas para Melioidose", "Therapeutic Options for Melioidosis"
+        report = build_audit(discovery([row(title=first, provider_metadata={"title": [first, second], "subtitle": [second]})]))
+        finding = self.field(report, "title")
+        self.assertEqual(finding["classification"], "documented_variant")
+        self.assertTrue(any(v["value"] == second for v in finding["observed_values"]))
+        self.assertIsNone(finding["selected_value"])
+        unrelated = build_audit(discovery([row(title=first, provider_metadata={"title": [first, second], "subtitle": [second]}), row(title="An unrelated study")]))
+        self.assertEqual(self.field(unrelated, "title")["classification"], "conflict")
 
     def test_author_names_roles_and_corporate_authors_are_not_silently_discarded(self):
         initial = build_audit(discovery([row(), row(author="A. Smith")]))

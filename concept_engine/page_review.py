@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -60,10 +61,22 @@ def validate_review(row, catalog=None, refs=None):
         raise ValueError("Unknown passage review status")
     if row["status"] != "verified":
         return False
-    required = ("id", "reference_id", "edition", "excerpt", "statement", "reviewer",
+    required = ("id", "reference_id", "edition", "statement", "reviewer",
                 "scope_note", "source_identity_note")
     if not all(_text(row.get(k)) for k in required):
         raise ValueError("Verified review lacks evidence/provenance")
+    # A short exact token-window digest can locate a reviewed passage without
+    # republishing its wording. It is not a semantic or fuzzy-text match.
+    if "excerpt_digest" in row:
+        anchor = row["excerpt_digest"]
+        if "excerpt" in row or not isinstance(anchor, dict) or set(anchor) != {"method", "sha256", "word_count"}:
+            raise ValueError("Use exactly one excerpt representation")
+        if anchor["method"] != "sha256_nfkc_whitespace_dehyphenated_tokens_v1" or \
+                not isinstance(anchor["sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",anchor["sha256"]) or \
+                type(anchor["word_count"]) is not int or not 1 <= anchor["word_count"] <= 40:
+            raise ValueError("Invalid exact excerpt digest")
+    elif not _text(row.get("excerpt")):
+        raise ValueError("Verified review requires a short excerpt or exact excerpt digest")
     if type(row.get("concept_id")) is not int or row["concept_id"] <= 0:
         raise ValueError("Invalid concept ID")
     if row.get("relation") not in RELATIONS:
@@ -152,12 +165,27 @@ def queue(catalog, refs, reviews=()):
     return tasks
 
 
+def location_counts(verified):
+    # Several concept attributions can refer to one page of one source. Keep
+    # these denominators separate instead of inflating the amount read.
+    locations = {(("sha256", r["source_sha256"]) if r.get("source_sha256")
+                  else ("url", r["source_url"].split("#", 1)[0]),
+                  r["locator"]["kind"], r["locator"].get("pdf_page_index")
+                  if r["locator"]["kind"] == "pdf_page" else r["locator"]["section"])
+                 for r in verified}
+    return {"unique_source_locations": len(locations),
+            "unique_pdf_pages": sum(location[1] == "pdf_page" for location in locations),
+            "unique_html_sections": sum(location[1] == "html_section" for location in locations)}
+
+
 def audit(catalog, refs, reviews):
     verified = validate_reviews(reviews, catalog, refs)
     tasks = queue(catalog, refs, reviews)
     located = sum(bool(t["evidence_ids"]) for t in tasks)
     return {"schema": "keum.page-review-audit.v1", "generated_by": GENERATOR, "thematic_links": len(tasks),
             "located_passages": len(verified), "links_with_passages": located,
+            "located_passages_counting_unit": "attribution review rows, not distinct pages or works",
+            **location_counts(verified),
             "pending_links": len(tasks) - located,
             "references_with_passages": len({r["reference_id"] for r in verified}),
             "concepts_with_passages": len({r["concept_id"] for r in verified}),
@@ -167,17 +195,39 @@ def audit(catalog, refs, reviews):
             "policy": "Located passages are not whole-work reviews, independent replications, or proof of KEUM claims."}
 
 
+def normalized_passage_text(value):
+    value = unicodedata.normalize("NFKC", value).replace("\u00ad", "")
+    value = re.sub(r"(?<=\w)[-‐]\s*\n\s*(?=\w)", "", value)
+    return " ".join(value.split())
+
+
+def make_excerpt_digest(text):
+    """Fingerprint a short, actually reviewed anchor; does not approve a row."""
+    normalized = normalized_passage_text(text)
+    count = len(normalized.split())
+    if not 1 <= count <= 40:
+        raise ValueError("An exact excerpt anchor must contain 1 to 40 words")
+    return {"method":"sha256_nfkc_whitespace_dehyphenated_tokens_v1",
+            "sha256":hashlib.sha256(normalized.encode()).hexdigest(),"word_count":count}
+
+
 def passage_text_matches(row, text):
     """Check a quote against supplied page/section text; never changes review status.
 
     This tolerates layout whitespace and line-end hyphenation, not fuzzy semantics.
     The caller must supply text from the claimed locator, not arbitrary full text.
     """
-    def normalize(value):
-        value = unicodedata.normalize("NFKC", value).replace("\u00ad", "")
-        value = re.sub(r"(?<=\w)[-‐]\s*\n\s*(?=\w)", "", value)
-        return " ".join(value.split())
-    return bool(row.get("excerpt")) and normalize(row["excerpt"]) in normalize(text)
+    normalized = normalized_passage_text(text)
+    if "excerpt_digest" in row:
+        anchor = row["excerpt_digest"]
+        count = anchor.get("word_count") if isinstance(anchor,dict) else None
+        if type(count) is not int or not 1 <= count <= 40 or \
+                anchor.get("method") != "sha256_nfkc_whitespace_dehyphenated_tokens_v1":
+            return False
+        words = normalized.split()
+        return any(hashlib.sha256(" ".join(words[start:start+count]).encode()).hexdigest() == anchor.get("sha256")
+                   for start in range(len(words)-count+1))
+    return bool(row.get("excerpt")) and normalized_passage_text(row["excerpt"]) in normalized
 
 
 def write_generated(outputs, protected_paths=(), refresh=False):

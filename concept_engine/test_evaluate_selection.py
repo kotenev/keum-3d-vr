@@ -378,6 +378,46 @@ class SelectionEvaluationTests(unittest.TestCase):
         self.assertEqual(report["end_to_end_quality"]["exact_match"], 0)
         self.assertTrue(check_gates(report, min_end_to_end_exact_match=0.1))
 
+    def test_policy_completion_does_not_rescue_raw_model_quality_or_abstention_gate(self):
+        cases = self.benchmark()["cases"][:1]
+        report = evaluate(self.graph, self.benchmark(cases), mode="replay", retrieval="fixture",
+                          responses={"positive": '{"concept_ids":[]}'})
+        case = report["cases"][0]
+        self.assertEqual(case["selected_ids"], [])
+        self.assertEqual(case["effective_selected_ids"], ["concept:2"])
+        self.assertEqual(case["selector_response"]["response"], '{"concept_ids":[]}')
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
+        self.assertEqual(report["selection_quality"]["false_abstention_rate"], 1)
+        self.assertEqual(report["end_to_end_quality"]["exact_match"], 1)
+        self.assertEqual(report["pipeline_policy"]["corrected_cases"], 1)
+        self.assertEqual(len(check_gates(report, min_exact_match=0.5, max_false_abstention_rate=0.1)), 2)
+
+    def test_policy_unit_refusal_is_not_a_correct_model_abstention(self):
+        cases = self.benchmark()["cases"][1:]
+        cases[0]["query"] = "Convert Target into SI coulombs."
+        report = evaluate(self.graph, self.benchmark(cases), mode="replay", retrieval="fixture",
+                          responses={"negative": '{"concept_ids":["concept:2"]}'})
+        self.assertEqual(report["selection_quality"]["correct_abstention_rate"], 0)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
+        self.assertEqual(report["end_to_end_quality"]["exact_match"], 1)
+        self.assertEqual(report["cases"][0]["answer_status"], "policy_abstention")
+        self.assertTrue(check_gates(report, min_correct_abstention_rate=0.75))
+
+    def test_raw_and_effective_outputs_replay_separately_and_bind_request_analysis(self):
+        benchmark = self.benchmark()
+        live = evaluate(self.graph, benchmark, mode="live", retrieval="fixture",
+                        selector=lambda _: '{"concept_ids":[]}')
+        replay = evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=live)
+        self.assertEqual(replay["pipeline_policy"], live["pipeline_policy"])
+        self.assertEqual(replay["end_to_end_quality"], live["end_to_end_quality"])
+        self.assertEqual(replay["replay_source_implementation_sha256"], live["implementation_sha256"])
+        for original, reproduced in zip(live["cases"], replay["cases"]):
+            for key in ("selection_scores", "selected_ids", "effective_selected_ids", "selection_policy"):
+                self.assertEqual(original[key], reproduced[key])
+        live["cases"][0]["selector_request_analysis_sha256"] = "tampered"
+        with self.assertRaisesRegex(ValueError, "Replay request analysis differs"):
+            evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=live)
+
     def test_replay_rejects_retrieval_algorithm_drift_without_text_changes(self):
         benchmark = self.benchmark()
         report = evaluate(self.graph, benchmark, mode="live", retrieval="lexical",

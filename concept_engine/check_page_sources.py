@@ -19,7 +19,7 @@ import tempfile
 import unicodedata
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urldefrag
 
 if __package__:
     from .page_review import passage_text_matches, validate_reviews
@@ -27,7 +27,9 @@ else:
     from page_review import passage_text_matches, validate_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_SOURCE_BYTES = 30 * 1024 * 1024
+# The located 600-page Babbitt scan is 41.7 MB. Keep a finite download/cache
+# bound while allowing that actual source, rather than silently truncating it.
+MAX_SOURCE_BYTES = 64 * 1024 * 1024
 POLICY = ("Reproducibility check of previously reviewed short excerpts only. "
           "No review ledger changes, claim approval, source-quality appraisal or full-text publication.")
 
@@ -56,7 +58,9 @@ class _HttpsRedirects(urllib.request.HTTPRedirectHandler):
 
 def cache_path(cache_dir, row):
     extension = ".pdf" if row["locator"]["kind"] == "pdf_page" else ".html"
-    return Path(cache_dir) / (hashlib.sha256(row["source_url"].encode()).hexdigest() + extension)
+    # A URI fragment is a locator in one representation, not a second file.
+    url = urldefrag(row["source_url"])[0]
+    return Path(cache_dir) / (hashlib.sha256(url.encode()).hexdigest() + extension)
 
 
 def _download(url, timeout):
@@ -221,31 +225,56 @@ def check_sources(document, catalog, references, cache_dir, online=False, refres
         raise ValueError("Passage ledger reviews must be a list")
     reviews = validate_reviews(document["reviews"], catalog, references)
     results = []
-    for row in reviews:
-        result = {"review_id":row["id"],"reference_id":row["reference_id"],"concept_id":row["concept_id"],
+    groups = {}
+    for position, row in enumerate(reviews):
+        key = (urldefrag(row["source_url"])[0], row["locator"]["kind"])
+        groups.setdefault(key, []).append((position, row))
+    source_origins = Counter()
+    failed_sources = 0
+    # Fetch each representation once, including --refresh, and process its
+    # passages together. At most one bounded source byte buffer is kept live.
+    # Each review retains its own hash/page/section check and result.
+    for group in groups.values():
+        source_error = None
+        try:
+            raw, path, origin = _source_bytes(group[0][1], cache_dir, online, refresh, timeout)
+            digest = hashlib.sha256(raw).hexdigest()
+            source_origins[origin] += 1
+        except SourceCheckError as exc:
+            source_error = (exc.code, exc.http_status)
+        except OSError:
+            source_error = ("local_cache_io_error", None)
+        if source_error:
+            failed_sources += 1
+        for position, row in group:
+            result = {"review_id":row["id"],"reference_id":row["reference_id"],"concept_id":row["concept_id"],
                   "locator_kind":row["locator"]["kind"],"source_url":row["source_url"],
                   "source_version_pinned":bool(row.get("source_sha256")),
+                  "passage_anchor_representation":"exact_token_digest" if "excerpt_digest" in row else "short_excerpt",
                   "scientific_support_established":False,"whole_work_reviewed":False,
                   "ledger_modified":False}
-        try:
-            raw, path, origin = _source_bytes(row, cache_dir, online, refresh, timeout)
-            digest = hashlib.sha256(raw).hexdigest()
-            result.update({"observed_sha256":digest,"source_origin":origin,"source_bytes":len(raw)})
-            expected = row.get("source_sha256")
-            if expected and digest != expected:
-                raise SourceCheckError("source_sha256_mismatch")
-            result["digest_match"] = True if expected else None
-            result.update(_check_pdf(row, raw, path, timeout) if row["locator"]["kind"] == "pdf_page" else _check_html(row, raw))
-        except SourceCheckError as exc:
-            result.update({"status":"blocked","error":exc.code})
-            if exc.http_status:
-                result["http_status"] = exc.http_status
-        except OSError:
-            result.update({"status":"blocked","error":"local_cache_io_error"})
-        results.append(result)
+            try:
+                if source_error:
+                    raise SourceCheckError(*source_error)
+                result.update({"observed_sha256":digest,"source_origin":origin,"source_bytes":len(raw)})
+                expected = row.get("source_sha256")
+                if expected and digest != expected:
+                    raise SourceCheckError("source_sha256_mismatch")
+                result["digest_match"] = True if expected else None
+                result.update(_check_pdf(row, raw, path, timeout) if row["locator"]["kind"] == "pdf_page" else _check_html(row, raw))
+            except SourceCheckError as exc:
+                result.update({"status":"blocked","error":exc.code})
+                if exc.http_status:
+                    result["http_status"] = exc.http_status
+            except OSError:
+                result.update({"status":"blocked","error":"local_cache_io_error"})
+            results.append((position, result))
+    results = [result for _, result in sorted(results, key=lambda item: item[0])]
     counts = dict(sorted(Counter(r["status"] for r in results).items()))
     return {"schema":"keum.page-source-checks.v1","mode":"online" if online else "offline",
             "policy":POLICY,"checked_reviews":len(results),"results":results,"status_counts":counts,
+            "unique_source_representations":len(groups),"source_origins":dict(source_origins),
+            "failed_source_representations":failed_sources,"max_source_bytes":MAX_SOURCE_BYTES,
             "matched_count":sum(r["status"].startswith("matched_") for r in results),
             "blocked_count":sum(r["status"] == "blocked" for r in results),
             "ledger_modified":False,"scientific_claims_approved":0,"new_passage_reviews":0}

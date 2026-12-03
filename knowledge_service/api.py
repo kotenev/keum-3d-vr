@@ -3,7 +3,7 @@ from functools import lru_cache
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
-from knowledge_graph import build, retrieve
+from knowledge_graph import build, retrieve, preserve_named_results
 from knowledge_platform import review_candidates
 from grounded_answer import grounded_answer, select_evidence
 from qdrant_client import QdrantClient, models
@@ -79,6 +79,7 @@ def search(q:str=Query(min_length=1,max_length=500),semantic:bool=False,llm:bool
         hits=c.query_points(name,query=encoder().encode(q,normalize_embeddings=True).tolist(),limit=k).points
         lookup={n["id"]:n for n in g["nodes"]}
         result={"query":q,"results":[{"score":h.score,"concept":lookup[h.payload["node_id"]],"neighbors":[{"edge":e,"node":lookup[e["target"] if e["source"]==h.payload["node_id"] else e["source"]]} for e in g["edges"] if h.payload["node_id"] in (e["source"],e["target"])]} for h in hits]}
+        result=preserve_named_results(g,result,k)
     if llm:
         result.update(grounded_answer(result,select_evidence))
     return result

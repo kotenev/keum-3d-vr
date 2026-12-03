@@ -6,6 +6,7 @@ An accepted selection is syntactically valid; relevance is measured by the bench
 import json
 import os
 from knowledge_platform import synthesize, LLMUnavailable
+from selection_policy import POLICY_VERSION, apply_selection_contract, visible_records
 
 
 class InvalidSelection(ValueError):
@@ -13,15 +14,9 @@ class InvalidSelection(ValueError):
 
 
 def evidence(context):
-    rows = []
-    for hit in context.get("results", [])[:5]:
-        n = hit["concept"]
-        desc = str(n.get("description") or "").strip()
-        if desc:
-            rows.append({"concept_id": n["id"], "label": n["label"],
-                         "excerpt": desc[:1200],
-                         "status": "registry_description_not_independent_evidence"})
-    return rows
+    return [{"concept_id": row["id"], "label": row["label"], "excerpt": row["description"],
+             "status": "registry_description_not_independent_evidence"}
+            for row in visible_records(context)]
 
 
 def _unique_keys(pairs):
@@ -61,7 +56,9 @@ def grounded_answer(context, selector=None):
     rows = evidence(context)
     diagnostics = {"selection_attempted": False,
                    "selection_status": "not_attempted",
-                   "selected_concept_ids": []}
+                   "selected_concept_ids": [], "effective_concept_ids": [],
+                   "selection_policy": {"version": POLICY_VERSION, "applied": False,
+                                        "changed": False, "reason": "no_valid_model_selection"}}
     if not rows:
         return {"answer": "No matching registry description is available.",
                 "answer_status": "insufficient_evidence", "fallback_reason": None,
@@ -73,15 +70,20 @@ def grounded_answer(context, selector=None):
         diagnostics["selection_attempted"] = True
         try:
             ids = validate_selection(selector(context), rows)
+            # Keep raw model decisions observable. Policy completion/refusal is
+            # a pipeline operation, never silently counted as model correctness.
             diagnostics["selected_concept_ids"] = ids
-            if not ids:
+            diagnostics["selection_status"] = "accepted" if ids else "abstained"
+            effective, policy = apply_selection_contract(context, ids)
+            diagnostics["effective_concept_ids"] = effective
+            diagnostics["selection_policy"] = policy
+            if not effective:
                 return {"answer": "The supplied registry descriptions do not contain enough information to answer this question.",
-                        "answer_status": "insufficient_evidence", "fallback_reason": None,
-                        "evidence": [], **diagnostics, "selection_status": "abstained"}
-            selected = [r for r in rows if r["concept_id"] in ids]
-            status = "grounded_selection"
+                        "answer_status": "policy_abstention" if policy["changed"] else "insufficient_evidence",
+                        "fallback_reason": None, "evidence": [], **diagnostics}
+            selected = [r for cid in effective for r in rows if r["concept_id"] == cid]
+            status = "policy_grounded_selection" if policy["changed"] else "grounded_selection"
             reason = None
-            diagnostics["selection_status"] = "accepted"
         except LLMUnavailable:
             diagnostics["selection_status"] = "unavailable"
             reason = "selector_unavailable"

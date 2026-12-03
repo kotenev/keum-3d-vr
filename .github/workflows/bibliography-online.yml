@@ -42,6 +42,9 @@ jobs:
         run: >-
           python3 -m concept_engine.metadata_conflicts
           --discovery build/bibliography/discovery.json
+          --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
+          --evidence-mode pinned_metadata_extraction
+          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts.json
       - name: Export bibliography

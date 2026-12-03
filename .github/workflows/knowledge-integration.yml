@@ -9,7 +9,7 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       NEO4J_PASSWORD: ci-local-test-password
       PYTHONPATH: concept_engine
@@ -18,6 +18,37 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
+      - name: Verify frozen selector implementation and pre-run challenge
+        env:
+          SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-03.json")
+          manifest = json.loads(manifest_path.read_text())
+          assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
+          expected = manifest["implementation_files_sha256"]
+          actual = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in expected}
+          assert actual == expected, "Frozen RAG implementation changed; this is not the registered challenge run"
+          digest = hashlib.sha256(json.dumps(actual, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+          assert digest == manifest["implementation_digest_sha256"]
+          challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
+          assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
+          assert manifest["implementer_had_read_challenge_cases_at_freeze"] is False
+          record = {"status": "passed", "verified_at": datetime.now(timezone.utc).isoformat(),
+                    "workflow_head_sha": os.environ["SOURCE_HEAD_SHA"],
+                    "checkout_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "implementation_digest_sha256": digest,
+                    "freeze_manifest_file_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+                    "challenge_file_sha256": challenge_sha,
+                    "scope": "byte binding before model setup; not independent human validation"}
+          out = Path("build/rag-evaluation/challenge-preflight.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
       - name: Graph and claim unit tests
         run: |
           python -m unittest discover -s concept_engine -p 'test_*.py' -v
@@ -62,14 +93,12 @@ jobs:
           python - <<'PY'
           import json
           r = json.load(open('/tmp/llm.json'))
-          assert r['answer_status'] in ('grounded_selection', 'registry_fallback', 'insufficient_evidence')
-          if r['answer_status'] == 'insufficient_evidence':
-              assert r['selection_status'] == 'abstained'
-              assert r['evidence'] == []
-          else:
-              assert r['evidence'][0]['concept_id'] == 'concept:41'
-              assert r['evidence'][0]['excerpt'] in r['answer']
-              assert 'merkaba' in r['answer'].lower()
+          assert r['selection_status'] in ('accepted', 'abstained'), "API model error is not successful selection"
+          assert r['answer_status'] in ('grounded_selection', 'policy_grounded_selection')
+          assert r['effective_concept_ids'] == ['concept:41']
+          assert r['evidence'][0]['concept_id'] == 'concept:41'
+          assert r['evidence'][0]['excerpt'] in r['answer']
+          assert 'merkaba' in r['answer'].lower()
           print(r['answer_status'], r['selection_status'])
           PY
       - name: Measure LLM evidence-selection quality independently of fallback
@@ -82,7 +111,7 @@ jobs:
         run: |
           python concept_engine/evaluate_selection.py --mode offline --retrieval lexical --out build/rag-evaluation/offline.json
           python concept_engine/evaluate_selection.py --mode live --retrieval fixture --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --min-correct-abstention-rate 0.75 --max-false-abstention-rate 0.10 --out build/rag-evaluation/live.json
-      - name: Diagnose frozen holdout with live lexical retrieval and selection
+      - name: Regress exposed former holdout with live lexical retrieval and selection
         id: holdout-diagnostic
         if: always() && steps.llm-smoke.outcome == 'success'
         continue-on-error: true
@@ -94,39 +123,88 @@ jobs:
         run: |
           python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/holdout-offline.json
           python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/holdout-live.json
-      - name: Report selection and holdout outcomes separately
+      - name: Diagnose pre-run challenge with frozen selector and live lexical retrieval
+        id: challenge-diagnostic
+        if: always() && steps.llm-smoke.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 13
+        env:
+          KEUM_LLM_BASE_URL: http://localhost:11434/v1
+          KEUM_LLM_MODEL: qwen2.5:3b
+          KEUM_LLM_RETRIES: '0'
+        run: |
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_challenge_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/challenge-offline.json
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_challenge_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/challenge-live.json
+      - name: Report raw model, pipeline, regression and challenge outcomes separately
         if: always()
         env:
           FIXTURE_OUTCOME: ${{ steps.established-selection.outcome }}
           HOLDOUT_OUTCOME: ${{ steps.holdout-diagnostic.outcome }}
+          CHALLENGE_OUTCOME: ${{ steps.challenge-diagnostic.outcome }}
         run: |
           python - <<'PY'
-          import json, os
+          import hashlib, json, os
           from pathlib import Path
           results = {"established_fixture_step": os.environ["FIXTURE_OUTCOME"],
                      "holdout_diagnostic_step": os.environ["HOLDOUT_OUTCOME"],
-                     "holdout_role": "AI-authored diagnostic, not independent human validation"}
-          for name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json")):
+                     "challenge_diagnostic_step": os.environ["CHALLENGE_OUTCOME"],
+                     "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",
+                     "challenge_role": "AI-authored before implementation review and model run; prior failure classes known; not independent human validation"}
+          for name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json"), ("challenge", "challenge-live.json")):
               path = Path("build/rag-evaluation") / filename
               results[name] = {"status": "not_produced"}
               if path.exists():
                   report = json.loads(path.read_text())
                   results[name] = {key: report.get(key) for key in (
                       "status", "gates_passed", "gate_failures", "registry_drift", "case_count",
-                      "retrieval", "selection_quality", "end_to_end_quality", "benchmark_sha256", "model_identity")}
+                      "retrieval", "selection_quality", "end_to_end_quality", "pipeline_policy",
+                      "benchmark_sha256", "benchmark_file_sha256", "model_identity", "implementation_sha256")}
+                  provenance = {key: report.get(key) for key in (
+                      "benchmark_sha256", "benchmark_file_sha256", "registry_text_sha256",
+                      "model_identity", "implementation_sha256", "mode", "model_execution")}
+                  provenance["source_complete_report_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                  raw_view = {"schema": "keum.rag_raw_model_view.v1", **provenance,
+                              "selection_quality": report.get("selection_quality"),
+                              "scope": "Raw model responses before deterministic policy; replay uses the complete report",
+                              "cases": [{key: row.get(key) for key in (
+                                  "id", "expected_ids", "selected_ids", "selection_status", "selector_response",
+                                  "selection_scores", "selector_context_sha256", "selector_request_analysis_sha256")}
+                                  for row in report.get("cases", [])]}
+                  pipeline_view = {"schema": "keum.rag_pipeline_view.v1", **provenance,
+                                   "end_to_end_quality": report.get("end_to_end_quality"),
+                                   "pipeline_policy": report.get("pipeline_policy"),
+                                   "scope": "System outcome after valid model response and explicit policy; not raw model quality",
+                                   "cases": [{key: row.get(key) for key in (
+                                       "id", "expected_ids", "effective_selected_ids", "returned_ids", "answer_status",
+                                       "fallback_reason", "end_to_end_scores", "selection_policy")}
+                                       for row in report.get("cases", [])]}
+                  path.with_name(path.stem + "-raw-model.json").write_text(json.dumps(raw_view, ensure_ascii=False, indent=2) + "\n")
+                  path.with_name(path.stem + "-pipeline.json").write_text(json.dumps(pipeline_view, ensure_ascii=False, indent=2) + "\n")
           out = Path("build/rag-evaluation/workflow-outcomes.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               summary.write("## RAG evaluations\n\n")
               summary.write("Established fixture: **" + results["established_fixture_step"] + "**.\n\n")
-              summary.write("Frozen lexical holdout diagnostic: **" + results["holdout_diagnostic_step"] + "**.\n\n")
-              summary.write("A successful integration job does not imply the diagnostic passed; see its gate failures and raw responses. The holdout is AI-authored, not independently human validated.\n")
-              for name in ("fixture", "holdout"):
+              summary.write("Exposed former holdout regression: **" + results["holdout_diagnostic_step"] + "**.\n\n")
+              summary.write("Pre-run frozen-implementation challenge: **" + results["challenge_diagnostic_step"] + "**.\n\n")
+              summary.write("A successful integration job does not imply either diagnostic passed; inspect actual step outcomes, gate failures and raw responses. All labels are AI-authored, not independently human validated. The previous holdout is now regression data.\n\n")
+              summary.write("| Set | Raw model exact match | End-to-end exact match | Policy corrections |\n| --- | ---: | ---: | ---: |\n")
+              for name in ("fixture", "holdout", "challenge"):
+                  row = results[name]
+                  raw = ((row.get("selection_quality") or {}).get("quality") or {}).get("exact_match")
+                  effective = (row.get("end_to_end_quality") or {}).get("exact_match")
+                  corrections = (row.get("pipeline_policy") or {}).get("corrected_cases")
+                  fmt = lambda value: "not measured" if value is None else str(value)
+                  summary.write("| " + name + " | " + fmt(raw) + " | " + fmt(effective) + " | " + fmt(corrections) + " |\n")
+              summary.write("\nRaw model gates remain unchanged; deterministic corrections do not improve their score.\n\n")
+              for name in ("fixture", "holdout", "challenge"):
                   for failure in results[name].get("gate_failures") or []:
                       summary.write("- " + name + ": " + failure + "\n")
           if results["holdout_diagnostic_step"] != "success":
-              print("::warning::Holdout diagnostic did not pass; inspect workflow-outcomes.json and holdout-live.json.")
+              print("::warning::Exposed holdout regression did not pass; inspect workflow-outcomes.json and holdout-live.json.")
+          if results["challenge_diagnostic_step"] != "success":
+              print("::warning::Pre-run challenge diagnostic did not pass; inspect workflow-outcomes.json and challenge-live.json.")
           PY
       - name: Logs
         if: always()
@@ -140,6 +218,8 @@ jobs:
             build/rag-evaluation/
             data/rag_selection_benchmark_current.json
             data/rag_selection_holdout_2026-12-03.json
+            data/rag_selection_challenge_2026-12-03.json
+            data/rag_selection_policy_freeze_2026-12-03.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

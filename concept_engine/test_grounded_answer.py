@@ -40,6 +40,9 @@ class SelectionContractTests(unittest.TestCase):
         self.assertNotIn("Unrelated description.", result["answer"])
 
     def test_explicit_abstention_does_not_fall_back(self):
+        # A missing requested fact must stay an abstention. A plain exact-name
+        # description lookup now has a separately reported deterministic route.
+        self.ctx["query"] = "Wanted: give its experimentally measured mass."
         result = grounded_answer(self.ctx, lambda _: '{"concept_ids":[]}')
         self.assertEqual(result["selection_status"], "abstained")
         self.assertEqual(result["answer_status"], "insufficient_evidence")
@@ -117,7 +120,7 @@ class SelectionContractTests(unittest.TestCase):
         import json
         from unittest.mock import patch, MagicMock
         from knowledge_platform import synthesize
-        self.ctx["results"] = [{"concept": {"id": f"concept:{n}", "label": str(n)}}
+        self.ctx["results"] = [{"concept": {"id": f"concept:{n}", "label": str(n), "description": "Registry text."}}
                                for n in range(1, 7)]
         response = MagicMock()
         response.__enter__.return_value = io.StringIO(
@@ -133,6 +136,26 @@ class SelectionContractTests(unittest.TestCase):
         self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("minItems", schema["properties"]["concept_ids"])
         self.assertEqual(schema["required"], ["concept_ids"])
+
+    def test_prompt_separates_registry_lookup_from_scientific_evidence(self):
+        import io
+        import json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        response = MagicMock()
+        response.__enter__.return_value = io.StringIO(
+            json.dumps({"choices": [{"message": {"content": '{"concept_ids":[]}'}}]}))
+        with patch.dict("os.environ", {"KEUM_LLM_BASE_URL": "http://localhost:11434/v1", "KEUM_LLM_MODEL": "test"}), \
+             patch("knowledge_platform.urllib.request.urlopen", return_value=response) as call:
+            synthesize(self.ctx, selection_only=True)
+        payload = json.loads(call.call_args.args[0].data)
+        prompt = payload["messages"][0]["content"]
+        supplied = json.loads(payload["messages"][1]["content"])
+        self.assertIn("does not endorse its truth", prompt)
+        self.assertIn("explicit unit or dimensional calibration", prompt)
+        self.assertEqual(set(supplied), {"records", "question", "request_analysis"})
+        self.assertEqual(supplied["request_analysis"]["required_named_ids"], ["concept:2"])
+        self.assertNotIn("relevant_ids", json.dumps(supplied))
 
     def test_legacy_json_mode_requires_explicit_configuration(self):
         from unittest.mock import patch

@@ -161,6 +161,66 @@ class SourceReproductionTest(unittest.TestCase):
             with self.subTest(url=url),self.assertRaises(SourceCheckError):
                 _https(url)
 
+    @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfinfo"),"Poppler required")
+    def test_refresh_fetches_shared_pdf_once_but_checks_each_locator_and_hash(self):
+        first = copy.deepcopy(self.row)
+        second = copy.deepcopy(self.row)
+        second.update(id="PAGE-2", source_sha256="0" * 64)
+        third = copy.deepcopy(self.row)
+        third.update(id="PAGE-3", excerpt="Unrelated first page")
+        third["locator"]["pdf_page_index"] = 0
+        ledger = {"schema":"keum.page-attributions.v1", "reviews":[first, second, third]}
+        with patch("concept_engine.check_page_sources._download", return_value=self.raw) as download:
+            report = check_sources(ledger,self.catalog,self.refs,self.cache,online=True,refresh=True)
+        self.assertEqual(download.call_count,1)
+        self.assertEqual(report["unique_source_representations"],1)
+        self.assertEqual(report["source_origins"],{"https_download":1})
+        self.assertEqual([x["review_id"] for x in report["results"]],["PAGE-1","PAGE-2","PAGE-3"])
+        self.assertEqual(report["matched_count"],2)
+        self.assertEqual(report["results"][1]["error"],"source_sha256_mismatch")
+
+    def test_html_fragments_share_bytes_but_have_independent_section_checks(self):
+        first = self.html_row()
+        second = copy.deepcopy(first)
+        second.update(id="SECTION-2", source_url="https://example.org/page#different")
+        second["locator"]["section"] = "Other section"
+        raw = b"<h2>What is the evidence?</h2><p>A short exact located passage</p><h2>Other section</h2><p>Unrelated</p>"
+        ledger = {"schema":"keum.page-attributions.v1", "reviews":[first,second]}
+        with patch("concept_engine.check_page_sources._download",return_value=raw) as download:
+            report = check_sources(ledger,self.catalog,self.refs,self.cache,online=True,refresh=True)
+        self.assertEqual(download.call_count,1)
+        self.assertEqual(cache_path(self.cache,first),cache_path(self.cache,second))
+        self.assertEqual(report["matched_count"],1)
+        self.assertEqual(report["results"][1]["error"],"excerpt_not_found_in_declared_html_section")
+
+    def test_one_failed_representation_marks_all_its_passages_without_retries(self):
+        second = {**self.row,"id":"PAGE-2"}
+        ledger = {"schema":"keum.page-attributions.v1","reviews":[self.row,second]}
+        with patch("concept_engine.check_page_sources._download",side_effect=SourceCheckError("source_http_error",403)) as download:
+            report = check_sources(ledger,self.catalog,self.refs,self.cache,online=True,refresh=True)
+        self.assertEqual(download.call_count,1)
+        self.assertEqual(report["blocked_count"],2)
+        self.assertEqual(report["failed_source_representations"],1)
+        self.assertTrue(all(x["http_status"]==403 for x in report["results"]))
+
+    def test_size_bound_remains_enforced_for_cached_sources(self):
+        with patch("concept_engine.check_page_sources.MAX_SOURCE_BYTES",len(self.raw)-1):
+            report = self.check(raw=self.raw)
+        self.assertEqual(report["results"][0]["error"],"source_exceeds_size_limit")
+
+    def test_url_queries_are_distinct_representations_and_input_order_is_retained(self):
+        first = self.html_row()
+        second = {**first,"id":"SECTION-2","source_url":"https://example.org/page?version=2"}
+        third = {**first,"id":"SECTION-3"}
+        raw = b"<h2>What is the evidence?</h2><p>A short exact located passage</p>"
+        ledger = {"schema":"keum.page-attributions.v1","reviews":[first,second,third]}
+        with patch("concept_engine.check_page_sources._download",return_value=raw) as download:
+            report = check_sources(ledger,self.catalog,self.refs,self.cache,online=True,refresh=True)
+        self.assertEqual(download.call_count,2)
+        self.assertEqual(report["unique_source_representations"],2)
+        self.assertEqual([x["review_id"] for x in report["results"]],["PAGE-1","SECTION-2","SECTION-3"])
+        self.assertEqual(report["matched_count"],3)
+
 
 if __name__ == "__main__":
     unittest.main()

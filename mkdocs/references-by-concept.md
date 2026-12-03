@@ -9,11 +9,13 @@
 | Концепции | 581 |
 | Библиографические записи | 605 |
 | Тематические связи «концепция — запись» | 7319 |
-| Записи с editor-reviewed-metadata | 548 |
-| Локализованные отрывки, прошедшие структурную проверку | 6 |
-| Пары «концепция — запись» с локализованным отрывком | 6 |
+| Записи с editor-reviewed-metadata | 585 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
+| Различные проверенные PDF-страницы | 34 |
+| Различные проверенные HTML-разделы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 75 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 603 |
+| Предварительные группы произведений | 602 |
 
 Каждый ID источника в таблице ведёт на точный URL из `references.json`. Полные реквизиты и ограничения приведены в [реестре источников](bibliography-expanded.md). Тематическая связь сохранена точно из `catalog.json` и не означает подтверждения утверждения.
 
@@ -76,9 +78,9 @@
 | <a id="concept-73"></a>73 | Universal Veca Octaves | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [ESOT-DEANE-I], [ESOT-KATHARA], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-afc29acb7aea039f] | нет | нет |
 | <a id="concept-74"></a>74 | Dimensional Harmonics | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-afc29acb7aea039f] | [PAGE-KURAMOTO-2005-139](bibliography-coverage-audit.md#passage-page-kuramoto-2005-139) | нет |
 | <a id="concept-75"></a>75 | Frequency Bands | [MATH-KURAMOTO], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-ARNOLD], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-557"></a>557 | Babbitt: compound sound vibrations | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-558"></a>558 | Babbitt: concentric progressive rings | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-559"></a>559 | Babbitt: ovoid gradation of form | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
+| <a id="concept-557"></a>557 | Babbitt: compound sound vibrations | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-557](bibliography-coverage-audit.md#passage-page-babbitt-1896-557) | нет |
+| <a id="concept-558"></a>558 | Babbitt: concentric progressive rings | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-558](bibliography-coverage-audit.md#passage-page-babbitt-1896-558) | нет |
+| <a id="concept-559"></a>559 | Babbitt: ovoid gradation of form | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-559](bibliography-coverage-audit.md#passage-page-babbitt-1896-559) | нет |
 
 ## Коды и Christos
 
@@ -165,12 +167,12 @@
 | <a id="concept-455"></a>455 | Ecousha-4 Platform | [ESOT-DEANE-II], [ESOT-RUSSELL], [HIST-HANEGRAAFF], [ASTRO-NOAA], [ESOT-DEANE-I], [ESOT-KATHARA], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [PHYS-EINSTEIN], [HIST-ELIADE], [PHYS-WEINBERG], [HIST-FAIVRE], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER] | нет | нет |
 | <a id="concept-456"></a>456 | Urtha Seed Krystal | [ESOT-DEANE-II], [ESOT-RUSSELL], [HIST-HANEGRAAFF], [ASTRO-NOAA], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [PHYS-EINSTEIN], [HIST-ELIADE], [PHYS-WEINBERG], [HIST-FAIVRE], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER] | нет | нет |
 | <a id="concept-457"></a>457 | Nested Krystal Heart Geometry | [ESOT-DEANE-II], [ESOT-RUSSELL], [HIST-HANEGRAAFF], [ASTRO-NOAA], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [PHYS-EINSTEIN], [HIST-ELIADE], [PHYS-WEINBERG], [HIST-FAIVRE], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER] | нет | нет |
-| <a id="concept-515"></a>515 | Babbitt: law of unity in light and color | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-DOI-4c72480b3dca592f], [REV-DOI-98d505d95852811d], [REV-DOI-fbecee60cce4f4d2], [REV-DOI-3221752ad72412d7], [REV-DOI-e9a5c488dc10ab7c], [REV-DOI-aacd54c901634287], [REV-DOI-04d9e20bcfb7819e], [REV-DOI-656726b96d0148c4], [REV-DOI-4356698e41503942], [REV-DOI-6eea1992d1543635], [REV-DOI-cb20b510404af8be], [REV-DOI-09d5100bc00e6649], [REV-DOI-18c110afcb579b19], [REV-DOI-221be53fc0b7891f], [REV-DOI-d8eae12b18f013b3], [REV-DOI-ebe329c242014e59], [REV-DOI-61bd54ccd6857c96], [REV-DOI-855bb035317b360d], [REV-DOI-1063933ef6b3a8fb], [REV-DOI-552d59915ccd98ec] | нет | нет |
-| <a id="concept-516"></a>516 | Babbitt: solar family concentric diagram | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC], [REV-DOI-a98a4b5a8ddfcb54], [REV-DOI-2d422ccf994a1dd9], [REV-DOI-5f8503ed5ac7c522], [REV-DOI-f0c191152e90c634], [REV-DOI-0cdd791f184f242c], [REV-DOI-77318eb5ff6f7cc8], [REV-DOI-cc3c4d53f569c26c], [REV-DOI-621a5ad78c45a660], [REV-DOI-cf1e08377098ccfb], [REV-DOI-ecdbc57532b392be], [REV-DOI-2cd8d3c3b5b4f637], [REV-DOI-f9c36e817d64ef94], [REV-DOI-fd4d7d332cb70156], [REV-DOI-efda0339862df3a5], [REV-DOI-94f3f71328d1ee87], [REV-DOI-da05758d63502fdf], [REV-DOI-a75461db490112d9] | нет | нет |
-| <a id="concept-517"></a>517 | Babbitt: historical gravitational unity | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER] | нет | нет |
-| <a id="concept-531"></a>531 | Babbitt: repeated Solar Family diagram variant | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC] | нет | нет |
-| <a id="concept-568"></a>568 | Babbitt: Sun–Earth solar ethers diagram | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC] | нет | нет |
-| <a id="concept-569"></a>569 | Babbitt: historical thermo-electricity polar currents | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-DOI-8e2fa756e921b017], [REV-DOI-306260f92bfbd9b0], [REV-DOI-cbc147d796a440e9], [REV-DOI-e9f2d0d66b4c339a], [REV-DOI-be293808b8edf8a3] | нет | нет |
+| <a id="concept-515"></a>515 | Babbitt: law of unity in light and color | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-DOI-4c72480b3dca592f], [REV-DOI-98d505d95852811d], [REV-DOI-fbecee60cce4f4d2], [REV-DOI-3221752ad72412d7], [REV-DOI-e9a5c488dc10ab7c], [REV-DOI-aacd54c901634287], [REV-DOI-04d9e20bcfb7819e], [REV-DOI-656726b96d0148c4], [REV-DOI-4356698e41503942], [REV-DOI-6eea1992d1543635], [REV-DOI-cb20b510404af8be], [REV-DOI-09d5100bc00e6649], [REV-DOI-18c110afcb579b19], [REV-DOI-221be53fc0b7891f], [REV-DOI-d8eae12b18f013b3], [REV-DOI-ebe329c242014e59], [REV-DOI-61bd54ccd6857c96], [REV-DOI-855bb035317b360d], [REV-DOI-1063933ef6b3a8fb], [REV-DOI-552d59915ccd98ec] | [PAGE-BABBITT-1896-515](bibliography-coverage-audit.md#passage-page-babbitt-1896-515) | нет |
+| <a id="concept-516"></a>516 | Babbitt: solar family concentric diagram | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC], [REV-DOI-a98a4b5a8ddfcb54], [REV-DOI-2d422ccf994a1dd9], [REV-DOI-5f8503ed5ac7c522], [REV-DOI-f0c191152e90c634], [REV-DOI-0cdd791f184f242c], [REV-DOI-77318eb5ff6f7cc8], [REV-DOI-cc3c4d53f569c26c], [REV-DOI-621a5ad78c45a660], [REV-DOI-cf1e08377098ccfb], [REV-DOI-ecdbc57532b392be], [REV-DOI-2cd8d3c3b5b4f637], [REV-DOI-f9c36e817d64ef94], [REV-DOI-fd4d7d332cb70156], [REV-DOI-efda0339862df3a5], [REV-DOI-94f3f71328d1ee87], [REV-DOI-da05758d63502fdf], [REV-DOI-a75461db490112d9] | [PAGE-BABBITT-1896-516](bibliography-coverage-audit.md#passage-page-babbitt-1896-516) | нет |
+| <a id="concept-517"></a>517 | Babbitt: historical gravitational unity | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER] | [PAGE-BABBITT-1896-517](bibliography-coverage-audit.md#passage-page-babbitt-1896-517) | нет |
+| <a id="concept-531"></a>531 | Babbitt: repeated Solar Family diagram variant | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC] | [PAGE-BABBITT-1896-531](bibliography-coverage-audit.md#passage-page-babbitt-1896-531) | нет |
+| <a id="concept-568"></a>568 | Babbitt: Sun–Earth solar ethers diagram | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-LONGAIR-COSMIC] | [PAGE-BABBITT-1896-568](bibliography-coverage-audit.md#passage-page-babbitt-1896-568) | нет |
+| <a id="concept-569"></a>569 | Babbitt: historical thermo-electricity polar currents | [BABB-PLC], [PHYS-WEINBERG], [HIST-FAIVRE], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-PENROSE-ROAD], [EXP-EINSTEIN-1905], [EXP-BOHM-1952], [EXP-BEKENSTEIN], [EXP-MALDACENA], [EXP-CARROLL], [EXP-SAGAN], [EXP-POPPER], [REV-DOI-8e2fa756e921b017], [REV-DOI-306260f92bfbd9b0], [REV-DOI-cbc147d796a440e9], [REV-DOI-e9f2d0d66b4c339a], [REV-DOI-be293808b8edf8a3] | [PAGE-BABBITT-1896-569](bibliography-coverage-audit.md#passage-page-babbitt-1896-569) | нет |
 
 ## Кристаллическое тело
 
@@ -298,17 +300,17 @@
 | <a id="concept-384"></a>384 | Ethos-Meridian Line Set | [MATH-CHUNG], [MATH-KURAMOTO], [ESOT-DEANE-II], [PHYS-MAXWELL], [MATH-ARNOLD], [PHYS-JACKSON], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
 | <a id="concept-385"></a>385 | Partikulate Current | [MATH-CHUNG], [MATH-KURAMOTO], [ESOT-DEANE-II], [PHYS-MAXWELL], [MATH-ARNOLD], [PHYS-JACKSON], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
 | <a id="concept-386"></a>386 | Spark-Pulse Standing-Wave Still Point | [MATH-CHUNG], [MATH-KURAMOTO], [ESOT-DEANE-II], [PHYS-MAXWELL], [MATH-ARNOLD], [PHYS-JACKSON], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-513"></a>513 | Babbitt Plate III: odic lights and colors | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-514"></a>514 | Babbitt Plate III: historical magnetic color emissions | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-522"></a>522 | Babbitt Plate I: solar spectrum and Fraunhofer lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-523"></a>523 | Babbitt Plate I: chromatic and achromatic colors | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-524"></a>524 | Babbitt Plate I: historical color therapeutics | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-543"></a>543 | Babbitt: solar spectrum figure 167 | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-544"></a>544 | Babbitt: spectral chemistry and Fraunhofer lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-553"></a>553 | Babbitt: Dulong–Petit atomic heat table | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-DOI-b72d0a3d90a1f00e], [REV-DOI-0ebd68aeb999f249], [REV-DOI-4062d5ad095e8123], [REV-DOI-02da63ac85c57adb] | нет | нет |
-| <a id="concept-554"></a>554 | Babbitt: historical atomic weights and specific heats | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | нет | нет |
-| <a id="concept-555"></a>555 | Babbitt: diamagnetic transverse alignment | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-DOI-820ce5c67d2904e7], [REV-DOI-f4c1905c2957ac7e] | нет | нет |
-| <a id="concept-556"></a>556 | Babbitt: iron-filings magnetic field lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-LEHNER-FIELD], [REV-DOI-8e2fa756e921b017], [REV-DOI-6f310a00ca351b1c], [REV-DOI-306260f92bfbd9b0], [REV-DOI-53ae8c0aee2ed3af], [REV-DOI-cbc147d796a440e9], [REV-DOI-e9f2d0d66b4c339a], [REV-DOI-be293808b8edf8a3], [REV-DOI-17da69834ebbd847], [REV-DOI-5cdb2925f65897c0] | нет | нет |
+| <a id="concept-513"></a>513 | Babbitt Plate III: odic lights and colors | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-513](bibliography-coverage-audit.md#passage-page-babbitt-1896-513) | нет |
+| <a id="concept-514"></a>514 | Babbitt Plate III: historical magnetic color emissions | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-514](bibliography-coverage-audit.md#passage-page-babbitt-1896-514) | нет |
+| <a id="concept-522"></a>522 | Babbitt Plate I: solar spectrum and Fraunhofer lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-522](bibliography-coverage-audit.md#passage-page-babbitt-1896-522) | нет |
+| <a id="concept-523"></a>523 | Babbitt Plate I: chromatic and achromatic colors | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-523](bibliography-coverage-audit.md#passage-page-babbitt-1896-523) | нет |
+| <a id="concept-524"></a>524 | Babbitt Plate I: historical color therapeutics | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-524](bibliography-coverage-audit.md#passage-page-babbitt-1896-524) | нет |
+| <a id="concept-543"></a>543 | Babbitt: solar spectrum figure 167 | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-543](bibliography-coverage-audit.md#passage-page-babbitt-1896-543) | нет |
+| <a id="concept-544"></a>544 | Babbitt: spectral chemistry and Fraunhofer lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-544](bibliography-coverage-audit.md#passage-page-babbitt-1896-544) | нет |
+| <a id="concept-553"></a>553 | Babbitt: Dulong–Petit atomic heat table | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-DOI-b72d0a3d90a1f00e], [REV-DOI-0ebd68aeb999f249], [REV-DOI-4062d5ad095e8123], [REV-DOI-02da63ac85c57adb] | [PAGE-BABBITT-1896-553](bibliography-coverage-audit.md#passage-page-babbitt-1896-553) | нет |
+| <a id="concept-554"></a>554 | Babbitt: historical atomic weights and specific heats | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS] | [PAGE-BABBITT-1896-554](bibliography-coverage-audit.md#passage-page-babbitt-1896-554) | нет |
+| <a id="concept-555"></a>555 | Babbitt: diamagnetic transverse alignment | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-DOI-820ce5c67d2904e7], [REV-DOI-f4c1905c2957ac7e] | [PAGE-BABBITT-1896-555](bibliography-coverage-audit.md#passage-page-babbitt-1896-555) | нет |
+| <a id="concept-556"></a>556 | Babbitt: iron-filings magnetic field lines | [BABB-PLC], [PHYS-JACKSON], [ESOT-BABB-PLC], [EXP-BOHM-1952], [EXP-BERRY], [EXP-GRIFFITHS], [REV-LEHNER-FIELD], [REV-DOI-8e2fa756e921b017], [REV-DOI-6f310a00ca351b1c], [REV-DOI-306260f92bfbd9b0], [REV-DOI-53ae8c0aee2ed3af], [REV-DOI-cbc147d796a440e9], [REV-DOI-e9f2d0d66b4c339a], [REV-DOI-be293808b8edf8a3], [REV-DOI-17da69834ebbd847], [REV-DOI-5cdb2925f65897c0] | [PAGE-BABBITT-1896-556](bibliography-coverage-audit.md#passage-page-babbitt-1896-556) | нет |
 
 ## Меркаба и поля
 
@@ -427,11 +429,11 @@
 | <a id="concept-316"></a>316 | Concentric Field Alignment | [ASTRO-NOAA], [ASTRO-MEEUS], [ESOT-RUSSELL], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [ASTRO-SOFA], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | нет | нет |
 | <a id="concept-317"></a>317 | Geometric Axis Intersection | [ASTRO-NOAA], [ASTRO-MEEUS], [ESOT-RUSSELL], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [ASTRO-SOFA], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-LORD-PROJECTIVE] | нет | нет |
 | <a id="concept-318"></a>318 | Cosmic Clock Projection | [ASTRO-NOAA], [ASTRO-MEEUS], [ESOT-RUSSELL], [ASTRO-PTOLEMY], [ASTRO-KEPLER], [PHYS-NEWTON], [ASTRO-SOFA], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | нет | нет |
-| <a id="concept-549"></a>549 | Babbitt: solar spots and mottled photosphere | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-DOI-612440b187d88ee8], [REV-DOI-0e35c9baf7643bfa], [REV-DOI-6379755965281272], [REV-DOI-3a760897bd5016cf], [REV-DOI-8473ba0fab9e021c], [REV-DOI-c37f8e3b56d32ca8], [REV-DOI-74d07d7ef5d4e728], [REV-DOI-e3699c6dca4f8c9b], [REV-DOI-4e304e22d3f2bd96] | нет | нет |
-| <a id="concept-550"></a>550 | Babbitt: historical comparative planetary sizes | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-LONGAIR-COSMIC], [REV-DOI-a98a4b5a8ddfcb54], [REV-DOI-2d422ccf994a1dd9], [REV-DOI-5f8503ed5ac7c522], [REV-DOI-f0c191152e90c634], [REV-DOI-0cdd791f184f242c], [REV-DOI-77318eb5ff6f7cc8], [REV-DOI-cc3c4d53f569c26c], [REV-DOI-621a5ad78c45a660], [REV-DOI-cf1e08377098ccfb], [REV-DOI-ecdbc57532b392be], [REV-DOI-2cd8d3c3b5b4f637], [REV-DOI-f9c36e817d64ef94], [REV-DOI-fd4d7d332cb70156], [REV-DOI-efda0339862df3a5], [REV-DOI-94f3f71328d1ee87], [REV-DOI-a75461db490112d9] | нет | нет |
-| <a id="concept-551"></a>551 | Babbitt: solar corona and prominences | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-DOI-612440b187d88ee8] | нет | нет |
-| <a id="concept-552"></a>552 | Babbitt: historical eclipse observations | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | нет | нет |
-| <a id="concept-567"></a>567 | Babbitt: solar atmosphere eclipse 1858 and 1860 | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | нет | нет |
+| <a id="concept-549"></a>549 | Babbitt: solar spots and mottled photosphere | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-DOI-612440b187d88ee8], [REV-DOI-0e35c9baf7643bfa], [REV-DOI-6379755965281272], [REV-DOI-3a760897bd5016cf], [REV-DOI-8473ba0fab9e021c], [REV-DOI-c37f8e3b56d32ca8], [REV-DOI-74d07d7ef5d4e728], [REV-DOI-e3699c6dca4f8c9b], [REV-DOI-4e304e22d3f2bd96] | [PAGE-BABBITT-1896-549](bibliography-coverage-audit.md#passage-page-babbitt-1896-549) | нет |
+| <a id="concept-550"></a>550 | Babbitt: historical comparative planetary sizes | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-LONGAIR-COSMIC], [REV-DOI-a98a4b5a8ddfcb54], [REV-DOI-2d422ccf994a1dd9], [REV-DOI-5f8503ed5ac7c522], [REV-DOI-f0c191152e90c634], [REV-DOI-0cdd791f184f242c], [REV-DOI-77318eb5ff6f7cc8], [REV-DOI-cc3c4d53f569c26c], [REV-DOI-621a5ad78c45a660], [REV-DOI-cf1e08377098ccfb], [REV-DOI-ecdbc57532b392be], [REV-DOI-2cd8d3c3b5b4f637], [REV-DOI-f9c36e817d64ef94], [REV-DOI-fd4d7d332cb70156], [REV-DOI-efda0339862df3a5], [REV-DOI-94f3f71328d1ee87], [REV-DOI-a75461db490112d9] | [PAGE-BABBITT-1896-550](bibliography-coverage-audit.md#passage-page-babbitt-1896-550) | нет |
+| <a id="concept-551"></a>551 | Babbitt: solar corona and prominences | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON], [REV-DOI-612440b187d88ee8] | [PAGE-BABBITT-1896-551](bibliography-coverage-audit.md#passage-page-babbitt-1896-551) | нет |
+| <a id="concept-552"></a>552 | Babbitt: historical eclipse observations | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | [PAGE-BABBITT-1896-552](bibliography-coverage-audit.md#passage-page-babbitt-1896-552) | нет |
+| <a id="concept-567"></a>567 | Babbitt: solar atmosphere eclipse 1858 and 1860 | [BABB-PLC], [ASTRO-SOFA], [ESOT-BABB-PLC], [EXP-EINSTEIN-1905], [EXP-CARROLL], [EXP-CARLSON] | [PAGE-BABBITT-1896-567](bibliography-coverage-audit.md#passage-page-babbitt-1896-567) | нет |
 
 ## Проекции и голография
 
@@ -458,17 +460,17 @@
 | <a id="concept-461"></a>461 | Three Parallel Brain Channels | [MATH-NIST], [TECH-SVG], [ESOT-RUSSELL], [MATH-EUCLID], [MATH-COXETER], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
 | <a id="concept-462"></a>462 | Feedback Loop Diagram | [MATH-NIST], [TECH-SVG], [ESOT-RUSSELL], [MATH-EUCLID], [MATH-COXETER], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
 | <a id="concept-463"></a>463 | Human–Machine Signal Interface | [MATH-NIST], [TECH-SVG], [ESOT-RUSSELL], [MATH-EUCLID], [MATH-COXETER], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-507"></a>507 | Babbitt Plate II: chromatic gradation wheel | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-508"></a>508 | Babbitt Plate II: chromatic contrast petals | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-509"></a>509 | Babbitt Plate II: chromatic grays | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-532"></a>532 | Babbitt: general machinery of the eye | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-533"></a>533 | Babbitt: cornea iris and pupil optical pathway | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-537"></a>537 | Babbitt: retinal image inversion | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-9fde1eb325983174] | нет | нет |
-| <a id="concept-538"></a>538 | Babbitt: historical inner-light perception hypothesis | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-541"></a>541 | Babbitt: polarizer and analyzer figure 179 | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-cb8fe011bb74d07a], [REV-DOI-3112346dd7fcd167], [REV-DOI-0b8563ded8ddcbb3], [REV-DOI-51889972cd820c28], [REV-DOI-851123878edb81dd], [REV-DOI-98e74f195991f059], [REV-DOI-0ba69a0b58cc75c0], [REV-DOI-05de5b805e57b2cd], [REV-DOI-f645b4614fd0b9d5], [REV-DOI-d0049c4e7f2815cf], [REV-DOI-47b4220bcce496a8], [REV-DOI-bfeac7f97d78e94e], [REV-DOI-83c1c32830425b5e], [REV-DOI-ac573d470146b83d], [REV-DOI-c2962993efc29fbf] | нет | нет |
-| <a id="concept-542"></a>542 | Babbitt: ordinary and extraordinary rays | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-cb8fe011bb74d07a], [REV-DOI-3112346dd7fcd167] | нет | нет |
-| <a id="concept-545"></a>545 | Babbitt: double refraction in Iceland spar | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
-| <a id="concept-546"></a>546 | Babbitt: ether-atomic explanation of birefringence | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | нет | нет |
+| <a id="concept-507"></a>507 | Babbitt Plate II: chromatic gradation wheel | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-507](bibliography-coverage-audit.md#passage-page-babbitt-1896-507) | нет |
+| <a id="concept-508"></a>508 | Babbitt Plate II: chromatic contrast petals | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-508](bibliography-coverage-audit.md#passage-page-babbitt-1896-508) | нет |
+| <a id="concept-509"></a>509 | Babbitt Plate II: chromatic grays | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-509](bibliography-coverage-audit.md#passage-page-babbitt-1896-509) | нет |
+| <a id="concept-532"></a>532 | Babbitt: general machinery of the eye | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-532](bibliography-coverage-audit.md#passage-page-babbitt-1896-532) | нет |
+| <a id="concept-533"></a>533 | Babbitt: cornea iris and pupil optical pathway | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-533](bibliography-coverage-audit.md#passage-page-babbitt-1896-533) | нет |
+| <a id="concept-537"></a>537 | Babbitt: retinal image inversion | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-9fde1eb325983174] | [PAGE-BABBITT-1896-537](bibliography-coverage-audit.md#passage-page-babbitt-1896-537) | нет |
+| <a id="concept-538"></a>538 | Babbitt: historical inner-light perception hypothesis | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-538](bibliography-coverage-audit.md#passage-page-babbitt-1896-538) | нет |
+| <a id="concept-541"></a>541 | Babbitt: polarizer and analyzer figure 179 | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-cb8fe011bb74d07a], [REV-DOI-3112346dd7fcd167], [REV-DOI-0b8563ded8ddcbb3], [REV-DOI-51889972cd820c28], [REV-DOI-851123878edb81dd], [REV-DOI-98e74f195991f059], [REV-DOI-0ba69a0b58cc75c0], [REV-DOI-05de5b805e57b2cd], [REV-DOI-f645b4614fd0b9d5], [REV-DOI-d0049c4e7f2815cf], [REV-DOI-47b4220bcce496a8], [REV-DOI-bfeac7f97d78e94e], [REV-DOI-83c1c32830425b5e], [REV-DOI-ac573d470146b83d], [REV-DOI-c2962993efc29fbf] | [PAGE-BABBITT-1896-541](bibliography-coverage-audit.md#passage-page-babbitt-1896-541) | нет |
+| <a id="concept-542"></a>542 | Babbitt: ordinary and extraordinary rays | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA], [REV-DOI-cb8fe011bb74d07a], [REV-DOI-3112346dd7fcd167] | [PAGE-BABBITT-1896-542](bibliography-coverage-audit.md#passage-page-babbitt-1896-542) | нет |
+| <a id="concept-545"></a>545 | Babbitt: double refraction in Iceland spar | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-545](bibliography-coverage-audit.md#passage-page-babbitt-1896-545) | нет |
+| <a id="concept-546"></a>546 | Babbitt: ether-atomic explanation of birefringence | [BABB-PLC], [ESOT-BABB-PLC], [EXP-BOHM-ORDER], [EXP-GABOR], [EXP-BEKENSTEIN], [EXP-MALDACENA] | [PAGE-BABBITT-1896-546](bibliography-coverage-audit.md#passage-page-babbitt-1896-546) | нет |
 
 ## Психологические модели
 
@@ -522,16 +524,16 @@
 | <a id="concept-491"></a>491 | Vertical Axis and Layer Coupling | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-492"></a>492 | Bilateral Hands and Geometric Field | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-493"></a>493 | Rotational Layer Symmetry | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-FIELD-GOLUBITSKY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-FARMER-GROUPS], [REV-DOI-23c38c17335cf9b0], [REV-DOI-17f4c98bd9cb5315], [REV-DOI-458496025032842c], [REV-DOI-75ac7bb40fc38d7d], [REV-DOI-a1d35fe36ec63c1f], [REV-DOI-a56f6bc38ce6d00f] | нет | нет |
-| <a id="concept-501"></a>501 | Babbitt: nested centers of unity in trees | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
-| <a id="concept-502"></a>502 | Babbitt: nervous and vascular centers of unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
-| <a id="concept-503"></a>503 | Crystalline forms illuminated by sunlight | [BABB-PLC], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DE-GRAEF-MCHENRY], [REV-CHATTERJEE-CRYSTAL], [REV-GLASER-STRUCTURAL-NEXUS], [REV-DOI-552d59915ccd98ec], [REV-DOI-0a4a9808e81ec565], [REV-DOI-dbbd44feaefaf709], [REV-DOI-0f39ee3f5ed7d51b] | нет | нет |
-| <a id="concept-534"></a>534 | Babbitt: centers of unity in leaves and shells | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-DOI-ac5191ebb2f10c87] | нет | нет |
-| <a id="concept-535"></a>535 | Babbitt: ellipses and ovals in leaf contours | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [HIST-THOMPSON] | нет | нет |
-| <a id="concept-536"></a>536 | Babbitt: radial forms in echinus and starfish | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [HIST-THOMPSON] | нет | нет |
-| <a id="concept-560"></a>560 | Babbitt: Chladni nodal figures | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
-| <a id="concept-561"></a>561 | Babbitt: sixfold crystal symmetry | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-DE-GRAEF-MCHENRY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-CHATTERJEE-CRYSTAL], [REV-FARMER-GROUPS], [REV-GLASER-STRUCTURAL-NEXUS], [REV-HARGITTAI-SYMMETRY-ART], [REV-DOI-0a4a9808e81ec565], [REV-DOI-820ce5c67d2904e7], [REV-DOI-3f729cf8e78f97f3], [REV-DOI-dbbd44feaefaf709], [REV-DOI-06e41125e8cf7ec7], [REV-DOI-67e0b6596318efd4], [REV-DOI-0f39ee3f5ed7d51b], [REV-DOI-664e376cc4dc2875], [REV-DOI-3bad1eea199dd3cf], [REV-DOI-16bc7622fe970bac], [REV-DOI-f4c1905c2957ac7e], [REV-DOI-b72d0a3d90a1f00e], [REV-DOI-79d6ffea1a4b66ad], [REV-DOI-0ebd68aeb999f249], [REV-DOI-718a476a3669a08b], [REV-DOI-4062d5ad095e8123], [REV-DOI-02da63ac85c57adb] | нет | нет |
-| <a id="concept-562"></a>562 | Babbitt: philosophical Law of Unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
-| <a id="concept-563"></a>563 | Babbitt: triangle hexagon and microzoa unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
+| <a id="concept-501"></a>501 | Babbitt: nested centers of unity in trees | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-BABBITT-1896-501](bibliography-coverage-audit.md#passage-page-babbitt-1896-501) | нет |
+| <a id="concept-502"></a>502 | Babbitt: nervous and vascular centers of unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-BABBITT-1896-502](bibliography-coverage-audit.md#passage-page-babbitt-1896-502) | нет |
+| <a id="concept-503"></a>503 | Crystalline forms illuminated by sunlight | [BABB-PLC], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DE-GRAEF-MCHENRY], [REV-CHATTERJEE-CRYSTAL], [REV-GLASER-STRUCTURAL-NEXUS], [REV-DOI-552d59915ccd98ec], [REV-DOI-0a4a9808e81ec565], [REV-DOI-dbbd44feaefaf709], [REV-DOI-0f39ee3f5ed7d51b] | [PAGE-BABBITT-1896-503](bibliography-coverage-audit.md#passage-page-babbitt-1896-503) | нет |
+| <a id="concept-534"></a>534 | Babbitt: centers of unity in leaves and shells | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-DOI-ac5191ebb2f10c87] | [PAGE-BABBITT-1896-534](bibliography-coverage-audit.md#passage-page-babbitt-1896-534) | нет |
+| <a id="concept-535"></a>535 | Babbitt: ellipses and ovals in leaf contours | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [HIST-THOMPSON] | [PAGE-BABBITT-1896-535](bibliography-coverage-audit.md#passage-page-babbitt-1896-535) | нет |
+| <a id="concept-536"></a>536 | Babbitt: radial forms in echinus and starfish | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [HIST-THOMPSON] | [PAGE-BABBITT-1896-536](bibliography-coverage-audit.md#passage-page-babbitt-1896-536) | нет |
+| <a id="concept-560"></a>560 | Babbitt: Chladni nodal figures | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-BABBITT-1896-560](bibliography-coverage-audit.md#passage-page-babbitt-1896-560) | нет |
+| <a id="concept-561"></a>561 | Babbitt: sixfold crystal symmetry | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-DE-GRAEF-MCHENRY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-CHATTERJEE-CRYSTAL], [REV-FARMER-GROUPS], [REV-GLASER-STRUCTURAL-NEXUS], [REV-HARGITTAI-SYMMETRY-ART], [REV-DOI-0a4a9808e81ec565], [REV-DOI-820ce5c67d2904e7], [REV-DOI-3f729cf8e78f97f3], [REV-DOI-dbbd44feaefaf709], [REV-DOI-06e41125e8cf7ec7], [REV-DOI-67e0b6596318efd4], [REV-DOI-0f39ee3f5ed7d51b], [REV-DOI-664e376cc4dc2875], [REV-DOI-3bad1eea199dd3cf], [REV-DOI-16bc7622fe970bac], [REV-DOI-f4c1905c2957ac7e], [REV-DOI-b72d0a3d90a1f00e], [REV-DOI-79d6ffea1a4b66ad], [REV-DOI-0ebd68aeb999f249], [REV-DOI-718a476a3669a08b], [REV-DOI-4062d5ad095e8123], [REV-DOI-02da63ac85c57adb] | [PAGE-BABBITT-1896-561](bibliography-coverage-audit.md#passage-page-babbitt-1896-561) | нет |
+| <a id="concept-562"></a>562 | Babbitt: philosophical Law of Unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-BABBITT-1896-562](bibliography-coverage-audit.md#passage-page-babbitt-1896-562) | нет |
+| <a id="concept-563"></a>563 | Babbitt: triangle hexagon and microzoa unity | [BABB-PLC], [MATH-ADAMS], [ESOT-BABB-PLC], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-BABBITT-1896-563](bibliography-coverage-audit.md#passage-page-babbitt-1896-563) | нет |
 | <a id="concept-570"></a>570 | Fibonacci recurrence | [MATH-KOSHY-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [MATH-NIST] | [SECTION-NIST-FIBONACCI-DEFINITION](bibliography-coverage-audit.md#passage-section-nist-fibonacci-definition) | нет |
 | <a id="concept-571"></a>571 | Binet closed-form formula | [MATH-VAJDA-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-572"></a>572 | Golden ratio limit | [MATH-KOSHY-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
@@ -574,16 +576,16 @@
 | <a id="concept-369"></a>369 | Fusion-Fission Point | [MATH-NIST], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-MANDELBROT], [MATH-ARNOLD], [PHYS-SAFFMAN], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-370"></a>370 | Universal Veca Monad | [MATH-NIST], [MATH-STROGATZ], [ESOT-DEANE-II], [ESOT-DEANE-I], [ESOT-KATHARA], [MATH-MANDELBROT], [MATH-ARNOLD], [PHYS-SAFFMAN], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
 | <a id="concept-371"></a>371 | Trion Light / Meajhe Sound Field Pair | [MATH-NIST], [MATH-STROGATZ], [ESOT-DEANE-II], [MATH-MANDELBROT], [MATH-ARNOLD], [PHYS-SAFFMAN], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-504"></a>504 | Babbitt: etherio-atomic vortex model | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-WU-VORTEX], [REV-BARENGHI-DONNELLY-VINEN] | нет | нет |
-| <a id="concept-505"></a>505 | Babbitt: thermal and electrical spiral taxonomy | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-506"></a>506 | Babbitt: positive and negative atomic poles | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-518"></a>518 | Babbitt title: Principles of Light and Color | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-519"></a>519 | Babbitt: chromochemistry and chromotherapy program | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-520"></a>520 | Babbitt: propagation and reflection of liquid waves | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-521"></a>521 | Babbitt: spiral color-channel hypothesis | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-564"></a>564 | Babbitt: Hogarth line of beauty | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-565"></a>565 | Babbitt: line of grace spiral | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | нет | нет |
-| <a id="concept-566"></a>566 | Babbitt: gradation of curvature | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-06aa05b4db13cfd2], [REV-DOI-f2609093bd6a95f2] | нет | нет |
+| <a id="concept-504"></a>504 | Babbitt: etherio-atomic vortex model | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-WU-VORTEX], [REV-BARENGHI-DONNELLY-VINEN] | [PAGE-BABBITT-1896-504](bibliography-coverage-audit.md#passage-page-babbitt-1896-504) | нет |
+| <a id="concept-505"></a>505 | Babbitt: thermal and electrical spiral taxonomy | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-505](bibliography-coverage-audit.md#passage-page-babbitt-1896-505) | нет |
+| <a id="concept-506"></a>506 | Babbitt: positive and negative atomic poles | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-506](bibliography-coverage-audit.md#passage-page-babbitt-1896-506) | нет |
+| <a id="concept-518"></a>518 | Babbitt title: Principles of Light and Color | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-518](bibliography-coverage-audit.md#passage-page-babbitt-1896-518) | нет |
+| <a id="concept-519"></a>519 | Babbitt: chromochemistry and chromotherapy program | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-519](bibliography-coverage-audit.md#passage-page-babbitt-1896-519) | нет |
+| <a id="concept-520"></a>520 | Babbitt: propagation and reflection of liquid waves | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-520](bibliography-coverage-audit.md#passage-page-babbitt-1896-520) | нет |
+| <a id="concept-521"></a>521 | Babbitt: spiral color-channel hypothesis | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-521](bibliography-coverage-audit.md#passage-page-babbitt-1896-521) | нет |
+| <a id="concept-564"></a>564 | Babbitt: Hogarth line of beauty | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-564](bibliography-coverage-audit.md#passage-page-babbitt-1896-564) | нет |
+| <a id="concept-565"></a>565 | Babbitt: line of grace spiral | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ] | [PAGE-BABBITT-1896-565](bibliography-coverage-audit.md#passage-page-babbitt-1896-565) | нет |
+| <a id="concept-566"></a>566 | Babbitt: gradation of curvature | [BABB-PLC], [PHYS-SAFFMAN], [ESOT-BABB-PLC], [EXP-PRIGOGINE], [EXP-LORENZ], [REV-DOI-06aa05b4db13cfd2], [REV-DOI-f2609093bd6a95f2] | [PAGE-BABBITT-1896-566](bibliography-coverage-audit.md#passage-page-babbitt-1896-566) | нет |
 
 ## Тела Hova
 
@@ -666,19 +668,19 @@
 | <a id="concept-474"></a>474 | Kabbalistic Sephirot Body Mapping | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-SEFER], [ESOT-ZOHAR], [HIST-IDEL], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-FISHBANE-ZOHAR], [REV-MAGEE-HANDBOOK], [ESOT-BAHIR], [HIST-GARB], [REV-DOI-9701b57973d9e3ec] | нет | нет |
 | <a id="concept-475"></a>475 | Occult Anatomical Correspondences | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-COX-SUBTLE], [REV-DOI-e0c12e99672a79c5] | нет | нет |
 | <a id="concept-476"></a>476 | Body–Cosmos Correspondence | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-DOI-8948eae7fd7ab1ee], [REV-DOI-e0c12e99672a79c5] | нет | нет |
-| <a id="concept-510"></a>510 | Babbitt: iris and ciliary processes anatomy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-511"></a>511 | Babbitt: choroid and retinal anatomy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-512"></a>512 | Babbitt: historical vital ether of vision | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-525"></a>525 | Babbitt: Reichenbach odic color compass | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-526"></a>526 | Babbitt: color correspondence with head directions | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-527"></a>527 | Babbitt: magnetic plate experiment compared with brain | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-528"></a>528 | Babbitt: historical brain pole analogy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-529"></a>529 | Babbitt: chromo-mentalism and muscle-reading claims | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-530"></a>530 | Babbitt: sagittal section of the brain | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-539"></a>539 | Babbitt: five leading brain poles hypothesis | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-540"></a>540 | Babbitt: brain interior radiations figure 192 | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-547"></a>547 | Babbitt Plate IV: psychic lights and colors | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-548"></a>548 | Babbitt: historical cerebral color faculties | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
+| <a id="concept-510"></a>510 | Babbitt: iris and ciliary processes anatomy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-510](bibliography-coverage-audit.md#passage-page-babbitt-1896-510) | нет |
+| <a id="concept-511"></a>511 | Babbitt: choroid and retinal anatomy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-511](bibliography-coverage-audit.md#passage-page-babbitt-1896-511) | нет |
+| <a id="concept-512"></a>512 | Babbitt: historical vital ether of vision | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-512](bibliography-coverage-audit.md#passage-page-babbitt-1896-512) | нет |
+| <a id="concept-525"></a>525 | Babbitt: Reichenbach odic color compass | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-525](bibliography-coverage-audit.md#passage-page-babbitt-1896-525) | нет |
+| <a id="concept-526"></a>526 | Babbitt: color correspondence with head directions | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-526](bibliography-coverage-audit.md#passage-page-babbitt-1896-526) | нет |
+| <a id="concept-527"></a>527 | Babbitt: magnetic plate experiment compared with brain | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-527](bibliography-coverage-audit.md#passage-page-babbitt-1896-527) | нет |
+| <a id="concept-528"></a>528 | Babbitt: historical brain pole analogy | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-528](bibliography-coverage-audit.md#passage-page-babbitt-1896-528) | нет |
+| <a id="concept-529"></a>529 | Babbitt: chromo-mentalism and muscle-reading claims | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-529](bibliography-coverage-audit.md#passage-page-babbitt-1896-529) | нет |
+| <a id="concept-530"></a>530 | Babbitt: sagittal section of the brain | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-530](bibliography-coverage-audit.md#passage-page-babbitt-1896-530) | нет |
+| <a id="concept-539"></a>539 | Babbitt: five leading brain poles hypothesis | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-539](bibliography-coverage-audit.md#passage-page-babbitt-1896-539) | нет |
+| <a id="concept-540"></a>540 | Babbitt: brain interior radiations figure 192 | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-540](bibliography-coverage-audit.md#passage-page-babbitt-1896-540) | нет |
+| <a id="concept-547"></a>547 | Babbitt Plate IV: psychic lights and colors | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-547](bibliography-coverage-audit.md#passage-page-babbitt-1896-547) | нет |
+| <a id="concept-548"></a>548 | Babbitt: historical cerebral color faculties | [BABB-PLC], [ESOT-BABB-PLC], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-BABBITT-1896-548](bibliography-coverage-audit.md#passage-page-babbitt-1896-548) | нет |
 
 ## Воспроизводимость
 
@@ -686,10 +688,10 @@
 
 | Канонический файл | SHA-256 |
 | --- | --- |
-| `data/bibliography_identity_decisions.json` | `9f0db2b855dc6eaaee2363c023955c7c8ae0f90643d24e54653f999bb41d03d3` |
+| `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
-| `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
-| `data/references.json` | `e6984cf81a802124005198baea4c0e43af31e7b7d1c1217f3e78b204566c3e85` |
+| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
+| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -697,13 +699,13 @@ python concept_engine/render_bibliography_docs.py --check
 ```
 
 
-[ASTRO-IAU]: <https://www.iau.org/>
+[ASTRO-IAU]: <https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf#page=2>
 [ASTRO-KEPLER]: <https://www.digitale-sammlungen.de/en/details/bsb00142910>
 [ASTRO-MEEUS]: <https://openlibrary.org/books/OL24327734M/Astronomical_Algorithms>
 [ASTRO-NOAA]: <https://gml.noaa.gov/grad/solcalc/>
-[ASTRO-PTOLEMY]: <https://search.worldcat.org/search?q=Ptolemy+Almagest>
-[ASTRO-SOFA]: <https://www.iausofa.org/>
-[BABB-PLC]: <https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>
+[ASTRO-PTOLEMY]: <https://press.princeton.edu/books/paperback/9780691002606/ptolemys-almagest>
+[ASTRO-SOFA]: <https://www.iausofa.org/2023-10-11c>
+[BABB-PLC]: <https://archive.org/details/principlesofligh00babb>
 [BIO-DOUADY]: <https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.68.2098>
 [BIO-NCBI]: <https://www.ncbi.nlm.nih.gov/books/NBK538241/>
 [BIO-NHGRI]: <https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>
@@ -711,28 +713,28 @@ python concept_engine/render_bibliography_docs.py --check
 [BIO-PRUSINKIEWICZ]: <https://algorithmicbotany.org/papers/abop/abop.pdf>
 [BIO-WATSON-CRICK]: <https://doi.org/10.1038/171737a0>
 [CV-CANNY]: <https://ieeexplore.ieee.org/abstract/document/4767851/authors>
-[ESOT-AGRIPPA]: <https://search.worldcat.org/search?q=Agrippa+Three+Books+of+Occult+Philosophy>
-[ESOT-BABB-PLC]: <https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color>
-[ESOT-BAHIR]: <https://www.sefaria.org/Sefer_HaBahir>
-[ESOT-BLAVATSKY]: <https://search.worldcat.org/search?q=H.P.+Blavatsky+The+Secret+Doctrine>
-[ESOT-CAMPBELL]: <https://search.worldcat.org/search?q=Joseph+Campbell+Hero+with+a+Thousand+Faces>
-[ESOT-DEANE-I]: <https://search.worldcat.org/search?q=Ashayana+Deane+Voyagers+Sleeping+Abductees>
-[ESOT-DEANE-II]: <https://search.worldcat.org/search?q=Ashayana+Deane+Secrets+of+Amenti>
-[ESOT-FORTUNE]: <https://search.worldcat.org/search?q=Dion+Fortune+The+Mystical+Qabalah>
-[ESOT-HERMETIC-SEARCH]: <https://search.worldcat.org/search?q=Corpus+Hermeticum>
-[ESOT-HERMETICA]: <https://search.worldcat.org/search?q=Corpus+Hermeticum+Brian+Copenhaver>
-[ESOT-JUNG]: <https://search.worldcat.org/search?q=Jung+Psychology+and+Alchemy>
+[ESOT-AGRIPPA]: <https://www.loc.gov/item/20007812/>
+[ESOT-BABB-PLC]: <https://archive.org/details/gri_c00033125011227010>
+[ESOT-BAHIR]: <https://redwheelweiser.com/book/the-bahir-9780877286189/>
+[ESOT-BLAVATSKY]: <https://catalogue.nli.ie/Record/vtls000424975/TOC>
+[ESOT-CAMPBELL]: <https://iucat.iu.edu/iub/3848746>
+[ESOT-DEANE-I]: <https://lccn.loc.gov/99023148>
+[ESOT-DEANE-II]: <https://lccn.loc.gov/99023148>
+[ESOT-FORTUNE]: <https://theosofie.nl/bibliotheek/collectie/esoterie/eso-2-3-dion-fortune/>
+[ESOT-HERMETIC-SEARCH]: <https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>
+[ESOT-HERMETICA]: <https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>
+[ESOT-JUNG]: <https://press.princeton.edu/books/hardcover/9780691097718/collected-works-of-c-g-jung-volume-12>
 [ESOT-KATHARA]: <https://search.worldcat.org/search?q=Kathara+Bio-Spiritual+Healing+System>
-[ESOT-LEADBEATER]: <https://search.worldcat.org/search?q=Leadbeater+The+Chakras>
+[ESOT-LEADBEATER]: <https://siris-libraries.si.edu/ipac20/ipac.jsp?index=BC&term=39088015980089>
 [ESOT-MILLER-FIB]: <https://github.com/kotenev/keum-3d-vr/blob/main/mkdocs/encyclopedia/fibonacci-sacred-geometry.md>
-[ESOT-REGARDIE]: <https://search.worldcat.org/search?q=Israel+Regardie+The+Golden+Dawn>
+[ESOT-REGARDIE]: <https://www.finna.fi/Record/abo.994087063405972>
 [ESOT-RUSSELL]: <https://www.loc.gov/item/27004508/>
-[ESOT-RUSSELL-LIGHT]: <https://search.worldcat.org/search?q=Walter+Russell+The+Secret+of+Light>
+[ESOT-RUSSELL-LIGHT]: <https://lccn.loc.gov/94242531>
 [ESOT-SEFER]: <https://www.sefaria.org/Sefer_Yetzirah>
-[ESOT-STEINER]: <https://search.worldcat.org/search?q=Rudolf+Steiner+Occult+Science+Outline>
+[ESOT-STEINER]: <https://www.rudolfsteinerelib.org/Books/GA013/English/index.php>
 [ESOT-ZOHAR]: <https://www.sefaria.org/Zohar>
-[EXP-ALBERTS]: <https://search.worldcat.org/search?q=Bruce%20Alberts%20et%20al.%20Molecular%20Biology%20of%20the%20Cell>
-[EXP-AVALON]: <https://search.worldcat.org/search?q=Arthur%20Avalon%20The%20Serpent%20Power>
+[EXP-ALBERTS]: <https://wwnorton.co.uk/books/9780393884852-molecular-biology-of-the-cell>
+[EXP-AVALON]: <https://catalogue.nli.ie/Record/vtls000501491>
 [EXP-BEKENSTEIN]: <https://doi.org/10.1103/PhysRevD.7.2333>
 [EXP-BERRY]: <https://doi.org/10.1098/rspa.1984.0023>
 [EXP-BOHM-1952]: <https://doi.org/10.1103/PhysRev.85.166>
@@ -740,25 +742,25 @@ python concept_engine/render_bibliography_docs.py --check
 [EXP-CARLSON]: <https://doi.org/10.1038/318419a0>
 [EXP-CARROLL]: <https://katalog.bibliothek.kit.edu/bib/251497>
 [EXP-COXETER-GEOM]: <https://obnb.uk/p12213767-introduction-to-geometry>
-[EXP-CRITCHLOW]: <https://search.worldcat.org/search?q=Keith%20Critchlow%20Order%20in%20Space>
+[EXP-CRITCHLOW]: <https://ci.nii.ac.jp/ncid/BA19026987>
 [EXP-EINSTEIN-1905]: <https://doi.org/10.1002/andp.19053221004>
-[EXP-ELIADE-FORGE]: <https://search.worldcat.org/search?q=Mircea%20Eliade%20The%20Forge%20and%20the%20Crucible>
-[EXP-FRAZER]: <https://search.worldcat.org/search?q=James%20George%20Frazer%20The%20Golden%20Bough>
+[EXP-ELIADE-FORGE]: <https://press.uchicago.edu/ucp/books/book/chicago/F/bo3643675.html>
+[EXP-FRAZER]: <https://ci.nii.ac.jp/ncid/BA35567128>
 [EXP-GABOR]: <https://www.nature.com/articles/161777a0>
-[EXP-GRIFFITHS]: <https://search.worldcat.org/search?q=David%20J.%20Griffiths%20Introduction%20to%20Electrodynamics>
-[EXP-GROF]: <https://search.worldcat.org/search?q=Stanislav%20Grof%20Beyond%20the%20Brain>
-[EXP-KITTEL]: <https://search.worldcat.org/search?q=Charles%20Kittel%20Introduction%20to%20Solid%20State%20Physics>
-[EXP-LAWLOR]: <https://search.worldcat.org/search?q=Robert%20Lawlor%20Sacred%20Geometry%3A%20Philosophy%20and%20Practice>
+[EXP-GRIFFITHS]: <https://ci.nii.ac.jp/ncid/BB11401820>
+[EXP-GROF]: <https://lccn.loc.gov/85014882>
+[EXP-KITTEL]: <https://katalog.bibliothek.kit.edu/bib/778257>
+[EXP-LAWLOR]: <https://lib.huflit.edu.vn/en/tai-lieu/21155>
 [EXP-LORENZ]: <https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml>
 [EXP-MALDACENA]: <https://doi.org/10.1023/A:1026654312961>
-[EXP-MELCHIZEDEK]: <https://search.worldcat.org/search?q=Drunvalo%20Melchizedek%20The%20Ancient%20Secret%20of%20the%20Flower%20of%20Life>
-[EXP-PENROSE-ROAD]: <https://search.worldcat.org/search?q=Roger%20Penrose%20The%20Road%20to%20Reality>
-[EXP-POPPER]: <https://search.worldcat.org/search?q=Karl%20Popper%20The%20Logic%20of%20Scientific%20Discovery>
-[EXP-PRIGOGINE]: <https://search.worldcat.org/search?q=Ilya%20Prigogine%20and%20Isabelle%20Stengers%20Order%20Out%20of%20Chaos>
+[EXP-MELCHIZEDEK]: <https://www.lighttechnology.com/store/books/ancient-secret-flower-life-volume-one>
+[EXP-PENROSE-ROAD]: <https://ndlsearch.ndl.go.jp/books/R100000002-I000007674737>
+[EXP-POPPER]: <https://www.finna.fi/Record/helka.994275753506253>
+[EXP-PRIGOGINE]: <https://ci.nii.ac.jp/ncid/BA07522507>
 [EXP-ROSA]: <https://doi.org/10.1001/jama.279.13.1005>
-[EXP-SAGAN]: <https://search.worldcat.org/search?q=Carl%20Sagan%20The%20Demon-Haunted%20World>
+[EXP-SAGAN]: <https://ci.nii.ac.jp/ncid/BA2765956X?l=en>
 [EXP-WEYL]: <https://obnb.uk/p7652121-symmetry>
-[HIST-ELIADE]: <https://search.worldcat.org/search?q=Mircea+Eliade+The+Sacred+and+the+Profane>
+[HIST-ELIADE]: <https://www.si.edu/object/sacred-and-profane-nature-religion-translated-french-willard-r-trask%3Asiris_sil_824507>
 [HIST-FAIVRE]: <https://openlibrary.org/books/OL1078774M/Access_to_Western_esotericism>
 [HIST-GARB]: <https://content-webapi.tuni.fi/proxy/public/2025-01/prism-background-volume_0.pdf>
 [HIST-HANEGRAAFF]: <https://kansalliskirjasto.finna.fi/Record/helka.999620353506253>
@@ -780,17 +782,17 @@ python concept_engine/render_bibliography_docs.py --check
 [MATH-NIST]: <https://dlmf.nist.gov/>
 [MATH-STROGATZ]: <https://katalog.bibliothek.kit.edu/bib/1012130>
 [MATH-VAJDA-FIB]: <https://www.finna.fi/Record/abo.9913751347705972>
-[PHYS-EINSTEIN]: <https://search.worldcat.org/search?q=Einstein+Relativity+Special+General+Theory>
+[PHYS-EINSTEIN]: <https://catalogue.nli.ie/Record/vtls000479949/HoldingsILS>
 [PHYS-JACKSON]: <https://www.wiley.com/en-us/Classical%2BElectrodynamics%2C%2B3rd%2BEdition-p-9780471309321>
 [PHYS-MAXWELL]: <https://www.loc.gov/item/03015568/>
 [PHYS-NEWTON]: <https://library.si.edu/digital-library/book/philosophiaenat00newt>
 [PHYS-SAFFMAN]: <https://katalog.bibliothek.kit.edu/bib/165716>
 [PHYS-WEINBERG]: <https://academic.oup.com/book/53040>
 [PSY-DECI-RYAN]: <https://doi.org/10.1207/S15327965PLI1104_01>
-[PSY-JUNG-ARCH]: <https://search.worldcat.org/search?q=Jung+Archetypes+Collective+Unconscious>
+[PSY-JUNG-ARCH]: <https://sheffield.contentdm.oclc.org/digital/api/collection/p15847coll6/id/8581/download>
 [PSY-MASLOW]: <https://doi.org/10.1037/h0054346>
 [PSY-MINOV]: <https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/sources/additional_10/66285.jpg>
-[PSY-ROGERS]: <https://search.worldcat.org/search?q=Carl+Rogers+On+Becoming+a+Person>
+[PSY-ROGERS]: <https://catalog.williamjames.edu/bib/611>
 [REV-ADLER-BARABE-JEAN-HISTORY]: <https://academic.oup.com/aob/article-abstract/80/3/231/2587655>
 [REV-ADLER-CONTACT-PRESSURE-1974]: <https://pubmed.ncbi.nlm.nih.gov/4836880/>
 [REV-ADLER-CONTACT-PRESSURE-1977]: <https://doi.org/10.1016/0022-5193(77)90077-7>

@@ -177,6 +177,17 @@ class ResearchRegistryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "declares full_work"):
             self.check()
 
+    def test_full_supplement_does_not_inflate_full_article_count(self):
+        reading = self.evidence["readings"][0]
+        reading.update(whole_work_read=True, reading_extent="full_work",
+                       publication_type="supplementary-material",
+                       read_scope="All pages of the separately identified supplement PDF")
+        self.rebind()
+        report = self.check()
+        self.assertEqual(report["full_readings"], 1)
+        self.assertEqual(report["full_articles_reported_read"], 0)
+        self.assertEqual(report["full_supplementary_documents_reported_read"], 1)
+
     def test_nested_canonical_and_scientific_promotions_are_rejected(self):
         for key, value in (("scientific_verified", True), ("primary_verified", "false"),
                            ("scientific_evidence_for_claim", 1), ("primary_source_verified", True)):

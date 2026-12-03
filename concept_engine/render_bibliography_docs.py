@@ -18,11 +18,11 @@ from urllib.parse import urlsplit
 if __package__:
     from .audit_bibliography import metadata_followup_records
     from .bibliography_dedup import identity_audit
-    from .page_review import validate_reviews
+    from .page_review import validate_reviews, location_counts
 else:
     from audit_bibliography import metadata_followup_records
     from bibliography_dedup import identity_audit
-    from page_review import validate_reviews
+    from page_review import validate_reviews, location_counts
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ("data/catalog.json", "data/references.json", "data/page_attributions.json",
@@ -102,6 +102,7 @@ def prepare(catalog, references, passages_document, identity_document, hashes=No
     summary = {
         "concepts": len(catalog), "references": len(records), "thematic_links": links,
         "metadata_reviewed": len(reviewed), "located_passages": len(verified),
+        **location_counts(verified),
         "links_with_passages": len(by_pair), "concepts_with_passages": len(by_concept),
         "references_with_passages": len(by_ref), "pending_passage_links": links - len(by_pair),
         "human_reviewed_passages": sum(p["review_method"] == "human_source_review" for p in verified),
@@ -137,7 +138,9 @@ def summary_table(state):
     rows = [("Концепции", s["concepts"]), ("Библиографические записи", s["references"]),
             ("Тематические связи «концепция — запись»", s["thematic_links"]),
             ("Записи с editor-reviewed-metadata", s["metadata_reviewed"]),
-            ("Локализованные отрывки, прошедшие структурную проверку", s["located_passages"]),
+            ("Записи атрибуции фрагментов, прошедшие структурную проверку", s["located_passages"]),
+            ("Различные проверенные PDF-страницы", s["unique_pdf_pages"]),
+            ("Различные проверенные HTML-разделы", s["unique_html_sections"]),
             ("Пары «концепция — запись» с локализованным отрывком", s["links_with_passages"]),
             ("Концепции с научным подтверждением по отдельному флагу каталога", s["scientific_claim_flags"]),
             ("Предварительные группы произведений", s["provisional_works"])]

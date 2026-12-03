@@ -269,6 +269,10 @@ def validate_registry(manifest, *, repository_root=ROOT):
         "full_readings": sum(r["whole_work_read"] for r in readings.values()),
         "whole_works_reported_read": sum(r["whole_work_read"] for r in readings.values()),
         "full_articles_reported_read": sum(r["whole_work_read"] and r.get("publication_type") == "journal-article" for r in readings.values()),
+        "full_supplementary_documents_reported_read": sum(
+            r["whole_work_read"] and r.get("publication_type") == "supplementary-material"
+            for r in readings.values()),
+        "reading_count_unit": "Declared document or passage reading entries; supplemental PDFs are not additional independent articles",
         "partial_readings": sum(not r["whole_work_read"] for r in readings.values()),
         "hypotheses": len(hypotheses),
         "mathematical_statements_with_declared_proofs": sum(h["kind"] in MATH_KINDS for h in hypotheses),

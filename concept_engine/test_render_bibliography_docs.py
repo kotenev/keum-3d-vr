@@ -35,6 +35,9 @@ class BibliographyDocumentationTests(unittest.TestCase):
         s = state["summary"]
         self.assertEqual(s["metadata_reviewed"], 1)
         self.assertEqual(s["located_passages"], 2)
+        self.assertEqual(s["unique_source_locations"], 1)
+        self.assertEqual(s["unique_pdf_pages"], 0)
+        self.assertEqual(s["unique_html_sections"], 1)
         self.assertEqual(s["links_with_passages"], 1)
         self.assertEqual(s["pending_passage_links"], 1)
         self.assertEqual(s["scientific_claim_flags"], 0)

@@ -1,0 +1,116 @@
+{
+  "schema": "keum.research.smith-supplement.v1",
+  "reviewed_on": "2026-12-03",
+  "reviewer": "ChatGPT AI assistant; no independent human reading certification",
+  "scope": "Complete nine-page supporting PDF, not the associated movies or original simulation execution",
+  "readings": [
+    {
+      "id": "READ-DYN-SMITH-2006-SUPPLEMENT",
+      "title": "A Plausible Model of Phyllotaxis - Supporting Text",
+      "source_url": "https://algorithmicbotany.org/papers/phyllo.pnas2006.supp.pdf",
+      "primary_landing_url": "https://algorithmicbotany.org/papers/phyllo.pnas2006.html",
+      "parent_doi": "10.1073/pnas.0510457103",
+      "year": 2006,
+      "publication_type": "supplementary-material",
+      "work_unit": "one nine-page supporting PDF",
+      "locator": "PDF pages 1–9, unnumbered: supporting methods, geometric model, sensitivity analysis, Figures 6–8, Tables 1–3, references",
+      "read_scope": "All extracted text, equations, tables, figure panels and captions; every one of the nine rendered pages visually inspected",
+      "reading_extent": "full_work",
+      "content_read": true,
+      "whole_work_read": true,
+      "pdf_total_pages": 9,
+      "pdf_page_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "raw_source_sha256": "51d3e7b5d41a02f76f32c5799a9a680e2f76d15bf390d7796b7e1f8043d161a7",
+      "raw_source_bytes": 203592,
+      "reading_mode": "extracted_pdf_text_and_rendered_pages",
+      "accessed_on": "2026-12-03",
+      "scope_exclusions": [
+        "Movies",
+        "Execution of the original VV simulation",
+        "Independent acquisition of experimental observations"
+      ],
+      "source_facts": [
+        {
+          "locator": "PDF1, Supporting Materials and Methods",
+          "fact": "Columbia; DR5rev::GFP; pin1-7; half-strength MS; matched DMSO control; NPA 20 micromolar. Confocal objective ×L63/0.90; GFP window 500–550 nm; chlorophyll 620–690 nm."
+        },
+        {
+          "locator": "PDF1, Divergence Angle Measurements",
+          "fact": "Photographs every two days from day ten; at least 22 plants per angle."
+        },
+        {
+          "locator": "PDF2–4, Sensitivity Analysis",
+          "fact": "Ten spiral primordia initialize maintenance tests; primordia 11–20 are evaluated after additional parameters are retuned."
+        },
+        {
+          "locator": "PDF4, Figure6",
+          "fact": "The NPA panels use 20 micromolar for 24 hours; sirtinol panels use 25 micromolar for 48 hours."
+        },
+        {
+          "locator": "PDF5–6, Figure8",
+          "fact": "The feedback diagram is explicitly hypothetical."
+        },
+        {
+          "locator": "PDF7–8, Table2 and Table3",
+          "fact": "The tabulated divergence angles are simulation outputs, not newly collected plant measurements."
+        }
+      ],
+      "limitations": [
+        "Movies were not viewed; no full replication is claimed.",
+        "An internal parameter discrepancy remains unresolved.",
+        "Published reporter images do not supply our missing prospective laboratory or pilot records."
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "source_discrepancies": [
+    {
+      "id": "SMITH-SUPP-PERIPHERAL-BASELINE",
+      "kind": "internal_numeric_parameter_disagreement",
+      "status": "unresolved",
+      "source_reading_ids": [
+        "READ-DYN-SMITH-2006-SUPPLEMENT"
+      ],
+      "source_sha256": "51d3e7b5d41a02f76f32c5799a9a680e2f76d15bf390d7796b7e1f8043d161a7",
+      "parameter": "IAA production coefficient in the peripheral zone; spiral simulation / SA2 baseline",
+      "assertions": [
+        {
+          "locator": "PDF3, Removal of IAA Production Saturation Term",
+          "before": 3.0,
+          "after": 0.9,
+          "context": "SA2 prose"
+        },
+        {
+          "locator": "PDF6, Table1, peripheral production row, Spiral column",
+          "value": 6.0,
+          "context": "Spiral baseline table"
+        }
+      ],
+      "verified_by": "Both extracted text and rendered page image",
+      "resolution": null,
+      "impact": "Reproduction must preserve both claims; no baseline is silently selected. Requires author clarification, original implementation or an explicitly labelled sensitivity comparison.",
+      "changes_existing_empirical_preregistration": false
+    }
+  ],
+  "artifacts": {
+    "mkdocs/research-smith-supplement.md": {
+      "sha256": "9f19d9509a986a284b68ba6c9889806d65a8040444e6527864f669bd8bc4f0a5"
+    }
+  },
+  "canonical_mutations": {
+    "catalog": false,
+    "normalized_claims": false,
+    "references": false,
+    "page_attributions": false
+  }
+}

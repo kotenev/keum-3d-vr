@@ -1,0 +1,96 @@
+{
+  "schema": "keum.empirical.execution_protocol.v1",
+  "protocol_id": "DYN-BIO-PROTOCOL-v1-execution",
+  "mode": "real",
+  "source_evidence_sha256": "2c03e6ba219532abaac541b3db1df1ee18cc043836fbca5f21e5edc5bb85bfe5",
+  "design": {
+    "population": "Arabidopsis thaliana, Columbia background, verified DR5rev::GFP line, early inflorescence stage",
+    "growth": {
+      "temperature_celsius": 22,
+      "light_hours": 16,
+      "dark_hours": 8
+    },
+    "pilot_plants": 12,
+    "pilot_max_angle_error_degrees": 2,
+    "angles": {
+      "n_plants": 48,
+      "blocks": 3,
+      "plants_per_block": 16,
+      "imaging_interval_hours": 2,
+      "maximum_observation_days": 7,
+      "baseline_increments": 3,
+      "outcome_increments": 6,
+      "threshold_degrees": 15,
+      "direction": "at_most"
+    },
+    "contrast": {
+      "n_pairs": 48,
+      "n_plants": 96,
+      "blocks": 3,
+      "pairs_per_block": 16,
+      "treatment_micromolar": 20,
+      "duration_hours": 24,
+      "angular_sectors": 24,
+      "minimum_effect": 0.1,
+      "direction": "at_least",
+      "injury_fraction_limit": 0.1
+    },
+    "statistics": {
+      "resamples": 10000,
+      "seed": 20261203,
+      "confidence": 0.975,
+      "stratified": true
+    },
+    "missing_primary_policy": "inconclusive_without_replacement_or_complete_case_inference"
+  },
+  "laboratory": {
+    "laboratory_id": null,
+    "responsible_experimenter": null,
+    "line_verification_method": null,
+    "developmental_stage_definition": null,
+    "medium_formulation": null,
+    "illumination_intensity_and_units": null,
+    "microscope_and_objective": null,
+    "excitation_emission_settings": null,
+    "exposure_and_gain": null,
+    "registration_method_and_version": null,
+    "segmentation_method_and_version": null,
+    "background_calibration_method": null,
+    "solvent_identity_and_final_concentration": null,
+    "pairing_procedure": null,
+    "annotation_blinding_procedure": null,
+    "allocation_custodian": null,
+    "measurement_lock_procedure": null,
+    "same_vehicle_in_both_arms": null,
+    "maximum_pair_size_difference_fraction": null,
+    "contrast_capture_tolerance_minutes": null
+  },
+  "pilot": {
+    "plant_ids": [],
+    "completed_at": null,
+    "report": {
+      "path": null,
+      "sha256": null
+    },
+    "angular_error_bound_degrees": null,
+    "imaging_viability_passed": null,
+    "solvent_media_compatibility_passed": null,
+    "declared_stage_feasible": null,
+    "registered_design_changed": false
+  },
+  "cohorts": {
+    "blocks": [
+      "block-1",
+      "block-2",
+      "block-3"
+    ],
+    "angle_plants": [],
+    "contrast_pairs": []
+  },
+  "randomization": {
+    "method": "balanced_pair_orientation_within_fixed_blocks.v1",
+    "allocation_file_policy": "custodian_only_until_measurements_locked"
+  },
+  "observations_collected_by_template": 0,
+  "scope": "Prospective operational template. Empty specifications block real execution; no experiment performed."
+}

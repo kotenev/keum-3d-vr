@@ -169,6 +169,53 @@ def _aggregate(observations):
     return item
 
 
+# Candidate routing is a discovery heuristic, never an evidence decision.
+_ROUTING_STOP = frozenset("a an and the of for in on to with by from as is are study studies model models theory theories system systems concept concepts spiral spirals geometry geometric analysis research review method methods".split())
+
+def _routing_tokens(value):
+    return set(normalize(value or "").split()) - _ROUTING_STOP
+
+def rank_concept_queue(catalog, candidates, limit=50):
+    """Rank globally by specific title/name overlap; retain all raw candidates.
+
+    Category is only a tie-breaker. Generic shared words and search-query
+    provenance alone cannot establish individual relevance. No import or
+    evidence status is changed. Empty queues explicitly require targeted search.
+    """
+    import math
+    candidates = list(candidates)
+    prepared = []
+    frequency = Counter()
+    for row in candidates:
+        title = _routing_tokens(row.get("title"))
+        for variant in row.get("metadata_variants", []):
+            title |= _routing_tokens(variant.get("title"))
+        frequency.update(title)
+        prepared.append((row, title))
+    queues = []
+    for concept in catalog:
+        terms = _routing_tokens(concept["name"])
+        matches = []
+        for row, title in prepared:
+            shared = terms & title
+            if not shared:
+                continue
+            score = sum(math.log((len(prepared)+1)/(frequency[t]+1))+1
+                        for t in sorted(shared))
+            same_category = concept["category"] in row.get("categories", [])
+            matches.append((score, same_category, row["id"], sorted(shared)))
+        matches.sort(key=lambda x: (-x[0], -int(x[1]), x[2]))
+        chosen = matches[:limit]
+        queues.append({"id": concept["id"], "name": concept["name"],
+                       "candidate_ids": [x[2] for x in chosen],
+                       "status": "manual_review_required" if chosen else "targeted_search_required",
+                       "matched_count": len(matches),
+                       "routing_evidence": [{"candidate_id": x[2], "score": round(x[0], 8),
+                                             "matched_title_terms": x[3],
+                                             "same_category": x[1]} for x in chosen]})
+    return queues
+
+
 def discover(catalog, refs, online=False, size=20, pause=0.5):
     # Collect first, then aggregate deterministically. Provider, query or result
     # order cannot change IDs, discard stronger metadata, or fuse different DOI.
@@ -224,10 +271,6 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
     already_known.sort(key=lambda r:r["id"])
     counts = audit_candidates(found, refs)
     queue = counts.pop("identity_review_queue")
-    coverage = defaultdict(list)
-    for item in found:
-        for category in item["categories"]:
-            coverage[category].append(item["id"])
     return {"schema":"keum.discovery.v2","mode":"online" if online else "offline",
             "candidate_count":len(found),"errors":errors,"candidates":found,
             "counts":counts,"identity_review_queue":queue,
@@ -236,7 +279,8 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
                                "provider_returned_rows":dict(sorted(row_counts.items())),
                                "failed_calls":len(errors), "discarded_incomplete_rows":invalid_rows},
             "identity_policy":"Stable identifiers group search observations; independent works require editorial review. Snapshot binding is still mandatory.",
-            "concept_queue":[{"id":c["id"],"name":c["name"],"candidate_ids":coverage[c["category"]],"status":"manual_review_required"} for c in catalog]}
+            "concept_queue":rank_concept_queue(catalog, found),
+            "routing_policy":"Global title/name lexical ranking; no evidence or import approval; top 50 per concept"}
 
 def main():
     p=argparse.ArgumentParser()

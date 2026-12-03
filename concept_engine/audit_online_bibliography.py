@@ -114,6 +114,95 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
     }
 
 
+def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
+                             resolution_registry_sha256, expected_resolution_ids,
+                             record_count):
+    """Recount the diagnostic queue and bind it to this run's actual inputs.
+
+    Unresolved editorial findings are expected and do not mean provider failure.
+    A missing/stale resolution, input error, or mismatched report is a failure.
+    """
+    problems = []
+    if not isinstance(report, dict) or report.get("schema") != "keum.bibliography.metadata-conflicts.v1":
+        return {"status": "blocked_or_incomplete"}, ["metadata_conflict_schema_mismatch"]
+    if report.get("references_input") != {"sha256": references_sha256, "record_count": record_count}:
+        problems.append("metadata_conflict_reference_binding_mismatch")
+    discovery_input = report.get("discovery_input")
+    if not isinstance(discovery_input, dict) or discovery_input.get("sha256") != discovery_sha256:
+        problems.append("metadata_conflict_discovery_binding_mismatch")
+    registry_input = report.get("resolution_registry")
+    if (not isinstance(registry_input, dict) or registry_input.get("mode") != "checked"
+            or registry_input.get("sha256") != resolution_registry_sha256):
+        problems.append("metadata_conflict_resolution_registry_binding_mismatch")
+    findings = report.get("findings")
+    resolutions = report.get("resolution_audit")
+    errors = report.get("input_errors")
+    if not isinstance(findings, list) or not isinstance(resolutions, list) or not isinstance(errors, list):
+        return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_report_incomplete"]
+    if any(not isinstance(row, dict) for row in findings + resolutions):
+        return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_report_malformed"]
+    if any(not isinstance(row.get("conflict_id"), str) or not row["conflict_id"].strip()
+           or not isinstance(row.get("status"), str) for row in findings + resolutions):
+        return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_report_malformed"]
+    if (not isinstance(expected_resolution_ids, (list, tuple))
+            or any(not isinstance(cid, str) or not cid.strip() for cid in expected_resolution_ids)
+            or len(set(expected_resolution_ids)) != len(expected_resolution_ids)):
+        return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_resolution_registry_invalid"]
+    if {row["conflict_id"] for row in resolutions} != set(expected_resolution_ids):
+        problems.append("metadata_conflict_resolution_audit_coverage_mismatch")
+    statuses = Counter(row.get("status") for row in findings)
+    allowed = {"documented_variant", "resolved", "unresolved", "resolution_stale"}
+    if set(statuses) - allowed:
+        problems.append("metadata_conflict_unknown_finding_status")
+    if len({row.get("conflict_id") for row in findings}) != len(findings) or any(not row.get("conflict_id") for row in findings):
+        problems.append("metadata_conflict_duplicate_or_missing_id")
+    if len({row["conflict_id"] for row in resolutions}) != len(resolutions):
+        problems.append("metadata_conflict_duplicate_resolution_id")
+    if any(row["status"] not in {"resolved", "stale", "not_observed_in_this_input"} for row in resolutions):
+        problems.append("metadata_conflict_unknown_resolution_status")
+    findings_by_id = {row["conflict_id"]: row for row in findings}
+    resolutions_by_id = {row["conflict_id"]: row for row in resolutions}
+    for row in resolutions:
+        finding = findings_by_id.get(row["conflict_id"])
+        expected = {"resolved": "resolved", "stale": "resolution_stale"}.get(row["status"])
+        if expected and (not finding or finding["status"] != expected):
+            problems.append("metadata_conflict_resolution_finding_mismatch")
+        if row["status"] == "not_observed_in_this_input" and finding is not None:
+            problems.append("metadata_conflict_resolution_finding_mismatch")
+    for finding in findings:
+        if finding["status"] not in {"resolved", "resolution_stale"}:
+            continue
+        audit_row = resolutions_by_id.get(finding["conflict_id"], {})
+        detail = finding.get("resolution")
+        expected_audit = "resolved" if finding["status"] == "resolved" else "stale"
+        expected_detail = "verified" if finding["status"] == "resolved" else "stale"
+        if (audit_row.get("status") != expected_audit or not isinstance(detail, dict)
+                or detail.get("status") != expected_detail):
+            problems.append("metadata_conflict_missing_or_inconsistent_resolution")
+    unresolved = [row for row in findings if row.get("status") in {"unresolved", "resolution_stale"}]
+    recounted = {
+        "findings": len(findings),
+        "statuses": dict(statuses),
+        "unresolved_findings": len(unresolved),
+        "unresolved_contradictions": sum(row.get("classification") in {"conflict", "invalid_value"} for row in unresolved),
+        "stale_resolutions": sum(row.get("status") == "stale" for row in resolutions),
+        "input_errors": len(errors),
+    }
+    summary = report.get("summary")
+    if not isinstance(summary, dict):
+        return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_report_incomplete"]
+    if any(summary.get(key) != value for key, value in recounted.items()):
+        problems.append("metadata_conflict_summary_count_mismatch")
+    if errors:
+        problems.append("metadata_conflict_input_errors")
+    if recounted["stale_resolutions"] or statuses.get("resolution_stale", 0):
+        problems.append("metadata_conflict_stale_resolutions")
+    if summary.get("canonical_records_changed") != 0 or summary.get("claims_promoted") != 0:
+        problems.append("metadata_conflict_unexpected_canonical_mutation")
+    return {"status": "checked_editorial_queue" if not problems else "blocked_or_incomplete", **recounted,
+            "unresolved_findings_are_provider_errors": False}, problems
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=ROOT / "build/bibliography")
@@ -126,6 +215,8 @@ def main(argv=None):
         "reconciliation": args.directory / "reconciliation-online.json",
         "csl": args.directory / "keum.csl.json",
         "identity_decisions": ROOT / "data/bibliography_identity_decisions.json",
+        "metadata_conflict_resolutions": ROOT / "data/metadata_conflict_resolutions_2026-12-03.json",
+        "metadata_conflicts": args.directory / "metadata-conflicts.json",
     }
     missing = [key for key, path in paths.items() if not path.is_file()]
     if missing:
@@ -134,9 +225,27 @@ def main(argv=None):
     else:
         raw = {key: path.read_bytes() for key, path in paths.items()}
         values = {key: json.loads(value) for key, value in raw.items()}
+        conflict_report = values.pop("metadata_conflicts")
+        resolution_registry = values.pop("metadata_conflict_resolutions")
+        expected_resolution_ids = None
+        if (isinstance(resolution_registry, dict)
+                and resolution_registry.get("schema") == "keum.bibliography.metadata-conflict-resolutions.v1"
+                and isinstance(resolution_registry.get("decisions"), list)):
+            expected_resolution_ids = [row.get("conflict_id") if isinstance(row, dict) else None
+                                       for row in resolution_registry["decisions"]]
         values["identity_decisions"] = values["identity_decisions"]["decisions"]
         result = audit(**values)
         result["input_sha256"] = {key: hashlib.sha256(value).hexdigest() for key, value in raw.items()}
+        conflict_counts, conflict_problems = audit_metadata_conflicts(
+            conflict_report, references_sha256=result["input_sha256"]["references"],
+            discovery_sha256=result["input_sha256"]["discovery"],
+            resolution_registry_sha256=result["input_sha256"]["metadata_conflict_resolutions"],
+            expected_resolution_ids=expected_resolution_ids,
+            record_count=result["canonical_records"])
+        result["metadata_conflicts"] = conflict_counts
+        result["problems"] = sorted(set(result["problems"] + conflict_problems))
+        if result["problems"]:
+            result["status"] = "blocked_or_incomplete"
     output = args.output or args.directory / "online-audit.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -34,6 +34,18 @@ jobs:
         run: |
           python3 concept_engine/bibliography_dedup.py --fail-on-conflict
           python3 concept_engine/page_review.py
+      - name: Validate research evidence bindings and bounded calculations
+        run: |
+          mkdir -p build/research
+          python3 concept_engine/research_registry.py > build/research/registry-audit.json
+          python3 -m concept_engine.research_math > build/research/mathematical-checks.json
+          python3 -m concept_engine.research_genetic_code --output build/research/genetic-code-checks.json
+      - name: Replay metadata conflict resolutions offline
+        run: >-
+          python3 -m concept_engine.metadata_conflicts
+          --discovery data/bibliography_discovery_v2_15754870139_2026-12-03.json.gz
+          --fail-on-stale-resolutions
+          --output build/bibliography/metadata-conflicts-offline.json
       - name: Produce offline source reconciliation queue
         run: python3 concept_engine/reconcile_sources.py --output build/bibliography/reconciliation.json
       - name: Test all 581 instances
@@ -58,11 +70,14 @@ jobs:
           print("validated 581 x 3 exports")
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: keum-bibliography-audit
           path: |
             data/bibliography_audit.json
             build/bibliography/reconciliation.json
+            build/bibliography/metadata-conflicts-offline.json
+            build/research/
           retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from concept_engine.audit_online_bibliography import audit, TOPICS
+from concept_engine.audit_online_bibliography import audit, audit_metadata_conflicts, TOPICS
 
 
 class OnlineAuditTests(unittest.TestCase):
@@ -73,6 +73,110 @@ class OnlineAuditTests(unittest.TestCase):
                 report = self.run_audit()
                 self.assertEqual(report["status"], "blocked_or_incomplete")
                 self.assertIn("reconciliation_unknown_or_unresolved_decision", report["problems"])
+
+    def conflict_report(self):
+        return {
+            "schema": "keum.bibliography.metadata-conflicts.v1",
+            "references_input": {"sha256": "a" * 64, "record_count": 1},
+            "discovery_input": {"sha256": "b" * 64},
+            "resolution_registry": {"mode": "checked", "sha256": "d" * 64},
+            "findings": [{"conflict_id": "C1", "status": "unresolved", "classification": "conflict"}],
+            "resolution_audit": [], "input_errors": [],
+            "summary": {"findings": 1, "statuses": {"unresolved": 1}, "unresolved_findings": 1,
+                        "unresolved_contradictions": 1, "stale_resolutions": 0, "input_errors": 0,
+                        "canonical_records_changed": 0, "claims_promoted": 0},
+        }
+
+    def check_conflicts(self, value, expected_resolution_ids=()):
+        return audit_metadata_conflicts(value, references_sha256="a" * 64,
+                                       discovery_sha256="b" * 64,
+                                       resolution_registry_sha256="d" * 64,
+                                       expected_resolution_ids=expected_resolution_ids, record_count=1)
+
+    def test_unresolved_metadata_is_an_editorial_queue_not_an_api_failure(self):
+        report, problems = self.check_conflicts(self.conflict_report())
+        self.assertEqual(problems, [])
+        self.assertEqual(report["unresolved_contradictions"], 1)
+        self.assertFalse(report["unresolved_findings_are_provider_errors"])
+
+    def test_conflict_report_from_another_run_or_catalog_cannot_pass(self):
+        value = self.conflict_report()
+        value["references_input"]["record_count"] = 2
+        value["discovery_input"]["sha256"] = "c" * 64
+        _, problems = self.check_conflicts(value)
+        self.assertIn("metadata_conflict_reference_binding_mismatch", problems)
+        self.assertIn("metadata_conflict_discovery_binding_mismatch", problems)
+
+    def test_false_conflict_summary_and_hidden_stale_decision_fail(self):
+        value = self.conflict_report()
+        value["summary"]["unresolved_findings"] = 0
+        value["resolution_audit"].append({"conflict_id": "C1", "status": "stale"})
+        _, problems = self.check_conflicts(value)
+        self.assertIn("metadata_conflict_summary_count_mismatch", problems)
+        self.assertIn("metadata_conflict_stale_resolutions", problems)
+
+    def test_resolved_finding_requires_matching_audit_and_verified_detail(self):
+        value = self.conflict_report()
+        value["findings"][0]["status"] = "resolved"
+        value["summary"].update(statuses={"resolved": 1}, unresolved_findings=0,
+                                unresolved_contradictions=0)
+        _, problems = self.check_conflicts(value)
+        self.assertIn("metadata_conflict_missing_or_inconsistent_resolution", problems)
+        value["resolution_audit"] = [{"conflict_id": "C1", "status": "resolved"}]
+        _, problems = self.check_conflicts(value)
+        self.assertIn("metadata_conflict_missing_or_inconsistent_resolution", problems)
+        value["findings"][0]["resolution"] = {"status": "verified"}
+        report, problems = self.check_conflicts(value, expected_resolution_ids=("C1",))
+        self.assertEqual(problems, [])
+        self.assertEqual(report["status"], "checked_editorial_queue")
+
+    def test_resolution_status_ids_and_presence_are_checked(self):
+        cases = [
+            ([{"conflict_id": "C1", "status": "pending_or_failed"}],
+             "metadata_conflict_unknown_resolution_status"),
+            ([{"conflict_id": "C2", "status": "resolved"}],
+             "metadata_conflict_resolution_finding_mismatch"),
+            ([{"conflict_id": "C1", "status": "not_observed_in_this_input"}],
+             "metadata_conflict_resolution_finding_mismatch"),
+            ([{"conflict_id": "C2", "status": "not_observed_in_this_input"}] * 2,
+             "metadata_conflict_duplicate_resolution_id"),
+        ]
+        for rows, expected in cases:
+            with self.subTest(rows=rows):
+                value = self.conflict_report()
+                value["resolution_audit"] = rows
+                _, problems = self.check_conflicts(value)
+                self.assertIn(expected, problems)
+
+    def test_malformed_conflict_reports_remain_blocked(self):
+        for value in (None, [], {"schema": "unknown"}):
+            report, problems = self.check_conflicts(value)
+            self.assertEqual(report["status"], "blocked_or_incomplete")
+            self.assertTrue(problems)
+        value = self.conflict_report()
+        value["resolution_audit"] = [{"conflict_id": [], "status": "stale"}]
+        report, problems = self.check_conflicts(value)
+        self.assertEqual(report["status"], "blocked_or_incomplete")
+        self.assertIn("metadata_conflict_report_malformed", problems)
+
+    def test_missing_disabled_or_stale_resolution_registry_cannot_pass(self):
+        for binding in (None, {"mode": "disabled_explicitly"},
+                        {"mode": "checked", "sha256": "e" * 64}):
+            with self.subTest(binding=binding):
+                value = self.conflict_report()
+                value["resolution_registry"] = binding
+                _, problems = self.check_conflicts(value)
+                self.assertIn("metadata_conflict_resolution_registry_binding_mismatch", problems)
+
+    def test_every_registry_decision_requires_an_audit_row_even_when_unobserved(self):
+        value = self.conflict_report()
+        value["resolution_audit"] = [{"conflict_id": "C2", "status": "not_observed_in_this_input"}]
+        _, problems = self.check_conflicts(value, expected_resolution_ids=("C2", "C3"))
+        self.assertIn("metadata_conflict_resolution_audit_coverage_mismatch", problems)
+        value["resolution_audit"].append({"conflict_id": "C3", "status": "not_observed_in_this_input"})
+        report, problems = self.check_conflicts(value, expected_resolution_ids=("C2", "C3"))
+        self.assertEqual(problems, [])
+        self.assertEqual(report["status"], "checked_editorial_queue")
 
 
 if __name__ == "__main__":

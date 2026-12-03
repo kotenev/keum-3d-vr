@@ -38,6 +38,12 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python3 concept_engine/discover_bibliography.py --online --size 50
+      - name: Audit metadata contradictions and replay reviewed resolutions
+        run: >-
+          python3 -m concept_engine.metadata_conflicts
+          --discovery build/bibliography/discovery.json
+          --fail-on-stale-resolutions
+          --output build/bibliography/metadata-conflicts.json
       - name: Export bibliography
         run: python3 concept_engine/export_bibliography.py
       - name: Recheck located source text (diagnostic, no claim promotion)

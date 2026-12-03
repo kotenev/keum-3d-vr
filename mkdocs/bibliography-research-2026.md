@@ -1,6 +1,8 @@
 # KEUM: дополнительная исследовательская библиография (2026-11)
 
-> Дополнение к `data/references.json` и `mkdocs/references-by-concept.md`. Существующие 581 концепция и 58 записей не заменяются. Ниже — **кандидаты для нормализации и последующей привязки на уровне концепции**. Указанные DOI и ссылки — идентификаторы/точки доступа; проверка конкретных страниц и изданий, а также соответствия каждой из 581 концепции ещё требуется.
+> Исторический план расширения от ноября 2026 года. Часть перечисленных кандидатов уже включена в `data/references.json`; актуальные записи и статусы находятся в [генерируемой библиографии](bibliography-expanded.md) и [аудите](bibliography-coverage-audit.md). Этот предварительный список не является текущим счётчиком источников. Проверки отдельных страниц и изданий учитываются отдельно от тематической привязки.
+
+Обновление 03.12.2026: исправлены оставшиеся здесь ошибочные годы Douady–Couder (1992) и Nirenberg и соавторов (1966), согласован DOI второй статьи. [Исследование оснований](research-foundations.md) документирует фактический объём чтения и доказательств; [реестр противоречий](metadata-conflicts.md) сохраняет расхождения исходных метаданных.
 
 ## Принципы каталогизации
 
@@ -27,7 +29,7 @@
 | Симметрия и многогранники | H. S. M. Coxeter, *Regular Polytopes* | 1973 (3-е изд.) | S/B | [WorldCat](https://search.worldcat.org/search?q=Coxeter+Regular+Polytopes) |
 | Геометрия узлов и топология | Colin C. Adams, *The Knot Book* | 2004 (2-е изд.) | S/B | [WorldCat](https://search.worldcat.org/search?q=Colin+Adams+The+Knot+Book) |
 | Фракталы, самоподобие | Benoit B. Mandelbrot, *The Fractal Geometry of Nature* | 1982 | S/B | [WorldCat](https://search.worldcat.org/search?q=Mandelbrot+Fractal+Geometry+of+Nature) |
-| Фибоначчи, филлотаксис | Douady & Couder, “Phyllotaxis as a Physical Self-Organized Growth Process” | 1996 | S/V | [DOI](https://doi.org/10.1103/PhysRevLett.68.2098) |
+| Фибоначчи, филлотаксис | Douady & Couder, “Phyllotaxis as a Physical Self-Organized Growth Process” | 1992 | S/V | [DOI](https://doi.org/10.1103/PhysRevLett.68.2098) |
 | Колебания и синхронизация | Acebrón et al., “The Kuramoto model: A simple paradigm for synchronization phenomena” | 2005 | S/V | [DOI](https://doi.org/10.1103/RevModPhys.77.137) |
 | Нелинейная динамика | Steven H. Strogatz, *Nonlinear Dynamics and Chaos* | 2015 | S/B | [WorldCat](https://search.worldcat.org/search?q=Strogatz+Nonlinear+Dynamics+and+Chaos) |
 | Вихри и гидродинамика | P. G. Saffman, *Vortex Dynamics* | 1992 | S/B | [WorldCat](https://search.worldcat.org/search?q=Saffman+Vortex+Dynamics) |
@@ -36,7 +38,7 @@
 | Проверка геоцентрических/вогнутых моделей | Jean Meeus, *Astronomical Algorithms* | 1998 | S/C/B | [WorldCat](https://search.worldcat.org/search?q=Jean+Meeus+Astronomical+Algorithms) |
 | Астрономическая система координат | IAU SOFA, *Standards of Fundamental Astronomy* | обновляемый стандарт | S/C | [SOFA](https://www.iausofa.org/) |
 | Структура ДНК | Watson & Crick, “Molecular Structure of Nucleic Acids” | 1953 | S/V | [DOI](https://doi.org/10.1038/171737a0) |
-| Генетический код | Nirenberg et al., “The RNA Code and Protein Synthesis” | 1965 | S/B | [PubMed search](https://pubmed.ncbi.nlm.nih.gov/?term=Nirenberg+RNA+Code+Protein+Synthesis) |
+| Генетический код | Nirenberg et al., “The RNA Code and Protein Synthesis” | 1966 | S/V | [DOI](https://doi.org/10.1101/sqb.1966.031.01.008) |
 | Визуализация сложных сетей | M. E. J. Newman, *Networks: An Introduction* | 2010 | S/B | [WorldCat](https://search.worldcat.org/search?q=Newman+Networks+An+Introduction) |
 | Спектральная теория графов | Fan R. K. Chung, *Spectral Graph Theory* | 1997 | S | [UCSD](https://cseweb.ucsd.edu/~fan/research/spectral_graph.html) |
 | Исследование религиозного опыта | William James, *The Varieties of Religious Experience* | 1902 | H/B | [Project Gutenberg search](https://www.gutenberg.org/ebooks/search/?query=Varieties+of+Religious+Experience) |
@@ -50,4 +52,4 @@
 5. Генерировать `mkdocs/references-by-concept.md` и библиографические страницы из структурированных данных, затем запускать `python concept_engine/validate_bibliography.py`.
 6. Добавить аудит покрытия: число концепций с точным первоисточником, только тематическими источниками, с научной критикой, без релевантной библиографии.
 
-**Статус:** подготовлен тематический список для редакторской проверки. Это не утверждение, что каждая из 581 концепции уже имеет подтверждённую постраничную ссылку.
+**Статус этой страницы:** сохранён исходный тематический план с исправлениями реквизитов. Выполнение проверяется по машинному реестру и текущему аудиту. Наличие работы в этом списке не утверждает, что каждая из 581 концепции имеет подтверждённую постраничную ссылку.

@@ -198,3 +198,39 @@ class ConservativeDiscoveryTest(unittest.TestCase):
             rows,error = d.crossref_rows("history",3)
         self.assertIsNone(error)
         self.assertEqual(rows[0]["provider_metadata"],deposited)
+
+
+class ConceptRoutingTest(unittest.TestCase):
+    def test_phyllotaxis_cross_category_and_generic_spiral_exclusion(self):
+        concepts = [
+            {"id": 577, "name": "Phyllotaxis spiral parastichies", "category": "geometry"},
+            {"id": 579, "name": "Symbolic inward spiral", "category": "spirals"},
+        ]
+        rows = [
+            {"id": "plant", "title": "Mathematical Phyllotaxis", "categories": ["spirals"]},
+            {"id": "generic", "title": "Spiral geometry", "categories": ["geometry"]},
+            {"id": "symbol", "title": "Symbolic inward spiral", "categories": ["spirals"]},
+        ]
+        queues = d.rank_concept_queue(concepts, rows)
+        self.assertEqual(queues[0]["candidate_ids"], ["plant"])
+        self.assertEqual(queues[1]["candidate_ids"], ["symbol"])
+        self.assertEqual(queues[0]["routing_evidence"][0]["matched_title_terms"], ["phyllotaxis"])
+        self.assertFalse(queues[0]["routing_evidence"][0]["same_category"])
+        self.assertEqual(queues, d.rank_concept_queue(concepts, list(reversed(rows))))
+
+    def test_empty_queue_does_not_invent_relevance(self):
+        result = d.rank_concept_queue(
+            [{"id": 1, "name": "Unknown", "category": "X"}],
+            [{"id": "a", "title": "Another title", "categories": ["X"], "queries": ["Unknown"]}])
+        self.assertEqual(result[0]["candidate_ids"], [])
+        self.assertEqual(result[0]["status"], "targeted_search_required")
+
+    def test_variant_and_limit_do_not_mutate_candidates(self):
+        rows = [{"id": str(i), "title": "Other", "metadata_variants": [{"title": "Phyllotaxis"}]}
+                for i in range(60)]
+        original = copy.deepcopy(rows)
+        result = d.rank_concept_queue([{"id": 1, "name": "Phyllotaxis", "category": "X"}], rows)
+        self.assertEqual(result[0]["matched_count"], 60)
+        self.assertEqual(len(result[0]["candidate_ids"]), 50)
+        self.assertEqual(rows, original)
+

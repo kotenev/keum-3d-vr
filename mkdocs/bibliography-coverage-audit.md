@@ -7,13 +7,13 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 596 |
-| Тематические связи «концепция — запись» | 7304 |
-| Записи с editor-reviewed-metadata | 538 |
+| Библиографические записи | 605 |
+| Тематические связи «концепция — запись» | 7319 |
+| Записи с editor-reviewed-metadata | 548 |
 | Локализованные отрывки, прошедшие структурную проверку | 6 |
 | Пары «концепция — запись» с локализованным отрывком | 6 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 594 |
+| Предварительные группы произведений | 603 |
 
 | Дополнительный показатель | Значение |
 | --- | ---: |
@@ -21,16 +21,16 @@
 | Записи без связей с концепциями | 2 |
 | Концепции с найденными отрывками | 5 |
 | Записи с найденными отрывками | 6 |
-| Тематические пары, ещё не имеющие отрывка | 7298 |
+| Тематические пары, ещё не имеющие отрывка | 7313 |
 | Отрывки: проверка человеком | 0 |
 | Отрывки: проверка с участием ИИ | 6 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
-| Предварительные группы изданий/публикаций | 596 |
+| Предварительные группы изданий/публикаций | 605 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
 
 ## Как различать уровни проверки
 
-**Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для пакетного импорта это редакторский отбор по названию/контексту и сопоставление DOI, названия, первого автора и года с Crossref. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
+**Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
 
 **Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
 
@@ -42,19 +42,19 @@
 
 | Категория | Концепций | Связей | Разных записей | Метаданные проверены | Пар с отрывком | Научных флагов |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Алхимия и символические соответствия | 20 | 378 | 85 | 72 | 1 | 0 |
-| ДНК и коды | 8 | 100 | 27 | 18 | 0 | 0 |
+| Алхимия и символические соответствия | 20 | 379 | 86 | 73 | 1 | 0 |
+| ДНК и коды | 8 | 100 | 27 | 19 | 0 | 0 |
 | Дыхание и циклы | 18 | 167 | 27 | 19 | 1 | 0 |
 | Коды и Christos | 9 | 102 | 24 | 15 | 0 | 0 |
-| Космология | 73 | 1628 | 122 | 107 | 0 | 0 |
+| Космология | 73 | 1632 | 125 | 110 | 0 | 0 |
 | Кристаллическое тело | 87 | 886 | 32 | 22 | 0 | 0 |
-| Матрицы излучения | 41 | 371 | 45 | 37 | 0 | 0 |
+| Матрицы излучения | 41 | 373 | 47 | 39 | 0 | 0 |
 | Меркаба и поля | 50 | 655 | 30 | 20 | 0 | 0 |
 | Пламена и Eukatharista | 25 | 207 | 23 | 16 | 0 | 0 |
-| Планетарные модели | 33 | 436 | 119 | 107 | 0 | 0 |
+| Планетарные модели | 33 | 438 | 121 | 109 | 0 | 0 |
 | Проекции и голография | 32 | 330 | 60 | 51 | 0 | 0 |
-| Психологические модели | 11 | 139 | 27 | 21 | 0 | 0 |
-| Сакральная геометрия | 50 | 738 | 116 | 98 | 3 | 0 |
+| Психологические модели | 11 | 143 | 29 | 23 | 0 | 0 |
+| Сакральная геометрия | 50 | 740 | 118 | 100 | 3 | 0 |
 | Спирали и вихри | 39 | 346 | 54 | 46 | 0 | 0 |
 | Тела Hova | 13 | 115 | 19 | 11 | 0 | 0 |
 | Энергетическая анатомия | 72 | 706 | 49 | 32 | 1 | 0 |
@@ -67,8 +67,8 @@
 | --- | ---: |
 | `author-hosted-full-text` | 1 |
 | `bibliographic-pointer` | 1 |
-| `bibliographic-search` | 36 |
-| `editor-reviewed-metadata` | 538 |
+| `bibliographic-search` | 35 |
+| `editor-reviewed-metadata` | 548 |
 | `institution-homepage` | 1 |
 | `text-collection` | 1 |
 | `user-image-visible; attribution unverified` | 2 |
@@ -82,6 +82,52 @@
 | `verified-user-image` | 1 |
 
 Статусы `verified-landing`, `verified-article` и другие прежние обозначения приведены буквально и не прибавляются автоматически к счётчику `editor-reviewed-metadata`.
+
+## Очередь уточнения библиографических реквизитов
+
+**37 записей** имеют статус поискового, библиографического или институционального указателя. Для них требуется установить конкретное издание, перевод, документ или версию и подтвердить реквизиты. Это не число ошибок API, ложных источников или неустановленных произведений; само отсутствие DOI не является ошибкой.
+
+Счётчик включает `bibliographic-search`, `bibliographic-pointer`, `doi-pointer` и `institution-homepage`. Ранее `bibliographic-pointer` пропускался; теперь Sefer HaBahir явно включён в очередь. Проверка метаданных и поиск подтверждающего отрывка остаются разными задачами.
+
+| Запись | Название | Текущий статус |
+| --- | --- | --- |
+| [ASTRO-IAU] | Astronomical coordinate and reference systems (overview) | `institution-homepage` |
+| [ASTRO-PTOLEMY] | Almagest | `bibliographic-search` |
+| [ASTRO-SOFA] | Standards of Fundamental Astronomy | `bibliographic-search` |
+| [ESOT-AGRIPPA] | Three Books of Occult Philosophy | `bibliographic-search` |
+| [ESOT-BABB-PLC] | The Principles of Light and Color | `bibliographic-search` |
+| [ESOT-BAHIR] | Sefer HaBahir | `bibliographic-pointer` |
+| [ESOT-BLAVATSKY] | The Secret Doctrine | `bibliographic-search` |
+| [ESOT-CAMPBELL] | The Hero with a Thousand Faces | `bibliographic-search` |
+| [ESOT-DEANE-I] | Voyagers, Volume I: The Sleeping Abductees | `bibliographic-search` |
+| [ESOT-DEANE-II] | Voyagers, Volume II: The Secrets of Amenti | `bibliographic-search` |
+| [ESOT-FORTUNE] | The Mystical Qabalah | `bibliographic-search` |
+| [ESOT-HERMETIC-SEARCH] | Corpus Hermeticum (edition search) | `bibliographic-search` |
+| [ESOT-HERMETICA] | Corpus Hermeticum | `bibliographic-search` |
+| [ESOT-JUNG] | Psychology and Alchemy | `bibliographic-search` |
+| [ESOT-KATHARA] | Kathara Bio-Spiritual Healing System (materials) | `bibliographic-search` |
+| [ESOT-LEADBEATER] | The Chakras | `bibliographic-search` |
+| [ESOT-REGARDIE] | The Golden Dawn | `bibliographic-search` |
+| [ESOT-RUSSELL-LIGHT] | The Secret of Light | `bibliographic-search` |
+| [ESOT-STEINER] | Occult Science: An Outline | `bibliographic-search` |
+| [EXP-ALBERTS] | Molecular Biology of the Cell | `bibliographic-search` |
+| [EXP-AVALON] | The Serpent Power | `bibliographic-search` |
+| [EXP-CRITCHLOW] | Order in Space | `bibliographic-search` |
+| [EXP-ELIADE-FORGE] | The Forge and the Crucible | `bibliographic-search` |
+| [EXP-FRAZER] | The Golden Bough | `bibliographic-search` |
+| [EXP-GRIFFITHS] | Introduction to Electrodynamics | `bibliographic-search` |
+| [EXP-GROF] | Beyond the Brain | `bibliographic-search` |
+| [EXP-KITTEL] | Introduction to Solid State Physics | `bibliographic-search` |
+| [EXP-LAWLOR] | Sacred Geometry: Philosophy and Practice | `bibliographic-search` |
+| [EXP-MELCHIZEDEK] | The Ancient Secret of the Flower of Life | `bibliographic-search` |
+| [EXP-PENROSE-ROAD] | The Road to Reality | `bibliographic-search` |
+| [EXP-POPPER] | The Logic of Scientific Discovery | `bibliographic-search` |
+| [EXP-PRIGOGINE] | Order Out of Chaos | `bibliographic-search` |
+| [EXP-SAGAN] | The Demon-Haunted World | `bibliographic-search` |
+| [HIST-ELIADE] | The Sacred and the Profane | `bibliographic-search` |
+| [PHYS-EINSTEIN] | Relativity: The Special and General Theory | `bibliographic-search` |
+| [PSY-JUNG-ARCH] | The Archetypes and the Collective Unconscious | `bibliographic-search` |
+| [PSY-ROGERS] | On Becoming a Person | `bibliographic-search` |
 
 ## Локализованные отрывки
 
@@ -132,8 +178,16 @@
 | Левая запись | Правая запись | Решение | Основание и происхождение |
 | --- | --- | --- | --- |
 | [BABB-PLC] | [ESOT-BABB-PLC] | `same_work` | Same named historical work by Edwin D. Babbitt; original 1878 edition corroborated. Supplied scan edition and text identity remain unverified; preserve both records. [свидетельство 1](<https://library.si.edu/digital-library/book/principlesoflig00babb>), [свидетельство 2](<https://openlibrary.org/books/OL25537908M/The_principles_of_light_and_color>); 2026-12-03 |
+| [REV-DOI-da05758d63502fdf] | [PHYS-WEINBERG] | `distinct_work` | Edward Grant’s 2013 historical chapter on medieval cosmology and Steven Weinberg’s 2008 monograph are distinct bibliographic works with different authors, containers and dates. [свидетельство 1](<https://doi.org/10.1017/cho9780511974007.020>), [свидетельство 2](<https://academic.oup.com/book/53040>), [свидетельство 3](<https://api.crossref.org/works/10.1017/cho9780511974007.020>), [свидетельство 4](<https://www.cambridge.org/core/books/abs/cambridge-history-of-science/cosmology/C7A65FE55ED52DC2BC1D69663C467FD1>); 2026-12-03 |
+| [REV-DOI-f5d19da3794f5bbb] | [PHYS-WEINBERG] | `distinct_work` | David Leverington’s 1995 chapter in A History of Astronomy and Steven Weinberg’s 2008 monograph have different authors, publication forms, containers and identifiers. The generic title Cosmology is not work identity. [свидетельство 1](<https://doi.org/10.1007/978-1-4471-2124-4_12>), [свидетельство 2](<https://academic.oup.com/book/53040>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4_12>), [свидетельство 4](<https://link.springer.com/book/10.1007/978-1-4471-2124-4>); 2026-12-03 |
 | [REV-CROWDY-VORTEX-CALCULUS-JOURNAL] | [REV-CROWDY-VORTEX-CALCULUS-CHAPTER] | `distinct_manifestation` | The journal article and proceedings chapter have distinct DOI identifiers, containers and pagination (9–24 versus 25–40). Keep both publication records and edition-specific page locators. [свидетельство 1](<https://link.springer.com/content/pdf/10.1007/s00162-009-0178-6.pdf>), [свидетельство 2](<https://api.crossref.org/works/10.1007/s00162-009-0098-5>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-90-481-8584-9_4>), [свидетельство 4](<https://link.springer.com/article/10.1007/s00162-009-0098-5>), [свидетельство 5](<https://www.ma.imperial.ac.uk/~dgcrowdy/_publications/PubFiles/Crowdy2.pdf>); 2026-12-03 |
 | [REV-CROWDY-VORTEX-CALCULUS-JOURNAL] | [REV-CROWDY-VORTEX-CALCULUS-CHAPTER] | `same_work` | Aref states in the publisher editorial (section 2, printed p.4) that special-issue papers are republished in the proceedings; Crowdy is listed there. Crossref confirms matching title and author for both identifiers. Textual identity of all pages has not been checked. [свидетельство 1](<https://link.springer.com/content/pdf/10.1007/s00162-009-0178-6.pdf>), [свидетельство 2](<https://api.crossref.org/works/10.1007/s00162-009-0098-5>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-90-481-8584-9_4>), [свидетельство 4](<https://link.springer.com/article/10.1007/s00162-009-0098-5>), [свидетельство 5](<https://www.ma.imperial.ac.uk/~dgcrowdy/_publications/PubFiles/Crowdy2.pdf>); 2026-12-03 |
+| [REV-DOI-4062d5ad095e8123] | [REV-DOI-02da63ac85c57adb] | `distinct_work` | Snoke’s Essential Concepts and Quinn/Yi’s Principles and Modern Applications are distinct textbooks, confirmed by separate publisher authors, subtitles, publication dates and DOI. No textual overlap inference is needed to distinguish these records. [свидетельство 1](<https://doi.org/10.1017/9781108123815>), [свидетельство 2](<https://doi.org/10.1007/978-3-540-92231-5>), [свидетельство 3](<https://api.crossref.org/works/10.1017/9781108123815>), [свидетельство 4](<https://www.cambridge.org/highereducation/books/solid-state-physics/F3B17EFF2FE9FFED5050B3D700CF8704>), [свидетельство 5](<https://assets.cambridge.org/97811071/91983/frontmatter/9781107191983_frontmatter.pdf>); 2026-12-03 |
+| [REV-DOI-02da63ac85c57adb] | [REV-DOI-b72d0a3d90a1f00e] | `distinct_work` | John J. Quinn and Kyung-Soo Yi’s first-edition 2009 textbook is not J. S. Blakemore’s 1985 Solid State Physics. Authors, publisher, subtitle and identifiers differ; the 2022 electronic date does not change the original 2009 date. [свидетельство 1](<https://doi.org/10.1007/978-3-540-92231-5>), [свидетельство 2](<https://doi.org/10.1017/cbo9781139167871>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-3-540-92231-5>), [свидетельство 4](<https://link.springer.com/book/10.1007/978-3-540-92231-5>); 2026-12-03 |
+| [REV-DOI-4062d5ad095e8123] | [REV-DOI-b72d0a3d90a1f00e] | `distinct_work` | David W. Snoke’s 2020 second-edition Solid State Physics: Essential Concepts is not J. S. Blakemore’s 1985 Solid State Physics. Publisher authors, subtitles, editions and identifiers differ. [свидетельство 1](<https://doi.org/10.1017/9781108123815>), [свидетельство 2](<https://doi.org/10.1017/cbo9781139167871>), [свидетельство 3](<https://api.crossref.org/works/10.1017/9781108123815>), [свидетельство 4](<https://www.cambridge.org/highereducation/books/solid-state-physics/F3B17EFF2FE9FFED5050B3D700CF8704>), [свидетельство 5](<https://assets.cambridge.org/97811071/91983/frontmatter/9781107191983_frontmatter.pdf>); 2026-12-03 |
+| [REV-DOI-66cefea4813cf5ec] | [REV-DOI-4974a1370855d9a6] | `distinct_work` | David Hestenes’s 1987 chapter in New Foundations for Classical Mechanics is not Harry Pollard’s 1976 Celestial Mechanics monograph; authors, containers and DOI differ. [свидетельство 1](<https://doi.org/10.1007/978-94-009-4802-0_8>), [свидетельство 2](<https://doi.org/10.5948/upo9781614440185>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-94-009-4802-0_8>), [свидетельство 4](<https://link.springer.com/chapter/10.1007/978-94-009-4802-0_8>); 2026-12-03 |
+| [REV-DOI-a75461db490112d9] | [REV-DOI-5f8503ed5ac7c522] | `distinct_work` | Michael Hoskin’s 2003 Very Short Introduction monograph and Adam Smith’s 1795 essay/chapter have different authors, centuries, publication forms and DOI. Comparing only the main title caused the historical hold. [свидетельство 1](<https://doi.org/10.1093/actrade/9780192803061.001.0001>), [свидетельство 2](<https://doi.org/10.1093/oseo/instance.00042834>), [свидетельство 3](<https://api.crossref.org/works/10.1093/actrade/9780192803061.001.0001>), [свидетельство 4](<https://academic.oup.com/book/641>); 2026-12-03 |
+| [REV-DOI-f5d19da3794f5bbb] | [REV-DOI-da05758d63502fdf] | `distinct_work` | The Leverington and Grant chapters have different authors, books, chapter identifiers, dates and pagination. Their shared generic title Cosmology does not identify a common work. [свидетельство 1](<https://doi.org/10.1007/978-1-4471-2124-4_12>), [свидетельство 2](<https://doi.org/10.1017/cho9780511974007.020>), [свидетельство 3](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4_12>), [свидетельство 4](<https://link.springer.com/book/10.1007/978-1-4471-2124-4>); 2026-12-03 |
 | [REV-KUHLEMEIER-PHYLLOTAXIS-2007] | [REV-KUHLEMEIER-PHYLLOTAXIS-2017] | `distinct_work` | Different journals, DOI, pages, dates and abstracts. [свидетельство 1](<https://pubmed.ncbi.nlm.nih.gov/17368962/>), [свидетельство 2](<https://pubmed.ncbi.nlm.nih.gov/28898658/>); 2026-12-03 |
 
 ## Записи без тематической привязки
@@ -146,10 +200,10 @@
 
 | Канонический файл | SHA-256 |
 | --- | --- |
-| `data/bibliography_identity_decisions.json` | `f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e` |
-| `data/catalog.json` | `3ddc595d27bc00acb105a390f6ef6d4828765d7a49d5fff56c02d9520995a75b` |
+| `data/bibliography_identity_decisions.json` | `9f0db2b855dc6eaaee2363c023955c7c8ae0f90643d24e54653f999bb41d03d3` |
+| `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
 | `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
-| `data/references.json` | `edd2e37516516587a0305b7db09df364a07690eea4306054548da07e91b71e8f` |
+| `data/references.json` | `e6984cf81a802124005198baea4c0e43af31e7b7d1c1217f3e78b204566c3e85` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -167,7 +221,7 @@ python concept_engine/render_bibliography_docs.py --check
 [BIO-DOUADY]: <https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.68.2098>
 [BIO-NCBI]: <https://www.ncbi.nlm.nih.gov/books/NBK538241/>
 [BIO-NHGRI]: <https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>
-[BIO-NIRENBERG]: <https://pubmed.ncbi.nlm.nih.gov/?term=Nirenberg+RNA+Code+Protein+Synthesis>
+[BIO-NIRENBERG]: <https://doi.org/10.1101/sqb.1966.031.01.008>
 [BIO-PRUSINKIEWICZ]: <https://algorithmicbotany.org/papers/abop/abop.pdf>
 [BIO-WATSON-CRICK]: <https://doi.org/10.1038/171737a0>
 [CV-CANNY]: <https://ieeexplore.ieee.org/abstract/document/4767851/authors>
@@ -289,6 +343,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-01dd0bf8042248a0]: <https://doi.org/10.1037/a0030426>
 [REV-DOI-021493c65578ad2e]: <https://doi.org/10.1016/j.tig.2022.11.005>
 [REV-DOI-025af2a4a7236b27]: <https://doi.org/10.2514/4.866487>
+[REV-DOI-02da63ac85c57adb]: <https://doi.org/10.1007/978-3-540-92231-5>
 [REV-DOI-03c2ccff39b9fa00]: <https://doi.org/10.1093/oxfordhb/9780198817666.013.10>
 [REV-DOI-03e766dca0174a11]: <https://doi.org/10.1177/00377686030503008>
 [REV-DOI-03e8340ca8ae558c]: <https://doi.org/10.1016/s0167-8396(96)00043-x>
@@ -341,6 +396,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-218f81a6bb31afe2]: <https://doi.org/10.1016/j.neubiorev.2022.104711>
 [REV-DOI-221be53fc0b7891f]: <https://doi.org/10.1007/978-1-4615-8780-4_12>
 [REV-DOI-2285bc0060b49a2b]: <https://doi.org/10.1080/00393380118277>
+[REV-DOI-22d4eaba20cac103]: <https://doi.org/10.24972/ijts.2012.31.1.49>
 [REV-DOI-23c38c17335cf9b0]: <https://doi.org/10.1007/978-3-031-62127-7_5>
 [REV-DOI-25aee012c4e9dbd1]: <https://doi.org/10.54759/sr-2024-007>
 [REV-DOI-25af2b9e443d26f1]: <https://doi.org/10.1093/jaarel/lfab104>
@@ -394,6 +450,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-3f4304fd76999288]: <https://doi.org/10.1093/oso/9780190082734.001.0001>
 [REV-DOI-3f729cf8e78f97f3]: <https://doi.org/10.1051/jphys:0198800490110183500>
 [REV-DOI-3f9cf11b5c08ab52]: <https://doi.org/10.5040/9798216402510>
+[REV-DOI-4062d5ad095e8123]: <https://doi.org/10.1017/9781108123815>
 [REV-DOI-42bbd2e6facc75b2]: <https://doi.org/10.5040/9781350137721>
 [REV-DOI-42ef792c1487e3e3]: <https://doi.org/10.1007/bf01235799>
 [REV-DOI-4356698e41503942]: <https://doi.org/10.1007/bf00413757>
@@ -450,6 +507,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-662eec1f81864b00]: <https://doi.org/10.1515/9781438480435-007>
 [REV-DOI-664e376cc4dc2875]: <https://doi.org/10.1016/0898-1221(86)90421-9>
 [REV-DOI-6662a288318f95e8]: <https://doi.org/10.1101/sqb.1983.047.01.011>
+[REV-DOI-66cefea4813cf5ec]: <https://doi.org/10.1007/978-94-009-4802-0_8>
 [REV-DOI-6786df4360ee6e4b]: <https://doi.org/10.1126/science.165.3891.349>
 [REV-DOI-67e0b6596318efd4]: <https://doi.org/10.1107/s0567739479000206>
 [REV-DOI-6823db1b1ff084bc]: <https://doi.org/10.2117/psysoc.1992.63>
@@ -473,6 +531,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-75f83135f656d2af]: <https://doi.org/10.1090/memo/0878>
 [REV-DOI-7722cab13ab78fea]: <https://doi.org/10.1142/9789813231962_0001>
 [REV-DOI-77318eb5ff6f7cc8]: <https://doi.org/10.1007/978-1-4471-2124-4>
+[REV-DOI-7792ba8dcaac0012]: <https://doi.org/10.25205/1995-4328-2024-18-2-960-979>
 [REV-DOI-77afacd6cc1ff2e3]: <https://doi.org/10.1016/s0959-440x(99)80041-4>
 [REV-DOI-78ef0ce6160402d6]: <https://doi.org/10.1098/rsta.1990.0099>
 [REV-DOI-791f7a576fb03fe4]: <https://doi.org/10.1038/nature04473>
@@ -536,6 +595,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-a35ff49d6aec6691]: <https://doi.org/10.1163/9789004672505>
 [REV-DOI-a4b2bf79f33dc4cd]: <https://doi.org/10.1007/978-3-642-79454-4>
 [REV-DOI-a56f6bc38ce6d00f]: <https://doi.org/10.1073/pnas.93.25.14233>
+[REV-DOI-a75461db490112d9]: <https://doi.org/10.1093/actrade/9780192803061.001.0001>
 [REV-DOI-a92766a31bd72162]: <https://doi.org/10.2307/1572896>
 [REV-DOI-a98a4b5a8ddfcb54]: <https://doi.org/10.1007/bf01235141>
 [REV-DOI-a9d6e3c226ff64a4]: <https://doi.org/10.1163/156853312x645290>
@@ -547,6 +607,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-ac5191ebb2f10c87]: <https://doi.org/10.1666/0094-8373(1998)024[0215:boatio]2.3.co;2>
 [REV-DOI-ac573d470146b83d]: <https://doi.org/10.1088/1464-4258/3/1/315>
 [REV-DOI-ac6b29cca9ac4cea]: <https://doi.org/10.5040/9781350459724>
+[REV-DOI-adcdd0fe5d0dd69b]: <https://doi.org/10.24972/ijts.2002.21.1.175>
 [REV-DOI-ae746cc18581ca13]: <https://doi.org/10.1007/s10569-008-9124-y>
 [REV-DOI-ae8ce14fa693b1d0]: <https://doi.org/10.1111/j.1365-2966.2004.07261.x>
 [REV-DOI-afbe6d1f896beb74]: <https://doi.org/10.1037/0003-066x.61.3.192>
@@ -617,6 +678,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-d57bebb4a48b69f6]: <https://doi.org/10.3109/10409231003786094>
 [REV-DOI-d667b263962b2e3f]: <https://doi.org/10.1007/bf01235132>
 [REV-DOI-d8eae12b18f013b3]: <https://doi.org/10.1093/oxfordhb/9780198817666.013.13>
+[REV-DOI-da05758d63502fdf]: <https://doi.org/10.1017/cho9780511974007.020>
 [REV-DOI-da24d74866ecbe75]: <https://doi.org/10.3389/fpsyg.2019.01919>
 [REV-DOI-db5080ad1b681fbf]: <https://doi.org/10.1163/156852700511568>
 [REV-DOI-dbbd44feaefaf709]: <https://doi.org/10.1107/97809553602060000114>
@@ -652,6 +714,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-f271957e033f51d0]: <https://doi.org/10.1515/bc.2001.073>
 [REV-DOI-f4c1905c2957ac7e]: <https://doi.org/10.3390/sym7010125>
 [REV-DOI-f5a4fb1ec0f25221]: <https://doi.org/10.1080/87567555.2023.2278133>
+[REV-DOI-f5d19da3794f5bbb]: <https://doi.org/10.1007/978-1-4471-2124-4_12>
 [REV-DOI-f6112e13799673bf]: <https://doi.org/10.1016/s0925-7721(99)00007-3>
 [REV-DOI-f645b4614fd0b9d5]: <https://doi.org/10.1364/ao.32.001646>
 [REV-DOI-f6ae6721ea65c39b]: <https://doi.org/10.1163/15700666-12340317>

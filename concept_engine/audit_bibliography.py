@@ -9,6 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ESOT = ("esoteric", "historical-primary")
 SCI = ("scientific", "peer-reviewed", "textbook", "mathematics", "medical", "standard")
+METADATA_POINTER_STATUSES = frozenset(("bibliographic-search", "bibliographic-pointer", "doi-pointer", "institution-homepage"))
+
+
+def metadata_followup_records(records):
+    """Editorial pointers requiring a concrete edition/document, not API errors."""
+    return [r for r in records if r.get("verification") in METADATA_POINTER_STATUSES]
+
+
 def role(ref):
     typ = ref["source_type"].lower()
     domain = ref.get("domain", "").lower()
@@ -50,9 +58,10 @@ def build():
             "scientific_claims_verified":sum(x["scientific_evidence_for_claim"] for x in rows),
             "categories":dict(sorted(categories.items())),
             "reference_role_counts":dict(Counter(role(r) for r in lookup.values())),
-            "unverified_bibliographic_records":[r["id"] for r in refs["records"]
-                 if r.get("verification") in ("bibliographic-search","doi-pointer","institution-homepage")],
-            "source_verification_queue":[{"reference_id":r["id"],"title":r["title"],"verification":r["verification"],"url":r["url"],"linked_concept_count":len(reverse[r["id"]]),"linked_concept_ids":reverse[r["id"]],"required_action":("verify exact edition, author, publication year and page-level claim correspondence" if r.get("verification") in ("bibliographic-search","doi-pointer","institution-homepage") else "verify passage and source-to-concept attribution")} for r in refs["records"]],
+            "unverified_bibliographic_records":[r["id"] for r in metadata_followup_records(refs["records"])],
+            "metadata_followup_status_counts":dict(sorted(Counter(r["verification"] for r in metadata_followup_records(refs["records"])).items())),
+            "metadata_followup_semantics":"An editorial queue of search, bibliographic and institutional pointers; not a count of API failures, false sources or unknown work identities. Missing DOI alone does not put a record in this queue. bibliographic-pointer is now included explicitly.",
+            "source_verification_queue":[{"reference_id":r["id"],"title":r["title"],"verification":r["verification"],"url":r["url"],"linked_concept_count":len(reverse[r["id"]]),"linked_concept_ids":reverse[r["id"]],"required_action":("identify and verify the exact edition/translation or institutional document/version; review source passages separately" if r.get("verification") in METADATA_POINTER_STATUSES else "verify passage and source-to-concept attribution")} for r in refs["records"]],
             "concepts":rows}
 
 def main():

@@ -23,6 +23,11 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def decision_label(row):
+    value = row.get("decision", "missing")
+    return value if isinstance(value, str) else "invalid_decision_type:" + type(value).__name__
+
+
 def audit(references, discovery, reconciliation, csl, identity_decisions=()):
     records = references["records"]
     problems = []
@@ -60,7 +65,7 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
     recon_ids = [r.get("reference_id") for r in rows]
     if len(rows) != len(records) or len(set(recon_ids)) != len(rows) or set(recon_ids) != ids:
         problems.append("reconciliation_missing_or_duplicate_references")
-    decisions = Counter(r.get("decision", "missing") for r in rows)
+    decisions = Counter(decision_label(r) for r in rows)
     allowed_decisions = {"high_confidence_candidate_not_verified", "ambiguous_candidate_manual_review",
                          "not_queried_unsupported", "no_candidate", "provider_error"}
     if set(decisions) - allowed_decisions:
@@ -71,9 +76,9 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
         if ref and row.get("original") != {key: ref.get(key) for key in ("author", "title", "year", "url", "verification")}:
             problems.append("reconciliation_stale_original_metadata:" + ref["id"])
         matches = [c for c in row.get("candidates", []) if "error" not in c and isinstance(c.get("match"), dict)]
-        if row.get("decision") in {"high_confidence_candidate_not_verified", "ambiguous_candidate_manual_review"} and not matches:
+        if decision_label(row) in {"high_confidence_candidate_not_verified", "ambiguous_candidate_manual_review"} and not matches:
             problems.append("reconciliation_match_decision_without_candidate:" + str(row.get("reference_id")))
-        if row.get("decision") in {"no_candidate", "not_queried_unsupported"} and row.get("candidates"):
+        if decision_label(row) in {"no_candidate", "not_queried_unsupported"} and row.get("candidates"):
             problems.append("reconciliation_empty_decision_has_candidates:" + str(row.get("reference_id")))
     if decisions.get("not_queried_limit", 0) or decisions.get("not_queried_offline", 0):
         problems.append("reconciliation_incomplete")

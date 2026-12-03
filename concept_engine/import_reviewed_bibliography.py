@@ -15,18 +15,20 @@ from pathlib import Path
 
 if __package__:
     from .bibliography_dedup import isbn13
+    from .primary_author_evidence import MODES as PRIMARY_MODES, validate_author_only_result, verify_primary_author
     from .review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
         normalize, normalize_doi, require_https, validate_candidate,
         validate_provenance, validate_snapshot)
     from .validate_bibliography import validate
-    from .verify_bibliography_batch import metadata_check
+    from .verify_bibliography_batch import apply_corrections, metadata_check
 else:
     from bibliography_dedup import isbn13
+    from primary_author_evidence import MODES as PRIMARY_MODES, validate_author_only_result, verify_primary_author
     from review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
         normalize, normalize_doi, require_https, validate_candidate,
         validate_provenance, validate_snapshot)
     from validate_bibliography import validate
-    from verify_bibliography_batch import metadata_check
+    from verify_bibliography_batch import apply_corrections, metadata_check
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERRIDE_FIELDS = {"title", "author", "year", "url", "doi", "publisher", "isbn", "isbns",
@@ -109,17 +111,20 @@ def verified_metadata_snapshots(manifest, metadata_bytes):
     return snapshots
 
 
-def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_bytes=None):
+def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_bytes=None,
+          primary_evidence_bytes=None, primary_source_bytes=None, primary_mode="raw_source"):
     """Stage approved rows from the exact snapshot named by a v2 manifest.
 
     Callers must pass the original (decompressed, if stored as gzip) JSON bytes.
     A parsed discovery object or an unbound review list fails closed.
     """
+    if primary_mode not in PRIMARY_MODES:
+        raise ValueError("Unknown primary evidence mode")
     candidates, reviews, digest = bound_candidates(discovery_bytes, review_manifest, REVIEW_SCHEMA, "reviews")
     metadata_snapshots = verified_metadata_snapshots(review_manifest, metadata_bytes)
     catalog, references = copy.deepcopy(catalog), copy.deepcopy(references)
     concepts = {x["id"]: x for x in catalog}
-    accepted, decisions = [], []
+    accepted, decisions, primary_verifications = [], [], []
     for review in reviews:
         if review.get("status") != "approved":
             decisions.append({"candidate_id": review["candidate_id"], "status": "not_approved"})
@@ -128,11 +133,32 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
         if not ids or any(type(i) is not int or i not in concepts for i in ids) or len(set(ids)) != len(ids):
             raise ValueError("Explicit unique valid concept IDs required")
         original = candidates[review["candidate_id"]]
+        verification_candidate = original
+        correction = review.get("metadata_correction")
+        primary_binding = review.get("primary_author_evidence")
+        primary_proof = None
+        if primary_binding is not None:
+            if metadata_snapshots is None or correction is not None:
+                raise ValueError("Primary author exceptions require bound metadata and cannot be combined with other corrections")
+            snapshot = metadata_snapshots.get(candidate_doi(original), {})
+            primary_proof = verify_primary_author(original, review, snapshot,
+                primary_evidence_bytes, primary_source_bytes, primary_mode)
+            primary_verifications.append(primary_proof)
+        if correction is not None:
+            if metadata_snapshots is None or not isinstance(correction, dict):
+                raise ValueError("Explicit author/year corrections require a bound metadata snapshot")
+            corrected_rows, _ = apply_corrections(
+                [original], [review],
+                {"source_artifact_sha256": digest, "corrections": [correction]},
+                metadata_snapshots, digest)
+            verification_candidate = corrected_rows[0]
         if metadata_snapshots is not None:
             snapshot = metadata_snapshots.get(candidate_doi(original), {})
-            verdict = metadata_check(original, snapshot)
-            if verdict["status"] != "metadata_verified":
-                raise ValueError("Candidate fails bound metadata verification: " + repr(verdict["reasons"]))
+            verdict = metadata_check(verification_candidate, snapshot)
+            unresolved = [reason for reason in verdict["reasons"]
+                          if primary_proof is None or verdict["status"] != "held_for_review" or reason != "author_or_contributor_mismatch"]
+            if unresolved:
+                raise ValueError("Candidate fails bound metadata verification: " + repr(unresolved))
             for review_field, snapshot_field in (("metadata_response_sha256", "response_sha256"),
                                                   ("metadata_message_sha256", "message_sha256"),
                                                   ("metadata_retrieved_at", "retrieved_at")):
@@ -143,8 +169,12 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
         row = reviewed_record(original, review)
         if metadata_snapshots is not None:
             verdict = metadata_check(row, snapshot)
-            if verdict["status"] != "metadata_verified":
-                raise ValueError("Reviewed metadata overrides fail bound verification: " + repr(verdict["reasons"]))
+            unresolved = [reason for reason in verdict["reasons"]
+                          if primary_proof is None or verdict["status"] != "held_for_review" or reason != "author_or_contributor_mismatch"]
+            if unresolved:
+                raise ValueError("Reviewed metadata overrides fail bound verification: " + repr(unresolved))
+            if primary_proof is not None:
+                validate_author_only_result(original, row, review, snapshot, primary_proof)
             if row.get("publication_type") and row["publication_type"] != snapshot["message"].get("type"):
                 raise ValueError("Reviewed publication type disagrees with bound metadata")
         duplicates = duplicate_candidates(row, references["records"])
@@ -171,7 +201,8 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
     summary = validate(catalog, references)
     return catalog, references, {"schema": "keum.bibliography.import.v2", "source_artifact_sha256": digest,
         "accepted": accepted, "accepted_count": len(accepted), "held_count": sum(d["status"] == "held_identity_review" for d in decisions),
-        "decisions": decisions, "full_text_reviews_added": 0, "scientific_claims_verified": 0, **summary}
+        "decisions": decisions, "primary_author_evidence_verification": primary_verifications,
+        "full_text_reviews_added": 0, "scientific_claims_verified": 0, **summary}
 
 
 def main():
@@ -180,6 +211,10 @@ def main():
     parser.add_argument("--discovery-sha256", help="Optional additional digest; the manifest binding is always required")
     parser.add_argument("--reviews", type=Path, required=True)
     parser.add_argument("--metadata-snapshot", type=Path, help="Required when the review manifest binds a metadata snapshot")
+    parser.add_argument("--primary-evidence", type=Path, nargs="*", default=[], help="Pinned metadata-only primary evidence JSON snapshots")
+    parser.add_argument("--primary-source", type=Path, nargs="*", default=[], help="Actual HTML/PDF bytes required for new primary author corrections")
+    parser.add_argument("--primary-mode", choices=sorted(PRIMARY_MODES), default="raw_source",
+                        help="Select pinned_metadata_extraction explicitly only to replay a previously approved extraction")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.resolve().is_relative_to((ROOT / "data").resolve()):
@@ -191,8 +226,13 @@ def main():
         validate_snapshot(raw, args.discovery_sha256)
     def load(path):
         return json.loads(path.read_text(encoding="utf-8"))
+    def byte_map(paths):
+        values = [path.read_bytes() for path in paths]
+        return {hashlib.sha256(value).hexdigest(): value for value in values}
     catalog, references, report = stage(load(ROOT / "data/catalog.json"), load(ROOT / "data/references.json"), raw, load(args.reviews),
-                                        metadata_bytes=args.metadata_snapshot.read_bytes() if args.metadata_snapshot else None)
+        metadata_bytes=args.metadata_snapshot.read_bytes() if args.metadata_snapshot else None,
+        primary_evidence_bytes=byte_map(args.primary_evidence), primary_source_bytes=byte_map(args.primary_source),
+        primary_mode=args.primary_mode)
     args.output.mkdir(parents=True, exist_ok=False)
     for name, value in (("catalog.json", catalog), ("references.json", references), ("import-report.json", report)):
         (args.output / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

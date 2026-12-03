@@ -65,6 +65,15 @@ class OnlineAuditTests(unittest.TestCase):
         self.assertIn("reconciliation_stale_original_metadata:R", problems)
         self.assertIn("reconciliation_match_decision_without_candidate:R", problems)
 
+    def test_mixed_malformed_decisions_produce_a_blocked_report(self):
+        for value in (None, {}, []):
+            with self.subTest(value=value):
+                original = copy.deepcopy(self.reconciliation["records"][0])
+                self.reconciliation["records"] = [original, {**original, "reference_id": "unexpected", "decision": value}]
+                report = self.run_audit()
+                self.assertEqual(report["status"], "blocked_or_incomplete")
+                self.assertIn("reconciliation_unknown_or_unresolved_decision", report["problems"])
+
 
 if __name__ == "__main__":
     unittest.main()

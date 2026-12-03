@@ -9,7 +9,7 @@ from concept_engine.import_reviewed_bibliography import stage
 from concept_engine.migrate_bibliography_reviews import migrate_selection, historical_inventory
 from concept_engine.review_identity import (REVIEW_SCHEMA, SELECTION_SCHEMA, candidate_doi,
                                            normalize_doi, validate_snapshot)
-from concept_engine.verify_bibliography_batch import stage as batch_stage
+from concept_engine.verify_bibliography_batch import message_digest, stage as batch_stage
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -121,6 +121,48 @@ class StrictImporterTest(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.run_stage(manifest=document)
 
+    def test_sourced_author_correction_preserves_raw_identity_and_checks_final_metadata(self):
+        original = {**self.row, "author": "Arthur A. Versluis"}
+        raw = json.dumps({"candidates": [original]}).encode()
+        message = {"DOI": self.row["doi"], "title": [self.row["title"]], "author": [{"given": "Arthur", "family": "Versluis"}],
+                   "type": "book", "issued": {"date-parts": [[2007]]}}
+        snapshot = {"doi": self.row["doi"], "metadata_source": "https://api.crossref.org/works/" + self.row["doi"],
+                    "message": message, "message_sha256": message_digest(message), "response_sha256": "a" * 64,
+                    "retrieved_at": "2026-12-03T12:00:00Z"}
+        metadata_bytes = json.dumps({self.row["doi"]: snapshot}).encode()
+        document = copy.deepcopy(self.manifest)
+        document["snapshot"]["discovery_sha256"] = hashlib.sha256(raw).hexdigest()
+        document["metadata_snapshot"] = {"sha256": hashlib.sha256(metadata_bytes).hexdigest()}
+        review = document["reviews"][0]
+        review.update(expected_author=original["author"], metadata_source=snapshot["metadata_source"],
+                      metadata_response_sha256=snapshot["response_sha256"], metadata_message_sha256=snapshot["message_sha256"],
+                      metadata_retrieved_at=snapshot["retrieved_at"], reviewed_metadata={"author": self.row["author"]},
+                      metadata_note="Explicit correction verified against the pinned publisher-deposited author")
+        with self.assertRaisesRegex(ValueError, "bound metadata verification"):
+            stage(self.catalog, self.refs, raw, document, metadata_bytes=metadata_bytes)
+        review["metadata_correction"] = {"candidate_id": self.row["id"], "original": {"author": original["author"]},
+            "corrected": {"author": self.row["author"]}, "reviewer": review["reviewer"], "reviewed_at": review["reviewed_at"],
+            "metadata_source": snapshot["metadata_source"], "reason": "Drop the unsupported middle initial using exact DOI metadata"}
+        _, references, report = stage(self.catalog, self.refs, raw, document, metadata_bytes=metadata_bytes)
+        self.assertEqual(report["accepted_count"], 1)
+        self.assertEqual(references["records"][-1]["author"], self.row["author"])
+        self.assertEqual(references["records"][-1]["review"]["expected_author"], original["author"])
+        for field, change in (("original", {"author": "An unrelated author"}),
+                              ("corrected", {"author": "An unrelated author"}),
+                              ("metadata_source", "https://another.example/metadata")):
+            altered = copy.deepcopy(document)
+            altered["reviews"][0]["metadata_correction"][field] = change
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                stage(self.catalog, self.refs, raw, altered, metadata_bytes=metadata_bytes)
+        altered = copy.deepcopy(document)
+        altered["reviews"][0]["metadata_correction"].update(original={"doi": self.row["doi"]}, corrected={"doi": "10.1234/other"})
+        with self.assertRaisesRegex(ValueError, "author/year"):
+            stage(self.catalog, self.refs, raw, altered, metadata_bytes=metadata_bytes)
+        altered = copy.deepcopy(document)
+        altered["reviews"][0]["reviewed_metadata"]["author"] = "An unrelated author"
+        with self.assertRaisesRegex(ValueError, "overrides fail"):
+            stage(self.catalog, self.refs, raw, altered, metadata_bytes=metadata_bytes)
+
     def test_possible_duplicates_are_reported_without_silent_merge(self):
         for updates in ({"doi": self.row["doi"]}, {"title": self.row["title"], "author": self.row["author"], "year": 2007,
                         "doi": "10.1234/other"}, {"title": self.row["title"] + ": An Introduction to Western Esotericism",
@@ -214,6 +256,34 @@ class HistoricalMigrationTest(unittest.TestCase):
         tampered_manifest["metadata_snapshot"]["sha256"] = hashlib.sha256(tampered_bytes).hexdigest()
         with self.assertRaisesRegex(ValueError, "bound metadata verification"):
             stage(baseline["catalog"], baseline["references"], raw, tampered_manifest, metadata_bytes=tampered_bytes)
+
+    def test_separate_same_title_followup_replays_without_rewriting_history(self):
+        manifest = json.loads((ROOT / "data/bibliography_import_held_titles_2026-12-03.json").read_bytes())
+        report = json.loads((ROOT / "data/bibliography_import_held_titles_report_2026-12-03.json").read_bytes())
+        raw = gzip.decompress((ROOT / manifest["snapshot"]["path"]).read_bytes())
+        baseline_raw = gzip.decompress((ROOT / manifest["baseline"]["path"]).read_bytes())
+        self.assertEqual(hashlib.sha256(baseline_raw).hexdigest(), manifest["baseline"]["decompressed_sha256"])
+        baseline = json.loads(baseline_raw)
+        metadata_bytes = (ROOT / manifest["metadata_snapshot"]["path"]).read_bytes()
+        _, references, replay = stage(baseline["catalog"], baseline["references"], raw, manifest, metadata_bytes=metadata_bytes)
+        self.assertEqual(replay["accepted_count"], 6)
+        self.assertEqual(replay["accepted"], report["accepted"])
+        self.assertEqual(replay["thematic_links"] - sum(len(c["bibliography"]["reference_ids"]) for c in baseline["catalog"]), 10)
+        added = set(replay["accepted"])
+        current = json.loads((ROOT / "data/references.json").read_bytes())["records"]
+        self.assertEqual([r for r in references["records"] if r["id"] in added], [r for r in current if r["id"] in added])
+        by_candidate = {r["review"]["candidate_id"]: r for r in references["records"] if r["id"] in added}
+        for cid in ("candidate-00162", "candidate-00169", "candidate-01331"):
+            self.assertEqual(by_candidate[cid]["publication_type"], "book-chapter")
+            self.assertIn("container_isbn", by_candidate[cid])
+            self.assertNotIn("isbns", by_candidate[cid])
+        self.assertEqual(by_candidate["candidate-01400"]["author"], "Michael Hoskin")
+        self.assertEqual(by_candidate["candidate-01400"]["review"]["expected_author"], "Michael A. Hoskin")
+        self.assertEqual(by_candidate["candidate-02196"]["year"], "2009")
+        self.assertFalse(by_candidate["candidate-00162"]["review"]["component_of"]["independent_whole_book"])
+        historical = (ROOT / report["historical_report"]["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(historical).hexdigest(), report["historical_report"]["sha256"])
+        self.assertEqual((json.loads(historical)["accepted_count"], json.loads(historical)["held_count"]), (381, 31))
 
     def test_actual_later_run_cannot_reuse_old_two_book_decisions(self):
         manifest = json.loads((ROOT / "data/bibliography_import_books_2026-12-03.json").read_bytes())

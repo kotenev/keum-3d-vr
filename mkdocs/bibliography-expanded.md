@@ -7,17 +7,17 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 596 |
-| Тематические связи «концепция — запись» | 7304 |
-| Записи с editor-reviewed-metadata | 538 |
+| Библиографические записи | 605 |
+| Тематические связи «концепция — запись» | 7319 |
+| Записи с editor-reviewed-metadata | 548 |
 | Локализованные отрывки, прошедшие структурную проверку | 6 |
 | Пары «концепция — запись» с локализованным отрывком | 6 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 594 |
+| Предварительные группы произведений | 603 |
 
 ## Как различать уровни проверки
 
-**Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для пакетного импорта это редакторский отбор по названию/контексту и сопоставление DOI, названия, первого автора и года с Crossref. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
+**Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
 
 **Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
 
@@ -43,7 +43,7 @@
 | astronomy-history | 2 | 1 | 0 |
 | authored-model | 1 | 0 | 0 |
 | celestial mechanics | 3 | 3 | 0 |
-| celestial-mechanics | 34 | 34 | 0 |
+| celestial-mechanics | 35 | 35 | 0 |
 | cell biology | 1 | 0 | 0 |
 | ceremonial-magic | 1 | 0 | 0 |
 | chaos | 1 | 1 | 0 |
@@ -75,7 +75,7 @@
 | fluid dynamics and turbulence | 1 | 1 | 0 |
 | fluid-dynamics | 2 | 2 | 0 |
 | fractals | 1 | 1 | 0 |
-| genetic-code | 1 | 0 | 0 |
+| genetic-code | 1 | 1 | 0 |
 | geometric algebra and celestial mechanics | 1 | 1 | 0 |
 | geometric celestial mechanics | 1 | 1 | 0 |
 | geometry | 2 | 1 | 0 |
@@ -93,9 +93,10 @@
 | history of religion | 2 | 2 | 0 |
 | history of science and esotericism | 1 | 1 | 0 |
 | history-of-alchemy | 17 | 17 | 0 |
-| history-of-astronomy | 15 | 15 | 0 |
-| history-of-cosmology | 19 | 19 | 0 |
+| history-of-astronomy | 16 | 16 | 0 |
+| history-of-cosmology | 21 | 21 | 0 |
 | history-of-esotericism | 12 | 12 | 0 |
+| history-of-hermeticism-and-kabbalah | 1 | 1 | 0 |
 | history-of-western-esotericism | 2 | 2 | 1 |
 | holographic duality | 1 | 1 | 0 |
 | holographic-principle | 6 | 6 | 0 |
@@ -147,6 +148,7 @@
 | projective geometry and computer vision | 1 | 1 | 0 |
 | projective-geometry | 6 | 6 | 0 |
 | psychological models and history of psychology | 18 | 18 | 0 |
+| psychological-methodology | 2 | 2 | 0 |
 | psychology | 2 | 2 | 0 |
 | quantitative phyllotaxis | 1 | 1 | 0 |
 | quantum phase | 1 | 1 | 0 |
@@ -160,7 +162,7 @@
 | respiratory physiology and psychophysiology | 14 | 14 | 0 |
 | russell-cosmology | 1 | 0 | 0 |
 | solar-astronomy | 1 | 0 | 0 |
-| solid-state-physics | 6 | 6 | 0 |
+| solid-state-physics | 8 | 8 | 0 |
 | spiral lattice geometry and circle packing | 1 | 1 | 0 |
 | subtle-body history and evidence appraisal | 3 | 3 | 0 |
 | subtle-body-history | 10 | 10 | 0 |
@@ -287,11 +289,15 @@ National Human Genome Research Institute (n.d.). [Источник / библи�
 <a id="ref-bio-nirenberg"></a>
 ### BIO-NIRENBERG — The RNA Code and Protein Synthesis
 
-Marshall W. Nirenberg et al. (1965). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/?term=Nirenberg+RNA+Code+Protein+Synthesis>).
+M. Nirenberg; T. Caskey; R. Marshall; R. Brimacombe; D. Kellogg; B. Doctor; D. Hatfield; J. Levin; F. Rottman; S. Pestka; M. Wilcox; F. Anderson (1966). [Источник / библиографическая запись](<https://doi.org/10.1101/sqb.1966.031.01.008>).
 
-Тип: `scientific-primary`; статус: `bibliographic-search`; область: `genetic-code`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+Тип: `scientific-primary`; статус: `editor-reviewed-metadata`; область: `genetic-code`. Связей с концепциями: **8**; локализованных отрывков: **0**.
 
-**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+издание: Cold Spring Harbor Symposia on Quantitative Biology; издатель: Cold Spring Harbor Laboratory; том: 31; страницы записи: 11-24; DOI: 10.1101/sqb.1966.031.01.008.
+
+**Границы использования:** Primary molecular-biology research on RNA codons and protein synthesis supplies a scientific comparison for concepts 136–143. It does not discuss or validate KEUM DNA activation codes, silicate matrices, crystal seals or metaphysical strand templates.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; флаг полного текста: нет.
 
 <a id="ref-bio-prusinkiewicz"></a>
 ### BIO-PRUSINKIEWICZ — The Algorithmic Beauty of Plants
@@ -1684,6 +1690,19 @@ John P. Vinti (1998). [Источник / библиографическая з�
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2514/4.866487>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-02da63ac85c57adb"></a>
+### REV-DOI-02da63ac85c57adb — Solid State Physics: Principles and Modern Applications
+
+John J. Quinn; Kyung-Soo Yi (2009). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-540-92231-5>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Springer Berlin Heidelberg; DOI: 10.1007/978-3-540-92231-5.
+
+**Границы использования:** Textbook context for crystal symmetry (561) and lattice-vibration thermal models (553), based on publisher contents; no Babbitt table or page-level claim is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-540-92231-5>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-03c2ccff39b9fa00"></a>
 ### REV-DOI-03c2ccff39b9fa00 — Observational and astrophysical cosmology: 1980–2018
 
@@ -2359,6 +2378,19 @@ Birger A. Pearson (2001). [Источник / библиографическая
 **Границы использования:** Comparative history of early Christianity and Gnosticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/00393380118277>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-22d4eaba20cac103"></a>
+### REV-DOI-22d4eaba20cac103 — Transpersonal Psychology, Parapsychology, and Neurobiology: Clarifying their Relations
+
+Douglas A. MacDonald; Harris L. Friedman (2012). [Источник / библиографическая запись](<https://doi.org/10.24972/ijts.2012.31.1.49>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological-methodology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: International Journal of Transpersonal Studies; издатель: International Journal of Transpersonal Studies; том: 31; выпуск: 1; страницы записи: 49-60; DOI: 10.24972/ijts.2012.31.1.49.
+
+**Границы использования:** The article distinguishes transpersonal psychology, parapsychology and neurobiology, supporting a careful thematic comparison for identity models (477, 483). The broader original link to 487 is not approved by this narrower review; no scientific claim or source-page attribution is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.24972/ijts.2012.31.1.49>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-23c38c17335cf9b0"></a>
 ### REV-DOI-23c38c17335cf9b0 — Polyhedral Geometry
@@ -3050,6 +3082,19 @@ Arthur Versluis (2007). [Источник / библиографическая �
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.5040/9798216402510>); флаг полного текста: нет.
 
 **Отдельные проверки отрывков:** [PAGE-VERSLUIS-2007-3](bibliography-coverage-audit.md#passage-page-versluis-2007-3).
+
+<a id="ref-rev-doi-4062d5ad095e8123"></a>
+### REV-DOI-4062d5ad095e8123 — Solid State Physics: Essential Concepts
+
+David W. Snoke (2020). [Источник / библиографическая запись](<https://doi.org/10.1017/9781108123815>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/9781108123815.
+
+**Границы использования:** Publisher contents support theoretical context for crystal symmetry (561) and atomic heat (553); no historical-table values or full chapter verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1017/9781108123815>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-42bbd2e6facc75b2"></a>
 ### REV-DOI-42bbd2e6facc75b2 — Gnosticism and the History of Religions
@@ -3779,6 +3824,19 @@ J.C. Wang; L.J. Peck; K. Becherer (1983). [Источник / библиогра
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1101/sqb.1983.047.01.011>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-66cefea4813cf5ec"></a>
+### REV-DOI-66cefea4813cf5ec — Celestial Mechanics
+
+David Hestenes (1987). [Источник / библиографическая запись](<https://doi.org/10.1007/978-94-009-4802-0_8>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: New Foundations for Classical Mechanics; издатель: Springer Netherlands; страницы записи: 512-573; DOI: 10.1007/978-94-009-4802-0\_8; ISBN сборника: 9789027725264, 9789400948020.
+
+**Границы использования:** Scientific methodological comparison for planetary orbital alignment (236), based on the publisher abstract; not support for symbolic correspondences or attribution of KEUM terminology.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-94-009-4802-0_8>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-6786df4360ee6e4b"></a>
 ### REV-DOI-6786df4360ee6e4b — Gene Regulation for Higher Cells: A Theory
 
@@ -4077,6 +4135,19 @@ David Leverington (1995). [Источник / библиографическая
 **Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: A History of Astronomy
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7792ba8dcaac0012"></a>
+### REV-DOI-7792ba8dcaac0012 — Hermeticism and Kabbalah. On the historical connection between Hermetic and Jewish mysticism
+
+Eugene Afonasin (2024). [Источник / библиографическая запись](<https://doi.org/10.25205/1995-4328-2024-18-2-960-979>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-hermeticism-and-kabbalah`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: ΣΧΟΛΗ Ancient Philosophy and the Classical Tradition; издатель: Novosibirsk State University (NSU); том: XVIII; выпуск: 2; страницы записи: 960-979; DOI: 10.25205/1995-4328-2024-18-2-960-979.
+
+**Границы использования:** Historical analysis of connections between Hermetic traditions and Kabbalah provides cultural context for the composite Tree of Life iconography (498). The depicted diagram itself is not attributed to this paper; no physical, therapeutic or page-level KEUM claim is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.25205/1995-4328-2024-18-2-960-979>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-77afacd6cc1ff2e3"></a>
 ### REV-DOI-77afacd6cc1ff2e3 — Multistranded DNA structures
@@ -4897,6 +4968,19 @@ G. D. Mostow (1996). [Источник / библиографическая за
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1073/pnas.93.25.14233>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-a75461db490112d9"></a>
+### REV-DOI-a75461db490112d9 — The History of Astronomy: A Very Short Introduction
+
+Michael Hoskin (2003). [Источник / библиографическая запись](<https://doi.org/10.1093/actrade/9780192803061.001.0001>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Oxford University Press; DOI: 10.1093/actrade/9780192803061.001.0001.
+
+**Границы использования:** Historical context for Babbitt solar-system and planetary diagrams (516, 550), assessed from the publisher abstract; no reconstruction of their figures or quantitative values.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1093/actrade/9780192803061.001.0001>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-a92766a31bd72162"></a>
 ### REV-DOI-a92766a31bd72162 — Astrology and Modern Science Revisited
 
@@ -5039,6 +5123,19 @@ Wouter J. Hanegraaff (2025). [Источник / библиографическ�
 **Границы использования:** Conceptual framing of esotericism as counter-normativity and rejected knowledge. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5040/9781350459724>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-adcdd0fe5d0dd69b"></a>
+### REV-DOI-adcdd0fe5d0dd69b — Transpersonal Psychology as a Scientific Field
+
+Harris Friedman (2002). [Источник / библиографическая запись](<https://doi.org/10.24972/ijts.2002.21.1.175>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological-methodology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: International Journal of Transpersonal Studies; издатель: International Journal of Transpersonal Studies; том: 21; выпуск: 1; страницы записи: 175-187; DOI: 10.24972/ijts.2002.21.1.175.
+
+**Границы использования:** Critical methodological discussion of transpersonal psychology as a scientific field supplies thematic comparison for transpersonal identity models (477, 483). This is a review of publication metadata and abstract-level scope, not empirical verification of KEUM claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.24972/ijts.2002.21.1.175>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-ae746cc18581ca13"></a>
 ### REV-DOI-ae746cc18581ca13 — Quaternions for regularizing Celestial Mechanics: the right way
@@ -5950,6 +6047,19 @@ Chris Smeenk (2019). [Источник / библиографическая за
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.13>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-da05758d63502fdf"></a>
+### REV-DOI-da05758d63502fdf — Cosmology
+
+Edward Grant (2013). [Источник / библиографическая запись](<https://doi.org/10.1017/cho9780511974007.020>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Cambridge History of Science; издатель: Cambridge University Press; страницы записи: 436-455; DOI: 10.1017/cho9780511974007.020; ISBN сборника: 9780511974007, 9780521594486, 9781107521643.
+
+**Границы использования:** Historical comparison for cosmological models (1) and concentric solar/celestial diagrams (516); abstract-level relevance only, no Babbitt source lineage or page claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1017/cho9780511974007.020>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-da24d74866ecbe75"></a>
 ### REV-DOI-da24d74866ecbe75 — Implications of Unconnected Micro, Molecular, and Molar Level Research in Psychology: The Case of Executive Functions, Self-Regulation, and External Regulation
 
@@ -6404,6 +6514,19 @@ Charles S. Reichardt; Daniel Storage; Edward F. Garrido; Sarah T. Huff; E. Paige
 **Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Teaching Students to Use Statistical Reasoning to Debunk Astrology
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/87567555.2023.2278133>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f5d19da3794f5bbb"></a>
+### REV-DOI-f5d19da3794f5bbb — Cosmology
+
+David Leverington (1995). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4471-2124-4_12>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: A History of Astronomy; издатель: Springer London; страницы записи: 252-258; DOI: 10.1007/978-1-4471-2124-4\_12; ISBN сборника: 9783540199151, 9781447121244.
+
+**Границы использования:** Historical treatment of scientific cosmology supplies a comparative context for concept 1; publisher contents and bibliographic metadata support the topical link. No chapter text or galactic-density claim was checked.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4_12>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-f6112e13799673bf"></a>
 ### REV-DOI-f6112e13799673bf — Using generic programming for designing a data structure for polyhedral surfaces
@@ -7714,10 +7837,10 @@ W3C (n.d.). [Источник / библиографическая запись]
 
 | Канонический файл | SHA-256 |
 | --- | --- |
-| `data/bibliography_identity_decisions.json` | `f050be3d50211ca31c81e0e14d66c014158a6e6ef666f54d56c85ffd82419b0e` |
-| `data/catalog.json` | `3ddc595d27bc00acb105a390f6ef6d4828765d7a49d5fff56c02d9520995a75b` |
+| `data/bibliography_identity_decisions.json` | `9f0db2b855dc6eaaee2363c023955c7c8ae0f90643d24e54653f999bb41d03d3` |
+| `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
 | `data/page_attributions.json` | `f8d84e388b038261227bca0334d2725281c55997cfd612c13553e5a165365549` |
-| `data/references.json` | `edd2e37516516587a0305b7db09df364a07690eea4306054548da07e91b71e8f` |
+| `data/references.json` | `e6984cf81a802124005198baea4c0e43af31e7b7d1c1217f3e78b204566c3e85` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

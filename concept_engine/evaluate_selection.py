@@ -1,0 +1,424 @@
+"""Reproducible registry retrieval and evidence-selection evaluation.
+
+Offline mode evaluates deterministic retrieval/fallback only. Live mode measures
+an actual configured selector; replay mode scores recorded selector responses.
+All reference labels concern registry relevance, not scientific verification.
+"""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import statistics
+import time
+
+from grounded_answer import evidence, grounded_answer, select_evidence
+from knowledge_graph import ROOT, build, retrieve
+from knowledge_platform import LLMUnavailable
+
+
+SCHEMA = "keum.rag_selection_evaluation.v1"
+VALID_SELECTION = {"accepted", "abstained"}
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":")).encode()).hexdigest()
+
+
+def registry_text(graph):
+    return sorted(({k: n.get(k, "") for k in ("id", "label", "description")}
+                   for n in graph["nodes"] if n["kind"] == "concept"),
+                  key=lambda n: n["id"])
+
+
+def load_benchmark(path, graph):
+    benchmark = json.loads(Path(path).read_text(encoding="utf-8"))
+    if benchmark.get("schema") != "keum.rag_selection_benchmark.v1":
+        raise ValueError("Unsupported benchmark schema")
+    nodes = {n["id"]: n for n in graph["nodes"] if n["kind"] == "concept"}
+    seen = set()
+    if not isinstance(benchmark.get("cases"), list) or not benchmark["cases"]:
+        raise ValueError("The benchmark must contain cases")
+    for case in benchmark["cases"]:
+        if not isinstance(case.get("id"), str) or case["id"] in seen:
+            raise ValueError("Case IDs must be unique strings")
+        seen.add(case["id"])
+        if not isinstance(case.get("query"), str) or not case["query"].strip():
+            raise ValueError("Each case requires a nonempty query")
+        for field in ("relevant_ids", "candidate_ids"):
+            ids = case.get(field)
+            if not isinstance(ids, list) or any(not isinstance(i, str) for i in ids):
+                raise ValueError("Expected an ID list in " + field)
+            if len(set(ids)) != len(ids) or any(i not in nodes for i in ids):
+                raise ValueError("Duplicate or unknown ID in " + field)
+        if len(case["candidate_ids"]) > 5:
+            raise ValueError("Fixtures must fit the five-concept selector context")
+        if not set(case["relevant_ids"]).issubset(case["candidate_ids"]):
+            raise ValueError("Fixture omits a relevant concept")
+        if any(not nodes[i].get("description") for i in case["candidate_ids"]):
+            raise ValueError("Fixture concept lacks a description")
+        expected_labels = case.get("relevant_labels")
+        if expected_labels is not None and expected_labels != [nodes[i]["label"] for i in case["relevant_ids"]]:
+            raise ValueError("Relevant label drift requires benchmark review: " + case["id"])
+    return benchmark
+
+
+def score_ids(predicted, expected):
+    predicted, expected = set(predicted), set(expected)
+    correct = len(predicted & expected)
+    precision = correct / len(predicted) if predicted else float(not expected)
+    recall = correct / len(expected) if expected else float(not predicted)
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"precision": precision, "recall": recall, "f1": f1,
+            "exact_match": float(predicted == expected)}
+
+
+def mean(values):
+    return sum(values) / len(values) if values else None
+
+
+def mean_scores(rows, key):
+    values = [r[key] for r in rows if r.get(key) is not None]
+    return ({name: mean([r[name] for r in values]) for name in
+             ("precision", "recall", "f1", "exact_match")} if values else None)
+
+
+def fixture_context(graph, case):
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    return {"query": case["query"], "retrieval": "fixed editor-labelled candidate fixture",
+            "results": [{"concept": nodes[i], "neighbors": []}
+                        for i in case["candidate_ids"]]}
+
+
+def replay_selector(responses, case_id):
+    def select(_context):
+        response = responses.get(case_id)
+        if isinstance(response, str):
+            return response
+        if isinstance(response, dict) and response.get("status") == "unavailable":
+            raise LLMUnavailable("Recorded model unavailability")
+        if isinstance(response, dict) and response.get("status") == "invalid_response_type":
+            return None
+        if isinstance(response, dict) and isinstance(response.get("response"), str):
+            return response["response"]
+        raise ValueError("Missing or invalid replay response for " + case_id)
+    return select
+
+
+def replay_responses(payload, graph, benchmark, retrieval, k):
+    """Accept a case-response map or a captured live/replay report.
+
+    Report replay rejects changed gold, registry text and candidate mode. It
+    reproduces recorded response outcomes, never makes a fresh model request.
+    Raw responses are stored without request headers, URLs or exception text.
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("Replay requires a response map or a captured evaluation report")
+    if payload.get("schema") != SCHEMA:
+        return payload
+    if payload.get("mode") not in {"live", "replay"}:
+        raise ValueError("An offline baseline contains no model responses to replay")
+    if payload.get("benchmark_sha256") != digest(benchmark):
+        raise ValueError("Replay benchmark differs from the recorded benchmark")
+    if payload.get("registry_text_sha256") != digest(registry_text(graph)):
+        raise ValueError("Replay registry text differs from the recorded registry")
+    if payload.get("retrieval_mode") != retrieval or payload.get("k") != k:
+        raise ValueError("Replay candidate mode/k differs from the recorded evaluation")
+    rows = payload.get("cases")
+    if not isinstance(rows, list):
+        raise ValueError("Evaluation report has no recorded cases")
+    captured = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str) or row["id"] in captured:
+            raise ValueError("Malformed or duplicate recorded case")
+        response = row.get("selector_response")
+        if not isinstance(response, dict) or response.get("status") not in {
+                "response", "unavailable", "not_attempted", "budget_exhausted", "invalid_response_type"}:
+            raise ValueError("Report does not contain raw response capture for " + row["id"])
+        if response["status"] == "response" and not isinstance(response.get("response"), str):
+            raise ValueError("Recorded model response must be a string")
+        captured[row["id"]] = response
+    return captured
+
+
+def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
+             suite="full", selector=None, responses=None, limit=None, timeout=None, request_timeout=None):
+    if mode not in {"offline", "live", "replay"}:
+        raise ValueError("Unknown evaluation mode")
+    if retrieval not in {"lexical", "fixture"}:
+        raise ValueError("Unknown retrieval mode")
+    if not 1 <= k <= 20:
+        raise ValueError("k must be in [1, 20]")
+    cases = [c for c in benchmark["cases"] if suite in c.get("suites", ["full"])]
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("limit must be positive")
+        cases = cases[:limit]
+    if not cases:
+        raise ValueError("The requested suite has no cases")
+    replay_source_sha256 = None
+    if mode == "replay":
+        if isinstance(responses, dict) and responses.get("schema") == SCHEMA:
+            replay_source_sha256 = digest(responses)
+        responses = replay_responses(responses, graph, benchmark, retrieval, k)
+        missing = [c["id"] for c in cases if c["id"] not in responses]
+        if missing:
+            raise ValueError("Replay has missing cases: " + ", ".join(missing))
+    if timeout is not None and timeout <= 0:
+        raise ValueError("timeout must be positive")
+    if request_timeout is not None and request_timeout <= 0:
+        raise ValueError("request timeout must be positive")
+    deadline = time.monotonic() + timeout if timeout is not None else None
+    per_case = []
+    for case in cases:
+        context = fixture_context(graph, case) if retrieval == "fixture" else retrieve(graph, case["query"], k)
+        retrieved = [r["concept"]["id"] for r in context["results"]]
+        available_rows = evidence(context)
+        visible = [r["concept_id"] for r in available_rows]
+        expected = case["relevant_ids"]
+        choose = None
+        recorded_status = None
+        if mode == "live":
+            choose = selector or select_evidence
+        elif mode == "replay":
+            recorded = responses[case["id"]]
+            recorded_status = recorded.get("status") if isinstance(recorded, dict) else None
+            if recorded_status not in {"not_attempted", "budget_exhausted"}:
+                choose = replay_selector(responses, case["id"])
+        started = time.monotonic()
+        budget_exhausted = recorded_status == "budget_exhausted" or (
+            deadline is not None and started >= deadline and mode != "offline")
+        captured = {"status": "not_attempted"}
+
+        def capture_choice(context):
+            try:
+                raw = choose(context)
+            except LLMUnavailable:
+                # Exception messages may contain endpoint/credential information.
+                captured["status"] = "unavailable"
+                raise
+            if isinstance(raw, str):
+                captured.update(status="response", response=raw)
+            else:
+                captured["status"] = "invalid_response_type"
+            return raw
+
+        previous_timeout = os.environ.get("KEUM_LLM_TIMEOUT")
+        if choose is not None and not budget_exhausted:
+            request_budget = request_timeout or float(previous_timeout or "120")
+            if deadline is not None:
+                request_budget = min(request_budget, max(0.001, deadline - started))
+            os.environ["KEUM_LLM_TIMEOUT"] = str(request_budget)
+        try:
+            answer = grounded_answer(context, capture_choice if choose is not None and not budget_exhausted else None)
+        finally:
+            if previous_timeout is None:
+                os.environ.pop("KEUM_LLM_TIMEOUT", None)
+            else:
+                os.environ["KEUM_LLM_TIMEOUT"] = previous_timeout
+        if budget_exhausted:
+            answer["selection_status"] = "budget_exhausted"
+            answer["fallback_reason"] = "evaluation_budget_exhausted"
+            captured["status"] = "budget_exhausted"
+        latency = time.monotonic() - started
+        status = answer["selection_status"]
+        output_ids = [r["concept_id"] for r in answer["evidence"]]
+        selection_scores = None
+        if status in VALID_SELECTION:
+            selection_scores = score_ids(answer["selected_concept_ids"], expected)
+        elif status == "invalid_output":
+            selection_scores = dict.fromkeys(("precision", "recall", "f1", "exact_match"), 0.0)
+        available_lookup = {r["concept_id"]: r for r in available_rows}
+        correct_citations = sum(
+            r == available_lookup.get(r["concept_id"])
+            and f'[{r["concept_id"]}]' in answer["answer"]
+            and r["excerpt"] in answer["answer"] for r in answer["evidence"])
+        gold = set(expected)
+        per_case.append({
+            "id": case["id"], "kind": case.get("kind"), "query": case["query"],
+            "expected_ids": expected, "retrieved_ids": retrieved, "visible_ids": visible,
+            "retrieval_recall": len(gold & set(retrieved)) / len(gold) if gold else None,
+            "retrieval_precision": len(gold & set(retrieved)) / len(retrieved) if retrieved and gold else (0.0 if gold else None),
+            "reciprocal_rank": next((1.0 / (i + 1) for i, cid in enumerate(retrieved) if cid in gold), 0.0) if gold else None,
+            "visible_recall": len(gold & set(visible)) / len(gold) if gold else None,
+            "context_complete": gold.issubset(visible),
+            "selection_attempted": answer["selection_attempted"], "selection_status": status,
+            "selector_response": captured,
+            "selected_ids": answer["selected_concept_ids"], "selection_scores": selection_scores,
+            "answer_status": answer["answer_status"], "fallback_reason": answer["fallback_reason"],
+            "returned_ids": output_ids, "returned_evidence_scores": score_ids(output_ids, expected),
+            "citation_count": len(output_ids), "valid_registry_citations": correct_citations,
+            "latency_seconds": round(latency, 6),
+        })
+    answerable = [r for r in per_case if r["expected_ids"]]
+    unanswerable = [r for r in per_case if not r["expected_ids"]]
+    attempts = [r for r in per_case if r["selection_attempted"]]
+    completed = [r for r in attempts if r["selection_status"] != "unavailable"]
+    valid = [r for r in attempts if r["selection_status"] in VALID_SELECTION]
+    counts = Counter(r["selection_status"] for r in per_case)
+    citations = sum(r["citation_count"] for r in per_case)
+    llm = None
+    if mode != "offline":
+        negative_attempts = [r for r in completed if not r["expected_ids"]]
+        positive_attempts = [r for r in completed if r["expected_ids"]]
+        llm = {
+            "attempted_cases": len(attempts), "completed_responses": len(completed),
+            "valid_responses": len(valid), "invalid_outputs": counts["invalid_output"],
+            "unavailable_cases": counts["unavailable"],
+            "invalid_output_rate": counts["invalid_output"] / len(completed) if completed else None,
+            "unavailable_rate": counts["unavailable"] / len(attempts) if attempts else None,
+            "quality": mean_scores(completed, "selection_scores"),
+            "quality_given_complete_context": mean_scores([r for r in completed if r["context_complete"]], "selection_scores"),
+            "complete_context_evaluated_cases": sum(r["context_complete"] for r in completed),
+            "valid_output_quality": mean_scores(valid, "selection_scores"),
+            "correct_abstention_rate": mean([float(r["selection_status"] == "abstained") for r in negative_attempts]),
+            "false_abstention_rate": mean([float(r["selection_status"] == "abstained") for r in positive_attempts]),
+            "latency_p50_seconds": statistics.median([r["latency_seconds"] for r in attempts]) if attempts else None,
+            "latency_max_seconds": max((r["latency_seconds"] for r in attempts), default=None),
+        }
+    status = "baseline_only" if mode == "offline" else (
+        "budget_exhausted" if counts["budget_exhausted"] else
+        "model_unavailable" if attempts and not completed else
+        "partial_model_unavailable" if counts["unavailable"] else
+        "no_model_calls" if not attempts else "evaluated")
+    registry_sha = digest(registry_text(graph))
+    return {
+        "schema": SCHEMA, "generated_at": datetime.now(timezone.utc).isoformat(),
+        "mode": mode, "status": status, "retrieval_mode": retrieval, "k": k,
+        "suite": suite, "case_count": len(per_case), "answerable_cases": len(answerable),
+        "unanswerable_cases": len(unanswerable), "benchmark_version": benchmark.get("version"),
+        "benchmark_sha256": digest(benchmark), "registry_text_sha256": registry_sha,
+        "registry_drift": registry_sha != benchmark.get("registry_text_sha256_at_authoring"),
+        "annotation_status": benchmark.get("annotation_status"),
+        "model": os.getenv("KEUM_LLM_MODEL") if mode == "live" else None,
+        "implementation_sha256": {name: hashlib.sha256((ROOT / "concept_engine" / name).read_bytes()).hexdigest()
+                                  for name in ("grounded_answer.py", "knowledge_platform.py", "evaluate_selection.py")},
+        "model_configuration": {"temperature": 0, "max_tokens": 96, "response_format": "json_object",
+                                "request_timeout_seconds": request_timeout or float(os.getenv("KEUM_LLM_TIMEOUT", "120")),
+                                "retries": max(0, min(2, int(os.getenv("KEUM_LLM_RETRIES", "1"))))} if mode == "live" else None,
+        "model_execution": {"offline": "not_run", "live": "configured_endpoint", "replay": "recorded_responses_not_live"}[mode],
+        "replay_source_report_sha256": replay_source_sha256,
+        "retrieval": {
+            "mean_precision_at_k": mean([r["retrieval_precision"] for r in answerable]),
+            "mean_recall_at_k": mean([r["retrieval_recall"] for r in answerable]),
+            "mrr_at_k": mean([r["reciprocal_rank"] for r in answerable]),
+            "visible_context_recall": mean([r["visible_recall"] for r in answerable]),
+            "complete_visible_context_rate": mean([float(r["context_complete"]) for r in answerable]),
+        },
+        "selection_status_counts": dict(counts), "selection_quality": llm,
+        "evaluation_timeout_seconds": timeout,
+        "budget_exhausted_cases": counts["budget_exhausted"],
+        "fallback_count": sum(r["answer_status"] == "registry_fallback" for r in per_case),
+        "fallback_rate": mean([float(r["answer_status"] == "registry_fallback") for r in per_case]),
+        "returned_evidence_quality": mean_scores(per_case, "returned_evidence_scores"),
+        "registry_citation_coverage": sum(r["valid_registry_citations"] for r in per_case) / citations if citations else None,
+        "rendered_citation_count": citations,
+        "scientific_source_attribution": "not_evaluated_registry_ids_are_not_page_level_citations",
+        "metric_policy": "Retrieval averages use answerable cases. LLM quality averages completed responses; invalid outputs count as zero, unavailable responses are reported separately. Fallback evidence never enters LLM quality. Conditional quality requires all relevant IDs in visible context. Empty gold requires explicit model abstention. Fixture metrics concern the fixed candidate pool, not retrieval performance.",
+        "cases": per_case,
+    }
+
+
+def check_gates(report, *, min_exact_match=None, max_invalid_rate=None,
+                max_fallback_rate=None, max_unavailable_rate=None):
+    failures = []
+    quality = report.get("selection_quality") or {}
+    metrics = [
+        ("selection exact match", (quality.get("quality") or {}).get("exact_match"), min_exact_match, "min"),
+        ("invalid output rate", quality.get("invalid_output_rate"), max_invalid_rate, "max"),
+        ("fallback rate", report.get("fallback_rate"), max_fallback_rate, "max"),
+        ("unavailable rate", quality.get("unavailable_rate"), max_unavailable_rate, "max"),
+    ]
+    for name, value, threshold, direction in metrics:
+        if threshold is None:
+            continue
+        if not 0 <= threshold <= 1:
+            raise ValueError("Gate thresholds must be between 0 and 1")
+        if value is None:
+            failures.append(name + " is not measured")
+        elif (direction == "min" and value < threshold) or (direction == "max" and value > threshold):
+            failures.append(f"{name} = {value:.4f}, required {direction} {threshold:.4f}")
+    return failures
+
+
+def markdown_report(report):
+    def fmt(x):
+        return "not measured" if x is None else f"{x:.3f}"
+    quality = report.get("selection_quality") or {}
+    selected = quality.get("quality") or {}
+    rows = [
+        "# KEUM registry selection evaluation", "",
+        f"Mode: **{report['mode']}**; status: **{report['status']}**; candidate source: **{report['retrieval_mode']}**.", "",
+        "This benchmark tests selection of registry descriptions. It does not validate scientific claims or page-level source attribution.", "",
+        f"Cases: {report['case_count']} ({report['answerable_cases']} answerable; {report['unanswerable_cases']} requiring abstention).",
+        f"Annotation: `{report['annotation_status']}`. Registry text drift: `{report['registry_drift']}`.", "",
+        "| Metric | Value |", "| --- | ---: |",
+        f"| Retrieval recall in returned pool | {fmt(report['retrieval']['mean_recall_at_k'])} |",
+        f"| Recall in five-concept visible context | {fmt(report['retrieval']['visible_context_recall'])} |",
+        f"| LLM selection precision | {fmt(selected.get('precision'))} |",
+        f"| LLM selection recall | {fmt(selected.get('recall'))} |",
+        f"| LLM selection F1 | {fmt(selected.get('f1'))} |",
+        f"| LLM selection exact match | {fmt(selected.get('exact_match'))} |",
+        f"| Invalid output rate among responses | {fmt(quality.get('invalid_output_rate'))} |",
+        f"| Unavailable rate among attempts | {fmt(quality.get('unavailable_rate'))} |",
+        f"| Correct model abstention rate | {fmt(quality.get('correct_abstention_rate'))} |",
+        f"| Deterministic fallback rate | {fmt(report['fallback_rate'])} |",
+        f"| Rendered registry citation coverage | {fmt(report['registry_citation_coverage'])} |", "",
+        "Fallback results do not contribute to any LLM quality metric. An offline run has no LLM score.", "",
+        "## Cases", "", "| Case | Expected IDs | Returned IDs | Selector status | Exact selection |",
+        "| --- | --- | --- | --- | ---: |",
+    ]
+    for case in report["cases"]:
+        rows.append(f"| {case['id']} | {', '.join(case['expected_ids']) or 'abstain'} | {', '.join(case['returned_ids']) or 'none'} | {case['selection_status']} | {fmt((case.get('selection_scores') or {}).get('exact_match'))} |")
+    rows += ["", "## Metric definitions", "", report["metric_policy"], "",
+             "## Reproduction", "", f"Benchmark SHA-256: `{report['benchmark_sha256']}`.",
+             f"Registry text SHA-256: `{report['registry_text_sha256']}`.", ""]
+    if report.get("gate_failures"):
+        rows += ["## Failed gates", ""] + ["- " + f for f in report["gate_failures"]] + [""]
+    return "\n".join(rows)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--benchmark", type=Path, default=ROOT / "data/rag_selection_benchmark.json")
+    parser.add_argument("--mode", choices=("offline", "live", "replay"), default="offline")
+    parser.add_argument("--retrieval", choices=("lexical", "fixture"), default="lexical")
+    parser.add_argument("--suite", default="full")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--k", type=int, default=8)
+    parser.add_argument("--timeout", type=float, help="Total selection-evaluation budget in seconds")
+    parser.add_argument("--request-timeout", type=float, help="Per-request LLM timeout, also capped by the remaining total budget")
+    parser.add_argument("--responses", type=Path, help="Replay a captured live/replay report or a JSON map of case IDs to raw responses/statuses")
+    parser.add_argument("--out", type=Path, default=ROOT / "build/rag-evaluation/report.json")
+    parser.add_argument("--min-exact-match", type=float)
+    parser.add_argument("--max-invalid-rate", type=float)
+    parser.add_argument("--max-fallback-rate", type=float)
+    parser.add_argument("--max-unavailable-rate", type=float)
+    args = parser.parse_args(argv)
+    try:
+        graph = build()
+        benchmark = load_benchmark(args.benchmark, graph)
+        responses = json.loads(args.responses.read_text(encoding="utf-8")) if args.responses else None
+        report = evaluate(graph, benchmark, mode=args.mode, retrieval=args.retrieval, k=args.k,
+                          suite=args.suite, responses=responses, limit=args.limit,
+                          timeout=args.timeout, request_timeout=args.request_timeout)
+        report["gate_failures"] = check_gates(report, min_exact_match=args.min_exact_match,
+                                              max_invalid_rate=args.max_invalid_rate,
+                                              max_fallback_rate=args.max_fallback_rate,
+                                              max_unavailable_rate=args.max_unavailable_rate)
+    except (ValueError, KeyError, OSError) as exc:
+        parser.error(str(exc))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.out.with_suffix(".md").write_text(markdown_report(report), encoding="utf-8")
+    print(json.dumps({key: report[key] for key in ("mode", "status", "case_count", "fallback_rate", "selection_quality", "gate_failures")}, ensure_ascii=False))
+    if report["status"] in {"model_unavailable", "no_model_calls", "budget_exhausted"} and args.mode != "offline":
+        return 2
+    return 1 if report["gate_failures"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -21,14 +21,20 @@ jobs:
   test-and-export:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Validate scientific and esoteric bibliography
         run: python3 concept_engine/validate_bibliography.py
+      - name: Reject stale bibliography documentation
+        run: python3 concept_engine/render_bibliography_docs.py --check
       - name: Generate bibliography provenance audit
         run: python3 concept_engine/audit_bibliography.py
+      - name: Validate work identity and exact source locators
+        run: |
+          python3 concept_engine/bibliography_dedup.py --fail-on-conflict
+          python3 concept_engine/page_review.py
       - name: Produce offline source reconciliation queue
         run: python3 concept_engine/reconcile_sources.py --output build/bibliography/reconciliation.json
       - name: Test all 581 instances
@@ -52,14 +58,14 @@ jobs:
           assert len(list(p.glob("keum-*.gltf")))==581
           print("validated 581 x 3 exports")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: keum-bibliography-audit
           path: |
             data/bibliography_audit.json
             build/bibliography/reconciliation.json
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: keum-581-models
           path: build/concepts/

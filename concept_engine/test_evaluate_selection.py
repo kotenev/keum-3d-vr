@@ -1,0 +1,195 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from evaluate_selection import check_gates, digest, evaluate, load_benchmark, markdown_report, score_ids
+from knowledge_graph import ROOT, build
+from knowledge_platform import LLMUnavailable
+
+
+class SelectionEvaluationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph = {"nodes": [
+            {"id": "concept:1", "kind": "concept", "label": "Wrong", "description": "Unrelated alpha."},
+            {"id": "concept:2", "kind": "concept", "label": "Target", "description": "Target beta."},
+            {"id": "concept:3", "kind": "concept", "label": "Third", "description": "Third gamma."},
+        ], "edges": []}
+
+    def benchmark(self, cases=None):
+        return {"schema": "keum.rag_selection_benchmark.v1", "version": "test", "cases": cases or [
+            {"id": "positive", "query": "Target", "relevant_ids": ["concept:2"],
+             "candidate_ids": ["concept:1", "concept:2", "concept:3"], "suites": ["full"]},
+            {"id": "negative", "query": "Missing measurement for Target", "relevant_ids": [],
+             "candidate_ids": ["concept:1", "concept:2", "concept:3"], "suites": ["full"]},
+        ]}
+
+    def test_offline_has_no_llm_quality_even_if_fallback_is_correct(self):
+        report = evaluate(self.graph, self.benchmark(), mode="offline", retrieval="lexical")
+        self.assertEqual(report["status"], "baseline_only")
+        self.assertIsNone(report["selection_quality"])
+        self.assertEqual(report["cases"][0]["returned_evidence_scores"]["exact_match"], 1)
+        self.assertIsNone(report["cases"][0]["selection_scores"])
+
+    def test_valid_selection_and_abstention_score_perfectly(self):
+        responses = {"positive": '{"concept_ids":["concept:2"]}', "negative": '{"concept_ids":[]}'}
+        report = evaluate(self.graph, self.benchmark(), mode="replay", retrieval="fixture", responses=responses)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 1)
+        self.assertEqual(report["selection_quality"]["correct_abstention_rate"], 1)
+        self.assertEqual(report["fallback_rate"], 0)
+        self.assertEqual(report["registry_citation_coverage"], 1)
+        self.assertEqual(report["model_execution"], "recorded_responses_not_live")
+
+    def test_fallback_never_rescues_invalid_model_score(self):
+        one = self.benchmark()["cases"][:1]
+        one[0]["candidate_ids"] = ["concept:2", "concept:1", "concept:3"]
+        report = evaluate(self.graph, self.benchmark(one), mode="replay", retrieval="fixture", responses={"positive": "invented facts"})
+        self.assertEqual(report["returned_evidence_quality"]["exact_match"], 1)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
+        self.assertEqual(report["selection_quality"]["invalid_output_rate"], 1)
+        self.assertEqual(report["fallback_rate"], 1)
+
+    def test_invalid_empty_gold_is_not_successful_abstention(self):
+        negative = self.benchmark()["cases"][1:]
+        report = evaluate(self.graph, self.benchmark(negative), mode="replay", retrieval="fixture", responses={"negative": 'garbage'})
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
+        self.assertEqual(report["selection_quality"]["correct_abstention_rate"], 0)
+
+    def test_all_unavailable_has_no_semantic_quality_score(self):
+        def fail(_):
+            raise LLMUnavailable("timeout")
+        report = evaluate(self.graph, self.benchmark(), mode="live", retrieval="fixture", selector=fail)
+        self.assertEqual(report["status"], "model_unavailable")
+        self.assertIsNone(report["selection_quality"]["quality"])
+        self.assertEqual(report["selection_quality"]["unavailable_rate"], 1)
+        self.assertTrue(check_gates(report, min_exact_match=0.1))
+
+    def test_retrieval_miss_is_separate_from_conditional_selection_quality(self):
+        cases = self.benchmark()["cases"][:1]
+        cases[0]["query"] = "Wrong"
+        report = evaluate(self.graph, self.benchmark(cases), mode="replay", retrieval="lexical", responses={"positive": '{"concept_ids":[]}'})
+        self.assertEqual(report["retrieval"]["mean_recall_at_k"], 0)
+        self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
+        self.assertIsNone(report["selection_quality"]["quality_given_complete_context"])
+
+    def test_visible_recall_detects_five_item_context_limit(self):
+        nodes = [{"id": f"concept:{n}", "kind": "concept", "label": "match", "description": "same"} for n in range(1, 9)]
+        graph = {"nodes": nodes, "edges": []}
+        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:1"], "candidate_ids": ["concept:1"]}]
+        report = evaluate(graph, self.benchmark(cases), mode="offline", k=8)
+        self.assertEqual(report["retrieval"]["mean_recall_at_k"], 1)
+        self.assertEqual(report["retrieval"]["visible_context_recall"], 0)
+
+    def test_missing_replay_is_a_configuration_error(self):
+        with self.assertRaisesRegex(ValueError, "missing cases"):
+            evaluate(self.graph, self.benchmark(), mode="replay", responses={"positive": '{"concept_ids":[]}'})
+
+    def test_captured_live_report_round_trip_preserves_selection_outcomes(self):
+        cases = self.benchmark()["cases"]
+        cases += [dict(cases[0], id="invalid"), dict(cases[0], id="down"),
+                  dict(cases[0], id="wrong_type"),
+                  {"id": "empty_context", "query": "No context", "relevant_ids": [],
+                   "candidate_ids": [], "suites": ["full"]}]
+        benchmark = self.benchmark(cases)
+        raw_invalid = 'unparseable model response with a trailing { bracket'
+        outputs = iter(['{"concept_ids":["concept:2"]}', '{"concept_ids":[]}', raw_invalid,
+                        LLMUnavailable("Do not log https://user:transport-secret@example.test or secret-key"),
+                        {"wrong": "response type"}])
+
+        def fake_endpoint(_):
+            output = next(outputs)
+            if isinstance(output, Exception):
+                raise output
+            return output
+
+        with patch.dict("os.environ", {"KEUM_LLM_API_KEY": "secret-key"}):
+            live = evaluate(self.graph, benchmark, mode="live", retrieval="fixture", selector=fake_endpoint)
+        saved = json.loads(json.dumps(live))  # The same JSON persisted by the CLI.
+        self.assertEqual(saved["cases"][2]["selector_response"]["response"], raw_invalid)
+        self.assertEqual(saved["cases"][3]["selector_response"], {"status": "unavailable"})
+        self.assertEqual(saved["cases"][4]["selector_response"], {"status": "invalid_response_type"})
+        self.assertEqual(saved["cases"][5]["selector_response"], {"status": "not_attempted"})
+        self.assertNotIn("transport-secret", json.dumps(saved))
+        self.assertNotIn("secret-key", json.dumps(saved))
+        with patch("evaluate_selection.select_evidence", side_effect=AssertionError("Replay must not call a model")):
+            replay = evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=saved)
+        for field in ("selection_status_counts", "fallback_rate", "returned_evidence_quality", "status"):
+            self.assertEqual(live[field], replay[field])
+        for key, value in live["selection_quality"].items():
+            if not key.startswith("latency_"):
+                self.assertEqual(value, replay["selection_quality"][key], key)
+        for original, reproduced in zip(live["cases"], replay["cases"]):
+            for field in ("selection_attempted", "selection_status", "selector_response", "selected_ids",
+                          "selection_scores", "answer_status", "fallback_reason", "returned_ids"):
+                self.assertEqual(original[field], reproduced[field], (original["id"], field))
+        self.assertEqual(replay["replay_source_report_sha256"], digest(saved))
+        self.assertEqual(replay["model_execution"], "recorded_responses_not_live")
+
+    def test_report_replay_rejects_context_drift_or_missing_raw_capture(self):
+        benchmark = self.benchmark()
+        live = evaluate(self.graph, benchmark, mode="live", retrieval="fixture",
+                        selector=lambda _: '{"concept_ids":[]}')
+        changed_graph = json.loads(json.dumps(self.graph))
+        changed_graph["nodes"][0]["description"] = "Changed source text"
+        with self.assertRaisesRegex(ValueError, "registry text differs"):
+            evaluate(changed_graph, benchmark, mode="replay", retrieval="fixture", responses=live)
+        changed_benchmark = json.loads(json.dumps(benchmark))
+        changed_benchmark["cases"][0]["query"] = "Different question"
+        with self.assertRaisesRegex(ValueError, "benchmark differs"):
+            evaluate(self.graph, changed_benchmark, mode="replay", retrieval="fixture", responses=live)
+        with self.assertRaisesRegex(ValueError, "candidate mode/k differs"):
+            evaluate(self.graph, benchmark, mode="replay", retrieval="lexical", responses=live)
+        live["cases"][0].pop("selector_response")
+        with self.assertRaisesRegex(ValueError, "raw response capture"):
+            evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=live)
+
+    def test_quality_gate_cannot_pass_on_offline_baseline(self):
+        report = evaluate(self.graph, self.benchmark())
+        self.assertEqual(check_gates(report, min_exact_match=0), ["selection exact match is not measured"])
+
+    def test_total_budget_skips_further_calls_and_restores_environment(self):
+        with patch("evaluate_selection.time.monotonic", side_effect=[10, 11, 12, 13, 14]), \
+             patch.dict("os.environ", {"KEUM_LLM_TIMEOUT": "77"}):
+            report = evaluate(self.graph, self.benchmark(), mode="live", retrieval="fixture", timeout=0.5,
+                              selector=lambda _: self.fail("No request should run after budget exhaustion"))
+            import os
+            self.assertEqual(os.environ["KEUM_LLM_TIMEOUT"], "77")
+        self.assertEqual(report["status"], "budget_exhausted")
+        self.assertEqual(report["budget_exhausted_cases"], 2)
+        self.assertEqual(report["selection_quality"]["attempted_cases"], 0)
+        replay = evaluate(self.graph, self.benchmark(), mode="replay", retrieval="fixture",
+                          responses=json.loads(json.dumps(report)))
+        self.assertEqual(replay["status"], "budget_exhausted")
+        self.assertEqual(replay["budget_exhausted_cases"], 2)
+        self.assertEqual(replay["selection_quality"]["attempted_cases"], 0)
+
+    def test_fixed_benchmark_has_real_ids_and_nontrivial_order(self):
+        graph = build()
+        benchmark = load_benchmark(ROOT / "data/rag_selection_benchmark.json", graph)
+        self.assertEqual(len(benchmark["cases"]), 32)
+        positives = [c for c in benchmark["cases"] if c["relevant_ids"]]
+        self.assertTrue(any(c["candidate_ids"][0] not in c["relevant_ids"] for c in positives))
+        self.assertGreaterEqual(sum(not c["relevant_ids"] for c in benchmark["cases"]), 6)
+        self.assertTrue(any(len(c["relevant_ids"]) > 1 for c in positives))
+
+    def test_label_drift_invalidates_gold_instead_of_silently_relabeling(self):
+        benchmark = self.benchmark()
+        benchmark["cases"][0]["relevant_labels"] = ["Stale label"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "benchmark.json"
+            path.write_text(json.dumps(benchmark))
+            with self.assertRaisesRegex(ValueError, "label drift"):
+                load_benchmark(path, self.graph)
+
+    def test_precision_and_recall_penalize_extraneous_ids(self):
+        scores = score_ids(["a", "b"], ["a", "c"])
+        self.assertEqual(scores["precision"], 0.5)
+        self.assertEqual(scores["recall"], 0.5)
+        self.assertEqual(scores["exact_match"], 0)
+
+    def test_markdown_exposes_not_measured_in_offline_mode(self):
+        text = markdown_report(evaluate(self.graph, self.benchmark()))
+        self.assertIn("LLM selection exact match | not measured", text)
+        self.assertIn("Fallback results do not contribute", text)

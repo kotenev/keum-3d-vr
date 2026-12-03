@@ -87,7 +87,11 @@ def search(q:str=Query(min_length=1,max_length=500),semantic:bool=False,llm:bool
 def xr(): return FileResponse("knowledge-xr.html")
 @app.get("/claims/conflicts")
 def conflicts():
-    from knowledge_service.claims import contradictions
+    from knowledge_service.claims import audit_claims
     from pathlib import Path
-    rows=json.loads(Path("data/knowledge_claims.json").read_text(encoding="utf-8"))["claims"]
-    return {"approved_claims":sum(c.get("review_status")=="approved" for c in rows),"conflicts":contradictions(rows)}
+    root=Path(__file__).resolve().parents[1]
+    rows=json.loads((root/"data/knowledge_claims.json").read_text(encoding="utf-8"))["claims"]
+    evidence=json.loads((root/"data/page_attributions.json").read_text(encoding="utf-8"))["reviews"]
+    catalog=json.loads((root/"data/catalog.json").read_text(encoding="utf-8"))
+    refs=json.loads((root/"data/references.json").read_text(encoding="utf-8"))
+    return audit_claims(rows,evidence,catalog,refs)

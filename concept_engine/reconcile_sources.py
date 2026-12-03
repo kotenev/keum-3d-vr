@@ -45,12 +45,26 @@ def year_from_crossref(msg):
         except (KeyError, IndexError, TypeError): pass
     return ""
 
+def extract_doi(ref):
+    for value in (ref.get("doi"), ref.get("url")):
+        match = DOI_RE.search(urllib.parse.unquote(str(value or "")))
+        if match:
+            return match.group(0).lower()
+    return None
+
+def supports_lookup(ref):
+    return bool(extract_doi(ref)) or (
+        ref.get("verification") == "bibliographic-search" and
+        any(k in ref.get("source_type","").lower() for k in
+            ("textbook","book","primary","secondary","historical"))
+    )
+
 def candidates(ref, timeout):
     title, author = ref["title"], ref.get("author", "")
     url = ref.get("url", "")
-    doi = DOI_RE.search(urllib.parse.unquote(url)) if "doi.org" in url else None
+    doi = extract_doi(ref)
     if doi:
-        data = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi.group(0), safe="/"), timeout)
+        data = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/"), timeout)
         msg = data.get("message")
         if isinstance(msg, dict):
             yield {"provider":"crossref-doi","title":(msg.get("title") or [""])[0],
@@ -96,7 +110,7 @@ def reconcile(refs, online=False, timeout=18, pause=0.35, limit=0):
             entry["decision"]="high_confidence_candidate_not_verified" if m["title_similarity"]>=0.94 and m["score"]>=0.84 else "ambiguous_candidate_manual_review"
         elif online and limit and len(out)>=limit: entry["decision"]="not_queried_limit"
         elif online and any("error" in c for c in entry["candidates"]): entry["decision"]="provider_error"
-        elif online and not ("doi.org" in ref.get("url","") or ref.get("verification")=="bibliographic-search"): entry["decision"]="not_queried_unsupported"
+        elif online and not supports_lookup(ref): entry["decision"]="not_queried_unsupported"
         elif online: entry["decision"]="no_candidate"
         else: entry["decision"]="not_queried_offline"
         out.append(entry)

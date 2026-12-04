@@ -33,6 +33,7 @@ DEFAULT_BUNDLE = "data/bibliography_phyllotaxis_followup_2026-12-04/bundle.json"
 SCHEMA = "keum.bibliography.phyllotaxis-followup.v1"
 INPUT_NAMES = frozenset({"baseline", "discovery_ci", "discovery_targeted", "metadata",
                          "review_ci", "review_targeted", "existing_record_update"})
+CHECKPOINT_NAMES = frozenset({"catalog", "references", "page_attributions"})
 FORBIDDEN_PROMOTIONS = frozenset({
     "scientific_evidence_for_claim", "primary_source_verified", "full_text_reviewed",
     "page_claim_supported", "whole_work_reviewed", "whole_work_read", "body_text_read",
@@ -185,14 +186,43 @@ def _existing_update(catalog, references, update, snapshots, metadata_binding):
     return result_catalog, result_references
 
 
-def replay(root=ROOT, bundle=DEFAULT_BUNDLE):
+def load_checkpoint(root, name):
+    """Decode an explicit repository checkpoint; replay still checks old hashes.
+
+    JSON formatting and gzip packaging are not the checkpoint identity. Each of
+    its three parsed values is serialized with the canonical registry format.
+    """
+    root = Path(root).resolve()
+    path = _path(root, name)
+    stored = path.read_bytes()
+    raw = gzip.decompress(stored) if path.suffix == ".gz" else stored
+    values = _json(raw)
+    _require(isinstance(values, dict) and set(values) == CHECKPOINT_NAMES,
+             "checkpoint must contain exactly catalog, references and page_attributions")
+    _require(isinstance(values["catalog"], list) and
+             isinstance(values["references"], dict) and
+             isinstance(values["page_attributions"], dict),
+             "checkpoint values must be a catalog list and reference/page-ledger objects")
+    return {name: canonical_bytes(value) for name, value in values.items()}
+
+
+def replay(root=ROOT, bundle=DEFAULT_BUNDLE, *, checkpoint_bytes=None):
     """Return exact reconstructed catalog, references and a read-only audit.
 
     For gzip bindings, sha256 identifies decompressed bytes; stored_sha256 may
     additionally bind the archive. Existing link.before is the state *after*
-    both sequential imports. The current canonical files must match the replay.
+    both sequential imports. By default the current canonical files must match
+    the replay. An explicit checkpoint containing three byte strings checks that
+    historical state against the same expected hashes; it does not inspect current files.
     """
     root = Path(root).resolve()
+    if checkpoint_bytes is not None:
+        _require(isinstance(checkpoint_bytes, dict) and set(checkpoint_bytes) == CHECKPOINT_NAMES,
+                 "checkpoint must contain exactly catalog, references and page_attributions")
+        _require(all(isinstance(value, bytes) for value in checkpoint_bytes.values()),
+                 "checkpoint values must be bytes")
+    current_checked = checkpoint_bytes is None
+    comparison_scope = "current_canonical" if current_checked else "supplied_checkpoint"
     bundle_raw = _path(root, str(bundle)).read_bytes()
     document = _json(bundle_raw)
     _require(isinstance(document, dict) and document.get("schema") == SCHEMA, "unsupported followup bundle schema")
@@ -243,11 +273,17 @@ def replay(root=ROOT, bundle=DEFAULT_BUNDLE):
     for name, value in (("catalog", catalog), ("references", references)):
         digest = _sha(canonical_bytes(value))
         _require(digest == expected.get("canonical_" + name + "_sha256"), name + " replay SHA-256 mismatch")
-        _require(_sha(_path(root, "data/" + name + ".json").read_bytes()) == digest,
-                 name + " canonical bytes differ from reviewed replay")
+        compared = (_path(root, "data/" + name + ".json").read_bytes() if current_checked
+                    else checkpoint_bytes[name])
+        _require(_sha(compared) == digest,
+                 name + (" canonical bytes differ from reviewed replay" if current_checked
+                         else " supplied checkpoint bytes differ from reviewed replay"))
         result_hashes[name + "_sha256"] = digest
-    _require(_sha(_path(root, "data/page_attributions.json").read_bytes()) == expected.get("page_attributions_sha256"),
-             "page-attribution ledger differs from bundle")
+    compared_pages = (_path(root, "data/page_attributions.json").read_bytes() if current_checked
+                      else checkpoint_bytes["page_attributions"])
+    _require(_sha(compared_pages) == expected.get("page_attributions_sha256"),
+             "page-attribution ledger differs from bundle" if current_checked
+             else "page-attribution supplied checkpoint differs from bundle")
     return catalog, references, {
         "schema": "keum.bibliography.phyllotaxis-replay.v1", "status": "verified_exact_replay",
         "bundle_sha256": _sha(bundle_raw), "input_sha256": {name: _sha(content) for name, content in raw.items()},
@@ -257,17 +293,23 @@ def replay(root=ROOT, bundle=DEFAULT_BUNDLE):
         "existing_record_new_work_count": 0, "full_text_reviews_added": 0,
         "scientific_claims_verified": 0, "page_attributions_unchanged": True,
         "canonical_files_written": 0, "source_bytes_revalidated": False,
-        "scope": "Exact metadata and thematic-link replay; no new source reading, page attribution or independent work count",
+        "current_canonical_checked": current_checked, "comparison_scope": comparison_scope,
+        "scope": ("Exact metadata and thematic-link replay against " +
+                  ("current canonical files" if current_checked else
+                   "a supplied historical checkpoint; current canonical files were not checked") +
+                  "; no new source reading, page attribution or independent work count"),
     }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", default=DEFAULT_BUNDLE, help="Repository-relative bound review bundle")
+    parser.add_argument("--checkpoint", help="Repository-relative JSON or JSON.gz with catalog, references and page_attributions; all three canonical values must match the original bundle hashes")
     args = parser.parse_args(argv)
     try:
-        _, _, report = replay(bundle=args.bundle)
-    except (ValueError, KeyError, TypeError, OSError, StopIteration) as exc:
+        checkpoint = load_checkpoint(ROOT, args.checkpoint) if args.checkpoint is not None else None
+        _, _, report = replay(root=ROOT, bundle=args.bundle, checkpoint_bytes=checkpoint)
+    except (ValueError, KeyError, TypeError, OSError, EOFError, StopIteration) as exc:
         print(json.dumps({"status": "replay_failed", "error": str(exc), "canonical_files_written": 0}, ensure_ascii=False))
         return 2
     print(json.dumps(report, ensure_ascii=False, indent=2))

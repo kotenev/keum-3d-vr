@@ -7,15 +7,15 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 611 |
-| Тематические связи «концепция — запись» | 7327 |
-| Записи с editor-reviewed-metadata | 592 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
-| Различные проверенные PDF-страницы | 34 |
+| Библиографические записи | 612 |
+| Тематические связи «концепция — запись» | 7328 |
+| Записи с editor-reviewed-metadata | 593 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 78 |
+| Различные проверенные PDF-страницы | 37 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 75 |
+| Пары «концепция — запись» с локализованным отрывком | 77 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 608 |
+| Предварительные группы произведений | 609 |
 
 ## Как различать уровни проверки
 
@@ -134,7 +134,7 @@
 | oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
 | philosophy of science | 1 | 1 | 0 |
-| phyllotaxis | 31 | 31 | 1 |
+| phyllotaxis | 32 | 32 | 2 |
 | phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
 | phyllotaxis and developmental dynamics | 1 | 1 | 0 |
 | phyllotaxis and experimental physics | 1 | 1 | 0 |
@@ -324,13 +324,15 @@ M. Nirenberg; T. Caskey; R. Marshall; R. Brimacombe; D. Kellogg; B. Doctor; D. H
 
 Przemyslaw Prusinkiewicz; Aristid Lindenmayer (1990). [Источник / библиографическая запись](<https://algorithmicbotany.org/papers/abop/abop.pdf>).
 
-Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **3**.
 
 издатель: Springer New York; DOI: 10.1007/978-1-4613-8476-2.
 
 **Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted publisher/Crossref metadata and chapter-abstract review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4613-8476-2>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-ABOP-2004-100-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-abop-2004-100-golden-angle), [PAGE-ABOP-2004-101-ANGLE-LIMITATION](bibliography-coverage-audit.md#passage-page-abop-2004-101-angle-limitation), [PAGE-ABOP-2004-110-PARASTICHY-ORDER](bibliography-coverage-audit.md#passage-page-abop-2004-110-parastichy-order).
 
 <a id="ref-bio-watson-crick"></a>
 ### BIO-WATSON-CRICK — Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid
@@ -4251,6 +4253,19 @@ Xianfeng Gu; Steven J. Gortler; Michael F. Cohen (1997). [Источник / б�
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-7091-6858-5_1>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-74a379d06e978584"></a>
+### REV-DOI-74a379d06e978584 — Patterning at the shoot apical meristem and phyllotaxis
+
+Bihai Shi; Teva Vernoux (2019). [Источник / библиографическая запись](<https://doi.org/10.1016/bs.ctdb.2018.10.003>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Current Topics in Developmental Biology; Plant Development and Evolution; издатель: Elsevier; страницы записи: 81-107; DOI: 10.1016/bs.ctdb.2018.10.003; ISBN сборника: 9780128098042.
+
+**Границы использования:** The indexed abstract describes pattern formation at the shoot apical meristem, organ initiation and phyllotaxis. This supports a bounded bibliographic connection to concept 577. Full publication text and page-specific claims have not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic-index metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1016/bs.ctdb.2018.10.003>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-74d07d7ef5d4e728"></a>
 ### REV-DOI-74d07d7ef5d4e728 — On the Correlated&lt;i&gt;k&lt;/i&gt;-Distribution Method for Radiative Transfer in Nonhomogeneous Atmospheres
 
@@ -8070,9 +8085,9 @@ W3C (n.d.). [Источник / библиографическая запись]
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `6e2a49eb79e48458b1d86cf69f96435a6b5f40b13ca96056d3ee460efee7ad30` |
-| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
-| `data/references.json` | `bef08b32730568156e470918a830f9f7ac6401bcdc94836c05e53370e909dd88` |
+| `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
+| `data/page_attributions.json` | `98cc9c7a7868017d906de6040d01ee1d7179b2b526119a416c93c987578782c7` |
+| `data/references.json` | `a0f36a0b58b2a20c1233328bd9eabf28ed661ddd8e83a23c70dc9a0fa96eb768` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

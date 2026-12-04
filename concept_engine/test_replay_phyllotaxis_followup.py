@@ -7,7 +7,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
+from concept_engine import replay_phyllotaxis_followup as replay_module
 from concept_engine.import_reviewed_bibliography import stage
 from concept_engine.replay_phyllotaxis_followup import (
     DEFAULT_BUNDLE, EXISTING_DOI, EXISTING_ID, SCHEMA, canonical_bytes, replay,
@@ -96,11 +100,12 @@ class PhyllotaxisReplayTests(unittest.TestCase):
         catalog[576]["bibliography"]["reference_ids"] = before + [EXISTING_ID]
         self.write("data/catalog.json", canonical_bytes(catalog))
         self.write("data/references.json", canonical_bytes(references))
-        self.write("data/page_attributions.json", b'{"reviews":[]}\n')
+        page_bytes = canonical_bytes({"reviews": []})
+        self.write("data/page_attributions.json", page_bytes)
         self.bundle = {"schema": SCHEMA, "inputs": self.inputs, "expected": {
             "canonical_catalog_sha256": sha(canonical_bytes(catalog)),
             "canonical_references_sha256": sha(canonical_bytes(references)),
-            "page_attributions_sha256": sha(b'{"reviews":[]}\n'), "accepted_count": 2, "added_link_count": 4}}
+            "page_attributions_sha256": sha(page_bytes), "accepted_count": 2, "added_link_count": 4}}
         self.write_bundle()
 
     def write(self, name, raw):
@@ -141,6 +146,8 @@ class PhyllotaxisReplayTests(unittest.TestCase):
         self.assertEqual(report["canonical_files_written"], 0)
         self.assertFalse(report["source_bytes_revalidated"])
         self.assertTrue(report["page_attributions_unchanged"])
+        self.assertTrue(report["current_canonical_checked"])
+        self.assertEqual(report["comparison_scope"], "current_canonical")
 
     def test_exact_replay_is_reproducible_across_python_hash_seeds(self):
         script = (
@@ -182,6 +189,107 @@ class PhyllotaxisReplayTests(unittest.TestCase):
         self.write_bundle()
         with self.assertRaisesRegex(ValueError, "accepted count differs"):
             replay(self.root)
+
+    def checkpoint_bytes(self):
+        return {name: (self.root / ("data/" + name + ".json")).read_bytes()
+                for name in ("catalog", "references", "page_attributions")}
+
+    def test_supplied_checkpoint_verifies_history_after_current_advances_without_writes(self):
+        checkpoint = self.checkpoint_bytes()
+        catalog = json.loads(checkpoint["catalog"])
+        references = json.loads(checkpoint["references"])
+        for index in (1, 2):
+            row = {**references["records"][0], "id": "LATER-" + str(index),
+                   "title": "Later reviewed source " + str(index)}
+            references["records"].append(row)
+            catalog[576]["bibliography"]["reference_ids"].append(row["id"])
+        references["count"] = len(references["records"])
+        self.write("data/catalog.json", canonical_bytes(catalog))
+        self.write("data/references.json", canonical_bytes(references))
+        self.write("data/page_attributions.json", canonical_bytes({"reviews": [{"id": "LATER-LOCATOR"}]}))
+        before = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        with self.assertRaisesRegex(ValueError, "canonical bytes differ"):
+            replay(self.root)
+        _, historical, report = replay(self.root, checkpoint_bytes=checkpoint)
+        after = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
+        self.assertEqual(historical["count"], 4)
+        self.assertEqual(references["count"], 6)
+        self.assertEqual(report["comparison_scope"], "supplied_checkpoint")
+        self.assertFalse(report["current_canonical_checked"])
+        self.assertFalse(report["source_bytes_revalidated"])
+        self.assertEqual(report["canonical_files_written"], 0)
+        self.assertIn("current canonical files were not checked", report["scope"])
+        self.assertEqual(report["catalog_sha256"], self.bundle["expected"]["canonical_catalog_sha256"])
+        self.assertEqual(report["references_sha256"], self.bundle["expected"]["canonical_references_sha256"])
+
+    def test_supplied_checkpoint_rejects_wrong_bytes_missing_unknown_keys_and_nonbytes(self):
+        checkpoint = self.checkpoint_bytes()
+        for name in checkpoint:
+            with self.subTest(name=name):
+                changed = {**checkpoint, name: checkpoint[name] + b"\n"}
+                with self.assertRaisesRegex(ValueError, "checkpoint.*differ"):
+                    replay(self.root, checkpoint_bytes=changed)
+        invalid = [[], {**checkpoint, "unbound": b"{}"},
+                   {key: value for key, value in checkpoint.items() if key != "page_attributions"},
+                   {**checkpoint, "catalog": checkpoint["catalog"].decode("utf-8")}]
+        for value in invalid:
+            with self.subTest(value_type=type(value).__name__):
+                with self.assertRaisesRegex(ValueError, "checkpoint"):
+                    replay(self.root, checkpoint_bytes=value)
+
+    def test_supplied_checkpoint_keeps_input_and_expected_result_bindings_strict(self):
+        checkpoint = self.checkpoint_bytes()
+        path = self.root / self.inputs["metadata"]["path"]
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with self.assertRaisesRegex(ValueError, "metadata SHA-256 mismatch"):
+            replay(self.root, checkpoint_bytes=checkpoint)
+        path.write_bytes(original)
+        self.bundle["expected"]["canonical_references_sha256"] = "0" * 64
+        self.write_bundle()
+        with self.assertRaisesRegex(ValueError, "references replay SHA-256 mismatch"):
+            replay(self.root, checkpoint_bytes=checkpoint)
+
+    def test_cli_accepts_explicit_json_and_gzip_checkpoint_after_current_changes(self):
+        values = {name: json.loads(raw) for name, raw in self.checkpoint_bytes().items()}
+        self.write("data/references.json", b'{"later_current_state":true}\n')
+        for suffix, stored in ((".json", json.dumps(values).encode()),
+                               (".json.gz", gzip.compress(json.dumps(values).encode(), mtime=0))):
+            with self.subTest(suffix=suffix):
+                name = "data/explicit-checkpoint" + suffix
+                self.write(name, stored)
+                before = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+                output = StringIO()
+                with patch.object(replay_module, "ROOT", self.root), redirect_stdout(output):
+                    status = replay_module.main(["--checkpoint", name])
+                self.assertEqual(status, 0, output.getvalue())
+                report = json.loads(output.getvalue())
+                self.assertFalse(report["current_canonical_checked"])
+                self.assertEqual(report["comparison_scope"], "supplied_checkpoint")
+                after = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+                self.assertEqual(before, after)
+
+    def test_cli_rejects_checkpoint_traversal_duplicate_keys_and_unbound_shapes(self):
+        values = {name: json.loads(raw) for name, raw in self.checkpoint_bytes().items()}
+        invalid = [
+            ("", None),
+            ("../outside.json", None),
+            ("data/duplicate.json", b'{"catalog":[],"catalog":[],"references":{},"page_attributions":{}}'),
+            ("data/unknown.json", canonical_bytes({**values, "unbound": {}})),
+            ("data/missing.json", canonical_bytes({"catalog": values["catalog"], "references": values["references"]})),
+            ("data/wrong-shape.json", canonical_bytes({**values, "catalog": {}})),
+            ("data/truncated.json.gz", gzip.compress(canonical_bytes(values))[:12]),
+        ]
+        for name, raw in invalid:
+            with self.subTest(name=name):
+                if raw is not None:
+                    self.write(name, raw)
+                output = StringIO()
+                with patch.object(replay_module, "ROOT", self.root), redirect_stdout(output):
+                    status = replay_module.main(["--checkpoint", name])
+                self.assertEqual(status, 2, output.getvalue())
+                self.assertEqual(json.loads(output.getvalue())["status"], "replay_failed")
 
     def test_rebound_correction_cannot_change_identity_original_scope_or_evidence(self):
         original = self.read_input("existing_record_update")

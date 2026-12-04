@@ -116,6 +116,27 @@ class MetadataConflictTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "retrieval_excerpt_cannot_claim_raw_source_hash"):
                 verify_review_evidence(entry, root, "pinned_metadata_extraction")
 
+    def test_retrieved_locator_values_cannot_be_relabelled_as_another_role(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); entry = primary_fixture(root)
+            entry.update(source_representation="retrieved_publisher_excerpt", raw_source_sha256=None,
+                         retrieval_reference="fixture-primary-retrieval")
+            for loc in entry["identity_locators"]:
+                loc.update(type="retrieved_metadata", reported_values=loc.pop("expected"))
+            for field, role, value, wrong_label in (
+                ("author", "author", ["Alice Smith"], "editor"),
+                ("year", "published-online", 2009, "published-print"),
+                ("year", "published-print", 2009, "copyright_year")):
+                with self.subTest(field=field, role=role):
+                    entry["assertions"] = [{"field": field, "value": value, "qualifier": role,
+                        "locator": {"type": "retrieved_metadata", "reported_values": [value], "field_label": role}}]
+                    entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+                    verify_review_evidence(entry, root, "pinned_metadata_extraction")
+                    entry["assertions"][0]["locator"]["field_label"] = wrong_label
+                    entry["extraction_sha256"] = digest(reviewed_extraction(entry))
+                    with self.assertRaisesRegex(ValueError, "assertion_not_supported_by_locator"):
+                        verify_review_evidence(entry, root, "pinned_metadata_extraction")
+
     def test_source_specific_resolution_is_field_bound_and_reopens_when_proof_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); entry=primary_fixture(root)
@@ -159,6 +180,14 @@ class MetadataConflictTest(unittest.TestCase):
                     "evidence_ids": [entry["evidence_id"]], "outcome": "documented_date_roles"}}
             result = verify_resolution(decision, finding, root, "pinned_metadata_extraction")
             self.assertFalse(result["raw_source_revalidated"])
+            contradictory = build_audit(discovery([row(provider_metadata={
+                "published-print": {"date-parts": [[2022]]},
+                "published-online": {"date-parts": [[2009]]}})]), root=root,
+                review_evidence=[source("evidence.json", document)], evidence_mode="pinned_metadata_extraction")
+            conflicting_finding = self.field(contradictory, "year")
+            conflicting_decision = {**decision, "evidence_sha256": conflicting_finding["evidence_sha256"]}
+            with self.assertRaisesRegex(ValueError, "publisher_date_roles_conflict_with_explicit_assertions"):
+                verify_resolution(conflicting_decision, conflicting_finding, root, "pinned_metadata_extraction")
             for change in ("unexplained_year", "same_role", "select_year"):
                 with self.subTest(change=change):
                     changed = copy.deepcopy(document); altered = copy.deepcopy(decision)
@@ -317,6 +346,24 @@ class MetadataConflictTest(unittest.TestCase):
         third = build_audit(discovery([row(provider_metadata=print_online), row(year=2021)]))
         self.assertEqual(self.field(third, "year")["classification"], "conflict")
 
+    def test_print_online_pair_cannot_hide_conflicting_assignments_to_the_same_role(self):
+        first = {"published-print": {"date-parts": [[2009]]},
+                 "published-online": {"date-parts": [[2022]]}}
+        reversed_roles = {"published-print": {"date-parts": [[2022]]},
+                          "published-online": {"date-parts": [[2009]]}}
+        findings = []
+        for variants in ([row(provider_metadata=first), row(provider_metadata=reversed_roles)],
+                         [row(provider_metadata=reversed_roles), row(provider_metadata=first)]):
+            finding = self.field(build_audit(discovery(variants)), "year")
+            self.assertEqual(finding["classification"], "conflict")
+            self.assertEqual(finding["status"], "unresolved")
+            self.assertIn("same publication role", finding["rationale"])
+            findings.append(finding)
+        self.assertEqual(findings[0]["evidence_sha256"], findings[1]["evidence_sha256"])
+        consistent = self.field(build_audit(discovery([
+            row(provider_metadata=first), row(year=2022, provider_metadata=first)])), "year")
+        self.assertEqual(consistent["classification"], "documented_variant")
+
     def test_explicit_subtitle_is_not_a_heuristic_subtitle_resolution(self):
         short = row(title="Magic and Mysticism")
         long = row(title="Magic and Mysticism: An Introduction")
@@ -359,6 +406,37 @@ class MetadataConflictTest(unittest.TestCase):
         self.assertFalse(any(f["field"] == "author" for f in report["findings"]))
         self.assertTrue(any("author" in item["partial_fields"] for item in report["incomplete_observations"]))
         self.assertTrue(any(card in v["value"] for o in report["observations"] for v in o["fields"]["author"]))
+
+    def test_empty_display_slots_and_malformed_structured_contributors_are_preserved(self):
+        for partial in (row(author="Alice Smith;;Bob Jones"),
+                        row(provider_metadata={"author": [{"given": "Alice", "family": "Smith"}, None,
+                                                            {"given": "Bob", "family": "Jones"}]})):
+            with self.subTest(partial=partial):
+                report = build_audit(discovery([partial]))
+                fields = [v for obs in report["observations"] for v in obs["fields"]["author"]]
+                self.assertTrue(any(v["value"] == ["Alice Smith", "", "Bob Jones"] and v["state"] == "partial"
+                                    for v in fields))
+                self.assertFalse(any(f["field"] == "author" for f in report["findings"]))
+        blank = build_audit(discovery([row(author=";")]))
+        fields = [v for obs in blank["observations"] for v in obs["fields"]["author"]]
+        self.assertEqual(fields[0]["state"], "unknown")
+
+    def test_identical_names_with_author_editor_roles_still_require_review(self):
+        report = build_audit(discovery([row(), row(contributor_role="editor")]))
+        finding = self.field(report, "author")
+        self.assertEqual(finding["classification"], "possible_variant")
+        self.assertEqual(finding["status"], "unresolved")
+        self.assertEqual({v["qualifier"] for v in finding["observed_values"]}, {"author", "editor"})
+        self.assertIsNone(finding["selected_value"])
+
+    def test_one_deposit_retains_both_authors_and_editors(self):
+        report = build_audit(discovery([row(provider_metadata={
+            "author": [{"given": "Alice", "family": "Smith"}],
+            "editor": [{"given": "Beatrice", "family": "Jones"}]})]))
+        finding = self.field(report, "author")
+        self.assertEqual(finding["classification"], "possible_variant")
+        self.assertTrue(any(v["qualifier"] == "editor" and v["value"] == ["Beatrice Jones"]
+                            for v in finding["observed_values"]))
 
     def test_multilingual_title_and_deposited_subtitle_are_jointly_preserved(self):
         first, second = "Opções Terapêuticas para Melioidose", "Therapeutic Options for Melioidosis"
@@ -482,6 +560,31 @@ class MetadataConflictTest(unittest.TestCase):
         self.assertEqual(corrupted["input_errors"][0]["reason"], "crossref_message_digest_mismatch")
         self.assertFalse(corrupted["observations"])
 
+    def test_crossref_request_key_cannot_be_overwritten_by_a_matching_wrapper_and_response(self):
+        msg = {"DOI": "10.1234/returned", "title": ["A Study of Crystals"]}
+        snapshot = {"doi": msg["DOI"], "message": msg, "message_sha256": message_digest(msg)}
+        report = build_audit(metadata=[source("metadata.json", {"snapshots": {"10.1234/requested": snapshot}})])
+        finding = self.field(report, "doi")
+        self.assertEqual(finding["severity"], "critical")
+        self.assertEqual({v["normalized"] for v in finding["observed_values"]},
+                         {"10.1234/requested", "10.1234/returned"})
+        self.assertFalse(report["input_errors"])
+
+    def test_missing_crossref_identity_is_an_input_error_without_inventing_a_conflict(self):
+        for missing in ("wrapper", "message", "lookup"):
+            with self.subTest(missing=missing):
+                msg = {"DOI": "10.1234/one", "title": ["A Study of Crystals"]}
+                snapshot = {"doi": "10.1234/one", "message": msg}
+                if missing == "wrapper": snapshot.pop("doi")
+                if missing == "message": msg.pop("DOI")
+                snapshot["message_sha256"] = message_digest(msg)
+                key = "not-a-doi" if missing == "lookup" else "10.1234/one"
+                report = build_audit(metadata=[source("metadata.json", {"snapshots": {key: snapshot}})])
+                self.assertEqual(report["summary"]["input_errors"], 1)
+                self.assertEqual(report["input_errors"][0]["reason"], "crossref_identifier_binding_incomplete")
+                self.assertFalse(any(f["field"] == "doi" for f in report["findings"]))
+                self.assertFalse(report["observations"][0]["provenance"][0]["identifier_binding_complete"])
+
     def test_hash_bound_resolution_reopens_when_author_or_evidence_changes(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -522,6 +625,52 @@ class MetadataConflictTest(unittest.TestCase):
         _, audit = apply_resolutions([], {"schema": RESOLUTION_SCHEMA, "decisions": [decision]})
         self.assertEqual(audit[0]["status"], "not_observed_in_this_input")
 
+    def test_explicit_withdrawal_preserves_the_original_decision_and_reopens_the_finding(self):
+        report = build_audit(discovery([row(), row(year=2022)]))
+        finding = self.field(report, "year")
+        decision = {"conflict_id": finding["conflict_id"], "resolution_id": "historical-date-decision",
+                    "evidence_sha256": finding["evidence_sha256"], "reviewer": "fixture", "reviewed_at": "2026-12-03",
+                    "rationale": "An earlier incomplete date explanation", "required_bindings": []}
+        withdrawal = {"withdrawal_id": "withdraw-date-role-explanation", "conflict_id": finding["conflict_id"],
+                      "resolution_id": decision["resolution_id"], "decision_sha256": digest(decision),
+                      "field_evidence_sha256": decision["evidence_sha256"], "subject": finding["subject"], "field": "year",
+                      "reviewer": "fixture reviewer", "reviewed_at": "2026-12-04",
+                      "rationale": "The reviewed date set did not explain conflicting assertions for the same date role."}
+        original = copy.deepcopy(decision)
+        ledger = {"schema": RESOLUTION_SCHEMA, "decisions": [decision], "withdrawals": [withdrawal]}
+        result = build_audit(discovery([row(), row(year=2022)]), resolutions=ledger)
+        reopened = self.field(result, "year")
+        self.assertEqual(reopened["status"], "unresolved")
+        self.assertIsNone(reopened["selected_value"])
+        self.assertEqual(reopened["resolution"]["status"], "withdrawn")
+        self.assertEqual(reopened["resolution"]["withdrawal"], withdrawal)
+        self.assertEqual(result["resolution_audit"][0]["withdrawal"], withdrawal)
+        self.assertEqual(result["resolution_withdrawals"], [withdrawal])
+        self.assertEqual(result["summary"]["withdrawn_resolutions"], 1)
+        self.assertEqual(result["summary"]["stale_resolutions"], 0)
+        self.assertEqual(result["summary"]["unresolved_contradictions"], 1)
+        self.assertEqual(decision, original)
+        _, absent = apply_resolutions([], ledger)
+        self.assertEqual(absent[0]["status"], "not_observed_in_this_input")
+        self.assertEqual(absent[0]["withdrawal"], withdrawal)
+        # Revoking one precise decision is not permission to hide any other
+        # failed decision, malformed target or altered historical assertion.
+        for change in ("missing", "duplicate", "decision_hash", "evidence_hash", "resolution_id", "field", "reviewer"):
+            with self.subTest(change=change):
+                altered = copy.deepcopy(ledger)
+                w = altered["withdrawals"][0]
+                if change == "missing": altered["decisions"] = []
+                if change == "duplicate": altered["withdrawals"].append(copy.deepcopy(w))
+                if change == "decision_hash": w["decision_sha256"] = "0" * 64
+                if change == "evidence_hash": w["field_evidence_sha256"] = "0" * 64
+                if change == "resolution_id": w["resolution_id"] = "unrelated-decision"
+                if change == "field": w["field"] = "author"
+                if change == "reviewer": w["reviewer"] = ""
+                with self.assertRaises(ValueError):
+                    apply_resolutions(copy.deepcopy(report["findings"]), altered)
+        stale, _ = apply_resolutions(copy.deepcopy(report["findings"]), {**ledger, "withdrawals": []})
+        self.assertEqual(self.field({"findings": stale}, "year")["status"], "resolution_stale")
+
     def test_actual_primary_proofs_and_nirenberg_correction_are_verifiable_examples(self):
         path = ROOT / "data/metadata_conflict_resolutions_2026-12-03.json"
         self.assertTrue(path.exists(), "Reviewed resolution examples must be checked in")
@@ -536,6 +685,42 @@ class MetadataConflictTest(unittest.TestCase):
         self.assertEqual({f["field"] for f in resolved}, {"author", "year"})
         self.assertTrue(all(f["resolution"]["validation"]["raw_source_revalidated"] is False for f in resolved))
         self.assertFalse(report["summary"]["stale_resolutions"])
+
+    def test_december_four_byline_review_and_withdrawal_replay_against_exact_discovery(self):
+        discovery_path = ROOT / "data/bibliography_discovery_v2_15759427326_2026-12-03.json.gz"
+        discovery_input = load_source(discovery_path)
+        self.assertEqual(discovery_input.sha256, "937d35b80874a2f4c2d21c98203159545bda92af07a307cf435b9e7a8a21d62c")
+        ledgers = [load_source(ROOT / name).data for name in (
+            "data/metadata_conflict_resolutions_2026-12-03.json",
+            "data/metadata_conflict_followup_resolutions_2026-12-03.json",
+            "data/metadata_conflict_additional_resolutions_2026-12-04.json")]
+        combined = {"schema": RESOLUTION_SCHEMA, "decisions": [d for l in ledgers for d in l["decisions"]],
+                    "withdrawals": [w for l in ledgers for w in l.get("withdrawals", [])]}
+        defaults = default_sources()
+        report = build_audit(discovery=discovery_input, references=load_source(ROOT / "data/references.json"),
+            metadata=[load_source(p) for p in defaults["metadata"]],
+            primary=[load_source(p) for p in defaults["primary"]],
+            corrections=[load_source(p) for p in defaults["corrections"]], resolutions=combined,
+            review_evidence=[load_source(ROOT / name) for name in (
+                "data/metadata_conflict_followup_evidence_2026-12-03.json",
+                "data/metadata_conflict_additional_evidence_2026-12-04.json")],
+            evidence_mode="pinned_metadata_extraction")
+        self.assertFalse(report["input_errors"])
+        self.assertEqual(len(report["resolution_audit"]), 29)
+        self.assertEqual(report["summary"]["stale_resolutions"], 0)
+        self.assertEqual(report["summary"]["withdrawn_resolutions"], 1)
+        author = next(f for f in report["findings"] if f["subject"] == "doi:10.3390/brainsci13121612"
+                      and f["field"] == "author")
+        self.assertEqual(author["status"], "resolved")
+        self.assertFalse(author["resolution"]["validation"]["raw_source_revalidated"])
+        print_date = next(f for f in report["findings"] if f["subject"] == "doi:10.1007/978-3-8348-2178-2"
+                          and f["field"] == "year")
+        self.assertEqual(print_date["classification"], "conflict")
+        self.assertEqual(print_date["status"], "unresolved")
+        self.assertEqual(print_date["resolution"]["status"], "withdrawn")
+        self.assertIsNone(print_date["selected_value"])
+        self.assertEqual(report["summary"]["canonical_records_changed"], 0)
+        self.assertEqual(report["summary"]["claims_promoted"], 0)
 
     def test_cli_missing_resolution_registry_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,307 @@
+{
+  "schema": "keum.research.graph-evidence.v1",
+  "reviewed_on": "2026-12-04",
+  "reviewer": "ChatGPT AI-assisted partial primary-source reading and explicit mathematical derivation",
+  "scope": "Four conditional theorems and one all-time counterexample for an explicitly assumed model; exact finite rational certificates do not establish physical truth",
+  "readings": [
+    {
+      "id": "READ-GRAPH-CHUNG-CH1",
+      "source_url": "https://fanchung.ucsd.edu/cbms.pdf",
+      "publisher_url": "https://doi.org/10.1090/cbms/092",
+      "reference_id": "MATH-CHUNG",
+      "publication_type": "book-excerpt",
+      "title": "Lectures on Spectral Graph Theory: Chapter 1",
+      "author": "Fan R. K. Chung",
+      "edition": "Undated author-hosted chapter excerpt, 25 PDF pages; not asserted byte-identical to the AMS 1997 edition",
+      "locator": "Section 1.2, printed pp. 2–5; Lemma 1.7 and proof, pp. 6–7; weighted definitions and equation (1.13), pp. 11–13",
+      "read_scope": "Selected definitions, quadratic-form identity, connectivity argument and weighted operator; not the whole chapter or book",
+      "content_read": true,
+      "whole_work_read": false,
+      "reading_extent": "section",
+      "reading_mode": "PDF text extraction plus rendered checks of key definitions and equations",
+      "pdf_page_count": 25,
+      "visually_inspected_pdf_pages": [
+        5,
+        6,
+        10,
+        15
+      ],
+      "observations": [
+        "The normalized operator and combinatorial D-W operator are different matrices.",
+        "The nonnegative quadratic form determines the kernel through connected components."
+      ],
+      "limitations": [
+        "The [0,2] eigenvalue bound in the source is for the normalized operator.",
+        "No physical coefficient or KEUM image attribution is established."
+      ],
+      "accessed_on": "2026-12-04",
+      "raw_source_sha256": "673d2b4ef67fb3e50537b94d682523e0e0afabd5b5eab6a53cca55b5a8567f5b",
+      "raw_source_bytes": 194674,
+      "raw_source_committed": false
+    },
+    {
+      "id": "READ-GRAPH-KALMAN-1963",
+      "source_url": "https://people.duke.edu/~hpgavin/SystemID/References/Kalman-JSIAM-1963.pdf",
+      "publisher_url": "https://doi.org/10.1137/0301010",
+      "doi": "10.1137/0301010",
+      "publication_type": "journal-article",
+      "title": "Mathematical Description of Linear Dynamical Systems",
+      "author": "R. E. Kalman",
+      "edition": "Journal of the Society for Industrial and Applied Mathematics, Series A: Control 1(2), 1963, pp. 152–192; publisher scan mirrored by Duke University",
+      "locator": "State/output equations (2.1–2.2), printed p.155; Definition 5, p.162; Section 6, especially Lemma 4 and (6.6), p.170",
+      "read_scope": "Selected state/output definitions and rank criterion, not the full 41-page article; the discrete finite-horizon theorem is derived independently in the KEUM note",
+      "content_read": true,
+      "whole_work_read": false,
+      "reading_extent": "section",
+      "reading_mode": "Extracted PDF text and rendered inspection of the definition and rank formula",
+      "pdf_page_count": 41,
+      "visually_inspected_pdf_pages": [
+        11,
+        19
+      ],
+      "observations": [
+        "A part of a state may be invisible to an output.",
+        "Observability depends on both state evolution and the output operator."
+      ],
+      "limitations": [
+        "The original article treats continuous-time systems; finite-step claims below are explicit independent derivations.",
+        "Known exact dynamics and noiseless observations are assumptions, not facts about KEUM images."
+      ],
+      "accessed_on": "2026-12-04",
+      "raw_source_sha256": "692325da4015c418120826b8bb4f8b9496c3e35e06bc7d93021959c9f944d1b6",
+      "raw_source_bytes": 3519300,
+      "raw_source_committed": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "MATH-GRAPH-DIFFUSION",
+      "kind": "mathematical_theorem",
+      "status": "proved_under_assumptions",
+      "statement": "For finite symmetric nonnegative graph weights, q_dot=-(D-W)q conserves component masses, preserves nonnegative states, dissipates squared distance to component means and converges to them; rank(D-W)=n-c.",
+      "assumptions": [
+        "Finite nonempty vertex set; constant symmetric weights w_ij>=0 with zero diagonal.",
+        "The state obeys precisely q_dot=-Lq, without external sources, unequal cell-volume factors or nonlinear terms.",
+        "Connected components are defined by strictly positive weights."
+      ],
+      "proof_steps": [
+        "Row sums of L vanish, and symmetry gives zero column sums separately on each component; this proves component mass conservation.",
+        "Expansion gives x^T L x=sum_(i<j) w_ij(x_i-x_j)^2. The kernel consists exactly of vectors constant on each positive-edge component and has dimension c.",
+        "The component-mean vector q_star lies in this kernel. Differentiating E=||q-q_star||^2/2 yields E_dot=-sum w_ij(q_i-q_j)^2<=0.",
+        "The spectral theorem diagonalizes symmetric L with nonnegative eigenvalues. Positive modes decay as exp(-lambda*t), while zero modes equal the component means; hence the stated limit.",
+        "For d_max>0, M=I-L/d_max is nonnegative. The series exp(-Lt)=exp(-d_max*t) sum_k ((d_max*t)^k/k!) M^k is nonnegative for t>=0. For d_max=0 the dynamics is the identity."
+      ],
+      "limitations": [
+        "Graph weights are assumed diffusion coefficients, not measured physical quantities.",
+        "A geometric embedding or symbolic label does not establish this differential equation.",
+        "Directed, negative, time-dependent or externally forced variants require separate proofs."
+      ],
+      "concept_ids": [
+        21,
+        106,
+        107
+      ],
+      "source_reading_ids": [
+        "READ-GRAPH-CHUNG-CH1"
+      ],
+      "depends_on": [],
+      "source_role": "Methodological foundations and terminology; complete conditional derivation appears in the linked research note",
+      "novelty": "Standard mathematical result or constructed counterexample; no new universal theorem or physical discovery claimed"
+    },
+    {
+      "id": "MATH-EULER-POSITIVITY",
+      "kind": "mathematical_theorem",
+      "status": "proved_under_assumptions",
+      "statement": "For the assumed undirected diffusion model with d_max>0 and h>=0, I-hL preserves every nonnegative state iff h<=1/d_max. The strict condition 0<h<1/d_max guarantees convergence to component means.",
+      "assumptions": [
+        "All assumptions of MATH-GRAPH-DIFFUSION.",
+        "A fixed explicit Euler step h>=0 is used.",
+        "The zero-edge case is treated separately and permits every nonnegative step."
+      ],
+      "proof_steps": [
+        "Off-diagonal entries of I-hL are h*w_ij>=0, while diagonal entries are 1-h*d_i. Thus entrywise nonnegativity is equivalent to h<=1/d_max.",
+        "If a diagonal entry is negative, the corresponding standard basis vector is a nonnegative input with a negative output component, proving necessity.",
+        "Column sums remain one, giving mass conservation independently of positivity.",
+        "Using (x_i-x_j)^2<=2(x_i^2+x_j^2) bounds the eigenvalues of L above by 2*d_max. At 0<h<1/d_max all positive modes have multiplier strictly between -1 and 1; zero modes persist.",
+        "At h=1/d_max a two-node unit edge gives a swap matrix and period-two states, so the boundary is not a universal convergence guarantee."
+      ],
+      "limitations": [
+        "Norm stability alone does not ensure nonnegative mass: the four-node star at h=2/5 is a counterexample.",
+        "These are coefficients in a mathematical model; no physical timestep has been calibrated."
+      ],
+      "concept_ids": [
+        21,
+        106,
+        107
+      ],
+      "source_reading_ids": [
+        "READ-GRAPH-CHUNG-CH1"
+      ],
+      "depends_on": [
+        "MATH-GRAPH-DIFFUSION"
+      ],
+      "source_role": "Methodological foundations and terminology; complete conditional derivation appears in the linked research note",
+      "novelty": "Standard mathematical result or constructed counterexample; no new universal theorem or physical discovery claimed"
+    },
+    {
+      "id": "MATH-PROJECTION-15D-NONINJECTIVE",
+      "kind": "mathematical_theorem",
+      "status": "proved_under_assumptions",
+      "statement": "A linear map P:R^15->R^3 has a kernel of dimension at least twelve and cannot uniquely recover arbitrary fifteen-dimensional states from one output.",
+      "assumptions": [
+        "The domain is the full real vector space R^15, not fifteen class labels or a constrained finite set.",
+        "P is a fixed known real 3-by-15 linear matrix."
+      ],
+      "proof_steps": [
+        "Row reduction leaves at most three pivot variables, so Pv=0 has at least twelve free coordinates.",
+        "Assigning each free coordinate in turn to one and the other free coordinates to zero produces independent kernel vectors.",
+        "For any nonzero v in the kernel, P(x+t*v)=Px for every real t, yielding infinitely many indistinguishable states."
+      ],
+      "limitations": [
+        "This statement does not forbid representing fifteen labels in three-dimensional graphics.",
+        "It does not cover arbitrary nonlinear encodings or recovery from a restricted domain.",
+        "The current viewer scales shells and does not implement a measured fifteen-dimensional state."
+      ],
+      "concept_ids": [
+        3,
+        259,
+        260
+      ],
+      "source_reading_ids": [
+        "READ-GRAPH-KALMAN-1963"
+      ],
+      "depends_on": [],
+      "source_role": "Methodological foundations and terminology; complete conditional derivation appears in the linked research note",
+      "novelty": "Standard mathematical result or constructed counterexample; no new universal theorem or physical discovery claimed"
+    },
+    {
+      "id": "MATH-OBSERVATION-RANK",
+      "kind": "mathematical_theorem",
+      "status": "proved_under_assumptions",
+      "statement": "For known x_(k+1)=A*x_k and y_k=C*x_k, m exact observations uniquely determine every x_0 iff O_m=[C;CA;...;CA^(m-1)] has full column rank.",
+      "assumptions": [
+        "Finite real n-dimensional state with fixed known A and C.",
+        "m>=1 samples begin at k=0 and obey the model without noise or unknown inputs.",
+        "Uniqueness is required on the whole state space."
+      ],
+      "proof_steps": [
+        "Induction gives x_k=A^k*x_0. Stacking the observations gives Y=O_m*x_0.",
+        "Two states produce identical observations exactly when their difference belongs to ker O_m.",
+        "Uniqueness on the whole state space therefore holds iff ker O_m={0}, equivalently rank(O_m)=n.",
+        "If the rank is n, O_m^T O_m is positive definite because its quadratic form is ||O_m*v||^2. The inverse formula yields x_0=(O_m^T O_m)^(-1) O_m^T Y.",
+        "For m static three-coordinate views of R^15, rank<=3m gives the necessary bound m>=5. Five repeated views can still have rank3, whereas complementary coordinate blocks give rank15."
+      ],
+      "limitations": [
+        "Exact rank does not bound noise amplification or numerical condition numbers.",
+        "The actual physical A and C must be independently identified.",
+        "The source provides continuous-time foundations; this discrete proof is supplied in full here."
+      ],
+      "concept_ids": [
+        3,
+        21,
+        259,
+        260
+      ],
+      "source_reading_ids": [
+        "READ-GRAPH-KALMAN-1963"
+      ],
+      "depends_on": [
+        "MATH-PROJECTION-15D-NONINJECTIVE"
+      ],
+      "source_role": "Methodological foundations and terminology; complete conditional derivation appears in the linked research note",
+      "novelty": "Standard mathematical result or constructed counterexample; no new universal theorem or physical discovery claimed"
+    },
+    {
+      "id": "MATH-GRAPH-HIDDEN-MODE",
+      "kind": "mathematical_counterexample",
+      "status": "proved_under_assumptions",
+      "statement": "A central sensor on a three-node unit-weight diffusion path cannot distinguish the nonnegative states (2,1,0) and (0,1,2), however many exact Euler observations are collected at step1/4; an endpoint sensor distinguishes all states in three observations.",
+      "assumptions": [
+        "L=[[1,-1,0],[-1,2,-1],[0,-1,1]], A=I-L/4.",
+        "The central output is C=[0,1,0]; the alternative endpoint output is C_end=[1,0,0].",
+        "Known exact dynamics and noiseless observations are assumed."
+      ],
+      "proof_steps": [
+        "For v=(1,0,-1), direct multiplication gives Lv=v, Av=(3/4)v and Cv=0.",
+        "Induction gives C*A^k*v=(3/4)^k*Cv=0 for all integers k>=0.",
+        "The two nonnegative initial states differ by 2v and hence have identical central-sensor time series.",
+        "For the endpoint sensor, O_3=[[1,0,0],[3/4,1/4,0],[5/8,5/16,1/16]] has determinant1/64, so it has full rank3."
+      ],
+      "limitations": [
+        "This is a constructed mathematical counterexample, not an experiment on a biological or metaphysical field.",
+        "A finite test of several times is supplementary to the all-k induction, not its replacement."
+      ],
+      "concept_ids": [
+        21,
+        106,
+        107
+      ],
+      "source_reading_ids": [
+        "READ-GRAPH-CHUNG-CH1",
+        "READ-GRAPH-KALMAN-1963"
+      ],
+      "depends_on": [
+        "MATH-GRAPH-DIFFUSION",
+        "MATH-OBSERVATION-RANK"
+      ],
+      "source_role": "Methodological foundations and terminology; complete conditional derivation appears in the linked research note",
+      "novelty": "Standard mathematical result or constructed counterexample; no new universal theorem or physical discovery claimed"
+    }
+  ],
+  "computational_verification": {
+    "command": "python -m concept_engine.research_graph_dynamics --output build/research/graph-checks.json",
+    "test_command": "python -m unittest concept_engine.test_research_graph_dynamics -v",
+    "graph_reproduction_commands": [
+      "python vector_engine/graph_engine.py --preset kathara --complexity 2 --output build/research/kathara",
+      "python -m concept_engine.research_graph_dynamics --graph build/research/kathara/kathara.json --interpret-undirected --output build/research/kathara-certificate.json"
+    ],
+    "proof_is_not_replaced_by_tests": true,
+    "tests_executed": 17,
+    "tests_passed": 17,
+    "bounded_example_checks": {
+      "path_factorization": true,
+      "path_rank": true,
+      "endpoint_observable": true,
+      "center_hidden_mode": true,
+      "single_15d_projection_nullity_12": true,
+      "five_complementary_views_rank_15": true,
+      "five_repeated_views_rank_3": true
+    },
+    "all_finite_checks_pass": true,
+    "kathara_summary": {
+      "nodes": 12,
+      "listed_edges": 32,
+      "components": 1,
+      "laplacian_rank": 11,
+      "maximum_weighted_degree": "7",
+      "positivity_step_upper_bound": "1/7",
+      "selected_step": "1/14"
+    },
+    "finite_checks_are_universal_proof": false,
+    "semantic_proof_verified": false,
+    "certificate_scope": "Complete rational row-operation replay and coefficient identity for the supplied finite matrices; no claim of a universal proof-assistant verification"
+  },
+  "artifacts": {
+    "concept_engine/research_graph_dynamics.py": {
+      "sha256": "a8ca0b55aecd17180d9516267d6d70f126f21f7836cd9f299f5004fb4f470f6d"
+    },
+    "concept_engine/test_research_graph_dynamics.py": {
+      "sha256": "4cf72523777ce29798bcb68b9080c57e1ebe088a228b20132eb539589223b72c"
+    },
+    "mkdocs/research-graph-dynamics.md": {
+      "sha256": "c63217a2ad6c6b439228ac3a1b314cdd17b4998db5a35a2428e39cebbdef36cd"
+    },
+    "data/research_graph_certificate_2026-12-04.json": {
+      "sha256": "cad3703378acfbb754acdfc931ed229b57ecd75b8344452cbc1642696886c206"
+    },
+    "vector_engine/graph_engine.py": {
+      "sha256": "77378afe964bc2689c646d4c930e32b33378c62781ec8bcc46507012760daa2e"
+    }
+  },
+  "canonical_mutations": {
+    "catalog": false,
+    "references": false,
+    "normalized_claims": false,
+    "scientific_flags": false
+  }
+}

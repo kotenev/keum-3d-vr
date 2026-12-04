@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - bibliography/expanded-research-v2
   schedule:
     - cron: '20 5 * * 1'
@@ -43,8 +44,10 @@ jobs:
           python3 -m concept_engine.metadata_conflicts
           --discovery build/bibliography/discovery.json
           --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
+          --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts.json
       - name: Export bibliography
@@ -56,6 +59,7 @@ jobs:
         run: >-
           python3 concept_engine/audit_online_bibliography.py --fail-on-error
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
       - name: Upload editorial candidate queue
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -47,6 +47,9 @@ jobs:
           python3 concept_engine/research_registry.py > build/research/registry-audit.json
           python3 -m concept_engine.research_math > build/research/mathematical-checks.json
           python3 -m concept_engine.research_genetic_code --output build/research/genetic-code-checks.json
+          python3 -m concept_engine.research_graph_dynamics --output build/research/graph-checks.json
+          python3 -m knowledge_service.research > build/research/statement-index.json
+          python3 -m knowledge_service.claims --output build/research/claim-opposition-audit.json
       - name: Prepare review packet with no fabricated decisions
         run: |
           python3 -m concept_engine.editorial_review prepare --output-dir build/editorial-review
@@ -80,10 +83,12 @@ jobs:
       - name: Replay metadata conflict resolutions offline
         run: >-
           python3 -m concept_engine.metadata_conflicts
-          --discovery data/bibliography_discovery_v2_15754870139_2026-12-03.json.gz
+          --discovery data/bibliography_discovery_v2_15759427326_2026-12-03.json.gz
           --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
+          --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts-offline.json
       - name: Produce offline source reconciliation queue

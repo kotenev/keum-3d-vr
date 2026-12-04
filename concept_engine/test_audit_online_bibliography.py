@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from concept_engine.audit_online_bibliography import audit, audit_metadata_conflicts, TOPICS
+from concept_engine.metadata_conflicts import digest
 
 
 class OnlineAuditTests(unittest.TestCase):
@@ -202,6 +203,95 @@ class OnlineAuditTests(unittest.TestCase):
                       check(["BASE", "EXTRA"], [{**binding, "sha256": "f" * 64}]))
         self.assertIn("metadata_conflict_resolution_registry_invalid",
                       check(["BASE", "BASE"], [binding]))
+
+    def withdrawal_fixture(self):
+        value = self.conflict_report()
+        subject, field = "doi:10.1234/one", "year"
+        cid = "metadata-conflict-" + digest({"subject": subject, "field": field})
+        decision = {"resolution_id": "R-1", "conflict_id": cid, "evidence_sha256": "1" * 64}
+        withdrawal = {"withdrawal_id": "WITHDRAW-1", "conflict_id": cid,
+                      "resolution_id": "R-1", "decision_sha256": digest(decision),
+                      "field_evidence_sha256": decision["evidence_sha256"],
+                      "subject": subject, "field": field, "reviewer": "Test reviewer",
+                      "reviewed_at": "2026-12-04T08:00:00Z",
+                      "rationale": "Previous date-role decision did not explain conflicting print dates"}
+        registry = {"schema": "keum.bibliography.metadata-conflict-resolutions.v1",
+                    "decisions": [decision], "withdrawals": [withdrawal]}
+        value["findings"][0].update(conflict_id=cid, subject=subject, field=field,
+                                    resolution={"resolution_id": "R-1", "status": "withdrawn",
+                                                "withdrawal": copy.deepcopy(withdrawal)})
+        value["resolution_audit"] = [{"conflict_id": cid, "status": "withdrawn",
+                                      "withdrawal": copy.deepcopy(withdrawal)}]
+        value["resolution_withdrawals"] = [copy.deepcopy(withdrawal)]
+        value["summary"]["withdrawn_resolutions"] = 1
+        return value, registry
+
+    def check_withdrawal(self, report, registry):
+        return audit_metadata_conflicts(
+            report, references_sha256="a" * 64, discovery_sha256="b" * 64,
+            resolution_registry_sha256="d" * 64,
+            expected_resolution_ids=[row["conflict_id"] for row in registry["decisions"]],
+            record_count=1, resolution_document=registry)
+
+    def test_explicit_withdrawal_keeps_the_finding_unresolved(self):
+        report, registry = self.withdrawal_fixture()
+        counts, problems = self.check_withdrawal(report, registry)
+        self.assertEqual(problems, [])
+        self.assertEqual(counts["unresolved_contradictions"], 1)
+        self.assertEqual(counts["withdrawn_resolutions"], 1)
+        self.assertEqual(counts["stale_resolutions"], 0)
+
+    def test_report_cannot_invent_a_withdrawal_to_hide_staleness(self):
+        report, registry = self.withdrawal_fixture()
+        registry["withdrawals"] = []
+        _, problems = self.check_withdrawal(report, registry)
+        self.assertIn("metadata_conflict_unregistered_withdrawal", problems)
+        self.assertIn("metadata_conflict_withdrawal_registry_binding_mismatch", problems)
+
+    def test_withdrawal_requires_exact_historical_decision_and_field(self):
+        for field in ("decision_sha256", "field_evidence_sha256", "resolution_id", "subject"):
+            report, registry = self.withdrawal_fixture()
+            registry["withdrawals"][0][field] = "altered"
+            with self.subTest(field=field):
+                _, problems = self.check_withdrawal(report, registry)
+                self.assertIn("metadata_conflict_withdrawal_registry_invalid", problems)
+
+    def test_registered_withdrawal_cannot_leave_finding_resolved(self):
+        report, registry = self.withdrawal_fixture()
+        report["findings"][0]["status"] = "resolved"
+        report["resolution_audit"][0]["status"] = "resolved"
+        _, problems = self.check_withdrawal(report, registry)
+        self.assertIn("metadata_conflict_withdrawal_audit_mismatch", problems)
+        self.assertIn("metadata_conflict_withdrawal_finding_mismatch", problems)
+
+    def test_withdrawal_must_appear_in_both_audit_and_finding(self):
+        for container in ("resolution_audit", "findings"):
+            report, registry = self.withdrawal_fixture()
+            target = report[container][0]
+            if container == "findings":
+                target = target["resolution"]
+            target.pop("withdrawal")
+            with self.subTest(container=container):
+                _, problems = self.check_withdrawal(report, registry)
+                self.assertTrue(any("withdrawal" in p for p in problems))
+
+    def test_withdrawal_cannot_keep_a_selected_metadata_value(self):
+        report, registry = self.withdrawal_fixture()
+        report["findings"][0]["selected_value"] = 2013
+        self.assertIn("metadata_conflict_withdrawal_finding_mismatch",
+                      self.check_withdrawal(report, registry)[1])
+
+    def test_unobserved_withdrawal_does_not_inflate_resolved_or_withdrawn_findings(self):
+        report, registry = self.withdrawal_fixture()
+        report["findings"] = []
+        report["resolution_audit"][0]["status"] = "not_observed_in_this_input"
+        report["summary"].update(findings=0, statuses={}, unresolved_findings=0,
+                                  unresolved_contradictions=0, withdrawn_resolutions=0)
+        counts, problems = self.check_withdrawal(report, registry)
+        self.assertEqual(problems, [])
+        self.assertEqual(counts["withdrawn_resolutions"], 0)
+        report["resolution_audit"][0].pop("withdrawal")
+        self.assertIn("metadata_conflict_withdrawal_audit_mismatch", self.check_withdrawal(report, registry)[1])
 
 
 if __name__ == "__main__":

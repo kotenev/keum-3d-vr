@@ -159,8 +159,16 @@ def _assertion_matches_literal(entry, claim):
     if kind == "retrieved_metadata":
         if not isinstance(loc.get("reported_values"), list) or not loc["reported_values"]:
             raise ValueError("primary_metadata_locator_values_invalid")
-        supported = any(_normal_value(field, claim) == _normal_value(field, {"value": item})
-                        for item in loc.get("reported_values", []))
+        label = loc.get("field_label")
+        if field == "author":
+            typed = role in {"author", "editor"} and label == role
+        elif field == "year":
+            typed = role in {"published", "issued", "published-print", "published-online",
+                             "copyright_year", "original_edition_year"} and label == role
+        else:
+            typed = label in {field, role}
+        supported = typed and any(_normal_value(field, claim) == _normal_value(field, {"value": item})
+                                  for item in loc.get("reported_values", []))
     elif kind == "publisher_url_path":
         allowed = {"/books/mono/": {"book", "monograph", "reference book", "textbook"},
                    "/chapters/edit/": {"chapter", "book chapter", "book part"}}
@@ -341,8 +349,11 @@ def verify_review_evidence(entry, root=ROOT, mode="raw_source"):
 def _names(people):
     if not isinstance(people, list):
         return []
+    # Keep every position. Dropping a malformed contributor would turn an
+    # incomplete byline into a seemingly complete, shorter author assertion.
+    # The unparsed original objects remain in the `contributors` provenance.
     return [str(p.get("name") or " ".join(str(p.get(k) or "") for k in ("given", "family")).strip())
-            for p in people if isinstance(p, dict)]
+            if isinstance(p, dict) else "" for p in people]
 
 
 def _year(value):
@@ -360,7 +371,7 @@ def assertions(row, provider_metadata=None):
         state = "known" if known(value) else "unknown"
         if field == "author" and known(value) and re.search(r"\bet\s+al\b", str(value), re.I):
             state = "partial"
-        if field == "author" and isinstance(value, list) and any(not known(name) for name in value):
+        if field == "author" and known(value) and isinstance(value, list) and any(not known(name) for name in value):
             state = "partial"
             extra["representation"] = "contains_unknown_contributor_slots"
         if field == "author" and re.search(r"(?:BEGIN\s*:\s*vCard|<[^>]*vcard\b)", str(value), re.I):
@@ -379,7 +390,7 @@ def assertions(row, provider_metadata=None):
         if item not in values[field]:
             values[field].append(item)
 
-    for key in ("doi", "DOI"):
+    for key in ("doi", "DOI", "requested_doi"):
         if key in row:
             add("doi", row[key], key)
     url = row.get("url") or row.get("URL")
@@ -393,7 +404,7 @@ def assertions(row, provider_metadata=None):
         # Preserve the display string and its explicit role marker. Do not
         # silently turn an editor into an author or rewrite canonical names.
         contributor_role = "editor_marked_display"
-    add("author", [p.strip() for p in author.split(";") if p.strip()] if isinstance(author, str) else author,
+    add("author", [p.strip() for p in author.split(";")] if isinstance(author, str) else author,
         contributor_role)
     add("year", row.get("year"), "display_year")
     # Evidential roles such as historical-secondary are not publication types.
@@ -415,7 +426,7 @@ def assertions(row, provider_metadata=None):
                 add("title", title + ": " + subtitle, "deposited_title_with_subtitle", main_title=title)
         if isinstance(msg.get("author"), list):
             add("author", _names(msg["author"]), "author", contributors=msg["author"])
-        elif isinstance(msg.get("editor"), list):
+        if isinstance(msg.get("editor"), list):
             add("author", _names(msg["editor"]), "editor", contributors=msg["editor"])
         authorships = msg.get("authorships")
         if isinstance(authorships, list) and authorships and all(isinstance(a, dict) and a.get("raw_author_name") for a in authorships):
@@ -507,18 +518,30 @@ def collect_observations(discovery=None, references=None, metadata=(), primary=(
             if not isinstance(msg, dict) or snapshot.get("message_sha256") != message_digest(msg):
                 errors.append({"document": document.label, "record": str(key), "reason": "crossref_message_digest_mismatch"})
                 continue
-            identifier_conflict = doi(key) != doi(msg.get("DOI")) or doi(snapshot.get("doi")) != doi(key)
+            requested, declared, returned = doi(key), doi(snapshot.get("doi")), doi(msg.get("DOI"))
+            identifier_complete = all((requested, declared, returned))
+            if not identifier_complete:
+                # Unknown identity is not a contrary DOI assertion, but it
+                # cannot pass a checked-snapshot integrity gate either.
+                errors.append({"document": document.label, "record": str(key),
+                               "reason": "crossref_identifier_binding_incomplete"})
+            identifier_conflict = requested != returned or declared != requested
             row = {"doi": snapshot.get("doi") or key, "DOI": msg.get("DOI"), "url": msg.get("URL"),
                    "title": (msg.get("title") or [None])[0], "author": "; ".join(_names(msg.get("author") or msg.get("editor") or [])),
                    "type": msg.get("type"), "year": _year(msg.get("issued") or msg.get("published")),
                    "contributor_role": "author" if msg.get("author") else "editor", "provider_id": doi(key)}
+            if requested and requested not in {declared, returned}:
+                # Preserve the lookup key as a separate assertion when both
+                # the wrapper and response silently name a different DOI.
+                row["requested_doi"] = key
             observations.append(observation(row, document, "/snapshots/" + str(key), "crossref_snapshot",
                 provider="crossref", provider_metadata=msg,
                 provenance={"message_sha256": snapshot["message_sha256"],
                             "response_sha256": snapshot.get("response_sha256"),
                             "metadata_source": safe_url(snapshot.get("metadata_source")),
                             "retrieved_at": snapshot.get("retrieved_at"), "message_integrity_checked": True,
-                            "identifier_binding_conflict": identifier_conflict}))
+                            "identifier_binding_conflict": identifier_conflict,
+                            "identifier_binding_complete": bool(identifier_complete)}))
     for document in primary:
         value = document.data
         extraction = {key: value.get(key) for key in ("verified_metadata", "locator", "metadata_excerpts")}
@@ -626,6 +649,11 @@ def classify(field, values):
     distinct = {digest(v["normalized"]): v["normalized"] for v in active}
     if any(v["state"] == "invalid" for v in values):
         return "invalid_value", "error", "Invalid identifier syntax is distinct from an absent identifier."
+    # Roles are part of the assertion even when the displayed names agree.
+    # A person can legitimately hold both roles, so this is a review cue and
+    # never an automatic claim that either source is wrong.
+    if field == "author" and len({v["qualifier"] for v in active}) > 1:
+        return "possible_variant", "warning", "Contributor roles differ; authors and editors cannot be silently interchanged, even when the names agree."
     if len(distinct) < 2:
         return None
     normalized_values = list(distinct.values())
@@ -657,8 +685,6 @@ def classify(field, values):
             return "documented_variant", "info", "The raw title forms differ only in markup/text whitespace after character comparison; neither is selected as canonical."
         return "conflict", "error", "The title assertions disagree beyond normalization and documented subtitle forms."
     if field == "author":
-        if len({v["qualifier"] for v in active}) > 1:
-            return "possible_variant", "warning", "Contributor roles differ; authors and editors cannot be silently interchanged."
         if all(_author_alias(a, b) for a, b in combinations(normalized_values, 2)):
             return "possible_variant", "warning", "Initials, fuller names, diacritics or limited transliteration forms may refer to the same contributors; identity remains unreviewed."
         split_values = [[part for name in names for part in re.split(r"\s+and\s+", name)] for names in normalized_values]
@@ -669,8 +695,13 @@ def classify(field, values):
         return "conflict", "error", "Contributor names, order or number disagree; corporate names are retained as asserted."
     if field == "year":
         by_observation = defaultdict(lambda: defaultdict(set))
+        explicit_roles = defaultdict(set)
         for value in active:
             by_observation[value["observation_id"]][value["qualifier"]].add(value["normalized"])
+            if value["qualifier"] in {"published-print", "published-online", "copyright_year", "original_edition_year"}:
+                explicit_roles[value["qualifier"]].add(value["normalized"])
+        if any(len(years) > 1 for years in explicit_roles.values()):
+            return "conflict", "error", "Explicit date-role assertions disagree for the same publication role. A print/online pair elsewhere cannot explain contradictory assignments to that role."
         for roles in by_observation.values():
             if roles["published-print"] and roles["published-online"] and set(normalized_values) <= roles["published-print"] | roles["published-online"]:
                 return "documented_variant", "info", "Explicit print and online date roles in one deposit explain all observed years; no publication year is selected."
@@ -974,6 +1005,13 @@ def verify_resolution(decision, finding, root=ROOT, evidence_mode="raw_source"):
             current = {v["normalized"] for v in finding["observed_values"] if v["state"] == "known"}
             if not current <= supported:
                 raise ValueError("publisher_date_roles_do_not_explain_all_years")
+            role_support = defaultdict(set)
+            for claim in claims:
+                role_support[claim["qualifier"]].add(_normal_value(field, claim))
+            explicit = {"published-print", "published-online", "copyright_year", "original_edition_year"}
+            if any(v["qualifier"] in explicit and v["normalized"] not in role_support[v["qualifier"]]
+                   for v in finding["observed_values"] if v["state"] == "known"):
+                raise ValueError("publisher_date_roles_conflict_with_explicit_assertions")
         else:
             raise ValueError("publisher_review_outcome_invalid")
         return {"type": kind, "outcome": outcome, "raw_source_revalidated": all(v["raw_source_revalidated"] for v in validations),
@@ -983,11 +1021,53 @@ def verify_resolution(decision, finding, root=ROOT, evidence_mode="raw_source"):
     raise ValueError("unsupported_resolution_verification")
 
 
+def validated_withdrawals(document):
+    """Validate explicit editorial revocations against the original decisions.
+
+    A withdrawal keeps the historical decision and its exact field-evidence
+    binding. It is not a fallback for failed verification and cannot resolve a
+    finding. Replacing a revoked decision requires an explicit ledger change.
+    """
+    entries = document.get("withdrawals", [])
+    if not isinstance(entries, list):
+        raise ValueError("resolution_withdrawals_malformed")
+    decisions = document["decisions"]
+    by_id = {d.get("conflict_id"): d for d in decisions if isinstance(d, dict)}
+    if len(by_id) != len(decisions):
+        raise ValueError("duplicate_or_malformed_resolution_decision")
+    targets, ids, result = set(), set(), []
+    for withdrawal in entries:
+        if not isinstance(withdrawal, dict):
+            raise ValueError("resolution_withdrawal_malformed")
+        for key in ("withdrawal_id", "conflict_id", "resolution_id", "subject", "field",
+                    "reviewer", "reviewed_at", "rationale"):
+            if not isinstance(withdrawal.get(key), str) or not withdrawal[key].strip():
+                raise ValueError("resolution_withdrawal_provenance_missing")
+        cid, wid = withdrawal["conflict_id"], withdrawal["withdrawal_id"]
+        if cid in targets or wid in ids:
+            raise ValueError("duplicate_resolution_withdrawal")
+        targets.add(cid); ids.add(wid)
+        decision = by_id.get(cid)
+        if decision is None:
+            raise ValueError("resolution_withdrawal_target_missing")
+        if (withdrawal["resolution_id"] != decision.get("resolution_id")
+                or withdrawal.get("decision_sha256") != digest(decision)
+                or withdrawal.get("field_evidence_sha256") != decision.get("evidence_sha256")):
+            raise ValueError("resolution_withdrawal_target_digest_mismatch")
+        if (withdrawal["field"] not in FIELDS or cid != "metadata-conflict-" + digest({
+                "subject": withdrawal["subject"], "field": withdrawal["field"]})):
+            raise ValueError("resolution_withdrawal_field_binding_mismatch")
+        datetime.fromisoformat(withdrawal["reviewed_at"].replace("Z", "+00:00"))
+        result.append(withdrawal)
+    return sorted(result, key=lambda x: x["withdrawal_id"])
+
+
 def apply_resolutions(findings, document=None, root=ROOT, evidence_mode="raw_source"):
     if document is None:
         return findings, []
     if document.get("schema") != RESOLUTION_SCHEMA or not isinstance(document.get("decisions"), list):
         raise ValueError("Unsupported conflict resolution registry")
+    withdrawals = {w["conflict_id"]: w for w in validated_withdrawals(document)}
     by_id = {f["conflict_id"]: f for f in findings}
     seen, audit = set(), []
     for decision in document["decisions"]:
@@ -998,7 +1078,18 @@ def apply_resolutions(findings, document=None, root=ROOT, evidence_mode="raw_sou
         finding = by_id.get(cid)
         if not finding:
             audit.append({"conflict_id": cid, "status": "not_observed_in_this_input",
-                          "reason": "No applicable finding; this is not counted as resolved"})
+                          "reason": "No applicable finding; this is not counted as resolved",
+                          **({"withdrawal": withdrawals[cid]} if cid in withdrawals else {})})
+            continue
+        if cid in withdrawals:
+            withdrawal = withdrawals[cid]
+            if finding["subject"] != withdrawal["subject"] or finding["field"] != withdrawal["field"]:
+                raise ValueError("resolution_withdrawal_finding_binding_mismatch")
+            finding["status"] = "unresolved"
+            finding["selected_value"] = None
+            finding["resolution"] = {"resolution_id": decision.get("resolution_id"), "status": "withdrawn",
+                                     "rationale": withdrawal["rationale"], "withdrawal": withdrawal}
+            audit.append({"conflict_id": cid, "status": "withdrawn", "withdrawal": withdrawal})
             continue
         try:
             validation = verify_resolution(decision, finding, root, evidence_mode)
@@ -1058,6 +1149,7 @@ def build_audit(discovery=None, references=None, metadata=(), primary=(), correc
                 "unresolved_findings": len(unresolved),
                 "unresolved_contradictions": sum(f["classification"] in {"conflict", "invalid_value"} for f in unresolved),
                 "stale_resolutions": sum(x["status"] == "stale" for x in resolution_audit),
+                "withdrawn_resolutions": sum(x["status"] == "withdrawn" for x in resolution_audit),
                 "input_errors": len(errors), "observations_with_unknown_or_partial_fields": len(incomplete),
                 "unknown_field_observations": dict(sorted(Counter(field for item in incomplete for field in item["unknown_fields"]).items())),
                 "partial_field_observations": dict(sorted(Counter(field for item in incomplete for field in item["partial_fields"]).items())),
@@ -1067,6 +1159,7 @@ def build_audit(discovery=None, references=None, metadata=(), primary=(), correc
             "reviewed_primary_evidence": {"mode": evidence_mode, "source_files": len(review_evidence),
                 "raw_source_revalidated": evidence_mode == "raw_source" and bool(review_evidence)},
             "input_errors": errors, "resolution_audit": resolution_audit,
+            "resolution_withdrawals": validated_withdrawals(resolutions) if resolutions else [],
             "original_flagged_candidates": sorted(original_flag_review, key=lambda x: x["candidate_id"])}
 
 
@@ -1109,7 +1202,10 @@ def main():
     if registries:
         if any(src.data.get("schema") != RESOLUTION_SCHEMA or not isinstance(src.data.get("decisions"), list) for src in registries):
             parser.error("Unsupported additional resolution registry")
-        resolution_data = {"schema": RESOLUTION_SCHEMA, "decisions": [d for src in registries for d in src.data["decisions"]]}
+        if any(not isinstance(src.data.get("withdrawals", []), list) for src in registries):
+            parser.error("Unsupported resolution withdrawal registry")
+        resolution_data = {"schema": RESOLUTION_SCHEMA, "decisions": [d for src in registries for d in src.data["decisions"]],
+                           "withdrawals": [w for src in registries for w in src.data.get("withdrawals", [])]}
     report = build_audit(load_source(args.discovery) if args.discovery else None, load_source(args.references),
         [load_source(p) for p in (args.metadata if args.metadata is not None else defaults["metadata"])],
         [load_source(p) for p in (args.primary_evidence if args.primary_evidence is not None else defaults["primary"])],

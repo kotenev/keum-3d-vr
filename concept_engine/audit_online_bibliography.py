@@ -116,7 +116,8 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
 
 def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
                              resolution_registry_sha256, expected_resolution_ids,
-                             record_count, additional_registry_bindings=()):
+                             record_count, additional_registry_bindings=(),
+                             resolution_document=None):
     """Recount the diagnostic queue and bind it to this run's actual inputs.
 
     Unresolved editorial findings are expected and do not mean provider failure.
@@ -154,6 +155,26 @@ def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
         return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_resolution_registry_invalid"]
     if {row["conflict_id"] for row in resolutions} != set(expected_resolution_ids):
         problems.append("metadata_conflict_resolution_audit_coverage_mismatch")
+    # Revocation must come from the exact externally supplied decision ledgers.
+    # A report cannot rename a failed decision to "withdrawn" on its own.
+    withdrawals = []
+    if resolution_document is not None:
+        try:
+            if __package__:
+                from .metadata_conflicts import validated_withdrawals
+            else:
+                from metadata_conflicts import validated_withdrawals
+            if (not isinstance(resolution_document, dict)
+                    or resolution_document.get("schema") != "keum.bibliography.metadata-conflict-resolutions.v1"
+                    or not isinstance(resolution_document.get("decisions"), list)
+                    or [r.get("conflict_id") for r in resolution_document["decisions"]] != list(expected_resolution_ids)):
+                raise ValueError("Resolution document differs from the declared decision coverage")
+            withdrawals = validated_withdrawals(resolution_document)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_withdrawal_registry_invalid"]
+    if report.get("resolution_withdrawals", []) != withdrawals:
+        problems.append("metadata_conflict_withdrawal_registry_binding_mismatch")
+    withdrawals_by_id = {row["conflict_id"]: row for row in withdrawals}
     statuses = Counter(row.get("status") for row in findings)
     allowed = {"documented_variant", "resolved", "unresolved", "resolution_stale"}
     if set(statuses) - allowed:
@@ -162,22 +183,41 @@ def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
         problems.append("metadata_conflict_duplicate_or_missing_id")
     if len({row["conflict_id"] for row in resolutions}) != len(resolutions):
         problems.append("metadata_conflict_duplicate_resolution_id")
-    if any(row["status"] not in {"resolved", "stale", "not_observed_in_this_input"} for row in resolutions):
+    if any(row["status"] not in {"resolved", "stale", "withdrawn", "not_observed_in_this_input"} for row in resolutions):
         problems.append("metadata_conflict_unknown_resolution_status")
     findings_by_id = {row["conflict_id"]: row for row in findings}
     resolutions_by_id = {row["conflict_id"]: row for row in resolutions}
     for row in resolutions:
         finding = findings_by_id.get(row["conflict_id"])
-        expected = {"resolved": "resolved", "stale": "resolution_stale"}.get(row["status"])
+        expected = {"resolved": "resolved", "stale": "resolution_stale", "withdrawn": "unresolved"}.get(row["status"])
         if expected and (not finding or finding["status"] != expected):
             problems.append("metadata_conflict_resolution_finding_mismatch")
         if row["status"] == "not_observed_in_this_input" and finding is not None:
             problems.append("metadata_conflict_resolution_finding_mismatch")
+        withdrawal = withdrawals_by_id.get(row["conflict_id"])
+        if withdrawal is not None:
+            expected_status = "withdrawn" if finding is not None else "not_observed_in_this_input"
+            if row["status"] != expected_status or row.get("withdrawal") != withdrawal:
+                problems.append("metadata_conflict_withdrawal_audit_mismatch")
+            if finding is not None:
+                detail = finding.get("resolution")
+                if (finding["status"] != "unresolved" or not isinstance(detail, dict)
+                        or detail.get("status") != "withdrawn" or detail.get("withdrawal") != withdrawal
+                        or detail.get("resolution_id") != withdrawal["resolution_id"]
+                        or finding.get("subject") != withdrawal["subject"]
+                        or finding.get("field") != withdrawal["field"]
+                        or finding.get("selected_value") is not None):
+                    problems.append("metadata_conflict_withdrawal_finding_mismatch")
+        elif row["status"] == "withdrawn" or "withdrawal" in row:
+            problems.append("metadata_conflict_unregistered_withdrawal")
     for finding in findings:
+        detail = finding.get("resolution")
+        if (isinstance(detail, dict) and (detail.get("status") == "withdrawn" or "withdrawal" in detail)
+                and finding["conflict_id"] not in withdrawals_by_id):
+            problems.append("metadata_conflict_unregistered_withdrawal")
         if finding["status"] not in {"resolved", "resolution_stale"}:
             continue
         audit_row = resolutions_by_id.get(finding["conflict_id"], {})
-        detail = finding.get("resolution")
         expected_audit = "resolved" if finding["status"] == "resolved" else "stale"
         expected_detail = "verified" if finding["status"] == "resolved" else "stale"
         if (audit_row.get("status") != expected_audit or not isinstance(detail, dict)
@@ -190,12 +230,14 @@ def audit_metadata_conflicts(report, *, references_sha256, discovery_sha256,
         "unresolved_findings": len(unresolved),
         "unresolved_contradictions": sum(row.get("classification") in {"conflict", "invalid_value"} for row in unresolved),
         "stale_resolutions": sum(row.get("status") == "stale" for row in resolutions),
+        "withdrawn_resolutions": sum(row.get("status") == "withdrawn" for row in resolutions),
         "input_errors": len(errors),
     }
     summary = report.get("summary")
     if not isinstance(summary, dict):
         return {"status": "blocked_or_incomplete"}, problems + ["metadata_conflict_report_incomplete"]
-    if any(summary.get(key) != value for key, value in recounted.items()):
+    if any(summary.get(key, 0 if key == "withdrawn_resolutions" else None) != value
+           for key, value in recounted.items()):
         problems.append("metadata_conflict_summary_count_mismatch")
     if errors:
         problems.append("metadata_conflict_input_errors")
@@ -246,11 +288,16 @@ def main(argv=None):
                 label = str(path.resolve())
             additional_bindings.append({"path": label, "sha256": hashlib.sha256(raw[key]).hexdigest()})
         expected_resolution_ids = None
+        resolution_document = None
         if all(isinstance(registry, dict)
                 and registry.get("schema") == "keum.bibliography.metadata-conflict-resolutions.v1"
-                and isinstance(registry.get("decisions"), list) for registry in registries):
+                and isinstance(registry.get("decisions"), list)
+                and isinstance(registry.get("withdrawals", []), list) for registry in registries):
             expected_resolution_ids = [row.get("conflict_id") if isinstance(row, dict) else None
                                        for registry in registries for row in registry["decisions"]]
+            resolution_document = {"schema": "keum.bibliography.metadata-conflict-resolutions.v1",
+                                   "decisions": [row for registry in registries for row in registry["decisions"]],
+                                   "withdrawals": [row for registry in registries for row in registry.get("withdrawals", [])]}
         values["identity_decisions"] = values["identity_decisions"]["decisions"]
         result = audit(**values)
         result["input_sha256"] = {key: hashlib.sha256(value).hexdigest() for key, value in raw.items()}
@@ -259,7 +306,8 @@ def main(argv=None):
             discovery_sha256=result["input_sha256"]["discovery"],
             resolution_registry_sha256=result["input_sha256"]["metadata_conflict_resolutions"],
             expected_resolution_ids=expected_resolution_ids,
-            record_count=result["canonical_records"], additional_registry_bindings=additional_bindings)
+            record_count=result["canonical_records"], additional_registry_bindings=additional_bindings,
+            resolution_document=resolution_document)
         result["metadata_conflicts"] = conflict_counts
         result["problems"] = sorted(set(result["problems"] + conflict_problems))
         if result["problems"]:

@@ -49,7 +49,8 @@ def reviewed_record(row, review):
         raise ValueError("Unsupported reviewed metadata override")
     if updates and (not isinstance(review.get("metadata_note"), str) or not review["metadata_note"].strip()):
         raise ValueError("Reviewed metadata overrides require an explicit sourced rationale")
-    result = {key: copy.deepcopy(row[key]) for key in OVERRIDE_FIELDS if row.get(key) is not None}
+    # Stable field order is required for exact-byte replay across Python processes.
+    result = {key: copy.deepcopy(row[key]) for key in sorted(OVERRIDE_FIELDS) if row.get(key) is not None}
     result.update(copy.deepcopy(updates))
     if "doi" in updates and normalize_doi(updates["doi"]) != candidate_doi(row):
         raise ValueError("DOI identity changes require a separate editorial identity review")

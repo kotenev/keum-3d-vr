@@ -7,6 +7,7 @@ on:
       - 'atlas_boot.js'
       - 'concave_earth.js'
       - 'knowledge-xr*'
+      - 'webxr-session.js'
       - 'review-backlog*'
       - 'serve.py'
       - 'vendor/**'
@@ -29,6 +30,7 @@ on:
       - 'atlas_boot.js'
       - 'concave_earth.js'
       - 'knowledge-xr*'
+      - 'webxr-session.js'
       - 'review-backlog*'
       - 'serve.py'
       - 'vendor/**'
@@ -67,6 +69,8 @@ jobs:
         run: python -m web_support.smoke_offline
       - name: Exercise local editorial packet and unapproved draft workflow
         run: python -m concept_engine.smoke_editorial_workbench
+      - name: Exercise stereo WebXR sessions and controllers with a pinned device emulator
+        run: python -m web_support.smoke_webxr
       - name: Build downloadable offline atlas
         run: python -m web_support.offline bundle --output build/offline/keum-offline.zip
       - name: Preserve archive and browser evidence
@@ -78,6 +82,7 @@ jobs:
             build/offline/
             build/offline-smoke/
             build/editorial-ui-smoke/
+            build/webxr-smoke/
           retention-days: 30
   windows-editorial:
     runs-on: windows-latest

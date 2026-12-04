@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {VRButton} from 'three/addons/webxr/VRButton.js';
+import {createXRSession} from './webxr-session.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const info = document.getElementById('info');
@@ -10,7 +10,7 @@ const renderer = new T.WebGLRenderer({antialias: true});
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.xr.enabled = true;
-document.body.append(renderer.domElement, VRButton.createButton(renderer));
+document.body.append(renderer.domElement);
 camera.position.set(0, 1.6, 6);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 1.6, 0);
@@ -90,15 +90,8 @@ renderer.domElement.addEventListener('click', event => {
     -event.clientY / innerHeight * 2 + 1), camera);
   pick();
 });
-for (let i = 0; i < 2; i++) {
-  const controller = renderer.xr.getController(i);
-  scene.add(controller);
-  controller.addEventListener('select', () => {
-    ray.ray.origin.setFromMatrixPosition(controller.matrixWorld);
-    ray.ray.direction.set(0, 0, -1).transformDirection(controller.matrixWorld);
-    pick();
-  });
-}
+const xrSession = createXRSession({renderer, scene, camera, controls, getPickables: () => meshes,
+  onPick: object => { info.textContent = object.userData.id + ' — ' + object.userData.label; }});
 document.getElementById('file').onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
@@ -121,7 +114,8 @@ window.addEventListener('resize', () => {
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
 });
-renderer.setAnimationLoop(() => {
-  controls.update();
+renderer.setAnimationLoop((time, frame) => {
+  xrSession.update(frame);
+  if (!renderer.xr.isPresenting) controls.update();
   renderer.render(scene, camera);
 });

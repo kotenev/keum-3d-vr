@@ -128,7 +128,7 @@ def bundle(output, root=ROOT):
     assets = verify_assets(root)
     names = {
         "index.html", "src.js", "atlas_boot.js", "concave_earth.js",
-        "knowledge-xr.html", "knowledge-xr.js", "serve.py",
+        "knowledge-xr.html", "knowledge-xr.js", "webxr-session.js", "serve.py",
         "review-backlog.html", "review-backlog.js",
         "web_support/__init__.py", "web_support/offline.py",
         "data/catalog.json", "data/references.json", "data/page_attributions.json",

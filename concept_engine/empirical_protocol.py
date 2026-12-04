@@ -16,8 +16,12 @@ import random
 import secrets
 import sys
 
-from research_dynamics import (GOLDEN_ANGLE_DEGREES, bootstrap_mean_interval,
-                              interval_decision, plant_golden_error, sector_contrast)
+if __package__:
+    from .research_dynamics import (GOLDEN_ANGLE_DEGREES, bootstrap_mean_interval,
+                                   interval_decision, plant_golden_error, sector_contrast)
+else:
+    from research_dynamics import (GOLDEN_ANGLE_DEGREES, bootstrap_mean_interval,
+                                  interval_decision, plant_golden_error, sector_contrast)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,10 +42,23 @@ LAB_FIELDS = (
 )
 PILOT_CHECKS = ("imaging_viability_passed", "solvent_media_compatibility_passed", "declared_stage_feasible")
 UNKNOWN = {"", "todo", "tbd", "unknown", "pending", "n/a", "none", "null", "not supplied", "неизвестно"}
+PUBLIC_MANIFEST_FIELDS = {"schema", "status", "mode", "created_at", "protocol", "protocol_sha256",
+                          "implementation_files_sha256", "runtime", "allocation_commitment_sha256", "scope", "manifest_sha256"}
 
 
 class ProtocolError(ValueError):
     pass
+
+
+def _closed_fields(value, allowed, label, *, required=()):
+    if not isinstance(value, dict):
+        raise ProtocolError(label + " must be an object")
+    unknown = set(value) - set(allowed)
+    if unknown:
+        raise ProtocolError(label + " contains unknown fields: " + ", ".join(sorted(map(str, unknown))))
+    missing = set(required) - set(value)
+    if missing:
+        raise ProtocolError(label + " is missing fields: " + ", ".join(sorted(missing)))
 
 
 def canonical_sha256(value):
@@ -332,15 +349,38 @@ def freeze_protocol(protocol, data_root, *, seed=None, synthetic_created_at=None
     return {**body, "manifest_sha256": canonical_sha256(body)}, allocation
 
 
-def validate_manifest(manifest, allocation, data_root):
+def validate_public_manifest(manifest, data_root):
+    """Validate the public freeze without requesting or revealing allocation.
+
+    This verifies the commitment's public binding only. Private assignment
+    reproduction remains mandatory in validate_manifest and analyze.
+    """
     if not isinstance(manifest, dict) or manifest.get("schema") != MANIFEST_SCHEMA or manifest.get("status") != "frozen":
         raise ProtocolError("analysis requires a successfully frozen manifest")
+    _closed_fields(manifest, PUBLIC_MANIFEST_FIELDS, "public manifest", required=PUBLIC_MANIFEST_FIELDS)
+    runtime_fields = {"python", "randomization", "bootstrap"}
+    _closed_fields(manifest["runtime"], runtime_fields, "public manifest runtime", required=runtime_fields)
+    for key in runtime_fields:
+        _text(manifest["runtime"][key], "public manifest runtime." + key)
+    _text(manifest["scope"], "public manifest scope")
     body = {key: value for key, value in manifest.items() if key != "manifest_sha256"}
     if manifest.get("manifest_sha256") != canonical_sha256(body):
         raise ProtocolError("frozen manifest SHA-256 differs")
     protocol = manifest.get("protocol")
     if manifest.get("protocol_sha256") != canonical_sha256(protocol):
         raise ProtocolError("protocol snapshot SHA-256 differs")
+    # Public inputs must not accidentally embed assignments in an ignored
+    # extension field while being presented as a pre-disclosure manifest.
+    if not isinstance(protocol, dict):
+        raise ProtocolError("public protocol snapshot must be an object")
+    _closed_fields(protocol.get("laboratory"), set(LAB_FIELDS) | {"same_vehicle_in_both_arms",
+        "maximum_pair_size_difference_fraction", "contrast_capture_tolerance_minutes"}, "public protocol laboratory")
+    _closed_fields(protocol.get("pilot"), {"plant_ids", "completed_at", "report", "angular_error_bound_degrees",
+        "registered_design_changed", *PILOT_CHECKS}, "public protocol pilot")
+    _closed_fields(protocol["pilot"].get("report"), {"path", "sha256"}, "public pilot report")
+    _closed_fields(protocol.get("cohorts"), {"blocks", "angle_plants", "contrast_pairs"}, "public protocol cohorts")
+    _text(protocol.get("protocol_id"), "public protocol ID")
+    _text(protocol.get("scope"), "public protocol scope")
     blockers = protocol_blockers(protocol, data_root)
     if blockers:
         raise ProtocolError("Frozen protocol is blocked: " + "; ".join(blockers))
@@ -348,13 +388,21 @@ def validate_manifest(manifest, allocation, data_root):
         raise ProtocolError("frozen mode or analysis implementation changed")
     if protocol["mode"] == "real" and _utc(manifest["created_at"], "freeze") > utcnow():
         raise ProtocolError("a real protocol cannot have a future freeze timestamp")
+    commitment = manifest.get("allocation_commitment_sha256")
+    if not isinstance(commitment, str) or len(commitment) != 64 or any(c not in "0123456789abcdef" for c in commitment):
+        raise ProtocolError("public allocation commitment must be a SHA-256 digest")
+    if _utc(protocol["pilot"]["completed_at"], "pilot completion") >= _utc(manifest["created_at"], "freeze"):
+        raise ProtocolError("pilot/freezing timestamps are inconsistent")
+    return protocol
+
+
+def validate_manifest(manifest, allocation, data_root):
+    protocol = validate_public_manifest(manifest, data_root)
     if canonical_sha256(allocation) != manifest.get("allocation_commitment_sha256"):
         raise ProtocolError("private allocation commitment differs")
     if not isinstance(allocation, dict) or allocation.get("schema") != ALLOCATION_SCHEMA or \
             allocation != _allocation(protocol, allocation.get("seed"), manifest["created_at"]):
         raise ProtocolError("allocation does not reproduce the frozen randomization method")
-    if _utc(protocol["pilot"]["completed_at"], "pilot completion") >= _utc(manifest["created_at"], "freeze"):
-        raise ProtocolError("pilot/freezing timestamps are inconsistent")
     return protocol
 
 
@@ -434,7 +482,7 @@ def _check_annotation(row, source, lock_time):
         raise ProtocolError("annotation must follow acquisition and precede the measurement lock")
 
 
-def _angle_units(data, protocol, sources, lock_time):
+def _angle_units(data, protocol, sources, lock_time, *, validation_only=False):
     _, planned, _, _ = _rosters(protocol)
     records = _record_map(data.get("angle_records"), "plant_id", planned, "angle")
     values, missing = {}, []
@@ -481,11 +529,11 @@ def _angle_units(data, protocol, sources, lock_time):
             raise ProtocolError("chirality must be fixed after baseline and before any outcome increment")
         if chirality is None:
             missing.append({"plant_id": cid, "reason": "baseline chirality unresolved within pilot error"}); continue
-        values[cid] = plant_golden_error(outcome, chirality=chirality)
+        values[cid] = None if validation_only else plant_golden_error(outcome, chirality=chirality)
     return values, missing
 
 
-def _contrast_units(data, protocol, sources, freeze_time, lock_time):
+def _contrast_units(data, protocol, sources, freeze_time, lock_time, *, validation_only=False):
     _, _, pairs, _ = _rosters(protocol)
     members = {plant: pair for pair in pairs.values() for plant in (pair["plant_a"], pair["plant_b"])}
     records = _record_map(data.get("contrast_records"), "plant_id", members, "contrast")
@@ -529,7 +577,15 @@ def _contrast_units(data, protocol, sources, freeze_time, lock_time):
         if row.get("npa_concentration_micromolar_if_assigned") != 20:
             raise ProtocolError("NPA dose differs from the fixed 20 micromolar design")
         try:
-            contrasts[cid] = sector_contrast(checked)
+            if validation_only:
+                # With 24 nonnegative values, P90 is zero exactly when its
+                # upper interpolation order statistic is zero. Check the
+                # existing signal precondition without calculating an effect.
+                if sorted(checked)[math.ceil((len(checked) - 1) * 0.9)] == 0:
+                    raise ValueError("insufficient signal")
+                contrasts[cid] = None
+            else:
+                contrasts[cid] = sector_contrast(checked)
         except ValueError:
             missing.append({"plant_id": cid, "pair_id": pair["id"], "reason": "no usable signal; zero is not imputed"})
     return contrasts, missing, injury

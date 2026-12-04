@@ -51,10 +51,27 @@ document.querySelector('#sun-speed').oninput=e=>concaveEarth.setSunSpeed(+e.targ
 document.querySelector('#moon-speed').oninput=e=>concaveEarth.setMoonSpeed(+e.target.value);
 document.querySelector('#earth-camera').onclick=()=>{earthView=!earthView;camera.position.set(earthView?0:20,earthView?0:13,earthView?23:24);controls.target.set(0,0,0);controls.update();document.querySelector('#earth-camera').textContent=earthView?'Внешний обзор':'Внутри Земли';};
 document.querySelector('#pause').onclick=e=>{state.paused=!state.paused;e.target.textContent=state.paused?'▶ Пуск':'⏸ Пауза'};document.querySelector('#axes').onclick=()=>axes.visible=!axes.visible;document.querySelector('#reset').onclick=()=>{camera.position.set(20,13,24);controls.target.set(0,0,0);controls.update();state.phase=0};
-let catalog=[];fetch('./data/catalog.json').then(r=>r.json()).then(data=>{catalog=data;renderCatalog('');document.querySelector('#stats').textContent=`${data.length} понятий · 7 слоёв · WebXR`}).catch(()=>document.querySelector('#stats').textContent='Каталог: требуется локальный сервер');
+let catalog=[], catalogLimit=80;
+fetch('./data/catalog.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
+ if(!Array.isArray(data)||data.some(row=>!Number.isInteger(row.id)||typeof row.name!=='string'))throw Error('Некорректный каталог');
+ catalog=data;renderCatalog('');document.querySelector('#registry-count').textContent=data.length+' понятий в текущем реестре.';
+ document.querySelector('#catalog-heading').textContent='Энциклопедия · '+data.length;
+ document.querySelector('#stats').textContent=data.length+' понятий · 7 слоёв · WebXR';
+ document.body.dataset.catalogReady='true';
+}).catch(error=>{document.querySelector('#stats').textContent='Каталог недоступен: '+error.message;});
 function showEntry(item){document.querySelector('#detail').innerHTML=`<b>#${item.id} · ${escapeHtml(item.name)}</b><p>${escapeHtml(item.description)}</p><small>${escapeHtml(item.category)} · Источник: ${escapeHtml(item.source)}</small>`}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderCatalog(q){let list=catalog.filter(x=>(String(x.id)+' '+x.name+' '+x.category).toLowerCase().includes(q.toLowerCase())).slice(0,80);const el=document.querySelector('#catalog');el.replaceChildren();for(let item of list){let div=document.createElement('div');div.className='entry';div.textContent=`#${item.id} ${item.name}`;div.onclick=()=>showEntry(item);el.appendChild(div)}if(!list.length)el.textContent='Нет совпадений'}document.querySelector('#search').oninput=e=>renderCatalog(e.target.value);
+function renderCatalog(q){
+ const query=q.trim().toLowerCase();const byId=/^#?\d+$/.test(query);
+ const found=catalog.filter(x=>byId?String(x.id)===query.replace('#',''):(String(x.id)+' '+x.name+' '+x.category).toLowerCase().includes(query));
+ const list=found.slice(0,catalogLimit),el=document.querySelector('#catalog');el.replaceChildren();
+ for(const item of list){const button=document.createElement('button');button.className='entry';button.textContent='#'+item.id+' '+item.name;button.onclick=()=>showEntry(item);el.appendChild(button);}
+ if(!list.length)el.textContent='Нет совпадений';
+ document.querySelector('#catalog-status').textContent='Показано '+list.length+' из '+found.length;
+ document.querySelector('#catalog-more').hidden=list.length===found.length;
+}
+document.querySelector('#search').oninput=e=>{catalogLimit=80;renderCatalog(e.target.value);};
+document.querySelector('#catalog-more').onclick=()=>{catalogLimit+=80;renderCatalog(document.querySelector('#search').value);};
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);let hit=raycaster.intersectObjects(objects,false).find(x=>x.object.userData.id);if(hit){let d=hit.object.userData;showEntry(catalog.find(x=>x.id===d.id)||{id:d.id,name:d.title,description:'Геометрическая визуализация концепции',category:d.layer,source:'модель'})}});
 let prev=performance.now();renderer.setAnimationLoop(()=>{let now=performance.now(),dt=Math.min(.05,(now-prev)/1000);prev=now;if(!state.paused)state.phase+=dt*state.speed;let t=state.phase;pcm.rotation.y=t*.33;pka.rotation.y=-t*.233;M.scale.setScalar(1+state.breath*.09*Math.sin(t*1.3));L.rotation.y=t*.065;G.rotation.y=-t*.038;D.rotation.y=t*.01;densityGroups.forEach((g,i)=>g.scale.setScalar(1+state.projection*.04*(i-2)));for(let p of animated){let a=p.a+t*(p.seed<.5?1:-1)*.35;let rr=5.5+state.coupling*.5*Math.sin(t*2+p.seed*18);p.mesh.position.set(rr*p.r*Math.cos(a),7*p.h+state.breath*Math.sin(t*1.3+p.seed*8),rr*p.r*Math.sin(a));}C.rotation.y=t*.008;concaveEarth.update(state.paused?0:dt);controls.update();renderer.render(scene,camera)});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});

@@ -41,8 +41,8 @@ jobs:
           python3 concept_engine/bibliography_dedup.py --fail-on-conflict
           python3 concept_engine/page_review.py
           python3 concept_engine/resolve_bibliographic_pointers.py --plan data/bibliography_pointer_canonical_updates_2026-12-03.json --evidence data/bibliography_pointer_evidence_2026-12-03.json --verify-applied --report build/bibliography/pointer-apply-audit.json
-      - name: Replay bound metadata import and passage ledger
-        run: python3 -m concept_engine.replay_primary_review > build/bibliography/primary-review-replay.json
+      - name: Replay all historical imports, publisher amendment and passage additions
+        run: python3 -m concept_engine.replay_deferred_followup > build/bibliography/deferred-followup-replay.json
       - name: Validate research evidence bindings and bounded calculations
         run: |
           mkdir -p build/research
@@ -82,6 +82,7 @@ jobs:
           Path("build/empirical/readiness.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
           PY
           python3 concept_engine/empirical_protocol.py synthetic-fixture --out-dir build/empirical/synthetic
+          python3 -m concept_engine.empirical_csv templates --protocol data/empirical_protocol_v1.json --data-root . --mode real --out-dir build/empirical/csv-templates
       - name: Replay metadata conflict resolutions offline
         run: >-
           python3 -m concept_engine.metadata_conflicts
@@ -89,11 +90,16 @@ jobs:
           --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
           --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
           --review-evidence data/bibliography_primary_review_2026-12-04/metadata-index-evidence.json
+          --review-evidence data/deferred_followup_2026-12-04/metadata-evidence.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts-offline.json
+      - name: Build current evidence queue and reject stale status documentation
+        run: |
+          python3 -m concept_engine.review_backlog queue --metadata-report build/bibliography/metadata-conflicts-offline.json --output build/review-backlog.json
+          python3 -m concept_engine.review_backlog docs --output mkdocs/current-status.md --check
       - name: Produce offline source reconciliation queue
         run: python3 concept_engine/reconcile_sources.py --output build/bibliography/reconciliation.json
       - name: Test all 581 instances
@@ -126,11 +132,12 @@ jobs:
             build/bibliography/reconciliation.json
             build/bibliography/metadata-conflicts-offline.json
             build/bibliography/pointer-apply-audit.json
-            build/bibliography/primary-review-replay.json
+            build/bibliography/deferred-followup-replay.json
             build/bibliography/page-review-audit.json
             build/research/
             build/editorial-review/
             build/empirical/
+            build/review-backlog.json
           retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

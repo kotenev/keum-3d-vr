@@ -10,10 +10,10 @@
 | Библиографические записи | 612 |
 | Тематические связи «концепция — запись» | 7328 |
 | Записи с editor-reviewed-metadata | 593 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 78 |
-| Различные проверенные PDF-страницы | 37 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 82 |
+| Различные проверенные PDF-страницы | 41 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 77 |
+| Пары «концепция — запись» с локализованным отрывком | 79 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
 | Предварительные группы произведений | 609 |
 
@@ -134,7 +134,7 @@
 | oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
 | philosophy of science | 1 | 1 | 0 |
-| phyllotaxis | 32 | 32 | 2 |
+| phyllotaxis | 32 | 32 | 3 |
 | phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
 | phyllotaxis and developmental dynamics | 1 | 1 | 0 |
 | phyllotaxis and experimental physics | 1 | 1 | 0 |
@@ -3257,13 +3257,15 @@ David W. Snoke (2020). [Источник / библиографическая з
 
 Przemyslaw Prusinkiewicz (2026). [Источник / библиографическая запись](<https://doi.org/10.1080/00029890.2025.2600904>).
 
-Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **4**.
 
 издание: The American Mathematical Monthly; издатель: Informa UK Limited; том: 133; выпуск: 4; страницы записи: 303-314; DOI: 10.1080/00029890.2025.2600904.
 
 **Границы использования:** Publisher abstract and author page describe deriving the golden angle from a model extending Fibonacci substitution for flower-head pattern development; publisher introduction explicitly discusses parastichies. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1080/00029890.2025.2600904>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-PRUSINKIEWICZ-2026-311-MODEL-ASSUMPTIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-311-model-assumptions), [PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-312-conditional-golden-angle), [PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-303-parastichies), [PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-313-one-to-two-dimensions).
 
 <a id="ref-rev-doi-42bbd2e6facc75b2"></a>
 ### REV-DOI-42bbd2e6facc75b2 — Gnosticism and the History of Religions
@@ -6544,7 +6546,7 @@ G. J. WHITROW; H. BONDI (1954). [Источник / библиографичес
 <a id="ref-rev-doi-e9f2d0d66b4c339a"></a>
 ### REV-DOI-e9f2d0d66b4c339a — Electromagnetic Field Theory
 
-Gerd Mrozynski; Matthias Stallein (2013). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-8348-2178-2>).
+Gerd Mrozynski; Matthias Stallein (2012). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-8348-2178-2>).
 
 Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
 
@@ -8086,8 +8088,8 @@ W3C (n.d.). [Источник / библиографическая запись]
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
-| `data/page_attributions.json` | `98cc9c7a7868017d906de6040d01ee1d7179b2b526119a416c93c987578782c7` |
-| `data/references.json` | `a0f36a0b58b2a20c1233328bd9eabf28ed661ddd8e83a23c70dc9a0fa96eb768` |
+| `data/page_attributions.json` | `673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81` |
+| `data/references.json` | `812c4bdf5be15a30e9c0c06bdd3b8114bda8847d1f8eb46607a4b9bf7b32dc39` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

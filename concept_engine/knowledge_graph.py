@@ -2,6 +2,7 @@
 import argparse, json, re, math
 from pathlib import Path
 from collections import Counter, defaultdict
+from selection_policy import named_entities
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding="utf-8"))
 def tokens(s): return set(re.findall(r"[^\W_]+",s.lower()))
@@ -39,6 +40,36 @@ def build():
     for e in edges.values():
         if e["source"] not in nodes or e["target"] not in nodes: raise ValueError(e)
     return {"schema":"keum.knowledge_graph.v1","nodes":list(nodes.values()),"edges":list(edges.values()),"policy":"No causal or contradiction claims inferred from thematic links."}
+def preserve_named_results(graph, context, k=8):
+    """Keep whole explicitly named entities ahead of approximate neighbours.
+
+    Semantic similarity and token overlap can rank a shorter related label above
+    the requested one. Exact matches are injected from the same registry, with
+    no fabricated similarity score. All requested names remain in entity_scope
+    even when k or the five-record model window cannot contain the whole set.
+    """
+    nodes = {node["id"]: node for node in graph["nodes"]}
+    scope = named_entities(context.get("query", ""),
+                           [node for node in nodes.values() if node["kind"] == "concept"])
+    ranked = list(context.get("results", []))
+    existing = {hit["concept"]["id"]: hit for hit in ranked}
+    exact = []
+    if not scope["ambiguous"]:
+        for record in scope["records"]:
+            cid = record["id"]
+            hit = dict(existing[cid]) if cid in existing else {
+                "score": None, "concept": nodes[cid],
+                "neighbors": [{"edge": edge,
+                               "node": nodes[edge["target"] if edge["source"] == cid else edge["source"]]}
+                              for edge in graph["edges"] if cid in (edge["source"], edge["target"])]}
+            hit["exact_name_match"] = True
+            exact.append(hit)
+    exact_ids = {hit["concept"]["id"] for hit in exact}
+    return {**context, "results": (exact + [hit for hit in ranked if hit["concept"]["id"] not in exact_ids])[:k],
+            "entity_scope": {"records": scope["records"], "ambiguous": scope["ambiguous"],
+                             "matching": "normalized_complete_label_tokens_maximal_spans"}}
+
+
 def retrieve(graph,query,k=8):
     q=tokens(query); adj=defaultdict(list); nodes={n["id"]:n for n in graph["nodes"]}
     for e in graph["edges"]:
@@ -52,7 +83,7 @@ def retrieve(graph,query,k=8):
     out=[]
     for score,i in sorted(ranked,reverse=True)[:k]:
         out.append({"score":score,"concept":nodes[i],"neighbors":[{"edge":e,"node":nodes[e["target"] if e["source"]==i else e["source"]]} for e in adj[i]]})
-    return {"query":query,"retrieval":"lexical graph expansion; not LLM-generated answer","results":out}
+    return preserve_named_results(graph, {"query":query,"retrieval":"lexical graph expansion with exact-name priority; not LLM-generated answer","results":out}, k)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",default="build/knowledge_graph.json");p.add_argument("--query");a=p.parse_args()
     g=build();o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True);o.write_text(json.dumps(g,ensure_ascii=False),encoding="utf-8")

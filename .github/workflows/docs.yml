@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['mkdocs/**', 'mkdocs.yml', 'requirements-docs.txt', '.github/workflows/docs.yml']
+  pull_request:
+    paths: ['mkdocs/**', 'mkdocs.yml', 'requirements-docs.txt', '.github/workflows/docs.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,10 +12,11 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: pip install -r requirements-docs.txt
       - run: mkdocs build --strict
       - run: mkdocs gh-deploy --force
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

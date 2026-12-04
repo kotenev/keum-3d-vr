@@ -1,0 +1,348 @@
+{
+  "schema": "keum.rag_selection_policy_posthoc_replay.v1",
+  "kind": "posthoc_policy_only_exposed_regression",
+  "generated_at": "2026-12-04T07:50:16.187928+00:00",
+  "source_commit": "e2a0823e6dc8de29c05aae921732d695181e3889",
+  "source_run_id": 47288047660,
+  "source_run_url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47288047660",
+  "source_artifact_zip_sha256": "65f2f7f31e5cdb21c7a86fb13b8dda463010f9957567920f40ad99a2495c0653",
+  "archive_provenance_sha256": "0340305933d5720a78565ee900238b60067740f64d3038262960cef6986076eb",
+  "historical_freeze_sha256": "6e7aec6833f09802b246cc37c9f697a217640a0ea57d9996963e514108508ca5",
+  "policy_version": "named_registry_scope_and_units.v2",
+  "policy_file_sha256": "8e9ec04b024223c582ead7998932fce430c12d73a49cd1863cae41103e023335",
+  "policy_tests_file_sha256": "5e388ce0c33ecae6b598b5dcfa1e93b1d5eb00582bcd668cc735b2f9ce3b5d55",
+  "replay_script_sha256": "9682ecfd1f825867c03cb10f31cc342ec8df8fba0862d8f1bf029b04717c0f9a",
+  "implementer_had_read_challenge_cases": true,
+  "challenge_role": "exposed_regression_not_independent_holdout",
+  "new_model_calls": 0,
+  "new_latency_measured": false,
+  "evidence_contexts_match_recorded_sha256": true,
+  "request_analysis_unchanged": false,
+  "normal_evaluator_hash_guard_bypassed": false,
+  "scope": "Only deterministic policy is reapplied to captured valid model selections. Original raw metrics and failures remain historical facts. This is neither a fresh inference under the v2 prompt nor independent generalization or scientific evidence.",
+  "original_protected_files_unchanged": true,
+  "complete_report": "data/rag_policy_v2_replay_2026-12-04/result.json.gz",
+  "complete_report_file_sha256": "ebbf337895b6a8c8a7960c842ecaca4f06bb0bb4bd594ab7e97c3482037c9985",
+  "complete_report_uncompressed_sha256": "89a19cabe2d9cfd8969ab1feb75ee1a84d7163366e4e1ef8f1918d81dbcea76f",
+  "sets": {
+    "fixture": {
+      "source_complete_report_sha256": "d1fd93602c10468ee931cfa72167e0a7fd55fd95c64c68e128bbc60de3c48fb7",
+      "source_compressed_file_sha256": "74663d8b9975bd8f4fe3fd83d5de389fadf46a2884f89293cd0fd67a11040a3b",
+      "source_policy_version": "named_registry_scope_and_units.v1",
+      "source_implementation_sha256": {
+        "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+        "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+        "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+        "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+        "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+      },
+      "only_policy_implementation_changed": true,
+      "model_identity_unchanged": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+      },
+      "benchmark_file_sha256": "f4c84fbcdfcd420718af99338402cc9a983ec5580658021d6bd47f46a817cd1d",
+      "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+      "registry_drift": false,
+      "normal_full_report_replay_rejection": "Replay request analysis differs for q01",
+      "original_raw_selection_quality_unchanged": {
+        "attempted_cases": 32,
+        "completed_responses": 32,
+        "valid_responses": 32,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "quality_given_complete_context": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "complete_context_evaluated_cases": 32,
+        "valid_output_quality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.0,
+        "latency_p50_seconds": 8.546813,
+        "latency_max_seconds": 10.188276
+      },
+      "original_raw_summary": {
+        "exact_correct": 32,
+        "cases": 32,
+        "false_abstentions": 0,
+        "positive_cases": 24,
+        "correct_abstentions": 8,
+        "negative_cases": 8
+      },
+      "original_effective_summary": {
+        "exact_correct": 32,
+        "cases": 32,
+        "false_abstentions": 0,
+        "positive_cases": 24,
+        "correct_abstentions": 8,
+        "negative_cases": 8
+      },
+      "posthoc_effective_summary": {
+        "exact_correct": 32,
+        "cases": 32,
+        "false_abstentions": 0,
+        "positive_cases": 24,
+        "correct_abstentions": 8,
+        "negative_cases": 8
+      },
+      "posthoc_effective_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "original_configured_gates_unchanged": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "original_gate_failures_unchanged": [],
+      "posthoc_gate_failures_with_original_raw_metrics": [],
+      "original_fallback_count": 0,
+      "original_selection_status_counts": {
+        "accepted": 24,
+        "abstained": 8
+      },
+      "posthoc_policy_correction_reasons": {},
+      "effective_ids_changed_case_ids": []
+    },
+    "former_holdout": {
+      "source_complete_report_sha256": "e917528b52fbc159a1af17b69f3b660408c02cef55aa467e56e2f6e4fef5419a",
+      "source_compressed_file_sha256": "cd46c5369b5a1cfef05e303d40d20229158a5f75d194fbebe6d18fa9dafe6ec3",
+      "source_policy_version": "named_registry_scope_and_units.v1",
+      "source_implementation_sha256": {
+        "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+        "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+        "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+        "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+        "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+      },
+      "only_policy_implementation_changed": true,
+      "model_identity_unchanged": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+      },
+      "benchmark_file_sha256": "63292429092607af132c52a7ce05b6a102241852f31f2249974c7fa4713dcc5f",
+      "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+      "registry_drift": false,
+      "normal_full_report_replay_rejection": "Replay request analysis differs for h01",
+      "original_raw_selection_quality_unchanged": {
+        "attempted_cases": 28,
+        "completed_responses": 28,
+        "valid_responses": 28,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "quality_given_complete_context": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "complete_context_evaluated_cases": 28,
+        "valid_output_quality": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "correct_abstention_rate": 0.875,
+        "false_abstention_rate": 0.05,
+        "latency_p50_seconds": 8.266434499999999,
+        "latency_max_seconds": 12.648171
+      },
+      "original_raw_summary": {
+        "exact_correct": 26,
+        "cases": 28,
+        "false_abstentions": 1,
+        "positive_cases": 20,
+        "correct_abstentions": 7,
+        "negative_cases": 8
+      },
+      "original_effective_summary": {
+        "exact_correct": 27,
+        "cases": 28,
+        "false_abstentions": 1,
+        "positive_cases": 20,
+        "correct_abstentions": 8,
+        "negative_cases": 8
+      },
+      "posthoc_effective_summary": {
+        "exact_correct": 27,
+        "cases": 28,
+        "false_abstentions": 1,
+        "positive_cases": 20,
+        "correct_abstentions": 8,
+        "negative_cases": 8
+      },
+      "posthoc_effective_quality": {
+        "precision": 0.9642857142857143,
+        "recall": 0.9642857142857143,
+        "f1": 0.9642857142857143,
+        "exact_match": 0.9642857142857143
+      },
+      "original_configured_gates_unchanged": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "original_gate_failures_unchanged": [],
+      "posthoc_gate_failures_with_original_raw_metrics": [],
+      "original_fallback_count": 0,
+      "original_selection_status_counts": {
+        "accepted": 20,
+        "abstained": 8
+      },
+      "posthoc_policy_correction_reasons": {
+        "missing_explicit_dimensional_calibration": 1
+      },
+      "effective_ids_changed_case_ids": []
+    },
+    "exposed_challenge": {
+      "source_complete_report_sha256": "d33432b92dd92d3cf8cc60a59ca1196c9e77a905fbbe38e5eb24ddecd6cf5c83",
+      "source_compressed_file_sha256": "e5440fdc72a41bef3c071aeec3746edf29203283195b6d77d38c308d1950c04b",
+      "source_policy_version": "named_registry_scope_and_units.v1",
+      "source_implementation_sha256": {
+        "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+        "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+        "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+        "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+        "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+      },
+      "only_policy_implementation_changed": true,
+      "model_identity_unchanged": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+      },
+      "benchmark_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+      "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+      "registry_drift": false,
+      "normal_full_report_replay_rejection": "Replay request analysis differs for n01",
+      "original_raw_selection_quality_unchanged": {
+        "attempted_cases": 36,
+        "completed_responses": 36,
+        "valid_responses": 36,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "quality_given_complete_context": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "complete_context_evaluated_cases": 36,
+        "valid_output_quality": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "correct_abstention_rate": 0.9166666666666666,
+        "false_abstention_rate": 0.125,
+        "latency_p50_seconds": 8.38433,
+        "latency_max_seconds": 9.873152
+      },
+      "original_raw_summary": {
+        "exact_correct": 32,
+        "cases": 36,
+        "false_abstentions": 3,
+        "positive_cases": 24,
+        "correct_abstentions": 11,
+        "negative_cases": 12
+      },
+      "original_effective_summary": {
+        "exact_correct": 33,
+        "cases": 36,
+        "false_abstentions": 3,
+        "positive_cases": 24,
+        "correct_abstentions": 12,
+        "negative_cases": 12
+      },
+      "posthoc_effective_summary": {
+        "exact_correct": 36,
+        "cases": 36,
+        "false_abstentions": 0,
+        "positive_cases": 24,
+        "correct_abstentions": 12,
+        "negative_cases": 12
+      },
+      "posthoc_effective_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "original_configured_gates_unchanged": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "original_gate_failures_unchanged": [
+        "false abstention rate = 0.1250, required max 0.1000"
+      ],
+      "posthoc_gate_failures_with_original_raw_metrics": [
+        "false abstention rate = 0.1250, required max 0.1000"
+      ],
+      "original_fallback_count": 0,
+      "original_selection_status_counts": {
+        "accepted": 22,
+        "abstained": 14
+      },
+      "posthoc_policy_correction_reasons": {
+        "complete_exact_named_registry_scope": 3,
+        "missing_explicit_dimensional_calibration": 1
+      },
+      "effective_ids_changed_case_ids": [
+        "n21",
+        "n22",
+        "n23"
+      ]
+    }
+  }
+}

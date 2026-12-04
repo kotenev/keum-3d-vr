@@ -128,9 +128,9 @@ def run(source_dir:Path,output_dir:Path,max_side=1100,limit=None):
     for i,path in enumerate(sources,1):
         records.append(process(path,output_dir/f'image_{i:02d}',i,max_side))
     manifest={'schema':VERSION,'count':len(records),'verified_count':0,'records':records,
-              'limitations':['automated candidate extraction','not exact 49-diagram reconstruction','no OCR','no primary-source interpretation']}
+              'limitations':['automated candidate extraction',f'not exact {len(records)}-diagram reconstruction','no OCR','no primary-source interpretation']}
     (output_dir/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
-    lines=['# KEUM 49-image geometric candidate QA','',f'Processed: {len(records)}; manually verified: 0.','',
+    lines=[f'# KEUM {len(records)}-image geometric candidate QA','',f'Processed: {len(records)}; manually verified: 0.','',
            '| # | Source | Lines | Circles | Polygons | Edge F1* |','|---:|---|---:|---:|---:|---:|']
     for r in records:
         m=r['edge_metrics'];counts=r['counts'];lines.append(f"| {r['image_id']} | {r['source_filename']} | {counts['lines']} | {counts['circles']} | {counts['polygons']} | {m['f1']} |")

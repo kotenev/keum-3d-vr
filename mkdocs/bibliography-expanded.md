@@ -1,563 +1,7998 @@
-# Библиография KEUM — обновлённый реестр
-
-**70 источников, 581 концепция.** Источники сгруппированы по типу и снабжены ссылками. Ссылки bibliographic-search не означают проверки конкретного издания.
-
-### MATH-CHUNG — Spectral Graph Theory
-
-**Fan R. K. Chung** (1997). Тип: `scientific`; проверка: `verified-landing`; область: `graph-theory`.
-
-[Источник или библиографический поиск](https://cseweb.ucsd.edu/~fan/research/spectral_graph.html)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### MATH-NIST — Digital Library of Mathematical Functions
-
-**NIST** (2010–). Тип: `scientific`; проверка: `verified-landing`; область: `mathematical-functions`.
-
-[Источник или библиографический поиск](https://dlmf.nist.gov/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### MATH-KURAMOTO — The Kuramoto model: A simple paradigm for synchronization phenomena
-
-**Acebrón et al.** (2005). Тип: `peer-reviewed`; проверка: `verified-article`; область: `oscillators`.
-
-[Источник или библиографический поиск](https://doi.org/10.1103/RevModPhys.77.137)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### MATH-STROGATZ — Nonlinear Dynamics and Chaos
-
-**Steven H. Strogatz** (2015). Тип: `textbook`; проверка: `bibliographic-search`; область: `dynamics`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Steven+Strogatz+Nonlinear+Dynamics+and+Chaos)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### MATH-NEWMAN — Networks: An Introduction
-
-**M. E. J. Newman** (2010). Тип: `textbook`; проверка: `bibliographic-search`; область: `networks`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Mark+Newman+Networks+An+Introduction)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ASTRO-NOAA — Solar Calculator
-
-**NOAA Global Monitoring Laboratory** (n.d.). Тип: `scientific-tool`; проверка: `verified-landing`; область: `solar-astronomy`.
-
-[Источник или библиографический поиск](https://gml.noaa.gov/grad/solcalc/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ASTRO-MEEUS — Astronomical Algorithms
-
-**Jean Meeus** (1998). Тип: `textbook`; проверка: `bibliographic-search`; область: `astronomy`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Jean+Meeus+Astronomical+Algorithms)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### BIO-NHGRI — Deoxyribonucleic Acid (DNA) Fact Sheet
-
-**National Human Genome Research Institute** (n.d.). Тип: `scientific-reference`; проверка: `verified-landing`; область: `molecular-biology`.
-
-[Источник или библиографический поиск](https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### BIO-NCBI — Biochemistry, DNA Structure
-
-**Ghannam, Wang & Jan** (2023). Тип: `medical-reference`; проверка: `verified-landing`; область: `molecular-biology`.
-
-[Источник или библиографический поиск](https://www.ncbi.nlm.nih.gov/books/NBK538241/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### TECH-SVG — Scalable Vector Graphics (SVG) 2
-
-**W3C** (n.d.). Тип: `standard`; проверка: `verified-landing`; область: `vector-graphics`.
-
-[Источник или библиографический поиск](https://www.w3.org/TR/SVG2/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### TECH-GLTF — glTF 2.0 Specification
-
-**Khronos Group** (2.0). Тип: `standard`; проверка: `verified-landing`; область: `3d-graphics`.
-
-[Источник или библиографический поиск](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### TECH-MATHML — MathML Core
-
-**W3C** (n.d.). Тип: `standard`; проверка: `verified-landing`; область: `math-markup`.
-
-[Источник или библиографический поиск](https://www.w3.org/TR/mathml-core/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-SEFER — Sefer Yetzirah
-
-**Traditional** (ancient/medieval). Тип: `esoteric-primary`; проверка: `verified-text-collection`; область: `jewish-mysticism`.
-
-[Источник или библиографический поиск](https://www.sefaria.org/Sefer_Yetzirah)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-ZOHAR — Zohar
-
-**Traditional** (13th century corpus). Тип: `esoteric-primary`; проверка: `verified-text-collection`; область: `jewish-mysticism`.
-
-[Источник или библиографический поиск](https://www.sefaria.org/Zohar)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-BAHIR — Sefer HaBahir
-
-**Traditional** (medieval). Тип: `esoteric-primary`; проверка: `bibliographic-pointer`; область: `jewish-mysticism`.
-
-[Источник или библиографический поиск](https://www.sefaria.org/Sefer_HaBahir)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### HIST-SCHOLEM — Major Trends in Jewish Mysticism
-
-**Gershom Scholem** (1941). Тип: `academic-history`; проверка: `bibliographic-search`; область: `religious-studies`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Gershom+Scholem+Major+Trends+in+Jewish+Mysticism)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### HIST-IDEL — Kabbalah: New Perspectives
-
-**Moshe Idel** (1988). Тип: `academic-history`; проверка: `bibliographic-search`; область: `religious-studies`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Moshe+Idel+Kabbalah+New+Perspectives)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### HIST-HANEGRAAFF — New Age Religion and Western Culture
-
-**Wouter J. Hanegraaff** (1996). Тип: `academic-history`; проверка: `bibliographic-search`; область: `new-age-studies`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Hanegraaff+New+Age+Religion+Western+Culture)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### HIST-GARB — Jewish Mysticism (academic chapter)
-
-**Jonathan Garb** (2025). Тип: `academic-history`; проверка: `verified-chapter`; область: `religious-studies`.
-
-[Источник или библиографический поиск](https://content-webapi.tuni.fi/proxy/public/2025-01/prism-background-volume_0.pdf)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-RUSSELL — The Universal One
-
-**Walter Russell** (1926). Тип: `esoteric-primary`; проверка: `verified-digitized-book`; область: `alternative-cosmology`.
-
-[Источник или библиографический поиск](https://www.loc.gov/item/27004508/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-DEANE-I — Voyagers, Volume I: The Sleeping Abductees
-
-**Ashayana Deane** (n.d.). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `keylontic`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Ashayana+Deane+Voyagers+Sleeping+Abductees)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-DEANE-II — Voyagers, Volume II: The Secrets of Amenti
-
-**Ashayana Deane** (n.d.). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `keylontic`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Ashayana+Deane+Secrets+of+Amenti)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-KATHARA — Kathara Bio-Spiritual Healing System (materials)
-
-**Ashayana Deane / MCEO** (n.d.). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `keylontic`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Kathara+Bio-Spiritual+Healing+System)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-BLAVATSKY — The Secret Doctrine
-
-**H. P. Blavatsky** (1888). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `theosophy`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=H.P.+Blavatsky+The+Secret+Doctrine)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-HERMETICA — Corpus Hermeticum
-
-**Hermetic corpus** (antiquity). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `hermeticism`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Corpus+Hermeticum+Brian+Copenhaver)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-AGRIPPA — Three Books of Occult Philosophy
-
-**Heinrich Cornelius Agrippa** (1533). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `occultism`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Agrippa+Three+Books+of+Occult+Philosophy)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ESOT-JUNG — Psychology and Alchemy
-
-**C. G. Jung** (1944). Тип: `historical-psychology`; проверка: `bibliographic-search`; область: `alchemy-psychology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Jung+Psychology+and+Alchemy)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### PSY-MASLOW — A Theory of Human Motivation
-
-**Abraham H. Maslow** (1943). Тип: `peer-reviewed`; проверка: `doi-pointer`; область: `psychology`.
-
-[Источник или библиографический поиск](https://doi.org/10.1037/h0054346)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### PSY-DECI-RYAN — The 'What' and 'Why' of Goal Pursuits
-
-**Edward L. Deci and Richard M. Ryan** (2000). Тип: `peer-reviewed`; проверка: `doi-pointer`; область: `psychology`.
-
-[Источник или библиографический поиск](https://doi.org/10.1207/S15327965PLI1104_01)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### PSY-MINOV — Map of the Human Soul (diagram, 2012)
-
-**Zoran Minov** (2012). Тип: `user-supplied-primary-image`; проверка: `verified-user-image`; область: `authored-model`.
-
-[Источник или библиографический поиск](https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/sources/additional_10/66285.jpg)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### CV-CANNY — A Computational Approach to Edge Detection
-
-**John Canny** (1986). Тип: `peer-reviewed`; проверка: `doi-pointer`; область: `image-processing`.
-
-[Источник или библиографический поиск](https://doi.org/10.1109/TPAMI.1986.4767851)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### ASTRO-IAU — Astronomical coordinate and reference systems (overview)
-
-**International Astronomical Union** (n.d.). Тип: `scientific-reference`; проверка: `institution-homepage`; область: `astronomy`.
-
-[Источник или библиографический поиск](https://www.iau.org/)
-
-*Ограничение:* bibliographic/methodological reference; does not automatically support a specific KEUM claim
-
-### MATH-EUCLID — Elements
-
-**Euclid** (classical). Тип: `mathematics-classic`; проверка: `text-collection`; область: `euclidean-geometry`.
-
-[Источник или библиографический поиск](https://mathcs.clarku.edu/~djoyce/elements/elements.html)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### MATH-COXETER — Regular Polytopes
-
-**H. S. M. Coxeter** (1973). Тип: `textbook`; проверка: `bibliographic-search`; область: `polytopes`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Coxeter+Regular+Polytopes)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### MATH-MANDELBROT — The Fractal Geometry of Nature
-
-**Benoit B. Mandelbrot** (1982). Тип: `textbook`; проверка: `bibliographic-search`; область: `fractals`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Mandelbrot+Fractal+Geometry+of+Nature)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### MATH-ARNOLD — Mathematical Methods of Classical Mechanics
-
-**V. I. Arnold** (1978). Тип: `textbook`; проверка: `bibliographic-search`; область: `dynamical-systems`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Arnold+Mathematical+Methods+of+Classical+Mechanics)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### ASTRO-PTOLEMY — Almagest
-
-**Claudius Ptolemy** (2nd century). Тип: `historical-astronomy`; проверка: `bibliographic-search`; область: `astronomy-history`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Ptolemy+Almagest)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
+# Библиография KEUM — текущий реестр
+
+<!-- Generated by concept_engine/render_bibliography_docs.py. Edit canonical JSON, then regenerate. -->
+
+Страница автоматически собрана из канонических данных. [Процесс сверки](automated-bibliography.md) описывает статусы и порядок обновления.
+
+| Показатель | Значение |
+| --- | ---: |
+| Концепции | 581 |
+| Библиографические записи | 605 |
+| Тематические связи «концепция — запись» | 7319 |
+| Записи с editor-reviewed-metadata | 585 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
+| Различные проверенные PDF-страницы | 34 |
+| Различные проверенные HTML-разделы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 75 |
+| Концепции с научным подтверждением по отдельному флагу каталога | 0 |
+| Предварительные группы произведений | 602 |
+
+## Как различать уровни проверки
+
+**Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
+
+**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
+
+**Научное утверждение:** счётчик берётся только из отдельного булева флага `scientific_evidence_for_claim` в каталоге. Генератор не устанавливает этот флаг и не выводит его из числа ссылок, статуса метаданных или найденных цитат. Для содержательной оценки требуется отдельное рассмотрение конкретного утверждения и границ применимости доказательств.
+
+**Произведение и издание:** принятые связи тождества задают предварительные группы. Число полностью проверенных самостоятельных произведений не установлено. Общность произведения не означает тождества изданий, переводов или текста; отдельные записи сохраняются.
+
+## Предметные области
+
+| Область | Записей | Метаданные проверены | Записей с отрывком |
+| --- | ---: | ---: | ---: |
+| 3d-graphics | 1 | 0 | 0 |
+| Jewish mysticism and literature | 1 | 1 | 0 |
+| alchemy | 1 | 1 | 0 |
+| alchemy-iconography | 2 | 0 | 0 |
+| alchemy-psychology | 1 | 1 | 0 |
+| alternative-cosmology | 1 | 0 | 0 |
+| analytical-psychology | 1 | 1 | 0 |
+| anthroposophy | 1 | 1 | 0 |
+| astrology-history-and-tests | 17 | 17 | 0 |
+| astronomical-coordinates | 1 | 1 | 0 |
+| astronomy | 2 | 2 | 0 |
+| astronomy-history | 2 | 2 | 0 |
+| authored-model | 1 | 0 | 0 |
+| celestial mechanics | 3 | 3 | 0 |
+| celestial-mechanics | 35 | 35 | 0 |
+| cell biology | 1 | 1 | 0 |
+| ceremonial-magic | 1 | 1 | 0 |
+| chaos | 1 | 1 | 0 |
+| christian-esotericism | 14 | 14 | 0 |
+| classical electromagnetism | 1 | 1 | 0 |
+| classical-physics | 1 | 1 | 0 |
+| color-optics-history | 1 | 1 | 1 |
+| color-theory-history | 1 | 1 | 0 |
+| comparative religion | 1 | 1 | 0 |
+| computational geometry | 2 | 2 | 0 |
+| computational-geometry | 10 | 10 | 0 |
+| contemporary-symbolism | 1 | 0 | 0 |
+| cosmology | 2 | 2 | 0 |
+| critical thinking | 1 | 1 | 0 |
+| crystallographic group theory | 1 | 1 | 0 |
+| crystallographic symmetry | 1 | 1 | 0 |
+| crystallography | 13 | 13 | 0 |
+| crystallography and molecular symmetry | 1 | 1 | 0 |
+| dynamical systems and celestial mechanics | 1 | 1 | 0 |
+| dynamical-systems | 1 | 1 | 0 |
+| dynamics | 2 | 2 | 0 |
+| electromagnetic-theory | 8 | 8 | 0 |
+| electromagnetism | 3 | 3 | 0 |
+| empirical test of astrology | 1 | 1 | 0 |
+| empirical test of therapeutic touch | 1 | 1 | 0 |
+| euclidean-geometry | 1 | 0 | 0 |
+| fibonacci | 2 | 2 | 0 |
+| fluid dynamics | 2 | 2 | 0 |
+| fluid dynamics and turbulence | 1 | 1 | 0 |
+| fluid-dynamics | 2 | 2 | 0 |
+| fractals | 1 | 1 | 0 |
+| genetic-code | 1 | 1 | 0 |
+| geometric algebra and celestial mechanics | 1 | 1 | 0 |
+| geometric celestial mechanics | 1 | 1 | 0 |
+| geometry | 2 | 2 | 0 |
+| geometry and group theory | 1 | 1 | 0 |
+| graph-theory | 1 | 0 | 0 |
+| gravity | 1 | 1 | 0 |
+| group theory | 1 | 1 | 0 |
+| hermeticism | 2 | 2 | 0 |
+| history of Western esotericism | 1 | 1 | 0 |
+| history of alchemy | 1 | 1 | 0 |
+| history of astrophysics | 1 | 1 | 0 |
+| history of cosmology | 1 | 1 | 0 |
+| history of modern yoga and esotericism | 1 | 1 | 0 |
+| history of molecular biology | 1 | 1 | 0 |
+| history of religion | 2 | 2 | 0 |
+| history of science and esotericism | 1 | 1 | 0 |
+| history-of-alchemy | 17 | 17 | 0 |
+| history-of-astronomy | 16 | 16 | 0 |
+| history-of-cosmology | 21 | 21 | 0 |
+| history-of-esotericism | 12 | 12 | 0 |
+| history-of-hermeticism-and-kabbalah | 1 | 1 | 0 |
+| history-of-western-esotericism | 2 | 2 | 1 |
+| holographic duality | 1 | 1 | 0 |
+| holographic-principle | 6 | 6 | 0 |
+| holography | 1 | 1 | 0 |
+| humanistic-psychology | 1 | 1 | 0 |
+| image-processing | 1 | 1 | 0 |
+| jewish-mysticism | 3 | 1 | 0 |
+| keylontic | 3 | 2 | 0 |
+| logarithmic-spirals | 12 | 12 | 0 |
+| materials crystallography | 1 | 1 | 0 |
+| math-markup | 1 | 0 | 0 |
+| mathematical biology | 1 | 1 | 0 |
+| mathematical physics | 1 | 1 | 0 |
+| mathematical symmetry | 1 | 1 | 0 |
+| mathematical-functions | 1 | 0 | 1 |
+| mathematical-symmetry | 5 | 5 | 0 |
+| mechanistic plant phyllotaxis | 1 | 1 | 0 |
+| merkabah-mysticism | 11 | 11 | 0 |
+| methodology of esotericism studies | 1 | 1 | 0 |
+| modern esotericism | 1 | 1 | 0 |
+| molecular biology and genetic information | 23 | 23 | 0 |
+| molecular-biology | 3 | 1 | 1 |
+| morphogenesis | 1 | 1 | 0 |
+| mythology | 1 | 1 | 0 |
+| networks | 1 | 1 | 0 |
+| new-age-studies | 15 | 15 | 0 |
+| nonlinear dynamics and symmetry | 1 | 1 | 0 |
+| occultism | 1 | 1 | 0 |
+| optical holography | 3 | 3 | 0 |
+| optical holography and phase imaging | 1 | 1 | 0 |
+| optical-holography | 8 | 8 | 0 |
+| orbital mechanics | 1 | 1 | 0 |
+| oscillators | 1 | 0 | 1 |
+| particle physics | 1 | 1 | 0 |
+| philosophy of science | 1 | 1 | 0 |
+| phyllotaxis | 25 | 24 | 1 |
+| phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
+| phyllotaxis and developmental dynamics | 1 | 1 | 0 |
+| phyllotaxis and experimental physics | 1 | 1 | 0 |
+| phyllotaxis and plant developmental biology | 1 | 1 | 0 |
+| phyllotaxis and soft lattices | 1 | 1 | 0 |
+| physical cosmology | 2 | 2 | 0 |
+| physical-cosmology | 20 | 20 | 0 |
+| planetary dynamics and geodesy | 1 | 1 | 0 |
+| plant morphogenesis | 2 | 2 | 1 |
+| polarization-optics | 15 | 15 | 0 |
+| polytopes | 1 | 1 | 0 |
+| projective geometry | 11 | 11 | 0 |
+| projective geometry and computer vision | 1 | 1 | 0 |
+| projective-geometry | 6 | 6 | 0 |
+| psychological models and history of psychology | 18 | 18 | 0 |
+| psychological-methodology | 2 | 2 | 0 |
+| psychology | 2 | 2 | 0 |
+| quantitative phyllotaxis | 1 | 1 | 0 |
+| quantum phase | 1 | 1 | 0 |
+| quantum theory | 1 | 1 | 0 |
+| radiative-transfer | 17 | 17 | 0 |
+| relativity | 3 | 3 | 0 |
+| religious studies | 6 | 6 | 0 |
+| religious-experience | 1 | 1 | 0 |
+| religious-studies | 4 | 3 | 0 |
+| religious-symbolism | 10 | 10 | 0 |
+| respiratory physiology and psychophysiology | 14 | 14 | 0 |
+| russell-cosmology | 1 | 1 | 0 |
+| solar-astronomy | 1 | 0 | 0 |
+| solid-state-physics | 8 | 8 | 0 |
+| spiral lattice geometry and circle packing | 1 | 1 | 0 |
+| subtle-body history and evidence appraisal | 3 | 3 | 0 |
+| subtle-body-history | 10 | 10 | 0 |
+| superfluid dynamics | 1 | 1 | 0 |
+| symbolism | 1 | 1 | 0 |
+| symmetry | 1 | 1 | 0 |
+| tantra | 1 | 1 | 0 |
+| theosophy | 2 | 2 | 0 |
+| theosophy-history | 15 | 15 | 0 |
+| topology | 1 | 1 | 0 |
+| transpersonal psychology | 1 | 1 | 0 |
+| vector-graphics | 1 | 0 | 0 |
+| vortex-dynamics | 32 | 32 | 0 |
+| western-esotericism | 2 | 2 | 0 |
+
+## Записи и границы использования
+
+Ссылки на каталоги или поисковую выдачу сохраняют исходный статус. Диапазон страниц в библиографических реквизитах не равен постраничной атрибуции конкретного утверждения.
+
+<a id="ref-astro-iau"></a>
+### ASTRO-IAU — Resolution B1.3: Definition of Barycentric Celestial Reference System and Geocentric Celestial Reference System
+
+International Astronomical Union (2000). [Источник / библиографическая запись](<https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf#page=2>).
+
+Тип: `scientific-reference`; статус: `editor-reviewed-metadata`; область: `astronomy`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издатель: International Astronomical Union.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-astro-kepler"></a>
 ### ASTRO-KEPLER — Harmonices Mundi
 
-**Johannes Kepler** (1619). Тип: `historical-astronomy`; проверка: `bibliographic-search`; область: `astronomy-history`.
+Johannes Kepler (1619). [Источник / библиографическая запись](<https://www.digitale-sammlungen.de/en/details/bsb00142910>).
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Kepler+Harmonices+Mundi)
+Тип: `historical-astronomy`; статус: `editor-reviewed-metadata`; область: `astronomy-history`. Связей с концепциями: **95**; локализованных отрывков: **0**.
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+издатель: Godofredus Tampachius; printed by Johannes Plancus, Linz; редакция: 1.
 
-### PHYS-NEWTON — Philosophiæ Naturalis Principia Mathematica
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
 
-**Isaac Newton** (1687). Тип: `physics-classic`; проверка: `bibliographic-search`; область: `classical-physics`.
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.digitale-sammlungen.de/en/details/bsb00142910>); флаг полного текста: нет.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Newton+Principia+Mathematica)
+<a id="ref-astro-meeus"></a>
+### ASTRO-MEEUS — Astronomical Algorithms
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+Jean Meeus (1998). [Источник / библиографическая запись](<https://openlibrary.org/books/OL24327734M/Astronomical_Algorithms>).
 
-### PHYS-MAXWELL — A Treatise on Electricity and Magnetism
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `astronomy`. Связей с концепциями: **32**; локализованных отрывков: **0**.
 
-**James Clerk Maxwell** (1873). Тип: `physics-classic`; проверка: `bibliographic-search`; область: `electromagnetism`.
+издатель: Willmann-Bell; редакция: 2; ISBN: 9780943396613.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Maxwell+Treatise+Electricity+Magnetism)
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://openlibrary.org/books/OL24327734M/Astronomical_Algorithms>); флаг полного текста: нет.
 
-### PHYS-EINSTEIN — Relativity: The Special and General Theory
+<a id="ref-astro-noaa"></a>
+### ASTRO-NOAA — Solar Calculator
 
-**Albert Einstein** (1916). Тип: `physics-classic`; проверка: `bibliographic-search`; область: `relativity`.
+NOAA Global Monitoring Laboratory (n.d.). [Источник / библиографическая запись](<https://gml.noaa.gov/grad/solcalc/>).
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Einstein+Relativity+Special+General+Theory)
+Тип: `scientific-tool`; статус: `verified-landing`; область: `solar-astronomy`. Связей с концепциями: **98**; локализованных отрывков: **0**.
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
-### HIST-ELIADE — The Sacred and the Profane
+<a id="ref-astro-ptolemy"></a>
+### ASTRO-PTOLEMY — Ptolemy's Almagest
 
-**Mircea Eliade** (1957). Тип: `religious-studies`; проверка: `bibliographic-search`; область: `religious-studies`.
+Claudius Ptolemy (1998). [Источник / библиографическая запись](<https://press.princeton.edu/books/paperback/9780691002606/ptolemys-almagest>).
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Mircea+Eliade+The+Sacred+and+the+Profane)
+Тип: `historical-astronomy`; статус: `editor-reviewed-metadata`; область: `astronomy-history`. Связей с концепциями: **95**; локализованных отрывков: **0**.
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+издатель: Princeton University Press; редакция: Princeton reprint of the Toomer translation.
 
-### ESOT-FORTUNE — The Mystical Qabalah
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
 
-**Dion Fortune** (1935). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `western-esotericism`.
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Dion+Fortune+The+Mystical+Qabalah)
+<a id="ref-astro-sofa"></a>
+### ASTRO-SOFA — Standards of Fundamental Astronomy: SOFA Library for ANSI C, Issue 2023-10-11
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+IAU SOFA Board (2023). [Источник / библиографическая запись](<https://www.iausofa.org/2023-10-11c>).
 
-### ESOT-REGARDIE — The Golden Dawn
+Тип: `scientific-standard`; статус: `editor-reviewed-metadata`; область: `astronomical-coordinates`. Связей с концепциями: **33**; локализованных отрывков: **0**.
 
-**Israel Regardie** (1937–1940). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `ceremonial-magic`.
+издатель: IAU SOFA Center, HM Nautical Almanac Office, UK Hydrographic Office.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Israel+Regardie+The+Golden+Dawn)
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
-### ESOT-STEINER — Occult Science: An Outline
-
-**Rudolf Steiner** (1910). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `anthroposophy`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Rudolf+Steiner+Occult+Science+Outline)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### ESOT-LEADBEATER — The Chakras
-
-**C. W. Leadbeater** (1927). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `theosophy`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Leadbeater+The+Chakras)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### ESOT-CAMPBELL — The Hero with a Thousand Faces
-
-**Joseph Campbell** (1949). Тип: `comparative-mythology`; проверка: `bibliographic-search`; область: `mythology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Joseph+Campbell+Hero+with+a+Thousand+Faces)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### PSY-JUNG-ARCH — The Archetypes and the Collective Unconscious
-
-**C. G. Jung** (1959). Тип: `psychology-classic`; проверка: `bibliographic-search`; область: `analytical-psychology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Jung+Archetypes+Collective+Unconscious)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
-### PSY-ROGERS — On Becoming a Person
-
-**Carl R. Rogers** (1961). Тип: `psychology-classic`; проверка: `bibliographic-search`; область: `humanistic-psychology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Carl+Rogers+On+Becoming+a+Person)
-
-*Ограничение:* historical, methodological or comparative reference; not direct verification of KEUM concept
-
+<a id="ref-babb-plc"></a>
 ### BABB-PLC — The Principles of Light and Color
 
-**Edwin D. Babbitt** (nineteenth century; supplied scan indicates second edition). Тип: `historical-esoteric-primary`; проверка: `user-supplied-scanned-pages`; область: `color-optics-history`.
+Edwin D. Babbitt (1896). [Источник / библиографическая запись](<https://archive.org/details/principlesofligh00babb>).
 
-[Источник или библиографический поиск](https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color)
+Тип: `historical-esoteric-primary`; статус: `editor-reviewed-metadata`; область: `color-optics-history`. Связей с концепциями: **69**; локализованных отрывков: **69**.
 
-*Ограничение:* Primary evidence of Babbitt's historical claims and illustrations, not scientific verification.
+издатель: Published by the author, College of Fine Forces, East Orange, New Jersey; London: Kegan Paul, Trench, Trübner &amp; Co.; редакция: Second edition.
 
-### IMG-ALCHEMICAL-KEY — The Alchemical Key — user-supplied image
+**Границы использования:** Primary evidence of Babbitt's historical claims and illustrations, not scientific verification.
 
-**Unverified** (undetermined). Тип: `user-supplied-visual-primary`; проверка: `user-image-visible; attribution unverified`; область: `alchemy-iconography`.
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic and visual source review; дата: 2026-12-03; метод: Metadata and selected-page review of a specific public scan; no whole-book or human review.
 
-[Источник или библиографический поиск](https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/results/babbitt_33_manifest.json)
+**Отдельные проверки отрывков:** [PAGE-BABBITT-1896-501](bibliography-coverage-audit.md#passage-page-babbitt-1896-501), [PAGE-BABBITT-1896-502](bibliography-coverage-audit.md#passage-page-babbitt-1896-502), [PAGE-BABBITT-1896-503](bibliography-coverage-audit.md#passage-page-babbitt-1896-503), [PAGE-BABBITT-1896-504](bibliography-coverage-audit.md#passage-page-babbitt-1896-504), [PAGE-BABBITT-1896-505](bibliography-coverage-audit.md#passage-page-babbitt-1896-505), [PAGE-BABBITT-1896-506](bibliography-coverage-audit.md#passage-page-babbitt-1896-506), [PAGE-BABBITT-1896-507](bibliography-coverage-audit.md#passage-page-babbitt-1896-507), [PAGE-BABBITT-1896-508](bibliography-coverage-audit.md#passage-page-babbitt-1896-508), [PAGE-BABBITT-1896-509](bibliography-coverage-audit.md#passage-page-babbitt-1896-509), [PAGE-BABBITT-1896-510](bibliography-coverage-audit.md#passage-page-babbitt-1896-510), [PAGE-BABBITT-1896-511](bibliography-coverage-audit.md#passage-page-babbitt-1896-511), [PAGE-BABBITT-1896-512](bibliography-coverage-audit.md#passage-page-babbitt-1896-512), [PAGE-BABBITT-1896-513](bibliography-coverage-audit.md#passage-page-babbitt-1896-513), [PAGE-BABBITT-1896-514](bibliography-coverage-audit.md#passage-page-babbitt-1896-514), [PAGE-BABBITT-1896-515](bibliography-coverage-audit.md#passage-page-babbitt-1896-515), [PAGE-BABBITT-1896-516](bibliography-coverage-audit.md#passage-page-babbitt-1896-516), [PAGE-BABBITT-1896-517](bibliography-coverage-audit.md#passage-page-babbitt-1896-517), [PAGE-BABBITT-1896-518](bibliography-coverage-audit.md#passage-page-babbitt-1896-518), [PAGE-BABBITT-1896-519](bibliography-coverage-audit.md#passage-page-babbitt-1896-519), [PAGE-BABBITT-1896-520](bibliography-coverage-audit.md#passage-page-babbitt-1896-520), [PAGE-BABBITT-1896-521](bibliography-coverage-audit.md#passage-page-babbitt-1896-521), [PAGE-BABBITT-1896-522](bibliography-coverage-audit.md#passage-page-babbitt-1896-522), [PAGE-BABBITT-1896-523](bibliography-coverage-audit.md#passage-page-babbitt-1896-523), [PAGE-BABBITT-1896-524](bibliography-coverage-audit.md#passage-page-babbitt-1896-524), [PAGE-BABBITT-1896-525](bibliography-coverage-audit.md#passage-page-babbitt-1896-525), [PAGE-BABBITT-1896-526](bibliography-coverage-audit.md#passage-page-babbitt-1896-526), [PAGE-BABBITT-1896-527](bibliography-coverage-audit.md#passage-page-babbitt-1896-527), [PAGE-BABBITT-1896-528](bibliography-coverage-audit.md#passage-page-babbitt-1896-528), [PAGE-BABBITT-1896-529](bibliography-coverage-audit.md#passage-page-babbitt-1896-529), [PAGE-BABBITT-1896-530](bibliography-coverage-audit.md#passage-page-babbitt-1896-530), [PAGE-BABBITT-1896-531](bibliography-coverage-audit.md#passage-page-babbitt-1896-531), [PAGE-BABBITT-1896-532](bibliography-coverage-audit.md#passage-page-babbitt-1896-532), [PAGE-BABBITT-1896-533](bibliography-coverage-audit.md#passage-page-babbitt-1896-533), [PAGE-BABBITT-1896-534](bibliography-coverage-audit.md#passage-page-babbitt-1896-534), [PAGE-BABBITT-1896-535](bibliography-coverage-audit.md#passage-page-babbitt-1896-535), [PAGE-BABBITT-1896-536](bibliography-coverage-audit.md#passage-page-babbitt-1896-536), [PAGE-BABBITT-1896-537](bibliography-coverage-audit.md#passage-page-babbitt-1896-537), [PAGE-BABBITT-1896-538](bibliography-coverage-audit.md#passage-page-babbitt-1896-538), [PAGE-BABBITT-1896-539](bibliography-coverage-audit.md#passage-page-babbitt-1896-539), [PAGE-BABBITT-1896-540](bibliography-coverage-audit.md#passage-page-babbitt-1896-540), [PAGE-BABBITT-1896-541](bibliography-coverage-audit.md#passage-page-babbitt-1896-541), [PAGE-BABBITT-1896-542](bibliography-coverage-audit.md#passage-page-babbitt-1896-542), [PAGE-BABBITT-1896-543](bibliography-coverage-audit.md#passage-page-babbitt-1896-543), [PAGE-BABBITT-1896-544](bibliography-coverage-audit.md#passage-page-babbitt-1896-544), [PAGE-BABBITT-1896-545](bibliography-coverage-audit.md#passage-page-babbitt-1896-545), [PAGE-BABBITT-1896-546](bibliography-coverage-audit.md#passage-page-babbitt-1896-546), [PAGE-BABBITT-1896-547](bibliography-coverage-audit.md#passage-page-babbitt-1896-547), [PAGE-BABBITT-1896-548](bibliography-coverage-audit.md#passage-page-babbitt-1896-548), [PAGE-BABBITT-1896-549](bibliography-coverage-audit.md#passage-page-babbitt-1896-549), [PAGE-BABBITT-1896-550](bibliography-coverage-audit.md#passage-page-babbitt-1896-550), [PAGE-BABBITT-1896-551](bibliography-coverage-audit.md#passage-page-babbitt-1896-551), [PAGE-BABBITT-1896-552](bibliography-coverage-audit.md#passage-page-babbitt-1896-552), [PAGE-BABBITT-1896-553](bibliography-coverage-audit.md#passage-page-babbitt-1896-553), [PAGE-BABBITT-1896-554](bibliography-coverage-audit.md#passage-page-babbitt-1896-554), [PAGE-BABBITT-1896-555](bibliography-coverage-audit.md#passage-page-babbitt-1896-555), [PAGE-BABBITT-1896-556](bibliography-coverage-audit.md#passage-page-babbitt-1896-556), [PAGE-BABBITT-1896-557](bibliography-coverage-audit.md#passage-page-babbitt-1896-557), [PAGE-BABBITT-1896-558](bibliography-coverage-audit.md#passage-page-babbitt-1896-558), [PAGE-BABBITT-1896-559](bibliography-coverage-audit.md#passage-page-babbitt-1896-559), [PAGE-BABBITT-1896-560](bibliography-coverage-audit.md#passage-page-babbitt-1896-560), [PAGE-BABBITT-1896-561](bibliography-coverage-audit.md#passage-page-babbitt-1896-561), [PAGE-BABBITT-1896-562](bibliography-coverage-audit.md#passage-page-babbitt-1896-562), [PAGE-BABBITT-1896-563](bibliography-coverage-audit.md#passage-page-babbitt-1896-563), [PAGE-BABBITT-1896-564](bibliography-coverage-audit.md#passage-page-babbitt-1896-564), [PAGE-BABBITT-1896-565](bibliography-coverage-audit.md#passage-page-babbitt-1896-565), [PAGE-BABBITT-1896-566](bibliography-coverage-audit.md#passage-page-babbitt-1896-566), [PAGE-BABBITT-1896-567](bibliography-coverage-audit.md#passage-page-babbitt-1896-567), [PAGE-BABBITT-1896-568](bibliography-coverage-audit.md#passage-page-babbitt-1896-568), [PAGE-BABBITT-1896-569](bibliography-coverage-audit.md#passage-page-babbitt-1896-569).
 
-*Ограничение:* Visual source only; link points to source-image manifest, not published raster or historical edition
-
-### IMG-ALCHEMICAL-COLLAGE — Alchemical tree, seals and ring — user-supplied composite image
-
-**Unverified** (undetermined). Тип: `user-supplied-visual-primary`; проверка: `user-image-visible; attribution unverified`; область: `alchemy-iconography`.
-
-[Источник или библиографический поиск](https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/results/babbitt_33_manifest.json)
-
-*Ограничение:* Visual source only; link points to source-image manifest, not published raster or historical edition
-
-### MATH-KOSHY-FIB — Fibonacci and Lucas Numbers with Applications
-
-**Thomas Koshy** (2001). Тип: `textbook`; проверка: `bibliographic-search`; область: `fibonacci`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Thomas+Koshy+Fibonacci+and+Lucas+Numbers+with+Applications)
-
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
-
-### MATH-VAJDA-FIB — Fibonacci & Lucas Numbers, and the Golden Section
-
-**Steven Vajda** (1989). Тип: `textbook`; проверка: `bibliographic-search`; область: `fibonacci`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Steven+Vajda+Fibonacci+Lucas+Numbers+Golden+Section)
-
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
-
-### BIO-PRUSINKIEWICZ — The Algorithmic Beauty of Plants
-
-**Przemyslaw Prusinkiewicz and Aristid Lindenmayer** (1990). Тип: `scientific-monograph`; проверка: `author-hosted-full-text`; область: `phyllotaxis`.
-
-[Источник или библиографический поиск](https://algorithmicbotany.org/papers/abop/abop.pdf)
-
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
-
+<a id="ref-bio-douady"></a>
 ### BIO-DOUADY — Phyllotaxis as a Physical Self-Organized Growth Process
 
-**Stéphane Douady and Yves Couder** (1992). Тип: `peer-reviewed`; проверка: `doi-pointer`; область: `phyllotaxis`.
+Stéphane Douady and Yves Couder (1992). [Источник / библиографическая запись](<https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.68.2098>).
 
-[Источник или библиографический поиск](https://doi.org/10.1103/PhysRevLett.68.2098)
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
 
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+журнал: Physical Review Letters; том: 68; выпуск: 13; страницы записи: 2098–2101; DOI: 10.1103/PhysRevLett.68.2098.
 
-### HIST-THOMPSON — On Growth and Form
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
 
-**D'Arcy Wentworth Thompson** (1917). Тип: `scientific-classic`; проверка: `bibliographic-search`; область: `morphogenesis`.
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.68.2098>); флаг полного текста: нет.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=D%27Arcy+Thompson+On+Growth+and+Form)
+<a id="ref-bio-ncbi"></a>
+### BIO-NCBI — Biochemistry, DNA Structure
 
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+Ghannam, Wang &amp; Jan (2023). [Источник / библиографическая запись](<https://www.ncbi.nlm.nih.gov/books/NBK538241/>).
 
-### ESOT-MILLER-FIB — Принцип Фибоначчи в магии и эзотерике: тайна золотой спирали и закон приумножения
+Тип: `medical-reference`; статус: `verified-landing`; область: `molecular-biology`. Связей с концепциями: **70**; локализованных отрывков: **0**.
 
-**Ведана Миллер** (2026 or earlier; undated original). Тип: `user-supplied-primary-text`; проверка: `user-supplied-text-not-independent-source`; область: `contemporary-symbolism`.
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
-[Источник или библиографический поиск](https://github.com/kotenev/keum-3d-vr/blob/main/mkdocs/encyclopedia/fibonacci-sacred-geometry.md)
+<a id="ref-bio-nhgri"></a>
+### BIO-NHGRI — Deoxyribonucleic Acid (DNA) Fact Sheet
 
-*Ограничение:* Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+National Human Genome Research Institute (n.d.). [Источник / библиографическая запись](<https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>).
 
-### HIST-FAIVRE — Access to Western Esotericism
+Тип: `scientific-reference`; статус: `verified-landing`; область: `molecular-biology`. Связей с концепциями: **14**; локализованных отрывков: **1**.
 
-**Antoine Faivre** (1994). Тип: `secondary`; проверка: `bibliographic-search`; область: `western-esotericism`.
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Antoine+Faivre+Access+to+Western+Esotericism)
+**Отдельные проверки отрывков:** [SECTION-NHGRI-DNA-DOUBLE-HELIX](bibliography-coverage-audit.md#passage-section-nhgri-dna-double-helix).
 
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### HIST-JAMES — The Varieties of Religious Experience
-
-**William James** (1902). Тип: `historical-primary`; проверка: `bibliographic-search`; область: `religious-experience`.
-
-[Источник или библиографический поиск](https://www.gutenberg.org/ebooks/search/?query=William+James+Varieties+of+Religious+Experience)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### ESOT-RUSSELL-LIGHT — The Secret of Light
-
-**Walter Russell** (1947). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `russell-cosmology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Walter+Russell+The+Secret+of+Light)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### PHYS-JACKSON — Classical Electrodynamics
-
-**John David Jackson** (1998). Тип: `textbook`; проверка: `bibliographic-search`; область: `electromagnetism`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Jackson+Classical+Electrodynamics)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### PHYS-WEINBERG — Cosmology
-
-**Steven Weinberg** (2008). Тип: `textbook`; проверка: `bibliographic-search`; область: `cosmology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Steven+Weinberg+Cosmology)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### PHYS-SAFFMAN — Vortex Dynamics
-
-**Philip G. Saffman** (1992). Тип: `textbook`; проверка: `bibliographic-search`; область: `fluid-dynamics`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Saffman+Vortex+Dynamics)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### MATH-ADAMS — The Knot Book
-
-**Colin C. Adams** (2004). Тип: `textbook`; проверка: `bibliographic-search`; область: `topology`.
-
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Colin+Adams+The+Knot+Book)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
-### BIO-WATSON-CRICK — Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid
-
-**James D. Watson and Francis H. C. Crick** (1953). Тип: `peer-reviewed`; проверка: `doi-pointer`; область: `molecular-biology`.
-
-[Источник или библиографический поиск](https://doi.org/10.1038/171737a0)
-
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
-
+<a id="ref-bio-nirenberg"></a>
 ### BIO-NIRENBERG — The RNA Code and Protein Synthesis
 
-**Marshall W. Nirenberg et al.** (1965). Тип: `scientific-primary`; проверка: `bibliographic-search`; область: `genetic-code`.
+M. Nirenberg; T. Caskey; R. Marshall; R. Brimacombe; D. Kellogg; B. Doctor; D. Hatfield; J. Levin; F. Rottman; S. Pestka; M. Wilcox; F. Anderson (1966). [Источник / библиографическая запись](<https://doi.org/10.1101/sqb.1966.031.01.008>).
 
-[Источник или библиографический поиск](https://pubmed.ncbi.nlm.nih.gov/?term=Nirenberg+RNA+Code+Protein+Synthesis)
+Тип: `scientific-primary`; статус: `editor-reviewed-metadata`; область: `genetic-code`. Связей с концепциями: **8**; локализованных отрывков: **0**.
 
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+издание: Cold Spring Harbor Symposia on Quantitative Biology; издатель: Cold Spring Harbor Laboratory; том: 31; страницы записи: 11-24; DOI: 10.1101/sqb.1966.031.01.008.
 
-### ASTRO-SOFA — Standards of Fundamental Astronomy
+**Границы использования:** Primary molecular-biology research on RNA codons and protein synthesis supplies a scientific comparison for concepts 136–143. It does not discuss or validate KEUM DNA activation codes, silicate matrices, crystal seals or metaphysical strand templates.
 
-**IAU SOFA Board** (ongoing). Тип: `scientific-standard`; проверка: `bibliographic-search`; область: `astronomical-coordinates`.
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; флаг полного текста: нет.
 
-[Источник или библиографический поиск](https://www.iausofa.org/)
+<a id="ref-bio-prusinkiewicz"></a>
+### BIO-PRUSINKIEWICZ — The Algorithmic Beauty of Plants
 
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+Przemyslaw Prusinkiewicz and Aristid Lindenmayer (1990). [Источник / библиографическая запись](<https://algorithmicbotany.org/papers/abop/abop.pdf>).
 
+Тип: `scientific-monograph`; статус: `author-hosted-full-text`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+<a id="ref-bio-watson-crick"></a>
+### BIO-WATSON-CRICK — Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid
+
+James D. Watson and Francis H. C. Crick (1953). [Источник / библиографическая запись](<https://doi.org/10.1038/171737a0>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `molecular-biology`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+
+DOI: 10.1038/171737a0.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.nature.com/articles/171737a0>); флаг полного текста: нет.
+
+<a id="ref-cv-canny"></a>
+### CV-CANNY — A Computational Approach to Edge Detection
+
+John Canny (1986). [Источник / библиографическая запись](<https://ieeexplore.ieee.org/abstract/document/4767851/authors>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `image-processing`. Связей с концепциями: **0**; локализованных отрывков: **0**.
+
+журнал: IEEE Transactions on Pattern Analysis and Machine Intelligence; том: 8; выпуск: 6; страницы записи: 679–698; DOI: 10.1109/TPAMI.1986.4767851.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://ieeexplore.ieee.org/abstract/document/4767851/authors>); флаг полного текста: нет.
+
+<a id="ref-esot-agrippa"></a>
+### ESOT-AGRIPPA — De occulta philosophia libri tres
+
+Heinrich Cornelius Agrippa (1533). [Источник / библиографическая запись](<https://www.loc.gov/item/20007812/>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `occultism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-babb-plc"></a>
 ### ESOT-BABB-PLC — The Principles of Light and Color
 
-**Edwin D. Babbitt** (1878). Тип: `esoteric-primary`; проверка: `bibliographic-search`; область: `color-theory-history`.
+Edwin D. Babbitt (1878). [Источник / библиографическая запись](<https://archive.org/details/gri_c00033125011227010>).
 
-[Источник или библиографический поиск](https://archive.org/search?query=Edwin+D+Babbitt+Principles+of+Light+and+Color)
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `color-theory-history`. Связей с концепциями: **68**; локализованных отрывков: **0**.
 
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+издатель: Babbitt &amp; Co..
 
-### ESOT-HERMETIC-SEARCH — Corpus Hermeticum (edition search)
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
-**Various ancient authors** (ancient corpus). Тип: `historical-primary`; проверка: `bibliographic-search`; область: `hermeticism`.
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
 
-[Источник или библиографический поиск](https://search.worldcat.org/search?q=Corpus+Hermeticum)
+<a id="ref-esot-bahir"></a>
+### ESOT-BAHIR — The Bahir
 
-*Ограничение:* Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+Anonymous; traditional attribution (1989). [Источник / библиографическая запись](<https://redwheelweiser.com/book/the-bahir-9780877286189/>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `jewish-mysticism`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Red Wheel Weiser; редакция: Aryeh Kaplan English translation, publisher listing dated 1989.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-blavatsky"></a>
+### ESOT-BLAVATSKY — The Secret Doctrine: The Synthesis of Science, Religion, and Philosophy
+
+H. P. Blavatsky (1888). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000424975/TOC>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `theosophy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: The Theosophical Publishing Company; том: I–II.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-campbell"></a>
+### ESOT-CAMPBELL — The Hero with a Thousand Faces
+
+Joseph Campbell (1949). [Источник / библиографическая запись](<https://iucat.iu.edu/iub/3848746>).
+
+Тип: `comparative-mythology`; статус: `editor-reviewed-metadata`; область: `mythology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: Pantheon Books.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-deane-i"></a>
+### ESOT-DEANE-I — Voyagers, Volume I: The Sleeping Abductees
+
+Anna Hayes (Ashayana Deane) (1999–). [Источник / библиографическая запись](<https://lccn.loc.gov/99023148>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `keylontic`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+
+издатель: Granite Publishing; том: 1; редакция: Original multi-volume Granite publication as catalogued by the Library of Congress.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-deane-ii"></a>
+### ESOT-DEANE-II — Voyagers, Volume II: The Secrets of Amenti
+
+Anna Hayes (Ashayana Deane) (1999–). [Источник / библиографическая запись](<https://lccn.loc.gov/99023148>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `keylontic`. Связей с концепциями: **347**; локализованных отрывков: **0**.
+
+издатель: Granite Publishing; том: 2; редакция: Original multi-volume Granite publication as catalogued by the Library of Congress.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-fortune"></a>
+### ESOT-FORTUNE — The Mystical Qabalah
+
+Dion Fortune (1935). [Источник / библиографическая запись](<https://theosofie.nl/bibliotheek/collectie/esoterie/eso-2-3-dion-fortune/>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `western-esotericism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: Williams &amp; Norgate.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-hermetic-search"></a>
+### ESOT-HERMETIC-SEARCH — Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius in a New English Translation, with Notes and Introduction
+
+Hermetic corpus; various ancient authors (1992). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `hermeticism`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; редакция: Copenhaver English translation, 1992 paperback.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-hermetica"></a>
+### ESOT-HERMETICA — Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius in a New English Translation, with Notes and Introduction
+
+Hermetic corpus; various ancient authors (1992). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/hermetica/A2779DE70B173114CC8669BEB3CF507D>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `hermeticism`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; редакция: Copenhaver English translation, 1992 paperback.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-jung"></a>
+### ESOT-JUNG — Psychology and Alchemy
+
+C. G. Jung (1968). [Источник / библиографическая запись](<https://press.princeton.edu/books/hardcover/9780691097718/collected-works-of-c-g-jung-volume-12>).
+
+Тип: `historical-psychology`; статус: `editor-reviewed-metadata`; область: `alchemy-psychology`. Связей с концепциями: **9**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; том: 12; редакция: Second, completely revised edition.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-kathara"></a>
+### ESOT-KATHARA — Kathara Bio-Spiritual Healing System (materials)
+
+Ashayana Deane / MCEO (n.d.). [Источник / библиографическая запись](<https://search.worldcat.org/search?q=Kathara+Bio-Spiritual+Healing+System>).
+
+Тип: `esoteric-primary`; статус: `bibliographic-search`; область: `keylontic`. Связей с концепциями: **261**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-esot-leadbeater"></a>
+### ESOT-LEADBEATER — The Chakras: A Monograph
+
+C. W. Leadbeater (1938). [Источник / библиографическая запись](<https://siris-libraries.si.edu/ipac20/ipac.jsp?index=BC&term=39088015980089>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `theosophy`. Связей с концепциями: **72**; локализованных отрывков: **0**.
+
+издатель: Theosophical Publishing House; редакция: Second edition.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-miller-fib"></a>
+### ESOT-MILLER-FIB — Принцип Фибоначчи в магии и эзотерике: тайна золотой спирали и закон приумножения
+
+Ведана Миллер (2026 or earlier; undated original). [Источник / библиографическая запись](<https://github.com/kotenev/keum-3d-vr/blob/main/mkdocs/encyclopedia/fibonacci-sacred-geometry.md>).
+
+Тип: `user-supplied-primary-text`; статус: `user-supplied-text-not-independent-source`; область: `contemporary-symbolism`. Связей с концепциями: **12**; локализованных отрывков: **0**.
+
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+<a id="ref-esot-regardie"></a>
+### ESOT-REGARDIE — The Golden Dawn: An Account of the Teachings, Rites, and Ceremonies of the Hermetic Order of the Golden Dawn
+
+Israel Regardie (1937–1940). [Источник / библиографическая запись](<https://www.finna.fi/Record/abo.994087063405972>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `ceremonial-magic`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+
+издатель: Aries Press; том: 1–4.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-russell"></a>
+### ESOT-RUSSELL — The Universal One
+
+Walter Russell (1926). [Источник / библиографическая запись](<https://www.loc.gov/item/27004508/>).
+
+Тип: `esoteric-primary`; статус: `verified-digitized-book`; область: `alternative-cosmology`. Связей с концепциями: **116**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-esot-russell-light"></a>
+### ESOT-RUSSELL-LIGHT — The Secret of Light
+
+Walter Russell (1994). [Источник / библиографическая запись](<https://lccn.loc.gov/94242531>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `russell-cosmology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: University of Science and Philosophy; редакция: 3rd edition.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-sefer"></a>
+### ESOT-SEFER — Sefer Yetzirah
+
+Traditional (ancient/medieval). [Источник / библиографическая запись](<https://www.sefaria.org/Sefer_Yetzirah>).
+
+Тип: `esoteric-primary`; статус: `verified-text-collection`; область: `jewish-mysticism`. Связей с концепциями: **45**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-esot-steiner"></a>
+### ESOT-STEINER — An Outline of Occult Science
+
+Rudolf Steiner (1914). [Источник / библиографическая запись](<https://www.rudolfsteinerelib.org/Books/GA013/English/index.php>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `anthroposophy`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+
+издатель: Theosophical Publishing Society; редакция: English edition translated from the fourth German edition of 1913.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-esot-zohar"></a>
+### ESOT-ZOHAR — Zohar
+
+Traditional (13th century corpus). [Источник / библиографическая запись](<https://www.sefaria.org/Zohar>).
+
+Тип: `esoteric-primary`; статус: `verified-text-collection`; область: `jewish-mysticism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-exp-alberts"></a>
+### EXP-ALBERTS — Molecular Biology of the Cell
+
+Bruce Alberts; Rebecca Heald; Alexander Johnson; David Morgan; Martin Raff; Keith Roberts; Peter Walter (2022). [Источник / библиографическая запись](<https://wwnorton.co.uk/books/9780393884852-molecular-biology-of-the-cell>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `cell biology`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+
+издатель: W. W. Norton &amp; Company; редакция: Seventh edition, international edition.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-avalon"></a>
+### EXP-AVALON — The Serpent Power
+
+Arthur Avalon (1919). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000501491>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `tantra`. Связей с концепциями: **90**; локализованных отрывков: **0**.
+
+издатель: Luzac &amp; Co..
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-bekenstein"></a>
+### EXP-BEKENSTEIN — Black Holes and Entropy
+
+Jacob D. Bekenstein (1973). [Источник / библиографическая запись](<https://doi.org/10.1103/PhysRevD.7.2333>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `gravity`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+
+DOI: 10.1103/PhysRevD.7.2333.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://journals.aps.org/prd/abstract/10.1103/PhysRevD.7.2333>); флаг полного текста: нет.
+
+<a id="ref-exp-berry"></a>
+### EXP-BERRY — Quantal Phase Factors Accompanying Adiabatic Changes
+
+Michael V. Berry (1984). [Источник / библиографическая запись](<https://doi.org/10.1098/rspa.1984.0023>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `quantum phase`. Связей с концепциями: **91**; локализованных отрывков: **0**.
+
+DOI: 10.1098/rspa.1984.0023.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://doi.org/10.1098/rspa.1984.0023>); флаг полного текста: нет.
+
+<a id="ref-exp-bohm-1952"></a>
+### EXP-BOHM-1952 — A Suggested Interpretation of the Quantum Theory in Terms of "Hidden" Variables. I
+
+David Bohm (1952). [Источник / библиографическая запись](<https://doi.org/10.1103/PhysRev.85.166>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `quantum theory`. Связей с концепциями: **114**; локализованных отрывков: **0**.
+
+DOI: 10.1103/PhysRev.85.166.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://journals.aps.org/pr/abstract/10.1103/PhysRev.85.166>); флаг полного текста: нет.
+
+<a id="ref-exp-bohm-order"></a>
+### EXP-BOHM-ORDER — Wholeness and the Implicate Order
+
+David Bohm (1980). [Источник / библиографическая запись](<https://www.routledge.com/The-Essential-David-Bohm/Nichol/p/book/9780415289788>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `cosmology`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+
+издатель: Routledge &amp; Kegan Paul; редакция: 1.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.routledge.com/The-Essential-David-Bohm/Nichol/p/book/9780415289788>); флаг полного текста: нет.
+
+<a id="ref-exp-carlson"></a>
+### EXP-CARLSON — A double-blind test of astrology
+
+Shawn Carlson (1985). [Источник / библиографическая запись](<https://doi.org/10.1038/318419a0>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `empirical test of astrology`. Связей с концепциями: **33**; локализованных отрывков: **0**.
+
+DOI: 10.1038/318419a0.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://doi.org/10.1038/318419a0>); флаг полного текста: нет.
+
+<a id="ref-exp-carroll"></a>
+### EXP-CARROLL — Spacetime and Geometry: An Introduction to General Relativity
+
+Sean M. Carroll (2004). [Источник / библиографическая запись](<https://katalog.bibliothek.kit.edu/bib/251497>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+
+издатель: Addison Wesley; ISBN: 0805387323.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://katalog.bibliothek.kit.edu/bib/251497>); флаг полного текста: нет.
+
+<a id="ref-exp-coxeter-geom"></a>
+### EXP-COXETER-GEOM — Introduction to Geometry
+
+H. S. M. Coxeter (1961). [Источник / библиографическая запись](<https://obnb.uk/p12213767-introduction-to-geometry>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `geometry`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: Wiley; редакция: 1.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://obnb.uk/p12213767-introduction-to-geometry>); флаг полного текста: нет.
+
+<a id="ref-exp-critchlow"></a>
+### EXP-CRITCHLOW — Order in Space: A Design Source Book
+
+Keith Critchlow (1969). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA19026987>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `geometry`. Связей с концепциями: **137**; локализованных отрывков: **0**.
+
+издатель: Thames and Hudson.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-einstein-1905"></a>
+### EXP-EINSTEIN-1905 — Zur Elektrodynamik bewegter Körper
+
+Albert Einstein (1905). [Источник / библиографическая запись](<https://doi.org/10.1002/andp.19053221004>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+
+DOI: 10.1002/andp.19053221004.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19053221004>); флаг полного текста: нет.
+
+<a id="ref-exp-eliade-forge"></a>
+### EXP-ELIADE-FORGE — The Forge and the Crucible: The Origins and Structure of Alchemy
+
+Mircea Eliade (1979). [Источник / библиографическая запись](<https://press.uchicago.edu/ucp/books/book/chicago/F/bo3643675.html>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `alchemy`. Связей с концепциями: **20**; локализованных отрывков: **0**.
+
+издатель: University of Chicago Press; редакция: Second edition.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-frazer"></a>
+### EXP-FRAZER — The Golden Bough: A Study in Comparative Religion
+
+James George Frazer (1890). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA35567128>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `comparative religion`. Связей с концепциями: **54**; локализованных отрывков: **0**.
+
+издатель: Macmillan; том: 1–2.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-gabor"></a>
+### EXP-GABOR — A New Microscopic Principle
+
+Dennis Gabor (1948). [Источник / библиографическая запись](<https://www.nature.com/articles/161777a0>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `holography`. Связей с концепциями: **32**; локализованных отрывков: **0**.
+
+журнал: Nature; том: 161; выпуск: 4098; страницы записи: 777–778; DOI: 10.1038/161777a0.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.nature.com/articles/161777a0>); флаг полного текста: нет.
+
+<a id="ref-exp-griffiths"></a>
+### EXP-GRIFFITHS — Introduction to Electrodynamics
+
+David J. Griffiths (2013). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BB11401820>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **116**; локализованных отрывков: **0**.
+
+издатель: Pearson; редакция: 4th edition, international edition.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-grof"></a>
+### EXP-GROF — Beyond the Brain: Birth, Death, and Transcendence in Psychotherapy
+
+Stanislav Grof (1985). [Источник / библиографическая запись](<https://lccn.loc.gov/85014882>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `transpersonal psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: State University of New York Press.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-kittel"></a>
+### EXP-KITTEL — Introduction to Solid State Physics
+
+Charles Kittel (1953). [Источник / библиографическая запись](<https://katalog.bibliothek.kit.edu/bib/778257>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **87**; локализованных отрывков: **0**.
+
+издатель: Wiley.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-lawlor"></a>
+### EXP-LAWLOR — Sacred Geometry: Philosophy and Practice
+
+Robert Lawlor (1982). [Источник / библиографическая запись](<https://lib.huflit.edu.vn/en/tai-lieu/21155>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `symbolism`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: Thames and Hudson.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-lorenz"></a>
+### EXP-LORENZ — Deterministic Nonperiodic Flow
+
+Edward N. Lorenz (1963). [Источник / библиографическая запись](<https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `chaos`. Связей с концепциями: **57**; локализованных отрывков: **0**.
+
+журнал: Journal of the Atmospheric Sciences; том: 20; выпуск: 2; страницы записи: 130–141; DOI: 10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://journals.ametsoc.org/view/journals/atsc/20/2/1520-0469_1963_020_0130_dnf_2_0_co_2.xml>); флаг полного текста: нет.
+
+<a id="ref-exp-maldacena"></a>
+### EXP-MALDACENA — The Large-N Limit of Superconformal Field Theories and Supergravity
+
+Juan Maldacena (1999). [Источник / библиографическая запись](<https://doi.org/10.1023/A:1026654312961>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `holographic duality`. Связей с концепциями: **105**; локализованных отрывков: **0**.
+
+DOI: 10.1023/A:1026654312961.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://link.springer.com/article/10.1023/A:1026654312961>); флаг полного текста: нет.
+
+<a id="ref-exp-melchizedek"></a>
+### EXP-MELCHIZEDEK — The Ancient Secret of the Flower of Life, Volume One
+
+Drunvalo Melchizedek (1999). [Источник / библиографическая запись](<https://www.lighttechnology.com/store/books/ancient-secret-flower-life-volume-one>).
+
+Тип: `esoteric-primary`; статус: `editor-reviewed-metadata`; область: `modern esotericism`. Связей с концепциями: **100**; локализованных отрывков: **0**.
+
+издатель: Light Technology Publishing; том: 1.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-penrose-road"></a>
+### EXP-PENROSE-ROAD — The Road to Reality: A Complete Guide to the Laws of the Universe
+
+Roger Penrose (2004). [Источник / библиографическая запись](<https://ndlsearch.ndl.go.jp/books/R100000002-I000007674737>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `mathematical physics`. Связей с концепциями: **73**; локализованных отрывков: **0**.
+
+издатель: Jonathan Cape.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-popper"></a>
+### EXP-POPPER — The Logic of Scientific Discovery
+
+Karl R. Popper (1959). [Источник / библиографическая запись](<https://www.finna.fi/Record/helka.994275753506253>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `philosophy of science`. Связей с концепциями: **103**; локализованных отрывков: **0**.
+
+издатель: Hutchinson.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-prigogine"></a>
+### EXP-PRIGOGINE — Order Out of Chaos: Man's New Dialogue with Nature
+
+Ilya Prigogine; Isabelle Stengers (1984). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA07522507>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `dynamics`. Связей с концепциями: **57**; локализованных отрывков: **0**.
+
+издатель: Bantam Books.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-rosa"></a>
+### EXP-ROSA — A Close Look at Therapeutic Touch
+
+Linda Rosa; Emily Rosa; Larry Sarner; Stephen Barrett (1998). [Источник / библиографическая запись](<https://doi.org/10.1001/jama.279.13.1005>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `empirical test of therapeutic touch`. Связей с концепциями: **122**; локализованных отрывков: **0**.
+
+DOI: 10.1001/jama.279.13.1005.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/9533499/>); флаг полного текста: нет.
+
+<a id="ref-exp-sagan"></a>
+### EXP-SAGAN — The Demon-Haunted World: Science as a Candle in the Dark
+
+Carl Sagan (1995). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA2765956X?l=en>).
+
+Тип: `book`; статус: `editor-reviewed-metadata`; область: `critical thinking`. Связей с концепциями: **84**; локализованных отрывков: **0**.
+
+издатель: Random House; редакция: 1st edition.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-exp-weyl"></a>
+### EXP-WEYL — Symmetry
+
+Hermann Weyl (1952). [Источник / библиографическая запись](<https://obnb.uk/p7652121-symmetry>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `symmetry`. Связей с концепциями: **137**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press.
+
+**Границы использования:** Category-level reading candidate; not verified claim-level evidence
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://obnb.uk/p7652121-symmetry>); флаг полного текста: нет.
+
+<a id="ref-hist-eliade"></a>
+### HIST-ELIADE — The Sacred and the Profane: The Nature of Religion
+
+Mircea Eliade (1959). [Источник / библиографическая запись](<https://www.si.edu/object/sacred-and-profane-nature-religion-translated-french-willard-r-trask%3Asiris_sil_824507>).
+
+Тип: `religious-studies`; статус: `editor-reviewed-metadata`; область: `religious-studies`. Связей с концепциями: **76**; локализованных отрывков: **0**.
+
+издатель: Harcourt, Brace; редакция: First American edition.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-hist-faivre"></a>
+### HIST-FAIVRE — Access to Western Esotericism
+
+Antoine Faivre (1994). [Источник / библиографическая запись](<https://openlibrary.org/books/OL1078774M/Access_to_Western_esotericism>).
+
+Тип: `secondary`; статус: `editor-reviewed-metadata`; область: `western-esotericism`. Связей с концепциями: **93**; локализованных отрывков: **0**.
+
+издатель: State University of New York Press; ISBN: 9780791421789.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://openlibrary.org/books/OL1078774M/Access_to_Western_esotericism>); флаг полного текста: нет.
+
+<a id="ref-hist-garb"></a>
+### HIST-GARB — Jewish Mysticism (academic chapter)
+
+Jonathan Garb (2025). [Источник / библиографическая запись](<https://content-webapi.tuni.fi/proxy/public/2025-01/prism-background-volume_0.pdf>).
+
+Тип: `academic-history`; статус: `verified-chapter`; область: `religious-studies`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-hist-hanegraaff"></a>
+### HIST-HANEGRAAFF — New Age Religion and Western Culture: Esotericism in the Mirror of Secular Thought
+
+Wouter J. Hanegraaff (1996). [Источник / библиографическая запись](<https://kansalliskirjasto.finna.fi/Record/helka.999620353506253>).
+
+Тип: `academic-history`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **182**; локализованных отрывков: **0**.
+
+издатель: E. J. Brill; ISBN: 9004106952.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://kansalliskirjasto.finna.fi/Record/helka.999620353506253>); флаг полного текста: нет.
+
+<a id="ref-hist-idel"></a>
+### HIST-IDEL — Kabbalah: New Perspectives
+
+Moshe Idel (1988). [Источник / библиографическая запись](<https://iucat.iu.edu/iub/4134187>).
+
+Тип: `academic-history`; статус: `editor-reviewed-metadata`; область: `religious-studies`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издатель: Yale University Press; ISBN: 0300038607.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://iucat.iu.edu/iub/4134187>); флаг полного текста: нет.
+
+<a id="ref-hist-james"></a>
+### HIST-JAMES — The Varieties of Religious Experience
+
+William James (1902). [Источник / библиографическая запись](<https://wellcomecollection.org/works/wkfv6fww>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `religious-experience`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: Longmans, Green; редакция: 1902 edition.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://wellcomecollection.org/works/wkfv6fww>); флаг полного текста: нет.
+
+<a id="ref-hist-scholem"></a>
+### HIST-SCHOLEM — Major Trends in Jewish Mysticism
+
+Gershom Scholem (1941). [Источник / библиографическая запись](<https://blogs.bard.edu/arendtcollection/scholem-major-trends-in-jewish-mysticism/>).
+
+Тип: `academic-history`; статус: `editor-reviewed-metadata`; область: `religious-studies`. Связей с концепциями: **32**; локализованных отрывков: **0**.
+
+издатель: Schocken Publishing House.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://blogs.bard.edu/arendtcollection/scholem-major-trends-in-jewish-mysticism/>); флаг полного текста: нет.
+
+<a id="ref-hist-thompson"></a>
+### HIST-THOMPSON — On Growth and Form
+
+D'Arcy Wentworth Thompson (1917). [Источник / библиографическая запись](<https://www.biodiversitylibrary.org/bibliography/11332>).
+
+Тип: `scientific-classic`; статус: `editor-reviewed-metadata`; область: `morphogenesis`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; редакция: 1.
+
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.biodiversitylibrary.org/bibliography/11332>); флаг полного текста: нет.
+
+<a id="ref-img-alchemical-collage"></a>
+### IMG-ALCHEMICAL-COLLAGE — Alchemical tree, seals and ring — user-supplied composite image
+
+Unverified (undetermined). [Источник / библиографическая запись](<https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/results/babbitt_33_manifest.json>).
+
+Тип: `user-supplied-visual-primary`; статус: `user-image-visible; attribution unverified`; область: `alchemy-iconography`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+**Границы использования:** Visual source only; link points to source-image manifest, not published raster or historical edition
+
+<a id="ref-img-alchemical-key"></a>
+### IMG-ALCHEMICAL-KEY — The Alchemical Key — user-supplied image
+
+Unverified (undetermined). [Источник / библиографическая запись](<https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/results/babbitt_33_manifest.json>).
+
+Тип: `user-supplied-visual-primary`; статус: `user-image-visible; attribution unverified`; область: `alchemy-iconography`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+**Границы использования:** Visual source only; link points to source-image manifest, not published raster or historical edition
+
+<a id="ref-math-adams"></a>
+### MATH-ADAMS — The Knot Book
+
+Colin C. Adams (2004). [Источник / библиографическая запись](<https://openlibrary.org/books/OL3308051M/The_knot_book>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `topology`. Связей с концепциями: **50**; локализованных отрывков: **0**.
+
+издатель: American Mathematical Society; ISBN: 0821836781.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://openlibrary.org/books/OL3308051M/The_knot_book>); флаг полного текста: нет.
+
+<a id="ref-math-arnold"></a>
+### MATH-ARNOLD — Mathematical Methods of Classical Mechanics
+
+V. I. Arnold (1978). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-1-4757-1693-1>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `dynamical-systems`. Связей с концепциями: **124**; локализованных отрывков: **0**.
+
+издатель: Springer-Verlag; редакция: 1; DOI: 10.1007/978-1-4757-1693-1; ISBN: 9781475716931.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-1-4757-1693-1>); флаг полного текста: нет.
+
+<a id="ref-math-chung"></a>
+### MATH-CHUNG — Spectral Graph Theory
+
+Fan R. K. Chung (1997). [Источник / библиографическая запись](<https://cseweb.ucsd.edu/~fan/research/spectral_graph.html>).
+
+Тип: `scientific`; статус: `verified-landing`; область: `graph-theory`. Связей с концепциями: **66**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-math-coxeter"></a>
+### MATH-COXETER — Regular Polytopes
+
+H. S. M. Coxeter (1973). [Источник / библиографическая запись](<https://ci.nii.ac.jp/ncid/BA00290731?l=en>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `polytopes`. Связей с концепциями: **140**; локализованных отрывков: **0**.
+
+издатель: Dover Publications; редакция: 3; ISBN: 0486614808.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://ci.nii.ac.jp/ncid/BA00290731?l=en>); флаг полного текста: нет.
+
+<a id="ref-math-euclid"></a>
+### MATH-EUCLID — Elements
+
+Euclid (classical). [Источник / библиографическая запись](<https://mathcs.clarku.edu/~djoyce/elements/elements.html>).
+
+Тип: `mathematics-classic`; статус: `text-collection`; область: `euclidean-geometry`. Связей с концепциями: **149**; локализованных отрывков: **0**.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+<a id="ref-math-koshy-fib"></a>
+### MATH-KOSHY-FIB — Fibonacci and Lucas Numbers with Applications
+
+Thomas Koshy (2001). [Источник / библиографическая запись](<https://onlinelibrary.wiley.com/doi/book/10.1002/9781118033067>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `fibonacci`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Wiley; DOI: 10.1002/9781118033067; ISBN: 9780471399698.
+
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://onlinelibrary.wiley.com/doi/book/10.1002/9781118033067>); флаг полного текста: нет.
+
+<a id="ref-math-kuramoto"></a>
+### MATH-KURAMOTO — The Kuramoto model: A simple paradigm for synchronization phenomena
+
+Juan A. Acebrón; L. L. Bonilla; Conrad J. Pérez Vicente; Félix Ritort; Renato Spigler (2005). [Источник / библиографическая запись](<https://doi.org/10.1103/RevModPhys.77.137>).
+
+Тип: `peer-reviewed`; статус: `verified-article`; область: `oscillators`. Связей с концепциями: **110**; локализованных отрывков: **1**.
+
+издание: Reviews of Modern Physics; издатель: American Physical Society (APS); том: 77; выпуск: 1; страницы записи: 137-185; DOI: 10.1103/revmodphys.77.137.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [PAGE-KURAMOTO-2005-139](bibliography-coverage-audit.md#passage-page-kuramoto-2005-139).
+
+<a id="ref-math-mandelbrot"></a>
+### MATH-MANDELBROT — The Fractal Geometry of Nature
+
+Benoit B. Mandelbrot (1982). [Источник / библиографическая запись](<https://libcat.weber.edu/bib/852444>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `fractals`. Связей с концепциями: **61**; локализованных отрывков: **0**.
+
+издатель: W. H. Freeman; ISBN: 0716711869.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://libcat.weber.edu/bib/852444>); флаг полного текста: нет.
+
+<a id="ref-math-newman"></a>
+### MATH-NEWMAN — Networks: An Introduction
+
+M. E. J. Newman (2010). [Источник / библиографическая запись](<https://academic.oup.com/book/27303>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `networks`. Связей с концепциями: **38**; локализованных отрывков: **0**.
+
+издатель: Oxford University Press; редакция: 1; DOI: 10.1093/acprof:oso/9780199206650.001.0001; ISBN: 9780199206650.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/27303>); флаг полного текста: нет.
+
+<a id="ref-math-nist"></a>
+### MATH-NIST — Digital Library of Mathematical Functions
+
+NIST (2010–). [Источник / библиографическая запись](<https://dlmf.nist.gov/>).
+
+Тип: `scientific`; статус: `verified-landing`; область: `mathematical-functions`. Связей с концепциями: **178**; локализованных отрывков: **1**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [SECTION-NIST-FIBONACCI-DEFINITION](bibliography-coverage-audit.md#passage-section-nist-fibonacci-definition).
+
+<a id="ref-math-strogatz"></a>
+### MATH-STROGATZ — Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering
+
+Steven H. Strogatz (2015). [Источник / библиографическая запись](<https://katalog.bibliothek.kit.edu/bib/1012130>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `dynamics`. Связей с концепциями: **129**; локализованных отрывков: **0**.
+
+издатель: Westview Press; редакция: 2; ISBN: 9780813349107.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://katalog.bibliothek.kit.edu/bib/1012130>); флаг полного текста: нет.
+
+<a id="ref-math-vajda-fib"></a>
+### MATH-VAJDA-FIB — Fibonacci &amp; Lucas Numbers, and the Golden Section: Theory and Applications
+
+Steven Vajda (1989). [Источник / библиографическая запись](<https://www.finna.fi/Record/abo.9913751347705972>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `fibonacci`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Ellis Horwood; ISBN: 0470215089.
+
+**Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.finna.fi/Record/abo.9913751347705972>); флаг полного текста: нет.
+
+<a id="ref-phys-einstein"></a>
+### PHYS-EINSTEIN — Relativity: The Special &amp; the General Theory, a Popular Exposition
+
+Albert Einstein (1920). [Источник / библиографическая запись](<https://catalogue.nli.ie/Record/vtls000479949/HoldingsILS>).
+
+Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **67**; локализованных отрывков: **0**.
+
+издатель: Methuen &amp; Co.; редакция: 2nd edition.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-phys-jackson"></a>
+### PHYS-JACKSON — Classical Electrodynamics
+
+John David Jackson (1998). [Источник / библиографическая запись](<https://www.wiley.com/en-us/Classical%2BElectrodynamics%2C%2B3rd%2BEdition-p-9780471309321>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **91**; локализованных отрывков: **0**.
+
+издатель: Wiley; редакция: 3; ISBN: 9780471309321.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.wiley.com/en-us/Classical%2BElectrodynamics%2C%2B3rd%2BEdition-p-9780471309321>); флаг полного текста: нет.
+
+<a id="ref-phys-maxwell"></a>
+### PHYS-MAXWELL — A Treatise on Electricity and Magnetism
+
+James Clerk Maxwell (1873). [Источник / библиографическая запись](<https://www.loc.gov/item/03015568/>).
+
+Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **80**; локализованных отрывков: **0**.
+
+издатель: Clarendon Press.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.loc.gov/item/03015568/>); флаг полного текста: нет.
+
+<a id="ref-phys-newton"></a>
+### PHYS-NEWTON — Philosophiæ Naturalis Principia Mathematica
+
+Isaac Newton (1687). [Источник / библиографическая запись](<https://library.si.edu/digital-library/book/philosophiaenat00newt>).
+
+Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `classical-physics`. Связей с концепциями: **95**; локализованных отрывков: **0**.
+
+издатель: Royal Society; printed by Joseph Streater, London; редакция: 1.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://library.si.edu/digital-library/book/philosophiaenat00newt>); флаг полного текста: нет.
+
+<a id="ref-phys-saffman"></a>
+### PHYS-SAFFMAN — Vortex Dynamics
+
+Philip G. Saffman (1992). [Источник / библиографическая запись](<https://katalog.bibliothek.kit.edu/bib/165716>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `fluid-dynamics`. Связей с концепциями: **39**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; ISBN: 052142058X.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://katalog.bibliothek.kit.edu/bib/165716>); флаг полного текста: нет.
+
+<a id="ref-phys-weinberg"></a>
+### PHYS-WEINBERG — Cosmology
+
+Steven Weinberg (2008). [Источник / библиографическая запись](<https://academic.oup.com/book/53040>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `cosmology`. Связей с концепциями: **73**; локализованных отрывков: **0**.
+
+издатель: Oxford University Press; ISBN: 9780198526827.
+
+**Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://academic.oup.com/book/53040>); флаг полного текста: нет.
+
+<a id="ref-psy-deci-ryan"></a>
+### PSY-DECI-RYAN — The "What" and "Why" of Goal Pursuits: Human Needs and the Self-Determination of Behavior
+
+Edward L. Deci and Richard M. Ryan (2000). [Источник / библиографическая запись](<https://doi.org/10.1207/S15327965PLI1104_01>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+DOI: 10.1207/S15327965PLI1104\_01.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.tandfonline.com/doi/abs/10.1207/s15327965pli1104_01>); флаг полного текста: нет.
+
+<a id="ref-psy-jung-arch"></a>
+### PSY-JUNG-ARCH — The Archetypes and the Collective Unconscious
+
+C. G. Jung (1959). [Источник / библиографическая запись](<https://sheffield.contentdm.oclc.org/digital/api/collection/p15847coll6/id/8581/download>).
+
+Тип: `psychology-classic`; статус: `editor-reviewed-metadata`; область: `analytical-psychology`. Связей с концепциями: **70**; локализованных отрывков: **0**.
+
+издатель: Routledge &amp; Kegan Paul; том: 9, part 1.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-psy-maslow"></a>
+### PSY-MASLOW — A Theory of Human Motivation
+
+Abraham H. Maslow (1943). [Источник / библиографическая запись](<https://doi.org/10.1037/h0054346>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+DOI: 10.1037/h0054346.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://cir.nii.ac.jp/crid/1360011143962954368>); флаг полного текста: нет.
+
+<a id="ref-psy-minov"></a>
+### PSY-MINOV — Map of the Human Soul (diagram, 2012)
+
+Zoran Minov (2012). [Источник / библиографическая запись](<https://github.com/kotenev/keum-3d-vr/blob/main/reconstruction/sources/additional_10/66285.jpg>).
+
+Тип: `user-supplied-primary-image`; статус: `verified-user-image`; область: `authored-model`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-psy-rogers"></a>
+### PSY-ROGERS — On Becoming a Person: A Therapist's View of Psychotherapy
+
+Carl R. Rogers (1961). [Источник / библиографическая запись](<https://catalog.williamjames.edu/bib/611>).
+
+Тип: `psychology-classic`; статус: `editor-reviewed-metadata`; область: `humanistic-psychology`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+издатель: Houghton Mifflin.
+
+**Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+<a id="ref-rev-adler-barabe-jean-history"></a>
+### REV-ADLER-BARABE-JEAN-HISTORY — A History of the Study of Phyllotaxis
+
+I. Adler; D. Barabe; R. V. Jean (1997). [Источник / библиографическая запись](<https://academic.oup.com/aob/article-abstract/80/3/231/2587655>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1006/anbo.1997.0422.
+
+**Границы использования:** Historical review of plant pattern research, mathematical models and causal hypotheses; contextual source, not a proof of universal Fibonacci patterns.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://academic.oup.com/aob/article-abstract/80/3/231/2587655>); флаг полного текста: нет.
+
+<a id="ref-rev-adler-contact-pressure-1974"></a>
+### REV-ADLER-CONTACT-PRESSURE-1974 — A model of contact pressure in phyllotaxis
+
+Irving Adler (1974). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/4836880/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Theoretical Biology; том: 45; выпуск: 1; страницы записи: 1–79; DOI: 10.1016/0022-5193(74)90043-5.
+
+**Границы использования:** Historical mathematical contact-pressure model of plant phyllotaxis; comparative modelling source, not validation of KEUM claims. Relevance assessed from title and published scholarly citation; full text not reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/4836880/>); флаг полного текста: нет.
+
+<a id="ref-rev-adler-contact-pressure-1977"></a>
+### REV-ADLER-CONTACT-PRESSURE-1977 — The consequences of contact pressure in phyllotaxis
+
+Irving Adler (1977). [Источник / библиографическая запись](<https://doi.org/10.1016/0022-5193(77)90077-7>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Theoretical Biology; том: 65; выпуск: 1; страницы записи: 29–77; DOI: 10.1016/0022-5193(77)90077-7.
+
+**Границы использования:** Mathematical contact-pressure model of helical point lattices and minimum geodesic distance; comparative geometry and biological modeling, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/850422/>); флаг полного текста: нет.
+
+<a id="ref-rev-antos-magnetic-vortex"></a>
+### REV-ANTOS-MAGNETIC-VORTEX — Magnetic Vortex Dynamics
+
+Roman Antos; YoshiChika Otani; Junya Shibata (2008). [Источник / библиографическая запись](<https://doi.org/10.1143/jpsj.77.031004>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of the Physical Society of Japan; том: 77; выпуск: 3; страницы записи: 031004; DOI: 10.1143/jpsj.77.031004.
+
+**Границы использования:** Review of spin-vortex dynamics in patterned ferromagnets, chirality, polarity and coupled excitations; comparative micromagnetic modeling only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.jstage.jst.go.jp/article/jpsj/77/3/77_3_031004/_article/-char/en>); флаг полного текста: нет.
+
+<a id="ref-rev-arnold-kozlov-neishtadt"></a>
+### REV-ARNOLD-KOZLOV-NEISHTADT — Mathematical Aspects of Classical and Celestial Mechanics
+
+Vladimir I. Arnold; Valery V. Kozlov; Anatoly I. Neishtadt (2006). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-540-48926-9>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `dynamical systems and celestial mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-540-48926-9.
+
+**Границы использования:** Mathematical reference for orbital dynamics and perturbation theory, not evidence for esoteric planetary alignments.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-540-48926-9>); флаг полного текста: нет.
+
+<a id="ref-rev-ashurst-meiburg-shear-layers"></a>
+### REV-ASHURST-MEIBURG-SHEAR-LAYERS — Three-dimensional shear layers via vortex dynamics
+
+W. T. Ashurst; Eckart Meiburg (1988). [Источник / библиографическая запись](<https://doi.org/10.1017/S0022112088000928>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 189; страницы записи: 87–116; DOI: 10.1017/S0022112088000928.
+
+**Границы использования:** Discrete vortex dynamics simulations of three-dimensional shear layers, including formation of streamwise vortices and comparison with flow visualization experiments; comparative hydrodynamic method only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/threedimensional-shear-layers-via-vortex-dynamics/ED5BCE5F471E35869CD610E97F55E4BA>); флаг полного текста: нет.
+
+<a id="ref-rev-asprem-disenchantment"></a>
+### REV-ASPREM-DISENCHANTMENT — The Problem of Disenchantment: Scientific Naturalism and Esoteric Discourse, 1900–1939
+
+Egil Asprem (2014). [Источник / библиографическая запись](<https://library.arce.org/portal/Record/34469/Details>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of science and esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1163/9789004254947.
+
+**Границы использования:** Comparative historical framework for distinguishing scientific naturalism from esoteric discourse; not direct evidence about Keylontic Science.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://library.arce.org/portal/Record/34469/Details>); флаг полного текста: нет.
+
+<a id="ref-rev-asprem-strube-approaches"></a>
+### REV-ASPREM-STRUBE-APPROACHES — New Approaches to the Study of Esotericism
+
+Egil Asprem; Julian Strube (eds.) (2021). [Источник / библиографическая запись](<https://ucrisportal.univie.ac.at/en/publications/new-approaches-to-the-study-of-esotericism/>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `methodology of esotericism studies`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1163/9789004446458.
+
+**Границы использования:** Religious-studies methodology for contextualizing modern esoteric teachings; not direct evidence about Keylontic Science.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://ucrisportal.univie.ac.at/en/publications/new-approaches-to-the-study-of-esotericism/>); флаг полного текста: нет.
+
+<a id="ref-rev-baik-bernal-granlund-ol-aerofoils"></a>
+### REV-BAIK-BERNAL-GRANLUND-OL-AEROFOILS — Unsteady force generation and vortex dynamics of pitching and plunging aerofoils
+
+Yeon Sik Baik; Luis P. Bernal; Kenneth Granlund; Michael V. Ol (2012). [Источник / библиографическая запись](<https://doi.org/10.1017/jfm.2012.318>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 709; страницы записи: 37–68; DOI: 10.1017/jfm.2012.318.
+
+**Границы использования:** Experimental measurements of leading-edge vortex motion, circulation and aerodynamic forces in pitching and plunging aerofoils. Comparative fluid-dynamics modeling only; not evidence for KEUM metaphysical fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/unsteady-force-generation-and-vortex-dynamics-of-pitching-and-plunging-aerofoils/BF631B736953ADF0AE75E1452A55C842>); флаг полного текста: нет.
+
+<a id="ref-rev-banica-vega-singular-vortex"></a>
+### REV-BANICA-VEGA-SINGULAR-VORTEX — On the Stability of a Singular Vortex Dynamics
+
+Valeria Banica; Luis Vega (2009). [Источник / библиографическая запись](<https://doi.org/10.1007/s00220-008-0682-3>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Communications in Mathematical Physics; том: 286; выпуск: 2; страницы записи: 593–627; DOI: 10.1007/s00220-008-0682-3.
+
+**Границы использования:** Mathematical stability of corner formation in vortex filament dynamics using the Hasimoto transform and a variable-coefficient Gross–Pitaevskii equation; comparative mathematical model only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://link.springer.com/article/10.1007/s00220-008-0682-3>); флаг полного текста: нет.
+
+<a id="ref-rev-barenghi-donnelly-vinen"></a>
+### REV-BARENGHI-DONNELLY-VINEN — Quantized Vortex Dynamics and Superfluid Turbulence
+
+C. F. Barenghi; R. J. Donnelly; W. F. Vinen (eds.) (2001). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/3-540-45542-6>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `superfluid dynamics`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1007/3-540-45542-6; ISBN: 9783540422266.
+
+**Границы использования:** Comparison with physical quantized vortices in superfluids, not evidence for etheric vortices or Babbitt's historical model.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/3-540-45542-6>); флаг полного текста: нет.
+
+<a id="ref-rev-bartlett-thompson-meristem"></a>
+### REV-BARTLETT-THOMPSON-MERISTEM — Meristem identity and phyllotaxis in inflorescence development
+
+Madelaine E. Bartlett; Beth Thompson (2014). [Источник / библиографическая запись](<https://doi.org/10.3389/fpls.2014.00508>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Frontiers in Plant Science; том: 5; страницы записи: 508; DOI: 10.3389/fpls.2014.00508.
+
+**Границы использования:** Peer-reviewed focused review of developmental transitions in organ arrangement, meristem identity, and hormonal regulation; comparative biological context, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2014.00508/full>); флаг полного текста: нет.
+
+<a id="ref-rev-bayer-transport-phyllotaxis"></a>
+### REV-BAYER-TRANSPORT-PHYLLOTAXIS — Integration of transport-based models for phyllotaxis and midvein formation
+
+Emmanuelle M. Bayer; Richard S. Smith; Therese Mandel; Naomi Nakayama; Michael Sauer; Przemyslaw Prusinkiewicz; Cris Kuhlemeier (2009). [Источник / библиографическая запись](<https://doi.org/10.1101/gad.497009>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Genes &amp; Development; том: 23; выпуск: 3; страницы записи: 373–384; DOI: 10.1101/gad.497009.
+
+**Границы использования:** Experimental analysis of PIN1 polarization and computer simulations of two auxin transport mechanisms in organ positioning and vein initiation; biological and computational comparison for concept 577 only.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/19204121/>); флаг полного текста: нет.
+
+<a id="ref-rev-bennett-affine"></a>
+### REV-BENNETT-AFFINE — Affine and Projective Geometry
+
+M. K. Bennett (1995). [Источник / библиографическая запись](<https://onlinelibrary.wiley.com/doi/book/10.1002/9781118032565>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1002/9781118032565; ISBN: 9780471113157.
+
+**Границы использования:** Affine and projective coordinates as modeling tools for visible geometry, not evidence of physical fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://onlinelibrary.wiley.com/doi/book/10.1002/9781118032565>); флаг полного текста: нет.
+
+<a id="ref-rev-bernard-thomas-handler-reynolds-stress"></a>
+### REV-BERNARD-THOMAS-HANDLER-REYNOLDS-STRESS — Vortex dynamics and the production of Reynolds stress
+
+Peter S. Bernard; James M. Thomas; Robert A. Handler (1993). [Источник / библиографическая запись](<https://doi.org/10.1017/S0022112093001843>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 253; страницы записи: 385–419; DOI: 10.1017/S0022112093001843.
+
+**Границы использования:** Direct numerical simulation of turbulent channel flow, tracking near-wall quasi-streamwise vortices and their role in producing Reynolds shear stress. Comparative fluid-dynamical modeling only; not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/vortex-dynamics-and-the-production-of-reynolds-stress/3F94F83A427871A88483E266025972A0>); флаг полного текста: нет.
+
+<a id="ref-rev-besnard-cytokinin"></a>
+### REV-BESNARD-CYTOKININ — Cytokinin signalling inhibitory fields provide robustness to phyllotaxis
+
+Fabrice Besnard et al. (2014). [Источник / библиографическая запись](<https://www.nature.com/articles/nature12791>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis and plant developmental biology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1038/nature12791.
+
+**Границы использования:** Experimental evidence for AHP6-mediated cytokinin signalling and temporal ordering of organ initiation in Arabidopsis; bounded biological comparison for spiral pattern robustness.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/nature12791>); флаг полного текста: нет.
+
+<a id="ref-rev-beutelspacher-rosenbaum"></a>
+### REV-BEUTELSPACHER-ROSENBAUM — Projective Geometry: From Foundations to Applications
+
+Albrecht Beutelspacher; Ute Rosenbaum (1998). [Источник / библиографическая запись](<https://libcat.weber.edu/bib/1011451>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+ISBN: 0521483646.
+
+**Границы использования:** Foundational projective geometry for plane and perspective modeling, not evidence for the physical claims of KEUM.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://libcat.weber.edu/bib/1011451>); флаг полного текста: нет.
+
+<a id="ref-rev-beutler-celestial-ii"></a>
+### REV-BEUTLER-CELESTIAL-II — Methods of Celestial Mechanics: Volume II: Application to Planetary System, Geodynamics and Satellite Geodesy
+
+Gerhard Beutler (2005). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/b137725>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `planetary dynamics and geodesy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1007/b137725.
+
+**Границы использования:** Physical comparison for rotation of Earth and planetary orbit calculations; not validation of symbolic correspondences.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/b137725>); флаг полного текста: нет.
+
+<a id="ref-rev-blanche-holography"></a>
+### REV-BLANCHE-HOLOGRAPHY — Optical Holography: Materials, Theory and Applications
+
+Pierre-Alexandre Blanche (ed.) (2019). [Источник / библиографическая запись](<https://experts.arizona.edu/en/publications/optical-holography-materials-theory-and-applications/>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `optical holography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1016/C2017-0-03402-X.
+
+**Границы использования:** Physical diffraction optics and computer-generated holograms provide a comparison and engineering method, not support for hypothetical etheric structures.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://experts.arizona.edu/en/publications/optical-holography-materials-theory-and-applications/>); флаг полного текста: нет.
+
+<a id="ref-rev-brandt-code"></a>
+### REV-BRANDT-CODE — Genetic Code, Text, and Scripture: Metaphors and Narration in German Molecular Biology
+
+Christina Brandt (2005). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/17152751/>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of molecular biology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1017/s0269889705000694.
+
+**Границы использования:** Historical analysis of metaphors of genetic information; does not support metaphysical DNA codes.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/17152751/>); флаг полного текста: нет.
+
+<a id="ref-rev-bugoslavsky-mgb2-vortex"></a>
+### REV-BUGOSLAVSKY-MGB2-VORTEX — Vortex dynamics in superconducting MgB2 and prospects for applications
+
+Y. Bugoslavsky; G. K. Perkins; X. Qi; L. F. Cohen; A. D. Caplin (2001). [Источник / библиографическая запись](<https://doi.org/10.1038/35069029>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Nature; том: 410; выпуск: 6828; страницы записи: 563–565; DOI: 10.1038/35069029.
+
+**Границы использования:** Experimental study of quantized flux vortex motion, pinning and creep in magnesium diboride, measured via critical current density and creep rate. Comparative physical modeling only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.nature.com/articles/35069029>); флаг полного текста: нет.
+
+<a id="ref-rev-casas-alvero-projective"></a>
+### REV-CASAS-ALVERO-PROJECTIVE — Analytic Projective Geometry
+
+Eduardo Casas-Alvero (2014). [Источник / библиографическая запись](<https://ems.press/books/etb/211>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.4171/138; ISBN: 9783037191385.
+
+**Границы использования:** Projective transformations, cross ratios and quadrics provide methods for reconstruction of geometric projections, not evidence for symbolic planetary or field claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://ems.press/books/etb/211>); флаг полного текста: нет.
+
+<a id="ref-rev-casse-projective"></a>
+### REV-CASSE-PROJECTIVE — Projective Geometry: An Introduction
+
+Rey Casse (2006). [Источник / библиографическая запись](<https://academic.oup.com/book/52911>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oso/9780199298853.001.0001.
+
+**Границы использования:** Homogeneous coordinates and invariants under projection for geometric reconstruction, without endorsing esoteric interpretations.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/52911>); флаг полного текста: нет.
+
+<a id="ref-rev-celletti-chaos"></a>
+### REV-CELLETTI-CHAOS — Stability and Chaos in Celestial Mechanics
+
+Alessandra Celletti (2010). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-540-85146-2>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `celestial mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-540-85146-2.
+
+**Границы использования:** Orbital dynamics and stability as a scientific comparison for planetary orbital alignment, not evidence for symbolic planetary effects.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-540-85146-2>); флаг полного текста: нет.
+
+<a id="ref-rev-chapman-perry-diffusion"></a>
+### REV-CHAPMAN-PERRY-DIFFUSION — A Diffusion Model of Phyllotaxis
+
+J. M. Chapman; R. Perry (1987). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordjournals.aob.a087457>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Annals of Botany; том: 60; выпуск: 4; страницы записи: 377–389; DOI: 10.1093/oxfordjournals.aob.a087457.
+
+**Границы использования:** Diffusion-based model of spiral leaf arrangement in dicotyledons, comparing directional and isotropic transport; comparative mathematical and biological model, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://academic.oup.com/aob/article-abstract/60/4/377/207774>); флаг полного текста: нет.
+
+<a id="ref-rev-chatterjee-crystal"></a>
+### REV-CHATTERJEE-CRYSTAL — Crystallography and the World of Symmetry
+
+Sanat K. Chatterjee (2008). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-540-69899-9>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-540-69899-9.
+
+**Границы использования:** Physical crystallography and periodic or aperiodic structures for comparison with pictured crystalline forms and sixfold symmetry; not a validation of Babbitt's light theory.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-540-69899-9>); флаг полного текста: нет.
+
+<a id="ref-rev-cox-subtle"></a>
+### REV-COX-SUBTLE — The Subtle Body: A Genealogy
+
+Simon Cox (2022). [Источник / библиографическая запись](<https://academic.oup.com/book/38999>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **11**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oso/9780197581032.001.0001.
+
+**Границы использования:** Historical context for notions of subtle bodies and chakras, not attribution of specific Hova taxonomy or validation of its existence.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/38999>); флаг полного текста: нет.
+
+<a id="ref-rev-coxeter-projective"></a>
+### REV-COXETER-PROJECTIVE — Projective Geometry
+
+H. S. M. Coxeter (1987). [Источник / библиографическая запись](<https://link.springer.com/book/9780387406237>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9780387406237.
+
+**Границы использования:** Projectivities and conics as mathematical methods for perspective and circular projection, not evidence for symbolic cosmology.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/9780387406237>); флаг полного текста: нет.
+
+<a id="ref-rev-crowdy-vortex-calculus-chapter"></a>
+### REV-CROWDY-VORTEX-CALCULUS-CHAPTER — A new calculus for two-dimensional vortex dynamics
+
+Darren Crowdy (2009). [Источник / библиографическая запись](<https://doi.org/10.1007/978-90-481-8584-9_4>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+сборник: 150 Years of Vortex Dynamics; издатель: Springer Netherlands; страницы записи: 25–40; DOI: 10.1007/978-90-481-8584-9\_4; ISBN сборника: 9789048185832, 9789048185849.
+
+**Границы использования:** Mathematical methods for two-dimensional vortex flow in multiply connected domains; contextual comparison for concept 361, not evidence for metaphysical KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://api.crossref.org/works/10.1007/978-90-481-8584-9_4>); флаг полного текста: нет.
+
+<a id="ref-rev-crowdy-vortex-calculus-journal"></a>
+### REV-CROWDY-VORTEX-CALCULUS-JOURNAL — A new calculus for two-dimensional vortex dynamics
+
+Darren Crowdy (2010). [Источник / библиографическая запись](<https://doi.org/10.1007/s00162-009-0098-5>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Theoretical and Computational Fluid Dynamics; том: 24; выпуск: 1–4; страницы записи: 9–24; DOI: 10.1007/s00162-009-0098-5.
+
+**Границы использования:** Mathematical methods for two-dimensional vortex flow in multiply connected domains; contextual comparison for concept 361, not evidence for metaphysical KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://api.crossref.org/works/10.1007/s00162-009-0098-5>); флаг полного текста: нет.
+
+<a id="ref-rev-cummings-strickland-phyllotaxis"></a>
+### REV-CUMMINGS-STRICKLAND-PHYLLOTAXIS — A Model of Phyllotaxis
+
+F. W. Cummings; J. C. Strickland (1998). [Источник / библиографическая запись](<https://doi.org/10.1006/jtbi.1998.0682>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Theoretical Biology; том: 192; выпуск: 4; страницы записи: 531–544; DOI: 10.1006/jtbi.1998.0682.
+
+**Границы использования:** Proposed mathematical description of plant spiral and whorl patterns using the Helmholtz equation; comparative mathematical method for concept 577, not a demonstration of esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/9782103/>); флаг полного текста: нет.
+
+<a id="ref-rev-de-graef-mchenry"></a>
+### REV-DE-GRAEF-MCHENRY — Structure of Materials: An Introduction to Crystallography, Diffraction and Symmetry
+
+Marc De Graef; Michael E. McHenry (2012). [Источник / библиографическая запись](<https://www.cambridge.org/highereducation/books/structure-of-materials/22A17D7856B8472E7B73B38F1147C0FD>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `materials crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781139051637.
+
+**Границы использования:** Scientific comparison for actual crystal structures and symmetry, not evidence for Babbitt's interpretation of light or esoteric crystal bodies.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/highereducation/books/structure-of-materials/22A17D7856B8472E7B73B38F1147C0FD>); флаг полного текста: нет.
+
+<a id="ref-rev-de-michelis-yoga"></a>
+### REV-DE-MICHELIS-YOGA — A History of Modern Yoga: Patanjali and Western Esotericism
+
+Elizabeth De Michelis (2005). [Источник / библиографическая запись](<https://www.bloomsbury.com/us/9780826487728/>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of modern yoga and esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9780826487728.
+
+**Границы использования:** Historical background for the modern reception of yogic concepts, not direct documentation of KEUM chakra or nadi schemes, and not scientific evidence for subtle anatomy.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.bloomsbury.com/us/9780826487728/>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0057e139e575f4fd"></a>
+### REV-DOI-0057e139e575f4fd — Logarithmic spirals in &lt;mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"&gt; &lt;mml:mn&gt;2&lt;/mml:mn&gt; &lt;/mml:math&gt; d perfect fluids
+
+In-Jee Jeong; Ayman R. Said (2024). [Источник / библиографическая запись](<https://doi.org/10.5802/jep.262>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal de l’École polytechnique — Mathématiques; издатель: MathDoc/Centre Mersenne; том: 11; страницы записи: 655-682; DOI: 10.5802/jep.262.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5802/jep.262>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-01517142471bdffa"></a>
+### REV-DOI-01517142471bdffa — Poincar�'s hydrodynamic analogy in celestial mechanics
+
+V. Szebehely (1970). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235127>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 2; выпуск: 3; страницы записи: 339-349; DOI: 10.1007/bf01235127.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Poincar�'s hydrodynamic analogy in celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235127>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-01dd0bf8042248a0"></a>
+### REV-DOI-01dd0bf8042248a0 — Self-determination, self-regulation, and the brain: Autonomy improves performance by enhancing neuroaffective responsiveness to self-regulation failure.
+
+Lisa Legault; Michael Inzlicht (2013). [Источник / библиографическая запись](<https://doi.org/10.1037/a0030426>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Personality and Social Psychology; издатель: American Psychological Association (APA); том: 105; выпуск: 1; страницы записи: 123-138; DOI: 10.1037/a0030426.
+
+**Границы использования:** Empirical study of autonomy and neuroaffective responses to regulation failure; scientific comparison for motivation and self-assessment.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1037/a0030426>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-021493c65578ad2e"></a>
+### REV-DOI-021493c65578ad2e — Noncanonical DNA structures are drivers of genome evolution
+
+Kateryna D. Makova; Matthias H. Weissensteiner (2023). [Источник / библиографическая запись](<https://doi.org/10.1016/j.tig.2022.11.005>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Trends in Genetics; издатель: Elsevier BV; том: 39; выпуск: 2; страницы записи: 109-124; DOI: 10.1016/j.tig.2022.11.005.
+
+**Границы использования:** Review of noncanonical DNA structures in genome evolution; comparative biological mechanisms and limitations.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.tig.2022.11.005>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-025af2a4a7236b27"></a>
+### REV-DOI-025af2a4a7236b27 — Orbital and Celestial Mechanics
+
+John P. Vinti (1998). [Источник / библиографическая запись](<https://doi.org/10.2514/4.866487>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: American Institute of Aeronautics and Astronautics; DOI: 10.2514/4.866487.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Orbital and Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2514/4.866487>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-02da63ac85c57adb"></a>
+### REV-DOI-02da63ac85c57adb — Solid State Physics: Principles and Modern Applications
+
+John J. Quinn; Kyung-Soo Yi (2009). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-540-92231-5>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Springer Berlin Heidelberg; DOI: 10.1007/978-3-540-92231-5.
+
+**Границы использования:** Textbook context for crystal symmetry (561) and lattice-vibration thermal models (553), based on publisher contents; no Babbitt table or page-level claim is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-540-92231-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-03c2ccff39b9fa00"></a>
+### REV-DOI-03c2ccff39b9fa00 — Observational and astrophysical cosmology: 1980–2018
+
+Malcolm S. Longair (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.10>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 376-423; DOI: 10.1093/oxfordhb/9780198817666.013.10; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Observational and astrophysical cosmology: 1980–2018
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.10>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-03e766dca0174a11"></a>
+### REV-DOI-03e766dca0174a11 — Commercialization of Religious Objects: A Comparison between Traditional and New Age Religions
+
+Nurit Zaidman (2003). [Источник / библиографическая запись](<https://doi.org/10.1177/00377686030503008>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Social Compass; издатель: SAGE Publications; том: 50; выпуск: 3; страницы записи: 345-360; DOI: 10.1177/00377686030503008.
+
+**Границы использования:** Commercialization of religious objects; relevant to the social context of symbolic artifacts. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/00377686030503008>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-03e8340ca8ae558c"></a>
+### REV-DOI-03e8340ca8ae558c — Approximation of logarithmic spirals
+
+Christoph Baumgarten; Gerald Farin (1997). [Источник / библиографическая запись](<https://doi.org/10.1016/s0167-8396(96)00043-x>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Computer Aided Geometric Design; издатель: Elsevier BV; том: 14; выпуск: 6; страницы записи: 515-532; DOI: 10.1016/s0167-8396(96)00043-x.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0167-8396%2896%2900043-x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-04d9e20bcfb7819e"></a>
+### REV-DOI-04d9e20bcfb7819e — Contemporary History of Cosmology and the Controversy over the Multiverse
+
+Helge Kragh (2009). [Источник / библиографическая запись](<https://doi.org/10.1080/00033790903047725>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annals of Science; издатель: Informa UK Limited; том: 66; выпуск: 4; страницы записи: 529-551; DOI: 10.1080/00033790903047725.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Contemporary History of Cosmology and the Controversy over the Multiverse
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/00033790903047725>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-05de5b805e57b2cd"></a>
+### REV-DOI-05de5b805e57b2cd — Pauli-Algebraic Operators in Polarization Optics\*
+
+Cynthia Whitney (1971). [Источник / библиографическая запись](<https://doi.org/10.1364/josa.61.001207>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of the Optical Society of America; издатель: Optica Publishing Group; том: 61; выпуск: 9; страницы записи: 1207; DOI: 10.1364/josa.61.001207.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/josa.61.001207>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-06302d3a310f2011"></a>
+### REV-DOI-06302d3a310f2011 — Translating History: Reframing Gnosticism in Postmodernity
+
+Karen L. King (1994). [Источник / библиографическая запись](<https://doi.org/10.1515/9783110864694.264>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Tradition und Translation; издатель: DE GRUYTER; страницы записи: 264-277; DOI: 10.1515/9783110864694.264; ISBN сборника: 9783110139303, 9783110864694.
+
+**Границы использования:** Critical reflection on modern categorization of Gnosticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9783110864694.264>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-06a4c6e990f07723"></a>
+### REV-DOI-06a4c6e990f07723 — Self‐Regulation Across Domains of Applied Psychology: Is there an Emerging Consensus?
+
+Monique Boekaerts; Stan Maes; Paul Karoly (2005). [Источник / библиографическая запись](<https://doi.org/10.1111/j.1464-0597.2005.00201.x>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Applied Psychology; издатель: Wiley; том: 54; выпуск: 2; страницы записи: 149-154; DOI: 10.1111/j.1464-0597.2005.00201.x.
+
+**Границы использования:** Cross-domain analysis of self-regulation research; tests whether labels from different domains denote the same construct.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/j.1464-0597.2005.00201.x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-06aa05b4db13cfd2"></a>
+### REV-DOI-06aa05b4db13cfd2 — Approximating polyhedral objects with deformable smooth surfaces
+
+Ho-lun Cheng; Tony Tan (2008). [Источник / библиографическая запись](<https://doi.org/10.1016/j.comgeo.2006.10.003>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Computational Geometry; издатель: Elsevier BV; том: 39; выпуск: 2; страницы записи: 104-117; DOI: 10.1016/j.comgeo.2006.10.003.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.comgeo.2006.10.003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-06e41125e8cf7ec7"></a>
+### REV-DOI-06e41125e8cf7ec7 — Symmetries in higher dimensional crystallography
+
+A. Janner (1989). [Источник / библиографическая запись](<https://doi.org/10.1080/01411598908245683>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Phase Transitions; издатель: Informa UK Limited; том: 16; выпуск: 1-4; страницы записи: 87-101; DOI: 10.1080/01411598908245683.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/01411598908245683>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-070d32f89af5b55d"></a>
+### REV-DOI-070d32f89af5b55d — Hidden Wisdom
+
+Guy Stroumsa (2005). [Источник / библиографическая запись](<https://doi.org/10.1163/9789047404774>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/9789047404774.
+
+**Границы использования:** Historical study of esoteric traditions and roots of Christian mysticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789047404774>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-07f18d2ef2537b24"></a>
+### REV-DOI-07f18d2ef2537b24 — Genetic Code Expansion Through Quadruplet Codon Decoding
+
+Jiantao Guo; Wei Niu (2022). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jmb.2021.167346>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Molecular Biology; издатель: Elsevier BV; том: 434; выпуск: 8; страницы записи: 167346; номер статьи: 167346; DOI: 10.1016/j.jmb.2021.167346.
+
+**Границы использования:** Engineered quadruplet decoding is a specific molecular technique; useful for distinguishing actual code expansion from untested DNA activation claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.jmb.2021.167346>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0868a7b4f346cebb"></a>
+### REV-DOI-0868a7b4f346cebb — The Influence of Slow-Paced Breathing on Executive Function
+
+S. Laborde; M. S. Allen; U. Borges; T. J. Hosang; P. Furley; E. Mosley; F. Dosseville (2022). [Источник / библиографическая запись](<https://doi.org/10.1027/0269-8803/a000279>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal of Psychophysiology; издатель: Hogrefe Publishing Group; том: 36; выпуск: 1; страницы записи: 13-27; DOI: 10.1027/0269-8803/a000279.
+
+**Границы использования:** Experimental analysis of slow-paced breathing and executive function. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1027/0269-8803/a000279>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0888316c47836740"></a>
+### REV-DOI-0888316c47836740 — Topics in Modern Cosmology
+
+P. J. E. Peebles (2020). [Источник / библиографическая запись](<https://doi.org/10.23943/princeton/9780691209814.003.0003>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Principles of Physical Cosmology; издатель: Princeton University Press; страницы записи: 361-684; DOI: 10.23943/princeton/9780691209814.003.0003; ISBN сборника: 9780691209814, 9780691206721.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Topics in Modern Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.23943/princeton/9780691209814.003.0003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-08a065de11a85abd"></a>
+### REV-DOI-08a065de11a85abd — On resonance in celestial mechanics
+
+Boris Garfinkel (1982). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01243738>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 28; выпуск: 3; страницы записи: 275-290; DOI: 10.1007/bf01243738.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: On resonance in celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01243738>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-09c295d65e508a10"></a>
+### REV-DOI-09c295d65e508a10 — TheN-body problem of celestial mechanics
+
+Donald G. Saari (1976). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01247127>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 14; выпуск: 1; страницы записи: 11-17; DOI: 10.1007/bf01247127.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: TheN-body problem of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01247127>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-09c7a0a55a42d15d"></a>
+### REV-DOI-09c7a0a55a42d15d — Asymptotic analysis of radiative transfer problems
+
+E.W. Larsen; G.C. Pomraning; V.C. Badham (1983). [Источник / библиографическая запись](<https://doi.org/10.1016/0022-4073(83)90048-1>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Quantitative Spectroscopy and Radiative Transfer; издатель: Elsevier BV; том: 29; выпуск: 4; страницы записи: 285-310; DOI: 10.1016/0022-4073(83)90048-1.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0022-4073%2883%2990048-1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-09d5100bc00e6649"></a>
+### REV-DOI-09d5100bc00e6649 — Cosmology and Theology
+
+Charles W. Misner (1977). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-8780-4_7>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cosmology, History, and Theology; издатель: Springer US; страницы записи: 75-100; DOI: 10.1007/978-1-4615-8780-4\_7; ISBN сборника: 9781461587828, 9781461587804.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Cosmology and Theology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-8780-4_7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0a1e87ac1bf28e3a"></a>
+### REV-DOI-0a1e87ac1bf28e3a — Psychology of Self-Regulation
+
+Joseph P. Forgas; Roy F. Baumeister; Dianne M. Tice (2011). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203837962>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Psychology Press; DOI: 10.4324/9780203837962.
+
+**Границы использования:** Research-oriented monograph on cognitive, affective and motivational self-regulation; comparison with proposed psychological domains.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203837962>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0a4a9808e81ec565"></a>
+### REV-DOI-0a4a9808e81ec565 — Crystallography: Symmetry groups and group representations
+
+B. Grenier; R. Ballou (2012). [Источник / библиографическая запись](<https://doi.org/10.1051/epjconf/20122200006>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: EPJ Web of Conferences; издатель: EDP Sciences; том: 22; страницы записи: 00006; DOI: 10.1051/epjconf/20122200006.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1051/epjconf/20122200006>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0b8563ded8ddcbb3"></a>
+### REV-DOI-0b8563ded8ddcbb3 — Nonquantum Entanglement Resolves a Basic Issue in Polarization Optics
+
+B. N. Simon; S. Simon; F. Gori; M. Santarsiero; R. Borghi; N. Mukunda; R. Simon (2010). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.104.023901>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 104; выпуск: 2; номер статьи: 023901; DOI: 10.1103/physrevlett.104.023901.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.104.023901>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0ba69a0b58cc75c0"></a>
+### REV-DOI-0ba69a0b58cc75c0 — Normal form for Mueller Matrices in Polarization Optics
+
+R. Sridhar; R. Simon (1994). [Источник / библиографическая запись](<https://doi.org/10.1080/09500349414551811>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Modern Optics; издатель: Informa UK Limited; том: 41; выпуск: 10; страницы записи: 1903-1915; DOI: 10.1080/09500349414551811.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/09500349414551811>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0bca27b9904abf7c"></a>
+### REV-DOI-0bca27b9904abf7c — Using Gene Expression Noise to Understand Gene Regulation
+
+Brian Munsky; Gregor Neuert; Alexander van Oudenaarden (2012). [Источник / библиографическая запись](<https://doi.org/10.1126/science.1216379>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Science; издатель: American Association for the Advancement of Science (AAAS); том: 336; выпуск: 6078; страницы записи: 183-187; DOI: 10.1126/science.1216379.
+
+**Границы использования:** Expression noise and quantitative gene regulation; methodological comparison for fluctuations, not mystical frequency accretion.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1126/science.1216379>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0cce925b7dd95d10"></a>
+### REV-DOI-0cce925b7dd95d10 — Sensuous relation with Sophia In christian theosophy
+
+Antoine Faivre (2008). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004168732.i-544.66>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Hidden Intercourse; издатель: BRILL; страницы записи: 281-307; DOI: 10.1163/ej.9789004168732.i-544.66; ISBN сборника: 9789047443582, 9789004168732.
+
+**Границы использования:** Sophia and embodied imagery in Christian Theosophy; the 2008 version is retained and a later same-title version excluded. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004168732.i-544.66>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0cdd791f184f242c"></a>
+### REV-DOI-0cdd791f184f242c — A Popular History of Astronomy During the Nineteenth Century
+
+Agnes Mary Clerke (2010). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9780511709586>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9780511709586.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: A Popular History of Astronomy During the Nineteenth Century
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9780511709586>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0d472aefbc1e3e15"></a>
+### REV-DOI-0d472aefbc1e3e15 — Kepler discretization in regular celestial mechanics
+
+P. Deuflhard (1980). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01230900>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 21; выпуск: 2; страницы записи: 213-223; DOI: 10.1007/bf01230900.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Kepler discretization in regular celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01230900>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0e35c9baf7643bfa"></a>
+### REV-DOI-0e35c9baf7643bfa — Radiative transfer in the cloudy atmosphere
+
+B. Mayer (2009). [Источник / библиографическая запись](<https://doi.org/10.1140/epjconf/e2009-00912-1>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: The European Physical Journal Conferences; издатель: EDP Sciences; том: 1; страницы записи: 75-99; DOI: 10.1140/epjconf/e2009-00912-1.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1140/epjconf/e2009-00912-1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0ebd68aeb999f249"></a>
+### REV-DOI-0ebd68aeb999f249 — Advanced Solid State Physics
+
+Philip Phillips (2012). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9781139031066>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9781139031066.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9781139031066>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-0f39ee3f5ed7d51b"></a>
+### REV-DOI-0f39ee3f5ed7d51b — Identification of phases, symmetries and defects through local crystallography
+
+Alex Belianinov; Qian He; Mikhail Kravchenko; Stephen Jesse; Albina Borisevich; Sergei V. Kalinin (2015). [Источник / библиографическая запись](<https://doi.org/10.1038/ncomms8801>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nature Communications; издатель: Springer Science and Business Media LLC; том: 6; выпуск: 1; номер статьи: 7801; DOI: 10.1038/ncomms8801.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/ncomms8801>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-10068622851a23ed"></a>
+### REV-DOI-10068622851a23ed — Religious Symbolism and the Experience of Life as Meaningful: Addition, Enhancement, or Both?
+
+Nathaniel F. Barrett (2023). [Источник / библиографическая запись](<https://doi.org/10.3390/rel14010088>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Religions; издатель: MDPI AG; том: 14; выпуск: 1; страницы записи: 88; DOI: 10.3390/rel14010088.
+
+**Границы использования:** Conceptual study of religious symbolism and perceived meaning. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3390/rel14010088>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1063933ef6b3a8fb"></a>
+### REV-DOI-1063933ef6b3a8fb — Astronomy and Cosmology
+
+Curtis Wilson (2003). [Источник / библиографическая запись](<https://doi.org/10.1017/chol9780521572439.015>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Cambridge History of Science; издатель: Cambridge University Press; страницы записи: 328-353; DOI: 10.1017/chol9780521572439.015; ISBN сборника: 9781139053549.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Astronomy and Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/chol9780521572439.015>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-10ee8b4caecdfd17"></a>
+### REV-DOI-10ee8b4caecdfd17 — Experiments with Theosophical Truth: Gandhi, Esotericism, and Global Religious History
+
+M. Bergunder (2014). [Источник / библиографическая запись](<https://doi.org/10.1093/jaarel/lft095>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal of the American Academy of Religion; издатель: Oxford University Press (OUP); том: 82; выпуск: 2; страницы записи: 398-426; DOI: 10.1093/jaarel/lft095.
+
+**Границы использования:** Gandhi and Theosophy in global religious history; journal version selected, later chapter version excluded. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/jaarel/lft095>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1107905b334af747"></a>
+### REV-DOI-1107905b334af747 — Information theory in molecular biology
+
+Christoph Adami (2004). [Источник / библиографическая запись](<https://doi.org/10.1016/j.plrev.2004.01.002>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Physics of Life Reviews; издатель: Elsevier BV; том: 1; выпуск: 1; страницы записи: 3-22; DOI: 10.1016/j.plrev.2004.01.002.
+
+**Границы использования:** Information-theoretic treatment of molecular biology; methodological comparison for encoding language, not confirmation of esoteric mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.plrev.2004.01.002>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-110d9718406a3bc9"></a>
+### REV-DOI-110d9718406a3bc9 — Numerical integration of the equations of motion of celestial mechanics
+
+Ken Fox (1984). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01234151>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 33; выпуск: 2; страницы записи: 127-142; DOI: 10.1007/bf01234151.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Numerical integration of the equations of motion of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01234151>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1114466eeeb41d31"></a>
+### REV-DOI-1114466eeeb41d31 — Dalí, Disney and Destino: Alchemy in Animation
+
+David Allen (2020). [Источник / библиографическая запись](<https://doi.org/10.18778/2083-2931.10.03>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Text Matters: A Journal of Literature, Theory and Culture; издатель: Uniwersytet Lodzki (University of Lodz); выпуск: 10; страницы записи: 49-66; DOI: 10.18778/2083-2931.10.03.
+
+**Границы использования:** Reception of alchemical imagery in modern animation. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.18778/2083-2931.10.03>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-12a774693defa4d6"></a>
+### REV-DOI-12a774693defa4d6 — Gene regulation by microRNAs
+
+Richard W Carthew (2006). [Источник / библиографическая запись](<https://doi.org/10.1016/j.gde.2006.02.012>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Current Opinion in Genetics &amp;amp; Development; издатель: Elsevier BV; том: 16; выпуск: 2; страницы записи: 203-208; DOI: 10.1016/j.gde.2006.02.012.
+
+**Границы использования:** microRNA regulation provides a concrete molecular regulatory mechanism for comparison with symbolic DNA-frequency claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.gde.2006.02.012>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-12e1394bbd1971a3"></a>
+### REV-DOI-12e1394bbd1971a3 — Logarithmic spiral — A splendid curve
+
+Utpal Mukhopadhyay (2004). [Источник / библиографическая запись](<https://doi.org/10.1007/bf02834971>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Resonance; издатель: Springer Science and Business Media LLC; том: 9; выпуск: 11; страницы записи: 39-45; DOI: 10.1007/bf02834971.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf02834971>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1525f76472675167"></a>
+### REV-DOI-1525f76472675167 — Astrological Signs as Determinants of Extroversion and Emotionality: An Empirical Study
+
+Dave Clarke; Toos Gabriels; Joan Barnes (1996). [Источник / библиографическая запись](<https://doi.org/10.1080/00223980.1996.9914995>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: The Journal of Psychology; издатель: Informa UK Limited; том: 130; выпуск: 2; страницы записи: 131-140; DOI: 10.1080/00223980.1996.9914995.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Astrological Signs as Determinants of Extroversion and Emotionality: An Empirical Study
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/00223980.1996.9914995>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-15b4ce963eea4899"></a>
+### REV-DOI-15b4ce963eea4899 — Where the Magic Happens: Sacred Space within Western Esotericism
+
+William Redwood (2024). [Источник / библиографическая запись](<https://doi.org/10.1515/9783111062624-003>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Modernity and the Construction of Sacred Space; издатель: De Gruyter; страницы записи: 29-54; DOI: 10.1515/9783111062624-003; ISBN сборника: 9783111062624.
+
+**Границы использования:** Sacred space in Western esoteric traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9783111062624-003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-16bc7622fe970bac"></a>
+### REV-DOI-16bc7622fe970bac — Broken symmetries in macromolecular crystallography
+
+M. Schiltz; G. Bricogne (2005). [Источник / библиографическая запись](<https://doi.org/10.1107/s0108767305096595>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Acta Crystallographica Section A Foundations of Crystallography; издатель: International Union of Crystallography (IUCr); том: 61; выпуск: a1; страницы записи: c81-c81; DOI: 10.1107/s0108767305096595.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1107/s0108767305096595>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1767a8ab56b723fa"></a>
+### REV-DOI-1767a8ab56b723fa — Logarithmic spiral grids for image processing and display
+
+Carl F.R Weiman; George Chaikin (1979). [Источник / библиографическая запись](<https://doi.org/10.1016/0146-664x(79)90089-3>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Computer Graphics and Image Processing; издатель: Elsevier BV; том: 11; выпуск: 3; страницы записи: 197-226; DOI: 10.1016/0146-664x(79)90089-3.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0146-664x%2879%2990089-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-17711eed3fc414cc"></a>
+### REV-DOI-17711eed3fc414cc — Astrology and Science: A Precarious Relationship. Part 2: Considerations of Empirical Investigations on the Validity of Astrology
+
+Gerhard A. Mayer (2020). [Источник / библиографическая запись](<https://doi.org/10.31275/20201697>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Scientific Exploration; издатель: Society for Scientific Exploration; том: 34; выпуск: 4; страницы записи: 794-830; DOI: 10.31275/20201697.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Astrology and Science: A Precarious Relationship. Part 2: Considerations of Empirical Investigations on the Validity of Astrology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.31275/20201697>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-17da69834ebbd847"></a>
+### REV-DOI-17da69834ebbd847 — Propagation-invariant electromagnetic fields: Theory and experiment
+
+ZdeněK Bouchal; Richard Horák; Jaroslav Wagner (1996). [Источник / библиографическая запись](<https://doi.org/10.1080/09500349608232859>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Modern Optics; издатель: Informa UK Limited; том: 43; выпуск: 9; страницы записи: 1905-1920; DOI: 10.1080/09500349608232859.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/09500349608232859>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-17f4c98bd9cb5315"></a>
+### REV-DOI-17f4c98bd9cb5315 — Symmetry In Mathematics and the Mathematics of Symmetry
+
+António Machiavelo (2022). [Источник / библиографическая запись](<https://doi.org/10.24840/1447-607x/2022/12-16-134>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `mathematical-symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Symmetry: Art and Science &#124; 12th SIS-Symmetry Congress; издатель: University of Porto; страницы записи: 134-136; DOI: 10.24840/1447-607x/2022/12-16-134.
+
+**Границы использования:** Mathematical symmetry and symmetry breaking as formal background for rotational layer symmetry; does not establish symbolic or metaphysical correspondences. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.24840/1447-607x/2022/12-16-134>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1852680826cd7621"></a>
+### REV-DOI-1852680826cd7621 — The Effect of Slow-Paced Breathing on Cardiovascular and Emotion Functions: A Meta-Analysis and Systematic Review
+
+Robin Shao; Idy S. C. Man; Tatia M. C. Lee (2024). [Источник / библиографическая запись](<https://doi.org/10.1007/s12671-023-02294-2>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Mindfulness; издатель: Springer Science and Business Media LLC; том: 15; выпуск: 1; страницы записи: 1-18; DOI: 10.1007/s12671-023-02294-2.
+
+**Границы использования:** Systematic review and meta-analysis of slow-paced breathing, cardiovascular measures and emotion. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s12671-023-02294-2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-18c110afcb579b19"></a>
+### REV-DOI-18c110afcb579b19 — Cosmology: Myth or Science?
+
+Hannes Alfvén (1977). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-8780-4_1>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cosmology, History, and Theology; издатель: Springer US; страницы записи: 1-14; DOI: 10.1007/978-1-4615-8780-4\_1; ISBN сборника: 9781461587828, 9781461587804.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Cosmology: Myth or Science?
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-8780-4_1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1c869fd841700c39"></a>
+### REV-DOI-1c869fd841700c39 — Paced Breathing Increases the Redundancy of Cardiorespiratory Control in Healthy Individuals and Chronic Heart Failure Patients
+
+Alberto Porta; Roberto Maestri; Vlasta Bari; Beatrice De Maria; Beatrice Cairo; Emanuele Vaini; Maria Teresa La Rovere; Gian Domenico Pinna (2018). [Источник / библиографическая запись](<https://doi.org/10.3390/e20120949>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Entropy; издатель: MDPI AG; том: 20; выпуск: 12; страницы записи: 949; DOI: 10.3390/e20120949.
+
+**Границы использования:** Cardiorespiratory control analysis during paced breathing in specified healthy and patient populations. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3390/e20120949>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-1cd13480ae941edf"></a>
+### REV-DOI-1cd13480ae941edf — Gene Regulation at the Single-Cell Level
+
+Nitzan Rosenfeld; Jonathan W. Young; Uri Alon; Peter S. Swain; Michael B. Elowitz (2005). [Источник / библиографическая запись](<https://doi.org/10.1126/science.1106914>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Science; издатель: American Association for the Advancement of Science (AAAS); том: 307; выпуск: 5717; страницы записи: 1962-1965; DOI: 10.1126/science.1106914.
+
+**Границы использования:** Single-cell gene-regulation measurements; comparative empirical framework for actual regulation.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1126/science.1106914>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-208cda3e3f39fa05"></a>
+### REV-DOI-208cda3e3f39fa05 — The symbolism of ‘ascent’ in Japanese religious tradition
+
+Manabu Waida (1976). [Источник / библиографическая запись](<https://doi.org/10.1016/0048-721x(76)90023-3>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Religion; издатель: Informa UK Limited; том: 6; выпуск: 2; страницы записи: 140-149; DOI: 10.1016/0048-721x(76)90023-3.
+
+**Границы использования:** Comparative case study of ascent symbolism in Japanese religious traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0048-721x%2876%2990023-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-21471b710ed7125a"></a>
+### REV-DOI-21471b710ed7125a — The origin of the genetic code
+
+F.H.C. Crick (1968). [Источник / библиографическая запись](<https://doi.org/10.1016/0022-2836(68)90392-6>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Molecular Biology; издатель: Elsevier BV; том: 38; выпуск: 3; страницы записи: 367-379; DOI: 10.1016/0022-2836(68)90392-6.
+
+**Границы использования:** Foundational theoretical article on the origin of the genetic code; historical scientific comparison.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0022-2836%2868%2990392-6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-218f81a6bb31afe2"></a>
+### REV-DOI-218f81a6bb31afe2 — Effects of voluntary slow breathing on heart rate and heart rate variability: A systematic review and a meta-analysis
+
+S. Laborde; M.S. Allen; U. Borges; F. Dosseville; T.J. Hosang; M. Iskra; E. Mosley; C. Salvotti; L. Spolverato; N. Zammit; F. Javelle (2022). [Источник / библиографическая запись](<https://doi.org/10.1016/j.neubiorev.2022.104711>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Neuroscience &amp;amp; Biobehavioral Reviews; издатель: Elsevier BV; том: 138; страницы записи: 104711; номер статьи: 104711; DOI: 10.1016/j.neubiorev.2022.104711.
+
+**Границы использования:** Systematic review and meta-analysis of voluntary slow breathing, heart rate and HRV. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.neubiorev.2022.104711>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-221be53fc0b7891f"></a>
+### REV-DOI-221be53fc0b7891f — The Role of Time in Cosmology
+
+Gerald J. Whitrow (1977). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-8780-4_12>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cosmology, History, and Theology; издатель: Springer US; страницы записи: 159-177; DOI: 10.1007/978-1-4615-8780-4\_12; ISBN сборника: 9781461587828, 9781461587804.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Role of Time in Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-8780-4_12>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2285bc0060b49a2b"></a>
+### REV-DOI-2285bc0060b49a2b — Early Christianity and Gnosticism in the History of Religions
+
+Birger A. Pearson (2001). [Источник / библиографическая запись](<https://doi.org/10.1080/00393380118277>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Studia Theologica - Nordic Journal of Theology; издатель: Informa UK Limited; том: 55; выпуск: 1; страницы записи: 81-106; DOI: 10.1080/00393380118277.
+
+**Границы использования:** Comparative history of early Christianity and Gnosticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/00393380118277>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-22d4eaba20cac103"></a>
+### REV-DOI-22d4eaba20cac103 — Transpersonal Psychology, Parapsychology, and Neurobiology: Clarifying their Relations
+
+Douglas A. MacDonald; Harris L. Friedman (2012). [Источник / библиографическая запись](<https://doi.org/10.24972/ijts.2012.31.1.49>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological-methodology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: International Journal of Transpersonal Studies; издатель: International Journal of Transpersonal Studies; том: 31; выпуск: 1; страницы записи: 49-60; DOI: 10.24972/ijts.2012.31.1.49.
+
+**Границы использования:** The article distinguishes transpersonal psychology, parapsychology and neurobiology, supporting a careful thematic comparison for identity models (477, 483). The broader original link to 487 is not approved by this narrower review; no scientific claim or source-page attribution is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.24972/ijts.2012.31.1.49>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-23c38c17335cf9b0"></a>
+### REV-DOI-23c38c17335cf9b0 — Polyhedral Geometry
+
+Taylor Brysiewicz; Michael Joswig (2025). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-031-62127-7_5>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Algorithms and Computation in Mathematics; The Computer Algebra System OSCAR; издатель: Springer Nature Switzerland; страницы записи: 139-164; DOI: 10.1007/978-3-031-62127-7\_5; ISBN сборника: 9783031621260, 9783031621277.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-031-62127-7_5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-25aee012c4e9dbd1"></a>
+### REV-DOI-25aee012c4e9dbd1 — The emblems of Michael Maier’s Atalanta fugiens and their alchemical precursors
+
+Ivo Purš (2024). [Источник / библиографическая запись](<https://doi.org/10.54759/sr-2024-007>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Studia Rudolphina; издатель: Institute of Art History, Czech Academy of Sciences; том: 23-24; выпуск: 1; страницы записи: 127-153; DOI: 10.54759/sr-2024-007.
+
+**Границы использования:** Iconographic precursors to Michael Maier’s alchemical emblems. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.54759/sr-2024-007>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-25af2b9e443d26f1"></a>
+### REV-DOI-25af2b9e443d26f1 — A Theosophical Discipline: Revisiting the History of Religious Studies
+
+Jason Ānanda Josephson Storm (2021). [Источник / библиографическая запись](<https://doi.org/10.1093/jaarel/lfab104>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal of the American Academy of Religion; издатель: Oxford University Press (OUP); том: 89; выпуск: 4; страницы записи: 1153-1163; DOI: 10.1093/jaarel/lfab104.
+
+**Границы использования:** Critical historiography of Theosophy and the discipline of religious studies. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/jaarel/lfab104>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-26efca5d57efad06"></a>
+### REV-DOI-26efca5d57efad06 — Fishtail effect and vortex dynamics in LiFeAs single crystals
+
+A. K. Pramanik; L. Harnagea; C. Nacke; A. U. B. Wolter; S. Wurmehl; V. Kataev; B. Büchner (2011). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevb.83.094502>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review B; издатель: American Physical Society (APS); том: 83; выпуск: 9; номер статьи: 094502; DOI: 10.1103/physrevb.83.094502.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevb.83.094502>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-27cbcd5693c1c927"></a>
+### REV-DOI-27cbcd5693c1c927 — Time and History in Sethian Gnosticism
+
+John D. Turner (2002). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004439924_015>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: For the Children, Perfect Instruction; издатель: BRILL; страницы записи: 203-214; DOI: 10.1163/9789004439924\_015; ISBN сборника: 9789004439924, 9789004126725.
+
+**Границы использования:** Time and historical narrative in Sethian Gnosticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004439924_015>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2828b98f9d2a7ed0"></a>
+### REV-DOI-2828b98f9d2a7ed0 — Jesus the King, Merkabah Mysticism, and the Gospel of John
+
+Jey J. Kanagaraj (1996). [Источник / библиографическая запись](<https://doi.org/10.53751/001c.30362>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Tyndale Bulletin; издатель: Tyndale House; том: 47; выпуск: 2; DOI: 10.53751/001c.30362.
+
+**Границы использования:** Comparison of Merkabah motifs and the Gospel of John. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.53751/001c.30362>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-289d85d76fb1817b"></a>
+### REV-DOI-289d85d76fb1817b — New age religion and the cult of the self
+
+James Tucker (2002). [Источник / библиографическая запись](<https://doi.org/10.1007/bf02717528>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Society; издатель: Springer Science and Business Media LLC; том: 39; выпуск: 2; страницы записи: 46-51; DOI: 10.1007/bf02717528.
+
+**Границы использования:** Sociological analysis of self-oriented New Age religiosity. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf02717528>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-295db742da848a19"></a>
+### REV-DOI-295db742da848a19 — Theosophical Elements in New Age Religion
+
+Olav Hammer (2013). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004235977_014>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Handbook of the Theosophical Current; издатель: BRILL; страницы записи: 237-258; DOI: 10.1163/9789004235977\_014; ISBN сборника: 9789004235977, 9789004235960.
+
+**Границы использования:** Theosophical elements in New Age religion. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004235977_014>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2c7b1847f3c74268"></a>
+### REV-DOI-2c7b1847f3c74268 — Monte Carlo radiative transfer
+
+Ulrich M. Noebauer; Stuart A. Sim (2019). [Источник / библиографическая запись](<https://doi.org/10.1007/s41115-019-0004-9>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Living Reviews in Computational Astrophysics; издатель: Springer Science and Business Media LLC; том: 5; выпуск: 1; номер статьи: 1; DOI: 10.1007/s41115-019-0004-9.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s41115-019-0004-9>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2cd8d3c3b5b4f637"></a>
+### REV-DOI-2cd8d3c3b5b4f637 — New sources for history of early modern astronomy
+
+Richard J. Oosterhoff (2015). [Источник / библиографическая запись](<https://doi.org/10.1177/0021828614567422>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 46; выпуск: 2; страницы записи: 245-247; DOI: 10.1177/0021828614567422.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: New sources for history of early modern astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/0021828614567422>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2d19dd1e52a35840"></a>
+### REV-DOI-2d19dd1e52a35840 — Nonlinear Mapping of Uncertainties in Celestial Mechanics
+
+M. Valli; R. Armellin; P. Di Lizia; M. R. Lavagna (2013). [Источник / библиографическая запись](<https://doi.org/10.2514/1.58068>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Guidance, Control, and Dynamics; издатель: American Institute of Aeronautics and Astronautics (AIAA); том: 36; выпуск: 1; страницы записи: 48-63; DOI: 10.2514/1.58068.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Nonlinear Mapping of Uncertainties in Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2514/1.58068>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2d422ccf994a1dd9"></a>
+### REV-DOI-2d422ccf994a1dd9 — Miscellanea from the history of celestial mechanics
+
+Otto Volk (1976). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01228523>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 14; выпуск: 3; страницы записи: 365-382; DOI: 10.1007/bf01228523.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Miscellanea from the history of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01228523>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2dd08fb07db24e3f"></a>
+### REV-DOI-2dd08fb07db24e3f — The Lyapunov characteristic exponents-applications to celestial mechanics
+
+Cl. Froeschl� (1984). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235793>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 34; выпуск: 1-4; страницы записи: 95-115; DOI: 10.1007/bf01235793.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: The Lyapunov characteristic exponents-applications to celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235793>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2e2a70fedc30d7b9"></a>
+### REV-DOI-2e2a70fedc30d7b9 — Trajectories in the Early History of Gnostic Ideas
+
+Einar Thomassen (2023). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004677890_005>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Before Valentinus: The Gnostics of Irenaeus; издатель: BRILL; страницы записи: 154-162; DOI: 10.1163/9789004677890\_005; ISBN сборника: 9789004677890, 9789004677883.
+
+**Границы использования:** Trajectories in the early history of Gnostic ideas. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004677890_005>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2e4f42b1659c0aca"></a>
+### REV-DOI-2e4f42b1659c0aca — Relativistic Celestial Mechanics of the Solar System
+
+Sergei Kopeikin; Michael Efroimsky; George Kaplan (2011). [Источник / библиографическая запись](<https://doi.org/10.1002/9783527634569>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Wiley; DOI: 10.1002/9783527634569.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Relativistic Celestial Mechanics of the Solar System
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/9783527634569>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2f46fa6165ad5985"></a>
+### REV-DOI-2f46fa6165ad5985 — The Assimilation of Astrology in the Tibetan Bon Religion
+
+Charles Ramble (2013). [Источник / библиографическая запись](<https://doi.org/10.4000/extremeorient.288>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Extrême-Orient, Extrême-Occident; издатель: OpenEdition; том: 35; страницы записи: 199-232; DOI: 10.4000/extremeorient.288.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: The Assimilation of Astrology in the Tibetan Bon Religion
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4000/extremeorient.288>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-2f675e10a9ad9c33"></a>
+### REV-DOI-2f675e10a9ad9c33 — Jesus as Merkabah Mystic
+
+Charles Quarles (2005). [Источник / библиографическая запись](<https://doi.org/10.1177/1476869005053863>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal for the Study of the Historical Jesus; издатель: Walter de Gruyter GmbH; том: 3; выпуск: 1; страницы записи: 5-22; DOI: 10.1177/1476869005053863.
+
+**Границы использования:** Interpretation of Jesus through historical Merkabah traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/1476869005053863>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-306260f92bfbd9b0"></a>
+### REV-DOI-306260f92bfbd9b0 — Electromagnetic Field Theories for Engineering
+
+Md. Abdus Salam (2014). [Источник / библиографическая запись](<https://doi.org/10.1007/978-981-4585-66-8>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Springer Singapore; DOI: 10.1007/978-981-4585-66-8.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-981-4585-66-8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-30897a2efd1edda9"></a>
+### REV-DOI-30897a2efd1edda9 — Smelting Metals, Enacting Rituals. The Interplay of Religious Symbolisms and Metallurgical Practices in the Ancient Eastern Mediterranean
+
+Dalila M. Alberghina (2024). [Источник / библиографическая запись](<https://doi.org/10.36253/asiana-2134>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Asia Anteriore Antica. Journal of Ancient Near Eastern Cultures; издатель: Firenze University Press; том: 5; страницы записи: 3-22; DOI: 10.36253/asiana-2134.
+
+**Границы использования:** Historical relations between metalworking and ritual symbolism in the ancient eastern Mediterranean. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.36253/asiana-2134>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-30a8d00663f66333"></a>
+### REV-DOI-30a8d00663f66333 — Sociological Overview of the New Age
+
+Anthony D’Andrea (2018). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004380110_004>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Reflexive Religion: The New Age in Brazil and Beyond; издатель: BRILL; страницы записи: 37-50; DOI: 10.1163/9789004380110\_004; ISBN сборника: 9789004380110, 9789004378193.
+
+**Границы использования:** Sociological overview of New Age movements. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004380110_004>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3112346dd7fcd167"></a>
+### REV-DOI-3112346dd7fcd167 — Polarization optics of twisted single-mode fibers
+
+R. Ulrich; A. Simon (1979). [Источник / библиографическая запись](<https://doi.org/10.1364/ao.18.002241>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Applied Optics; издатель: Optica Publishing Group; том: 18; выпуск: 13; страницы записи: 2241; DOI: 10.1364/ao.18.002241.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/ao.18.002241>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-317f632cfdbdacaf"></a>
+### REV-DOI-317f632cfdbdacaf — Western Esotericism in Brazil
+
+Kelly E. Hayes (2020). [Источник / библиографическая запись](<https://doi.org/10.1525/nr.2020.23.3.60>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nova Religio; издатель: Project MUSE; том: 23; выпуск: 3; страницы записи: 60-85; DOI: 10.1525/nr.2020.23.3.60.
+
+**Границы использования:** Brazilian reception and localization of Western esotericism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1525/nr.2020.23.3.60>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-31b84262ab8795c7"></a>
+### REV-DOI-31b84262ab8795c7 — Self-Consciousness and Social Identity: Self-Regulation as a Group Member
+
+Dominic Abrams; Rupert Brown (1989). [Источник / библиографическая запись](<https://doi.org/10.2307/2786994>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Social Psychology Quarterly; издатель: SAGE Publications; том: 52; выпуск: 4; страницы записи: 311; DOI: 10.2307/2786994.
+
+**Границы использования:** Study of self-consciousness, group membership and self-regulation; direct comparison for personal/social identity categories.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2307/2786994>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3221752ad72412d7"></a>
+### REV-DOI-3221752ad72412d7 — Karl Popper on Physical Cosmologies
+
+Helge Kragh (2012). [Источник / библиографическая запись](<https://doi.org/10.1177/002182861204300306>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 43; выпуск: 3; страницы записи: 347-350; DOI: 10.1177/002182861204300306.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Karl Popper on Physical Cosmologies
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/002182861204300306>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-32e54d7213881599"></a>
+### REV-DOI-32e54d7213881599 — Reading The Ripley Scrolls: Iconographic Patterns In Renaissance Alchemy
+
+Stanton J. Linden (1995). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004610064_018>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: European Iconography - East and West; издатель: BRILL; страницы записи: 236-249; DOI: 10.1163/9789004610064\_018; ISBN сборника: 9789004610064, 9789004104402.
+
+**Границы использования:** Iconographic patterns in the Ripley Scrolls. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004610064_018>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-336344ec9960aceb"></a>
+### REV-DOI-336344ec9960aceb — Helena Petrovna Blavatsky’s Esoteric Tradition
+
+Tim Rudbøg (2011). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004191143.i-474.56>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Constructing Tradition; издатель: BRILL; страницы записи: 161-177; DOI: 10.1163/ej.9789004191143.i-474.56; ISBN сборника: 9789004216372, 9789004191143.
+
+**Границы использования:** Blavatsky’s esoteric tradition as historical context. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004191143.i-474.56>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-33f37cc10a34026b"></a>
+### REV-DOI-33f37cc10a34026b — The establishment of medieval hermeticism
+
+Charles Burnett (2018). [Источник / библиографическая запись](<https://doi.org/10.4324/9781315102511-8>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: The Medieval World; издатель: Routledge; страницы записи: 126-145; DOI: 10.4324/9781315102511-8; ISBN сборника: 9781315102511.
+
+**Границы использования:** Historical establishment of medieval Hermetic traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781315102511-8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3445eba8310d368e"></a>
+### REV-DOI-3445eba8310d368e — Visions of God in Merkabah Mysticism
+
+Ira Chernus (1982). [Источник / библиографическая запись](<https://doi.org/10.1163/157006382x00071>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal for the Study of Judaism; издатель: Walter de Gruyter GmbH; том: 13; выпуск: 1-2; страницы записи: 123-146; DOI: 10.1163/157006382x00071.
+
+**Границы использования:** Interpretation of visionary accounts in historical Merkabah mysticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/157006382x00071>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-34cb4780b5457c69"></a>
+### REV-DOI-34cb4780b5457c69 — Physics informed neural networks for simulating radiative transfer
+
+Siddhartha Mishra; Roberto Molinaro (2021). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jqsrt.2021.107705>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Quantitative Spectroscopy and Radiative Transfer; издатель: Elsevier BV; том: 270; страницы записи: 107705; номер статьи: 107705; DOI: 10.1016/j.jqsrt.2021.107705.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.jqsrt.2021.107705>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-35928c2ee247bb93"></a>
+### REV-DOI-35928c2ee247bb93 — Eco-Alchemy
+
+Dan McKanan (2017). [Источник / библиографическая запись](<https://doi.org/10.1525/california/9780520290051.001.0001>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: University of California Press; DOI: 10.1525/california/9780520290051.001.0001.
+
+**Границы использования:** Study of ecological practices and anthroposophical ideas; the 2017 publisher version selected over the later platform manifestation. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1525/california/9780520290051.001.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3756e9dc6791ddbe"></a>
+### REV-DOI-3756e9dc6791ddbe — Analogies in Religious Symbolism
+
+Dorothy Emmet (1966). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-349-81774-0_5>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: The Nature of Metaphysical Thinking; издатель: Palgrave Macmillan UK; страницы записи: 96-114; DOI: 10.1007/978-1-349-81774-0\_5; ISBN сборника: 9781349817764, 9781349817740.
+
+**Границы использования:** Philosophical treatment of analogy in religious symbolism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-349-81774-0_5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-379c031fb018dce0"></a>
+### REV-DOI-379c031fb018dce0 — Associative mappings by optical holography
+
+H.John Caulfield (1985). [Источник / библиографическая запись](<https://doi.org/10.1016/0030-4018(85)90304-9>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Optics Communications; издатель: Elsevier BV; том: 55; выпуск: 2; страницы записи: 80-82; DOI: 10.1016/0030-4018(85)90304-9.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0030-4018%2885%2990304-9>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-37acb72526bdb669"></a>
+### REV-DOI-37acb72526bdb669 — LENSLESS FOURIER-TRANSFORM METHOD FOR OPTICAL HOLOGRAPHY
+
+George W. Stroke (1965). [Источник / библиографическая запись](<https://doi.org/10.1063/1.1754131>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Applied Physics Letters; издатель: AIP Publishing; том: 6; выпуск: 10; страницы записи: 201-203; DOI: 10.1063/1.1754131.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1063/1.1754131>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-386981ac64e29312"></a>
+### REV-DOI-386981ac64e29312 — Respiratory Physiology
+
+John B. West (1996). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4614-7520-0>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Springer New York; DOI: 10.1007/978-1-4614-7520-0.
+
+**Границы использования:** Historical development of respiratory-physiology concepts and experiments. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4614-7520-0>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-386c6dea4842776f"></a>
+### REV-DOI-386c6dea4842776f — A differential theory of radiative transfer
+
+Cheng Zhang; Lifan Wu; Changxi Zheng; Ioannis Gkioulekas; Ravi Ramamoorthi; Shuang Zhao (2019). [Источник / библиографическая запись](<https://doi.org/10.1145/3355089.3356522>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: ACM Transactions on Graphics; издатель: Association for Computing Machinery (ACM); том: 38; выпуск: 6; страницы записи: 1-16; DOI: 10.1145/3355089.3356522.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1145/3355089.3356522>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-389f7d8baced0202"></a>
+### REV-DOI-389f7d8baced0202 — Exploring the holographic principle in asymptotically flat spacetimes via the BMS group
+
+Giovanni Arcioni; Claudio Dappiaggi (2003). [Источник / библиографическая запись](<https://doi.org/10.1016/j.nuclphysb.2003.09.051>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Nuclear Physics B; издатель: Elsevier BV; том: 674; выпуск: 3; страницы записи: 553-592; DOI: 10.1016/j.nuclphysb.2003.09.051.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.nuclphysb.2003.09.051>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-38b8cd783c41c2ca"></a>
+### REV-DOI-38b8cd783c41c2ca — The body in wellbeing spirituality: self, spirit beings and the politics of difference
+
+Jay Johnston (2011). [Источник / библиографическая запись](<https://doi.org/10.30674/scripta.67385>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Scripta Instituti Donneriani Aboensis; издатель: Scripta Instituti Donneriani Aboensis; том: 23; страницы записи: 174-185; DOI: 10.30674/scripta.67385.
+
+**Границы использования:** Wellbeing spirituality as cultural construction of body and difference. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Study of body, self and spirit beings in wellbeing spirituality; social and religious interpretation of subtle-body discourse.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.30674/scripta.67385>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-38d3a92ae57375ba"></a>
+### REV-DOI-38d3a92ae57375ba — The Good of New Age Goods
+
+Stewart Muir (2007). [Источник / библиографическая запись](<https://doi.org/10.1080/14755610701649893>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Culture and Religion; издатель: Informa UK Limited; том: 8; выпуск: 3; страницы записи: 233-253; DOI: 10.1080/14755610701649893.
+
+**Границы использования:** Cultural interpretation of consumption and goods in New Age spirituality. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/14755610701649893>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-38ed8173e4b20890"></a>
+### REV-DOI-38ed8173e4b20890 — Strategies for polyhedral surface decomposition: An experimental study
+
+Bernard Chazelle; David P. Dobkin; Nadia Shouraboura; Ayellet Tal (1997). [Источник / библиографическая запись](<https://doi.org/10.1016/s0925-7721(96)00024-7>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Computational Geometry; издатель: Elsevier BV; том: 7; выпуск: 5-6; страницы записи: 327-342; DOI: 10.1016/s0925-7721(96)00024-7.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0925-7721%2896%2900024-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-399159781f9478ea"></a>
+### REV-DOI-399159781f9478ea — A glossary of DNA structures from A to Z
+
+Anirban Ghosh; Manju Bansal (2003). [Источник / библиографическая запись](<https://doi.org/10.1107/s0907444903003251>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Acta Crystallographica Section D Biological Crystallography; издатель: International Union of Crystallography (IUCr); том: 59; выпуск: 4; страницы записи: 620-626; DOI: 10.1107/s0907444903003251.
+
+**Границы использования:** Glossary of recognized DNA conformations; terminology control for molecular structures versus symbolic DNA layers.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1107/s0907444903003251>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3a760897bd5016cf"></a>
+### REV-DOI-3a760897bd5016cf — Atmospheric radiative transfer modeling: a summary of the AER codes
+
+S.A. Clough; M.W. Shephard; E.J. Mlawer; J.S. Delamere; M.J. Iacono; K. Cady-Pereira; S. Boukabara; P.D. Brown (2005). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jqsrt.2004.05.058>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Quantitative Spectroscopy and Radiative Transfer; издатель: Elsevier BV; том: 91; выпуск: 2; страницы записи: 233-244; DOI: 10.1016/j.jqsrt.2004.05.058.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.jqsrt.2004.05.058>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3b32afb9226f978a"></a>
+### REV-DOI-3b32afb9226f978a — Cardiac rhythm effects of .125-Hz paced breathing through a resistive load: Implications for paced breathing therapy and the polyvagal theory
+
+Deepa Sargunaraj; Paul M. Lehrer; Stuart M. Hochron; Lawrence Rausch; Robert Edelberg; Stephen W. Porges (1996). [Источник / библиографическая запись](<https://doi.org/10.1007/bf02284692>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Biofeedback and Self-Regulation; издатель: Springer Science and Business Media LLC; том: 21; выпуск: 2; страницы записи: 131-147; DOI: 10.1007/bf02284692.
+
+**Границы использования:** Cardiac-rhythm study of resisted paced breathing with explicit intervention frequency. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf02284692>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3b347e983e86fe9c"></a>
+### REV-DOI-3b347e983e86fe9c — Self-regulation and Beyond: Affect Regulation and the Infant–Caregiver Dyad
+
+Joona Taipale (2016). [Источник / библиографическая запись](<https://doi.org/10.3389/fpsyg.2016.00889>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Frontiers in Psychology; издатель: Frontiers Media SA; том: 7; DOI: 10.3389/fpsyg.2016.00889.
+
+**Границы использования:** Affect regulation in the infant-caregiver dyad; developmental comparison for emotion categories, without importing a universal ladder.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fpsyg.2016.00889>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3bad1eea199dd3cf"></a>
+### REV-DOI-3bad1eea199dd3cf — Determination of rotational symmetry elements in NMR crystallography
+
+Jürgen Senker; Lena Seyfarth; Judith Voll (2004). [Источник / библиографическая запись](<https://doi.org/10.1016/j.solidstatesciences.2004.07.001>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Solid State Sciences; издатель: Elsevier BV; том: 6; выпуск: 10; страницы записи: 1039-1052; DOI: 10.1016/j.solidstatesciences.2004.07.001.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.solidstatesciences.2004.07.001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3bd9af4369130f79"></a>
+### REV-DOI-3bd9af4369130f79 — Logarithmic spiral flow of an incompressible fluid
+
+Clark B. Millikan (1929). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01454853>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Mathematische Annalen; издатель: Springer Science and Business Media LLC; том: 101; выпуск: 1; страницы записи: 446-451; DOI: 10.1007/bf01454853.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01454853>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3cb135e89fff587a"></a>
+### REV-DOI-3cb135e89fff587a — The marginalization of astrology among Dutch astronomers in the first half of the 17th century
+
+Rienk Vermij (2014). [Источник / библиографическая запись](<https://doi.org/10.1177/0073275314529862>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: History of Science; издатель: SAGE Publications; том: 52; выпуск: 2; страницы записи: 153-177; DOI: 10.1177/0073275314529862.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: The marginalization of astrology among Dutch astronomers in the first half of the 17th century
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/0073275314529862>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3d421a2d6e390b44"></a>
+### REV-DOI-3d421a2d6e390b44 — Who Buys New Age Materials? Exploring Sociodemographic, Religious, Network, and Contextual Correlates of New Age Consumption
+
+Daniel P. Mears; Christopher G. Ellison (2000). [Источник / библиографическая запись](<https://doi.org/10.2307/3712580>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Sociology of Religion; издатель: Oxford University Press (OUP); том: 61; выпуск: 3; страницы записи: 289; DOI: 10.2307/3712580.
+
+**Границы использования:** Empirical study of New Age consumption and its social correlates. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2307/3712580>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3d6f5ee1820b9286"></a>
+### REV-DOI-3d6f5ee1820b9286 — Astronomical measurements and coordinate conditions in relativistic celestial mechanics
+
+V. A. Brumberg (1979). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01230402>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 20; выпуск: 4; страницы записи: 329-342; DOI: 10.1007/bf01230402.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Astronomical measurements and coordinate conditions in relativistic celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01230402>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3dd4a55b398121ff"></a>
+### REV-DOI-3dd4a55b398121ff — “Thoughts are Things”: Theosophy, Religion, and the History of the Real
+
+Joy Dixon (2021). [Источник / библиографическая запись](<https://doi.org/10.1093/jaarel/lfab103>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal of the American Academy of Religion; издатель: Oxford University Press (OUP); том: 89; выпуск: 4; страницы записи: 1171-1179; DOI: 10.1093/jaarel/lfab103.
+
+**Границы использования:** Theosophical understanding of thoughts as things and its history. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/jaarel/lfab103>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3f1b94112d98b2bd"></a>
+### REV-DOI-3f1b94112d98b2bd — ‘Gnosticism’
+
+Antti Marjanen (2009). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780199271566.003.0011>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of Early Christian Studies; издатель: Oxford University Press; страницы записи: 203-220; DOI: 10.1093/oxfordhb/9780199271566.003.0011; ISBN сборника: 0199271569, 9780199271566, 9780191577192.
+
+**Границы использования:** Handbook overview of Gnosticism as a scholarly category. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780199271566.003.0011>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3f4304fd76999288"></a>
+### REV-DOI-3f4304fd76999288 — Inhaling Spirit
+
+Anya P. Foxen (2020). [Источник / библиографическая запись](<https://doi.org/10.1093/oso/9780190082734.001.0001>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **7**; локализованных отрывков: **0**.
+
+издатель: Oxford University PressNew York; DOI: 10.1093/oso/9780190082734.001.0001.
+
+**Границы использования:** Historical genealogy of modern yoga through harmonialism and Orientalism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Historical monograph on modern yoga, harmonialism and Orientalism; context for how breathing and subtle-body ideas entered Western practice.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oso/9780190082734.001.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3f729cf8e78f97f3"></a>
+### REV-DOI-3f729cf8e78f97f3 — Crystallography of quasicrystals ; application to icosahedral symmetry
+
+L.S. Levitov; J. Rhyner (1988). [Источник / библиографическая запись](<https://doi.org/10.1051/jphys:0198800490110183500>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal de Physique; издатель: EDP Sciences; том: 49; выпуск: 11; страницы записи: 1835-1849; DOI: 10.1051/jphys:0198800490110183500.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1051/jphys%3A0198800490110183500>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-3f9cf11b5c08ab52"></a>
+### REV-DOI-3f9cf11b5c08ab52 — Magic and Mysticism: An Introduction to Western Esoteric Traditions
+
+Arthur Versluis (2007). [Источник / библиографическая запись](<https://doi.org/10.5040/9798216402510>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-western-esotericism`. Связей с концепциями: **3**; локализованных отрывков: **1**.
+
+издатель: Rowman &amp; Littlefield Publishers; DOI: 10.5040/9798216402510.
+
+**Границы использования:** Publisher description covers alchemy, Hermeticism and Rosicrucianism. Historical context only; not attribution of the specific images, ring or elemental axes. The linked KEUM diagrams and inscriptions have not been attributed to this book.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.5040/9798216402510>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-VERSLUIS-2007-3](bibliography-coverage-audit.md#passage-page-versluis-2007-3).
+
+<a id="ref-rev-doi-4062d5ad095e8123"></a>
+### REV-DOI-4062d5ad095e8123 — Solid State Physics: Essential Concepts
+
+David W. Snoke (2020). [Источник / библиографическая запись](<https://doi.org/10.1017/9781108123815>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/9781108123815.
+
+**Границы использования:** Publisher contents support theoretical context for crystal symmetry (561) and atomic heat (553); no historical-table values or full chapter verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1017/9781108123815>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-42bbd2e6facc75b2"></a>
+### REV-DOI-42bbd2e6facc75b2 — Gnosticism and the History of Religions
+
+David G. Robertson (2022). [Источник / библиографическая запись](<https://doi.org/10.5040/9781350137721>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Bloomsbury Academic; DOI: 10.5040/9781350137721.
+
+**Границы использования:** Monograph on Gnosticism and the history of religions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5040/9781350137721>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-42ef792c1487e3e3"></a>
+### REV-DOI-42ef792c1487e3e3 — Approximation methods in celestial mechanics. Application to Pluto's motion
+
+J. Chapront (1984). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235799>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 34; выпуск: 1-4; страницы записи: 165-184; DOI: 10.1007/bf01235799.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Approximation methods in celestial mechanics. Application to Pluto's motion
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235799>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4356698e41503942"></a>
+### REV-DOI-4356698e41503942 — Duhem, the Arabs, and the history of cosmology
+
+F. Jamil Ragep (1990). [Источник / библиографическая запись](<https://doi.org/10.1007/bf00413757>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Synthese; издатель: Springer Science and Business Media LLC; том: 83; выпуск: 2; страницы записи: 201-214; DOI: 10.1007/bf00413757.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Duhem, the Arabs, and the history of cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf00413757>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-435c60cfe257111d"></a>
+### REV-DOI-435c60cfe257111d — The cosmic microwave background: from discovery to precision cosmology
+
+R. Bruce Partridge (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.8>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 292-345; DOI: 10.1093/oxfordhb/9780198817666.013.8; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: The cosmic microwave background: from discovery to precision cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4360c3a514d862e7"></a>
+### REV-DOI-4360c3a514d862e7 — Boundary conditions for the diffusion equation in radiative transfer
+
+Richard C. Haskell; Lars O. Svaasand; Tsong-Tseh Tsay; Ti-Chen Feng; Bruce J. Tromberg; Matthew S. McAdams (1994). [Источник / библиографическая запись](<https://doi.org/10.1364/josaa.11.002727>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of the Optical Society of America A; издатель: Optica Publishing Group; том: 11; выпуск: 10; страницы записи: 2727; DOI: 10.1364/josaa.11.002727.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/josaa.11.002727>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4364f5aadb0ec879"></a>
+### REV-DOI-4364f5aadb0ec879 — Acceptance of Non-Specific Astrological Personality Descriptions: An Empirical Demonstration
+
+Thomas Stachnik; Barry Stachnik (1980). [Источник / библиографическая запись](<https://doi.org/10.2466/pr0.1980.47.2.537>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Psychological Reports; издатель: SAGE Publications; том: 47; выпуск: 2; страницы записи: 537-538; DOI: 10.2466/pr0.1980.47.2.537.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Acceptance of Non-Specific Astrological Personality Descriptions: An Empirical Demonstration
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2466/pr0.1980.47.2.537>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-443f58928cf35ac3"></a>
+### REV-DOI-443f58928cf35ac3 — An Interdisciplinary Review of Self-Regulation of Learning: Bridging Cognitive and Educational Psychology Perspectives
+
+Yeo-eun Kim; Cristina D. Zepeda; Andrew C. Butler (2023). [Источник / библиографическая запись](<https://doi.org/10.1007/s10648-023-09800-x>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Educational Psychology Review; издатель: Springer Science and Business Media LLC; том: 35; выпуск: 3; номер статьи: 92; DOI: 10.1007/s10648-023-09800-x.
+
+**Границы использования:** Review connecting cognitive and educational perspectives on regulated learning; comparison for imagination, goal setting and self-evaluation.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10648-023-09800-x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-443f9cf086f1944c"></a>
+### REV-DOI-443f9cf086f1944c — The validity of astrological predictions on marriage and divorce: a longitudinal analysis of Swedish register data
+
+Jonas Helgertz; Kirk Scott (2020). [Источник / библиографическая запись](<https://doi.org/10.1186/s41118-020-00103-5>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Genus; издатель: Springer Science and Business Media LLC; том: 76; выпуск: 1; номер статьи: 34; DOI: 10.1186/s41118-020-00103-5.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: The validity of astrological predictions on marriage and divorce: a longitudinal analysis of Swedish register data
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1186/s41118-020-00103-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4479abad93c93464"></a>
+### REV-DOI-4479abad93c93464 — Near-Field Optical Holography
+
+Sergey I. Bozhevolnyi; Brian Vohnsen (1996). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.77.3351>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 77; выпуск: 16; страницы записи: 3351-3354; DOI: 10.1103/physrevlett.77.3351.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.77.3351>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-44ac0cad89eecd7f"></a>
+### REV-DOI-44ac0cad89eecd7f — Stranger things: multiverse, string cosmology, physical eschatology
+
+Milan M. Ćirković (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.12>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 465-496; DOI: 10.1093/oxfordhb/9780198817666.013.12; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Stranger things: multiverse, string cosmology, physical eschatology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.12>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-452c7e53ca1c78eb"></a>
+### REV-DOI-452c7e53ca1c78eb — Relativistic astrophysics and cosmology
+
+Malcolm S. Longair (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.7>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 245-291; DOI: 10.1093/oxfordhb/9780198817666.013.7; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Relativistic astrophysics and cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-458496025032842c"></a>
+### REV-DOI-458496025032842c — Symmetry in mathematics
+
+Peter Hilton; Jean Pedersen (1986). [Источник / библиографическая запись](<https://doi.org/10.1016/0898-1221(86)90157-4>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `mathematical-symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Computers &amp;amp; Mathematics with Applications; издатель: Elsevier BV; том: 12; выпуск: 1-2; страницы записи: 315-328; DOI: 10.1016/0898-1221(86)90157-4.
+
+**Границы использования:** Mathematical symmetry and symmetry breaking as formal background for rotational layer symmetry; does not establish symbolic or metaphysical correspondences. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0898-1221%2886%2990157-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-45a8dee0f7641f2c"></a>
+### REV-DOI-45a8dee0f7641f2c — Vorticity and Vortex Dynamics in Complex Turbulent Flows
+
+J.C.R. Hunt (1987). [Источник / библиографическая запись](<https://doi.org/10.1139/tcsme-1987-0004>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Transactions of the Canadian Society for Mechanical Engineering; издатель: Canadian Science Publishing; том: 11; выпуск: 1; страницы записи: 21-35; DOI: 10.1139/tcsme-1987-0004.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1139/tcsme-1987-0004>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-47b4220bcce496a8"></a>
+### REV-DOI-47b4220bcce496a8 — Universal SU(2) gadget for polarization optics
+
+R. Simon; N. Mukunda (1989). [Источник / библиографическая запись](<https://doi.org/10.1016/0375-9601(89)90748-2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics Letters A; издатель: Elsevier BV; том: 138; выпуск: 9; страницы записи: 474-480; DOI: 10.1016/0375-9601(89)90748-2.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0375-9601%2889%2990748-2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-490587d95ea4a22f"></a>
+### REV-DOI-490587d95ea4a22f — Application of computer in qualitative studies of celestial mechanics
+
+Lin Liu; Yi-sui Sun (1988). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01228972>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 45; выпуск: 1-3; страницы записи: 27-30; DOI: 10.1007/bf01228972.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Application of computer in qualitative studies of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01228972>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4974a1370855d9a6"></a>
+### REV-DOI-4974a1370855d9a6 — Celestial Mechanics
+
+Harry Pollard (1976). [Источник / библиографическая запись](<https://doi.org/10.5948/upo9781614440185>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Carus Mathematical Monographs; издатель: American Mathematical Society; DOI: 10.5948/upo9781614440185.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5948/upo9781614440185>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4b0760f11e327c5e"></a>
+### REV-DOI-4b0760f11e327c5e — Adventures in Celestial Mechanics
+
+Victor G. Szebehely; Hans Mark (1998). [Источник / библиографическая запись](<https://doi.org/10.1002/9783527617784>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Wiley; DOI: 10.1002/9783527617784.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Adventures in Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/9783527617784>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4c72480b3dca592f"></a>
+### REV-DOI-4c72480b3dca592f — The Import of Physical Cosmology for Philosophical Cosmology
+
+Wesley J Wildman (2008). [Источник / библиографическая запись](<https://doi.org/10.1080/14746700801976940>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Theology and Science; издатель: Informa UK Limited; том: 6; выпуск: 2; страницы записи: 197-212; DOI: 10.1080/14746700801976940.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Import of Physical Cosmology for Philosophical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/14746700801976940>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4cfefb20ceaadbab"></a>
+### REV-DOI-4cfefb20ceaadbab — History of the cosmological constant
+
+M. Demiański (2000). [Источник / библиографическая запись](<https://doi.org/10.1002/andp.200051203-510>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annalen der Physik; издатель: Wiley; том: 512; выпуск: 3-5; страницы записи: 278-287; DOI: 10.1002/andp.200051203-510.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: History of the cosmological constant
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/andp.200051203-510>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4d0aca443fb5fa3d"></a>
+### REV-DOI-4d0aca443fb5fa3d — Polyhedral Voronoi Diagrams of Polyhedra in Three Dimensions
+
+Vladlen Koltun; Micha Sharir (2004). [Источник / библиографическая запись](<https://doi.org/10.1007/s00454-003-2950-5>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Discrete and Computational Geometry; издатель: Springer Science and Business Media LLC; том: 31; выпуск: 1; страницы записи: 83-124; DOI: 10.1007/s00454-003-2950-5.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s00454-003-2950-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4e304e22d3f2bd96"></a>
+### REV-DOI-4e304e22d3f2bd96 — Inverse Problems in Radiative Transfer: Determination of Atmospheric Parameters
+
+Moustafa T. Chahine (1970). [Источник / библиографическая запись](<https://doi.org/10.1175/1520-0469(1970)027%3C0960:ipirtd%3E2.0.co;2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of the Atmospheric Sciences; издатель: American Meteorological Society; том: 27; выпуск: 6; страницы записи: 960-967; DOI: 10.1175/1520-0469(1970)027&lt;0960:ipirtd&gt;2.0.co;2.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1175/1520-0469%281970%29027%3C0960%3Aipirtd%3E2.0.co%3B2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4f013e800c01ae3f"></a>
+### REV-DOI-4f013e800c01ae3f — Linear and Regular Celestial Mechanics
+
+Eduard L. Stiefel; Gerhard Scheifele (1971). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-642-65027-7>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Springer Berlin Heidelberg; DOI: 10.1007/978-3-642-65027-7.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Linear and Regular Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-642-65027-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4fd9b14c629c919b"></a>
+### REV-DOI-4fd9b14c629c919b — Celestial mechanics in Kerr spacetime
+
+W Schmidt (2002). [Источник / библиографическая запись](<https://doi.org/10.1088/0264-9381/19/10/314>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Classical and Quantum Gravity; издатель: IOP Publishing; том: 19; выпуск: 10; страницы записи: 2743-2764; номер статьи: 314; DOI: 10.1088/0264-9381/19/10/314.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Celestial mechanics in Kerr spacetime
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1088/0264-9381/19/10/314>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4ff4db1c5faf7afa"></a>
+### REV-DOI-4ff4db1c5faf7afa — Mimicking celestial mechanics in metamaterials
+
+Dentcho A. Genov; Shuang Zhang; Xiang Zhang (2009). [Источник / библиографическая запись](<https://doi.org/10.1038/nphys1338>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Nature Physics; издатель: Springer Science and Business Media LLC; том: 5; выпуск: 9; страницы записи: 687-692; DOI: 10.1038/nphys1338.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Mimicking celestial mechanics in metamaterials
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/nphys1338>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5045fa0fcd7fd712"></a>
+### REV-DOI-5045fa0fcd7fd712 — Vortex dynamics and melting in niobium
+
+J. W. Lynn; N. Rosov; T. E. Grigereit; H. Zhang; T. W. Clinton (1994). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.72.3413>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 72; выпуск: 21; страницы записи: 3413-3416; DOI: 10.1103/physrevlett.72.3413.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.72.3413>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-50802784fda81dd8"></a>
+### REV-DOI-50802784fda81dd8 — Symbolism and the senses in Saint Augustine
+
+David Chidester (1984). [Источник / библиографическая запись](<https://doi.org/10.1016/s0048-721x(84)80028-7>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Religion; издатель: Informa UK Limited; том: 14; выпуск: 1; страницы записи: 31-51; DOI: 10.1016/s0048-721x(84)80028-7.
+
+**Границы использования:** Historical interpretation of symbolism and the senses in Augustine. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0048-721x%2884%2980028-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-51889972cd820c28"></a>
+### REV-DOI-51889972cd820c28 — Topological phases in quantum mechanics and polarization optics
+
+S I Vinitskiĭ; V L Derbov; Vladimir M Dubovik; B L Markovski; Yu P Stepanovskiĭ (1990). [Источник / библиографическая запись](<https://doi.org/10.1070/pu1990v033n06abeh002598>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Soviet Physics Uspekhi; издатель: Uspekhi Fizicheskikh Nauk (UFN) Journal; том: 33; выпуск: 6; страницы записи: 403-428; DOI: 10.1070/pu1990v033n06abeh002598.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1070/pu1990v033n06abeh002598>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-51bb3cf8a17ba186"></a>
+### REV-DOI-51bb3cf8a17ba186 — Western Esotericism and Cognitive Science of Religion
+
+Jesper Sørensen (2017). [Источник / библиографическая запись](<https://doi.org/10.1163/15700593-01701005>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Aries; издатель: Walter de Gruyter GmbH; том: 17; выпуск: 1; страницы записи: 119-135; DOI: 10.1163/15700593-01701005.
+
+**Границы использования:** Methodological comparison with cognitive science of religion. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/15700593-01701005>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5312ed08eb6cf60d"></a>
+### REV-DOI-5312ed08eb6cf60d — The Polemics on Astrology 1489-1524
+
+Remo Catani (1999). [Источник / библиографическая запись](<https://doi.org/10.46472/cc.0203.0205>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Culture and Cosmos; издатель: Sophia Centre Press; том: 03; выпуск: 02; страницы записи: 16-30; DOI: 10.46472/cc.0203.0205.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: The Polemics on Astrology 1489-1524
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.46472/cc.0203.0205>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-53150b8fd867b17d"></a>
+### REV-DOI-53150b8fd867b17d — Relativity in Astrometry, Celestial Mechanics and Geodesy
+
+Michael H. Soffel (1989). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-642-73406-9>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Astronomy and Astrophysics Library; издатель: Springer Berlin Heidelberg; DOI: 10.1007/978-3-642-73406-9.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Relativity in Astrometry, Celestial Mechanics and Geodesy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-642-73406-9>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-534da619bab72061"></a>
+### REV-DOI-534da619bab72061 — Gnosis
+
+Dan Merkur (1993). [Источник / библиографическая запись](<https://doi.org/10.1515/9781438412863>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: SUNY Press; DOI: 10.1515/9781438412863.
+
+**Границы использования:** Historical comparison of visionary and unitive accounts under the category of gnosis. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781438412863>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-53ae8c0aee2ed3af"></a>
+### REV-DOI-53ae8c0aee2ed3af — DIFFERENTIAL FORMS AND ELECTROMAGNETIC FIELD THEORY (Invited Paper)
+
+Karl F. Warnick; Peter H. Russer (2014). [Источник / библиографическая запись](<https://doi.org/10.2528/pier14063009>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Progress In Electromagnetics Research; издатель: The Electromagnetics Academy; том: 148; страницы записи: 83-112; DOI: 10.2528/pier14063009.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2528/pier14063009>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-552d59915ccd98ec"></a>
+### REV-DOI-552d59915ccd98ec — Esoteric Theories of Color
+
+Joscelyn Godwin (2017). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004334953_020>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Lux in Tenebris; издатель: BRILL; страницы записи: 447-476; DOI: 10.1163/9789004334953\_020; ISBN сборника: 9789004334953, 9789004334946.
+
+**Границы использования:** Historical esoteric theories of color; relevant to the interpretation of color symbolism in the registry. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004334953_020>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-55f9722aee25c85c"></a>
+### REV-DOI-55f9722aee25c85c — What Can the Distribution of Intergalactic Metals Tell Us about the History of Cosmological Enrichment?
+
+Evan Scannapieco (2005). [Источник / библиографическая запись](<https://doi.org/10.1086/430306>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Astrophysical Journal; издатель: American Astronomical Society; том: 624; выпуск: 1; страницы записи: L1-L4; DOI: 10.1086/430306.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: What Can the Distribution of Intergalactic Metals Tell Us about the History of Cosmological Enrichment?
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1086/430306>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-57157e3281cf2e7f"></a>
+### REV-DOI-57157e3281cf2e7f — Benchmark results in radiative transfer
+
+R. D. M. Garcia; C. E. Siewert (1985). [Источник / библиографическая запись](<https://doi.org/10.1080/00411458508211687>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Transport Theory and Statistical Physics; издатель: Informa UK Limited; том: 14; выпуск: 4; страницы записи: 437-483; DOI: 10.1080/00411458508211687.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/00411458508211687>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-583999fb750093b6"></a>
+### REV-DOI-583999fb750093b6 — Introduction to Jungian Psychology
+
+C. G. Jung (2011). [Источник / библиографическая запись](<https://doi.org/10.2307/j.ctt7s04v>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; DOI: 10.2307/j.ctt7s04v.
+
+**Границы использования:** Jung seminar notes provide a historical primary source for analytical-psychology terminology.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2307/j.ctt7s04v>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5b4c3396e6c6aae6"></a>
+### REV-DOI-5b4c3396e6c6aae6 — American Gurus
+
+Arthur Versluis (2014). [Источник / библиографическая запись](<https://doi.org/10.1093/acprof:oso/9780199368136.001.0001>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Oxford University Press; DOI: 10.1093/acprof:oso/9780199368136.001.0001.
+
+**Границы использования:** Historical comparison of American gurus, transcendentalism and New Age religion. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/acprof%3Aoso/9780199368136.001.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5b9fc97cfa97d2ae"></a>
+### REV-DOI-5b9fc97cfa97d2ae — Logarithmic spirals and continue triangles
+
+Giuseppina Anatriello; Giovanni Vincenzi (2016). [Источник / библиографическая запись](<https://doi.org/10.1016/j.cam.2015.09.004>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Computational and Applied Mathematics; издатель: Elsevier BV; том: 296; страницы записи: 127-137; DOI: 10.1016/j.cam.2015.09.004.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.cam.2015.09.004>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5cdb2925f65897c0"></a>
+### REV-DOI-5cdb2925f65897c0 — Toroid moments in electrodynamics and solid-state physics
+
+V.M. Dubovik; V.V. Tugushev (1990). [Источник / библиографическая запись](<https://doi.org/10.1016/0370-1573(90)90042-z>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Physics Reports; издатель: Elsevier BV; том: 187; выпуск: 4; страницы записи: 145-202; DOI: 10.1016/0370-1573(90)90042-z.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0370-1573%2890%2990042-z>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5f24d5550ab64634"></a>
+### REV-DOI-5f24d5550ab64634 — The Book of Elkesai and Merkabah Mysticism
+
+Joseph M. Baumgarten (1986). [Источник / библиографическая запись](<https://doi.org/10.1163/157006386x00365>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal for the Study of Judaism; издатель: Walter de Gruyter GmbH; том: 17; выпуск: 2; страницы записи: 212-223; DOI: 10.1163/157006386x00365.
+
+**Границы использования:** The Book of Elkesai in relation to Merkabah mysticism; original article selected, collected reprint excluded. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/157006386x00365>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5f55c0723bc1ddc9"></a>
+### REV-DOI-5f55c0723bc1ddc9 — Subtle Bodies, Wrathful Deities and Men in Buddhist Tantric Traditions
+
+Louise Child (2007). [Источник / библиографическая запись](<https://doi.org/10.1558/rosa.v1i1.29>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **5**; локализованных отрывков: **0**.
+
+издание: Religions of South Asia; издатель: Equinox Publishing; том: 1; выпуск: 1; страницы записи: 29-45; DOI: 10.1558/rosa.v1i1.29.
+
+**Границы использования:** Historical and cultural interpretation of bodies and deities in Buddhist tantric traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Analysis of subtle-body representations in Buddhist tantra; primary scholarly interpretation, not physiological verification.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1558/rosa.v1i1.29>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5f8503ed5ac7c522"></a>
+### REV-DOI-5f8503ed5ac7c522 — The History of Astronomy
+
+Adam Smith (1795). [Источник / библиографическая запись](<https://doi.org/10.1093/oseo/instance.00042834>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Glasgow Edition of the Works and Correspondence of Adam Smith, Vol. 3: Essays on Philosophical Subjects with Dugald Stewart's Account of Adam Smith; издатель: Oxford University Press; страницы записи: 31-31; DOI: 10.1093/oseo/instance.00042834; ISBN сборника: 9780198281870.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: The History of Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oseo/instance.00042834>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5fa931a66d7bf825"></a>
+### REV-DOI-5fa931a66d7bf825 — Modeling of vortex dynamics in the wake of a marine propeller
+
+Roberto Muscari; Andrea Di Mascio; Roberto Verzicco (2013). [Источник / библиографическая запись](<https://doi.org/10.1016/j.compfluid.2012.12.003>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Computers &amp;amp; Fluids; издатель: Elsevier BV; том: 73; страницы записи: 65-79; DOI: 10.1016/j.compfluid.2012.12.003.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.compfluid.2012.12.003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5fc47c04f8960c6e"></a>
+### REV-DOI-5fc47c04f8960c6e — How Hermetic was Renaissance Hermetism?
+
+Wouter J. Hanegraaff (2015). [Источник / библиографическая запись](<https://doi.org/10.1163/15700593-01502001>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Aries; издатель: Walter de Gruyter GmbH; том: 15; выпуск: 2; страницы записи: 179-209; DOI: 10.1163/15700593-01502001.
+
+**Границы использования:** Critical analysis of the Hermetic character of Renaissance Hermetism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/15700593-01502001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-5fd9e6b364b75ba5"></a>
+### REV-DOI-5fd9e6b364b75ba5 — Esoteric Physiology and Subtle Body Systems
+
+Glen A. Hayes (2023). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780197549889.013.8>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of Tantric Studies; издатель: Oxford University Press; страницы записи: 197-224; DOI: 10.1093/oxfordhb/9780197549889.013.8; ISBN сборника: 9780197549889, 9780197549919.
+
+**Границы использования:** Survey of esoteric physiology and subtle-body systems. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780197549889.013.8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-612440b187d88ee8"></a>
+### REV-DOI-612440b187d88ee8 — Radiative Transfer in the Atmosphere and Ocean
+
+Gary E. Thomas; Knut Stamnes (1999). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9780511613470>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9780511613470.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9780511613470>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-61bd54ccd6857c96"></a>
+### REV-DOI-61bd54ccd6857c96 — Cosmology in the Wake of Tycho Brahe’s Astronomy
+
+Kristian P. Moesgaard (1977). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-8780-4_19>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cosmology, History, and Theology; издатель: Springer US; страницы записи: 293-305; DOI: 10.1007/978-1-4615-8780-4\_19; ISBN сборника: 9781461587828, 9781461587804.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Cosmology in the Wake of Tycho Brahe’s Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-8780-4_19>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-621a5ad78c45a660"></a>
+### REV-DOI-621a5ad78c45a660 — The Comet of 1577: Its Place in the History of Astronomy
+
+Clarisse Doris Hellman (1944). [Источник / библиографическая запись](<https://doi.org/10.7312/hell93228>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Columbia University Press; DOI: 10.7312/hell93228.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: The Comet of 1577: Its Place in the History of Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.7312/hell93228>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6379755965281272"></a>
+### REV-DOI-6379755965281272 — crash: a radiative transfer scheme
+
+A. Maselli; A. Ferrara; B. Ciardi (2003). [Источник / библиографическая запись](<https://doi.org/10.1046/j.1365-8711.2003.06979.x>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Monthly Notices of the Royal Astronomical Society; издатель: Oxford University Press (OUP); том: 345; выпуск: 2; страницы записи: 379-394; DOI: 10.1046/j.1365-8711.2003.06979.x.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1046/j.1365-8711.2003.06979.x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-64139214539b00ea"></a>
+### REV-DOI-64139214539b00ea — A Study in Tornado-Like Vortex Dynamics
+
+Richard Rotunno (1979). [Источник / библиографическая запись](<https://doi.org/10.1175/1520-0469(1979)036%3C0140:asitlv%3E2.0.co;2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of the Atmospheric Sciences; издатель: American Meteorological Society; том: 36; выпуск: 1; страницы записи: 140-155; DOI: 10.1175/1520-0469(1979)036&lt;0140:asitlv&gt;2.0.co;2.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1175/1520-0469%281979%29036%3C0140%3Aasitlv%3E2.0.co%3B2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-64f1037b3e5a234f"></a>
+### REV-DOI-64f1037b3e5a234f — The Notion of Mysteries in the Formation of Hermetic Tradition
+
+Christian H. Bull (2012). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004215122_020>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Mystery and Secrecy in the Nag Hammadi Collection and Other Ancient Literature: Ideas and Practices; издатель: BRILL; страницы записи: 399-425; DOI: 10.1163/9789004215122\_020; ISBN сборника: 9789004215122, 9789004212077.
+
+**Границы использования:** Mystery terminology in the formation of Hermetic tradition. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004215122_020>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-65554be2cc11f926"></a>
+### REV-DOI-65554be2cc11f926 — Theosophy and History in Andrej Belyj's Peterburg: Life in the Astral City
+
+Maria Carlson (2005). [Источник / библиографическая запись](<https://doi.org/10.1016/j.ruslit.2005.07.002>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Russian Literature; издатель: Elsevier BV; том: 58; выпуск: 1-2; страницы записи: 29-45; DOI: 10.1016/j.ruslit.2005.07.002.
+
+**Границы использования:** Theosophy in Andrei Bely’s literary representation of astral space. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.ruslit.2005.07.002>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-656726b96d0148c4"></a>
+### REV-DOI-656726b96d0148c4 — A Brief History of Cosmology
+
+John Iliopoulos (2017). [Источник / библиографическая запись](<https://doi.org/10.1093/oso/9780198805175.003.0002>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Oxford Scholarship Online; издатель: Oxford University Press; DOI: 10.1093/oso/9780198805175.003.0002.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: A Brief History of Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oso/9780198805175.003.0002>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-662eec1f81864b00"></a>
+### REV-DOI-662eec1f81864b00 — Absence Unveiled?
+
+Ulrich Harlass (2020). [Источник / библиографическая запись](<https://doi.org/10.1515/9781438480435-007>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Theosophy across Boundaries; издатель: SUNY Press; страницы записи: 179-215; DOI: 10.1515/9781438480435-007; ISBN сборника: 9781438480435.
+
+**Границы использования:** Critical examination of early Theosophical historiography. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781438480435-007>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-664e376cc4dc2875"></a>
+### REV-DOI-664e376cc4dc2875 — Non-space-group symmetry in crystallography
+
+Konrad Fichtner (1986). [Источник / библиографическая запись](<https://doi.org/10.1016/0898-1221(86)90421-9>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Computers &amp;amp; Mathematics with Applications; издатель: Elsevier BV; том: 12; выпуск: 3-4; страницы записи: 751-762; DOI: 10.1016/0898-1221(86)90421-9.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0898-1221%2886%2990421-9>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6662a288318f95e8"></a>
+### REV-DOI-6662a288318f95e8 — DNA Supercoiling and Its Effects on DNA Structure and Function
+
+J.C. Wang; L.J. Peck; K. Becherer (1983). [Источник / библиографическая запись](<https://doi.org/10.1101/sqb.1983.047.01.011>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cold Spring Harbor Symposia on Quantitative Biology; издатель: Cold Spring Harbor Laboratory; том: 47; выпуск: 0; страницы записи: 85-91; DOI: 10.1101/sqb.1983.047.01.011.
+
+**Границы использования:** DNA topology and supercoiling; geometric comparison with biological DNA representations.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1101/sqb.1983.047.01.011>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-66cefea4813cf5ec"></a>
+### REV-DOI-66cefea4813cf5ec — Celestial Mechanics
+
+David Hestenes (1987). [Источник / библиографическая запись](<https://doi.org/10.1007/978-94-009-4802-0_8>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: New Foundations for Classical Mechanics; издатель: Springer Netherlands; страницы записи: 512-573; DOI: 10.1007/978-94-009-4802-0\_8; ISBN сборника: 9789027725264, 9789400948020.
+
+**Границы использования:** Scientific methodological comparison for planetary orbital alignment (236), based on the publisher abstract; not support for symbolic correspondences or attribution of KEUM terminology.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-94-009-4802-0_8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6786df4360ee6e4b"></a>
+### REV-DOI-6786df4360ee6e4b — Gene Regulation for Higher Cells: A Theory
+
+Roy J. Britten; Eric H. Davidson (1969). [Источник / библиографическая запись](<https://doi.org/10.1126/science.165.3891.349>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Science; издатель: American Association for the Advancement of Science (AAAS); том: 165; выпуск: 3891; страницы записи: 349-357; DOI: 10.1126/science.165.3891.349.
+
+**Границы использования:** Historical theoretical framework for regulation in higher cells; scientific-history context with no esoteric inference.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1126/science.165.3891.349>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-67e0b6596318efd4"></a>
+### REV-DOI-67e0b6596318efd4 — Basic theorems of vector symmetry in crystallography
+
+R. Sadanaga; K. Ohsumi (1979). [Источник / библиографическая запись](<https://doi.org/10.1107/s0567739479000206>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Acta Crystallographica Section A; издатель: International Union of Crystallography (IUCr); том: 35; выпуск: 1; страницы записи: 115-122; DOI: 10.1107/s0567739479000206.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1107/s0567739479000206>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6823db1b1ff084bc"></a>
+### REV-DOI-6823db1b1ff084bc — ON DEFINING TRANSPERSONAL PSYCHOLOGY
+
+Denise H. LAJOIE; S. I. SHAPIRO (1992). [Источник / библиографическая запись](<https://doi.org/10.2117/psysoc.1992.63>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: PSYCHOLOGIA; издатель: Psychologia Society; том: 35; выпуск: 2; страницы записи: 63-68; номер статьи: 1992.63; DOI: 10.2117/psysoc.1992.63.
+
+**Границы использования:** Definition and disciplinary scope of transpersonal psychology; terminological comparison for expanded-identity models.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2117/psysoc.1992.63>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-68d539276dc88d02"></a>
+### REV-DOI-68d539276dc88d02 — Separation and approximation of polyhedral objects
+
+Joseph S.B. Mitchell; Subhash Suri (1995). [Источник / библиографическая запись](<https://doi.org/10.1016/0925-7721(95)00006-u>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Computational Geometry; издатель: Elsevier BV; том: 5; выпуск: 2; страницы записи: 95-114; DOI: 10.1016/0925-7721(95)00006-u.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0925-7721%2895%2900006-u>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-691d5c15ca8fc532"></a>
+### REV-DOI-691d5c15ca8fc532 — Erasmus on alchemy
+
+William B. Jensen (2006). [Источник / библиографическая запись](<https://doi.org/10.70359/bhc2006v031p058>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Bulletin for the History of Chemistry; издатель: Division of the History of Chemistry of the American Chemical Society; том: 31; выпуск: 2; страницы записи: 58-61; DOI: 10.70359/bhc2006v031p058.
+
+**Границы использования:** Historical discussion of Erasmus’s treatment of alchemy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.70359/bhc2006v031p058>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6a04b97a95f43d13"></a>
+### REV-DOI-6a04b97a95f43d13 — Vortex dynamics of cavity flows
+
+K Gustafson; K Halasi (1986). [Источник / библиографическая запись](<https://doi.org/10.1016/0021-9991(86)90035-5>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Computational Physics; издатель: Elsevier BV; том: 64; выпуск: 2; страницы записи: 279-319; DOI: 10.1016/0021-9991(86)90035-5.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0021-9991%2886%2990035-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6c7459a55381135c"></a>
+### REV-DOI-6c7459a55381135c — Western esotericism and the history of European science and medicine in the early modern period
+
+Jole Shackelford (2008). [Источник / библиографическая запись](<https://doi.org/10.30674/scripta.67335>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Scripta Instituti Donneriani Aboensis; издатель: Scripta Instituti Donneriani Aboensis; том: 20; страницы записи: 173-203; DOI: 10.30674/scripta.67335.
+
+**Границы использования:** Early modern relations between esoteric currents, science and medicine. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.30674/scripta.67335>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6e10f3efee085de9"></a>
+### REV-DOI-6e10f3efee085de9 — “The Lute of Wisdom”
+
+Umberto Veronesi; Stefan Hanß (2023). [Источник / библиографическая запись](<https://doi.org/10.1163/18253911-bja10054>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Nuncius; издатель: Walter de Gruyter GmbH; том: 38; выпуск: 1; страницы записи: 1-31; DOI: 10.1163/18253911-bja10054.
+
+**Границы использования:** Historical relationship of alchemy, embodied practice and medicine in the Renaissance. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/18253911-bja10054>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6e39008c2443c97f"></a>
+### REV-DOI-6e39008c2443c97f — Overcoming Challenges in Engineering the Genetic Code
+
+M.J. Lajoie; D. Söll; G.M. Church (2016). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jmb.2015.09.003>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Molecular Biology; издатель: Elsevier BV; том: 428; выпуск: 5; страницы записи: 1004-1021; DOI: 10.1016/j.jmb.2015.09.003.
+
+**Границы использования:** Engineering constraints on genetic-code alteration; comparative molecular biology, not evidence for esoteric acceleration.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.jmb.2015.09.003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6ee00d9488f5b18e"></a>
+### REV-DOI-6ee00d9488f5b18e — General Relativity and Cosmology
+
+P. J. E. Peebles (2020). [Источник / библиографическая запись](<https://doi.org/10.23943/princeton/9780691209814.003.0002>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Principles of Physical Cosmology; издатель: Princeton University Press; страницы записи: 227-360; DOI: 10.23943/princeton/9780691209814.003.0002; ISBN сборника: 9780691209814, 9780691206721.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: General Relativity and Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.23943/princeton/9780691209814.003.0002>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6eea1992d1543635"></a>
+### REV-DOI-6eea1992d1543635 — Towards Useful Tools for the Study of the History of Cosmology
+
+Iryna Khomenko (2022). [Источник / библиографическая запись](<https://doi.org/10.29202/phil-cosm/29/8>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Philosophy and Cosmology; издатель: International Society of Philosophy and Cosmology; том: 29; DOI: 10.29202/phil-cosm/29/8.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Towards Useful Tools for the Study of the History of Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.29202/phil-cosm/29/8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6ef3201d652d3338"></a>
+### REV-DOI-6ef3201d652d3338 — From health beliefs to self-regulation: Theoretical advances in the psychology of action control
+
+C. Abraham; P. Sheeran; M. Johnston (1998). [Источник / библиографическая запись](<https://doi.org/10.1080/08870449808407420>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Psychology &amp;amp; Health; издатель: Informa UK Limited; том: 13; выпуск: 4; страницы записи: 569-591; DOI: 10.1080/08870449808407420.
+
+**Границы использования:** Theoretical models of action control and health beliefs; methodological comparison for regulation and self-assessment.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/08870449808407420>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-6f310a00ca351b1c"></a>
+### REV-DOI-6f310a00ca351b1c — Teaching electromagnetic field theory using differential forms
+
+K.F. Warnick; R.H. Selfridge; D.V. Arnold (1997). [Источник / библиографическая запись](<https://doi.org/10.1109/13.554670>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: IEEE Transactions on Education; издатель: Institute of Electrical and Electronics Engineers (IEEE); том: 40; выпуск: 1; страницы записи: 53-68; DOI: 10.1109/13.554670.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1109/13.554670>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-70aea71a74072edc"></a>
+### REV-DOI-70aea71a74072edc — Theosophy and Modernism
+
+David Weir (2020). [Источник / библиографическая запись](<https://doi.org/10.1093/oso/9780190853884.003.0010>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Imagining the East; издатель: Oxford University PressNew York; страницы записи: 205-228; DOI: 10.1093/oso/9780190853884.003.0010; ISBN сборника: 0190853883, 9780190853884, 9780190853914.
+
+**Границы использования:** Historical relationships between Theosophy and modernism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oso/9780190853884.003.0010>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-71619eae10032e2f"></a>
+### REV-DOI-71619eae10032e2f — Who Wrote the Book of Life?
+
+Lily E. Kay (2000). [Источник / библиографическая запись](<https://doi.org/10.1515/9781503617575>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Stanford University Press; DOI: 10.1515/9781503617575.
+
+**Границы использования:** Historical analysis of the genetic-code metaphor and its development; historical context for the terminology, without identifying it with esoteric codes.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781503617575>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-718a476a3669a08b"></a>
+### REV-DOI-718a476a3669a08b — CRYSTAL23: A Program for Computational Solid State Physics and Chemistry
+
+Alessandro Erba; Jacques K. Desmarais; Silvia Casassa; Bartolomeo Civalleri; Lorenzo Donà; Ian J. Bush; Barry Searle; Lorenzo Maschio; Loredana Edith-Daga; Alessandro Cossard; Chiara Ribaldone; Eleonora Ascrizzi; Naiara L. Marana; Jean-Pierre Flament; Bernard Kirtman (2022). [Источник / библиографическая запись](<https://doi.org/10.1021/acs.jctc.2c00958>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Chemical Theory and Computation; издатель: American Chemical Society (ACS); том: 19; выпуск: 20; страницы записи: 6891-6932; DOI: 10.1021/acs.jctc.2c00958.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1021/acs.jctc.2c00958>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-730f505de4558578"></a>
+### REV-DOI-730f505de4558578 — Methods for Heart Rate Variability Biofeedback (HRVB): A Systematic Review and Guidelines
+
+Jaume F. Lalanza; Sonia Lorente; Raimon Bullich; Carlos García; Josep-Maria Losilla; Lluis Capdevila (2023). [Источник / библиографическая запись](<https://doi.org/10.1007/s10484-023-09582-6>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Applied Psychophysiology and Biofeedback; издатель: Springer Science and Business Media LLC; том: 48; выпуск: 3; страницы записи: 275-297; DOI: 10.1007/s10484-023-09582-6.
+
+**Границы использования:** Review of measurement and intervention methods in HRV biofeedback. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10484-023-09582-6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-73e32ecf08a7fd5c"></a>
+### REV-DOI-73e32ecf08a7fd5c — Polyhedral Geometry and the Two-Plane Parameterization
+
+Xianfeng Gu; Steven J. Gortler; Michael F. Cohen (1997). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-7091-6858-5_1>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Eurographics; Rendering Techniques ’97; издатель: Springer Vienna; страницы записи: 1-12; DOI: 10.1007/978-3-7091-6858-5\_1; ISBN сборника: 9783211830017, 9783709168585.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-7091-6858-5_1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-74d07d7ef5d4e728"></a>
+### REV-DOI-74d07d7ef5d4e728 — On the Correlated&lt;i&gt;k&lt;/i&gt;-Distribution Method for Radiative Transfer in Nonhomogeneous Atmospheres
+
+Qiang Fu; K. N. Liou (1992). [Источник / библиографическая запись](<https://doi.org/10.1175/1520-0469(1992)049%3C2139:otcdmf%3E2.0.co;2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of the Atmospheric Sciences; издатель: American Meteorological Society; том: 49; выпуск: 22; страницы записи: 2139-2156; DOI: 10.1175/1520-0469(1992)049&lt;2139:otcdmf&gt;2.0.co;2.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1175/1520-0469%281992%29049%3C2139%3Aotcdmf%3E2.0.co%3B2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-75ac7bb40fc38d7d"></a>
+### REV-DOI-75ac7bb40fc38d7d — The Role of Symmetry in Mathematics
+
+Noson S. Yanofsky; Mark Zelcer (2016). [Источник / библиографическая запись](<https://doi.org/10.1007/s10699-016-9486-7>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `mathematical-symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Foundations of Science; издатель: Springer Science and Business Media LLC; том: 22; выпуск: 3; страницы записи: 495-515; DOI: 10.1007/s10699-016-9486-7.
+
+**Границы использования:** Mathematical symmetry and symmetry breaking as formal background for rotational layer symmetry; does not establish symbolic or metaphysical correspondences. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10699-016-9486-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-75f83135f656d2af"></a>
+### REV-DOI-75f83135f656d2af — KAM stability and celestial mechanics
+
+Alessandra Celletti; Luigi Chierchia (2007). [Источник / библиографическая запись](<https://doi.org/10.1090/memo/0878>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Memoirs of the American Mathematical Society; издатель: American Mathematical Society (AMS); том: 187; выпуск: 878; DOI: 10.1090/memo/0878.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: KAM stability and celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1090/memo/0878>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7722cab13ab78fea"></a>
+### REV-DOI-7722cab13ab78fea — Overview: Cosmological Framework and the History of Computational Cosmology
+
+Kentaro Nagamine (2018). [Источник / библиографическая запись](<https://doi.org/10.1142/9789813231962_0001>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: World Scientific Series in Astrophysics; The Encyclopedia of Cosmology; издатель: WORLD SCIENTIFIC; страницы записи: 1-25; DOI: 10.1142/9789813231962\_0001; ISBN сборника: 9789814656238, 9789813231962.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Overview: Cosmological Framework and the History of Computational Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1142/9789813231962_0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-77318eb5ff6f7cc8"></a>
+### REV-DOI-77318eb5ff6f7cc8 — A History of Astronomy
+
+David Leverington (1995). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4471-2124-4>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Springer London; DOI: 10.1007/978-1-4471-2124-4.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: A History of Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7792ba8dcaac0012"></a>
+### REV-DOI-7792ba8dcaac0012 — Hermeticism and Kabbalah. On the historical connection between Hermetic and Jewish mysticism
+
+Eugene Afonasin (2024). [Источник / библиографическая запись](<https://doi.org/10.25205/1995-4328-2024-18-2-960-979>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-hermeticism-and-kabbalah`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: ΣΧΟΛΗ Ancient Philosophy and the Classical Tradition; издатель: Novosibirsk State University (NSU); том: XVIII; выпуск: 2; страницы записи: 960-979; DOI: 10.25205/1995-4328-2024-18-2-960-979.
+
+**Границы использования:** Historical analysis of connections between Hermetic traditions and Kabbalah provides cultural context for the composite Tree of Life iconography (498). The depicted diagram itself is not attributed to this paper; no physical, therapeutic or page-level KEUM claim is verified.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.25205/1995-4328-2024-18-2-960-979>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-77afacd6cc1ff2e3"></a>
+### REV-DOI-77afacd6cc1ff2e3 — Multistranded DNA structures
+
+Dara E Gilbert; Juli Feigon (1999). [Источник / библиографическая запись](<https://doi.org/10.1016/s0959-440x(99)80041-4>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Current Opinion in Structural Biology; издатель: Elsevier BV; том: 9; выпуск: 3; страницы записи: 305-314; DOI: 10.1016/s0959-440x(99)80041-4.
+
+**Границы использования:** Review of multistranded DNA molecular structures; constrains the biological meaning of multistranded without validating esoteric activation.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0959-440x%2899%2980041-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-78ef0ce6160402d6"></a>
+### REV-DOI-78ef0ce6160402d6 — The projective geometry of ambiguous surfaces
+
+S. J. Maybank (1990). [Источник / библиографическая запись](<https://doi.org/10.1098/rsta.1990.0099>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Philosophical Transactions of the Royal Society of London. Series A: Physical and Engineering Sciences; издатель: The Royal Society; том: 332; выпуск: 1623; страницы записи: 1-47; DOI: 10.1098/rsta.1990.0099.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1098/rsta.1990.0099>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-791f7a576fb03fe4"></a>
+### REV-DOI-791f7a576fb03fe4 — A bottom-up approach to gene regulation
+
+Nicholas J. Guido; Xiao Wang; David Adalsteinsson; David McMillen; Jeff Hasty; Charles R. Cantor; Timothy C. Elston; J. J. Collins (2006). [Источник / библиографическая запись](<https://doi.org/10.1038/nature04473>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nature; издатель: Springer Science and Business Media LLC; том: 439; выпуск: 7078; страницы записи: 856-860; DOI: 10.1038/nature04473.
+
+**Границы использования:** Constructive experimental approach to gene regulation; scientific comparison for testable mechanism design.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/nature04473>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-79d6ffea1a4b66ad"></a>
+### REV-DOI-79d6ffea1a4b66ad — Finite Translations in Solid-State Physics
+
+J. Zak (1967). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.19.1385>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 19; выпуск: 24; страницы записи: 1385-1387; DOI: 10.1103/physrevlett.19.1385.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.19.1385>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7d40f2107f2f05a2"></a>
+### REV-DOI-7d40f2107f2f05a2 — MMPI Findings on Astrological and other Folklore Concepts of Personality
+
+W. Grant Dahlstrom; Donald Hopkins; Leona Dahlstrom; Elizabeth Jackson; Edward Cumella (1996). [Источник / библиографическая запись](<https://doi.org/10.2466/pr0.1996.78.3c.1059>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Psychological Reports; издатель: SAGE Publications; том: 78; выпуск: 3\_suppl; страницы записи: 1059-1070; DOI: 10.2466/pr0.1996.78.3c.1059.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: MMPI Findings on Astrological and other Folklore Concepts of Personality
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2466/pr0.1996.78.3c.1059>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7e33536fded21dfe"></a>
+### REV-DOI-7e33536fded21dfe — Subtle transformations
+
+Jay Johnston; Ruth Barcan (2006). [Источник / библиографическая запись](<https://doi.org/10.1177/1367877906061163>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: International Journal of Cultural Studies; издатель: SAGE Publications; том: 9; выпуск: 1; страницы записи: 25-44; DOI: 10.1177/1367877906061163.
+
+**Границы использования:** Cultural interpretation of imagined bodies in alternative health practices; not a clinical efficacy source. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Cultural analysis of subtle-body imagery in alternative health practices; documents interpretations, not a measured energy anatomy.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/1367877906061163>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-7e625c438cad58d5"></a>
+### REV-DOI-7e625c438cad58d5 — Digital diffusers for optical holography
+
+Ralf Bräuer; Uwe Wojak; Frank Wyrowski; Olof Bryngdahl (1991). [Источник / библиографическая запись](<https://doi.org/10.1364/ol.16.001427>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Optics Letters; издатель: Optica Publishing Group; том: 16; выпуск: 18; страницы записи: 1427; DOI: 10.1364/ol.16.001427.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/ol.16.001427>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8057286ce097b78b"></a>
+### REV-DOI-8057286ce097b78b — Religious Symbolism and the Human Mind
+
+Carles Salazar (2015). [Источник / библиографическая запись](<https://doi.org/10.1163/15700682-12341326>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Method &amp;amp; Theory in the Study of Religion; издатель: Walter de Gruyter GmbH; том: 27; выпуск: 1; страницы записи: 82-96; DOI: 10.1163/15700682-12341326.
+
+**Границы использования:** Theoretical study of religious symbolism and cognition. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/15700682-12341326>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-81f775ed8c5c4679"></a>
+### REV-DOI-81f775ed8c5c4679 — No Religion Higher Than Truth: A History of the Theosophical Movement in Russia, 1875-1922
+
+Maria Carlson (2015). [Источник / библиографическая запись](<https://doi.org/10.1515/9781400872794>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; DOI: 10.1515/9781400872794.
+
+**Границы использования:** History of the Theosophical movement in Russia, 1875–1922. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781400872794>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-820ce5c67d2904e7"></a>
+### REV-DOI-820ce5c67d2904e7 — Symmetry-Based Computational Tools for Magnetic Crystallography
+
+J.M. Perez-Mato; S.V. Gallego; E.S. Tasci; L. Elcoro; G. de la Flor; M.I. Aroyo (2015). [Источник / библиографическая запись](<https://doi.org/10.1146/annurev-matsci-070214-021008>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annual Review of Materials Research; издатель: Annual Reviews; том: 45; выпуск: 1; страницы записи: 217-248; DOI: 10.1146/annurev-matsci-070214-021008.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1146/annurev-matsci-070214-021008>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-82e56abba501f13e"></a>
+### REV-DOI-82e56abba501f13e — Cult Fictions
+
+Sonu Shamdasani (2003). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203360767>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9780203360767.
+
+**Границы использования:** Critical history of the founding of analytical psychology; supports source criticism of later symbolic classifications.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203360767>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-83c1c32830425b5e"></a>
+### REV-DOI-83c1c32830425b5e — A complete characterization of pre-Mueller and Mueller matrices in polarization optics
+
+B. N. Simon; S. Simon; N. Mukunda; F. Gori; M. Santarsiero; R. Borghi; R. Simon (2010). [Источник / библиографическая запись](<https://doi.org/10.1364/josaa.27.000188>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of the Optical Society of America A; издатель: Optica Publishing Group; том: 27; выпуск: 2; страницы записи: 188; DOI: 10.1364/josaa.27.000188.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/josaa.27.000188>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8473ba0fab9e021c"></a>
+### REV-DOI-8473ba0fab9e021c — ARTS, the atmospheric radiative transfer simulator
+
+S.A. Buehler; P. Eriksson; T. Kuhn; A. von Engeln; C. Verdes (2005). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jqsrt.2004.05.051>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Quantitative Spectroscopy and Radiative Transfer; издатель: Elsevier BV; том: 91; выпуск: 1; страницы записи: 65-93; DOI: 10.1016/j.jqsrt.2004.05.051.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.jqsrt.2004.05.051>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-851123878edb81dd"></a>
+### REV-DOI-851123878edb81dd — Metasurface Polarization Optics: Independent Phase Control of Arbitrary Orthogonal States of Polarization
+
+J. P. Balthasar Mueller; Noah A. Rubin; Robert C. Devlin; Benedikt Groever; Federico Capasso (2017). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.118.113901>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 118; выпуск: 11; номер статьи: 113901; DOI: 10.1103/physrevlett.118.113901.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.118.113901>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-85208eed0c33e353"></a>
+### REV-DOI-85208eed0c33e353 — Hinduism, Western Esotericism, and New Age Religion in Europe
+
+Julian Strube (2020). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004432284_009>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Handbook of Hinduism in Europe (2 vols); издатель: BRILL; страницы записи: 152-173; DOI: 10.1163/9789004432284\_009; ISBN сборника: 9789004432284, 9789004429420.
+
+**Границы использования:** Interactions between Hinduism, Western esotericism and New Age religion in Europe. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004432284_009>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-855bb035317b360d"></a>
+### REV-DOI-855bb035317b360d — The English Background to the Cosmology of Wright and Herschel
+
+Michael Hoskin (1977). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-8780-4_15>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cosmology, History, and Theology; издатель: Springer US; страницы записи: 219-231; DOI: 10.1007/978-1-4615-8780-4\_15; ISBN сборника: 9781461587828, 9781461587804.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The English Background to the Cosmology of Wright and Herschel
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-8780-4_15>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-85736ab162e106a6"></a>
+### REV-DOI-85736ab162e106a6 — Belief in Astrology: a social-psychological analysis
+
+Martin Bauer; John Durant (1997). [Источник / библиографическая запись](<https://doi.org/10.46472/cc.0101.0211>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Culture and Cosmos; издатель: Sophia Centre Press; том: 1; выпуск: 01; страницы записи: 55-71; DOI: 10.46472/cc.0101.0211.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Belief in Astrology: a social-psychological analysis
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.46472/cc.0101.0211>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-85bfcc3bdeb28b9d"></a>
+### REV-DOI-85bfcc3bdeb28b9d — A Very Brief History of Cosmology and Galaxy Formation
+
+Malcolm S. Longair (2022). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-662-65891-8_1>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Astronomy and Astrophysics Library; Galaxy Formation; издатель: Springer Berlin Heidelberg; страницы записи: 3-30; DOI: 10.1007/978-3-662-65891-8\_1; ISBN сборника: 9783662658901, 9783662658918.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: A Very Brief History of Cosmology and Galaxy Formation
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-662-65891-8_1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-87c2781935dd665c"></a>
+### REV-DOI-87c2781935dd665c — Radiative transfer in statistically heterogeneous mixtures
+
+D. Vanderhaegen (1986). [Источник / библиографическая запись](<https://doi.org/10.1016/0022-4073(86)90128-7>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Quantitative Spectroscopy and Radiative Transfer; издатель: Elsevier BV; том: 36; выпуск: 6; страницы записи: 557-561; DOI: 10.1016/0022-4073(86)90128-7.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0022-4073%2886%2990128-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-889af848f9dc9f37"></a>
+### REV-DOI-889af848f9dc9f37 — The Origins Of ‘New Age’ Religion Between The Two World Wars
+
+Steven Sutcliffe (2007). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004153554.i-484.21>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Handbook of New Age; издатель: BRILL; страницы записи: 51-75; DOI: 10.1163/ej.9789004153554.i-484.21; ISBN сборника: 9789047420132, 9789004153554.
+
+**Границы использования:** Origins of New Age religion between the world wars. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004153554.i-484.21>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-88f4c85a4b229426"></a>
+### REV-DOI-88f4c85a4b229426 — RULE‐GOVERNED CHRISTIAN GNOSIS: HANS URS VON BALTHASAR ON VALENTIN TOMBERG'S &lt;i&gt;MEDITATIONS ON THE TAROT&lt;/i&gt;
+
+KEVIN MONGRAIN (2009). [Источник / библиографическая запись](<https://doi.org/10.1111/j.1468-0025.2008.01520.x>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Modern Theology; издатель: Wiley; том: 25; выпуск: 2; страницы записи: 285-314; DOI: 10.1111/j.1468-0025.2008.01520.x.
+
+**Границы использования:** Interpretation of Valentin Tomberg’s Christian esoteric discourse. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/j.1468-0025.2008.01520.x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8948eae7fd7ab1ee"></a>
+### REV-DOI-8948eae7fd7ab1ee — The Subtle Body Ecstasy of Daoist Inner Alchemy
+
+Livia Kohn (2006). [Источник / библиографическая запись](<https://doi.org/10.1556/aorient.59.2006.3.3>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Acta Orientalia Academiae Scientiarum Hungaricae; издатель: Akademiai Kiado Zrt.; том: 59; выпуск: 3; страницы записи: 325-340; DOI: 10.1556/aorient.59.2006.3.3.
+
+**Границы использования:** Daoist inner-alchemical accounts of the subtle body. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Study of subtle-body ecstasy in Daoist inner alchemy; comparative historical framework with no merger of distinct traditions.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1556/aorient.59.2006.3.3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-895efd3bc81366fa"></a>
+### REV-DOI-895efd3bc81366fa — Comparing heart rate variability biofeedback and simple paced breathing to inform the design of guided breathing technologies
+
+Aaron Tabor; Scott Bateman; Erik J. Scheme; m.c. schraefel (2022). [Источник / библиографическая запись](<https://doi.org/10.3389/fcomp.2022.926649>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Frontiers in Computer Science; издатель: Frontiers Media SA; том: 4; номер статьи: 926649; DOI: 10.3389/fcomp.2022.926649.
+
+**Границы использования:** Comparison of HRV biofeedback with simple paced breathing for guided-breathing technology design. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fcomp.2022.926649>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-89d8c79ef8bfe7c4"></a>
+### REV-DOI-89d8c79ef8bfe7c4 — Alchemy in Elizabethan England
+
+Martina Zamparo (2022). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-031-05167-8_2>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Palgrave Studies in Literature, Science and Medicine; Alchemy, Paracelsianism, and Shakespeare’s The Winter’s Tale; издатель: Springer International Publishing; страницы записи: 33-76; DOI: 10.1007/978-3-031-05167-8\_2; ISBN сборника: 9783031051661, 9783031051678.
+
+**Границы использования:** Historical setting of alchemy in Elizabethan England. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-031-05167-8_2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8a0868ac5eb47d0c"></a>
+### REV-DOI-8a0868ac5eb47d0c — Anomalies in physical cosmology
+
+P.J.E. Peebles (2022). [Источник / библиографическая запись](<https://doi.org/10.1016/j.aop.2022.169159>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annals of Physics; издатель: Elsevier BV; том: 447; страницы записи: 169159; номер статьи: 169159; DOI: 10.1016/j.aop.2022.169159.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Anomalies in physical cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.aop.2022.169159>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8ac4d2517364cc00"></a>
+### REV-DOI-8ac4d2517364cc00 — Hermeticism and Alchemy: the Case of Ludovigo Lazzarelli
+
+Chiara Crisciani (2000). [Источник / библиографическая запись](<https://doi.org/10.1163/157338200x00155>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Early Science and Medicine; издатель: Walter de Gruyter GmbH; том: 5; выпуск: 2; страницы записи: 145-159; DOI: 10.1163/157338200x00155.
+
+**Границы использования:** Ludovico Lazzarelli as a case study of alchemy and Hermeticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/157338200x00155>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8b800670e3981fdf"></a>
+### REV-DOI-8b800670e3981fdf — A Theosophical History of Religions
+
+Olav Hammer (2024). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004694163_007>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Theosophy and the Study of Religion; издатель: BRILL; страницы записи: 112-142; DOI: 10.1163/9789004694163\_007; ISBN сборника: 9789004694163, 9789004694156.
+
+**Границы использования:** Historical account of Theosophical approaches to comparative religion. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004694163_007>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8cdbca2b0339b4da"></a>
+### REV-DOI-8cdbca2b0339b4da — Theosophy, Race, and the Study of Esotericism
+
+Julian Strube (2021). [Источник / библиографическая запись](<https://doi.org/10.1093/jaarel/lfab109>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of the American Academy of Religion; издатель: Oxford University Press (OUP); том: 89; выпуск: 4; страницы записи: 1180-1189; DOI: 10.1093/jaarel/lfab109.
+
+**Границы использования:** Critical discussion of Theosophy, racial categories and the study of esotericism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/jaarel/lfab109>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8d3e9705c1df045f"></a>
+### REV-DOI-8d3e9705c1df045f — Holographic principle and string cosmology
+
+Dongsu Bak; Soo-Jong Rey (1999). [Источник / библиографическая запись](<https://doi.org/10.1088/0264-9381/17/1/101>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Classical and Quantum Gravity; издатель: IOP Publishing; том: 17; выпуск: 1; страницы записи: L1-L7; номер статьи: 101; DOI: 10.1088/0264-9381/17/1/101.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1088/0264-9381/17/1/101>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8d4192b69ca61a3a"></a>
+### REV-DOI-8d4192b69ca61a3a — The Possibility of Religious Symbolism
+
+David Bastow (1984). [Источник / библиографическая запись](<https://doi.org/10.1017/s003441250001653x>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Religious Studies; издатель: Cambridge University Press (CUP); том: 20; выпуск: 4; страницы записи: 559-577; DOI: 10.1017/s003441250001653x.
+
+**Границы использования:** Philosophical analysis of the conditions of religious symbolism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/s003441250001653x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8e2fa756e921b017"></a>
+### REV-DOI-8e2fa756e921b017 — Electromagnetic Field Theory Fundamentals
+
+Bhag Singh Guru; Hüseyin R. Hiziroglu (2004). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9781139165297>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9781139165297.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9781139165297>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-8fede814b2a0a8f1"></a>
+### REV-DOI-8fede814b2a0a8f1 — Projective Geometry and Formal Geometry
+
+Lucian Bădescu (2004). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-0348-7936-1>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Birkhäuser Basel; DOI: 10.1007/978-3-0348-7936-1.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-0348-7936-1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-92dfbdec70815d0a"></a>
+### REV-DOI-92dfbdec70815d0a — Observational and astrophysical cosmology: 1940–1980
+
+Malcolm S. Longair (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.6>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 206-244; DOI: 10.1093/oxfordhb/9780198817666.013.6; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Observational and astrophysical cosmology: 1940–1980
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-936b055bccd54004"></a>
+### REV-DOI-936b055bccd54004 — Transformational Embodiment in Asian Religions
+
+George Pati; Katherine C. Zubko (2019). [Источник / библиографическая запись](<https://doi.org/10.4324/9780429356056>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9780429356056.
+
+**Границы использования:** Comparative study of embodied and subtle-body models in Asian religions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Academic collection on embodiment and subtle bodies in Asian religions; comparative religious context with traditions kept distinct.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780429356056>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-93c03b8fa83eae16"></a>
+### REV-DOI-93c03b8fa83eae16 — Effects of Theosophy on Russian Cultural History
+
+Björn Seidel-Dreffke (2020). [Источник / библиографическая запись](<https://doi.org/10.1515/9781438480435-015>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Theosophy across Boundaries; издатель: SUNY Press; страницы записи: 425-454; DOI: 10.1515/9781438480435-015; ISBN сборника: 9781438480435.
+
+**Границы использования:** Theosophy and Russian cultural history. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781438480435-015>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-93ffafc0c781c16a"></a>
+### REV-DOI-93ffafc0c781c16a — Contemporary and new age religions in the British Isles
+
+Brian Bocking; Marion Bowman (1994). [Источник / библиографическая запись](<https://doi.org/10.1080/13537909408580714>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Religion Today; издатель: Informa UK Limited; том: 9; выпуск: 3; страницы записи: 1-2; DOI: 10.1080/13537909408580714.
+
+**Границы использования:** Survey of contemporary religions in the British Isles. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/13537909408580714>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-94f3f71328d1ee87"></a>
+### REV-DOI-94f3f71328d1ee87 — The Early Post-War History of Soviet Radio Astronomy
+
+Vladimir S. Strelnitski (1995). [Источник / библиографическая запись](<https://doi.org/10.1177/002182869502600404>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 26; выпуск: 4; страницы записи: 349-362; DOI: 10.1177/002182869502600404.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: The Early Post-War History of Soviet Radio Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/002182869502600404>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-95a6e8697ea9a250"></a>
+### REV-DOI-95a6e8697ea9a250 — Physical cosmology for nuclear astrophysicists
+
+David N. Schramm (1998). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9780511564697.009>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nuclear and Particle Astrophysics; издатель: Cambridge University Press; страницы записи: 277-297; DOI: 10.1017/cbo9780511564697.009; ISBN сборника: 9780521630108, 9780511564697.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Physical cosmology for nuclear astrophysicists
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9780511564697.009>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-95b96bef0dada429"></a>
+### REV-DOI-95b96bef0dada429 — Introduction to Celestial Mechanics
+
+Jean Kovalevsky (1967). [Источник / библиографическая запись](<https://doi.org/10.1007/978-94-011-7548-7>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Astrophysics and Space Science Library; издатель: Springer Netherlands; DOI: 10.1007/978-94-011-7548-7.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Introduction to Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-94-011-7548-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-966e622ce8621a7a"></a>
+### REV-DOI-966e622ce8621a7a — Scientific Tests of Astrology
+
+Paul Kurtz; Andrew Fraknoi (2023). [Источник / библиографическая запись](<https://doi.org/10.4324/9781003417798-7>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Skepticism and Humanism; издатель: Routledge; страницы записи: 81-84; DOI: 10.4324/9781003417798-7; ISBN сборника: 9781003417798.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Scientific Tests of Astrology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781003417798-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9701b57973d9e3ec"></a>
+### REV-DOI-9701b57973d9e3ec — Locations of Knowledge in Medieval and Early Modern Europe: Esoteric Discourse and Western Identities
+
+Kocku von Stuckrad (2010). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004184220.i-240>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-western-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/ej.9789004184220.i-240.
+
+**Границы использования:** Historical research into esoteric discourse, Kabbalah and Hermeticism. Context only; no validation of the specific body mapping or composite iconography. The linked KEUM diagrams and inscriptions have not been attributed to this book.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004184220.i-240>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-97bdacda1b4728f2"></a>
+### REV-DOI-97bdacda1b4728f2 — An empirical test of the astrological theory of personality
+
+G.A. Tyson (1984). [Источник / библиографическая запись](<https://doi.org/10.1016/0191-8869(84)90059-x>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Personality and Individual Differences; издатель: Elsevier BV; том: 5; выпуск: 2; страницы записи: 247-250; DOI: 10.1016/0191-8869(84)90059-x.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: An empirical test of the astrological theory of personality
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0191-8869%2884%2990059-x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-97d06075b4bcbf21"></a>
+### REV-DOI-97d06075b4bcbf21 — Vortex dynamics during blade-vortex interactions
+
+Di Peng; James W. Gregory (2015). [Источник / библиографическая запись](<https://doi.org/10.1063/1.4921449>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics of Fluids; издатель: AIP Publishing; том: 27; выпуск: 5; номер статьи: 053104; DOI: 10.1063/1.4921449.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1063/1.4921449>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-97dd1a96d49a0a77"></a>
+### REV-DOI-97dd1a96d49a0a77 — Unusual DNA structures.
+
+R D Wells (1988). [Источник / библиографическая запись](<https://doi.org/10.1016/s0021-9258(19)57268-4>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Biological Chemistry; издатель: Elsevier BV; том: 263; выпуск: 3; страницы записи: 1095-1098; DOI: 10.1016/s0021-9258(19)57268-4.
+
+**Границы использования:** Scientific discussion of nonstandard DNA structures; comparative molecular context only.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0021-9258%2819%2957268-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-983264f48913a697"></a>
+### REV-DOI-983264f48913a697 — Vortex dynamics on a pitching delta wing
+
+S. P. LeMay; S. M. Batill; R. C. Nelson (1990). [Источник / библиографическая запись](<https://doi.org/10.2514/3.45908>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Aircraft; издатель: American Institute of Aeronautics and Astronautics (AIAA); том: 27; выпуск: 2; страницы записи: 131-138; DOI: 10.2514/3.45908.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2514/3.45908>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-98d505d95852811d"></a>
+### REV-DOI-98d505d95852811d — The Concept of the Universe in Physical Cosmology
+
+Raúl Fernández-Cobos (2021). [Источник / библиографическая запись](<https://doi.org/10.1007/s10838-021-09561-7>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for General Philosophy of Science; издатель: Springer Science and Business Media LLC; том: 52; выпуск: 4; страницы записи: 523-542; DOI: 10.1007/s10838-021-09561-7.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Concept of the Universe in Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10838-021-09561-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-98e74f195991f059"></a>
+### REV-DOI-98e74f195991f059 — Lorentz group in polarization optics
+
+Y S Kim (2000). [Источник / библиографическая запись](<https://doi.org/10.1088/1464-4266/2/2/201>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Optics B: Quantum and Semiclassical Optics; издатель: IOP Publishing; том: 2; выпуск: 2; страницы записи: R1-R5; DOI: 10.1088/1464-4266/2/2/201.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1088/1464-4266/2/2/201>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9a8dfd44e9bb66e3"></a>
+### REV-DOI-9a8dfd44e9bb66e3 — How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing
+
+Andrea Zaccaro; Andrea Piarulli; Marco Laurino; Erika Garbella; Danilo Menicucci; Bruno Neri; Angelo Gemignani (2018). [Источник / библиографическая запись](<https://doi.org/10.3389/fnhum.2018.00353>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Frontiers in Human Neuroscience; издатель: Frontiers Media SA; том: 12; номер статьи: 353; DOI: 10.3389/fnhum.2018.00353.
+
+**Границы использования:** Systematic review of psychophysiological correlates of slow breathing. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fnhum.2018.00353>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9cd498b780279e70"></a>
+### REV-DOI-9cd498b780279e70 — Holographic principle and dark energy
+
+Yun Soo Myung (2005). [Источник / библиографическая запись](<https://doi.org/10.1016/j.physletb.2005.02.006>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics Letters B; издатель: Elsevier BV; том: 610; выпуск: 1-2; страницы записи: 18-22; DOI: 10.1016/j.physletb.2005.02.006.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.physletb.2005.02.006>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9d758a7aaf60200c"></a>
+### REV-DOI-9d758a7aaf60200c — Old Diary Leaves 1893–96
+
+Henry Steel Olcott (2009). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9780511975530>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9780511975530.
+
+**Границы использования:** Olcott’s historical participant account for 1893–1896; primary historical testimony rather than independent verification of spiritual claims. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9780511975530>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9e9b942d602e30e1"></a>
+### REV-DOI-9e9b942d602e30e1 — A Thirteenth-Century Dodecahedron in Central Anatolia: Geometric Patterns and Polyhedral Geometry
+
+Sibel Yasemin Özgan; Mine Özkar (2017). [Источник / библиографическая запись](<https://doi.org/10.1007/s00004-017-0341-0>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nexus Network Journal; издатель: Springer Science and Business Media LLC; том: 19; выпуск: 2; страницы записи: 455-471; DOI: 10.1007/s00004-017-0341-0.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s00004-017-0341-0>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9f020909d5ea8978"></a>
+### REV-DOI-9f020909d5ea8978 — Analytical Psychology
+
+Joseph Cambray; Linda Carter (2004). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203492048>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9780203492048.
+
+**Границы использования:** Academic presentation of analytical psychology; conceptual comparison, without validation of the Minov ladder structure.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203492048>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9f9e29b54dc3de19"></a>
+### REV-DOI-9f9e29b54dc3de19 — A rapid evidence assessment of recent therapeutic touch research
+
+Bernie Garrett; Marliss Riou (2021). [Источник / библиографическая запись](<https://doi.org/10.1002/nop2.841>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body history and evidence appraisal`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nursing Open; издатель: Wiley; том: 8; выпуск: 5; страницы записи: 2318-2330; DOI: 10.1002/nop2.841.
+
+**Границы использования:** Rapid evidence assessment of therapeutic-touch research; critical comparator for evidential standards, not proof of a bio-etheric interface.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/nop2.841>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-9fde1eb325983174"></a>
+### REV-DOI-9fde1eb325983174 — Oriented projective geometry for computer vision
+
+Stéphane Laveau; Olivier Faugeras (1996). [Источник / библиографическая запись](<https://doi.org/10.1007/bfb0015531>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Lecture Notes in Computer Science; Computer Vision — ECCV '96; издатель: Springer Berlin Heidelberg; страницы записи: 147-156; DOI: 10.1007/bfb0015531; ISBN сборника: 9783540611226, 9783540499497.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bfb0015531>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a00d0cbe09501446"></a>
+### REV-DOI-a00d0cbe09501446 — Analytical Psychology and German Classical Aesthetics: Goethe, Schiller, and Jung, Volume 1
+
+Paul Bishop (2007). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203960882>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9780203960882.
+
+**Границы использования:** Historical relationship between German aesthetics and analytical psychology; context for imagination and symbolism.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203960882>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a042b631075d0bd1"></a>
+### REV-DOI-a042b631075d0bd1 — Evolution of the genetic code
+
+Brian K. Davis (1999). [Источник / библиографическая запись](<https://doi.org/10.1016/s0079-6107(99)00006-1>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Progress in Biophysics and Molecular Biology; издатель: Elsevier BV; том: 72; выпуск: 2; страницы записи: 157-243; DOI: 10.1016/s0079-6107(99)00006-1.
+
+**Границы использования:** Review of genetic-code evolution; comparative biological context for DNA code terminology.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0079-6107%2899%2900006-1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a111afa3396881a2"></a>
+### REV-DOI-a111afa3396881a2 — Computational projective geometry
+
+Kenichi Kanatani (1991). [Источник / библиографическая запись](<https://doi.org/10.1016/1049-9660(91)90034-m>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: CVGIP: Image Understanding; издатель: Elsevier BV; том: 54; выпуск: 3; страницы записи: 333-348; DOI: 10.1016/1049-9660(91)90034-m.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/1049-9660%2891%2990034-m>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a1d35fe36ec63c1f"></a>
+### REV-DOI-a1d35fe36ec63c1f — Bifurcation and symmetry breaking in applied mathematics
+
+D. H. Sattinger (1980). [Источник / библиографическая запись](<https://doi.org/10.1090/s0273-0979-1980-14823-5>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `mathematical-symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Bulletin of the American Mathematical Society; издатель: American Mathematical Society (AMS); том: 3; выпуск: 2; страницы записи: 779-819; DOI: 10.1090/s0273-0979-1980-14823-5.
+
+**Границы использования:** Mathematical symmetry and symmetry breaking as formal background for rotational layer symmetry; does not establish symbolic or metaphysical correspondences. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1090/s0273-0979-1980-14823-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a1e95eea6e5fc3db"></a>
+### REV-DOI-a1e95eea6e5fc3db — The Gnostic World: a history of scholarship (until 2000)
+
+Garry W. Trompf (2018). [Источник / библиографическая запись](<https://doi.org/10.4324/9781315561608-3>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Gnostic World; издатель: Routledge; страницы записи: 26-42; DOI: 10.4324/9781315561608-3; ISBN сборника: 9781315561608.
+
+**Границы использования:** History of scholarship on the Gnostic world. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781315561608-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a223f1e5f9c2ca7c"></a>
+### REV-DOI-a223f1e5f9c2ca7c — On Clustering Bodies: Geometry and Polyhedral Approximation
+
+Andreas Brieden; Peter Gritzmann (2009). [Источник / библиографическая запись](<https://doi.org/10.1007/s00454-009-9226-7>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Discrete &amp;amp; Computational Geometry; издатель: Springer Science and Business Media LLC; том: 44; выпуск: 3; страницы записи: 508-534; DOI: 10.1007/s00454-009-9226-7.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s00454-009-9226-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a35ff49d6aec6691"></a>
+### REV-DOI-a35ff49d6aec6691 — The Gnostic Imagination
+
+Deutsch (1995). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004672505>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/9789004672505.
+
+**Границы использования:** Comparative history of Gnosticism, Mandaeism and Merkabah mysticism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004672505>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a4b2bf79f33dc4cd"></a>
+### REV-DOI-a4b2bf79f33dc4cd — Analytical Techniques of Celestial Mechanics
+
+Victor A. Brumberg (1995). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-642-79454-4>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Springer Berlin Heidelberg; DOI: 10.1007/978-3-642-79454-4.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Analytical Techniques of Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-642-79454-4>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a56f6bc38ce6d00f"></a>
+### REV-DOI-a56f6bc38ce6d00f — A brief survey of symmetry in mathematics
+
+G. D. Mostow (1996). [Источник / библиографическая запись](<https://doi.org/10.1073/pnas.93.25.14233>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `mathematical-symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Proceedings of the National Academy of Sciences; издатель: National Academy of Sciences; том: 93; выпуск: 25; страницы записи: 14233-14237; DOI: 10.1073/pnas.93.25.14233.
+
+**Границы использования:** Mathematical symmetry and symmetry breaking as formal background for rotational layer symmetry; does not establish symbolic or metaphysical correspondences. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1073/pnas.93.25.14233>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a75461db490112d9"></a>
+### REV-DOI-a75461db490112d9 — The History of Astronomy: A Very Short Introduction
+
+Michael Hoskin (2003). [Источник / библиографическая запись](<https://doi.org/10.1093/actrade/9780192803061.001.0001>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Oxford University Press; DOI: 10.1093/actrade/9780192803061.001.0001.
+
+**Границы использования:** Historical context for Babbitt solar-system and planetary diagrams (516, 550), assessed from the publisher abstract; no reconstruction of their figures or quantitative values.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1093/actrade/9780192803061.001.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a92766a31bd72162"></a>
+### REV-DOI-a92766a31bd72162 — Astrology and Modern Science Revisited
+
+James R. Barth; James T. Bennett (1974). [Источник / библиографическая запись](<https://doi.org/10.2307/1572896>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Leonardo; издатель: JSTOR; том: 7; выпуск: 3; страницы записи: 235; DOI: 10.2307/1572896.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Astrology and Modern Science Revisited
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2307/1572896>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a98a4b5a8ddfcb54"></a>
+### REV-DOI-a98a4b5a8ddfcb54 — Remarks about the history of celestial mechanics
+
+O. Volk (1970). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235141>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 2; выпуск: 3; страницы записи: 424-434; DOI: 10.1007/bf01235141.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Remarks about the history of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235141>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-a9d6e3c226ff64a4"></a>
+### REV-DOI-a9d6e3c226ff64a4 — The Merkabah as a Substitute for Messianism in Targum Ezekiel?
+
+Alinda Damsma (2012). [Источник / библиографическая запись](<https://doi.org/10.1163/156853312x645290>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Vetus Testamentum; издатель: Walter de Gruyter GmbH; том: 62; выпуск: 4; страницы записи: 515-533; DOI: 10.1163/156853312x645290.
+
+**Границы использования:** Throne-chariot imagery and messianism in Targum Ezekiel. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/156853312x645290>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-aa1cfaeb5ae1673d"></a>
+### REV-DOI-aa1cfaeb5ae1673d — Vortex Dynamics of Oscillating Flows
+
+V. A. Vladimirov; M. R. E. Proctor; D. W. Hughes (2015). [Источник / библиографическая запись](<https://doi.org/10.1007/s40598-015-0010-x>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Arnold Mathematical Journal; издатель: Association for Mathematical Research; том: 1; выпуск: 2; страницы записи: 113-126; DOI: 10.1007/s40598-015-0010-x.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s40598-015-0010-x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-aa8e35f4fe7bcb6c"></a>
+### REV-DOI-aa8e35f4fe7bcb6c — NOÇÕES INTRODUTÓRIAS SOBRE OS CHAKRAS NO HINDUÍSMO
+
+Luciana Cangussu Prates (2023). [Источник / библиографическая запись](<https://doi.org/10.5752/p.1983-2478.2023v18n1e181c04>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body history and evidence appraisal`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: INTERAÇÕES; издатель: Pontificia Universidade Catolica de Minas Gerais; том: 18; выпуск: 1; страницы записи: e181c04; DOI: 10.5752/p.1983-2478.2023v18n1e181c04.
+
+**Границы использования:** Religious-studies introduction to Hindu chakra concepts; historical and terminological comparison with the registry system.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5752/p.1983-2478.2023v18n1e181c04>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-aacd54c901634287"></a>
+### REV-DOI-aacd54c901634287 — The Pseudo-Problem of Creation in Physical Cosmology
+
+Adolf Grünbaum (1989). [Источник / библиографическая запись](<https://doi.org/10.1086/289497>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Philosophy of Science; издатель: Cambridge University Press (CUP); том: 56; выпуск: 3; страницы записи: 373-394; DOI: 10.1086/289497.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Pseudo-Problem of Creation in Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1086/289497>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ab92effc32ecb750"></a>
+### REV-DOI-ab92effc32ecb750 — Post-secular esotericism? Some reflections on the transformation of esotericism
+
+Kennet Granholm (2008). [Источник / библиографическая запись](<https://doi.org/10.30674/scripta.67326>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Scripta Instituti Donneriani Aboensis; издатель: Scripta Instituti Donneriani Aboensis; том: 20; страницы записи: 50-67; DOI: 10.30674/scripta.67326.
+
+**Границы использования:** Transformation of esotericism in post-secular contexts. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.30674/scripta.67326>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ac1cd9ffc6752355"></a>
+### REV-DOI-ac1cd9ffc6752355 — The common sense of counseling psychology: introducing the Common-Sense Model of self-regulation
+
+Lisa M. McAndrew; Jessica L. Martin; Myrna L. Friedlander; Katharine Shaffer; Jessica Y. Breland; Sarah Slotkin; Howard Leventhal (2017). [Источник / библиографическая запись](<https://doi.org/10.1080/09515070.2017.1336076>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Counselling Psychology Quarterly; издатель: Informa UK Limited; том: 31; выпуск: 4; страницы записи: 497-512; DOI: 10.1080/09515070.2017.1336076.
+
+**Границы использования:** Common-Sense Model of self-regulation as a structured psychological comparator; no clinical recommendation or validation of a soul map.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/09515070.2017.1336076>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ac5191ebb2f10c87"></a>
+### REV-DOI-ac5191ebb2f10c87 — Brachiopod outline and the importance of the logarithmic spiral
+
+Anthony E. Aldridge (1998). [Источник / библиографическая запись](<https://doi.org/10.1666/0094-8373(1998)024[0215:boatio]2.3.co;2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Paleobiology; издатель: Cambridge University Press (CUP); том: 24; выпуск: 2; страницы записи: 215-226; DOI: 10.1666/0094-8373(1998)024\[0215:boatio\]2.3.co;2.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1666/0094-8373%281998%29024%5B0215%3Aboatio%5D2.3.co%3B2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ac573d470146b83d"></a>
+### REV-DOI-ac573d470146b83d — Polarization optics of GRIN lenses
+
+Javier Camacho; Diana Tentori (2000). [Источник / библиографическая запись](<https://doi.org/10.1088/1464-4258/3/1/315>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Optics A: Pure and Applied Optics; издатель: IOP Publishing; том: 3; выпуск: 1; страницы записи: 89-95; DOI: 10.1088/1464-4258/3/1/315.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1088/1464-4258/3/1/315>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ac6b29cca9ac4cea"></a>
+### REV-DOI-ac6b29cca9ac4cea — Esotericism in Western Culture
+
+Wouter J. Hanegraaff (2025). [Источник / библиографическая запись](<https://doi.org/10.5040/9781350459724>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Bloomsbury Publishing Plc; DOI: 10.5040/9781350459724.
+
+**Границы использования:** Conceptual framing of esotericism as counter-normativity and rejected knowledge. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5040/9781350459724>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-adcdd0fe5d0dd69b"></a>
+### REV-DOI-adcdd0fe5d0dd69b — Transpersonal Psychology as a Scientific Field
+
+Harris Friedman (2002). [Источник / библиографическая запись](<https://doi.org/10.24972/ijts.2002.21.1.175>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological-methodology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: International Journal of Transpersonal Studies; издатель: International Journal of Transpersonal Studies; том: 21; выпуск: 1; страницы записи: 175-187; DOI: 10.24972/ijts.2002.21.1.175.
+
+**Границы использования:** Critical methodological discussion of transpersonal psychology as a scientific field supplies thematic comparison for transpersonal identity models (477, 483). This is a review of publication metadata and abstract-level scope, not empirical verification of KEUM claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and thematic relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.24972/ijts.2002.21.1.175>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ae746cc18581ca13"></a>
+### REV-DOI-ae746cc18581ca13 — Quaternions for regularizing Celestial Mechanics: the right way
+
+Jörg Waldvogel (2008). [Источник / библиографическая запись](<https://doi.org/10.1007/s10569-008-9124-y>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics and Dynamical Astronomy; издатель: Springer Science and Business Media LLC; том: 102; выпуск: 1-3; страницы записи: 149-162; DOI: 10.1007/s10569-008-9124-y.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Quaternions for regularizing Celestial Mechanics: the right way
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10569-008-9124-y>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ae8ce14fa693b1d0"></a>
+### REV-DOI-ae8ce14fa693b1d0 — Multiverses and physical cosmology
+
+G. F. R. Ellis; U. Kirchner; W. R. Stoeger (2004). [Источник / библиографическая запись](<https://doi.org/10.1111/j.1365-2966.2004.07261.x>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Monthly Notices of the Royal Astronomical Society; издатель: Oxford University Press (OUP); том: 347; выпуск: 3; страницы записи: 921-936; DOI: 10.1111/j.1365-2966.2004.07261.x.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Multiverses and physical cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/j.1365-2966.2004.07261.x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-afbe6d1f896beb74"></a>
+### REV-DOI-afbe6d1f896beb74 — Finding "Meaning" in Psychology: A Lay Theories Approach to Self-Regulation, Social Perception, and Social Development.
+
+Daniel C. Molden; Carol S. Dweck (2006). [Источник / библиографическая запись](<https://doi.org/10.1037/0003-066x.61.3.192>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: American Psychologist; издатель: American Psychological Association (APA); том: 61; выпуск: 3; страницы записи: 192-203; DOI: 10.1037/0003-066x.61.3.192.
+
+**Границы использования:** Lay-theory framework linking meaning, self-regulation and social perception; comparison for meaning and motivation.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1037/0003-066x.61.3.192>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-afc29acb7aea039f"></a>
+### REV-DOI-afc29acb7aea039f — The Mysteries Of Sound In H. P. Blavatsky’s ‘Esoteric Instructions’
+
+Tim Rudbøg (2010). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004182677.i-382.47>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Music and Esotericism; издатель: BRILL; страницы записи: 243-264; DOI: 10.1163/ej.9789004182677.i-382.47; ISBN сборника: 9789004182790, 9789004182677.
+
+**Границы использования:** Blavatsky’s historical use of sound symbolism. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004182677.i-382.47>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-afed67e5d658969c"></a>
+### REV-DOI-afed67e5d658969c — Essential Relativistic Celestial Mechanics
+
+V. A. Brumberg (2017). [Источник / библиографическая запись](<https://doi.org/10.1201/9780203756591>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: CRC Press; DOI: 10.1201/9780203756591.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Essential Relativistic Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1201/9780203756591>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b054c5091ff5e8df"></a>
+### REV-DOI-b054c5091ff5e8df — The holographic principle
+
+Raphael Bousso (2002). [Источник / библиографическая запись](<https://doi.org/10.1103/revmodphys.74.825>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Reviews of Modern Physics; издатель: American Physical Society (APS); том: 74; выпуск: 3; страницы записи: 825-874; DOI: 10.1103/revmodphys.74.825.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/revmodphys.74.825>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b0999c0fcf807b32"></a>
+### REV-DOI-b0999c0fcf807b32 — Elements of Merkābāh Mysticism in the Targum Jonathan to the Book of Ezekiel
+
+Marek Parchem (2023). [Источник / библиографическая запись](<https://doi.org/10.21697/ct.2023.93.1.03>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Collectanea Theologica; издатель: Cardinal Stefan Wyszynski University in Warsaw; том: 93; выпуск: 1; страницы записи: 59-84; DOI: 10.21697/ct.2023.93.1.03.
+
+**Границы использования:** Merkabah motifs in Targum Jonathan to Ezekiel; distinct 2025 same-author language-version candidate excluded pending identity review. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.21697/ct.2023.93.1.03>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b1204444a9901a74"></a>
+### REV-DOI-b1204444a9901a74 — Vortex dynamics for the nonlinear wave equation
+
+Fang Hua Lin (1999). [Источник / библиографическая запись](<https://doi.org/10.1002/(sici)1097-0312(199906)52:6%3C737::aid-cpa3%3E3.0.co;2-y>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Communications on Pure and Applied Mathematics; издатель: Wiley; том: 52; выпуск: 6; страницы записи: 737-761; DOI: 10.1002/(sici)1097-0312(199906)52:6&lt;737::aid-cpa3&gt;3.0.co;2-y.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/%28sici%291097-0312%28199906%2952%3A6%3C737%3A%3Aaid-cpa3%3E3.0.co%3B2-y>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b199cc848a904df2"></a>
+### REV-DOI-b199cc848a904df2 — The Development of Physical Cosmology
+
+P. J. E. Peebles (2020). [Источник / библиографическая запись](<https://doi.org/10.23943/princeton/9780691209814.003.0001>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Principles of Physical Cosmology; издатель: Princeton University Press; страницы записи: 3-226; DOI: 10.23943/princeton/9780691209814.003.0001; ISBN сборника: 9780691209814, 9780691206721.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: The Development of Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.23943/princeton/9780691209814.003.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b21011d421f11485"></a>
+### REV-DOI-b21011d421f11485 — Keats, Hermeticism, and the Secret Societies
+
+Jennifer N. Wunder (2016). [Источник / библиографическая запись](<https://doi.org/10.4324/9781315590981>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9781315590981.
+
+**Границы использования:** Literary reception of Hermeticism and secret societies in Keats. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781315590981>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b2e2fcd26efa186f"></a>
+### REV-DOI-b2e2fcd26efa186f — The holographic principle for general backgrounds
+
+Raphael Bousso (2000). [Источник / библиографическая запись](<https://doi.org/10.1088/0264-9381/17/5/309>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Classical and Quantum Gravity; издатель: IOP Publishing; том: 17; выпуск: 5; страницы записи: 997-1005; DOI: 10.1088/0264-9381/17/5/309.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1088/0264-9381/17/5/309>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b38e2e6869fa9797"></a>
+### REV-DOI-b38e2e6869fa9797 — Optical holography in ultrasonography
+
+Gilbert Baum (1975). [Источник / библиографическая запись](<https://doi.org/10.1002/jcu.1870030404>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Clinical Ultrasound; издатель: Wiley; том: 3; выпуск: 4; страницы записи: 251-253; DOI: 10.1002/jcu.1870030404.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1002/jcu.1870030404>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b3cfe8f07a187675"></a>
+### REV-DOI-b3cfe8f07a187675 — The logarithmic spiral: a counterexample to the K = 2 conjecture
+
+David Epstein; Vladimir Markovic (2005). [Источник / библиографическая запись](<https://doi.org/10.4007/annals.2005.161.925>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Annals of Mathematics; издатель: Annals of Mathematics; том: 161; выпуск: 2; страницы записи: 925-957; DOI: 10.4007/annals.2005.161.925.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4007/annals.2005.161.925>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b4f62203aee3e45d"></a>
+### REV-DOI-b4f62203aee3e45d — Training of paced breathing at 0.1 Hz improves CO2 homeostasis and relaxation during a paced breathing task
+
+Mikołaj Tytus Szulczewski (2019). [Источник / библиографическая запись](<https://doi.org/10.1371/journal.pone.0218550>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: PLOS ONE; издатель: Public Library of Science (PLoS); том: 14; выпуск: 6; страницы записи: e0218550; DOI: 10.1371/journal.pone.0218550.
+
+**Границы использования:** Experimental paced breathing at 0.1 Hz with CO2-homeostasis and relaxation outcomes. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1371/journal.pone.0218550>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b533bd2ad8cf9999"></a>
+### REV-DOI-b533bd2ad8cf9999 — consensus and variation in the interpretation of religious symbolism: A Swedish example
+
+PETER STROMBERG (1981). [Источник / библиографическая запись](<https://doi.org/10.1525/ae.1981.8.3.02a00080>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: American Ethnologist; издатель: Wiley; том: 8; выпуск: 3; страницы записи: 544-559; DOI: 10.1525/ae.1981.8.3.02a00080.
+
+**Границы использования:** Empirical case study of agreement and variation in interpreting religious symbols. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1525/ae.1981.8.3.02a00080>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b564d6caf8b963ba"></a>
+### REV-DOI-b564d6caf8b963ba — Paced Breathing Associated With Pupil Diameter Oscillations at the Same Rate and Reduced Lapses in Attention
+
+Ralph Andrews; Michael Melnychuk; Sarah Moran; Teigan Walsh; Sophie Boylan; Paul Dockree (2025). [Источник / библиографическая запись](<https://doi.org/10.1111/psyp.70003>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Psychophysiology; издатель: Wiley; том: 62; выпуск: 2; номер статьи: e70003; DOI: 10.1111/psyp.70003.
+
+**Границы использования:** Study of paced-breathing frequency, pupil dynamics and attentional lapses. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/psyp.70003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b6dd72c7b938fd88"></a>
+### REV-DOI-b6dd72c7b938fd88 — A certain feature of logarithmic spirals
+
+A. I. Kurnosenko (2011). [Источник / библиографическая запись](<https://doi.org/10.1007/s10958-011-0365-z>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Journal of Mathematical Sciences; издатель: Springer Science and Business Media LLC; том: 175; выпуск: 5; страницы записи: 546-553; DOI: 10.1007/s10958-011-0365-z.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s10958-011-0365-z>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b6f82dd46775a9c9"></a>
+### REV-DOI-b6f82dd46775a9c9 — Mohini: A Case Study of a Transnational Spiritual Space in the History of the Theosophical Society
+
+Mriganka Mukhopadhyay (2020). [Источник / библиографическая запись](<https://doi.org/10.1163/15685276-12341572>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Numen; издатель: Walter de Gruyter GmbH; том: 67; выпуск: 2-3; страницы записи: 165-190; DOI: 10.1163/15685276-12341572.
+
+**Границы использования:** Transnational spiritual spaces in the history of the Theosophical Society. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/15685276-12341572>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b72d0a3d90a1f00e"></a>
+### REV-DOI-b72d0a3d90a1f00e — Solid State Physics
+
+J. S. Blakemore (1985). [Источник / библиографическая запись](<https://doi.org/10.1017/cbo9781139167871>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Cambridge University Press; DOI: 10.1017/cbo9781139167871.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/cbo9781139167871>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-b87498811152c0b6"></a>
+### REV-DOI-b87498811152c0b6 — Astrology, modernity and the project of self-identity
+
+Paul Clements (2020). [Источник / библиографическая запись](<https://doi.org/10.1080/14755610.2022.2093234>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Culture and Religion; издатель: Informa UK Limited; том: 21; выпуск: 3; страницы записи: 259-279; DOI: 10.1080/14755610.2022.2093234.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Astrology, modernity and the project of self-identity
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/14755610.2022.2093234>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bad06495d8ffa9c0"></a>
+### REV-DOI-bad06495d8ffa9c0 — Chakras and Shingles—Historical Fragments of the Chakra System in Contemporary Yoga
+
+Camilla Damkjær (2024). [Источник / библиографическая запись](<https://doi.org/10.2478/njd-2024-0016>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nordic Journal of Dance; издатель: Walter de Gruyter GmbH; том: 15; выпуск: 2; страницы записи: 90-99; DOI: 10.2478/njd-2024-0016.
+
+**Границы использования:** History of chakra representations in contemporary yoga. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Historical analysis of the chakra system in contemporary yoga; useful for tracing transformations in the number and meaning of centers.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2478/njd-2024-0016>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bb9ae570e834cb6a"></a>
+### REV-DOI-bb9ae570e834cb6a — The Triplet Genetic Code
+
+Lynn E H Trainor (2001). [Источник / библиографическая запись](<https://doi.org/10.1142/4562>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: WORLD SCIENTIFIC; DOI: 10.1142/4562.
+
+**Границы использования:** Molecular triplet-code framework; scientific comparison for the use of the word code in the registry.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1142/4562>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bd54277d6bb86f4a"></a>
+### REV-DOI-bd54277d6bb86f4a — Transformational Mysticism in the Apocalyptic-Merkabah Tradition
+
+C. R. A. Morray-Jones (1992). [Источник / библиографическая запись](<https://doi.org/10.18647/1625/jjs-1992>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Journal of Jewish Studies; издатель: Liverpool University Press; том: 43; выпуск: 1; страницы записи: 1-31; DOI: 10.18647/1625/jjs-1992.
+
+**Границы использования:** Transformation motifs in the apocalyptic-Merkabah tradition. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.18647/1625/jjs-1992>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bd828ad6d5e66a80"></a>
+### REV-DOI-bd828ad6d5e66a80 — Esoteric Knowledge in Platonism and in Christian Gnosis
+
+Christoph Markschies (2020). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004428010_005>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Christian Teachers in Second-Century Rome; издатель: BRILL; страницы записи: 45-59; DOI: 10.1163/9789004428010\_005; ISBN сборника: 9789004428010, 9789004422476.
+
+**Границы использования:** Distinction between esoteric knowledge in Platonism and Christian gnosis. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004428010_005>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-be293808b8edf8a3"></a>
+### REV-DOI-be293808b8edf8a3 — A new look at electromagnetic field theory
+
+Mendel Sachs (1980). [Источник / библиографическая запись](<https://doi.org/10.1007/bf00708689>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Foundations of Physics; издатель: Springer Science and Business Media LLC; том: 10; выпуск: 11-12; страницы записи: 921-936; DOI: 10.1007/bf00708689.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf00708689>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bf51aa63ea0e8d9e"></a>
+### REV-DOI-bf51aa63ea0e8d9e — Effective Computations in Celestial Mechanics and Astrodynamics
+
+C. Simó (1998). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-7091-2520-5_2>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Modern Methods of Analytical Mechanics and their Applications; издатель: Springer Vienna; страницы записи: 55-102; DOI: 10.1007/978-3-7091-2520-5\_2; ISBN сборника: 9783211831380, 9783709125205.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Effective Computations in Celestial Mechanics and Astrodynamics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-7091-2520-5_2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-bfeac7f97d78e94e"></a>
+### REV-DOI-bfeac7f97d78e94e — The connection between Mueller and Jones matrices of polarization optics
+
+R. Simon (1982). [Источник / библиографическая запись](<https://doi.org/10.1016/0030-4018(82)90234-6>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Optics Communications; издатель: Elsevier BV; том: 42; выпуск: 5; страницы записи: 293-297; DOI: 10.1016/0030-4018(82)90234-6.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0030-4018%2882%2990234-6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c020dfef9a7d959a"></a>
+### REV-DOI-c020dfef9a7d959a — Alchemy Revisited
+
+Z.R.W.M. von Martels (1990). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004625709>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/9789004625709.
+
+**Границы использования:** Edited conference volume surveying the history of alchemy; individual chapters from this volume are not separately selected. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004625709>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c0545e3b69b58176"></a>
+### REV-DOI-c0545e3b69b58176 — Alchemical Iconography at the Dawn of the Modern Age
+
+Anne-Françoise Cannella (2003). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-0348-8099-2_6>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: The Power of Images in Early Modern Science; издатель: Birkhäuser Basel; страницы записи: 107-116; DOI: 10.1007/978-3-0348-8099-2\_6; ISBN сборника: 9783764324346, 9783034880992.
+
+**Границы использования:** Alchemical iconography around the beginning of the modern period. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-0348-8099-2_6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c0926e4ea214c03e"></a>
+### REV-DOI-c0926e4ea214c03e — Boundary manifolds for energy surfaces in celestial mechanics
+
+Ernesto A. Lacomba; Carles Sim� (1982). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01230658>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 28; выпуск: 1-2; страницы записи: 37-48; DOI: 10.1007/bf01230658.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Boundary manifolds for energy surfaces in celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01230658>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c134b310c982d542"></a>
+### REV-DOI-c134b310c982d542 — New Age Religion And The Sceptics
+
+Olav Hammer (2007). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004153554.i-484.134>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Handbook of New Age; издатель: BRILL; страницы записи: 375-404; DOI: 10.1163/ej.9789004153554.i-484.134; ISBN сборника: 9789047420132, 9789004153554.
+
+**Границы использования:** The relationship between New Age religion and skeptical critique. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004153554.i-484.134>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c136babf0a4af125"></a>
+### REV-DOI-c136babf0a4af125 — Satellites of minor planets: A new frontier for celestial mechanics
+
+T. C. Flandern (1980). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01228759>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 22; выпуск: 1; страницы записи: 79-80; DOI: 10.1007/bf01228759.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Satellites of minor planets: A new frontier for celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01228759>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c14f3c183410ab01"></a>
+### REV-DOI-c14f3c183410ab01 — Miracle Publics: Theosophy, Christianity, and the Coulomb Affair
+
+J. Barton Scott (2009). [Источник / библиографическая запись](<https://doi.org/10.1086/649525>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: History of Religions; издатель: University of Chicago Press; том: 49; выпуск: 2; страницы записи: 172-196; DOI: 10.1086/649525.
+
+**Границы использования:** The Coulomb affair as historical controversy involving Theosophy and Christianity. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1086/649525>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c1cc2b5a2821cbd3"></a>
+### REV-DOI-c1cc2b5a2821cbd3 — The Logarithmic Spiral
+
+Eli Maor (1974). [Источник / библиографическая запись](<https://doi.org/10.5951/mt.67.4.0321>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: The Mathematics Teacher; издатель: National Council of Teachers of Mathematics; том: 67; выпуск: 4; страницы записи: 321-327; DOI: 10.5951/mt.67.4.0321.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5951/mt.67.4.0321>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c228fb61c6278c00"></a>
+### REV-DOI-c228fb61c6278c00 — Western Esoteric Traditions and Theosophy
+
+Nicholas Goodrick-Clarke† (2013). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004235977_015>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `history-of-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Handbook of the Theosophical Current; издатель: BRILL; страницы записи: 259-307; DOI: 10.1163/9789004235977\_015; ISBN сборника: 9789004235977, 9789004235960.
+
+**Границы использования:** Historical comparison of Western esoteric traditions and Theosophy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004235977_015>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c2962993efc29fbf"></a>
+### REV-DOI-c2962993efc29fbf — Holo-imprinting polarization optics with a reflective liquid crystal hologram template
+
+Jianghao Xiong; Qian Yang; Yannanqi Li; Shin-Tson Wu (2022). [Источник / библиографическая запись](<https://doi.org/10.1038/s41377-022-00746-3>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Light: Science &amp;amp; Applications; издатель: Springer Science and Business Media LLC; том: 11; выпуск: 1; номер статьи: 54; DOI: 10.1038/s41377-022-00746-3.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/s41377-022-00746-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c37f8e3b56d32ca8"></a>
+### REV-DOI-c37f8e3b56d32ca8 — Non-LTE Radiative Transfer in the Atmosphere
+
+M López-Puertas; F W Taylor (2001). [Источник / библиографическая запись](<https://doi.org/10.1142/4650>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Series on Atmospheric, Oceanic and Planetary Physics; издатель: WORLD SCIENTIFIC; DOI: 10.1142/4650.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1142/4650>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c46e86cf813b0bbe"></a>
+### REV-DOI-c46e86cf813b0bbe — Physical Cosmology
+
+Phillip James Edwin Peebles (2015). [Источник / библиографическая запись](<https://doi.org/10.1515/9781400868773>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; DOI: 10.1515/9781400868773.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781400868773>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c47a246e5555a6a8"></a>
+### REV-DOI-c47a246e5555a6a8 — Overview of Physical Cosmology
+
+Sunny Vagnozzi (2020). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-030-53502-5_3>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Springer Theses; Weigh Them All!; издатель: Springer International Publishing; страницы записи: 37-63; DOI: 10.1007/978-3-030-53502-5\_3; ISBN сборника: 9783030535018, 9783030535025.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Overview of Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-030-53502-5_3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c4cdabf3cf81cf62"></a>
+### REV-DOI-c4cdabf3cf81cf62 — The New Age Movement As An Astrological Minority Religion With Mainstream Appeal
+
+Michael York (2007). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004153554.i-484.143>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Handbook of New Age; издатель: BRILL; страницы записи: 405-413; DOI: 10.1163/ej.9789004153554.i-484.143; ISBN сборника: 9789047420132, 9789004153554.
+
+**Границы использования:** Astrological identity and mainstream appeal of the New Age movement. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004153554.i-484.143>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c71a37dca5994faa"></a>
+### REV-DOI-c71a37dca5994faa — The History of Cosmological Star Formation: Three Independent Approaches and a Critical Test Using the Extragalactic Background Light
+
+Kentaro Nagamine; Jeremiah P. Ostriker; Masataka Fukugita; Renyue Cen (2006). [Источник / библиографическая запись](<https://doi.org/10.1086/508765>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Astrophysical Journal; издатель: American Astronomical Society; том: 653; выпуск: 2; страницы записи: 881-893; DOI: 10.1086/508765.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: The History of Cosmological Star Formation: Three Independent Approaches and a Critical Test Using the Extragalactic Background Light
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1086/508765>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c8a365ee71b4369b"></a>
+### REV-DOI-c8a365ee71b4369b — Inhibited Spontaneous Emission in Solid-State Physics and Electronics
+
+Eli Yablonovitch (1987). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.58.2059>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `solid-state-physics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 58; выпуск: 20; страницы записи: 2059-2062; DOI: 10.1103/physrevlett.58.2059.
+
+**Границы использования:** Physical solid-state models and measurements as background for crystal symmetry, atomic heat or radiation diagrams; no validation of historical ether models. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.58.2059>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c8bbb1490fead98b"></a>
+### REV-DOI-c8bbb1490fead98b — Ritualisation and the subtle body in modern Western magic
+
+Damon Zacharias Lycourinos (2017). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203701218-11>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **5**; локализованных отрывков: **0**.
+
+издание: Ritual Embodiment in Modern Western Magic; издатель: Routledge; страницы записи: 185-196; DOI: 10.4324/9780203701218-11; ISBN сборника: 9780203701218.
+
+**Границы использования:** Anthropological interpretation of subtle-body ritual in modern Western magic. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203701218-11>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ca013df6667b85b1"></a>
+### REV-DOI-ca013df6667b85b1 — Application of Lie-series to regularized problems in celestial mechanics
+
+A. Hanslmeier (1984). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235796>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 34; выпуск: 1-4; страницы записи: 135-143; DOI: 10.1007/bf01235796.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Application of Lie-series to regularized problems in celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235796>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cb20b510404af8be"></a>
+### REV-DOI-cb20b510404af8be — Blumenberg’s presentation of the history of cosmology as an introduction to the genesis of the Copernican world
+
+Safer Grbic (2021). [Источник / библиографическая запись](<https://doi.org/10.2298/theo2103137g>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Theoria, Beograd; издатель: National Library of Serbia; том: 64; выпуск: 3; страницы записи: 137-151; DOI: 10.2298/theo2103137g.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Blumenberg’s presentation of the history of cosmology as an introduction to the genesis of the Copernican world
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2298/theo2103137g>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cb8fe011bb74d07a"></a>
+### REV-DOI-cb8fe011bb74d07a — Polarization Optics in Telecommunications
+
+Jay N. Damask (2005). [Источник / библиографическая запись](<https://doi.org/10.1007/b137386>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Springer Series in Optical Sciences; издатель: Springer New York; DOI: 10.1007/b137386.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/b137386>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cb9787e40903a4ea"></a>
+### REV-DOI-cb9787e40903a4ea — Information multiplexing from optical holography to multi‐channel metaholography
+
+Andrés Márquez; Chi Li; Augusto Beléndez; Stefan A. Maier; Haoran Ren (2023). [Источник / библиографическая запись](<https://doi.org/10.1515/nanoph-2023-0605>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Nanophotonics; издатель: Wiley; том: 12; выпуск: 24; страницы записи: 4415-4440; DOI: 10.1515/nanoph-2023-0605.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/nanoph-2023-0605>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cb9c6a5d13adc77f"></a>
+### REV-DOI-cb9c6a5d13adc77f — Elementary derivation of the perturbation equations of celestial mechanics
+
+Joseph A. Burns (1976). [Источник / библиографическая запись](<https://doi.org/10.1119/1.10237>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: American Journal of Physics; издатель: American Association of Physics Teachers (AAPT); том: 44; выпуск: 10; страницы записи: 944-949; DOI: 10.1119/1.10237.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Elementary derivation of the perturbation equations of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1119/1.10237>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cbc147d796a440e9"></a>
+### REV-DOI-cbc147d796a440e9 — Electromagnetic Fields
+
+Ahmad Shahid Khan; Saurabh Kumar Mukerji (2020). [Источник / библиографическая запись](<https://doi.org/10.1201/9781003046134>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: CRC Press; DOI: 10.1201/9781003046134.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1201/9781003046134>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cc3c4d53f569c26c"></a>
+### REV-DOI-cc3c4d53f569c26c — Episodes From the Early History of Astronomy
+
+Asger Aaboe (2001). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4613-0109-7>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Springer New York; DOI: 10.1007/978-1-4613-0109-7.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Episodes From the Early History of Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4613-0109-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cc82d9ef04f3ccda"></a>
+### REV-DOI-cc82d9ef04f3ccda — Esoteric Teaching in the &amp;lt;i&amp;gt;Stromateis&amp;lt;/i&amp;gt; of Clement of Alexandria
+
+Andrew Itter (2009). [Источник / библиографическая запись](<https://doi.org/10.1163/ej.9789004174825.i-236>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/ej.9789004174825.i-236.
+
+**Границы использования:** Esoteric teaching in Clement of Alexandria’s Stromateis. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/ej.9789004174825.i-236>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ccc70fab390894c2"></a>
+### REV-DOI-ccc70fab390894c2 — "TO MIX OR NOT TO MIX": SYNCRETISM/ANTI-SYNCRETISM IN THE HISTORY OF THEOSOPHY
+
+Siv Ellen Kraft (2002). [Источник / библиографическая запись](<https://doi.org/10.1163/156852702760186754>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Numen; издатель: Walter de Gruyter GmbH; том: 49; выпуск: 2; страницы записи: 142-177; DOI: 10.1163/156852702760186754.
+
+**Границы использования:** Syncretism and anti-syncretism in the history of Theosophy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/156852702760186754>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ccfbc4bfd1938498"></a>
+### REV-DOI-ccfbc4bfd1938498 — Chapter Three. Esoteric Adventism: three esoteric Christian Adventist Movements of the first half of the Twentieth Century
+
+Gregory Tillett (1990). [Источник / библиографическая запись](<https://doi.org/10.1515/9783110874419.143>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Cargo Cults and Millenarian Movements; издатель: DE GRUYTER; страницы записи: 143-178; DOI: 10.1515/9783110874419.143; ISBN сборника: 9783110121667, 9783110874419.
+
+**Границы использования:** History of three twentieth-century esoteric Christian Adventist movements. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9783110874419.143>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cd5269dd4d8e4330"></a>
+### REV-DOI-cd5269dd4d8e4330 — The Efficacy of “Distant Healing”
+
+John A. Astin; Elaine Harkness; Edzard Ernst (2000). [Источник / библиографическая запись](<https://doi.org/10.7326/0003-4819-132-11-200006060-00009>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body history and evidence appraisal`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annals of Internal Medicine; издатель: American College of Physicians; том: 132; выпуск: 11; страницы записи: 903-910; DOI: 10.7326/0003-4819-132-11-200006060-00009.
+
+**Границы использования:** Systematic review of randomized trials of distant healing; comparative evidence-appraisal method for proposed subtle-body effects, not confirmation of shield awakening.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.7326/0003-4819-132-11-200006060-00009>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cda2b03a68ca209a"></a>
+### REV-DOI-cda2b03a68ca209a — &lt;scp&gt;DNA&lt;/scp&gt; structure and function
+
+Andrew Travers; Georgi Muskhelishvili (2015). [Источник / библиографическая запись](<https://doi.org/10.1111/febs.13307>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The FEBS Journal; издатель: Wiley; том: 282; выпуск: 12; страницы записи: 2279-2295; DOI: 10.1111/febs.13307.
+
+**Границы использования:** Review of DNA structure-function relationships; biological comparison for DNA activation and accretion terminology.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/febs.13307>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ce26fd2695a8eec9"></a>
+### REV-DOI-ce26fd2695a8eec9 — On a Property of Logarithmic Spirals
+
+N. X. Vinh; A. Zirakzadeh (1968). [Источник / библиографическая запись](<https://doi.org/10.1080/0025570x.1968.11975827>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Mathematics Magazine; издатель: Informa UK Limited; том: 41; выпуск: 1; страницы записи: 26-28; DOI: 10.1080/0025570x.1968.11975827.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/0025570x.1968.11975827>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ce9ea3178d3c73e7"></a>
+### REV-DOI-ce9ea3178d3c73e7 — Recycled Lives
+
+Julie Chajes (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oso/9780190909130.001.0001>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `theosophy-history`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Oxford University PressNew York; DOI: 10.1093/oso/9780190909130.001.0001.
+
+**Границы использования:** History of reincarnation in Blavatsky’s Theosophy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oso/9780190909130.001.0001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ceab345a3fb1e6cb"></a>
+### REV-DOI-ceab345a3fb1e6cb — Programmed Alternative Reading of the Genetic Code
+
+Philip J. Farabaugh (1997). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4615-5999-3>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издатель: Springer US; DOI: 10.1007/978-1-4615-5999-3.
+
+**Границы использования:** Programmed alternative decoding of molecular genetic information; comparison with symbolic DNA codes.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4615-5999-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cef66215568941b6"></a>
+### REV-DOI-cef66215568941b6 — CELESTIAL CHOIRMASTER: THE LITURGICAL ROLE OF ENOCH-METATRON IN 2 ENOCH AND THE MERKABAH TRADITION
+
+Andrei A. Orlov (2007). [Источник / библиографическая запись](<https://doi.org/10.1163/18177565-90000158>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Scrinium; издатель: Walter de Gruyter GmbH; том: 3; выпуск: 1; страницы записи: 279-302; DOI: 10.1163/18177565-90000158.
+
+**Границы использования:** Enoch-Metatron’s liturgical role; original article selected and the later collected version excluded. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/18177565-90000158>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cf1e08377098ccfb"></a>
+### REV-DOI-cf1e08377098ccfb — Numerical tables in the history of astronomy
+
+John Steele (2023). [Источник / библиографическая запись](<https://doi.org/10.1177/00218286231168349>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 54; выпуск: 2; страницы записи: 242-244; DOI: 10.1177/00218286231168349.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Numerical tables in the history of astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/00218286231168349>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-cf93136c32af3bc8"></a>
+### REV-DOI-cf93136c32af3bc8 — Analytical Psychology in Exile: The Correspondence of C. G. Jung and Erich Neumann
+
+C. G. Jung; ErichHG Neumann (2015). [Источник / библиографическая запись](<https://doi.org/10.1515/9781400865918>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Princeton University Press; DOI: 10.1515/9781400865918.
+
+**Границы использования:** Primary correspondence of Jung and Neumann contextualizes development of analytical psychology; no empirical validation of a soul hierarchy.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/9781400865918>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d0049c4e7f2815cf"></a>
+### REV-DOI-d0049c4e7f2815cf — Observation of Lorentz-group Berry phases in polarization optics
+
+M. Kitano; T. Yabuzaki (1989). [Источник / библиографическая запись](<https://doi.org/10.1016/0375-9601(89)90373-3>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics Letters A; издатель: Elsevier BV; том: 142; выпуск: 6-7; страницы записи: 321-325; DOI: 10.1016/0375-9601(89)90373-3.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0375-9601%2889%2990373-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d1e839d296d74601"></a>
+### REV-DOI-d1e839d296d74601 — Metasurface optical holography
+
+Zi-Lan Deng; Guixin Li (2017). [Источник / библиографическая запись](<https://doi.org/10.1016/j.mtphys.2017.11.001>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Materials Today Physics; издатель: Elsevier BV; том: 3; страницы записи: 16-32; DOI: 10.1016/j.mtphys.2017.11.001.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.mtphys.2017.11.001>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d2652b80d1fda02d"></a>
+### REV-DOI-d2652b80d1fda02d — Roger Bacon's Place in the History of Alchemy
+
+Edmund Brehm (1976). [Источник / библиографическая запись](<https://doi.org/10.1179/000269876790223568>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Ambix; издатель: Informa UK Limited; том: 23; выпуск: 1; страницы записи: 53-58; DOI: 10.1179/000269876790223568.
+
+**Границы использования:** Roger Bacon’s place in the history of alchemy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1179/000269876790223568>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d2bb3d3baf123358"></a>
+### REV-DOI-d2bb3d3baf123358 — Single-protein optical holography
+
+Jan Christoph Thiele; Emanuel Pfitzner; Philipp Kukura (2024). [Источник / библиографическая запись](<https://doi.org/10.1038/s41566-024-01405-2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `optical-holography`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Nature Photonics; издатель: Springer Science and Business Media LLC; том: 18; выпуск: 4; страницы записи: 388-395; DOI: 10.1038/s41566-024-01405-2.
+
+**Границы использования:** Physical optical holography as a comparative background for the registry holographic-grid vocabulary; the source does not establish a holographic subtle body. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/s41566-024-01405-2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d2fd50aafa55aa78"></a>
+### REV-DOI-d2fd50aafa55aa78 — The Rādhāsoāmī Theory of Subtle Body as an Expression of Religious Inclusivism
+
+Jarosław Zapart (2020). [Источник / библиографическая запись](<https://doi.org/10.1007/s11407-020-09271-7>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **5**; локализованных отрывков: **0**.
+
+издание: International Journal of Hindu Studies; издатель: Springer Science and Business Media LLC; том: 24; выпуск: 1; страницы записи: 61-86; DOI: 10.1007/s11407-020-09271-7.
+
+**Границы использования:** The Rādhāsoāmī subtle-body theory as a historically situated inclusivist model. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Religious-studies analysis of the Radhasoami subtle-body theory and inclusivism; historical comparison, not equivalence to the Kathara system.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s11407-020-09271-7>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d389eaf46df0bd7f"></a>
+### REV-DOI-d389eaf46df0bd7f — Gene regulation by proteins acting nearby and at a distance
+
+Mark Ptashne (1986). [Источник / библиографическая запись](<https://doi.org/10.1038/322697a0>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Nature; издатель: Springer Science and Business Media LLC; том: 322; выпуск: 6081; страницы записи: 697-701; DOI: 10.1038/322697a0.
+
+**Границы использования:** Protein-mediated proximal and distant gene regulation; compares biochemical mechanisms with symbolic regulatory claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1038/322697a0>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d57bebb4a48b69f6"></a>
+### REV-DOI-d57bebb4a48b69f6 — Dual functions of codons in the genetic code
+
+Alexey V. Lobanov; Anton A. Turanov; Dolph L. Hatfield; Vadim N. Gladyshev (2010). [Источник / библиографическая запись](<https://doi.org/10.3109/10409231003786094>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Critical Reviews in Biochemistry and Molecular Biology; издатель: Informa UK Limited; том: 45; выпуск: 4; страницы записи: 257-265; DOI: 10.3109/10409231003786094.
+
+**Границы использования:** Review of codon functions in molecular genetics; distinguishes biochemical code usage from symbolic correspondences.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3109/10409231003786094>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d667b263962b2e3f"></a>
+### REV-DOI-d667b263962b2e3f — The real singularities of theN-body problem in celestial mechanics
+
+Hans J. Sperling (1970). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01235132>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 2; выпуск: 3; страницы записи: 355-357; DOI: 10.1007/bf01235132.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: The real singularities of theN-body problem in celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01235132>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-d8eae12b18f013b3"></a>
+### REV-DOI-d8eae12b18f013b3 — Philosophical aspects of cosmology
+
+Chris Smeenk (2019). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordhb/9780198817666.013.13>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Oxford Handbook of the History of Modern Cosmology; издатель: Oxford University Press; страницы записи: 497-530; DOI: 10.1093/oxfordhb/9780198817666.013.13; ISBN сборника: 0198817665, 9780198817666, 9780191861079.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: Philosophical aspects of cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordhb/9780198817666.013.13>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-da05758d63502fdf"></a>
+### REV-DOI-da05758d63502fdf — Cosmology
+
+Edward Grant (2013). [Источник / библиографическая запись](<https://doi.org/10.1017/cho9780511974007.020>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Cambridge History of Science; издатель: Cambridge University Press; страницы записи: 436-455; DOI: 10.1017/cho9780511974007.020; ISBN сборника: 9780511974007, 9780521594486, 9781107521643.
+
+**Границы использования:** Historical comparison for cosmological models (1) and concentric solar/celestial diagrams (516); abstract-level relevance only, no Babbitt source lineage or page claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1017/cho9780511974007.020>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-da24d74866ecbe75"></a>
+### REV-DOI-da24d74866ecbe75 — Implications of Unconnected Micro, Molecular, and Molar Level Research in Psychology: The Case of Executive Functions, Self-Regulation, and External Regulation
+
+Jesús de la Fuente; María Carmen González-Torres; Maite Aznárez-Sanado; José Manuel Martínez-Vicente; Francisco Javier Peralta-Sánchez; Manuel Mariano Vera (2019). [Источник / библиографическая запись](<https://doi.org/10.3389/fpsyg.2019.01919>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Frontiers in Psychology; издатель: Frontiers Media SA; том: 10; номер статьи: 1919; DOI: 10.3389/fpsyg.2019.01919.
+
+**Границы использования:** Analysis of research levels linking executive functions, self-regulation and external regulation; guards against conflating levels in symbolic maps.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fpsyg.2019.01919>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-db5080ad1b681fbf"></a>
+### REV-DOI-db5080ad1b681fbf — NEW AGE RELIGION AND SECULARIZATION
+
+Wouter Hanegraaff (2000). [Источник / библиографическая запись](<https://doi.org/10.1163/156852700511568>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Numen; издатель: Walter de Gruyter GmbH; том: 47; выпуск: 3; страницы записи: 288-312; DOI: 10.1163/156852700511568.
+
+**Границы использования:** Secularization and the conceptual history of New Age religion. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/156852700511568>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-dbbd44feaefaf709"></a>
+### REV-DOI-dbbd44feaefaf709 — International Tables for Crystallography
+
+M. I. Aroyo (2016). [Источник / библиографическая запись](<https://doi.org/10.1107/97809553602060000114>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: International Tables for Crystallography; издатель: International Union of Crystallography; DOI: 10.1107/97809553602060000114.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1107/97809553602060000114>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-dcf33918593a6a3b"></a>
+### REV-DOI-dcf33918593a6a3b — Poincaré, celestial mechanics, dynamical-systems theory and “chaos”
+
+Philip Holmes (1990). [Источник / библиографическая запись](<https://doi.org/10.1016/0370-1573(90)90012-q>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics Reports; издатель: Elsevier BV; том: 193; выпуск: 3; страницы записи: 137-163; DOI: 10.1016/0370-1573(90)90012-q.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Poincaré, celestial mechanics, dynamical-systems theory and “chaos”
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0370-1573%2890%2990012-q>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-dd18384436054a1c"></a>
+### REV-DOI-dd18384436054a1c — The Triumph of God in 2 Cor 2.14: Additional Evidence of Merkabah Mysticism in Paul
+
+J. M. Scott (1996). [Источник / библиографическая запись](<https://doi.org/10.1017/s0028688500020737>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `merkabah-mysticism`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: New Testament Studies; издатель: Cambridge University Press (CUP); том: 42; выпуск: 2; страницы записи: 260-281; DOI: 10.1017/s0028688500020737.
+
+**Границы использования:** Proposed Merkabah background to Pauline imagery; an interpretation in religious studies. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/s0028688500020737>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ded7d6f3e5e0e138"></a>
+### REV-DOI-ded7d6f3e5e0e138 — Breathing Practices for Stress and Anxiety Reduction: Conceptual Framework of Implementation Guidelines Based on a Systematic Review of the Published Literature
+
+Tanya G. K. Bentley; Gina D’Andrea-Penna; Marina Rakic; Nick Arce; Michelle LaFaille; Rachel Berman; Katie Cooley; Preston Sprimont (2023). [Источник / библиографическая запись](<https://doi.org/10.3390/brainsci13121612>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Brain Sciences; издатель: MDPI AG; том: 13; выпуск: 12; страницы записи: 1612; DOI: 10.3390/brainsci13121612.
+
+**Границы использования:** Systematic-review-based framework for breathing practices and stress/anxiety research. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3390/brainsci13121612>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-df7d792894c7f5cc"></a>
+### REV-DOI-df7d792894c7f5cc — The Future of Astronomy and Physical Cosmology
+
+P. James E. Peebles (2004). [Источник / библиографическая запись](<https://doi.org/10.1071/as04054>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Publications of the Astronomical Society of Australia; издатель: Cambridge University Press (CUP); том: 21; выпуск: 4; страницы записи: 385-389; DOI: 10.1071/as04054.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: The Future of Astronomy and Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1071/as04054>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-dfc3e79df1521d5f"></a>
+### REV-DOI-dfc3e79df1521d5f — Words and Works in the History of Alchemy
+
+Tara E. Nummedal (2011). [Источник / библиографическая запись](<https://doi.org/10.1086/660142>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издание: Isis; издатель: University of Chicago Press; том: 102; выпуск: 2; страницы записи: 330-337; DOI: 10.1086/660142.
+
+**Границы использования:** Historiographical discussion of texts and practices in alchemy. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1086/660142>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e0c12e99672a79c5"></a>
+### REV-DOI-e0c12e99672a79c5 — Religion and the Body
+
+David Cave; Rebecca Sachs Norris (2011). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004225343>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `subtle-body-history`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+
+издатель: BRILL; DOI: 10.1163/9789004225343.
+
+**Границы использования:** Study of the construction of religious meaning through the body and modern science. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred. Study of religion, embodiment and construction of meaning; methodological context for body-cosmos correspondences.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004225343>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e24cc1895b84175e"></a>
+### REV-DOI-e24cc1895b84175e — Axion miniclusters in modified cosmological histories
+
+Luca Visinelli; Javier Redondo (2020). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevd.101.023008>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `physical-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Physical Review D; издатель: American Physical Society (APS); том: 101; выпуск: 2; номер статьи: 023008; DOI: 10.1103/physrevd.101.023008.
+
+**Границы использования:** Scientific cosmology and its methods provide a comparative baseline for KEUM cosmological models. This thematic connection does not establish KEUM dimensions or fields. Selected title: Axion miniclusters in modified cosmological histories
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevd.101.023008>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e268c416aed18ed7"></a>
+### REV-DOI-e268c416aed18ed7 — Influence of Dipolar Interaction on Vortex Dynamics in Arrays of Ferromagnetic Disks
+
+Andreas Vogel; André Drews; Thomas Kamionka; Markus Bolte; Guido Meier (2010). [Источник / библиографическая запись](<https://doi.org/10.1103/physrevlett.105.037201>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physical Review Letters; издатель: American Physical Society (APS); том: 105; выпуск: 3; номер статьи: 037201; DOI: 10.1103/physrevlett.105.037201.
+
+**Границы использования:** Physical or mathematical vortex dynamics under specified fluid/material models; contextual comparison with concept 361, not evidence that the KEUM field physically exists. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/physrevlett.105.037201>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e2d3e52b2095d59e"></a>
+### REV-DOI-e2d3e52b2095d59e — Essays on the History of Respiratory Physiology
+
+John B. West (2015). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4939-2362-5>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Springer New York; DOI: 10.1007/978-1-4939-2362-5.
+
+**Границы использования:** History of respiratory physiology and changing explanatory models. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4939-2362-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e360e9ae3b1a3389"></a>
+### REV-DOI-e360e9ae3b1a3389 — Compelling the Other: Esoteric Exorcism as a Reflection of Jewish–Christian Social Tensions in Premodern German Demonic Ritual Magic
+
+Ildikó Glaser-Hille (2021). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-030-61788-2_5>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Esoteric Transfers and Constructions; издатель: Springer International Publishing; страницы записи: 73-93; DOI: 10.1007/978-3-030-61788-2\_5; ISBN сборника: 9783030617875, 9783030617882.
+
+**Границы использования:** Jewish-Christian tensions as context for premodern ritual texts. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-030-61788-2_5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e3699c6dca4f8c9b"></a>
+### REV-DOI-e3699c6dca4f8c9b — The libRadtran software package for radiative transfer calculations (version 2.0.1)
+
+Claudia Emde; Robert Buras-Schnell; Arve Kylling; Bernhard Mayer; Josef Gasteiger; Ulrich Hamann; Jonas Kylling; Bettina Richter; Christian Pause; Timothy Dowling; Luca Bugliaro (2016). [Источник / библиографическая запись](<https://doi.org/10.5194/gmd-9-1647-2016>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Geoscientific Model Development; издатель: Copernicus GmbH; том: 9; выпуск: 5; страницы записи: 1647-1672; DOI: 10.5194/gmd-9-1647-2016.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.5194/gmd-9-1647-2016>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e896cba274caca01"></a>
+### REV-DOI-e896cba274caca01 — Factoring the logarithmic spiral
+
+Michael H. Freedman; Zheng-Xu He (1988). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01393995>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `logarithmic-spirals`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Inventiones Mathematicae; издатель: Springer Science and Business Media LLC; том: 92; выпуск: 1; страницы записи: 129-138; DOI: 10.1007/bf01393995.
+
+**Границы использования:** Mathematics or physical modelling of logarithmic spirals, useful for distinguishing the exact spiral from the quarter-circle approximation; not evidence for talismanic effects. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01393995>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e8c11e56d2391543"></a>
+### REV-DOI-e8c11e56d2391543 — An empirical study of an astrological hypothesis in a twin population
+
+Suzel Fuzeau-Braesch (1992). [Источник / библиографическая запись](<https://doi.org/10.1016/0191-8869(92)90027-m>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Personality and Individual Differences; издатель: Elsevier BV; том: 13; выпуск: 10; страницы записи: 1135-1144; DOI: 10.1016/0191-8869(92)90027-m.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: An empirical study of an astrological hypothesis in a twin population
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0191-8869%2892%2990027-m>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e91bc50e13dd05ee"></a>
+### REV-DOI-e91bc50e13dd05ee — Finite projective geometries
+
+Oswald Veblen; W. H. Bussey (1906). [Источник / библиографическая запись](<https://doi.org/10.1090/s0002-9947-1906-1500747-6>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Transactions of the American Mathematical Society; издатель: American Mathematical Society (AMS); том: 7; выпуск: 2; страницы записи: 241-259; DOI: 10.1090/s0002-9947-1906-1500747-6.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1090/s0002-9947-1906-1500747-6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e9a5c488dc10ab7c"></a>
+### REV-DOI-e9a5c488dc10ab7c — IS PHYSICAL COSMOLOGY A SCIENCE?
+
+G. J. WHITROW; H. BONDI (1954). [Источник / библиографическая запись](<https://doi.org/10.1093/bjps/iv.16.271>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The British Journal for the Philosophy of Science; издатель: University of Chicago Press; том: 4; выпуск: 16; страницы записи: 271-283; DOI: 10.1093/bjps/iv.16.271.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: IS PHYSICAL COSMOLOGY A SCIENCE? A DISCUSSION
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/bjps/iv.16.271>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-e9f2d0d66b4c339a"></a>
+### REV-DOI-e9f2d0d66b4c339a — Electromagnetic Field Theory
+
+Gerd Mrozynski; Matthias Stallein (2013). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-8348-2178-2>).
+
+Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издатель: Vieweg+Teubner Verlag; DOI: 10.1007/978-3-8348-2178-2.
+
+**Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-8348-2178-2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ebe329c242014e59"></a>
+### REV-DOI-ebe329c242014e59 — The Pillars of Cosmology: A Short History and Assessment
+
+Jeff Kanipe (1995). [Источник / библиографическая запись](<https://doi.org/10.1007/978-94-011-0405-0_10>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Plasma Astrophysics and Cosmology; издатель: Springer Netherlands; страницы записи: 109-118; DOI: 10.1007/978-94-011-0405-0\_10; ISBN сборника: 9789401041812, 9789401104050.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Pillars of Cosmology: A Short History and Assessment
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-94-011-0405-0_10>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ec2d16ddcffd0c6d"></a>
+### REV-DOI-ec2d16ddcffd0c6d — Orpheus and Eurydice in Myth, History, and Analytical Psychology
+
+Terence Dawson (2024). [Источник / библиографическая запись](<https://doi.org/10.4324/9781003519584>).
+
+Тип: `academic-book`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9781003519584.
+
+**Границы использования:** Myth, loss and self-awareness in analytical psychology; historical and interpretive comparison for a symbolic map of personality.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9781003519584>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ecd7bfb0a5507663"></a>
+### REV-DOI-ecd7bfb0a5507663 — The new age and neo‐pagan movements
+
+Michael York (1991). [Источник / библиографическая запись](<https://doi.org/10.1080/13537909108580642>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `new-age-studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Religion Today; издатель: Informa UK Limited; том: 6; выпуск: 2; страницы записи: 1-3; DOI: 10.1080/13537909108580642.
+
+**Границы использования:** Comparative study of New Age and neo-pagan movements. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/13537909108580642>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ecdbc57532b392be"></a>
+### REV-DOI-ecdbc57532b392be — On Writing the History of Modern Astronomy
+
+Michael Hoskin; Owen Gingerich (1980). [Источник / библиографическая запись](<https://doi.org/10.1177/002182868001100217>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 11; выпуск: 2; страницы записи: 145-146; DOI: 10.1177/002182868001100217.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: On Writing the History of Modern Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/002182868001100217>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ecf4f282ca155459"></a>
+### REV-DOI-ecf4f282ca155459 — New methods in celestial mechanics and mission design
+
+Jerrold Marsden; Shane Ross (2005). [Источник / библиографическая запись](<https://doi.org/10.1090/s0273-0979-05-01085-2>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Bulletin of the American Mathematical Society; издатель: American Mathematical Society (AMS); том: 43; выпуск: 1; страницы записи: 43-73; DOI: 10.1090/s0273-0979-05-01085-2.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: New methods in celestial mechanics and mission design
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1090/s0273-0979-05-01085-2>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ed77b7144b951dfe"></a>
+### REV-DOI-ed77b7144b951dfe — The Jagiellonians and the Stars: Dynasty-Sponsored Astrology in the Fifteenth Century
+
+S.C. Rowell (2002). [Источник / библиографическая запись](<https://doi.org/10.30965/25386565-00701002>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Lithuanian Historical Studies; издатель: Walter de Gruyter GmbH; том: 7; выпуск: 1; страницы записи: 23-42; DOI: 10.30965/25386565-00701002.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: The Jagiellonians and the Stars: Dynasty-Sponsored Astrology in the Fifteenth Century
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.30965/25386565-00701002>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ef069a32e37ae551"></a>
+### REV-DOI-ef069a32e37ae551 — Entanglement entropy in gauge theories and the holographic principle for electric strings
+
+P.V. Buividovich; M.I. Polikarpov (2008). [Источник / библиографическая запись](<https://doi.org/10.1016/j.physletb.2008.10.032>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Physics Letters B; издатель: Elsevier BV; том: 670; выпуск: 2; страницы записи: 141-145; DOI: 10.1016/j.physletb.2008.10.032.
+
+**Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/j.physletb.2008.10.032>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-ef3300bc850831b9"></a>
+### REV-DOI-ef3300bc850831b9 — Unsolved problems of celestial mechanics
+
+L. G. Taff (1987). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01238775>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 41; выпуск: 1-4; страницы записи: 411-412; DOI: 10.1007/bf01238775.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Unsolved problems of celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01238775>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-efda0339862df3a5"></a>
+### REV-DOI-efda0339862df3a5 — Late Byzantine astronomy
+
+Anne Tihon (2021). [Источник / библиографическая запись](<https://doi.org/10.1177/00218286211043318>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 52; выпуск: 4; страницы записи: 496-498; DOI: 10.1177/00218286211043318.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Late Byzantine astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/00218286211043318>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f02944592490e2a2"></a>
+### REV-DOI-f02944592490e2a2 — TRIPLEX DNA STRUCTURES
+
+Maxim D. Frank-Kamenetskii; Sergei M. Mirkin (1995). [Источник / библиографическая запись](<https://doi.org/10.1146/annurev.bi.64.070195.000433>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Annual Review of Biochemistry; издатель: Annual Reviews; том: 64; выпуск: 1; страницы записи: 65-95; DOI: 10.1146/annurev.bi.64.070195.000433.
+
+**Границы использования:** Triplex DNA as an experimentally defined molecular structure; comparison with claims about numbers of DNA strands, without endorsing twelve-strand activation.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1146/annurev.bi.64.070195.000433>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f029812488488c20"></a>
+### REV-DOI-f029812488488c20 — Twentieth-Century Psychological Astrology and Legitimisation
+
+Laura Andrikopoulos (2022). [Источник / библиографическая запись](<https://doi.org/10.46472/cc.0226.0207>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Culture and Cosmos; издатель: Sophia Centre Press; том: 26; выпуск: 02; страницы записи: 55-76; DOI: 10.46472/cc.0226.0207.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Twentieth-Century Psychological Astrology and Legitimisation
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.46472/cc.0226.0207>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f0c191152e90c634"></a>
+### REV-DOI-f0c191152e90c634 — History of Astronomy
+
+Arnold Hanslmeier (2022). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-662-64637-3_3>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Introduction to Astronomy and Astrophysics; издатель: Springer Berlin Heidelberg; страницы записи: 39-63; DOI: 10.1007/978-3-662-64637-3\_3; ISBN сборника: 9783662646366, 9783662646373.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: History of Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-662-64637-3_3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f2609093bd6a95f2"></a>
+### REV-DOI-f2609093bd6a95f2 — Discrete conformal geometry of polyhedral surfaces and its convergence
+
+Feng Luo; Jian Sun; Tianqi Wu (2022). [Источник / библиографическая запись](<https://doi.org/10.2140/gt.2022.26.937>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Geometry &amp;amp; Topology; издатель: Mathematical Sciences Publishers; том: 26; выпуск: 3; страницы записи: 937-987; DOI: 10.2140/gt.2022.26.937.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2140/gt.2022.26.937>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f271957e033f51d0"></a>
+### REV-DOI-f271957e033f51d0 — G-Quadruplex DNA Structures Variations on a Theme
+
+Tomas Simonsson (2001). [Источник / библиографическая запись](<https://doi.org/10.1515/bc.2001.073>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `molecular biology and genetic information`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Biological Chemistry; издатель: Walter de Gruyter GmbH; том: 382; выпуск: 4; DOI: 10.1515/bc.2001.073.
+
+**Границы использования:** G-quadruplex conformations; explicit molecular example of higher-order structure, not an esoteric strand-activation mechanism.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1515/bc.2001.073>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f4c1905c2957ac7e"></a>
+### REV-DOI-f4c1905c2957ac7e — Crystallography and Magnetic Phenomena
+
+Vojtěch Kopský (2015). [Источник / библиографическая запись](<https://doi.org/10.3390/sym7010125>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `crystallography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Symmetry; издатель: MDPI AG; том: 7; выпуск: 1; страницы записи: 125-145; DOI: 10.3390/sym7010125.
+
+**Границы использования:** Crystallographic symmetry and physical crystal characterization, as context for sixfold crystal forms; not evidence for the esoteric crystal-body templates. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3390/sym7010125>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f5a4fb1ec0f25221"></a>
+### REV-DOI-f5a4fb1ec0f25221 — Teaching Students to Use Statistical Reasoning to Debunk Astrology
+
+Charles S. Reichardt; Daniel Storage; Edward F. Garrido; Sarah T. Huff; E. Paige Lloyd; Pamela C. Miller; Aimee Reichmann-Decker (2023). [Источник / библиографическая запись](<https://doi.org/10.1080/87567555.2023.2278133>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `astrology-history-and-tests`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: College Teaching; издатель: Informa UK Limited; том: 74; выпуск: 1; страницы записи: 17-23; DOI: 10.1080/87567555.2023.2278133.
+
+**Границы использования:** Historical or empirical examination of astrology is a critical comparison for zodiacal symbolic correspondences. Inclusion does not endorse astrological causal claims or establish a KEUM effect. Selected title: Teaching Students to Use Statistical Reasoning to Debunk Astrology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/87567555.2023.2278133>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f5d19da3794f5bbb"></a>
+### REV-DOI-f5d19da3794f5bbb — Cosmology
+
+David Leverington (1995). [Источник / библиографическая запись](<https://doi.org/10.1007/978-1-4471-2124-4_12>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: A History of Astronomy; издатель: Springer London; страницы записи: 252-258; DOI: 10.1007/978-1-4471-2124-4\_12; ISBN сборника: 9783540199151, 9781447121244.
+
+**Границы использования:** Historical treatment of scientific cosmology supplies a comparative context for concept 1; publisher contents and bibliographic metadata support the topical link. No chapter text or galactic-density claim was checked.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4471-2124-4_12>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f6112e13799673bf"></a>
+### REV-DOI-f6112e13799673bf — Using generic programming for designing a data structure for polyhedral surfaces
+
+Lutz Kettner (1999). [Источник / библиографическая запись](<https://doi.org/10.1016/s0925-7721(99)00007-3>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `computational-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Computational Geometry; издатель: Elsevier BV; том: 13; выпуск: 1; страницы записи: 65-90; DOI: 10.1016/s0925-7721(99)00007-3.
+
+**Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/s0925-7721%2899%2900007-3>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f645b4614fd0b9d5"></a>
+### REV-DOI-f645b4614fd0b9d5 — Constraints on Mueller matrices of polarization optics
+
+Alexander B. Kostinski; Clark R. Givens; John M. Kwiatkowski (1993). [Источник / библиографическая запись](<https://doi.org/10.1364/ao.32.001646>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `polarization-optics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Applied Optics; издатель: Optica Publishing Group; том: 32; выпуск: 9; страницы записи: 1646; DOI: 10.1364/ao.32.001646.
+
+**Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1364/ao.32.001646>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f6ae6721ea65c39b"></a>
+### REV-DOI-f6ae6721ea65c39b — ‘The True and Scientific Religion’
+
+Judith Bachmann (2024). [Источник / библиографическая запись](<https://doi.org/10.1163/15700666-12340317>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `christian-esotericism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Religion in Africa; издатель: Walter de Gruyter GmbH; том: 54; выпуск: 3; страницы записи: 357-381; DOI: 10.1163/15700666-12340317.
+
+**Границы использования:** Historical Christian adaptation of esotericism in nineteenth-century West Africa. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/15700666-12340317>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f7f88a3137bacb4e"></a>
+### REV-DOI-f7f88a3137bacb4e — Hermetic Philosophy &amp;amp; Alchemy
+
+Atwood (2012). [Источник / библиографическая запись](<https://doi.org/10.4324/9780203040133>).
+
+Тип: `historical-primary`; статус: `editor-reviewed-metadata`; область: `history-of-alchemy`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+издатель: Routledge; DOI: 10.4324/9780203040133.
+
+**Границы использования:** Historical text of Mary Anne Atwood on Hermetic philosophy and alchemy; selected digitized publication does not verify its physical claims. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.4324/9780203040133>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f8157621a560bc89"></a>
+### REV-DOI-f8157621a560bc89 — The Equations of Radiative Transfer of Energy
+
+J. H. Jeans (1917). [Источник / библиографическая запись](<https://doi.org/10.1093/mnras/78.1.28>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `radiative-transfer`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Monthly Notices of the Royal Astronomical Society; издатель: Oxford University Press (OUP); том: 78; выпуск: 1; страницы записи: 28-36; DOI: 10.1093/mnras/78.1.28.
+
+**Границы использования:** Quantitative radiative-transfer modelling and numerical or atmospheric methods as comparative physical background; no support for KEUM radiation matrices or historical solar-ether hypotheses. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1093/mnras/78.1.28>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f89e4afaca42dcfa"></a>
+### REV-DOI-f89e4afaca42dcfa — Quasi-Periodic Attractors in Celestial Mechanics
+
+Alessandra Celletti; Luigi Chierchia (2008). [Источник / библиографическая запись](<https://doi.org/10.1007/s00205-008-0141-5>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Archive for Rational Mechanics and Analysis; издатель: Springer Science and Business Media LLC; том: 191; выпуск: 2; страницы записи: 311-345; DOI: 10.1007/s00205-008-0141-5.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Quasi-Periodic Attractors in Celestial Mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s00205-008-0141-5>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f9c36e817d64ef94"></a>
+### REV-DOI-f9c36e817d64ef94 — Classification in Astronomy
+
+Martin Harwit (2014). [Источник / библиографическая запись](<https://doi.org/10.1177/0021828614538375>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 45; выпуск: 3; страницы записи: 381-383; DOI: 10.1177/0021828614538375.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Classification in Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/0021828614538375>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-f9e7a919352a2210"></a>
+### REV-DOI-f9e7a919352a2210 — Elementary Surprises in Projective Geometry
+
+Richard Evan Schwartz; Serge Tabachnikov (2010). [Источник / библиографическая запись](<https://doi.org/10.1007/s00283-010-9137-8>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `projective-geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: The Mathematical Intelligencer; издатель: Springer Science and Business Media LLC; том: 32; выпуск: 3; страницы записи: 31-34; DOI: 10.1007/s00283-010-9137-8.
+
+**Границы использования:** Projective mappings and perspective as formal background for the ray-projection diagram; no inferred optical or metaphysical interpretation of the original diagram. Selection is based on the title and discovery metadata; full text has not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/s00283-010-9137-8>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fa233081e50526a2"></a>
+### REV-DOI-fa233081e50526a2 — Heart Rate Variability Biofeedback Based on Slow-Paced Breathing With Immersive Virtual Reality Nature Scenery
+
+Johannes Blum; Christoph Rockstroh; Anja S. Göritz (2019). [Источник / библиографическая запись](<https://doi.org/10.3389/fpsyg.2019.02172>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `respiratory physiology and psychophysiology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+издание: Frontiers in Psychology; издатель: Frontiers Media SA; том: 10; номер статьи: 2172; DOI: 10.3389/fpsyg.2019.02172.
+
+**Границы использования:** VR-supported slow-breathing biofeedback as a concrete interaction-design comparator for the project. Comparative physiological literature; study outcomes must be appraised separately and do not establish Monadic/ManA breathing or cosmological mechanisms.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fpsyg.2019.02172>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fb7933da83cb7008"></a>
+### REV-DOI-fb7933da83cb7008 — Religious Symbolism at the Limits of Human Engagement
+
+F. Leron Shults (2010). [Источник / библиографическая запись](<https://doi.org/10.1080/14746700.2010.492624>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+издание: Theology and Science; издатель: Informa UK Limited; том: 8; выпуск: 3; страницы записи: 303-318; DOI: 10.1080/14746700.2010.492624.
+
+**Границы использования:** Conceptual limits of religious symbolism and human interpretation. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/14746700.2010.492624>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fbecee60cce4f4d2"></a>
+### REV-DOI-fbecee60cce4f4d2 — “The Most Philosophically Important of All the Sciences”: Karl Popper and Physical Cosmology
+
+Helge Kragh (2013). [Источник / библиографическая запись](<https://doi.org/10.1162/posc_a_00102>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Perspectives on Science; издатель: MIT Press; том: 21; выпуск: 3; страницы записи: 325-357; DOI: 10.1162/posc\_a\_00102.
+
+**Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: “The Most Philosophically Important of All the Sciences”: Karl Popper and Physical Cosmology
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1162/posc_a_00102>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fd4d7d332cb70156"></a>
+### REV-DOI-fd4d7d332cb70156 — Creating Infrared Astronomy
+
+Malcolm Longair (2015). [Источник / библиографическая запись](<https://doi.org/10.1177/0021828614552256>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history-of-astronomy`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal for the History of Astronomy; издатель: SAGE Publications; том: 46; выпуск: 1; страницы записи: 103-105; DOI: 10.1177/0021828614552256.
+
+**Границы использования:** History and methodology of astronomical observations contextualize Babbitt solar-system and planetary diagrams; bibliographic relevance only, not a reconstruction or page-level match. Selected title: Creating Infrared Astronomy
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1177/0021828614552256>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fd51d062ae20f6bd"></a>
+### REV-DOI-fd51d062ae20f6bd — Applications of computers to celestial mechanics
+
+J. Kovalevsky (1988). [Источник / библиографическая запись](<https://doi.org/10.1007/bf01228970>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `celestial-mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Celestial Mechanics; издатель: Springer Science and Business Media LLC; том: 45; выпуск: 1-3; страницы записи: 11-17; DOI: 10.1007/bf01228970.
+
+**Границы использования:** Orbital mechanics, numerical dynamics or mathematical stability supply explicit physical comparison methods for planetary orbital alignment diagrams. No attribution of KEUM terminology to this source is asserted. Selected title: Applications of computers to celestial mechanics
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/bf01228970>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fe2e7412052ef379"></a>
+### REV-DOI-fe2e7412052ef379 — Self‐Regulation and the Problem of Human Autonomy: Does Psychology Need Choice, Self‐Determination, and Will?
+
+Richard M. Ryan; Edward L. Deci (2006). [Источник / библиографическая запись](<https://doi.org/10.1111/j.1467-6494.2006.00420.x>).
+
+Тип: `academic-article`; статус: `editor-reviewed-metadata`; область: `psychological models and history of psychology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Journal of Personality; издатель: Wiley; том: 74; выпуск: 6; страницы записи: 1557-1586; DOI: 10.1111/j.1467-6494.2006.00420.x.
+
+**Границы использования:** Autonomy, choice and self-determination in self-regulation theory; comparison for motivation and identity categories.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1111/j.1467-6494.2006.00420.x>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-fec7dcecbe5841b7"></a>
+### REV-DOI-fec7dcecbe5841b7 — Hermeticism in Denmark
+
+Morten Fink-Jensen (2016). [Источник / библиографическая запись](<https://doi.org/10.1163/9789004325968_025>).
+
+Тип: `academic-chapter`; статус: `editor-reviewed-metadata`; область: `religious-symbolism`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+издание: Western Esotericism in Scandinavia; издатель: BRILL; страницы записи: 182-188; DOI: 10.1163/9789004325968\_025; ISBN сборника: 9789004325968, 9789004302419.
+
+**Границы использования:** Historical study of Hermeticism in Denmark; comparative context for transmission of symbolic traditions. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1163/9789004325968_025>); флаг полного текста: нет.
+
+<a id="ref-rev-driscoll-fine-electron-plasma-vortices"></a>
+### REV-DRISCOLL-FINE-ELECTRON-PLASMA-VORTICES — Experiments on vortex dynamics in pure electron plasmas
+
+C. F. Driscoll; K. S. Fine (1990). [Источник / библиографическая запись](<https://doi.org/10.1063/1.859556>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Physics of Fluids B: Plasma Physics; том: 2; выпуск: 6; страницы записи: 1359–1366; DOI: 10.1063/1.859556.
+
+**Границы использования:** Experiments on magnetically confined electron columns as analogues of two-dimensional fluid vortices, including pairing and instability. Physical comparison only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://ndlsearch.ndl.go.jp/en/books/R100000136-I1364233269780546560>); флаг полного текста: нет.
+
+<a id="ref-rev-ebeling-hermes"></a>
+### REV-EBELING-HERMES — The Secret History of Hermes Trismegistus: Hermeticism from Ancient to Modern Times
+
+Florian Ebeling (2011). [Источник / библиографическая запись](<https://muse.jhu.edu/book/68297>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of religion`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9780801464829.
+
+**Границы использования:** Historical context for Hermetic and alchemical symbolism; not attribution of the supplied images.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://muse.jhu.edu/book/68297>); флаг полного текста: нет.
+
+<a id="ref-rev-faivre-concise"></a>
+### REV-FAIVRE-CONCISE — Western Esotericism: A Concise History
+
+Antoine Faivre (2010). [Источник / библиографическая запись](<https://www.jstor.org/stable/jj.18254687>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+**Границы использования:** Historical context for modern esoteric currents, Hermeticism, spiritual alchemy and Kabbalah; no claim of direct lineage or physical validity.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.jstor.org/stable/jj.18254687>); флаг полного текста: нет.
+
+<a id="ref-rev-farmer-groups"></a>
+### REV-FARMER-GROUPS — Groups and Symmetry: A Guide to Discovering Mathematics
+
+David W. Farmer (1996). [Источник / библиографическая запись](<https://search.worldcat.org/title/Groups-and-symmetry-%3A-a-guide-to-discovering-mathematics/oclc/32746095>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `group theory`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+ISBN: 9780821804506.
+
+**Границы использования:** Group theory and symmetry of patterns as methods to classify observed rotations; not evidence for Babbitt's physical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://search.worldcat.org/title/Groups-and-symmetry-%3A-a-guide-to-discovering-mathematics/oclc/32746095>); флаг полного текста: нет.
+
+<a id="ref-rev-farris-creating-symmetry"></a>
+### REV-FARRIS-CREATING-SYMMETRY — Creating Symmetry: The Artful Mathematics of Wallpaper Patterns
+
+Frank A. Farris (2015). [Источник / библиографическая запись](<https://www.jstor.org/stable/j.ctv7h0t60>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `mathematical symmetry`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.2307/j.ctv7h0t60.
+
+**Границы использования:** Waveform-based rosettes, plane patterns and polyhedral symmetries as mathematical tools for generating images; not mystical causation.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.jstor.org/stable/j.ctv7h0t60>); флаг полного текста: нет.
+
+<a id="ref-rev-faure-frolicher"></a>
+### REV-FAURE-FROLICHER — Modern Projective Geometry
+
+Claude-Alain Faure; Alfred Frölicher (2000). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-94-015-9590-2>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-94-015-9590-2.
+
+**Границы использования:** Projective morphisms as mathematical background for geometric projection diagrams and perspective, not evidence for physical Ti'LE'a planes.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-94-015-9590-2>); флаг полного текста: нет.
+
+<a id="ref-rev-fazio-van-der-zant-superconducting-networks"></a>
+### REV-FAZIO-VAN-DER-ZANT-SUPERCONDUCTING-NETWORKS — Quantum phase transitions and vortex dynamics in superconducting networks
+
+Rosario Fazio; Herre van der Zant (2001). [Источник / библиографическая запись](<https://doi.org/10.1016/S0370-1573(01)00022-9>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Physics Reports; том: 355; страницы записи: 235–334; DOI: 10.1016/S0370-1573(01)00022-9.
+
+**Границы использования:** Review of quantum dynamics in Josephson-junction arrays, phase transitions and vortex excitations, with theoretical and experimental studies. Comparative model only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://ricerca.sns.it/handle/11384/6684>); флаг полного текста: нет.
+
+<a id="ref-rev-field-golubitsky"></a>
+### REV-FIELD-GOLUBITSKY — Symmetry in Chaos: A Search for Pattern in Mathematics, Art, and Nature
+
+Michael Field; Martin Golubitsky (2009). [Источник / библиографическая запись](<https://epubs.siam.org/doi/book/10.1137/1.9780898717709>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `nonlinear dynamics and symmetry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1137/1.9780898717709.
+
+**Границы использования:** Algorithmic generation of symmetric patterns in nonlinear dynamics; visual/mathematical comparison, not a physical mechanism for KEUM.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://epubs.siam.org/doi/book/10.1137/1.9780898717709>); флаг полного текста: нет.
+
+<a id="ref-rev-fishbane-zohar"></a>
+### REV-FISHBANE-ZOHAR — The Art of Mystical Narrative: A Poetics of the Zohar
+
+Eitan P. Fishbane (2018). [Источник / библиографическая запись](<https://academic.oup.com/book/11634>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `Jewish mysticism and literature`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oso/9780199948635.001.0001.
+
+**Границы использования:** Literary and historical context for Kabbalistic symbolism, not evidence for the specific diagram of bodily Sephirot.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/11634>); флаг полного текста: нет.
+
+<a id="ref-rev-fitzpatrick-celestial"></a>
+### REV-FITZPATRICK-CELESTIAL — An Introduction to Celestial Mechanics
+
+Richard Fitzpatrick (2012). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/an-introduction-to-celestial-mechanics/0E9275B6D76F141E4F4948BCA112284D>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `celestial mechanics`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781139152310.
+
+**Границы использования:** Classical mechanics of orbital motion and reference frames; not confirmation of esoteric planetary alignment or grids.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/an-introduction-to-celestial-mechanics/0E9275B6D76F141E4F4948BCA112284D>); флаг полного текста: нет.
+
+<a id="ref-rev-fortuna-frigerio-pardini"></a>
+### REV-FORTUNA-FRIGERIO-PARDINI — Projective Geometry: Solved Problems and Theory Review
+
+Elisabetta Fortuna; Roberto Frigerio; Rita Pardini (2016). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-319-42824-6>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-319-42824-6.
+
+**Границы использования:** Projective transformations, conics and quadrics provide methods for modelling circular projection and ray perspective; not evidence of cosmological correspondences.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-319-42824-6>); флаг полного текста: нет.
+
+<a id="ref-rev-geiges-celestial"></a>
+### REV-GEIGES-CELESTIAL — The Geometry of Celestial Mechanics
+
+Hansjörg Geiges (2016). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/abs/geometry-of-celestial-mechanics/frontmatter/D3C5394096CF2AFA1A293D25C21EA431>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `geometric celestial mechanics`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781316410486.
+
+**Границы использования:** Mathematics of orbits and conic sections for geometrical modelling; not evidence for symbolic correspondence.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/abs/geometry-of-celestial-mechanics/frontmatter/D3C5394096CF2AFA1A293D25C21EA431>); флаг полного текста: нет.
+
+<a id="ref-rev-geyer-catadioptric"></a>
+### REV-GEYER-CATADIOPTRIC — Catadioptric Projective Geometry
+
+Christopher Geyer; Kostas Daniilidis (2001). [Источник / библиографическая запись](<https://link.springer.com/article/10.1023/A:1013610201135>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `projective geometry and computer vision`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1023/A:1013610201135.
+
+**Границы использования:** Projective camera geometry and sphere-based projection as a comparison for ray projection and perspective; does not validate any KEUM optical claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/article/10.1023/A:1013610201135>); флаг полного текста: нет.
+
+<a id="ref-rev-glaser-structural-nexus"></a>
+### REV-GLASER-STRUCTURAL-NEXUS — Symmetry, Spectroscopy, and Crystallography: The Structural Nexus
+
+Robert Glaser (2015). [Источник / библиографическая запись](<https://onlinelibrary.wiley.com/book/10.1002/9783527684199>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `crystallography and molecular symmetry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1002/9783527684199; ISBN: 9783527337491.
+
+**Границы использования:** Comparison with experimentally studied crystal symmetry and structural characterization; does not validate Babbitt's proposed physical interpretation.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://onlinelibrary.wiley.com/book/10.1002/9783527684199>); флаг полного текста: нет.
+
+<a id="ref-rev-goodrick-clarke"></a>
+### REV-GOODRICK-CLARKE — The Western Esoteric Traditions: A Historical Introduction
+
+Nicholas Goodrick-Clarke (2008). [Источник / библиографическая запись](<https://academic.oup.com/book/9553>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of Western esotericism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1093/acprof:oso/9780195320992.001.0001.
+
+**Границы использования:** Historical context for macrocosm/microcosm, Renaissance planetary magic and Rosicrucian symbolism; no attribution of specific images.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/9553>); флаг полного текста: нет.
+
+<a id="ref-rev-grinstein-rectangular-jets"></a>
+### REV-GRINSTEIN-RECTANGULAR-JETS — Vortex dynamics and entrainment in rectangular free jets
+
+Fernando F. Grinstein (2001). [Источник / библиографическая запись](<https://doi.org/10.1017/S0022112001004141>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `fluid-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 437; страницы записи: 69–101; DOI: 10.1017/S0022112001004141.
+
+**Границы использования:** Numerical study of interacting vortex rings and rib vortices in rectangular subsonic jets; comparative fluid-mechanics model only, not evidence for the proposed KEUM field.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/vortex-dynamics-and-entrainment-in-rectangular-free-jets/18733BF67E20CFEF64C2808E3F303175>); флаг полного текста: нет.
+
+<a id="ref-rev-gropp-tdgl-vortex"></a>
+### REV-GROPP-TDGL-VORTEX — Numerical Simulation of Vortex Dynamics in Type-II Superconductors
+
+William D. Gropp; Hans G. Kaper; Gary K. Leaf; David M. Levine; Mario Palumbo; Valerii M. Vinokur (1996). [Источник / библиографическая запись](<https://doi.org/10.1006/jcph.1996.0022>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Computational Physics; том: 123; выпуск: 2; страницы записи: 254–266; DOI: 10.1006/jcph.1996.0022.
+
+**Границы использования:** Numerical time-dependent Ginzburg–Landau modeling of vortices and opposite-orientation interfaces in type-II superconductors; comparative computational method only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://experts.illinois.edu/en/publications/numerical-simulation-of-vortex-dynamics-in-type-ii-superconductor/>); флаг полного текста: нет.
+
+<a id="ref-rev-gurfil-seidelmann"></a>
+### REV-GURFIL-SEIDELMANN — Celestial Mechanics and Astrodynamics: Theory and Practice
+
+Pini Gurfil; P. Kenneth Seidelmann (2016). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-662-50370-6>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `orbital mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-662-50370-6.
+
+**Границы использования:** Reference for physical orbit models and numerical visualization, not a validation of KEUM's planetary claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-662-50370-6>); флаг полного текста: нет.
+
+<a id="ref-rev-hanegraaff-guide"></a>
+### REV-HANEGRAAFF-GUIDE — Western Esotericism: A Guide for the Perplexed
+
+Wouter J. Hanegraaff (2013). [Источник / библиографическая запись](<https://www.bloomsbury.com/au/western-esotericism-a-guide-for-the-perplexed-9781441188977/>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9781441188977.
+
+**Границы использования:** Historical and methodological context for modern esoteric teachings, without claiming direct descent or scientific validation of KEUM.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.bloomsbury.com/au/western-esotericism-a-guide-for-the-perplexed-9781441188977/>); флаг полного текста: нет.
+
+<a id="ref-rev-hargittai-symmetry-art"></a>
+### REV-HARGITTAI-SYMMETRY-ART — Symmetry, crystallography, and art
+
+M. Hargittai (2007). [Источник / библиографическая запись](<https://link.springer.com/article/10.1007/s00339-007-4216-1>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `crystallographic symmetry`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/s00339-007-4216-1.
+
+**Границы использования:** Reflection, chirality and space groups as a comparative framework for symmetric diagrams, not proof of Babbitt's physical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/article/10.1007/s00339-007-4216-1>); флаг полного текста: нет.
+
+<a id="ref-rev-hariharan-optics"></a>
+### REV-HARIHARAN-OPTICS — Optical Holography: Principles, Techniques and Applications
+
+P. Hariharan (1996). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/optical-holography/9162E084684AAC4E0D26F1EE7AF9CEC4>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `optical holography`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1017/CBO9781139174039.
+
+**Границы использования:** Optical reference for comparison with symbolic holographic projection and for visualization; not proof of crystal bodies.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/optical-holography/9162E084684AAC4E0D26F1EE7AF9CEC4>); флаг полного текста: нет.
+
+<a id="ref-rev-hestenes-celestial-ga"></a>
+### REV-HESTENES-CELESTIAL-GA — Celestial mechanics with geometric algebra
+
+David Hestenes (1983). [Источник / библиографическая запись](<https://link.springer.com/article/10.1007/BF01234303>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `geometric algebra and celestial mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/BF01234303.
+
+**Границы использования:** Method for finite rotations, Kepler motion and spinor perturbation theory, useful as a physical comparison for orbital geometry; not evidence for symbolic planetary alignment.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/article/10.1007/BF01234303>); флаг полного текста: нет.
+
+<a id="ref-rev-hestenes-ziegler"></a>
+### REV-HESTENES-ZIEGLER — Projective geometry with Clifford algebra
+
+David Hestenes; Renatus Ziegler (1991). [Источник / библиографическая запись](<https://link.springer.com/article/10.1007/BF00046919>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1007/BF00046919.
+
+**Границы использования:** Geometric algebra formulation of projective geometry for mathematical reconstruction and projections only.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/article/10.1007/BF00046919>); флаг полного текста: нет.
+
+<a id="ref-rev-huang-metasurface"></a>
+### REV-HUANG-METASURFACE — Three-dimensional optical holography using a plasmonic metasurface
+
+Lingling Huang; Xianzhong Chen; Holger Mühlenbernd; Hao Zhang; Shumei Chen; Benfeng Bai; Qiaofeng Tan; Guofan Jin; Kok-Wai Cheah; Cheng-Wei Qiu; Jensen Li; Thomas Zentgraf; Shuang Zhang (2013). [Источник / библиографическая запись](<https://www.nature.com/articles/ncomms3808>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `optical holography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1038/ncomms3808.
+
+**Границы использования:** Physical optical holography and Fresnel reconstruction as a comparison and computational method, not support for hypothetical etheric grids.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/ncomms3808>); флаг полного текста: нет.
+
+<a id="ref-rev-jantzen-taira-granlund-ol-pitching-plates"></a>
+### REV-JANTZEN-TAIRA-GRANLUND-OL-PITCHING-PLATES — Vortex dynamics around pitching plates
+
+Ryan T. Jantzen; Kunihiko Taira; Kenneth O. Granlund; Michael V. Ol (2014). [Источник / библиографическая запись](<https://doi.org/10.1063/1.4879035>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Physics of Fluids; том: 26; выпуск: 5; страницы записи: 053606; DOI: 10.1063/1.4879035.
+
+**Границы использования:** Physical vortex dynamics around pitching plates; useful as a comparative example of vortex flow in moving-boundary geometry. No inferred support for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://granlund.wordpress.ncsu.edu/publications/>); флаг полного текста: нет.
+
+<a id="ref-rev-jean-phyllotaxis"></a>
+### REV-JEAN-PHYLLOTAXIS — Phyllotaxis: A Systemic Study in Plant Morphogenesis
+
+Roger V. Jean (1994). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/phyllotaxis/272D9010BE175D26B61D5A2ED8D87A3C>).
+
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `mathematical biology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9780511666933.
+
+**Границы использования:** Botanical and mathematical context for leaf arrangement and Fibonacci patterns, not proof of talismanic or prosperity claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/phyllotaxis/272D9010BE175D26B61D5A2ED8D87A3C>); флаг полного текста: нет.
+
+<a id="ref-rev-jean-phyllotaxis-status"></a>
+### REV-JEAN-PHYLLOTAXIS-STATUS — Phyllotaxis: The status of the field
+
+Roger V. Jean (1995). [Источник / библиографическая запись](<https://doi.org/10.1016/0025-5564(95)00037-e>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Mathematical Biosciences; том: 127; выпуск: 2; страницы записи: 181–206; DOI: 10.1016/0025-5564(95)00037-e.
+
+**Границы использования:** Review of mathematical pattern generation and comparative morphology in phyllotaxis; comparative historical and mathematical context, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/7795318/>); флаг полного текста: нет.
+
+<a id="ref-rev-jin-phyllotaxis-nanosieves"></a>
+### REV-JIN-PHYLLOTAXIS-NANOSIEVES — Phyllotaxis-inspired nanosieves with multiplexed orbital angular momentum
+
+Zhongwei Jin; David Janoschka; Junhong Deng; Lin Ge; Pascal Dreher; Bettina Frank; Guangwei Hu; Jincheng Ni; Yuanjie Yang; Jing Li; Changyuan Yu; Dangyuan Lei; Guixin Li; Shumin Xiao; Shengtao Mei; Harald Giessen; Frank Meyer zu Heringdorf; Cheng-Wei Qiu (2021). [Источник / библиографическая запись](<https://doi.org/10.1186/s43593-021-00005-9>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: eLight; том: 1; выпуск: 1; страницы записи: Article 5; DOI: 10.1186/s43593-021-00005-9.
+
+**Границы использования:** Experimental and numerical optical-vortex generation using phyllotaxis-inspired nanosieve patterns; comparative geometric and optical method, not evidence for KEUM esoteric fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://link.springer.com/article/10.1186/s43593-021-00005-9>); флаг полного текста: нет.
+
+<a id="ref-rev-jonsson-auxin"></a>
+### REV-JONSSON-AUXIN — An auxin-driven polarized transport model for phyllotaxis
+
+Henrik Jönsson; Marcus G. Heisler; Bruce E. Shapiro; Elliot M. Meyerowitz; Eric Mjolsness (2006). [Источник / библиографическая запись](<https://doi.org/10.1073/pnas.0509839103>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `plant morphogenesis`. Связей с концепциями: **1**; локализованных отрывков: **1**.
+
+DOI: 10.1073/pnas.0509839103.
+
+**Границы использования:** Dynamic cellular transport model for emergent spatial patterns, relevant to computational morphogenesis; no metaphysical inference.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://doi.org/10.1073/pnas.0509839103>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-JONSSON-2006-1633](bibliography-coverage-audit.md#passage-page-jonsson-2006-1633).
+
+<a id="ref-rev-joswig-theobald"></a>
+### REV-JOSWIG-THEOBALD — Polyhedral and Algebraic Methods in Computational Geometry
+
+Michael Joswig; Thorsten Theobald (2013). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-1-4471-4817-3>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `computational geometry`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-1-4471-4817-3.
+
+**Границы использования:** Mathematical methods for reconstructing geometry, convex hulls and curve reconstruction, not physical validation of symbolic diagrams.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-1-4471-4817-3>); флаг полного текста: нет.
+
+<a id="ref-rev-komineas-papanicolaou-af-vortex"></a>
+### REV-KOMINEAS-PAPANICOLAOU-AF-VORTEX — Vortex dynamics in two-dimensional antiferromagnets
+
+S. Komineas; N. Papanicolaou (1998). [Источник / библиографическая запись](<https://doi.org/10.1088/0951-7715/11/2/005>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Nonlinearity; том: 11; выпуск: 2; страницы записи: 265–290; DOI: 10.1088/0951-7715/11/2/005.
+
+**Границы использования:** Analytical continuum and numerical discrete-spin models of topological solitons in two-dimensional antiferromagnets under a magnetic field, including rotating vortex pairs and vortex-antivortex motion. Comparative physical modeling only; not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://doi.org/10.1088/0951-7715/11/2/005>); флаг полного текста: нет.
+
+<a id="ref-rev-kopnin-vortex-friction"></a>
+### REV-KOPNIN-VORTEX-FRICTION — Vortex dynamics and mutual friction in superconductors and Fermi superfluids
+
+Nikolai B. Kopnin (2002). [Источник / библиографическая запись](<https://doi.org/10.1088/0034-4885/65/11/202>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Reports on Progress in Physics; том: 65; выпуск: 11; страницы записи: 1633–1678; DOI: 10.1088/0034-4885/65/11/202.
+
+**Границы использования:** Review of forces, vortex-core excitations and mutual friction in Fermi superfluids and superconductors; comparative physical modeling only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://doi.org/10.1088/0034-4885/65/11/202>); флаг полного текста: нет.
+
+<a id="ref-rev-kragh-longair-handbook"></a>
+### REV-KRAGH-LONGAIR-HANDBOOK — The Oxford Handbook of the History of Modern Cosmology
+
+Helge Kragh; Malcolm S. Longair (eds.) (2019). [Источник / библиографическая запись](<https://academic.oup.com/edited-volume/34295>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of cosmology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oxfordhb/9780198817666.001.0001.
+
+**Границы использования:** Historical context for comparing alternative cosmological proposals to scientific cosmology, not attribution of KEUM.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/edited-volume/34295>); флаг полного текста: нет.
+
+<a id="ref-rev-kuhlemeier-phyllotaxis-2007"></a>
+### REV-KUHLEMEIER-PHYLLOTAXIS-2007 — Phyllotaxis
+
+Cris Kuhlemeier (2007). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/17368962/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Trends in Plant Science; том: 12; выпуск: 4; страницы записи: 143–150; DOI: 10.1016/j.tplants.2007.03.004.
+
+**Границы использования:** Review of plant organ arrangement, active auxin transport and quantitative computer models; biological comparison for phyllotaxis, not evidence for universal golden-angle or KEUM metaphysical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/17368962/>); флаг полного текста: нет.
+
+<a id="ref-rev-kuhlemeier-phyllotaxis-2017"></a>
+### REV-KUHLEMEIER-PHYLLOTAXIS-2017 — Phyllotaxis
+
+Cris Kuhlemeier (2017). [Источник / библиографическая запись](<https://doi.org/10.1016/j.cub.2017.05.069>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Current Biology; том: 27; выпуск: 17; страницы записи: R882–R887; DOI: 10.1016/j.cub.2017.05.069.
+
+**Границы использования:** Overview of regular leaf and flower arrangements, including spiral divergence near the golden angle and alternative arrangements; biological context only. Distinct from the 2007 Trends in Plant Science article.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/28898658/>); флаг полного текста: нет.
+
+<a id="ref-rev-kuhlemeier-reinhardt-auxin"></a>
+### REV-KUHLEMEIER-REINHARDT-AUXIN — Auxin and phyllotaxis
+
+Cris Kuhlemeier; Didier Reinhardt (2001). [Источник / библиографическая запись](<https://doi.org/10.1016/s1360-1385(01)01894-5>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Trends in Plant Science; том: 6; выпуск: 5; страницы записи: 187–189; DOI: 10.1016/s1360-1385(01)01894-5.
+
+**Границы использования:** Discussion of experimental findings implicating auxin transport in plant organ positioning; biological context for concept 577, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/11335153/>); флаг полного текста: нет.
+
+<a id="ref-rev-landrein-meristem"></a>
+### REV-LANDREIN-MERISTEM — Meristem size contributes to the robustness of phyllotaxis in Arabidopsis
+
+Benoît Landrein et al. (2015). [Источник / библиографическая запись](<https://academic.oup.com/jxb/article/66/5/1317/583582>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis and developmental dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1093/jxb/eru482.
+
+**Границы использования:** Experimental comparison of meristem size, organ permutations and phyllotactic robustness; useful for modelling deviations from ideal spiral patterns.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/jxb/article/66/5/1317/583582>); флаг полного текста: нет.
+
+<a id="ref-rev-lehner-field"></a>
+### REV-LEHNER-FIELD — Electromagnetic Field Theory for Engineers and Physicists
+
+Günther Lehner (2010). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-540-76306-2>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `classical electromagnetism`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-540-76306-2.
+
+**Границы использования:** Maxwell equations, magnetostatic fields and numerical field computation as physical comparison; no evidence for esoteric Merkaba currents.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-540-76306-2>); флаг полного текста: нет.
+
+<a id="ref-rev-levitov-energetic-phyllotaxis"></a>
+### REV-LEVITOV-ENERGETIC-PHYLLOTAXIS — Energetic Approach to Phyllotaxis
+
+L. S. Levitov (1991). [Источник / библиографическая запись](<https://doi.org/10.1209/0295-5075/14/6/006>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis and soft lattices`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1209/0295-5075/14/6/006.
+
+**Границы использования:** Analytical account of Fibonacci numbers in dynamically accessible compressed soft lattices, with bounded physical assumptions; no universal or esoteric claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://doi.org/10.1209/0295-5075/14/6/006>); флаг полного текста: нет.
+
+<a id="ref-rev-linden-alchemy"></a>
+### REV-LINDEN-ALCHEMY — The Alchemy Reader: From Hermes Trismegistus to Isaac Newton
+
+Stanton J. Linden (ed.) (2003). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/abs/alchemy-reader/frontmatter/1281D5FAF44D61F357A9346026E29C21>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of alchemy`. Связей с концепциями: **5**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781107050846.
+
+**Границы использования:** Historical source anthology for alchemical traditions; not verification of the exact user-supplied diagram or modern chemical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/abs/alchemy-reader/frontmatter/1281D5FAF44D61F357A9346026E29C21>); флаг полного текста: нет.
+
+<a id="ref-rev-longair-cosmic"></a>
+### REV-LONGAIR-COSMIC — The Cosmic Century: A History of Astrophysics and Cosmology
+
+Malcolm S. Longair (2006). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/cosmic-century/D8E890A62F09BD8F58ED8BEF3E8766B5>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of astrophysics`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781139878319.
+
+**Границы использования:** Historical context for comparison of Babbitt's astronomical diagrams with the development of modern astrophysics; not attribution of those diagrams.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/cosmic-century/D8E890A62F09BD8F58ED8BEF3E8766B5>); флаг полного текста: нет.
+
+<a id="ref-rev-lord-projective"></a>
+### REV-LORD-PROJECTIVE — Symmetry and Pattern in Projective Geometry
+
+Eric Lord (2013). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-1-4471-4631-5>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-1-4471-4631-5.
+
+**Границы использования:** Mathematical comparison and geometric rendering methods for projection planes and perspective, not evidence for physical dimensional transitions.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-1-4471-4631-5>); флаг полного текста: нет.
+
+<a id="ref-rev-magee-handbook"></a>
+### REV-MAGEE-HANDBOOK — The Cambridge Handbook of Western Mysticism and Esotericism
+
+Glenn Alexander Magee (ed.) (2016). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/cambridge-handbook-of-western-mysticism-and-esotericism/3CFAF3E2E8B04327C45BD2F158AD99A5>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9781139027649.
+
+**Границы использования:** Comparative historical scholarship on New Age, Kabbalah and Rosicrucian traditions, not direct attribution of diagrams or evidence for metaphysical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/cambridge-handbook-of-western-mysticism-and-esotericism/3CFAF3E2E8B04327C45BD2F158AD99A5>); флаг полного текста: нет.
+
+<a id="ref-rev-malygin-morphodynamics"></a>
+### REV-MALYGIN-MORPHODYNAMICS — Morphodynamics of phyllotaxis
+
+Alexander G. Malygin (2006). [Источник / библиографическая запись](<https://doi.org/10.1387/ijdb.052052am>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: The International Journal of Developmental Biology; том: 50; выпуск: 2–3; страницы записи: 277–287; DOI: 10.1387/ijdb.052052am.
+
+**Границы использования:** Axiomatic morphodynamic model of helical phyllotaxis and transitions between square and hexagonal packing on a cylindrical surface; comparative mathematical and biological model, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://ijdb.ehu.eus/article/052052am>); флаг полного текста: нет.
+
+<a id="ref-rev-manton-first-order-vortex"></a>
+### REV-MANTON-FIRST-ORDER-VORTEX — First Order Vortex Dynamics
+
+N. S. Manton (1997). [Источник / библиографическая запись](<https://doi.org/10.1006/aphy.1997.5672>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Annals of Physics; том: 256; выпуск: 1; страницы записи: 114–131; DOI: 10.1006/aphy.1997.5672.
+
+**Границы использования:** Nondissipative first-order vortex position dynamics derived from a time-dependent Ginzburg–Landau model for thin superconductors; comparative mathematical model only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://inspirehep.net/literature/439464>); флаг полного текста: нет.
+
+<a id="ref-rev-marcus-kundu-lee-zonal-flows"></a>
+### REV-MARCUS-KUNDU-LEE-ZONAL-FLOWS — Vortex dynamics and zonal flows
+
+Philip S. Marcus; Tonushree Kundu; Changhoon Lee (2000). [Источник / библиографическая запись](<https://doi.org/10.1063/1.874045>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Physics of Plasmas; том: 7; выпуск: 5; страницы записи: 1630–1640; DOI: 10.1063/1.874045.
+
+**Границы использования:** Two-dimensional vortex dynamics and analogies between plasma drift and geophysical flow, including stability in zonal shear and energy-based vortex merger rules; comparative physical modeling only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://cfd.me.berkeley.edu/research/3d-vortices-in-rotating-stratified-flows-in-the-lab-ocean-planetary-atmospheres-and-protoplanetary-disks/>); флаг полного текста: нет.
+
+<a id="ref-rev-marcus-shearing-zonal-vortex"></a>
+### REV-MARCUS-SHEARING-ZONAL-VORTEX — Vortex dynamics in a shearing zonal flow
+
+Philip S. Marcus (1990). [Источник / библиографическая запись](<https://doi.org/10.1017/S0022112090002695>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 215; страницы записи: 393–430; DOI: 10.1017/S0022112090002695.
+
+**Границы использования:** Numerical and theoretical analysis of vortex stability, fragmentation and merger in shearing zonal flow; comparative hydrodynamic model only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/vortex-dynamics-in-a-shearing-zonal-flow/52FB4D420F8FA838CF0D9407A8E05AFC>); флаг полного текста: нет.
+
+<a id="ref-rev-mirabet-phyllotaxis"></a>
+### REV-MIRABET-PHYLLOTAXIS — Noise and Robustness in Phyllotaxis
+
+Vincent Mirabet; Fabrice Besnard; Teva Vernoux; Arezki Boudaoud (2012). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/22359496/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1371/journal.pcbi.1002389.
+
+**Границы использования:** Stochastic dynamical model and defects in spiral plant phyllotaxis; useful for robustness tests of synthetic patterns.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/22359496/>); флаг полного текста: нет.
+
+<a id="ref-rev-mitchison-fibonacci"></a>
+### REV-MITCHISON-FIBONACCI — Phyllotaxis and the Fibonacci Series
+
+G. J. Mitchison (1977). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/17756084/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1126/science.196.4287.270.
+
+**Границы использования:** Mathematical spacing model explaining Fibonacci phyllotaxis under specific growth assumptions; no universal or esoteric claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/17756084/>); флаг полного текста: нет.
+
+<a id="ref-rev-montaldi-souliere-tokieda-cylinder"></a>
+### REV-MONTALDI-SOULIERE-TOKIEDA-CYLINDER — Vortex Dynamics on a Cylinder
+
+James Montaldi; Anik Soulière; Tadashi Tokieda (2003). [Источник / библиографическая запись](<https://epubs.siam.org/doi/10.1137/S1111111102415569>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: SIAM Journal on Applied Dynamical Systems; том: 2; выпуск: 3; страницы записи: 417–430; DOI: 10.1137/S1111111102415569.
+
+**Границы использования:** Hamiltonian point-vortex dynamics on a periodic strip, relative equilibria and periodic orbits; mathematical comparison for concept 361, not evidence for the existence of KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://epubs.siam.org/doi/10.1137/S1111111102415569>); флаг полного текста: нет.
+
+<a id="ref-rev-mukhanov-cosmology"></a>
+### REV-MUKHANOV-COSMOLOGY — Physical Foundations of Cosmology
+
+Viatcheslav Mukhanov (2005). [Источник / библиографическая запись](<https://www.cambridge.org/core/books/physical-foundations-of-cosmology/45E9AA7382874E52BA4CC6862C505EAF>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `physical cosmology`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1017/cbo9780511790553.
+
+**Границы использования:** Standard cosmology for comparison with alternative universe models; does not support Veca/Ecka claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.cambridge.org/core/books/physical-foundations-of-cosmology/45E9AA7382874E52BA4CC6862C505EAF>); флаг полного текста: нет.
+
+<a id="ref-rev-nisoli-magnetic-cactus"></a>
+### REV-NISOLI-MAGNETIC-CACTUS — Static and Dynamical Phyllotaxis in a Magnetic Cactus
+
+Cristiano Nisoli; Nathaniel M. Gabor; Paul E. Lammert; J. D. Maynard; Vincent H. Crespi (2009). [Источник / библиографическая запись](<https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.186103>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis and experimental physics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1103/PhysRevLett.102.186103.
+
+**Границы использования:** Physical experimental analogue of phyllotactic patterns and their dynamics; does not establish a universal biological or metaphysical mechanism.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.186103>); флаг полного текста: нет.
+
+<a id="ref-rev-okabe-golden-angle"></a>
+### REV-OKABE-GOLDEN-ANGLE — Biophysical optimality of the golden angle in phyllotaxis
+
+Takuya Okabe (2015). [Источник / библиографическая запись](<https://www.nature.com/articles/srep15358>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1038/srep15358.
+
+**Границы использования:** A proposed cost-minimization model for golden-angle plant phyllotaxis; not evidence for magical or universal physical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/srep15358>); флаг полного текста: нет.
+
+<a id="ref-rev-okabe-physical-phyllotaxis"></a>
+### REV-OKABE-PHYSICAL-PHYLLOTAXIS — Physical phenomenology of phyllotaxis
+
+Takuya Okabe (2011). [Источник / библиографическая запись](<https://doi.org/10.1016/j.jtbi.2011.03.037>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Theoretical Biology; том: 280; выпуск: 1; страницы записи: 63–75; DOI: 10.1016/j.jtbi.2011.03.037.
+
+**Границы использования:** Proposed evolutionary model in which Fibonacci arrangements minimize the number of phyllotactic transitions; theoretical comparison for concept 577, not proof of universal biological or esoteric laws. Preprint arXiv:1011.1981 is the same work, not a separate source.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/21497163/>); флаг полного текста: нет.
+
+<a id="ref-rev-orlov-merkabah"></a>
+### REV-ORLOV-MERKABAH — From Apocalypticism to Merkabah Mysticism: Studies in the Slavonic Pseudepigrapha
+
+Andrei A. Orlov (2007). [Источник / библиографическая запись](<https://www.marquette.edu/maqom/orlov.html>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+ISBN: 9789004154391.
+
+**Границы использования:** Historical comparison with the Jewish Merkabah tradition; no claim that modern KEUM counter-rotating fields derive from or are established by this tradition.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.marquette.edu/maqom/orlov.html>); флаг полного текста: нет.
+
+<a id="ref-rev-pawlak-armi-accelerating-shear"></a>
+### REV-PAWLAK-ARMI-ACCELERATING-SHEAR — Vortex dynamics in a spatially accelerating shear layer
+
+G. Pawlak; L. Armi (1998). [Источник / библиографическая запись](<https://doi.org/10.1017/S002211209800250X>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Fluid Mechanics; том: 376; страницы записи: 1–35; DOI: 10.1017/S002211209800250X.
+
+**Границы использования:** Experimental and analytical study of vortices in accelerating stratified shear flow, including instability and vortex pairing. Comparative fluid dynamics only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/vortex-dynamics-in-a-spatially-accelerating-shear-layer/635853D3C014334B67ED28D26F8C21D8>); флаг полного текста: нет.
+
+<a id="ref-rev-peebles-principles"></a>
+### REV-PEEBLES-PRINCIPLES — Principles of Physical Cosmology
+
+P. J. E. Peebles (2020). [Источник / библиографическая запись](<https://academic.oup.com/princeton-scholarship-online/book/42132/1000>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `physical cosmology`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.23943/princeton/9780691209814.001.0001.
+
+**Границы использования:** Standard physical cosmology as comparison for speculative universe models; no support for Veca/Ecka.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/princeton-scholarship-online/book/42132/1000>); флаг полного текста: нет.
+
+<a id="ref-rev-prasad-plethora-phyllotaxis"></a>
+### REV-PRASAD-PLETHORA-PHYLLOTAXIS — Arabidopsis PLETHORA transcription factors control phyllotaxis
+
+Kalika Prasad; Stephen P. Grigg; Michalis Barkoulas; Ram Kishor Yadav; Gabino F. Sanchez-Perez; Violaine Pinon; Ikram Blilou; Hugo F. Hofhuis; Pankaj Dhonukshe; Carla Galinha; Ari Pekka Mähönen; Wally H. Muller; Smita Raman; Arie J. Verkleij; Berend Snel; G. Venugopala Reddy; Miltos Tsiantis; Ben Scheres (2011). [Источник / библиографическая запись](<https://doi.org/10.1016/j.cub.2011.05.009>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Current Biology; том: 21; выпуск: 13; страницы записи: 1123–1128; DOI: 10.1016/j.cub.2011.05.009.
+
+**Границы использования:** Experimental study of PLETHORA transcription factors and PIN1 regulation in Arabidopsis shoot organ positioning; bounded biological context for phyllotaxis, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/21700457/>); флаг полного текста: нет.
+
+<a id="ref-rev-protas-vortex-control"></a>
+### REV-PROTAS-VORTEX-CONTROL — Vortex dynamics models in flow control problems
+
+Bartosz Protas (2008). [Источник / библиографическая запись](<https://doi.org/10.1088/0951-7715/21/9/R01>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Nonlinearity; том: 21; выпуск: 9; страницы записи: R203–R250; DOI: 10.1088/0951-7715/21/9/R01.
+
+**Границы использования:** Review of control and state estimation for vortex systems in two-dimensional incompressible Euler flows; comparative numerical modelling reference for concept 361, not empirical evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://doi.org/10.1088/0951-7715/21/9/R01>); флаг полного текста: нет.
+
+<a id="ref-rev-pullin-saffman-turbulence"></a>
+### REV-PULLIN-SAFFMAN-TURBULENCE — Vortex Dynamics in Turbulence
+
+D. I. Pullin; P. G. Saffman (1998). [Источник / библиографическая запись](<https://www.annualreviews.org/content/journals/10.1146/annurev.fluid.30.1.31>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `fluid dynamics and turbulence`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1146/annurev.fluid.30.1.31.
+
+**Границы использования:** Quantitative vortex models of high-Reynolds-number fluid turbulence; comparative mathematical and physical methodology only, not evidence for the claimed KEUM vortex fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.annualreviews.org/content/journals/10.1146/annurev.fluid.30.1.31>); флаг полного текста: нет.
+
+<a id="ref-rev-radaelli-crystal-symmetry"></a>
+### REV-RADAELLI-CRYSTAL-SYMMETRY — Symmetry in Crystallography: Understanding the International Tables
+
+Paolo G. Radaelli (2011). [Источник / библиографическая запись](<https://academic.oup.com/book/2799>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `crystallographic group theory`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1093/acprof:oso/9780199550654.001.0001.
+
+**Границы использования:** Mathematical comparison for rotational and sixfold symmetry of diagrams; no claim about physical or metaphysical effects.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/2799>); флаг полного текста: нет.
+
+<a id="ref-rev-reinhardt-auxin"></a>
+### REV-REINHARDT-AUXIN — Regulation of phyllotaxis by polar auxin transport
+
+Didier Reinhardt; Eva-Rachele Pesce; Pia Stieger; Therese Mandel; Kurt Baltensperger; Malcolm Bennett; Jan Traas; Jiří Friml; Cris Kuhlemeier (2003). [Источник / библиографическая запись](<https://www.nature.com/articles/nature02081>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `plant morphogenesis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1038/nature02081.
+
+**Границы использования:** Experimental biological mechanism for plant organ placement; alternative to purely geometric explanations.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/nature02081>); флаг полного текста: нет.
+
+<a id="ref-rev-reinhardt-phyllotaxis-2005"></a>
+### REV-REINHARDT-PHYLLOTAXIS-2005 — Regulation of phyllotaxis
+
+Didier Reinhardt (2005). [Источник / библиографическая запись](<https://doi.org/10.1387/ijdb.041922dr>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: The International Journal of Developmental Biology; том: 49; выпуск: 5-6; страницы записи: 539–546; DOI: 10.1387/ijdb.041922dr.
+
+**Границы использования:** Review of biological pattern formation and auxin regulation of plant organ positioning; comparative biological context for concept 577 only.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://ijdb.ehu.eus/article/041922dr>); флаг полного текста: нет.
+
+<a id="ref-rev-richards-phyllotaxis-index"></a>
+### REV-RICHARDS-PHYLLOTAXIS-INDEX — Phyllotaxis: Its quantitative expression and relation to growth in the apex
+
+F. J. Richards (1951). [Источник / библиографическая запись](<https://doi.org/10.1098/rstb.1951.0007>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `quantitative phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1098/rstb.1951.0007.
+
+**Границы использования:** Quantitative plant primordium arrangement using divergence angle, plastochrone ratio and apex geometry; useful as a bounded biological modelling method, not proof of universal Fibonacci patterns.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://makingscience.royalsociety.org/items/rr_74_67/referees-report-by-walter-stiles-on-a-paper-phyllotaxis-its-quantitative-expression-and-relation-to-growth-in-the-apex-by-francis-john-richards>); флаг полного текста: нет.
+
+<a id="ref-rev-richter-gebert"></a>
+### REV-RICHTER-GEBERT — Perspectives on Projective Geometry: A Guided Tour Through Real and Complex Geometry
+
+Jürgen Richter-Gebert (2011). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-642-17286-1>).
+
+Тип: `scientific-textbook`; статус: `editor-reviewed-metadata`; область: `computational geometry`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-642-17286-1.
+
+**Границы использования:** Projective geometry and computational methods as mathematical tools for diagram reconstruction; not confirmation of esoteric projection planes.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-642-17286-1>); флаг полного текста: нет.
+
+<a id="ref-rev-rivier-cylindrical-patterns"></a>
+### REV-RIVIER-CYLINDRICAL-PATTERNS — Structure of Bénard convection cells, phyllotaxis and crystallography in cylindrical symmetry
+
+N. Rivier; R. Occelli; J. Pantaloni; A. Lissowski (1984). [Источник / библиографическая запись](<https://doi.org/10.1051/jphys:0198400450104900>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal de Physique; том: 45; выпуск: 1; страницы записи: 49–63; DOI: 10.1051/jphys:0198400450104900.
+
+**Границы использования:** Cylindrical symmetry, cellular defects and number-theoretic pattern generation linking phyllotaxis and convection; comparative mathematical context, not evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://www.academia.edu/18997934/Structure_of_B%C3%A9nard_convection_cells_phyllotaxis_and_crystallography_in_cylindrical_symmetry>); флаг полного текста: нет.
+
+<a id="ref-rev-robinson-standard-model"></a>
+### REV-ROBINSON-STANDARD-MODEL — Symmetry and the Standard Model: Mathematics and Particle Physics
+
+Matthew Robinson (2011). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-1-4419-8267-4>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `particle physics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-1-4419-8267-4; ISBN: 9781441982674.
+
+**Границы использования:** Standard particle physics and symmetry provide a comparison for the speculative ARPS concept; no validation of its proposed spin mechanics.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-1-4419-8267-4>); флаг полного текста: нет.
+
+<a id="ref-rev-rothen-koch-spiral-packing"></a>
+### REV-ROTHEN-KOCH-SPIRAL-PACKING — Phyllotaxis or the properties of spiral lattices. II. Packing of circles along logarithmic spirals
+
+F. Rothen; A.-J. Koch (1989). [Источник / библиографическая запись](<https://doi.org/10.1051/jphys:0198900500130160300>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `spiral lattice geometry and circle packing`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+DOI: 10.1051/jphys:0198900500130160300.
+
+**Границы использования:** Circle packing on logarithmic spiral lattices; mathematical comparison for spiral geometry and plant pattern modelling, not evidence that golden spirals or Fibonacci counts are universal.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.mathnet.ru/links/5b5cc3acae6759b88e34e18bfacbb435/faa_4187_refs_eng.htm>); флаг полного текста: нет.
+
+<a id="ref-rev-samuel-johnston"></a>
+### REV-SAMUEL-JOHNSTON — Religion and the Subtle Body in Asia and the West: Between Mind and Body
+
+Geoffrey Samuel; Jay Johnston (eds.) (2013). [Источник / библиографическая запись](<https://orca.cardiff.ac.uk/id/eprint/45913/>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `religious studies`. Связей с концепциями: **6**; локализованных отрывков: **0**.
+
+DOI: 10.4324/9780203558249.
+
+**Границы использования:** Comparative religious studies of subtle-body practices; no specific Hova or chakra-count attribution.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://orca.cardiff.ac.uk/id/eprint/45913/>); флаг полного текста: нет.
+
+<a id="ref-rev-samuel-projective"></a>
+### REV-SAMUEL-PROJECTIVE — Projective Geometry
+
+Pierre Samuel (1988). [Источник / библиографическая запись](<https://link.springer.com/book/9780387967523>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9780387967523.
+
+**Границы использования:** Cross-ratios, conics, quadrics and projective transformations for geometric modeling.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/9780387967523>); флаг полного текста: нет.
+
+<a id="ref-rev-schnell-synthetic-holography"></a>
+### REV-SCHNELL-SYNTHETIC-HOLOGRAPHY — Synthetic optical holography for rapid nanoimaging
+
+M. Schnell; P. S. Carney; R. Hillenbrand (2014). [Источник / библиографическая запись](<https://www.nature.com/articles/ncomms4499>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `optical holography and phase imaging`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1038/ncomms4499.
+
+**Границы использования:** Physical reference for interference-based phase reconstruction in scanning optical microscopy; comparative method only, not validation of the symbolic KEUM projection screen.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/ncomms4499>); флаг полного текста: нет.
+
+<a id="ref-rev-semple-kneebone"></a>
+### REV-SEMPLE-KNEEBONE — Algebraic Projective Geometry
+
+J. G. Semple; G. T. Kneebone (1998). [Источник / библиографическая запись](<https://academic.oup.com/book/54483>).
+
+Тип: `scientific-secondary`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **3**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oso/9780198503637.001.0001; ISBN: 9780198503637.
+
+**Границы использования:** Algebraic methods for plane and spatial projections and conics; no support for physical claims about KEUM.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://academic.oup.com/book/54483>); флаг полного текста: нет.
+
+<a id="ref-rev-shipman-newell-planforms"></a>
+### REV-SHIPMAN-NEWELL-PLANFORMS — Polygonal planforms and phyllotaxis on plants
+
+P. D. Shipman; A. C. Newell (2005). [Источник / библиографическая запись](<https://pubmed.ncbi.nlm.nih.gov/16005308/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis and biomechanical modelling`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1016/j.jtbi.2005.03.007.
+
+**Границы использования:** Energy-minimizing elastic buckling model of plant surface patterns; useful for comparative mathematical simulations; not evidence for metaphysical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/16005308/>); флаг полного текста: нет.
+
+<a id="ref-rev-siegel-moser"></a>
+### REV-SIEGEL-MOSER — Lectures on Celestial Mechanics
+
+Carl Ludwig Siegel; Jürgen K. Moser (1995). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-642-87284-6>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `celestial mechanics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-642-87284-6.
+
+**Границы использования:** Mathematical comparison for orbital dynamics; not evidence of esoteric planetary alignment.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-642-87284-6>); флаг полного текста: нет.
+
+<a id="ref-rev-smith-phyllotaxis"></a>
+### REV-SMITH-PHYLLOTAXIS — A plausible model of phyllotaxis
+
+Richard S. Smith; Soazig Guyomarc'h; Therese Mandel; Didier Reinhardt; Cris Kuhlemeier; Przemyslaw Prusinkiewicz (2006). [Источник / библиографическая запись](<https://pmc.ncbi.nlm.nih.gov/articles/PMC1345713/>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **1**.
+
+DOI: 10.1073/pnas.0510457103.
+
+**Границы использования:** Computer simulation of plant morphogenesis, reproducing spiral and alternative arrangements; comparison for a generative model, not KEUM evidence.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://pmc.ncbi.nlm.nih.gov/articles/PMC1345713/>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-SMITH-2006-1304](bibliography-coverage-audit.md#passage-page-smith-2006-1304).
+
+<a id="ref-rev-tapp-symmetry"></a>
+### REV-TAPP-SYMMETRY — Symmetry: A Mathematical Exploration
+
+Kristopher Tapp (2012). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-1-4614-0299-2>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `geometry and group theory`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-1-4614-0299-2.
+
+**Границы использования:** Mathematical methods for radial and rotational symmetry of diagrams and crystals, not physical evidence for esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-1-4614-0299-2>); флаг полного текста: нет.
+
+<a id="ref-rev-thornley-mechanistic-phyllotaxis"></a>
+### REV-THORNLEY-MECHANISTIC-PHYLLOTAXIS — Phyllotaxis. I. A Mechanistic Model
+
+J. H. M. Thornley (1975). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordjournals.aob.a084961>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `mechanistic plant phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1093/oxfordjournals.aob.a084961.
+
+**Границы использования:** Quantitative two-dimensional morphogen production, diffusion and degradation model for plant primordia; Fibonacci-angle limit under specified model conditions, not a universal biological law or evidence of KEUM metaphysical claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://academic.oup.com/aob/article-abstract/39/3/491/117976>); флаг полного текста: нет.
+
+<a id="ref-rev-traas-phyllotaxis-2013"></a>
+### REV-TRAAS-PHYLLOTAXIS-2013 — Phyllotaxis
+
+Jan Traas (2013). [Источник / библиографическая запись](<https://doi.org/10.1242/dev.074740>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Development; том: 140; выпуск: 2; страницы записи: 249–253; DOI: 10.1242/dev.074740.
+
+**Границы использования:** Review of molecular regulation, biochemical gradients and physical components of plant organ patterning. Published online 2012-12-18; issue dated 2013-01-15. Biological context for concept 577, not proof of esoteric claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/23250202/>); флаг полного текста: нет.
+
+<a id="ref-rev-van-otterlo-hall-anomaly"></a>
+### REV-VAN-OTTERLO-HALL-ANOMALY — Vortex Dynamics and the Hall Anomaly: A Microscopic Analysis
+
+Anne van Otterlo; Mikhail Feigel'man; Vadim Geshkenbein; Gianni Blatter (1995). [Источник / библиографическая запись](<https://doi.org/10.1103/PhysRevLett.75.3736>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `vortex-dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Physical Review Letters; том: 75; выпуск: 20; страницы записи: 3736–3739; DOI: 10.1103/PhysRevLett.75.3736.
+
+**Границы использования:** Microscopic equation of motion for superconducting vortices; contributions from fluid flow and vortex cores to the Hall response. Comparative model only, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-03; [источник метаданных](<https://doi.org/10.1103/PhysRevLett.75.3736>); флаг полного текста: нет.
+
+<a id="ref-rev-williamson-cylinder-wake"></a>
+### REV-WILLIAMSON-CYLINDER-WAKE — Vortex Dynamics in the Cylinder Wake
+
+C. H. K. Williamson (1996). [Источник / библиографическая запись](<https://www.annualreviews.org/content/journals/10.1146/annurev.fl.28.010196.002401>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `fluid dynamics`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+DOI: 10.1146/annurev.fl.28.010196.002401.
+
+**Границы использования:** Review of vortex dynamics in cylinder wakes; comparison for physical vortex modelling, not evidence for KEUM fields.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.annualreviews.org/content/journals/10.1146/annurev.fl.28.010196.002401>); флаг полного текста: нет.
+
+<a id="ref-rev-wu-vortex"></a>
+### REV-WU-VORTEX — Vorticity and Vortex Dynamics
+
+Jie-Zhi Wu; Hui-Yang Ma; Ming-De Zhou (2006). [Источник / библиографическая запись](<https://link.springer.com/book/10.1007/978-3-540-29028-5>).
+
+Тип: `textbook`; статус: `editor-reviewed-metadata`; область: `fluid dynamics`. Связей с концепциями: **5**; локализованных отрывков: **0**.
+
+DOI: 10.1007/978-3-540-29028-5.
+
+**Границы использования:** Scientific comparison: physical vorticity and vortex dynamics; not evidence of etheric vortices.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/book/10.1007/978-3-540-29028-5>); флаг полного текста: нет.
+
+<a id="ref-rev-yates-bruno-hermetic"></a>
+### REV-YATES-BRUNO-HERMETIC — Giordano Bruno and the Hermetic Tradition
+
+Frances A. Yates (2002). [Источник / библиографическая запись](<https://www.routledge.com/link/link/p/book/9781138128835>).
+
+Тип: `historical-secondary`; статус: `editor-reviewed-metadata`; область: `history of religion`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+
+ISBN: 9781138128835.
+
+**Границы использования:** Historical context for Renaissance Hermetic and cabalistic symbolism, not an attribution of the supplied alchemical images.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.routledge.com/link/link/p/book/9781138128835>); флаг полного текста: нет.
+
+<a id="ref-rev-young-diffusion-phyllotaxis"></a>
+### REV-YOUNG-DIFFUSION-PHYLLOTAXIS — On the diffusion theory of phyllotaxis
+
+David A. Young (1978). [Источник / библиографическая запись](<https://doi.org/10.1016/0022-5193(78)90169-8>).
+
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+журнал: Journal of Theoretical Biology; том: 71; выпуск: 3; страницы записи: 421–432; DOI: 10.1016/0022-5193(78)90169-8.
+
+**Границы использования:** Historical diffusion-theory model of plant phyllotaxis; relevant to comparative mathematical modeling of concept 577. Title and indexed subject headings checked, not the full model.
+
+**Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://pubmed.ncbi.nlm.nih.gov/642539/>); флаг полного текста: нет.
+
+<a id="ref-tech-gltf"></a>
+### TECH-GLTF — glTF 2.0 Specification
+
+Khronos Group (2.0). [Источник / библиографическая запись](<https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html>).
+
+Тип: `standard`; статус: `verified-landing`; область: `3d-graphics`. Связей с концепциями: **87**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-tech-mathml"></a>
+### TECH-MATHML — MathML Core
+
+W3C (n.d.). [Источник / библиографическая запись](<https://www.w3.org/TR/mathml-core/>).
+
+Тип: `standard`; статус: `verified-landing`; область: `math-markup`. Связей с концепциями: **0**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+<a id="ref-tech-svg"></a>
+### TECH-SVG — Scalable Vector Graphics (SVG) 2
+
+W3C (n.d.). [Источник / библиографическая запись](<https://www.w3.org/TR/SVG2/>).
+
+Тип: `standard`; статус: `verified-landing`; область: `vector-graphics`. Связей с концепциями: **53**; локализованных отрывков: **0**.
+
+**Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+## Воспроизводимость
+
+Генерация не обращается к сети и не меняет JSON. Контрольные суммы относятся к точным исходным файлам; время запуска в документ не включается.
+
+| Канонический файл | SHA-256 |
+| --- | --- |
+| `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
+| `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
+| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
+| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
+
+```bash
+python concept_engine/render_bibliography_docs.py
+python concept_engine/render_bibliography_docs.py --check
+```

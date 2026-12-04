@@ -1,0 +1,229 @@
+{
+  "established_fixture_step": "success",
+  "holdout_diagnostic_step": "success",
+  "challenge_diagnostic_step": "failure",
+  "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",
+  "challenge_role": "AI-authored before implementation review and model run; prior failure classes known; not independent human validation",
+  "fixture": {
+    "status": "evaluated",
+    "gates_passed": true,
+    "gate_failures": [],
+    "registry_drift": false,
+    "case_count": 32,
+    "retrieval": {
+      "mean_precision_at_k": 0.23333333333333342,
+      "mean_recall_at_k": 1.0,
+      "mrr_at_k": 0.4673611111111111,
+      "visible_context_recall": 1.0,
+      "complete_visible_context_rate": 1.0
+    },
+    "selection_quality": {
+      "attempted_cases": 32,
+      "completed_responses": 32,
+      "valid_responses": 32,
+      "invalid_outputs": 0,
+      "unavailable_cases": 0,
+      "invalid_output_rate": 0.0,
+      "unavailable_rate": 0.0,
+      "quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "quality_given_complete_context": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "complete_context_evaluated_cases": 32,
+      "valid_output_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "correct_abstention_rate": 1.0,
+      "false_abstention_rate": 0.0,
+      "latency_p50_seconds": 8.546813,
+      "latency_max_seconds": 10.188276
+    },
+    "end_to_end_quality": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_match": 1.0
+    },
+    "pipeline_policy": {
+      "version": "named_registry_scope_and_units.v1",
+      "applied_cases": 32,
+      "corrected_cases": 0,
+      "correction_reasons": {}
+    },
+    "benchmark_sha256": "ed8c6745a718d3def8b4761aff026e598c979fb6733b3af1c72270a8e8ee3014",
+    "benchmark_file_sha256": "f4c84fbcdfcd420718af99338402cc9a983ec5580658021d6bd47f46a817cd1d",
+    "model_identity": {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+    },
+    "implementation_sha256": {
+      "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+      "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+      "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+      "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+      "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+    }
+  },
+  "holdout": {
+    "status": "evaluated",
+    "gates_passed": true,
+    "gate_failures": [],
+    "registry_drift": false,
+    "case_count": 28,
+    "retrieval": {
+      "mean_precision_at_k": 0.13958333333333334,
+      "mean_recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "visible_context_recall": 1.0,
+      "complete_visible_context_rate": 1.0
+    },
+    "selection_quality": {
+      "attempted_cases": 28,
+      "completed_responses": 28,
+      "valid_responses": 28,
+      "invalid_outputs": 0,
+      "unavailable_cases": 0,
+      "invalid_output_rate": 0.0,
+      "unavailable_rate": 0.0,
+      "quality": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "exact_match": 0.9285714285714286
+      },
+      "quality_given_complete_context": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "exact_match": 0.9285714285714286
+      },
+      "complete_context_evaluated_cases": 28,
+      "valid_output_quality": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1": 0.9285714285714286,
+        "exact_match": 0.9285714285714286
+      },
+      "correct_abstention_rate": 0.875,
+      "false_abstention_rate": 0.05,
+      "latency_p50_seconds": 8.266434499999999,
+      "latency_max_seconds": 12.648171
+    },
+    "end_to_end_quality": {
+      "precision": 0.9642857142857143,
+      "recall": 0.9642857142857143,
+      "f1": 0.9642857142857143,
+      "exact_match": 0.9642857142857143
+    },
+    "pipeline_policy": {
+      "version": "named_registry_scope_and_units.v1",
+      "applied_cases": 28,
+      "corrected_cases": 1,
+      "correction_reasons": {
+        "missing_explicit_dimensional_calibration": 1
+      }
+    },
+    "benchmark_sha256": "cf382c0ed15bdf1e1aa7f692a620510d1fee77fbbb55ba329d04acc5f22f86da",
+    "benchmark_file_sha256": "63292429092607af132c52a7ce05b6a102241852f31f2249974c7fa4713dcc5f",
+    "model_identity": {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+    },
+    "implementation_sha256": {
+      "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+      "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+      "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+      "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+      "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+    }
+  },
+  "challenge": {
+    "status": "evaluated",
+    "gates_passed": false,
+    "gate_failures": [
+      "false abstention rate = 0.1250, required max 0.1000"
+    ],
+    "registry_drift": false,
+    "case_count": 36,
+    "retrieval": {
+      "mean_precision_at_k": 0.16666666666666666,
+      "mean_recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "visible_context_recall": 1.0,
+      "complete_visible_context_rate": 1.0
+    },
+    "selection_quality": {
+      "attempted_cases": 36,
+      "completed_responses": 36,
+      "valid_responses": 36,
+      "invalid_outputs": 0,
+      "unavailable_cases": 0,
+      "invalid_output_rate": 0.0,
+      "unavailable_rate": 0.0,
+      "quality": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1": 0.8888888888888888,
+        "exact_match": 0.8888888888888888
+      },
+      "quality_given_complete_context": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1": 0.8888888888888888,
+        "exact_match": 0.8888888888888888
+      },
+      "complete_context_evaluated_cases": 36,
+      "valid_output_quality": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1": 0.8888888888888888,
+        "exact_match": 0.8888888888888888
+      },
+      "correct_abstention_rate": 0.9166666666666666,
+      "false_abstention_rate": 0.125,
+      "latency_p50_seconds": 8.38433,
+      "latency_max_seconds": 9.873152
+    },
+    "end_to_end_quality": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1": 0.9166666666666666,
+      "exact_match": 0.9166666666666666
+    },
+    "pipeline_policy": {
+      "version": "named_registry_scope_and_units.v1",
+      "applied_cases": 36,
+      "corrected_cases": 1,
+      "correction_reasons": {
+        "missing_explicit_dimensional_calibration": 1
+      }
+    },
+    "benchmark_sha256": "d67530e37a1a3fb627302daf7e2c3c340754cb9f9758a9eab81f818c6b8821e4",
+    "benchmark_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+    "model_identity": {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "metadata_sha256": "75338d419e2ad48bd11ec19e543e606460a85bc858e4da4ab0bd2f87b37e56ce"
+    },
+    "implementation_sha256": {
+      "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+      "knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+      "knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+      "selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+      "evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f"
+    }
+  }
+}

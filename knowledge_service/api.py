@@ -3,8 +3,9 @@ from functools import lru_cache
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
-from knowledge_graph import build, retrieve
-from knowledge_platform import synthesize, review_candidates
+from knowledge_graph import build, retrieve, preserve_named_results
+from knowledge_platform import review_candidates
+from grounded_answer import grounded_answer, select_evidence
 from qdrant_client import QdrantClient, models
 from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
@@ -78,14 +79,20 @@ def search(q:str=Query(min_length=1,max_length=500),semantic:bool=False,llm:bool
         hits=c.query_points(name,query=encoder().encode(q,normalize_embeddings=True).tolist(),limit=k).points
         lookup={n["id"]:n for n in g["nodes"]}
         result={"query":q,"results":[{"score":h.score,"concept":lookup[h.payload["node_id"]],"neighbors":[{"edge":e,"node":lookup[e["target"] if e["source"]==h.payload["node_id"] else e["source"]]} for e in g["edges"] if h.payload["node_id"] in (e["source"],e["target"])]} for h in hits]}
-    if llm: result["answer"]=synthesize(result)
+        result=preserve_named_results(g,result,k)
+    if llm:
+        result.update(grounded_answer(result,select_evidence))
     return result
 
 @app.get("/xr")
 def xr(): return FileResponse("knowledge-xr.html")
 @app.get("/claims/conflicts")
 def conflicts():
-    from knowledge_service.claims import contradictions
+    from knowledge_service.claims import audit_claims
     from pathlib import Path
-    rows=json.loads(Path("data/knowledge_claims.json").read_text(encoding="utf-8"))["claims"]
-    return {"approved_claims":sum(c.get("review_status")=="approved" for c in rows),"conflicts":contradictions(rows)}
+    root=Path(__file__).resolve().parents[1]
+    rows=json.loads((root/"data/knowledge_claims.json").read_text(encoding="utf-8"))["claims"]
+    evidence=json.loads((root/"data/page_attributions.json").read_text(encoding="utf-8"))["reviews"]
+    catalog=json.loads((root/"data/catalog.json").read_text(encoding="utf-8"))
+    refs=json.loads((root/"data/references.json").read_text(encoding="utf-8"))
+    return audit_claims(rows,evidence,catalog,refs)

@@ -16,4 +16,13 @@ class SourceReconciliationTests(unittest.TestCase):
         result=reconcile(refs,online=False)
         self.assertEqual(result[0]["decision"],"not_queried_offline")
         self.assertEqual(result[0]["candidates"],[])
+    def test_structured_doi(self):
+        from reconcile_sources import extract_doi
+        self.assertEqual(extract_doi({"doi":"10.1234/ABC","url":"https://example.org"}),"10.1234/abc")
+    def test_unsupported(self):
+        self.assertEqual(reconcile([{"id":"T","title":"Test","verification":"bibliographic-search","source_type":"article"}],online=True)[0]["decision"],"not_queried_unsupported")
+    def test_provider_error(self):
+        from unittest.mock import patch
+        with patch("reconcile_sources.get_json",return_value={"_error":"timeout"}):
+            self.assertEqual(reconcile([{"id":"T","title":"Test","doi":"10.1234/abc"}],online=True,pause=0)[0]["decision"],"provider_error")
 if __name__=="__main__": unittest.main()

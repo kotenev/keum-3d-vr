@@ -1,0 +1,255 @@
+{
+  "schema": "keum.research.genetic-code-evidence.v1",
+  "reviewed_on": "2026-12-03",
+  "reviewer": "ChatGPT AI-assisted full-paper reading and explicit mathematical derivation",
+  "scope": "A finite codebook comparison and a combinatorial proof; no biological experiment and no canonical approval",
+  "readings": [
+    {
+      "id": "READ-GENETICS-NIRENBERG-1966",
+      "source_url": "https://mun.ca/biology/scarr/Nirenberg_et_al_1966_CSHSQB_31%2C11-24.pdf",
+      "publisher_url": "https://doi.org/10.1101/sqb.1966.031.01.008",
+      "reference_id": "BIO-NIRENBERG",
+      "publication_type": "journal-article",
+      "title": "The RNA Code and Protein Synthesis",
+      "edition": "Cold Spring Harbor Symposia on Quantitative Biology 31 (1966), 11–24; publisher PDF mirrored by Memorial University",
+      "locator": "Printed pages 11–24; physical PDF pages 2–15; cover on physical page 1",
+      "read_scope": "All 14 article pages including tables 1–9, figures 1–7, discussion and reference list; cited works were not thereby read",
+      "content_read": true,
+      "whole_work_read": true,
+      "reading_extent": "full_work",
+      "reading_mode": "full_pdf_text_and_rendered_pages",
+      "pdf_page_count": 15,
+      "printed_page_range": [
+        11,
+        24
+      ],
+      "physical_pdf_page_range": [
+        2,
+        15
+      ],
+      "visually_inspected_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "table3_uncertainty_locator": "Printed page 13, physical PDF page 4, Table 3",
+      "universality_scope_locator": "Printed pages 18–21, physical PDF pages 9–12",
+      "figure6_locator": "Printed page 22, physical PDF page 13, rotated for inspection",
+      "observations": [
+        "The historical table explicitly marks some assignments uncertain.",
+        "Responses and codon recognition are discussed with assay and organism limitations.",
+        "The later mechanism discussion retains hypotheses for further study."
+      ],
+      "limitations": [
+        "This paper does not supply the current complete NCBI translation tables.",
+        "No replication of the laboratory work was performed.",
+        "No statement about KEUM DNA activation or 12 physical strands is established."
+      ],
+      "accessed_on": "2026-12-03",
+      "capture_method": "Downloaded original PDF; pdftotext -layout and rendered inspection of every PDF page",
+      "raw_source_sha256": "22e0600fca661586e3d2f42a60feef73c26b4197ff353a9a7997d1574d1cf251",
+      "raw_source_bytes": 1288103,
+      "raw_source_committed": false
+    },
+    {
+      "id": "READ-GENETICS-NCBI-TABLES-1-2",
+      "source_url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi",
+      "title": "NCBI The Genetic Codes",
+      "edition": "Web page displaying last update 2024-09-23; captured 2026-12-03",
+      "locator": "Introduction; h2 transl_table=1 and transl_table=2; adjoining AAs/Starts/Base1/Base2/Base3 rows and comments",
+      "read_scope": "Introduction and tables 1 and 2 including initiation and frameshift caveats; other translation tables were not reviewed",
+      "content_read": true,
+      "whole_work_read": false,
+      "reading_extent": "section",
+      "reading_mode": "official_reference_html_sections_and_exact_table_extraction",
+      "observations": [
+        "Both explicit AAs rows map the same 64 distinct triplets.",
+        "TGA (RNA UGA) has different labels in tables 1 and 2.",
+        "The page distinguishes initiation and documents a human mitochondrial frameshift caveat for AGA/AGG."
+      ],
+      "limitations": [
+        "The AAs rows alone do not describe all biological recoding or start-codon behavior.",
+        "No new observation of a living system is reported.",
+        "The captured HTML is identified by its hash; later page revisions need a new review."
+      ],
+      "accessed_on": "2026-12-03",
+      "retrieved_at": "2026-12-03T17:43:06.764240+00:00",
+      "capture_method": "Original UTF-8 HTML bytes read and explicit h2/pre table rows extracted",
+      "raw_source_sha256": "5bc9f862dca81f2728841655aee9e4b8b9363c110a7884158da5788fb78057e3",
+      "raw_source_bytes": 273493,
+      "table_snapshot": "data/research_genetic_code_tables_2026-12-03.json",
+      "raw_source_committed": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "BIO-TRIPLET-CARDINALITY",
+      "kind": "mathematical_theorem",
+      "status": "proved_under_assumptions",
+      "statement": "For four distinct symbols and ordered words of length three without restrictions, there are exactly 64 words; in general a finite alphabet of k symbols has k^n words of length n.",
+      "assumptions": [
+        "The alphabet consists of exactly four distinct symbols for the triplet claim.",
+        "Exactly three ordered positions are used, and every symbol is allowed at every position.",
+        "The general assertion uses a finite nonempty alphabet and nonnegative integer n."
+      ],
+      "proof_steps": [
+        "Number the four symbols 0,1,2,3 and map (a,b,c) to 16a+4b+c.",
+        "The image lies in {0,...,63}. Equal images have equal last digits modulo 4; subtracting and dividing by 4 successively proves the remaining digits equal.",
+        "Successive integer divisions with remainder by 4 reconstruct a triple for each integer 0 through 63. The map is therefore both injective and surjective.",
+        "For the general form, the empty word is unique. Appending each of k symbols to every word of length n produces k distinct extensions per word and no collisions; induction gives k^n."
+      ],
+      "limitations": [
+        "Four symbols and biological triplet interpretation are empirical premises, not conclusions of this counting proof.",
+        "The count does not determine codon-to-amino-acid assignments, DNA strand number, or KEUM activation.",
+        "Finite checks for length three do not replace induction for all n."
+      ],
+      "concept_ids": [
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "source_reading_ids": [
+        "READ-GENETICS-NIRENBERG-1966",
+        "READ-GENETICS-NCBI-TABLES-1-2"
+      ],
+      "source_role": "Biological context and explicit input alphabet; the mathematical proof is self-contained.",
+      "novelty": "Elementary product-rule proof reconstructed here; no new theorem claimed"
+    },
+    {
+      "id": "BIO-CODE-NONUNIQUENESS",
+      "kind": "mathematical_counterexample",
+      "status": "proved_under_assumptions",
+      "statement": "The same set of 64 input triplets does not determine a unique assignment function: the explicit NCBI table-1 and table-2 functions differ.",
+      "assumptions": [
+        "f1 and f2 are defined by the exact pinned AAs rows of NCBI tables 1 and 2.",
+        "DNA T represents RNA U for the displayed codebook comparison.",
+        "The label * denotes a stop assignment and W denotes tryptophan; only this table context is compared."
+      ],
+      "proof_steps": [
+        "Validation of Base1/Base2/Base3 shows that each table contains each ordered TCAG triplet exactly once, so their domains coincide.",
+        "The captured rows give f1(TGA)=* and f2(TGA)=W.",
+        "Since * and W are distinct, a single argument with different values proves f1 != f2.",
+        "Consequently a common domain cardinality of 64 does not imply equality of the assignment functions."
+      ],
+      "limitations": [
+        "This is a counterexample about two explicitly specified functions, not a new experiment or a universal mechanistic model.",
+        "The comparison does not interpret initiation or all recoding events.",
+        "AGA/AGG symbols in table 2 are not used to infer human mitochondrial termination because the source documents a frameshift caveat."
+      ],
+      "concept_ids": [
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "source_reading_ids": [
+        "READ-GENETICS-NCBI-TABLES-1-2"
+      ],
+      "novelty": "A direct counterexample from established reference tables; no new genetic code claimed"
+    }
+  ],
+  "computational_verification": {
+    "command": "python -m concept_engine.research_genetic_code --output build/research/genetic-code-checks.json",
+    "initial_raw_source_check": "python -m concept_engine.research_genetic_code --source-html build/source-review/ncbi-genetic-codes.html",
+    "test_command": "python -m unittest concept_engine.test_research_genetic_code -v",
+    "proof_is_not_replaced_by_tests": true,
+    "report": {
+      "schema": "keum.research.genetic-code-checks.v1",
+      "all_finite_checks_pass": true,
+      "raw_source_revalidated": true,
+      "validation_mode": "exact_raw_source_and_rows",
+      "source_raw_sha256": "5bc9f862dca81f2728841655aee9e4b8b9363c110a7884158da5788fb78057e3",
+      "fixed_alphabet": "UCAG",
+      "word_length": 3,
+      "product_rule_count": 64,
+      "fixed_domain_bijection_checked": true,
+      "standard_table_counts": {
+        "triplets": 64,
+        "sense_codons": 61,
+        "stop_codons": 3,
+        "distinct_amino_acid_labels": 20
+      },
+      "standard_stop_codons_rna": [
+        "UAA",
+        "UAG",
+        "UGA"
+      ],
+      "table_differences": [
+        {
+          "dna_triplet": "AGA",
+          "rna_triplet": "AGA",
+          "table_1": "R",
+          "table_2": "*"
+        },
+        {
+          "dna_triplet": "AGG",
+          "rna_triplet": "AGG",
+          "table_1": "R",
+          "table_2": "*"
+        },
+        {
+          "dna_triplet": "ATA",
+          "rna_triplet": "AUA",
+          "table_1": "I",
+          "table_2": "M"
+        },
+        {
+          "dna_triplet": "TGA",
+          "rna_triplet": "UGA",
+          "table_1": "*",
+          "table_2": "W"
+        }
+      ],
+      "uga_counterexample_verified": true,
+      "finite_checks_are_universal_proof": false,
+      "canonical_records_changed": false,
+      "limitations": [
+        "The general combinatorial proof is supplied separately; finite tests do not prove all word lengths.",
+        "Counts describe the explicit AAs rows, not start-codon behavior, recoding, frameshifts, or all living systems.",
+        "Table 2's AGA/AGG annotations are not used to infer their mechanism in humans; NCBI documents a frameshift caveat.",
+        "No DNA strand count, KEUM activation, or new biological experiment is inferred."
+      ]
+    }
+  },
+  "artifacts": {
+    "concept_engine/research_genetic_code.py": {
+      "sha256": "a48d4efb775960b97b573da8f20bfa10cc2e99cf8a0b7eb4918e6161c1a3c15c"
+    },
+    "concept_engine/test_research_genetic_code.py": {
+      "sha256": "3f1eee83c7148b3045a872c5ed75fa83380c4c453f24a5981eb354984187a1d6"
+    },
+    "mkdocs/research-genetic-code.md": {
+      "sha256": "563dcbaf310f441f6d7c09479d5b915b8c8e96c15528ab4e2c6e653b3d1af847"
+    },
+    "data/research_genetic_code_tables_2026-12-03.json": {
+      "sha256": "631f9b53df6bf1d62aee0e6750b9f41e6c54b93dc034f447a748e9f14b94196f"
+    }
+  },
+  "canonical_mutations": {
+    "catalog": false,
+    "references": false,
+    "normalized_claims": false,
+    "scientific_flags": false
+  }
+}

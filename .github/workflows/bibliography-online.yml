@@ -1,29 +1,69 @@
 name: KEUM bibliography online reconciliation
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - bibliography/expanded-research-v2
   schedule:
     - cron: '20 5 * * 1'
 permissions:
   contents: read
 concurrency:
-  group: bibliography-online-reconciliation
-  cancel-in-progress: false
+  group: bibliography-online-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   reconcile:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Install PDF extraction tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Validate canonical bibliography
-        run: python3 concept_engine/validate_bibliography.py
+        run: |
+          python3 concept_engine/validate_bibliography.py
+          python3 concept_engine/render_bibliography_docs.py --check
+      - name: Unit tests
+        run: python3 -m unittest discover -s concept_engine -p 'test_*.py' -v
+      - name: Audit duplicate works and editions
+        run: python3 concept_engine/bibliography_dedup.py --fail-on-conflict
+      - name: Generate page review queue
+        run: python3 concept_engine/page_review.py
       - name: Query Crossref and Open Library
         run: python3 concept_engine/reconcile_sources.py --online --timeout 12 --pause 0.5 --output build/bibliography/reconciliation-online.json
+      - name: Discover new literature
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 concept_engine/discover_bibliography.py --online --size 50
+      - name: Audit metadata contradictions and replay reviewed resolutions
+        run: >-
+          python3 -m concept_engine.metadata_conflicts
+          --discovery build/bibliography/discovery.json
+          --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
+          --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
+          --evidence-mode pinned_metadata_extraction
+          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --fail-on-stale-resolutions
+          --output build/bibliography/metadata-conflicts.json
+      - name: Export bibliography
+        run: python3 concept_engine/export_bibliography.py
+      - name: Recheck located source text (diagnostic, no claim promotion)
+        run: python3 concept_engine/check_page_sources.py --online
+      - name: Recount artifacts and reject API failures or incomplete exports
+        if: always()
+        run: >-
+          python3 concept_engine/audit_online_bibliography.py --fail-on-error
+          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
       - name: Upload editorial candidate queue
-        uses: actions/upload-artifact@v4
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: keum-bibliography-online-candidates
-          path: build/bibliography/reconciliation-online.json
+          path: build/bibliography/
           retention-days: 90

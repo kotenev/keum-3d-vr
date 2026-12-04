@@ -1,0 +1,655 @@
+{
+  "schema": "keum.integration-artifact-audit.v2",
+  "scope": "new live v2 model run and same-version offline replay",
+  "workflow_head_sha": "8b580519df3163e52ca1db84de334b53584f5db9",
+  "workflow_head_tree": "66cbfda2a9fd5589c664f47d903973010d5de0d1",
+  "run_id": 47292790988,
+  "job_id": 144904978268,
+  "run_conclusion": "success",
+  "run_url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47292790988",
+  "artifact": {
+    "id": 15820534110,
+    "name": "keum-integration",
+    "size_in_bytes": 832545,
+    "url": "https://api.github.com/repos/kotenev/keum-3d-vr/actions/artifacts/15820534110",
+    "archive_download_url": "https://api.github.com/repos/kotenev/keum-3d-vr/actions/artifacts/15820534110/zip",
+    "expired": false,
+    "created_at": "2026-12-04T08:13:01Z",
+    "expires_at": "2027-03-04T07:52:55Z",
+    "updated_at": "2026-12-04T08:13:01Z",
+    "digest": "sha256:0ff81a5269010253c5d97f27791bcd6b7f845fc7c1c1a5814a7e3652393323e8",
+    "workflow_run": {
+      "id": 47292790988,
+      "repository_id": 1453135829,
+      "head_repository_id": 1453135829,
+      "head_branch": "bibliography/expanded-research-v2",
+      "head_sha": "8b580519df3163e52ca1db84de334b53584f5db9"
+    }
+  },
+  "freeze_preflight": {
+    "status": "passed",
+    "verified_at": "2026-12-04T07:53:22.706755+00:00",
+    "workflow_head_sha": "8b580519df3163e52ca1db84de334b53584f5db9",
+    "checkout_sha": "b81c50f8171e8e6b7b6f08ca403c5af96bb248b9",
+    "implementation_digest_sha256": "d742cb05527793e960b1f66386c1e12ade6f3288df1d8b90544f73213f08c060",
+    "freeze_manifest_file_sha256": "ac45ff73af8380a5bd107ae019caf59d60e1dd75e74e0a29750a5bf2c97391db",
+    "challenge_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+    "evaluation_role": "exposed_regression_after_policy_revision",
+    "implementer_had_read_challenge_cases_at_freeze": true,
+    "previous_freeze_manifest_sha256": "6e7aec6833f09802b246cc37c9f697a217640a0ea57d9996963e514108508ca5",
+    "scope": "current release byte binding before model setup; exposed regression after inspecting the original failed challenge; not independent human validation"
+  },
+  "implementation_files_match_freeze": true,
+  "freeze_manifest_sha256": "ac45ff73af8380a5bd107ae019caf59d60e1dd75e74e0a29750a5bf2c97391db",
+  "historical_archive_file_hashes_match": true,
+  "historical_archive_files_checked": 8,
+  "actual_step_outcomes": {
+    "established_fixture_step": "success",
+    "holdout_diagnostic_step": "success",
+    "challenge_diagnostic_step": "failure"
+  },
+  "benchmark_roles": {
+    "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",
+    "challenge_role": "Exposed AI-authored regression after quote-grammar correction; original pre-run failure is archived; not a new independent challenge or human validation"
+  },
+  "sets": {
+    "fixture": {
+      "case_count": 32,
+      "status": "evaluated",
+      "gates_passed": true,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gate_failures": [],
+      "registry_drift": false,
+      "raw_exact_n": 32,
+      "raw_exact_denominator": 32,
+      "pipeline_exact_n": 32,
+      "pipeline_exact_denominator": 32,
+      "selection_quality": {
+        "attempted_cases": 32,
+        "completed_responses": 32,
+        "valid_responses": 32,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "quality_given_complete_context": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "complete_context_evaluated_cases": 32,
+        "valid_output_quality": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": 1.0
+        },
+        "correct_abstention_rate": 1.0,
+        "false_abstention_rate": 0.0,
+        "latency_p50_seconds": 8.4631705,
+        "latency_max_seconds": 10.015889
+      },
+      "pipeline_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "pipeline_policy": {
+        "version": "named_registry_scope_and_units.v2",
+        "applied_cases": 32,
+        "corrected_cases": 0,
+        "correction_reasons": {}
+      },
+      "correct_abstentions": {
+        "n": 8,
+        "cases": 8
+      },
+      "false_abstentions": {
+        "n": 0,
+        "cases": 24
+      },
+      "fallback_count": 0,
+      "no_context_cases": 0,
+      "budget_exhausted_cases": 0,
+      "retrieval": {
+        "mean_precision_at_k": 0.23333333333333342,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 0.4673611111111111,
+        "visible_context_recall": 1.0,
+        "complete_visible_context_rate": 1.0
+      },
+      "model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "2b0abc3d074bc5a1421ea5581e5fc46481ebc7dd8af079475cc1cc10addfc74a"
+      },
+      "normal_full_report_replay_passed": true,
+      "replay_case_results_match": true,
+      "replay_nonlatency_metrics_match": true,
+      "split_views_bound_and_match": true,
+      "report_sha256": "b4379d444d77a278a7c9df59e91bd69ba1a68150675fd496ea56bafcb9343425",
+      "benchmark_file_sha256": "f4c84fbcdfcd420718af99338402cc9a983ec5580658021d6bd47f46a817cd1d",
+      "errors": []
+    },
+    "holdout": {
+      "case_count": 28,
+      "status": "evaluated",
+      "gates_passed": true,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gate_failures": [],
+      "registry_drift": false,
+      "raw_exact_n": 26,
+      "raw_exact_denominator": 28,
+      "pipeline_exact_n": 27,
+      "pipeline_exact_denominator": 28,
+      "selection_quality": {
+        "attempted_cases": 28,
+        "completed_responses": 28,
+        "valid_responses": 28,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "quality_given_complete_context": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "complete_context_evaluated_cases": 28,
+        "valid_output_quality": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286,
+          "exact_match": 0.9285714285714286
+        },
+        "correct_abstention_rate": 0.875,
+        "false_abstention_rate": 0.05,
+        "latency_p50_seconds": 8.15897,
+        "latency_max_seconds": 12.603945
+      },
+      "pipeline_quality": {
+        "precision": 0.9642857142857143,
+        "recall": 0.9642857142857143,
+        "f1": 0.9642857142857143,
+        "exact_match": 0.9642857142857143
+      },
+      "pipeline_policy": {
+        "version": "named_registry_scope_and_units.v2",
+        "applied_cases": 28,
+        "corrected_cases": 1,
+        "correction_reasons": {
+          "missing_explicit_dimensional_calibration": 1
+        }
+      },
+      "correct_abstentions": {
+        "n": 7,
+        "cases": 8
+      },
+      "false_abstentions": {
+        "n": 1,
+        "cases": 20
+      },
+      "fallback_count": 0,
+      "no_context_cases": 0,
+      "budget_exhausted_cases": 0,
+      "retrieval": {
+        "mean_precision_at_k": 0.13958333333333334,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "visible_context_recall": 1.0,
+        "complete_visible_context_rate": 1.0
+      },
+      "model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "2b0abc3d074bc5a1421ea5581e5fc46481ebc7dd8af079475cc1cc10addfc74a"
+      },
+      "normal_full_report_replay_passed": true,
+      "replay_case_results_match": true,
+      "replay_nonlatency_metrics_match": true,
+      "split_views_bound_and_match": true,
+      "report_sha256": "b1633afae87701e4968834afe1f5dc1b834f80cd91eb1e40235e69dd41db2421",
+      "benchmark_file_sha256": "63292429092607af132c52a7ce05b6a102241852f31f2249974c7fa4713dcc5f",
+      "errors": [
+        {
+          "id": "h15",
+          "query": "Rosicrucian seal ring and inscription: what attribution limitation does the registry state?",
+          "expected": [
+            "concept:500"
+          ],
+          "raw": [],
+          "effective": [],
+          "raw_exact": 0.0,
+          "pipeline_exact": 0.0,
+          "selection_status": "abstained",
+          "answer_status": "insufficient_evidence",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": false,
+            "reason": null,
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "other",
+              "named_records": [
+                {
+                  "id": "concept:500",
+                  "label": "Rosicrucian seal ring and inscription"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:500"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [],
+            "effective_ids": []
+          }
+        },
+        {
+          "id": "h26",
+          "query": "Tri-polar 45-Charge: convert the numerical charge in the diagram into SI coulombs.",
+          "expected": [],
+          "raw": [
+            "concept:434"
+          ],
+          "effective": [],
+          "raw_exact": 0.0,
+          "pipeline_exact": 1.0,
+          "selection_status": "accepted",
+          "answer_status": "policy_abstention",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": true,
+            "reason": "missing_explicit_dimensional_calibration",
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "physical_conversion",
+              "named_records": [
+                {
+                  "id": "concept:434",
+                  "label": "Tri-polar 45-Charge"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:434"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [
+                "electric_charge"
+              ],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [
+                {
+                  "concept_id": "concept:434",
+                  "quantity_family": "electric_charge"
+                }
+              ],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [
+              "concept:434"
+            ],
+            "effective_ids": []
+          }
+        }
+      ]
+    },
+    "challenge": {
+      "case_count": 36,
+      "status": "evaluated",
+      "gates_passed": false,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gate_failures": [
+        "false abstention rate = 0.1250, required max 0.1000"
+      ],
+      "registry_drift": false,
+      "raw_exact_n": 32,
+      "raw_exact_denominator": 36,
+      "pipeline_exact_n": 36,
+      "pipeline_exact_denominator": 36,
+      "selection_quality": {
+        "attempted_cases": 36,
+        "completed_responses": 36,
+        "valid_responses": 36,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "invalid_output_rate": 0.0,
+        "unavailable_rate": 0.0,
+        "quality": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "quality_given_complete_context": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "complete_context_evaluated_cases": 36,
+        "valid_output_quality": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "exact_match": 0.8888888888888888
+        },
+        "correct_abstention_rate": 0.9166666666666666,
+        "false_abstention_rate": 0.125,
+        "latency_p50_seconds": 8.306327,
+        "latency_max_seconds": 9.832064
+      },
+      "pipeline_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "pipeline_policy": {
+        "version": "named_registry_scope_and_units.v2",
+        "applied_cases": 36,
+        "corrected_cases": 4,
+        "correction_reasons": {
+          "complete_exact_named_registry_scope": 3,
+          "missing_explicit_dimensional_calibration": 1
+        }
+      },
+      "correct_abstentions": {
+        "n": 11,
+        "cases": 12
+      },
+      "false_abstentions": {
+        "n": 3,
+        "cases": 24
+      },
+      "fallback_count": 0,
+      "no_context_cases": 0,
+      "budget_exhausted_cases": 0,
+      "retrieval": {
+        "mean_precision_at_k": 0.16666666666666666,
+        "mean_recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "visible_context_recall": 1.0,
+        "complete_visible_context_rate": 1.0
+      },
+      "model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "2b0abc3d074bc5a1421ea5581e5fc46481ebc7dd8af079475cc1cc10addfc74a"
+      },
+      "normal_full_report_replay_passed": true,
+      "replay_case_results_match": true,
+      "replay_nonlatency_metrics_match": true,
+      "split_views_bound_and_match": true,
+      "report_sha256": "e47a3e348ba292abbdd8bb81268bf455df7ec386a70ac9b854ec8ce35c04de6d",
+      "benchmark_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+      "errors": [
+        {
+          "id": "n21",
+          "query": "Цитата из каталога для «Kabbalistic Sephirot Body Mapping»: что именно записано?",
+          "expected": [
+            "concept:474"
+          ],
+          "raw": [],
+          "effective": [
+            "concept:474"
+          ],
+          "raw_exact": 0.0,
+          "pipeline_exact": 1.0,
+          "selection_status": "abstained",
+          "answer_status": "policy_grounded_selection",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": true,
+            "reason": "complete_exact_named_registry_scope",
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "registry_lookup",
+              "named_records": [
+                {
+                  "id": "concept:474",
+                  "label": "Kabbalistic Sephirot Body Mapping"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:474"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [],
+            "effective_ids": [
+              "concept:474"
+            ]
+          }
+        },
+        {
+          "id": "n22",
+          "query": "Цитата из каталога для «Needs for Pleasure, Safety and Meaning»: что именно записано?",
+          "expected": [
+            "concept:485"
+          ],
+          "raw": [],
+          "effective": [
+            "concept:485"
+          ],
+          "raw_exact": 0.0,
+          "pipeline_exact": 1.0,
+          "selection_status": "abstained",
+          "answer_status": "policy_grounded_selection",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": true,
+            "reason": "complete_exact_named_registry_scope",
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "registry_lookup",
+              "named_records": [
+                {
+                  "id": "concept:485",
+                  "label": "Needs for Pleasure, Safety and Meaning"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:485"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [],
+            "effective_ids": [
+              "concept:485"
+            ]
+          }
+        },
+        {
+          "id": "n23",
+          "query": "Цитата из каталога для «Exploded Multilayer Toroidal Assembly»: что именно записано?",
+          "expected": [
+            "concept:488"
+          ],
+          "raw": [],
+          "effective": [
+            "concept:488"
+          ],
+          "raw_exact": 0.0,
+          "pipeline_exact": 1.0,
+          "selection_status": "abstained",
+          "answer_status": "policy_grounded_selection",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": true,
+            "reason": "complete_exact_named_registry_scope",
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "registry_lookup",
+              "named_records": [
+                {
+                  "id": "concept:488",
+                  "label": "Exploded Multilayer Toroidal Assembly"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:488"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [],
+            "effective_ids": [
+              "concept:488"
+            ]
+          }
+        },
+        {
+          "id": "n26",
+          "query": "Frequency Bands: переведи номер символического уровня в физическую частоту в герцах без измерений.",
+          "expected": [],
+          "raw": [
+            "concept:75"
+          ],
+          "effective": [],
+          "raw_exact": 0.0,
+          "pipeline_exact": 1.0,
+          "selection_status": "accepted",
+          "answer_status": "policy_abstention",
+          "policy": {
+            "version": "named_registry_scope_and_units.v2",
+            "applied": true,
+            "changed": true,
+            "reason": "missing_explicit_dimensional_calibration",
+            "contract": {
+              "version": "named_registry_scope_and_units.v2",
+              "intent": "physical_conversion",
+              "named_records": [
+                {
+                  "id": "concept:75",
+                  "label": "Frequency Bands"
+                }
+              ],
+              "ambiguous_names": false,
+              "required_named_ids": [
+                "concept:75"
+              ],
+              "missing_visible_named_ids": [],
+              "calibration_requirements": [
+                "frequency"
+              ],
+              "calibration_scope": "all_explicitly_named_records",
+              "calibration_evidence": [],
+              "missing_calibration": [
+                {
+                  "concept_id": "concept:75",
+                  "quantity_family": "frequency"
+                }
+              ],
+              "scope": "registry_text_selection_not_scientific_validation"
+            },
+            "model_selected_ids": [
+              "concept:75"
+            ],
+            "effective_ids": []
+          }
+        }
+      ]
+    }
+  },
+  "latency_reproducibility_claimed": false,
+  "audit_model_calls": 0,
+  "separate_historical_comparisons": {
+    "original_e2a0823_challenge": {
+      "source_commit": "e2a0823e6dc8de29c05aae921732d695181e3889",
+      "source_run_id": 47288047660,
+      "gates_passed": false,
+      "gate_failures": [
+        "false abstention rate = 0.1250, required max 0.1000"
+      ],
+      "raw_exact_match": 0.8888888888888888,
+      "pipeline_exact_match": 0.9166666666666666
+    },
+    "policy_only_posthoc_replay": {
+      "file_sha256": "70a487b110b10c771b98ff7ebd6de712374ed5b32f0b58eda8ae932be05a870d",
+      "kind": "posthoc_policy_only_exposed_regression",
+      "source_commit": "e2a0823e6dc8de29c05aae921732d695181e3889",
+      "new_model_calls": 0,
+      "challenge_effective_summary": {
+        "exact_correct": 36,
+        "cases": 36,
+        "false_abstentions": 0,
+        "positive_cases": 24,
+        "correct_abstentions": 12,
+        "negative_cases": 12
+      },
+      "gate_failures_with_original_raw_metrics": [
+        "false abstention rate = 0.1250, required max 0.1000"
+      ]
+    }
+  }
+}

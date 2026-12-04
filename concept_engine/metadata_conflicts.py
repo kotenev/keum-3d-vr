@@ -207,6 +207,11 @@ def _assertion_matches_literal(entry, claim):
             byline = re.fullmatch(r"(Authors?|Editors?)\s*:\s*(.+)", literal, re.I)
             supported = (byline is not None and role == ("editor" if byline[1].casefold().startswith("editor") else "author")
                          and normalize(byline[2]) == normalize("; ".join(value)))
+            if "separator" in loc:
+                separator = loc["separator"]
+                supported = (supported and isinstance(separator, str) and separator in {"; ", ", "} and
+                             [normalize(name) for name in byline[2].split(separator)] ==
+                             [normalize(name) for name in value])
         elif field == "year":
             date_text = None
             if role in {"published-online", "published-print"}:
@@ -233,6 +238,12 @@ def _assertion_matches_literal(entry, claim):
                          and normalize(value) == normalize(claim["main_title"] + ": " + subtitle[1]))
         elif field in {"title", "edition", "type"}:
             label = {"title": r"(?:Book\s+)?title", "edition": r"(?:Book\s+)?edition", "type": r"(?:Publication\s+)?type"}[field]
+            if field == "edition" and "edition_label" in loc:
+                if loc["edition_label"] != "Edition number":
+                    raise ValueError("primary_edition_label_unsupported")
+                label = r"Edition\s+number"
+                if not re.match(r"^" + label + r"\s*:", literal, re.I):
+                    raise ValueError("primary_edition_assertion_not_supported_by_locator")
             text = re.sub(r"^" + label + r"\s*:\s*", "", literal, flags=re.I)
             supported = _normal_value(field, claim) == _normal_value(field, {"value": text})
         elif field == "doi":

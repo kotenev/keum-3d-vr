@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {VRButton} from 'three/addons/webxr/VRButton.js';
+import {createXRSession} from './webxr-session.js';
 import {createConcaveEarth} from './concave_earth.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x050916);scene.fog=new THREE.FogExp2(0x050916,.012);
 const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.05,400);camera.position.set(20,13,24);
@@ -73,9 +73,9 @@ function renderCatalog(q){
 document.querySelector('#search').oninput=e=>{catalogLimit=80;renderCatalog(e.target.value);};
 document.querySelector('#catalog-more').onclick=()=>{catalogLimit+=80;renderCatalog(document.querySelector('#search').value);};
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('click',e=>{pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);let hit=raycaster.intersectObjects(objects,false).find(x=>x.object.userData.id);if(hit){let d=hit.object.userData;showEntry(catalog.find(x=>x.id===d.id)||{id:d.id,name:d.title,description:'Геометрическая визуализация концепции',category:d.layer,source:'модель'})}});
-let prev=performance.now();renderer.setAnimationLoop(()=>{let now=performance.now(),dt=Math.min(.05,(now-prev)/1000);prev=now;if(!state.paused)state.phase+=dt*state.speed;let t=state.phase;pcm.rotation.y=t*.33;pka.rotation.y=-t*.233;M.scale.setScalar(1+state.breath*.09*Math.sin(t*1.3));L.rotation.y=t*.065;G.rotation.y=-t*.038;D.rotation.y=t*.01;densityGroups.forEach((g,i)=>g.scale.setScalar(1+state.projection*.04*(i-2)));for(let p of animated){let a=p.a+t*(p.seed<.5?1:-1)*.35;let rr=5.5+state.coupling*.5*Math.sin(t*2+p.seed*18);p.mesh.position.set(rr*p.r*Math.cos(a),7*p.h+state.breath*Math.sin(t*1.3+p.seed*8),rr*p.r*Math.sin(a));}C.rotation.y=t*.008;concaveEarth.update(state.paused?0:dt);controls.update();renderer.render(scene,camera)});
+const xrSession=createXRSession({renderer,scene,camera,controls,host:document.querySelector('#vr'),getPickables:()=>objects,origin:[0,0,18],onPick:object=>{const d=object.userData;showEntry(catalog.find(x=>x.id===d.id)||{id:d.id,name:d.title,description:'Геометрическая визуализация концепции',category:d.layer,source:'модель'});}});
+let prev=performance.now();renderer.setAnimationLoop((time,frame)=>{let now=performance.now(),dt=Math.min(.05,(now-prev)/1000);prev=now;if(!state.paused)state.phase+=dt*state.speed;let t=state.phase;pcm.rotation.y=t*.33;pka.rotation.y=-t*.233;M.scale.setScalar(1+state.breath*.09*Math.sin(t*1.3));L.rotation.y=t*.065;G.rotation.y=-t*.038;D.rotation.y=t*.01;densityGroups.forEach((g,i)=>g.scale.setScalar(1+state.projection*.04*(i-2)));for(let p of animated){let a=p.a+t*(p.seed<.5?1:-1)*.35;let rr=5.5+state.coupling*.5*Math.sin(t*2+p.seed*18);p.mesh.position.set(rr*p.r*Math.cos(a),7*p.h+state.breath*Math.sin(t*1.3+p.seed*8),rr*p.r*Math.sin(a));}C.rotation.y=t*.008;concaveEarth.update(state.paused?0:dt);xrSession.update(frame);if(!renderer.xr.isPresenting)controls.update();renderer.render(scene,camera)});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-try{document.querySelector('#vr').appendChild(VRButton.createButton(renderer))}catch(e){console.warn('WebXR unavailable',e)}
 // Shared parametric graph: same JSON powers SVG editor and interactive Three.js scene.
 const customGraphGroup=new THREE.Group();scene.add(customGraphGroup);
 function loadParametricGraph(g){

@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install -y poppler-utils
           command -v pdfinfo
           command -v pdftotext
-      - name: Verify frozen selector implementation and pre-run challenge
+      - name: Verify versioned selector and exposed regression inputs
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
@@ -32,24 +32,32 @@ jobs:
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-03.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-04.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
           actual = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in expected}
-          assert actual == expected, "Frozen RAG implementation changed; this is not the registered challenge run"
+          assert actual == expected, "Current RAG implementation differs from its versioned manifest"
           digest = hashlib.sha256(json.dumps(actual, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
           assert digest == manifest["implementation_digest_sha256"]
           challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
           assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
-          assert manifest["implementer_had_read_challenge_cases_at_freeze"] is False
+          assert manifest["implementer_had_read_challenge_cases_at_freeze"] is True
+          assert manifest["evaluation_role"] == "exposed_regression_after_policy_revision"
+          previous_path = Path(manifest["previous_freeze_manifest"])
+          assert hashlib.sha256(previous_path.read_bytes()).hexdigest() == manifest["previous_freeze_manifest_sha256"]
+          for name, expected_sha in manifest["historical_failure_files_sha256"].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected_sha, "Historical failed-run archive changed"
           record = {"status": "passed", "verified_at": datetime.now(timezone.utc).isoformat(),
                     "workflow_head_sha": os.environ["SOURCE_HEAD_SHA"],
                     "checkout_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                     "implementation_digest_sha256": digest,
                     "freeze_manifest_file_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
                     "challenge_file_sha256": challenge_sha,
-                    "scope": "byte binding before model setup; not independent human validation"}
+                    "evaluation_role": manifest["evaluation_role"],
+                    "implementer_had_read_challenge_cases_at_freeze": True,
+                    "previous_freeze_manifest_sha256": manifest["previous_freeze_manifest_sha256"],
+                    "scope": "current release byte binding before model setup; exposed regression after inspecting the original failed challenge; not independent human validation"}
           out = Path("build/rag-evaluation/challenge-preflight.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
@@ -132,7 +140,7 @@ jobs:
         run: |
           python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/holdout-offline.json
           python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/holdout-live.json
-      - name: Diagnose pre-run challenge with frozen selector and live lexical retrieval
+      - name: Regress exposed challenge after versioned quote-grammar correction
         id: challenge-diagnostic
         if: always() && steps.llm-smoke.outcome == 'success'
         continue-on-error: true
@@ -158,7 +166,7 @@ jobs:
                      "holdout_diagnostic_step": os.environ["HOLDOUT_OUTCOME"],
                      "challenge_diagnostic_step": os.environ["CHALLENGE_OUTCOME"],
                      "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",
-                     "challenge_role": "AI-authored before implementation review and model run; prior failure classes known; not independent human validation"}
+                     "challenge_role": "Exposed AI-authored regression after quote-grammar correction; original pre-run failure is archived; not a new independent challenge or human validation"}
           for name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json"), ("challenge", "challenge-live.json")):
               path = Path("build/rag-evaluation") / filename
               results[name] = {"status": "not_produced"}
@@ -196,8 +204,8 @@ jobs:
               summary.write("## RAG evaluations\n\n")
               summary.write("Established fixture: **" + results["established_fixture_step"] + "**.\n\n")
               summary.write("Exposed former holdout regression: **" + results["holdout_diagnostic_step"] + "**.\n\n")
-              summary.write("Pre-run frozen-implementation challenge: **" + results["challenge_diagnostic_step"] + "**.\n\n")
-              summary.write("A successful integration job does not imply either diagnostic passed; inspect actual step outcomes, gate failures and raw responses. All labels are AI-authored, not independently human validated. The previous holdout is now regression data.\n\n")
+              summary.write("Exposed former challenge regression: **" + results["challenge_diagnostic_step"] + "**.\n\n")
+              summary.write("A successful integration job does not imply either diagnostic passed; inspect actual step outcomes, gate failures and raw responses. All labels are AI-authored, not independently human validated. Both the former holdout and former challenge are now exposed regression data; the original failed challenge is preserved.\n\n")
               summary.write("| Set | Raw model exact match | End-to-end exact match | Policy corrections |\n| --- | ---: | ---: | ---: |\n")
               for name in ("fixture", "holdout", "challenge"):
                   row = results[name]
@@ -213,7 +221,7 @@ jobs:
           if results["holdout_diagnostic_step"] != "success":
               print("::warning::Exposed holdout regression did not pass; inspect workflow-outcomes.json and holdout-live.json.")
           if results["challenge_diagnostic_step"] != "success":
-              print("::warning::Pre-run challenge diagnostic did not pass; inspect workflow-outcomes.json and challenge-live.json.")
+              print("::warning::Exposed challenge regression did not pass; inspect workflow-outcomes.json and challenge-live.json.")
           PY
       - name: Logs
         if: always()
@@ -230,6 +238,7 @@ jobs:
             data/rag_selection_holdout_2026-12-03.json
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
+            data/rag_selection_policy_freeze_2026-12-04.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

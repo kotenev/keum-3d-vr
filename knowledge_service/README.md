@@ -13,7 +13,7 @@ API docs: http://localhost:8000/docs. Ports bind to localhost; optional protecti
 
 ## Research evidence and claim audits
 
-`python -m knowledge_service.research --statement-id MATH-GRAPH-DIFFUSION` returns a registered statement with its assumptions, proof steps, limitations and read-source locators after validating exact file bindings. An optional standalone read-only service starts with `uvicorn knowledge_service.research_api:app --host 127.0.0.1 --port 8001`; its routes are `/research` and `/research/{statement_id}`. It does not load the LLM/vector stack or modify the frozen RAG application. See [research access](../mkdocs/research-access.md).
+`python -m knowledge_service.research --statement-id MATH-GRAPH-DIFFUSION` returns a registered statement with its assumptions, proof steps, limitations and read-source locators after validating exact file bindings. An optional standalone read-only service starts with `uvicorn knowledge_service.research_api:app --host 127.0.0.1 --port 8001`; its routes are `/research` and `/research/{statement_id}`. It does not load the LLM/vector stack or modify the RAG selector. The separate quote-grammar v2 release and exposed regression are documented in [the RAG update](../mkdocs/rag-regression-update-2026-12-04.md). See [research access](../mkdocs/research-access.md).
 
 `python -m knowledge_service.claims --output build/research/claim-opposition-audit.json` audits the canonical claim ledger. It distinguishes same-source attribution oppositions from disagreements between different sources, rejects every record with a duplicated ID and requires the scientific appraisal scope to match the assertion scope. See [claim oppositions](../mkdocs/claim-oppositions.md).
 

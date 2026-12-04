@@ -30,6 +30,80 @@ class NamedScopeTests(unittest.TestCase):
         self.assertIn(target["description"], result["answer"])
         self.assertIn("not independent scientific verification", result["answer"])
 
+    def test_russian_quotation_noun_forms_complete_only_the_named_registry_text(self):
+        target = node("synthetic:opal", "Полярная Решётка")
+        for query in (
+                "Цитата для «Полярная Решётка» из каталога.",
+                "Дайте цитату из каталога для «Полярная Решётка».",
+                "Покажите цитаты из реестра для «Полярная Решётка».",
+                "Что сказано в цитате из каталога для «Полярная Решётка»?",
+                "Опишите «Полярная Решётка» цитатой из реестра.",
+                "Опишите «Полярная Решётка» цитатою из реестра.",
+                "Описание «Полярная Решётка» из цитат реестра.",
+                "Что сказано по цитатам из реестра для «Полярная Решётка»?",
+                "Опишите «Полярная Решётка» цитатами из реестра.",
+                "Что сказано в цитатах из реестра для «Полярная Решётка»?"):
+            with self.subTest(query=query):
+                result = grounded_answer(context(query, target), choose())
+                self.assertEqual(result["selection_policy"]["contract"]["version"],
+                                 "named_registry_scope_and_units.v2")
+                self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
+                self.assertEqual(result["selection_status"], "abstained")
+                self.assertEqual(result["selected_concept_ids"], [])
+                self.assertEqual(result["effective_concept_ids"], [target["id"]])
+                self.assertEqual(result["selection_policy"]["reason"], "complete_exact_named_registry_scope")
+                self.assertEqual(result["evidence"][0]["excerpt"], target["description"])
+
+    def test_russian_quotation_noun_does_not_hide_substantive_or_scientific_questions(self):
+        target = node("synthetic:opal", "Полярная Решётка")
+        for query in (
+                "Цитата из каталога для «Полярная Решётка»: докажи научную истинность.",
+                "Дайте цитату из книги для «Полярная Решётка», страница 10.",
+                "Цитата для «Полярная Решётка»: что означает параметр?",
+                "Существуют ли цитаты для «Полярная Решётка»?",
+                "Цитатология: описание «Полярная Решётка».",
+                "Опишите «Полярная Решётка» цитатами о физической массе."):
+            with self.subTest(query=query):
+                result = grounded_answer(context(query, target), choose())
+                self.assertEqual(result["selection_policy"]["contract"]["intent"], "other")
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertFalse(result["selection_policy"]["changed"])
+
+    def test_russian_quotation_noun_preserves_alternative_relationship_and_ambiguity_guards(self):
+        left, right = node("synthetic:opal", "Полярная Решётка"), node("synthetic:arc", "Янтарная Дуга")
+        for query in (
+                "Цитата для «Полярная Решётка» или «Янтарная Дуга».",
+                "Что говорит цитата «Полярная Решётка» о «Янтарная Дуга»?"):
+            with self.subTest(query=query):
+                result = grounded_answer(context(query, left, right), choose())
+                self.assertEqual(result["selection_policy"]["contract"]["intent"], "other")
+                self.assertEqual(result["effective_concept_ids"], [])
+        duplicate = node("synthetic:duplicate", "Полярная-Решётка")
+        result = grounded_answer(context("Цитата из каталога для «Полярная Решётка».", left, duplicate),
+                                 choose(left["id"]))
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertEqual(result["selection_policy"]["reason"], "ambiguous_exact_name")
+
+    def test_russian_quotation_enumeration_needs_every_named_visible_record(self):
+        items = [node("synthetic:opal", "Полярная Решётка"), node("synthetic:arc", "Янтарная Дуга")]
+        query = "Цитаты из реестра: «Полярная Решётка» и «Янтарная Дуга»."
+        result = grounded_answer(context(query, *items), choose())
+        self.assertEqual(result["effective_concept_ids"], [item["id"] for item in items])
+        pool = retrieve({"nodes": items, "edges": []}, query, k=1)
+        result = grounded_answer(pool, choose(pool["results"][0]["concept"]["id"]))
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertEqual(result["selection_policy"]["reason"], "incomplete_named_context")
+
+    def test_russian_quotation_noun_cannot_bypass_a_requested_physical_conversion(self):
+        target = node("synthetic:opal", "Полярная Решётка")
+        query = "Цитата для «Полярная Решётка»: переведи символический заряд в кулоны."
+        result = grounded_answer(context(query, target), choose(target["id"]))
+        self.assertEqual(result["selection_status"], "accepted")
+        self.assertEqual(result["selected_concept_ids"], [target["id"]])
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertEqual(result["selection_policy"]["contract"]["intent"], "physical_conversion")
+        self.assertEqual(result["selection_policy"]["reason"], "missing_explicit_dimensional_calibration")
+
     def test_name_number_is_not_a_request_for_an_unrecorded_measurement(self):
         target = node("arbitrary:key", "Seven 93 Currents")
         result = grounded_answer(context("Seven 93 Currents: что сообщает реестр?", target), choose())

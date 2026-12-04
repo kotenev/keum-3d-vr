@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "named_registry_scope_and_units.v1"
+POLICY_VERSION = "named_registry_scope_and_units.v2"
 
 
 def words(text):
@@ -73,6 +73,12 @@ def named_entities(query, concepts):
 # named records. Unrecognized substantive words prevent deterministic completion.
 # In particular numbers, scientific claims, formulas, pages and measurements are
 # not treated as harmless framing. Numbers *inside a matched name* are masked.
+# Exact noun forms supplement the existing quotation verbs. Deliberately avoid
+# stemming: substantive near-matches such as "цитатология" remain unrecognized.
+_RUSSIAN_QUOTE_NOUNS = {
+    "цитата", "цитаты", "цитате", "цитату", "цитатой", "цитатою",
+    "цитат", "цитатам", "цитатами", "цитатах",
+}
 _FRAME_WORDS = set("""
     a an the this that these those its their it them each both and or with versus
     vs for of from in on at to by about according using use only please me us
@@ -90,7 +96,7 @@ _FRAME_WORDS = set("""
     описания описании определение определения понятие понятия термин термина
     термины дай дайте приведи приведите покажи покажите процитируй процитируйте
     опиши опишите объясни объясните сравни сравните сопоставь сопоставьте
-""".split())
+""".split()) | _RUSSIAN_QUOTE_NOUNS
 _COMPARE_WORDS = {"compare", "comparison", "contrast", "versus", "vs", "сравни", "сравните", "сопоставь", "сопоставьте"}
 _TEXT_REQUEST_WORDS = {"quote", "quotes", "quoting", "describe", "describes", "described", "description",
                        "descriptions", "definition", "definitions", "define", "meaning", "mean", "means",
@@ -98,7 +104,7 @@ _TEXT_REQUEST_WORDS = {"quote", "quotes", "quoting", "describe", "describes", "d
                        "процитируй", "процитируйте", "описание", "описания", "описании", "опиши", "опишите",
                        "описан", "описана", "описано", "описаны", "определение", "определения", "запись",
                        "записи", "означает", "означают", "названо", "называется", "записан", "записана",
-                       "записано", "записаны", "сообщает", "гласит", "сказано", "говорит"}
+                       "записано", "записаны", "сообщает", "гласит", "сказано", "говорит"} | _RUSSIAN_QUOTE_NOUNS
 _YES_NO_STARTS = {"is", "are", "was", "were", "does", "do", "can", "could", "will", "would", "should",
                   "ли", "является", "являются", "есть", "были", "было"}
 

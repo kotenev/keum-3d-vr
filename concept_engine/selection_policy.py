@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "named_registry_scope_and_units.v2"
+POLICY_VERSION = "named_registry_scope_units_and_attribution.v3"
 
 
 def words(text):
@@ -140,6 +140,47 @@ def _simple_text_request(names):
     return bare_names or definition_question or bool(_TEXT_REQUEST_WORDS.intersection(residual))
 
 
+_ATTRIBUTION_WORDS = {"attribution", "provenance", "authorship", "source", "identity",
+                      "атрибуция", "атрибуции", "происхождение", "происхождения", "авторство", "авторства", "источника"}
+_LIMITATION_WORDS = {"limitation", "limitations", "uncertainty", "uncertainties", "caveat", "caveats",
+                    "ограничение", "ограничения", "ограничении", "неопределенность", "неопределённость", "оговорка", "оговорки"}
+_REGISTRY_WORDS = {"registry", "catalog", "catalogue", "реестр", "реестра", "реестре", "каталог", "каталога", "каталоге"}
+_ATTRIBUTION_LIMITATION = re.compile(
+    r"\b(?:unknown|unverified|unestablished)\s+(?:attribution|authorship|source(?:\s+identity)?)\b"
+    r"|\b(?:attribution|authorship|source\s+identity)\s+(?:is\s+)?(?:unknown|unverified|unestablished|not\s+(?:known|identified|established|verified))\b"
+    r"|\b(?:no|without)\s+(?:(?:recorded|known|verified)\s+)?(?:attribution|source\s+identity)\b"
+    r"|\b(?:неизвестн\w*|неустановленн\w*|неподтвержд[её]нн\w*)\s+(?:атрибуц\w*|авторств\w*|источник\w*)"
+    r"|\b(?:атрибуц\w*|авторств\w*|источник\w*)\s+(?:не\s+(?:установлен\w*|извест\w*|подтвержд[её]н\w*)|отсутству\w*)", re.I)
+_DENIED_ATTRIBUTION_LIMITATION = re.compile(
+    r"\b(?:not|never)\s+(?:unknown|unverified|unestablished|unattributed)\b"
+    r"|\b(?:false\s+that|does\s+not\s+state|does\s+not\s+record)\b"
+    r"|\bне\s+(?:неизвестн\w*|неустановленн\w*|неподтвержд[её]нн\w*)|нет\s+указания", re.I)
+
+
+def _attribution_request(names):
+    residual = names["residual_words"]
+    terms = set(residual)
+    if not names["records"] or not (terms & _ATTRIBUTION_WORDS and terms & _LIMITATION_WORDS and terms & _REGISTRY_WORDS):
+        return False
+    if not terms.issubset(_FRAME_WORDS | _ATTRIBUTION_WORDS | _LIMITATION_WORDS) or terms & {"or", "или"}:
+        return False
+    if residual and residual[0] in _YES_NO_STARTS:
+        return False
+    positions = [i for i, word in enumerate(names["masked_words"]) if word == "<entity>"]
+    return all(set(names["masked_words"][left + 1:right]).issubset({"and", "и"})
+               for left, right in zip(positions, positions[1:]))
+
+
+def _attribution_statements(description):
+    # These are literal limitations recorded for this entry, never a new
+    # attribution or an appraisal of the source's claims. Other entities,
+    # examples and explicit negations cannot supply a missing limitation.
+    return [sentence.strip() for sentence in re.split(r"(?<=[.!?;])\s+|\n+", description)
+            if _ATTRIBUTION_LIMITATION.search(sentence) and
+            not _DENIED_ATTRIBUTION_LIMITATION.search(sentence) and
+            not _EXAMPLE_OR_OTHER_SCOPE.search(sentence)]
+
+
 _CONVERSION_WORDS = {"convert", "conversion", "express", "calculate", "compute", "translate",
                      "переведи", "переведите", "перевести", "перевод", "преобразуй", "преобразуйте",
                      "преобразовать", "вырази", "выразите", "рассчитай", "рассчитайте"}
@@ -220,6 +261,18 @@ def selection_contract(context):
     visible_ids = {row["id"] for row in rows}
     lookup = _simple_text_request(names)
     intent = ("registry_comparison" if _COMPARE_WORDS.intersection(residual) else "registry_lookup") if lookup else "other"
+    attribution = _attribution_request(names)
+    attribution_evidence, missing_attribution = [], []
+    if attribution:
+        intent = "registry_attribution_limitations"
+        by_id = {row["id"]: row for row in rows}
+        for cid in named_ids:
+            statements = _attribution_statements(by_id.get(cid, {}).get("description", ""))
+            if statements:
+                attribution_evidence.append({"concept_id": cid, "recorded_limitations": statements,
+                                             "scope": "registry_text_only_not_source_identity_verification"})
+            else:
+                missing_attribution.append(cid)
     families = [family for family, (_, aliases) in _UNIT_FAMILIES.items() if aliases.intersection(residual)]
     conversion_positions = [index for index, word in enumerate(residual) if word in _CONVERSION_WORDS]
     positive_conversion = any(not _NEGATION_WORDS.intersection(residual[max(0, index - 2):index])
@@ -251,6 +304,7 @@ def selection_contract(context):
             "calibration_requirements": families if convert else [],
             "calibration_scope": "all_explicitly_named_records" if named_ids else "candidate_checks_not_all_required",
             "calibration_evidence": calibration, "missing_calibration": calibration_missing,
+            "attribution_limitations": attribution_evidence, "missing_attribution_limitations": missing_attribution,
             "scope": "registry_text_selection_not_scientific_validation"}
 
 
@@ -259,7 +313,7 @@ def apply_selection_contract(context, selected_ids):
     contract = selection_contract(context)
     effective = list(selected_ids)
     reason = None
-    if contract["intent"] in {"registry_lookup", "registry_comparison", "physical_conversion"}:
+    if contract["intent"] in {"registry_lookup", "registry_comparison", "physical_conversion", "registry_attribution_limitations"}:
         if contract["ambiguous_names"]:
             effective, reason = [], "ambiguous_exact_name"
         elif contract["missing_visible_named_ids"]:
@@ -268,6 +322,13 @@ def apply_selection_contract(context, selected_ids):
                 row["concept_id"] in (contract["required_named_ids"] or selected_ids)
                 for row in contract["missing_calibration"]):
             effective, reason = [], "missing_explicit_dimensional_calibration"
+        elif contract["intent"] == "registry_attribution_limitations":
+            if contract["missing_attribution_limitations"]:
+                effective, reason = [], "missing_explicit_attribution_limitation"
+            else:
+                effective = list(contract["required_named_ids"])
+                if set(effective) != set(selected_ids):
+                    reason = "explicit_registry_attribution_limitation"
         elif contract["intent"] in {"registry_lookup", "registry_comparison"}:
             effective = list(contract["required_named_ids"])
             if set(effective) != set(selected_ids):

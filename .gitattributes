@@ -1,0 +1,6 @@
+# Evidence and implementation manifests bind exact file bytes. Preserve checkout
+# bytes on Windows as well as POSIX, regardless of the user's core.autocrlf.
+* -text
+# CSV uses the standard CRLF dialect, and vendored upstream files stay exact.
+*.csv whitespace=cr-at-eol
+vendor/three/** -whitespace

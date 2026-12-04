@@ -1,0 +1,414 @@
+{
+  "schema": "keum.deferred-implementation-status.v1",
+  "reviewed_on": "2026-12-04",
+  "base_commit": "4b4389732b5b58b96129e3790097dc92a8409ac8",
+  "scope": "Completed engineering work and actual evidence boundaries at the local pre-publication checkpoint; new remote CI results are recorded in the PR.",
+  "baseline_counts": {
+    "concepts": 581,
+    "references": 612,
+    "doi_values": 525,
+    "editor_reviewed_metadata_records": 593,
+    "thematic_links": 7328,
+    "passage_attributions": 78,
+    "concept_reference_pairs_with_passages": 77,
+    "pending_passage_pairs": 7251,
+    "pending_normalized_claims": 6,
+    "metadata_unresolved_findings": 895,
+    "metadata_unresolved_contradictions": 23,
+    "image_verified_links": 0,
+    "real_observations": 0,
+    "research_evidence_files": 7,
+    "research_reading_records": 31
+  },
+  "current_counts": {
+    "concepts": 581,
+    "reference_records": 612,
+    "unique_reference_ids": 612,
+    "normalized_doi_count": 525,
+    "thematic_pairs": 7328,
+    "passage_rows": 82,
+    "located_pairs": 79,
+    "pending_passage_pairs": 7249,
+    "metadata_unresolved_findings": 895,
+    "metadata_unresolved_contradictions": 23,
+    "metadata_stale_resolutions": 0,
+    "tasks_by_kind": {
+      "editorial_claim": 6,
+      "editorial_passage": 82,
+      "empirical_readiness": 26,
+      "image_concept": 581,
+      "metadata": 895,
+      "passage": 7249
+    },
+    "independent_work_count": null
+  },
+  "items": [
+    {
+      "id": "ENG-01",
+      "title_at_inventory": "Локальный редактор решений и Windows-совместимый журнал",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить local-only интерфейс: prepare/load packet, просмотр исходного задания, точных локаторов и provenance, редактирование черновика.",
+        "Явные человеческие attestation-поля первоначально пусты; validate перед append, полные server-side existing checks; никакого изменения canonical.",
+        "Переносимая блокировка POSIX/Windows с конкурентным append, проверкой цепочки и отказом при unsupported locking.",
+        "Показывать counts из фактического packet; browser smoke и интеграционные тесты на отсутствие автоматических одобрений."
+      ],
+      "evidence_boundary": "Разработчик не удостоверяет личность рецензента и не заполняет его self-attestations.",
+      "implementation_or_current_evidence": {
+        "path": "mkdocs/editorial-review.md",
+        "sha256": "eaa6208a8b0d547f7a94037d65fd0398f6864be48ae210332e385f9d1d9a5c60"
+      }
+    },
+    {
+      "id": "ENG-02",
+      "title_at_inventory": "Полноценная offline загрузка атласа и текущие счётчики",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Закрепить локальные зависимости и лицензии, одинаковые importmaps для viewer/XR.",
+        "Отображать текущие счётчики и scopes из данных; показать состояние загрузки и понятные ошибки.",
+        "Проверить сеть-offline запуск и основных пользователей viewer."
+      ],
+      "evidence_boundary": "Offline-функциональность не превращает символическую модель в физический солвер.",
+      "implementation_or_current_evidence": {
+        "path": "web_support/offline.py",
+        "sha256": "ff279704a85aeffd5e226af61c3e7d17894c14f4c53dca4ba8f7592a404786bd"
+      }
+    },
+    {
+      "id": "ENG-03",
+      "title_at_inventory": "Readiness по фактической модели и версии поискового индекса",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Разделить service connectivity и readiness для lexical/semantic/LLM.",
+        "Проверить exact current collection, ожидаемое количество/dimension, доступную Ollama model; не запускать скачивания из ready.",
+        "Фиксировать embedding revision/graph digest в metadata индекса; явная перезагрузка графа или per-digest cache.",
+        "Сохранить версионные индексы и диагностировать stale, не удалять чужие данные."
+      ],
+      "evidence_boundary": "Оценка другой модели/revision не наследует старый benchmark score.",
+      "implementation_or_current_evidence": {
+        "path": "knowledge_service/runtime_state.py",
+        "sha256": "e493bbc4948475768b2efe429c5be092d4accb92dae41662851b76add08b8014"
+      }
+    },
+    {
+      "id": "ENG-04",
+      "title_at_inventory": "Безопасная синхронизация управляемого графа Neo4j",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить dry-run diff add/update/stale по dataset/run namespace.",
+        "Опциональное явное применение только к managed KEUM nodes/edges в транзакции; не удалять чужие объекты.",
+        "Сохранять graph fingerprint и импортированный snapshot; endpoint сообщает stale rows и scope."
+      ],
+      "evidence_boundary": "Prune разрешать только в явно выбранном managed namespace, не всей базе.",
+      "implementation_or_current_evidence": {
+        "path": "knowledge_service/managed_graph.py",
+        "sha256": "347e566bb18b01ef11ed6b7291fb751dcc5a9c372984c3b54f24f2728e887219"
+      }
+    },
+    {
+      "id": "ENG-05",
+      "title_at_inventory": "Настраиваемая извлекаемость и прозрачное усечение image candidates",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить versioned detector config/CLI caps и явные counts before/after truncation, cap-hit flags.",
+        "Сохранить старые defaults для точного850px replay; новые конфигурации писать отдельными runs.",
+        "Добавить optional OCR кандидатов подписей с bbox/confidence/language/model-version, отдельным статусом unreviewed.",
+        "Показывать выделение подписей/топологических primitives отдельно от raster contours."
+      ],
+      "evidence_boundary": "Edge F1 остаётся in-sample overlap; OCR и contours не становятся авторскими смысловыми узлами.",
+      "implementation_or_current_evidence": {
+        "path": "data/geometry_caps_ocr_audit_2026-12-04.json",
+        "sha256": "fee92d1abf971a604653d5876a54b81179e1e55199a7ea9188c1594b1e66db82"
+      }
+    },
+    {
+      "id": "ENG-06",
+      "title_at_inventory": "Практическое совмещение модели и независимые контрольные точки",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить явное affine/similarity transform представление с единицами и матрицей.",
+        "Выделить calibration points и непересекающиеся validation points, показать residual vectors и per-point errors.",
+        "Пересчитывать view без изменения исходных bytes; экспортировать transform/config и hash обоих artifacts.",
+        "Сохранить шесть manual decisions и границы области, не выставлять verified по одному RMSE."
+      ],
+      "evidence_boundary": "Выбор допустимых ошибок, семантики и правильности подписей остаётся действительным экспертным решением.",
+      "implementation_or_current_evidence": {
+        "path": "reconstruction/alignment.py",
+        "sha256": "c2a394b67cb031d3bcdb509b0aa3351ad5b03edeaec40492ce9bd61358a9fc4f"
+      }
+    },
+    {
+      "id": "ENG-07",
+      "title_at_inventory": "Единая воспроизводимая очередь незавершённых проверок",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить read-only backlog агрегатор со stable task IDs, источником, required evidence, blocking reason, priority и checksums исходных данных.",
+        "Различать historical resolved endpoint failures и текущие blockers.",
+        "Отдельно counts records/pairs/locations/works, не суммировать эти единицы.",
+        "Выгружать actionable task packets и progress dashboard без автоматического изменения статусов."
+      ],
+      "evidence_boundary": "Большая очередь не является числом ложных источников или независимых научных работ.",
+      "implementation_or_current_evidence": {
+        "path": "concept_engine/review_backlog.py",
+        "sha256": "9bb0ea80da4974c31834b0b4a2c2b7119485fcb10018112e755f69c1a1ae9333"
+      }
+    },
+    {
+      "id": "ENG-08",
+      "title_at_inventory": "Версионный diff для новых editorial packets",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Выпускать diff old/new packet: unchanged item bytes, changed source/concept, добавленные/исключённые items.",
+        "Показывать старые решения как исторические, никогда не как текущее одобрение.",
+        "Явная повторная подпись/решение человеком для новогоpacket, supersedes provenance без переписывания old ledger."
+      ],
+      "evidence_boundary": "Совпадение item metadata не является молчаливым переносом human approval.",
+      "implementation_or_current_evidence": {
+        "path": "concept_engine/editorial_workflow.py",
+        "sha256": "dbe05202559ffa1eab269ef803c9ef2a2804f784a18c38288232ce7314ee584c"
+      }
+    },
+    {
+      "id": "ENG-09",
+      "title_at_inventory": "Staged применение реального editorial решения",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить stage-only proposal после проверки текущего packet и последнего события ledger.",
+        "Разрешить узкий diff атрибуции/нормализованного утверждения и явный scope, сохранить provenance события.",
+        "Выводить reviewable proposed files/diff; canonical apply остаётся отдельной явной командой.",
+        "Научные флаги не повышать, для scientific appraisal отдельная схема и доказательства."
+      ],
+      "evidence_boundary": "Без действительного человеческого решения нечего применять; нельзя создать фиктивное одобрение для закрытия очереди.",
+      "implementation_or_current_evidence": {
+        "path": "concept_engine/editorial_workflow.py",
+        "sha256": "dbe05202559ffa1eab269ef803c9ef2a2804f784a18c38288232ce7314ee584c"
+      }
+    },
+    {
+      "id": "ENG-10",
+      "title_at_inventory": "Предподготовка реального эмпирического набора",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить export/validate templates для raw_sources/angle_records/contrast_records, CSV import с типами и строковыми ошибками.",
+        "Предъявлять readiness checklist из actual protocol_blockers, не подставлять лабораторные значения.",
+        "Проверять dataset dry-run до freeze/reveal/analyze, описывать полный missingness.",
+        "Сохранять real/synthetic границу и неизменяемые временные/слепые commitment правила."
+      ],
+      "evidence_boundary": "Пилот, растения, микроскопия, слепая разметка и наблюдения должны быть реальными; программный fixture их не создаёт.",
+      "implementation_or_current_evidence": {
+        "path": "mkdocs/empirical-data-entry.md",
+        "sha256": "2df13c0fde6e1f0c55e5153732be9e970b4018961d28ddc359484be080cdfcc0"
+      }
+    },
+    {
+      "id": "ENG-11",
+      "title_at_inventory": "Контролируемое сохранение source bytes и повторная проверка отрывков",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Сделать локальный source-cache manifest сURL/retrievedat/contenttype/bytes/hash и ownership/rights notes.",
+        "Унифицировать применение существующих PDF/HTML/NLM validators к cache и offline replay.",
+        "Подготовить locator-specific source packets для review, выводить exact endpoint failures и не заменять источник похожим.",
+        "Не писать полный защищённый текст в публичные данные/экспорты."
+      ],
+      "evidence_boundary": "Доступ по HTTP и topical match не заменяют прочтения/визуального подтверждения локатора.",
+      "implementation_or_current_evidence": {
+        "path": "concept_engine/source_cache.py",
+        "sha256": "ddc6727714c9cd05ab1f80d5122bed7165612e0dce504054950351c94201e380"
+      }
+    },
+    {
+      "id": "ENG-12",
+      "title_at_inventory": "Текущая документация и health-summary без исторического дрейфа",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить централизованный generated current status report и --check для active docs.",
+        "Актуализировать непомеченные current README/architecture страницы; исторические срезы пометить датой/commit и сохранить numbers.",
+        "Ссылаться из описаний ограничений на реализацию/актуальный blocker, не удалять реальные epistemic limits."
+      ],
+      "evidence_boundary": "История не переписывается ради зеленого current summary.",
+      "implementation_or_current_evidence": {
+        "path": "mkdocs/current-status.md",
+        "sha256": "7a74381a1c21aa6c6cf2e90e3259722328e6cdf48081d46e1ba3b06a672e38f9"
+      }
+    },
+    {
+      "id": "ENG-13",
+      "title_at_inventory": "Завершённая математическая демонстрация вместо только декларативных ползунков",
+      "category": "implementable_engineering",
+      "status": "implemented",
+      "planned_scope": [
+        "Добавить отдельные явно математические demos с исходными матрицами/условиями/инвариантами и временными сериями.",
+        "Для диффузии применять safe Euler bound и conservation diagnostics; для projection показыватьrank/nullspace.",
+        "Не переименовывать существующий декоративный slider в физически измеряемую связь."
+      ],
+      "evidence_boundary": "Это условные модели, не доказательство 15 физических измерений или энергетики KEUM.",
+      "implementation_or_current_evidence": {
+        "path": "demos/math.mjs",
+        "sha256": "f41fa4e9a0da254de48cf671448668b2ce2ab4ad2b9b0b588bbeaf1fc18578de"
+      }
+    },
+    {
+      "id": "ENG-14",
+      "title_at_inventory": "Новая действительно независимая оценка RAG",
+      "category": "implementable_engineering",
+      "status": "intake_implemented_independent_suite_not_supplied",
+      "planned_scope": [
+        "Подготовить новый независимо составленный blinded holdout после фиксации новой политики и dataset/model hashes.",
+        "Добавить новые source/locale cases и exact citations, сохранить old failures.",
+        "Оценивать текущую deployed model/revision отдельно от старых qwen2.5 tests."
+      ],
+      "evidence_boundary": "Автор новых вопросов должен обеспечивать независимость; автоматическая перефразировка известных вопросов не является новым blind holdout.",
+      "implementation_or_current_evidence": {
+        "path": "knowledge_service/blinded_suite.py",
+        "sha256": "8c5580c405713eba68aed61ddb499088e377754a95aa2caa8ee6600f7c7059ee"
+      }
+    },
+    {
+      "id": "EXT-01",
+      "title_at_inventory": "78 passage attributions и6pending claims требуют действительной человеческой рецензии",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Собрать реальные решения рецензентов с точным scope и source versions через новыйworkflow."
+      ],
+      "evidence_boundary": "Не имитировать личность, независимость, чтение или human attestation.",
+      "implementation_or_current_evidence": {
+        "path": "mkdocs/editorial-review.md",
+        "sha256": "eaa6208a8b0d547f7a94037d65fd0398f6864be48ae210332e385f9d1d9a5c60"
+      }
+    },
+    {
+      "id": "EXT-02",
+      "title_at_inventory": "7251 тематическая связь без локализованного фрагмента",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Приоритизировать конкретные source/concept пары; получить текст/скан, читать нужные места, добавить только обоснованные paraphrase+locator records."
+      ],
+      "evidence_boundary": "Метаданные, abstracts и topic similarity нельзя объявлять page-level review.",
+      "implementation_or_current_evidence": {
+        "path": "data/page_attributions.json",
+        "sha256": "673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81"
+      }
+    },
+    {
+      "id": "EXT-03",
+      "title_at_inventory": "895 открытых metadata findings и Roberts authorship conflict",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Собрать primary publisher/author evidence для конкретных конфликтов; сохранять роли дат/авторов/редакторов и старые варианты.",
+        "Разрешать через существующий bound evidence mechanism, не через удаление флагов."
+      ],
+      "evidence_boundary": "Инициалы сами по себе не устанавливают личность; общее число 143 identity findings включает уже разрешённые случаи.",
+      "implementation_or_current_evidence": {
+        "path": "data/deferred_followup_2026-12-04/contradiction-followup-outcomes.json",
+        "sha256": "251402ee7a5fded92dd7d7aaa68875d464744ac76b87c158a91ebf723fe1a41b"
+      }
+    },
+    {
+      "id": "EXT-04",
+      "title_at_inventory": "Исходная геометрия и смысловая привязка всех 581 концепций",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Работать по конкретным областям с действительными байтами оригинала и модели, проверкой топологии и подписей, независимыми контрольными точками; фиксировать реальные решения проверяющего."
+      ],
+      "evidence_boundary": "Ни OCR, ни пиксельные контуры, ни низкий RMSE не удостоверяют полную семантику.",
+      "implementation_or_current_evidence": {
+        "path": "data/geometry_caps_ocr_audit_2026-12-04.json",
+        "sha256": "fee92d1abf971a604653d5876a54b81179e1e55199a7ea9188c1594b1e66db82"
+      }
+    },
+    {
+      "id": "EXT-05",
+      "title_at_inventory": "Лабораторный пилот, протокол и реальные данные",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Определить реальную лабораторию и ответственного, выполнить пилот на 12 растениях, зафиксировать настройки микроскопии, основные выборки и ослепление; заморозить протокол до основного сбора и собрать данные."
+      ],
+      "evidence_boundary": "Не подставлять опубликованные параметры вместо сведений о собственной лаборатории.",
+      "implementation_or_current_evidence": {
+        "path": "data/empirical_protocol_v1.json",
+        "sha256": "485404977a34c717f9702222b4daa70eb18e8574146ea9900adebc8ce4278e6b"
+      }
+    },
+    {
+      "id": "EXT-06",
+      "title_at_inventory": "Недоступные или неполностью прочитанные источники",
+      "category": "requires_external_evidence",
+      "status": "external_evidence_required",
+      "planned_scope": [
+        "Искать легальный доступ и читать конкретные целевые материалы; добавлять новые записи чтения, сохраняя прежние неудачные попытки.",
+        "Не считать историческую ошибку Gallica действующей недоступностью самой работы Binet."
+      ],
+      "evidence_boundary": "Нельзя автоматически превратить частичное чтение в чтение всей работы, а страницу проекта — в текст критического издания.",
+      "implementation_or_current_evidence": {
+        "path": "data/deferred_followup_2026-12-04/remaining-source-blockers.json",
+        "sha256": "33257d23e3738a63e5dd346949582d904bd082ce174efb1efb87a5c2ed2d198f"
+      }
+    },
+    {
+      "id": "SCI-01",
+      "title_at_inventory": "Две эмпирические гипотезы о золотом угле и NPA-контрасте",
+      "category": "scientific_hypothesis",
+      "status": "not_established",
+      "planned_scope": [
+        "Выполнить зарегистрированный реальный протокол и интерпретировать доверительные интервалы в точно заданной области."
+      ],
+      "evidence_boundary": "Код, симуляция и синтетический bootstrap не являются биологическим наблюдением.",
+      "implementation_or_current_evidence": {
+        "path": "data/empirical_protocol_v1.json",
+        "sha256": "485404977a34c717f9702222b4daa70eb18e8574146ea9900adebc8ce4278e6b"
+      }
+    },
+    {
+      "id": "SCI-02",
+      "title_at_inventory": "Физическая энергетика, 15D-механика, уравнения Максвелла и полный солвер KEUM",
+      "category": "scientific_hypothesis",
+      "status": "not_established",
+      "planned_scope": [
+        "Сохранять статус символической модели. При появлении конкретных уравнений, наблюдаемых величин и данных подготовить отдельный опровержимый протокол."
+      ],
+      "evidence_boundary": "Нельзя реализовать физическую истинность добавлением анимации или уравнений без эмпирического основания.",
+      "implementation_or_current_evidence": {
+        "path": "docs/MATHEMATICAL_MODEL.md",
+        "sha256": "5e9977aad1090eb6e298990b34457787e412a62558a08bac30fe4fd38acc9ec5"
+      }
+    },
+    {
+      "id": "SCI-03",
+      "title_at_inventory": "Формальное удостоверение универсальных математических доказательств",
+      "category": "scientific_hypothesis",
+      "status": "not_established",
+      "planned_scope": [
+        "Отдельным проектом формализовать точно сформулированные условные теоремы; начать с ранга, ядра и энергетического тождества конечного графа, закрепив версии спецификации и доказательства."
+      ],
+      "evidence_boundary": "Конечные тесты не заменяют универсального доказательства; формальная математика не доказывает эмпирическую реализацию KEUM.",
+      "implementation_or_current_evidence": {
+        "path": "data/research_registry_2026-12-03.json",
+        "sha256": "944eb955413d0724624e116f4b23b2dadc07d885e887df2c27541b18dd98bffc"
+      }
+    }
+  ],
+  "engineering_items_implemented": 13,
+  "independent_evaluation_intake_implemented": 1,
+  "new_independent_suite_supplied": false,
+  "external_evidence_items_open": 6,
+  "scientific_items_not_established": 3,
+  "scientific_claims_approved": 0,
+  "human_reviews_created": 0
+}

@@ -10,10 +10,10 @@
 | Библиографические записи | 612 |
 | Тематические связи «концепция — запись» | 7328 |
 | Записи с editor-reviewed-metadata | 593 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 78 |
-| Различные проверенные PDF-страницы | 37 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 82 |
+| Различные проверенные PDF-страницы | 41 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 77 |
+| Пары «концепция — запись» с локализованным отрывком | 79 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
 | Предварительные группы произведений | 609 |
 
@@ -22,10 +22,10 @@
 | Концепции без ссылок | 0 |
 | Записи без связей с концепциями | 2 |
 | Концепции с найденными отрывками | 75 |
-| Записи с найденными отрывками | 8 |
-| Тематические пары, ещё не имеющие отрывка | 7251 |
+| Записи с найденными отрывками | 9 |
+| Тематические пары, ещё не имеющие отрывка | 7249 |
 | Отрывки: проверка человеком | 0 |
-| Отрывки: проверка с участием ИИ | 78 |
+| Отрывки: проверка с участием ИИ | 82 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
 | Предварительные группы изданий/публикаций | 611 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
@@ -56,7 +56,7 @@
 | Планетарные модели | 33 | 438 | 121 | 116 | 5 | 0 |
 | Проекции и голография | 32 | 330 | 60 | 53 | 11 | 0 |
 | Психологические модели | 11 | 143 | 29 | 28 | 0 | 0 |
-| Сакральная геометрия | 50 | 749 | 125 | 116 | 15 | 0 |
+| Сакральная геометрия | 50 | 749 | 125 | 116 | 17 | 0 |
 | Спирали и вихри | 39 | 346 | 54 | 51 | 10 | 0 |
 | Тела Hova | 13 | 115 | 19 | 16 | 0 | 0 |
 | Энергетическая анатомия | 72 | 706 | 49 | 42 | 14 | 0 |
@@ -169,6 +169,10 @@
 | <a id="passage-page-babbitt-1896-569"></a>PAGE-BABBITT-1896-569 | [569](references-by-concept.md#concept-569) | [BABB-PLC] | [печатная с. 179; PDF 203/600; Segment of the sun; figure 153 and long caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-jonsson-2006-1633"></a>PAGE-JONSSON-2006-1633 | [577](references-by-concept.md#concept-577) | [REV-JONSSON-AUXIN] | [печатная с. 1633; PDF 1/6; Opening paragraph of the main text](<https://computableplant.ics.uci.edu/PNAS.103.5.1533(2006)/fullpaper.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-page-kuramoto-2005-139"></a>PAGE-KURAMOTO-2005-139 | [74](references-by-concept.md#concept-74) | [MATH-KURAMOTO] | [печатная с. 139; PDF 3/49; II. The Kuramoto Model, equation (1)](<https://diposit.ub.edu/server/api/core/bitstreams/62e31955-cfc1-4a30-b136-75e1f9791864/content>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-prusinkiewicz-2026-303-parastichies"></a>PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES | [577](references-by-concept.md#concept-577) | [REV-DOI-41e077c810eda8bc] | [печатная с. 303; PDF 1/12; 1. Introduction](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-prusinkiewicz-2026-311-model-assumptions"></a>PAGE-PRUSINKIEWICZ-2026-311-MODEL-ASSUMPTIONS | [576](references-by-concept.md#concept-576) | [REV-DOI-41e077c810eda8bc] | [печатная с. 311; PDF 9/12; 5. Emergence of the golden angle](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-prusinkiewicz-2026-312-conditional-golden-angle"></a>PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE | [576](references-by-concept.md#concept-576) | [REV-DOI-41e077c810eda8bc] | [печатная с. 312; PDF 10/12; 5. Emergence of the golden angle](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-prusinkiewicz-2026-313-one-to-two-dimensions"></a>PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS | [577](references-by-concept.md#concept-577) | [REV-DOI-41e077c810eda8bc] | [печатная с. 313; PDF 11/12; 6. Discussion](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-smith-2006-1304"></a>PAGE-SMITH-2006-1304 | [577](references-by-concept.md#concept-577) | [REV-SMITH-PHYLLOTAXIS] | [печатная с. 1304; PDF 4/6; Model of Phyllotactic Patterning](<https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-page-versluis-2007-3"></a>PAGE-VERSLUIS-2007-3 | [494](references-by-concept.md#concept-494) | [REV-DOI-3f9cf11b5c08ab52] | [печатная с. 3; PDF 11/19; Chapter One: Introduction — Magic and Mysticism](<https://api.pageplace.de/preview/DT0400.9798765175101_A63334660/preview-9798765175101_A63334660.pdf>) | `ai\_assisted\_source\_review` | `historical\_context` |
 | <a id="passage-section-nhgri-dna-double-helix"></a>SECTION-NHGRI-DNA-DOUBLE-HELIX | [88](references-by-concept.md#concept-88) | [BIO-NHGRI] | [HTML: What is the DNA double helix?; First paragraph under the heading](<https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
@@ -472,6 +476,22 @@
 
 Граница интерпретации: Математический ориентир для сравнения с термином Dimensional Harmonics. Уравнение не устанавливает физическую реальность дополнительных измерений, частотных уровней KEUM или причинную связь с символической схемой. Проверяющий: ChatGPT visual PDF source-passage review; 2026-12-03T16:53:49.055078+00:00.
 
+**PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES:** Во введении описаны два набора спиралей — парастих, закрученных в противоположных направлениях, в типичной структуре цветочных головок семейства астровых. Для рассматриваемого типа рисунка автор указывает последовательные числа Фибоначчи.
+
+Граница интерпретации: Описание ограничено типичным рисунком астровых, рассматриваемым в статье. Сноска на этой странице прямо исключает менее частые альтернативные расположения; это не универсальный закон для всех растений и не проверка утверждений КЕУМ. Проверяющий: ChatGPT source-passage review; 2026-12-04T11:25:44.787288+00:00.
+
+**PAGE-PRUSINKIEWICZ-2026-311-MODEL-ASSUMPTIONS:** Для перехода от порядка зачатков к геометрическому углу автор принимает, что все длинные промежутки L имеют одну длину, а все короткие S — другую. Последующий вывод угла относится к этой идеализации развивающегося края цветочной головки.
+
+Граница интерпретации: Зафиксированы допущения конкретной модели. Этот фрагмент не доказывает одинаковую длину промежутков у всех живых растений и не устанавливает универсальность золотого угла. Проверяющий: ChatGPT source-passage review; 2026-12-04T11:25:44.787288+00:00.
+
+**PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE:** В модели отношение длин промежутков, равное золотому сечению, даёт точное деление периметра в доле φ⁻². Для круговой головки эта доля соответствует углу 360°φ⁻², приблизительно 137,5°; при росте модельные границы угла сходятся к этому значению.
+
+Граница интерпретации: Утверждение относится к модели раздела 5, её индексированию зачатков и предположениям о промежутках. Точный угол на данной стадии требует указанного отношения длин и круговой геометрии. Независимая проверка доказательства или эмпирическое подтверждение всех видов не заявляются. Проверяющий: ChatGPT source-passage review; 2026-12-04T11:25:44.787288+00:00.
+
+**PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS:** Автор описывает одномерный рисунок длинных и коротких промежутков на краю головки как шаблон для последующего двумерного рисунка пересекающихся парастих. Он ссылается на моделирование перехода в работе Zhang и соавторов и оставляет его математический анализ дальнейшей задачей.
+
+Граница интерпретации: Это постановка связи модели края головки с двумерным рисунком и указание предела текущего анализа. Симуляции и первичные данные цитируемой работы Zhang здесь независимо не проверены; фрагмент не служит доказательством общих утверждений КЕУМ. Проверяющий: ChatGPT source-passage review; 2026-12-04T11:25:44.787288+00:00.
+
 **PAGE-SMITH-2006-1304:** В описанных авторами симуляциях один транспортный механизм не обеспечивал устойчивый спиральный филлотаксис; модель дополнили другими факторами.
 
 Граница интерпретации: Ограничение конкретной модели Arabidopsis в статье Smith et al.; не универсальное опровержение транспортных моделей и не подтверждение эзотерических аналогий. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
@@ -526,8 +546,8 @@
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
-| `data/page_attributions.json` | `98cc9c7a7868017d906de6040d01ee1d7179b2b526119a416c93c987578782c7` |
-| `data/references.json` | `a0f36a0b58b2a20c1233328bd9eabf28ed661ddd8e83a23c70dc9a0fa96eb768` |
+| `data/page_attributions.json` | `673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81` |
+| `data/references.json` | `812c4bdf5be15a30e9c0c06bdd3b8114bda8847d1f8eb46607a4b9bf7b32dc39` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

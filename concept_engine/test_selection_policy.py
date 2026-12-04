@@ -46,7 +46,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "named_registry_scope_and_units.v2")
+                                 "named_registry_scope_units_and_attribution.v3")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -206,6 +206,55 @@ class NamedScopeTests(unittest.TestCase):
         target = node("target", "Aster Ring", " ".join(f"word{i}" for i in range(300)))
         graph = {"nodes": [node("other", "Aster", "Ring"), target], "edges": []}
         self.assertEqual(retrieve(graph, "Aster Ring", 1)["results"][0]["concept"]["id"], "target")
+
+
+class AttributionScopeTests(unittest.TestCase):
+    def test_explicit_bilingual_registry_limitations_preserve_raw_abstention(self):
+        target = node("synthetic:pendant", "Amber Pendant", "An image of unknown attribution. Scientific support is not established.")
+        for query in ("What provenance limitation does the registry state for Amber Pendant?",
+                      "Amber Pendant: какие ограничения атрибуции указаны в каталоге?"):
+            with self.subTest(query=query):
+                result = grounded_answer(context(query, target), choose())
+                self.assertEqual(result["selected_concept_ids"], [])
+                self.assertEqual(result["effective_concept_ids"], [target["id"]])
+                self.assertEqual(result["selection_policy"]["reason"], "explicit_registry_attribution_limitation")
+                self.assertEqual(result["evidence"][0]["excerpt"], target["description"])
+
+    def test_missing_negated_or_other_source_limitation_cannot_supply_an_answer(self):
+        for description in ("A decorative geometric pendant.", "The attribution is not unknown.",
+                            "Example: another artifact has unknown attribution.",
+                            "The catalogue does not state unknown attribution.",
+                            "Атрибуция не неизвестна.", "Научная достоверность не установлена."):
+            with self.subTest(description=description):
+                target = node("synthetic:pendant", "Amber Pendant", description)
+                result = grounded_answer(context("What attribution limitation does the catalogue record for Amber Pendant?", target), choose(target["id"]))
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertEqual(result["selection_policy"]["reason"], "missing_explicit_attribution_limitation")
+
+    def test_source_identity_and_scientific_claim_questions_remain_distinct(self):
+        target = node("synthetic:pendant", "Amber Pendant", "Unknown attribution; author and page are unrecorded.")
+        for query in ("Identify the original author of Amber Pendant.",
+                      "Does Amber Pendant prove that its attribution is unknown?",
+                      "What scientific limitation does the registry state for Amber Pendant?",
+                      "Do not quote the attribution limitation of Amber Pendant from the registry.",
+                      "What attribution limitation does Amber Pendant claim about another source?"):
+            with self.subTest(query=query):
+                result = grounded_answer(context(query, target), choose())
+                self.assertEqual(result["selection_policy"]["contract"]["intent"], "other")
+                self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_attribution_lookup_preserves_ambiguity_and_complete_scope(self):
+        a = node("synthetic:a", "Amber Pendant", "Изображение неизвестной атрибуции.")
+        duplicate = node("synthetic:duplicate", "Amber-Pendant", "Unknown attribution.")
+        query = "What provenance limitation does the registry state for Amber Pendant?"
+        result = grounded_answer(context(query, a, duplicate), choose(a["id"]))
+        self.assertEqual(result["selection_policy"]["reason"], "ambiguous_exact_name")
+        other = node("synthetic:b", "Silver Token", "Source identity is unknown.")
+        query = "What attribution limitations does the registry state for Amber Pendant and Silver Token?"
+        pool = retrieve({"nodes": [a, other], "edges": []}, query, k=1)
+        result = grounded_answer(pool, choose(a["id"]))
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertEqual(result["selection_policy"]["reason"], "incomplete_named_context")
 
 
 class DimensionalScopeTests(unittest.TestCase):

@@ -1,0 +1,232 @@
+{
+  "schema": "keum.alignment-ocr-smoke.v1",
+  "status": "passed",
+  "checks": {
+    "similarity_and_affine_fit_stay_draft": "passed",
+    "inverse_click_mapping_and_backend_residuals": "passed",
+    "exact_tsv_ocr_overlay_without_approval": "passed",
+    "tampered_ocr_fails_closed": "passed",
+    "calibration_validation_overlap_blocked": "passed",
+    "pending_calibration_export_import_and_refit": "passed",
+    "degenerate_affine_ui_blocked": "passed"
+  },
+  "page_errors": [],
+  "request_failures": [],
+  "dialogs": [
+    "OCR JSON не воспроизводится из точных строк TSV.",
+    "Точки калибровки и проверки пересекаются.",
+    "Разметка импортирована как черновик. Матрица пересчитана, если указана. Повторно проверьте область, независимость точек и решения.",
+    "Affine: калибровка коллинеарна или плохо обусловлена."
+  ],
+  "fixtures": "Synthetic pixels and point correspondences only; not expert review or publication evidence.",
+  "human_reviews_created": 0,
+  "manual_verified_records_created": 0,
+  "ocr_word_count": 3,
+  "tesseract_version": "tesseract 5.5.0",
+  "source_sha256": "deb1f7f847ee4f66ebedbc3c7c7a6e5ed1470164abb26d775562abfd476927e9",
+  "model_sha256": "4a9d33fa3e7dd71901041de24e7707fcab599bbc63932f9e4661cf468d43a76b",
+  "browser_version": "158.0.8127.0",
+  "draft_validation": {
+    "schema": "keum.review-result.v2",
+    "image_id": 1,
+    "concept_id": 1,
+    "status": "draft",
+    "source_sha256": "deb1f7f847ee4f66ebedbc3c7c7a6e5ed1470164abb26d775562abfd476927e9",
+    "model_sha256": "4a9d33fa3e7dd71901041de24e7707fcab599bbc63932f9e4661cf468d43a76b",
+    "source_bytes_verified": true,
+    "model_bytes_verified": true,
+    "catalog_link_status": "unresolved",
+    "point_count": 3,
+    "rmse_px": 0.0,
+    "max_error_px": 0.0,
+    "chamfer_px2": 0.0,
+    "alignment_replay": {
+      "schema": "keum.geometry-alignment-result.v1",
+      "kind": "affine",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          19.999999999999986
+        ],
+        [
+          0.0,
+          1.0,
+          14.999999999999986
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "diagnostics": {
+        "calibration_count": 3,
+        "model_covariance_eigen_ratio": 0.3333333333333333,
+        "linear_determinant": 1.0,
+        "calibration_rmse_px": 1.6409281590473078e-14,
+        "calibration_max_error_px": 2.0097183471152322e-14
+      },
+      "calibration_sha256": "fe98c4c0bd30ff64302c3445dfca174c82b8ac1d07013a57dbfaf8b0017d9144",
+      "calibration_residuals": {
+        "count": 3,
+        "rows": [
+          {
+            "pair": 1,
+            "reference": [
+              70,
+              65
+            ],
+            "model": [
+              50,
+              50
+            ],
+            "transformed_model": [
+              69.99999999999999,
+              64.99999999999999
+            ],
+            "residual_xy": [
+              -1.4210854715202004e-14,
+              -1.4210854715202004e-14
+            ],
+            "error_px": 2.0097183471152322e-14
+          },
+          {
+            "pair": 2,
+            "reference": [
+              270,
+              65
+            ],
+            "model": [
+              250,
+              50
+            ],
+            "transformed_model": [
+              270.0,
+              64.99999999999999
+            ],
+            "residual_xy": [
+              0.0,
+              -1.4210854715202004e-14
+            ],
+            "error_px": 1.4210854715202004e-14
+          },
+          {
+            "pair": 3,
+            "reference": [
+              70,
+              265
+            ],
+            "model": [
+              50,
+              250
+            ],
+            "transformed_model": [
+              69.99999999999999,
+              265.0
+            ],
+            "residual_xy": [
+              -1.4210854715202004e-14,
+              0.0
+            ],
+            "error_px": 1.4210854715202004e-14
+          }
+        ],
+        "rmse_px": 1.6409281590473078e-14,
+        "max_error_px": 2.0097183471152322e-14
+      },
+      "validation_residuals": {
+        "count": 3,
+        "rows": [
+          {
+            "pair": 1,
+            "reference": [
+              120,
+              115
+            ],
+            "model": [
+              100,
+              100
+            ],
+            "transformed_model": [
+              119.99999999999999,
+              114.99999999999999
+            ],
+            "residual_xy": [
+              -1.4210854715202004e-14,
+              -1.4210854715202004e-14
+            ],
+            "error_px": 2.0097183471152322e-14
+          },
+          {
+            "pair": 2,
+            "reference": [
+              220,
+              115
+            ],
+            "model": [
+              200,
+              100
+            ],
+            "transformed_model": [
+              220.0,
+              114.99999999999999
+            ],
+            "residual_xy": [
+              0.0,
+              -1.4210854715202004e-14
+            ],
+            "error_px": 1.4210854715202004e-14
+          },
+          {
+            "pair": 3,
+            "reference": [
+              170,
+              215
+            ],
+            "model": [
+              150,
+              200
+            ],
+            "transformed_model": [
+              170.0,
+              215.0
+            ],
+            "residual_xy": [
+              0.0,
+              0.0
+            ],
+            "error_px": 0.0
+          }
+        ],
+        "rmse_px": 1.4210854715202004e-14,
+        "max_error_px": 2.0097183471152322e-14
+      },
+      "matrix_replayed": true,
+      "fit_uses_validation_points": false,
+      "coordinate_sets_disjoint": true,
+      "disjoint_tolerance_px": 1e-06,
+      "independent_expert_review_established": false,
+      "scientific_claim_verified": false
+    },
+    "calibration_draft_present": false,
+    "verification_scope": {
+      "kind": "full_image"
+    },
+    "geometry_verified": false,
+    "manual_declaration_accepted": false,
+    "independent_expert_review_established": false,
+    "scientific_claim_verified": false,
+    "legacy_record": false,
+    "warning": "Scoped manual declaration and byte integrity only. Metrics do not establish full-image fidelity, review independence or scientific truth."
+  },
+  "canonical_records_changed": [],
+  "canonical_sha256": {
+    "data/catalog.json": "57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc",
+    "data/references.json": "812c4bdf5be15a30e9c0c06bdd3b8114bda8847d1f8eb46607a4b9bf7b32dc39",
+    "data/page_attributions.json": "673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81",
+    "data/knowledge_claims.json": "b1d8a8c44bae57d4f22eb0db84a99316f3b6feb7db927c8c5449381d957e9f45",
+    "reconstruction/results/concept_image_links_581.json": "0772dfb363b8405056e4cec97bdf5c835cbdd72486ea745a573790eebbedee51",
+    "reconstruction/results/corpus_59.json": "434d1742d949e853c17739477620f61d6d5d265d35d1719b7a099315313898b3"
+  }
+}

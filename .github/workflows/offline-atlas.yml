@@ -1,0 +1,94 @@
+name: KEUM offline atlas
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'src.js'
+      - 'atlas_boot.js'
+      - 'concave_earth.js'
+      - 'knowledge-xr*'
+      - 'review-backlog*'
+      - 'serve.py'
+      - 'vendor/**'
+      - 'web_support/**'
+      - 'demos/**'
+      - 'vector_engine/**'
+      - 'data/**'
+      - 'concept_engine/knowledge_graph.py'
+      - 'concept_engine/review_backlog.py'
+      - 'concept_engine/empirical_protocol.py'
+      - 'concept_engine/editorial*'
+      - 'concept_engine/smoke_editorial_workbench.py'
+      - 'concept_engine/research*'
+      - '.github/workflows/offline-atlas.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'src.js'
+      - 'atlas_boot.js'
+      - 'concave_earth.js'
+      - 'knowledge-xr*'
+      - 'review-backlog*'
+      - 'serve.py'
+      - 'vendor/**'
+      - 'web_support/**'
+      - 'demos/**'
+      - 'vector_engine/**'
+      - 'data/**'
+      - 'concept_engine/knowledge_graph.py'
+      - 'concept_engine/review_backlog.py'
+      - 'concept_engine/empirical_protocol.py'
+      - 'concept_engine/editorial*'
+      - 'concept_engine/smoke_editorial_workbench.py'
+      - 'concept_engine/research*'
+      - '.github/workflows/offline-atlas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify local dependencies and exact mathematical examples
+        run: |
+          python -m web_support.offline verify
+          python -m web_support.build_demo_data --check
+          python -m unittest discover -s web_support -p 'test_*.py' -v
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Test the actual offline archive with remote requests blocked
+        run: python -m web_support.smoke_offline
+      - name: Exercise local editorial packet and unapproved draft workflow
+        run: python -m concept_engine.smoke_editorial_workbench
+      - name: Build downloadable offline atlas
+        run: python -m web_support.offline bundle --output build/offline/keum-offline.zip
+      - name: Preserve archive and browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: keum-offline-atlas
+          path: |
+            build/offline/
+            build/offline-smoke/
+            build/editorial-ui-smoke/
+          retention-days: 30
+  windows-editorial:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Test native Windows ledger locking, concurrent append and HTTP gates
+        run: python -m unittest concept_engine.test_editorial_review concept_engine.test_editorial_workbench -v
+      - name: Replay exact historical and current canonical bytes on Windows
+        run: python -m concept_engine.replay_deferred_followup

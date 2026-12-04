@@ -26,10 +26,12 @@ import unicodedata
 from urllib.parse import urlsplit, urlunsplit
 
 if __package__:
+    from .bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
     from .primary_author_evidence import canonical_digest, verify_primary_author
     from .review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from .verify_bibliography_batch import message_digest, metadata_check
 else:
+    from bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
     from primary_author_evidence import canonical_digest, verify_primary_author
     from review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from verify_bibliography_batch import message_digest, metadata_check
@@ -143,6 +145,8 @@ class _MetadataHTML(HTMLParser):
 
 
 def reviewed_extraction(entry):
+    if entry.get("source_representation") == "raw_pubmed_xml":
+        return reviewed_index_extraction(entry)
     return {key: entry.get(key) for key in ("evidence_id", "doi", "title", "source_url",
             "source_representation", "raw_source_sha256", "identity_locators", "assertions")}
 
@@ -246,6 +250,8 @@ def verify_review_evidence(entry, root=ROOT, mode="raw_source"):
     """
     if mode not in {"raw_source", "pinned_metadata_extraction"}:
         raise ValueError("unsupported_primary_evidence_mode")
+    if isinstance(entry, dict) and entry.get("source_representation") == "raw_pubmed_xml":
+        return verify_pubmed_xml(entry, root, mode)
     if not isinstance(entry, dict) or not doi(entry.get("doi")) or not known(entry.get("title")):
         raise ValueError("primary_evidence_identity_missing")
     if not safe_url(entry.get("source_url")) or not entry["source_url"].startswith("https://"):

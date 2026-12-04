@@ -41,6 +41,8 @@ jobs:
           python3 concept_engine/bibliography_dedup.py --fail-on-conflict
           python3 concept_engine/page_review.py
           python3 concept_engine/resolve_bibliographic_pointers.py --plan data/bibliography_pointer_canonical_updates_2026-12-03.json --evidence data/bibliography_pointer_evidence_2026-12-03.json --verify-applied --report build/bibliography/pointer-apply-audit.json
+      - name: Replay bound metadata import and passage ledger
+        run: python3 -m concept_engine.replay_primary_review > build/bibliography/primary-review-replay.json
       - name: Validate research evidence bindings and bounded calculations
         run: |
           mkdir -p build/research
@@ -86,6 +88,7 @@ jobs:
           --discovery data/bibliography_discovery_v2_15759427326_2026-12-03.json.gz
           --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
           --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
+          --review-evidence data/bibliography_primary_review_2026-12-04/metadata-index-evidence.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
@@ -123,6 +126,8 @@ jobs:
             build/bibliography/reconciliation.json
             build/bibliography/metadata-conflicts-offline.json
             build/bibliography/pointer-apply-audit.json
+            build/bibliography/primary-review-replay.json
+            build/bibliography/page-review-audit.json
             build/research/
             build/editorial-review/
             build/empirical/

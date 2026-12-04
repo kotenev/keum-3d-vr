@@ -7,15 +7,15 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 611 |
-| Тематические связи «концепция — запись» | 7327 |
-| Записи с editor-reviewed-metadata | 592 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
-| Различные проверенные PDF-страницы | 34 |
+| Библиографические записи | 612 |
+| Тематические связи «концепция — запись» | 7328 |
+| Записи с editor-reviewed-metadata | 593 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 78 |
+| Различные проверенные PDF-страницы | 37 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 75 |
+| Пары «концепция — запись» с локализованным отрывком | 77 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 608 |
+| Предварительные группы произведений | 609 |
 
 Каждый ID источника в таблице ведёт на точный URL из `references.json`. Полные реквизиты и ограничения приведены в [реестре источников](bibliography-expanded.md). Тематическая связь сохранена точно из `catalog.json` и не означает подтверждения утверждения.
 
@@ -540,8 +540,8 @@
 | <a id="concept-573"></a>573 | Fibonacci square tiling | [MATH-KOSHY-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-574"></a>574 | Quarter-circle Fibonacci spiral | [MATH-VAJDA-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DOI-03e8340ca8ae558c] | нет | нет |
 | <a id="concept-575"></a>575 | Golden logarithmic spiral | [MATH-VAJDA-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-DOI-03e8340ca8ae558c], [REV-DOI-c1cc2b5a2821cbd3], [REV-DOI-5b9fc97cfa97d2ae], [REV-DOI-1767a8ab56b723fa], [REV-DOI-12e1394bbd1971a3], [REV-DOI-ce26fd2695a8eec9], [REV-DOI-ac5191ebb2f10c87], [REV-DOI-b6dd72c7b938fd88], [REV-DOI-0057e139e575f4fd], [REV-DOI-e896cba274caca01], [REV-DOI-b3cfe8f07a187675], [REV-DOI-3bd9af4369130f79] | нет | нет |
-| <a id="concept-576"></a>576 | Golden angle | [BIO-PRUSINKIEWICZ], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MITCHISON-FIBONACCI], [REV-DOI-41e077c810eda8bc] | нет | нет |
-| <a id="concept-577"></a>577 | Phyllotaxis spiral parastichies | [BIO-DOUADY], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MIRABET-PHYLLOTAXIS], [REV-MITCHISON-FIBONACCI], [REV-SMITH-PHYLLOTAXIS], [REV-REINHARDT-AUXIN], [REV-JONSSON-AUXIN], [REV-NISOLI-MAGNETIC-CACTUS], [REV-LEVITOV-ENERGETIC-PHYLLOTAXIS], [REV-BESNARD-CYTOKININ], [REV-LANDREIN-MERISTEM], [REV-ADLER-BARABE-JEAN-HISTORY], [REV-SHIPMAN-NEWELL-PLANFORMS], [REV-RICHARDS-PHYLLOTAXIS-INDEX], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-THORNLEY-MECHANISTIC-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2007], [REV-ADLER-CONTACT-PRESSURE-1974], [REV-TRAAS-PHYLLOTAXIS-2013], [REV-OKABE-PHYSICAL-PHYLLOTAXIS], [REV-REINHARDT-PHYLLOTAXIS-2005], [REV-YOUNG-DIFFUSION-PHYLLOTAXIS], [REV-KUHLEMEIER-REINHARDT-AUXIN], [REV-BAYER-TRANSPORT-PHYLLOTAXIS], [REV-CUMMINGS-STRICKLAND-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2017], [REV-ADLER-CONTACT-PRESSURE-1977], [REV-PRASAD-PLETHORA-PHYLLOTAXIS], [REV-MALYGIN-MORPHODYNAMICS], [REV-BARTLETT-THOMPSON-MERISTEM], [REV-CHAPMAN-PERRY-DIFFUSION], [REV-JEAN-PHYLLOTAXIS-STATUS], [REV-RIVIER-CYLINDRICAL-PATTERNS], [REV-JIN-PHYLLOTAXIS-NANOSIEVES], [HIST-THOMPSON], [REV-DOI-c011f8d1136d01ca], [REV-DOI-dabc312023d6ab71], [REV-DOI-dd6bcc14af31b524], [REV-DOI-4cae6a7bcfdce843], [REV-DOI-a7b35cf5665ca5d2], [REV-DOI-41e077c810eda8bc], [BIO-PRUSINKIEWICZ] | [PAGE-JONSSON-2006-1633](bibliography-coverage-audit.md#passage-page-jonsson-2006-1633), [PAGE-SMITH-2006-1304](bibliography-coverage-audit.md#passage-page-smith-2006-1304) | нет |
+| <a id="concept-576"></a>576 | Golden angle | [BIO-PRUSINKIEWICZ], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MITCHISON-FIBONACCI], [REV-DOI-41e077c810eda8bc] | [PAGE-ABOP-2004-100-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-abop-2004-100-golden-angle), [PAGE-ABOP-2004-101-ANGLE-LIMITATION](bibliography-coverage-audit.md#passage-page-abop-2004-101-angle-limitation) | нет |
+| <a id="concept-577"></a>577 | Phyllotaxis spiral parastichies | [BIO-DOUADY], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MIRABET-PHYLLOTAXIS], [REV-MITCHISON-FIBONACCI], [REV-SMITH-PHYLLOTAXIS], [REV-REINHARDT-AUXIN], [REV-JONSSON-AUXIN], [REV-NISOLI-MAGNETIC-CACTUS], [REV-LEVITOV-ENERGETIC-PHYLLOTAXIS], [REV-BESNARD-CYTOKININ], [REV-LANDREIN-MERISTEM], [REV-ADLER-BARABE-JEAN-HISTORY], [REV-SHIPMAN-NEWELL-PLANFORMS], [REV-RICHARDS-PHYLLOTAXIS-INDEX], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-THORNLEY-MECHANISTIC-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2007], [REV-ADLER-CONTACT-PRESSURE-1974], [REV-TRAAS-PHYLLOTAXIS-2013], [REV-OKABE-PHYSICAL-PHYLLOTAXIS], [REV-REINHARDT-PHYLLOTAXIS-2005], [REV-YOUNG-DIFFUSION-PHYLLOTAXIS], [REV-KUHLEMEIER-REINHARDT-AUXIN], [REV-BAYER-TRANSPORT-PHYLLOTAXIS], [REV-CUMMINGS-STRICKLAND-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2017], [REV-ADLER-CONTACT-PRESSURE-1977], [REV-PRASAD-PLETHORA-PHYLLOTAXIS], [REV-MALYGIN-MORPHODYNAMICS], [REV-BARTLETT-THOMPSON-MERISTEM], [REV-CHAPMAN-PERRY-DIFFUSION], [REV-JEAN-PHYLLOTAXIS-STATUS], [REV-RIVIER-CYLINDRICAL-PATTERNS], [REV-JIN-PHYLLOTAXIS-NANOSIEVES], [HIST-THOMPSON], [REV-DOI-c011f8d1136d01ca], [REV-DOI-dabc312023d6ab71], [REV-DOI-dd6bcc14af31b524], [REV-DOI-4cae6a7bcfdce843], [REV-DOI-a7b35cf5665ca5d2], [REV-DOI-41e077c810eda8bc], [BIO-PRUSINKIEWICZ], [REV-DOI-74a379d06e978584] | [PAGE-ABOP-2004-110-PARASTICHY-ORDER](bibliography-coverage-audit.md#passage-page-abop-2004-110-parastichy-order), [PAGE-JONSSON-2006-1633](bibliography-coverage-audit.md#passage-page-jonsson-2006-1633), [PAGE-SMITH-2006-1304](bibliography-coverage-audit.md#passage-page-smith-2006-1304) | нет |
 
 ## Спирали и вихри
 
@@ -689,9 +689,9 @@
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `6e2a49eb79e48458b1d86cf69f96435a6b5f40b13ca96056d3ee460efee7ad30` |
-| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
-| `data/references.json` | `bef08b32730568156e470918a830f9f7ac6401bcdc94836c05e53370e909dd88` |
+| `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
+| `data/page_attributions.json` | `98cc9c7a7868017d906de6040d01ee1d7179b2b526119a416c93c987578782c7` |
+| `data/references.json` | `a0f36a0b58b2a20c1233328bd9eabf28ed661ddd8e83a23c70dc9a0fa96eb768` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -1016,6 +1016,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-718a476a3669a08b]: <https://doi.org/10.1021/acs.jctc.2c00958>
 [REV-DOI-730f505de4558578]: <https://doi.org/10.1007/s10484-023-09582-6>
 [REV-DOI-73e32ecf08a7fd5c]: <https://doi.org/10.1007/978-3-7091-6858-5_1>
+[REV-DOI-74a379d06e978584]: <https://doi.org/10.1016/bs.ctdb.2018.10.003>
 [REV-DOI-74d07d7ef5d4e728]: <https://doi.org/10.1175/1520-0469(1992)049%3C2139:otcdmf%3E2.0.co;2>
 [REV-DOI-75ac7bb40fc38d7d]: <https://doi.org/10.1007/s10699-016-9486-7>
 [REV-DOI-75f83135f656d2af]: <https://doi.org/10.1090/memo/0878>

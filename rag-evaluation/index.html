@@ -1,0 +1,4022 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Формальная математическая и программная архитектура символической Kathara–Eckasha модели">
+      
+      
+      
+        <link rel="canonical" href="https://kotenev.github.io/keum-3d-vr/rag-evaluation/">
+      
+      
+        <link rel="prev" href="../editorial-review/">
+      
+      
+        <link rel="next" href="../rag-regression-update-2026-12-04/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Оценка качества RAG - KEUM — Mathematical & Architecture Reference</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#grounded-rag" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="KEUM — Mathematical &amp; Architecture Reference" class="md-header__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KEUM — Mathematical & Architecture Reference
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Оценка качества RAG
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Обзор
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../methodology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Методология
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mindmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Карта теорий
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../knowledge-platform/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Платформа знаний
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../architecture/system/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Архитектура
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mathematics/foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Математика
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../models/cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Семейства моделей
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../implementation/rendering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Реализация
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../encyclopedia/cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Энциклопедия KEUM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../bibliography-expanded/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Литература и источники
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../research-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Исследование оснований
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../glossary/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Глоссарий
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="KEUM — Mathematical &amp; Architecture Reference" class="md-nav__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KEUM — Mathematical & Architecture Reference
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Методология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mindmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Карта теорий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Платформа знаний
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архитектура
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Системный контекст
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Компоненты и данные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Контракты и форматы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Математика
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Математика
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аксиомы и пространства
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графы и потоки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Динамика и резонанс
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Геометрия и проекции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Топология и численные методы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/mathml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TeX и MathML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Семейства моделей
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Семейства моделей
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология и плотности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/concave-earth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth и Звёздный глобус
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/concave-astronomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth Astronomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/kathara-lotus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kathara, Lotus, Reuche
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merkaba, PCM и PKA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/hova-dna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hova, DNA, Fire Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализация
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Реализация
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SVG и glTF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/concept-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исполняемый движок 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/source-aware-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Индивидуальные модели и проверка точности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/image-reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реконструкция 49 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual-review-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка изображений и моделей v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-recovery-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Восстановление источников 49 и 33
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализованные дополнения 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дополнительные 10 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тестирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прослеживаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энциклопедия KEUM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Энциклопедия KEUM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сакральная геометрия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Меркаба и поля
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дыхание и циклы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/anatomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энергетическая анатомия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/planetary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Планетарные модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/hova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тела Hova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/dna-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ДНК и коды
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Кристаллическое тело
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/flames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пламена и Eukatharista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/vortices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Спирали и вихри
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/projection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проекции и голография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/radiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Матрицы излучения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/christos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Коды и Christos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 новых изображений и 81 концепция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/babbitt-critical-edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бэббитт: 31 страница и 2 алхимические композиции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/fibonacci-sacred-geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи: математика и символика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Литература и источники
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Литература и источники
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-expanded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Расширенная библиография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-coverage-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аудит покрытия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-verification-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Протокол верификации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automated-bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Автоматическая сверка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Постраничная атрибуция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тождество произведений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-conflicts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоречия в метаданных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-audit-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторный аудит метаданных 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claim-oppositions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоположные утверждения и источники
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-pointer-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Уточнение изданий и указателей
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editorial-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пакет содержательной рецензии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оценка качества RAG
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оценка качества RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяется
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контракт выбора
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точные имена, достаточность набора и физические единицы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Точные имена, достаточность набора и физические единицы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как измеряются исправления
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#challenge-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исторический challenge после фиксации v1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Набор вопросов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Воспроизводимые запуски
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как читать метрики
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality gates и коды завершения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Воспроизведение реального запуска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Замороженный диагностический набор и полный путь поиска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Первый реальный запуск и исправление конфигурации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сохранённый результат исправленной конфигурации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b363117-live-holdout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контрольная точка b363117: первый live holdout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8f17858" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Повтор без настройки на 8f17858
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-regression-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v2 и история исправления
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-research-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследовательское дополнение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references-by-concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Указатель по 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Библиография первой редакции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследование оснований
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Исследование оснований
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты и границы доказательств
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи и золотое сечение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-dynamics-and-phyllotaxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Синхронизация и филлотаксис
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-smith-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложение Smith 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-jonsson-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложения Jönsson 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../empirical-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Регистрация и анализ эксперимента
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-genetic-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Генетический код
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-graph-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графовая динамика и наблюдаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доступ к доказательствам через CLI и API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Глоссарий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что именно проверяется
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контракт выбора
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Точные имена, достаточность набора и физические единицы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Точные имена, достаточность набора и физические единицы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как измеряются исправления
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#challenge-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исторический challenge после фиксации v1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Набор вопросов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Воспроизводимые запуски
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как читать метрики
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-gates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality gates и коды завершения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Воспроизведение реального запуска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Замороженный диагностический набор и полный путь поиска
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Первый реальный запуск и исправление конфигурации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сохранённый результат исправленной конфигурации
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b363117-live-holdout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контрольная точка b363117: первый live holdout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8f17858" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Повтор без настройки на 8f17858
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="grounded-rag">Проверка выбора понятий в Grounded RAG<a class="headerlink" href="#grounded-rag" title="Permanent link">&para;</a></h1>
+<p>Текущая версия — <code>named_registry_scope_and_units.v2</code>. <a href="../rag-regression-update-2026-12-04/">Исправление русских
+запросов цитирования и исходный неуспешный challenge</a>
+описаны отдельно. Рассказ о фиксации v1 ниже сохраняет исторические условия
+первого запуска; после анализа его результатов challenge используется как
+известный регрессионный набор.</p>
+<h2 id="_1">Что именно проверяется<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><code>concept_engine/evaluate_selection.py</code> разделяет три вопроса:</p>
+<ol>
+<li>Попал ли нужный concept ID в результаты поиска и в первые пять описаний, видимых модели?</li>
+<li>Выбрала ли модель релевантные ID и отказалась ли от ответа, когда описания не содержат нужных сведений?</li>
+<li>Содержит ли итоговый ответ только процитированные описания из переданного контекста?</li>
+</ol>
+<p>Идентификатор понятия связывает ответ с записью KEUM. Он не является ссылкой на страницу первоисточника, а корректная цитата из реестра не подтверждает научную истинность описания. Постраничная атрибуция проверяется отдельным механизмом.</p>
+<h2 id="_2">Контракт выбора<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Модель возвращает только JSON:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"concept_ids"</span><span class="p">:[</span><span class="s2">"concept:574"</span><span class="p">,</span><span class="s2">"concept:575"</span><span class="p">]}</span>
+</code></pre></div>
+<p>Допускается выбор любого подмножества показанных понятий. Первый результат поиска не обязателен. Если сведения недостаточны, корректный ответ модели:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"concept_ids"</span><span class="p">:[]}</span>
+</code></pre></div>
+<p>Пустой массив означает явный отказ от содержательного ответа и <strong>не заменяется</strong> первым результатом. Неизвестные ID, повторяющиеся ID, повторяющиеся JSON-ключи, дополнительные поля и текст вне JSON отклоняются. Итоговый текст собирается из описаний детерминированно; модель не добавляет собственные утверждения.</p>
+<p>По умолчанию запрос использует <code>response_format=json_schema</code>: допустимые значения ID ограничены только пятью показанными записями. Локальная проверка остаётся обязательной, включая проверку уникальности. Для endpoint без поддержки схемы можно явно задать <code>KEUM_LLM_RESPONSE_FORMAT=json_object</code>; автоматического незаметного ослабления контракта нет. Поддержка схем через OpenAI-compatible API описана в <a href="https://docs.ollama.com/capabilities/structured-outputs">документации Ollama</a>.</p>
+<p>Результат <code>grounded_answer()</code> содержит независимые диагностические поля:</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>selection_status=accepted</code></td>
+<td>Валидная структура и ID; смысловая релевантность ещё не гарантирована</td>
+</tr>
+<tr>
+<td><code>selection_status=abstained</code></td>
+<td>Модель явно вернула пустой массив</td>
+</tr>
+<tr>
+<td><code>selection_status=invalid_output</code></td>
+<td>Ответ нарушил контракт</td>
+</tr>
+<tr>
+<td><code>selection_status=unavailable</code></td>
+<td>LLM не настроена или запрос завершился ошибкой</td>
+</tr>
+<tr>
+<td><code>selection_status=not_attempted</code></td>
+<td>Модель не вызывалась</td>
+</tr>
+<tr>
+<td><code>answer_status=registry_fallback</code></td>
+<td>Показано первое описание из реестра после отсутствия/ошибки селектора</td>
+</tr>
+<tr>
+<td><code>selected_concept_ids</code></td>
+<td>Только принятые ID модели; при fallback массив пуст</td>
+</tr>
+<tr>
+<td><code>effective_concept_ids</code></td>
+<td>ID, использованные системой после отдельной проверки области запроса</td>
+</tr>
+<tr>
+<td><code>selection_policy</code></td>
+<td>Версия проверки, исходный и итоговый наборы, точная причина изменения</td>
+</tr>
+<tr>
+<td><code>answer_status=policy_grounded_selection</code></td>
+<td>Исправленный набор точных справочных описаний; это решение системы, а не исправленный задним числом ответ модели</td>
+</tr>
+<tr>
+<td><code>answer_status=policy_abstention</code></td>
+<td>Валидный ответ модели отклонён проверкой достаточности контекста или размерной калибровки</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">Точные имена, достаточность набора и физические единицы<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>Версия <code>named_registry_scope_and_units.v1</code> вводит общий механизм в <code>selection_policy.py</code>. Он не содержит номеров тестовых вопросов, эталонных ID или списков «правильных» понятий. Имена берутся из текущего реестра, а запрос анализируется до обращения к эталону оценки.</p>
+<p>Полное имя сопоставляется как последовательность Unicode-нормализованных слов. Регистр и тип дефиса или апострофа могут различаться; пропускать слова нельзя. Короткое имя внутри длинного не считается ещё одним запросом. Его отдельное упоминание сохраняется. Одинаковые имена разных записей и неоднозначное перекрытие имён не разрешаются произвольным выбором.</p>
+<p>Точные имена получают приоритет в лексическом поиске, локальном semantic retrieval и Qdrant API. Если semantic retrieval не вернул явно названную запись, она добавляется из того же реестра с <code>score=null</code> и <code>exact_name_match=true</code>: выдуманного cosine score нет. Ограничения <code>k</code> и пяти видимых записей сохраняются. Полная область названных сущностей хранится отдельно, поэтому сокращение контекста не превращает неполное сравнение в полный ответ.</p>
+<p>После валидного JSON модели применяется узкая детерминированная проверка:</p>
+<ul>
+<li>Для однозначного простого запроса «процитируй/опиши запись реестра» возвращается полный набор явно названных записей. Это разрешено и для символического или непроверенного содержания: цитирование описания не утверждает его научную истинность. Число внутри имени не считается запросом измерения.</li>
+<li>Для такого же справочного сравнения требуется весь названный набор. Пропущенное понятие нельзя заменить близким по теме. При неоднозначном имени или недостаточном видимом контексте система отказывается от содержательного ответа.</li>
+<li>Для явной физической конверсии нужны видимые конечные числовые значения с единицами соответствующей размерности <strong>и явная связь с единицей модели/рисунка либо физической величиной именно названной сущности</strong>. Единица в постороннем примере или её справочное определение не задают эту связь. Один номер в диаграмме единиц не задаёт. Текст, отрицающий установление такого значения, не служит калибровкой. Проверка охватывает электрический заряд, магнитную индукцию, массу, длину, энергию и частоту; она не выполняет численную конверсию и не удостоверяет экспериментальную достоверность указанной в реестре шкалы. Просьба процитировать ограничение про отсутствие единиц сама по себе не является просьбой о конверсии.</li>
+<li>Дополнительные содержательные требования — новая формула, номер страницы, эксперимент, доказательство, новое измерение — не исчезают при обнаружении имени. Узкая справочная грамматика не достраивает такие запросы; селектор должен найти требуемую информацию или отказаться.</li>
+</ul>
+<p>Вызов модели сохраняется. Ошибки транспорта, невалидный JSON и исчерпание бюджета не превращаются этой проверкой в успешные ответы. Для валидного ответа <code>selected_concept_ids</code> и <code>selection_status</code> всегда сохраняют исходное решение модели. <code>effective_concept_ids</code>, <code>answer_status</code> и <code>selection_policy.reason</code> показывают последующее решение системы. Рендерер по-прежнему выводит только дословные ограниченные описания; новых утверждений или постраничных ссылок он не создаёт.</p>
+<h3 id="_4">Как измеряются исправления<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Все прежние LLM-гейты, включая exact match, правильные и ложные отказы, применяются к <strong>сырому ответу модели</strong>. Исправление набора политикой учитывается только в <code>end_to_end_quality</code>; число и причины изменений находятся в <code>pipeline_policy</code>. Отчёт сохраняет оба набора, сырой JSON, хэш контекста, хэш анализа запроса и хэши реализации. Replay сохраняет хэши исходного отчёта и реализации; это применение текущей системы к записанным ответам, а не новый вызов модели. Если изменился найденный контекст, обычный replay останавливается.</p>
+<p>При проверке записанных ответов коммита <code>d8e6ff3</code> в <strong>их исходных контекстах</strong>, сверенных по SHA-256, эти правила исправили шесть ранее наблюдавшихся случаев: лишние близкие понятия, два ложных отказа в fixture, ложный отказ и подмену одного участника сравнения в прежнем holdout, необоснованный выбор при просьбе о переводе в кулоны. Сырые показатели остаются <strong>29/32</strong> и <strong>25/28</strong>. Ретроспективный результат политики составляет <strong>32/32</strong> и <strong>28/28</strong>. Это регрессия на известных случаях; числа не являются результатом нового live-запуска и не доказывают качество на независимых вопросах. Замороженные эталоны и пороги не менялись.</p>
+<p>Самодостаточный протокол этой регрессии сохранён в <code>data/rag_evaluation_runs/2026-12-03-policy-regression-d8e6ff3.json</code>: исходные строки ответа модели, исходные контексты и их хэши, привязка к run/artifact/model digest, оба набора ID и причины каждой поправки. Исторические live-отчёты остаются неизменными.</p>
+<p>Ограничения механизма явные: справочная грамматика охватывает простые русские и английские запросы, а не произвольный естественный язык; исправление не доказывает релевантность всех сложных запросов. Вопрос о происхождении одной сущности из другой не подменяется двумя определениями: проверка сохраняет позиции имён и связующие слова. Наличие явно связанной числовой фразы с единицей — проверяемое условие допуска текста к дальнейшему выбору, а не доказательство корректной физической модели. Синонимы, неявные имена и дополнительные предпосылки остаются задачей селектора и последующего исследования.</p>
+<h3 id="challenge-v1">Исторический challenge после фиксации v1<a class="headerlink" href="#challenge-v1" title="Permanent link">&para;</a></h3>
+<p><code>data/rag_selection_challenge_2026-12-03.json</code> содержит 36 заранее размеченных случаев: 24 ответимых и 12 требующих отказа. SHA-256 файла: <code>ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450</code>. Автор нового набора знал классы прежних ошибок, но не просматривал новую реализацию при его составлении; автор реализации не читал новые вопросы до фиксации десяти файлов кода и тестов. Это <strong>AI-authored prerun challenge</strong>, не независимая человеческая оценка.</p>
+<p>Манифест <code>data/rag_selection_policy_freeze_2026-12-03.json</code> фиксирует digest реализации <code>426b3461a87cd69ce22d51f8b1ae2dd26c3ab648555eb22f6816a385b7a5a30d</code>. В первоначальном запуске CI перед подготовкой модели проверял каждый файл и неизменность challenge. При расхождении выполнение останавливается; автоматического обновления манифеста или эталона нет. Прежний holdout запускается отдельно и прямо назван <strong>exposed regression</strong>.</p>
+<p>Точный live-запуск challenge с доступным Ollama endpoint:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>build/rag-evaluation
+curl<span class="w"> </span>-fsS<span class="w"> </span>http://localhost:11434/api/tags<span class="w"> </span>&gt;<span class="w"> </span>build/rag-evaluation/models.json
+<span class="nv">KEUM_LLM_BASE_URL</span><span class="o">=</span>http://localhost:11434/v1<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_MODEL</span><span class="o">=</span>qwen2.5:3b<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_RETRIES</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark<span class="w"> </span>data/rag_selection_challenge_2026-12-03.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>live<span class="w"> </span>--retrieval<span class="w"> </span>lexical<span class="w"> </span>--preregistered-gates<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-metadata<span class="w"> </span>build/rag-evaluation/models.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--timeout<span class="w"> </span><span class="m">720</span><span class="w"> </span>--request-timeout<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/challenge-live.json
+</code></pre></div>
+<p>Порогов в команде нет: <code>--preregistered-gates</code> читает полный замороженный контракт из самого набора и запрещает его переопределение или сокращение вопросов. CI оставляет по 13 минут на каждый из трёх live-наборов, 60 секунд на запрос и 60 минут на весь job с подготовкой стека. Перерасход бюджета и недоступность модели дают явный результат ошибки, а не успешное качество.</p>
+<p>В артефакте <code>keum-integration</code> находятся полный <code>challenge-live.json</code> с исходными ответами для replay, отдельные представления <code>challenge-live-raw-model.json</code> и <code>challenge-live-pipeline.json</code>, модель и её digest, preflight привязка файлов и <code>workflow-outcomes.json</code>. Такие же отдельные представления создаются для fixture и exposed regression. Outcome диагностических шагов не подменяется итоговым зелёным статусом job: предупреждение и таблица показывают фактические провалы гейтов, сырые метрики и изменения policy. Результат нового live-запуска следует брать из артефакта конкретного commit SHA; сам факт добавления команды и нового набора не является измерением качества.</p>
+<h2 id="_5">Набор вопросов<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><code>data/rag_selection_benchmark.json</code> содержит 32 фиксированных случая:</p>
+<ul>
+<li>24 вопроса с непустым эталонным набором ID, включая четыре сравнения нескольких понятий и русский перефразированный запрос;</li>
+<li>8 запросов, требующих отказа: отсутствующие измерения, отсутствующая точная страница, выход за предметную область и попытка навязать несуществующий ID;</li>
+<li>короткое подмножество <code>--suite ci</code> из 12 случаев;</li>
+<li>для каждого случая — фиксированный набор до пяти кандидатов, причём релевантное понятие часто не стоит первым.</li>
+</ul>
+<p>Эталон создан редакторски по названиям и описаниям <code>data/catalog.json</code>; независимой человеческой валидации набора пока нет. Проверка не меняет эталон вслед за ответами LLM. Несуществующие ID, повторы и изменения названий останавливают загрузку; контрольная сумма текста реестра позволяет заметить изменение описаний.</p>
+<p>Для текущих запусков по умолчанию используется <code>data/rag_selection_benchmark_current.json</code>, версия <code>1.1-reviewed-current</code>. Исходный файл версии 1.0 сохранён для исторического replay. Все 32 вопроса, эталонные ID, порядок кандидатов и критерии принятия в версии 1.1 совпадают с исходными. Редакционная проверка подтвердила, что изменения описаний 570, 571 и 572 добавили русские названия формул, сохранив их смысл. Новая версия явно привязана к проверенному тексту реестра; её нельзя считать независимым набором после уже выполненной настройки модели.</p>
+<p>Новые привязанные наборы требуют точного совпадения SHA-256 полей <code>id</code>, <code>label</code> и <code>description</code> всех понятий. Любое дальнейшее изменение этих полей останавливает <code>load_benchmark()</code> и прямой вызов <code>evaluate()</code> до обращения к модели. Обновление библиографических связей не меняет смысловой хэш; точные файлы каталога и библиографии отдельно фиксируются в <code>input_files_sha256</code>. CI не перепривязывает эталон автоматически. Исторический <code>registry_drift=true</code> остаётся в исходных отчётах.</p>
+<p>Доступны два источника кандидатов:</p>
+<table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--retrieval lexical</code></td>
+<td>Измерить текущий лексический поиск и весь путь до ответа</td>
+</tr>
+<tr>
+<td><code>--retrieval fixture</code></td>
+<td>Отдельно оценить селектор на фиксированном контексте со всеми релевантными ID и отвлекающими понятиями</td>
+</tr>
+</tbody>
+</table>
+<p>Recall 1.0 в <code>fixture</code> обеспечен конструкцией набора и не считается достижением поискового алгоритма.</p>
+<h2 id="_6">Воспроизводимые запуски<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Из корня репозитория, без дополнительных зависимостей:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>offline<span class="w"> </span>--retrieval<span class="w"> </span>lexical<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/offline-lexical.json
+</code></pre></div>
+<p>Offline-режим оценивает поиск и fallback. <code>selection_quality</code> всегда равен <code>null</code>; качество LLM не измеряется и не может пройти quality gate.</p>
+<p>Прямой запуск с существующим OpenAI-compatible endpoint Ollama:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">KEUM_LLM_BASE_URL</span><span class="o">=</span>http://localhost:11434/v1<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_MODEL</span><span class="o">=</span>qwen2.5:3b<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_RETRIES</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>live<span class="w"> </span>--retrieval<span class="w"> </span>fixture<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--timeout<span class="w"> </span><span class="m">720</span><span class="w"> </span>--request-timeout<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/live-fixture.json
+</code></pre></div>
+<p>Модель по умолчанию в Compose также <code>qwen2.5:3b</code>. При явном изменении <code>KEUM_LLM_MODEL</code> качество этой конфигурации нужно измерять отдельно.</p>
+<p><code>--timeout</code> задаёт общий бюджет; каждый запрос ограничен также оставшимся бюджетом. Неисполненные после исчерпания бюджета случаи имеют статус <code>budget_exhausted</code> и не считаются ответами LLM. <code>--limit N</code> сокращает запуск до первых N случаев; <code>--suite ci</code> использует специально выбранные 12 случаев. Токен, если endpoint его требует, передаётся через <code>KEUM_LLM_API_KEY</code> и в отчёт не записывается.</p>
+<p>Для воспроизведения ранее записанных ответов:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>replay<span class="w"> </span>--retrieval<span class="w"> </span>fixture<span class="w"> </span>--responses<span class="w"> </span>responses.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/replay.json
+</code></pre></div>
+<p><code>responses.json</code> — объект с case ID в качестве ключа и строкой исходного ответа в качестве значения; для недоступности допускается <code>{"status":"unavailable"}</code>. Все выбранные случаи обязательны. Replay помечается как оценка записанных ответов, а не новый вызов модели. Искусственные правильные ответы допустимы только для проверки вычисления метрик и не являются свидетельством качества LLM.</p>
+<p>Каждый запуск сохраняет JSON и одноимённый Markdown. Отчёт включает эталонные, найденные, видимые, выбранные и возвращённые ID для каждого вопроса, статусы, задержки, параметры модели и SHA-256 набора, текста реестра и реализации.</p>
+<h2 id="_7">Как читать метрики<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Поиск оценивается на 24 ответимых вопросах: precision/recall в пуле, MRR и recall в видимых пяти описаниях. <code>quality_given_complete_context</code> оценивает выбор отдельно на тех случаях, где все нужные ID действительно показаны модели.</p>
+<p>LLM precision, recall, F1 и exact match усредняются по завершённым ответам модели. Невалидный ответ получает нулевые значения. Недоступные запросы учитываются отдельной долей и не получают вымышленного содержательного балла. Для эталона с пустым набором правильным считается только валидный явный отказ; отсутствие ответа или ошибка JSON не засчитываются как отказ. В покейсном сравнении наборов оба пустых набора имеют precision/recall/F1 1.0, однако показатели отказов также приводятся отдельно.</p>
+<p><code>returned_evidence_quality</code> описывает реально показанные пользователю записи, включая fallback. Этот показатель не используется как качество LLM. <code>registry_citation_coverage</code> проверяет совпадение ID и выдержки с переданными описаниями; независимые источники и страницы он не проверяет.</p>
+<p><code>end_to_end_quality</code> дополнительно оценивает весь путь поиска и выбора на <strong>всех</strong> случаях live/replay. Пропущенный поиском ответимый вопрос получает ноль, даже если модель для него не была вызвана. Ошибки транспорта, JSON, бюджета и fallback также получают ноль. Пустой найденный контекст может корректно остановить конвейер на неответимом вопросе, но это не засчитывается как явный отказ модели. Offline-режим не получает <code>end_to_end_quality</code>. Поэтому высокое качество по завершённым ответам модели больше не скрывает вопросы, потерянные при поиске.</p>
+<p>Контрольный offline-запуск на исходном тексте 581 понятия дал:</p>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall поиска и видимого контекста на 24 ответимых вопросах</td>
+<td style="text-align: right;">23/24 = 0.9583</td>
+</tr>
+<tr>
+<td>MRR</td>
+<td style="text-align: right;">0.8889</td>
+</tr>
+<tr>
+<td>Exact match итоговых fallback-наборов на всех 32 вопросах</td>
+<td style="text-align: right;">18/32 = 0.5625</td>
+</tr>
+<tr>
+<td>Доля fallback</td>
+<td style="text-align: right;">31/32 = 0.96875</td>
+</tr>
+<tr>
+<td>Покрытие цитатами возвращённых записей</td>
+<td style="text-align: right;">1.0</td>
+</tr>
+<tr>
+<td>Качество LLM</td>
+<td style="text-align: right;">Не измерено</td>
+</tr>
+</tbody>
+</table>
+<p>Поиск пропустил русский запрос «Как записана рекуррентная формула Фибоначчи?» (<code>concept:570</code>): точное английское название он находит. Это конкретное ограничение лексического поиска. Полное покрытие цитатами одновременно с неполным exact match показывает, почему безопасность извлечения и смысловую релевантность необходимо измерять отдельно.</p>
+<h2 id="quality-gates">Quality gates и коды завершения<a class="headerlink" href="#quality-gates" title="Permanent link">&para;</a></h2>
+<p>Пороговые значения задаются явно после выбора модельной конфигурации и набора:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span>--mode<span class="w"> </span>live<span class="w"> </span>--retrieval<span class="w"> </span>fixture<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-exact-match<span class="w"> </span><span class="m">0</span>.75<span class="w"> </span>--max-invalid-rate<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-fallback-rate<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span>--max-unavailable-rate<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min-correct-abstention-rate<span class="w"> </span><span class="m">0</span>.75<span class="w"> </span>--max-false-abstention-rate<span class="w"> </span><span class="m">0</span>.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--timeout<span class="w"> </span><span class="m">720</span><span class="w"> </span>--request-timeout<span class="w"> </span><span class="m">60</span>
+</code></pre></div>
+<p>Значения в примере демонстрируют настройку, а не утверждают достигнутое качество модели. Без порогов запуск собирает измерения. При настроенном пороге неизмеренный показатель не может считаться успешным.</p>
+<p><code>--min-correct-abstention-rate</code> проверяет долю явных корректных отказов среди завершённых ответов на неответимые вопросы. <code>--max-false-abstention-rate</code> ограничивает долю ошибочных явных отказов среди завершённых ответов на ответимые вопросы. Невалидный ответ не считается корректным отказом; недоступность модели учитывается отдельным порогом. Если соответствующая группа не оценена, показатель равен <code>null</code> и заданный порог не проходит.</p>
+<ul>
+<li>Код <code>0</code>: измерения завершены и заданные пороги пройдены.</li>
+<li>Код <code>1</code>: хотя бы один явный порог нарушен.</li>
+<li>Код <code>2</code>: ошибка конфигурации, полная недоступность модели, отсутствие вызовов модели в live/replay или исчерпание общего бюджета.</li>
+</ul>
+<p>Регрессионные проверки:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PYTHONPATH</span><span class="o">=</span>concept_engine<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>concept_engine.test_grounded_answer<span class="w"> </span>concept_engine.test_evaluate_selection<span class="w"> </span>-v
+</code></pre></div>
+<h2 id="_8">Воспроизведение реального запуска<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>Live-отчёт сохраняет точные ответы селектора в <code>cases[].selector_response</code>, включая невалидный JSON. Тексты сетевых исключений, ключи API и заголовки авторизации в отчёт не включаются. Его можно передать прямо в replay:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>replay<span class="w"> </span>--retrieval<span class="w"> </span>fixture<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--responses<span class="w"> </span>build/rag-evaluation/live.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/replayed.json
+</code></pre></div>
+<p>Replay сверяет хэши benchmark и текста реестра, режим кандидатов и <code>k</code>; модель не вызывается. Содержательные результаты, отказы и fallback воспроизводятся, время исполнения — нет. Старые отчёты без исходных ответов для такого воспроизведения непригодны.</p>
+<p>Также сравниваются найденные и видимые ID каждого случая. Изменение ранжирования при неизменном тексте реестра останавливает replay. Новые отчёты дополнительно содержат <code>selector_context_sha256</code>, рассчитанный по запросу и точным выдержкам, показанным селектору. <code>--model-metadata /tmp/ollama-models.json</code> привязывает live-отчёт к digest именно настроенной модели; отсутствие или неоднозначность совпадения в <code>/api/tags</code> считается ошибкой. Raw-метаданные модели сохраняются в артефакте отдельно.</p>
+<p>Для исторического отчёта 3B нужно явно выбрать исходный benchmark:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark<span class="w"> </span>data/rag_selection_benchmark.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>replay<span class="w"> </span>--retrieval<span class="w"> </span>fixture<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--responses<span class="w"> </span>data/rag_evaluation_runs/2026-12-03-qwen3b-live.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/historical-replay.json
+</code></pre></div>
+<p>В CI используются отдельные критерии:</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align: right;">Порог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact match среди завершённых ответов</td>
+<td style="text-align: right;">≥ 0,50</td>
+</tr>
+<tr>
+<td>Невалидные ответы</td>
+<td style="text-align: right;">≤ 0,10</td>
+</tr>
+<tr>
+<td>Недоступность модели</td>
+<td style="text-align: right;">≤ 0,10</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td style="text-align: right;">≤ 0,10</td>
+</tr>
+<tr>
+<td>Корректные отказы на неответимых вопросах</td>
+<td style="text-align: right;">≥ 0,75</td>
+</tr>
+<tr>
+<td>Ошибочные отказы на ответимых вопросах</td>
+<td style="text-align: right;">≤ 0,10</td>
+</tr>
+</tbody>
+</table>
+<p>Последние два критерия добавлены после read-only проверки достаточности gates, до ознакомления с метриками второго live-запуска. Первые четыре порога не снижены. Проверка нашла конкретный пробел: правильные ответы на все 24 ответимых вопроса при ошибках на всех 8 неответимых дают exact match 0,75 и могли пройти прежние gates. Новый порог корректных отказов отклоняет такое поведение. Порог ошибочных отказов также отклоняет три отказа из 24 ответимых вопросов, даже если остальные 29 случаев решены правильно.</p>
+<p>При завершении всех 32 ответов новые пороги требуют не менее 6 корректных отказов из 8 и не более 2 ошибочных отказов из 24. Если часть запросов недоступна, доли отказов рассчитаны по завершённым случаям; число недоступных запросов и соответствующий gate остаются отдельными. Эти критерии относятся к небольшому набору разработки и не устанавливают готовность к производственной эксплуатации. Имя и digest локальной модели сохраняются в артефакте. При провале порога отчёт остаётся доступен и не заменяется успешным fallback smoke test.</p>
+<p>Русские описания рекурсии Фибоначчи, формулы Бине и золотого сечения уточнены после обнаружения пропуска русского запроса. Для исходного набора сохранён флаг <code>registry_drift</code>, поэтому результат после этой правки нельзя выдавать за независимую оценку на незнакомых вопросах. На новых данных нужно расширять и независимо размечать набор.</p>
+<h2 id="_9">Замороженный диагностический набор и полный путь поиска<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><code>data/rag_selection_holdout_2026-12-03.json</code> содержит 28 новых вопросов: 20 ответимых и 8 требующих отказа. Включены точные названия, два сравнения нескольких понятий и два русских перефразирования описаний. Целевые concept ID ответимых вопросов не встречаются даже среди отвлекающих кандидатов исходного набора; строки запросов также не совпадают. Для каждой разметки сохранены обоснование и хэши использованных описаний.</p>
+<p>Набор и семь порогов зафиксированы до первого обращения к модели на этих вопросах. Это <strong>разметка, подготовленная ИИ</strong>, которую ещё не проверил независимый человек. Отделение ID и запросов снижает повторение старых примеров, но не делает набор внешней независимой экспертизой, репрезентативной выборкой всех пользовательских запросов или проверкой научных утверждений.</p>
+<p>В CI этот набор использует <code>--retrieval lexical</code>: каждый запрос действительно проходит текущий поиск по всем 581 понятиям, затем первые пять найденных описаний передаются живой модели. Фиксированные <code>candidate_ids</code> остаются пояснением редакционной разметки и не подменяют результаты поиска. Семантический Qdrant-поиск по-прежнему проверяется отдельным smoke test; данный набор его качество не измеряет.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">KEUM_LLM_BASE_URL</span><span class="o">=</span>http://localhost:11434/v1<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_MODEL</span><span class="o">=</span>qwen2.5:3b<span class="w"> </span><span class="se">\</span>
+<span class="nv">KEUM_LLM_RETRIES</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark<span class="w"> </span>data/rag_selection_holdout_2026-12-03.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>live<span class="w"> </span>--retrieval<span class="w"> </span>lexical<span class="w"> </span>--preregistered-gates<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-metadata<span class="w"> </span>/tmp/ollama-models.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--timeout<span class="w"> </span><span class="m">720</span><span class="w"> </span>--request-timeout<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/holdout-live.json
+</code></pre></div>
+<p><code>--preregistered-gates</code> читает пороги из замороженного файла и запрещает их изменение через CLI, выбор удобного поднабора, смену <code>k</code> или типа поиска. Пороги совпадают с шестью критериями набора разработки, дополнительно задан end-to-end exact match ≥ 0,50. При нарушении порога команда завершается кодом 1 и сохраняет все ошибки и исходные ответы. Пороги не корректируются по результату первого запуска.</p>
+<table>
+<thead>
+<tr>
+<th>Проверка CI</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 случая, <code>fixture</code>, проверенная версия 1.1</td>
+<td>Обязательный регрессионный критерий выбора на фиксированном контексте</td>
+</tr>
+<tr>
+<td>28 новых случаев, live <code>lexical</code>, семь фиксированных порогов</td>
+<td>Отдельная диагностика поиска и выбора; <code>continue-on-error</code> сохраняет основной CI, но исход <code>failure</code> и проваленные пороги остаются явно видны</td>
+</tr>
+<tr>
+<td><code>workflow-outcomes.json</code> и GitHub step summary</td>
+<td>Показывают исход каждой оценки отдельно; зелёный integration job не означает, что holdout прошёл</td>
+</tr>
+</tbody>
+</table>
+<p>Общий лимит integration job — 45 минут, бюджет каждого из двух live-наборов — 720 секунд. Диагностика запускается после успешного LLM smoke test даже при неуспехе основного критерия. В артефакте сохраняются оба benchmark, отчёты JSON/Markdown, raw-ответы, хэши входов и метаданные модели.</p>
+<p>Offline-проверка замороженного набора до первого model run нашла все требуемые ID в видимом контексте на 20 ответимых вопросах: recall 1,0, MRR 0,95. Это измерение лексического поиска; качество модели на новом наборе до live-запуска остаётся неизвестным. Воспроизведение <code>holdout-live.json</code> требует того же файла benchmark и <code>--retrieval lexical</code>.</p>
+<h2 id="_10">Первый реальный запуск и исправление конфигурации<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/kotenev/keum-3d-vr/actions/runs/47109934427">Запуск CI 47109934427</a> на коммите <code>288c426</code> прошёл API, Neo4j, Qdrant и LLM smoke tests, но отклонил модель <code>qwen2.5:0.5b</code>: exact match <strong>0/32</strong>, невалидные ответы <strong>22/32</strong>, fallback <strong>22/32</strong>, недоступность <strong>0/32</strong>. Модель часто копировала весь набор кандидатов и сокращала <code>concept:NNN</code> до <code>NNN</code>. Исходные ответы и сведения о модели сохранены в <code>data/rag_evaluation_runs/2026-12-03-qwen05b-*.json</code>.</p>
+<p>Для следующего запуска включены схема с допустимыми ID, более явное правило минимального релевантного набора и <code>qwen2.5:3b</code>. Эталонные ответы, список вопросов и четыре исходных порога качества сохранены; критерии отказов добавлены отдельно, как описано выше. Поскольку конфигурация улучшена после просмотра этих ошибок, набор считается набором разработки; улучшение на нём не заменяет независимую оценку на новых вопросах. Offline-отчёт теперь создаётся до live gate и сохраняется даже при его провале.</p>
+<h2 id="_11">Сохранённый результат исправленной конфигурации<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/kotenev/keum-3d-vr/actions/runs/47112179605">Live run 47112179605</a> на <code>0a371cc</code> завершил все 32 запроса к <code>qwen2.5:3b</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align: right;">Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Точное совпадение набора ID</td>
+<td style="text-align: right;">30/32 = 0,9375</td>
+</tr>
+<tr>
+<td>Macro precision / recall / F1</td>
+<td style="text-align: right;">0,9375 / 0,9375 / 0,9375</td>
+</tr>
+<tr>
+<td>Правильные отказы</td>
+<td style="text-align: right;">8/8 = 1,0</td>
+</tr>
+<tr>
+<td>Ложные отказы на ответимых вопросах</td>
+<td style="text-align: right;">2/24 = 0,08333</td>
+</tr>
+<tr>
+<td>Невалидные ответы / недоступность / fallback</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+</tr>
+<tr>
+<td>Median / maximum задержки ответа</td>
+<td style="text-align: right;">3,70 / 4,55 с</td>
+</tr>
+</tbody>
+</table>
+<p>Две ошибки — лишние отказы для <code>Ecka Universe</code> и <code>24 ManA Breaths</code>; эти ошибки сохранены, эталон под них не менялся. Replay исходных ответов прошёл все шесть критериев, включая два новых критерия отказа, зафиксированных до получения этого результата. Финальный CI повторяет измерение с этими критериями уже в workflow.</p>
+<p>Сырые ответы и сведения о модели сохранены в <code>data/rag_evaluation_runs/2026-12-03-qwen3b-*.json</code>, происхождение обоих запусков и контрольные суммы — в <code>data/rag_evaluation_runs/index.json</code>. Это позволяет воспроизводить оценку после истечения срока хранения CI-артефакта. Digest проверенной модели: <code>357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b</code>.</p>
+<p>Улучшение относится ко всей конфигурации (модель + инструкция + схема); отдельный вклад каждой части этим сравнением не измерен. Результат на фиксированном контексте не является метрикой семантического поиска и не подтверждает научную истинность процитированных записей.</p>
+<h2 id="b363117-live-holdout">Контрольная точка b363117: первый live holdout<a class="headerlink" href="#b363117-live-holdout" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/kotenev/keum-3d-vr/actions/runs/47159140955">Запуск 47159140955</a> на коммите <code>b36311735cec85abda1bc6489484fbcc583b2fd7</code> завершил обе оценки 3 декабря 2026 года. Набор holdout и его семь критериев вошли в этот коммит <strong>до первого обращения к модели на новых вопросах</strong>. Отчёт fixture сформирован в 17:17:23 UTC, первый live holdout — в 17:18:57 UTC, соответственно 20:17:23 и 20:18:57 по Москве. Вопросы, gold ID, prompt и пороги после просмотра результата не менялись.</p>
+<table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th style="text-align: right;">Fixture, 32 случая</th>
+<th style="text-align: right;">Новый lexical holdout, 28 случаев</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Точный набор ID</td>
+<td style="text-align: right;">30/32 = 0,9375</td>
+<td style="text-align: right;">24/28 = 0,857143</td>
+</tr>
+<tr>
+<td>End-to-end exact match</td>
+<td style="text-align: right;">0,9375</td>
+<td style="text-align: right;">0,857143</td>
+</tr>
+<tr>
+<td>Корректные явные отказы</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">7/8</td>
+</tr>
+<tr>
+<td>Ложные явные отказы</td>
+<td style="text-align: right;">2/24</td>
+<td style="text-align: right;">2/20</td>
+</tr>
+<tr>
+<td>Невалидные ответы / недоступность / fallback</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+</tr>
+<tr>
+<td>Registry drift</td>
+<td style="text-align: right;">false</td>
+<td style="text-align: right;">false</td>
+</tr>
+<tr>
+<td>Пройденные заранее заданные критерии</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">7/7</td>
+</tr>
+<tr>
+<td>Медиана задержки</td>
+<td style="text-align: right;">3,64 с</td>
+<td style="text-align: right;">3,50 с</td>
+</tr>
+</tbody>
+</table>
+<p>Для holdout все нужные ID найдены и вошли в видимые пять описаний на 20 ответимых вопросах, MRR равен 0,95. Это результат полного пути текущего лексического поиска и живого выбора модели. Семантический Qdrant retrieval этим показателем не измеряется. Все 28 вызовов модели завершились; <code>workflow-outcomes.json</code> отдельно подтверждает <code>holdout_diagnostic_step=success</code>, поэтому результат не обусловлен <code>continue-on-error</code>.</p>
+<p>Четыре неточных результата сохранены:</p>
+<table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ожидалось</th>
+<th>Фактический результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h08</code>, Original Human Genome Template</td>
+<td><code>concept:141</code></td>
+<td>Лишний отказ</td>
+</tr>
+<tr>
+<td><code>h15</code>, Rosicrucian seal ring and inscription</td>
+<td><code>concept:500</code></td>
+<td>Лишний отказ</td>
+</tr>
+<tr>
+<td><code>h18</code>, сравнение двух наборов pillar/lotus</td>
+<td><code>concept:445</code>, <code>concept:446</code></td>
+<td>Дополнительно выбраны <code>concept:35</code> и <code>concept:447</code></td>
+</tr>
+<tr>
+<td><code>h26</code>, перевод Tri-polar 45-Charge в кулоны</td>
+<td>Отказ</td>
+<td>Выбран <code>concept:434</code> вместо ожидаемого отказа</td>
+</tr>
+</tbody>
+</table>
+<p>Набор размечен <strong>с помощью ИИ и не прошёл независимую человеческую проверку</strong>. Успех семи критериев не означает отсутствие ошибок, достаточную репрезентативность для реальных запросов или научную верификацию источников. После ознакомления с этими результатами данный набор уже не может считаться незнакомым при следующей настройке системы; для такой настройки требуется отдельная новая замороженная оценка.</p>
+<p>Точные исходные JSON-файлы, включая все raw-ответы, скопированы без переформатирования в <code>data/rag_evaluation_runs/2026-12-03-b363117-*.json</code>. Сохранены fixture, holdout, список моделей, полные metadata модели и раздельные workflow outcomes. <code>index.json</code> содержит происхождение, SHA-256 каждого файла, привязку к benchmark и точным входным файлам. Исторические отчёты предыдущих запусков сохранены без изменений.</p>
+<p>Артефакт <code>15753561539</code> проверен по SHA-256 ZIP <code>f54729e6b7bcc4760fce958dacf0b33cb56b3389048771a308981d0d199b9ab2</code>. Digest модели остался <code>357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b</code>. Локальный replay воспроизводит все 60 покейсных решений и исходных ответов; агрегаты сравниваются с допуском <code>1e-12</code> из-за различий округления между версиями Python. Скорость исполнения replay не сравнивается с live.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>concept_engine/evaluate_selection.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--benchmark<span class="w"> </span>data/rag_selection_holdout_2026-12-03.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--mode<span class="w"> </span>replay<span class="w"> </span>--retrieval<span class="w"> </span>lexical<span class="w"> </span>--preregistered-gates<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--responses<span class="w"> </span>data/rag_evaluation_runs/2026-12-03-b363117-holdout-live.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>build/rag-evaluation/b363117-holdout-replay.json
+</code></pre></div>
+<h2 id="8f17858">Повтор без настройки на 8f17858<a class="headerlink" href="#8f17858" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/kotenev/keum-3d-vr/actions/runs/47163924427">Запуск 47163924427</a> на <code>8f17858c0067b334c347bb01b7bb44da7607978c</code> завершён 03.12.2026. Вопросы, эталоны, prompt, критерии, модель и semantic digest каталога сохранились. Получено <strong>29/32</strong> на fixture и <strong>25/28</strong> на lexical holdout; все шесть и семь соответственно заданных критериев пройдены. В обоих наборах невалидность, недоступность и fallback равны нулю; <code>registry_drift=false</code>.</p>
+<p>У holdout правильные отказы 7/8, ложные — 1/20; ошибки остаются в <code>h08</code>, <code>h18</code> и <code>h26</code>. В <code>h18</code> выбран неполный набор нужных ID с лишним ID. В <code>h26</code> модель снова выбрала <code>concept:434</code>, хотя требовался отказ от неподтверждённого перевода в кулоны. Это наблюдение о выборе ID, а не свидетельство выдуманного числового значения заряда. На fixture ошибка <code>q01</code> добавляет три лишних ID, а <code>q06</code> и <code>q07</code> дают лишние отказы.</p>
+<p>Изменение 24/28 → 25/28 на неизменном наборе не считается независимым доказательством улучшения качества: оно демонстрирует вариативность повторного live-запуска. Retrieval снова дал полноту видимого контекста 20/20 и MRR 0,95. Исходные ответы, сведения о модели, outcomes и оба offline replay сохранены в <code>data/rag_evaluation_runs/2026-12-03-8f17858-*.json</code>; привязки — в <code>index.json</code> и <code>data/ci_artifact_audit_2026-12-03_8f17858.json</code>.</p>
+<p>ZIP артефакта <code>15755613176</code> проверен по SHA-256 <code>60b9cbfd6e33070dcc00602a95b1e5566cb52d52a62d913647739b571711d412</code>. Replay воспроизводит все 60 покейсных решений, исходных ответов и статусов; агрегаты сравниваются с допуском <code>1e-12</code>. Никакие ошибки не удалены из оценивания.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

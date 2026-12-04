@@ -1,0 +1,3646 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Формальная математическая и программная архитектура символической Kathara–Eckasha модели">
+      
+      
+      
+        <link rel="canonical" href="https://kotenev.github.io/keum-3d-vr/research-dynamics-and-phyllotaxis/">
+      
+      
+        <link rel="prev" href="../research-mathematical-foundations/">
+      
+      
+        <link rel="next" href="../research-smith-supplement/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Синхронизация и филлотаксис - KEUM — Mathematical & Architecture Reference</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="KEUM — Mathematical &amp; Architecture Reference" class="md-header__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KEUM — Mathematical & Architecture Reference
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Синхронизация и филлотаксис
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Обзор
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../methodology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Методология
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../mindmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Карта теорий
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../knowledge-platform/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Платформа знаний
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../architecture/system/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Архитектура
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mathematics/foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Математика
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../models/cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Семейства моделей
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../implementation/rendering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Реализация
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../encyclopedia/cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Энциклопедия KEUM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bibliography-expanded/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Литература и источники
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../research-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Исследование оснований
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../glossary/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Глоссарий
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="KEUM — Mathematical &amp; Architecture Reference" class="md-nav__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KEUM — Mathematical & Architecture Reference
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Методология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mindmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Карта теорий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Платформа знаний
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архитектура
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Системный контекст
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Компоненты и данные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Контракты и форматы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Математика
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Математика
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аксиомы и пространства
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графы и потоки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Динамика и резонанс
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Геометрия и проекции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Топология и численные методы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mathematics/mathml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TeX и MathML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Семейства моделей
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Семейства моделей
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология и плотности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/concave-earth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth и Звёздный глобус
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/concave-astronomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth Astronomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/kathara-lotus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kathara, Lotus, Reuche
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merkaba, PCM и PKA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/hova-dna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hova, DNA, Fire Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализация
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Реализация
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SVG и glTF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/concept-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исполняемый движок 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/source-aware-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Индивидуальные модели и проверка точности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/image-reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реконструкция 49 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manual-review-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка изображений и моделей v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-recovery-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Восстановление источников 49 и 33
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализованные дополнения 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дополнительные 10 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тестирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прослеживаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энциклопедия KEUM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Энциклопедия KEUM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сакральная геометрия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Меркаба и поля
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дыхание и циклы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/anatomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энергетическая анатомия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/planetary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Планетарные модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/hova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тела Hova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/dna-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ДНК и коды
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Кристаллическое тело
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/flames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пламена и Eukatharista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/vortices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Спирали и вихри
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/projection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проекции и голография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/radiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Матрицы излучения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/christos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Коды и Christos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 новых изображений и 81 концепция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/babbitt-critical-edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бэббитт: 31 страница и 2 алхимические композиции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encyclopedia/fibonacci-sacred-geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи: математика и символика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Литература и источники
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Литература и источники
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-expanded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Расширенная библиография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-coverage-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аудит покрытия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source-verification-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Протокол верификации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automated-bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Автоматическая сверка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../page-attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Постраничная атрибуция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тождество произведений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-conflicts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоречия в метаданных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metadata-audit-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторный аудит метаданных 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claim-oppositions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоположные утверждения и источники
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-pointer-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Уточнение изданий и указателей
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../editorial-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пакет содержательной рецензии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оценка качества RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-regression-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v2 и история исправления
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography-research-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследовательское дополнение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references-by-concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Указатель по 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Библиография первой редакции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследование оснований
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Исследование оснований
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты и границы доказательств
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи и золотое сечение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Синхронизация и филлотаксис
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Синхронизация и филлотаксис
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прочитанные первоисточники и границы чтения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#math-kuramoto-n2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Теорема MATH-KURAMOTO-N2: два осциллятора с притягивающей связью
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Теорема MATH-KURAMOTO-N2: два осциллятора с притягивающей связью">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Предпосылки и правильная нормировка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Утверждение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полное доказательство
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#math-charge-nonidentifiability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Теорема MATH-CHARGE-NONIDENTIFIABILITY: числовая подпись не определяет заряд в СИ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposed_not_tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Биологические гипотезы: статус proposed_not_tested
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Биологические гипотезы: статус proposed_not_tested">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Общие правила до начала исследования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bio-golden-angle-cohort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIO-GOLDEN-ANGLE-COHORT: ограниченное утверждение об угле
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bio-auxin-contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIO-AUXIN-CONTRAST: проверяемое вмешательство
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация и воспроизводимость
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-smith-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложение Smith 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-jonsson-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложения Jönsson 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../empirical-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Регистрация и анализ эксперимента
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-genetic-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Генетический код
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-graph-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графовая динамика и наблюдаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доступ к доказательствам через CLI и API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Глоссарий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прочитанные первоисточники и границы чтения
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#math-kuramoto-n2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Теорема MATH-KURAMOTO-N2: два осциллятора с притягивающей связью
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Теорема MATH-KURAMOTO-N2: два осциллятора с притягивающей связью">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Предпосылки и правильная нормировка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Утверждение
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Полное доказательство
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#math-charge-nonidentifiability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Теорема MATH-CHARGE-NONIDENTIFIABILITY: числовая подпись не определяет заряд в СИ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposed_not_tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Биологические гипотезы: статус proposed_not_tested
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Биологические гипотезы: статус proposed_not_tested">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Общие правила до начала исследования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bio-golden-angle-cohort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIO-GOLDEN-ANGLE-COHORT: ограниченное утверждение об угле
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bio-auxin-contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIO-AUXIN-CONTRAST: проверяемое вмешательство
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация и воспроизводимость
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">Фазовая синхронизация и филлотаксис: доказательство и проверяемые гипотезы<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>Для двух осцилляторов ниже дано полное математическое доказательство при явных предпосылках. Для растений сформулированы две операциональные гипотезы и проект предварительно фиксируемого эксперимента. <strong>Биологические эксперименты не выполнены, новых наблюдений нет.</strong> Математические результаты не подтверждают физическую реализацию авторских схем KEUM. Канонический каталог, связи источников и флаги научного подтверждения не изменены.</p>
+<h2 id="_2">Прочитанные первоисточники и границы чтения<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>Чтение выполнено 3 декабря 2026 года: извлечённый текст сверялся с изображениями указанных PDF-страниц. Номер PDF ниже начинается с 1; в машинном журнале дополнительно сохранён индекс с 0. SHA-256 исходных PDF записаны в <code>data/research_dynamics_evidence_2026-12-03.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Работа</th>
+<th>Реальный объём чтения и локаторы</th>
+<th>Что используется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acebrón, Bonilla, Pérez Vicente, Ritort, Spigler, <em>The Kuramoto model: A simple paradigm for synchronization phenomena</em>, Rev. Mod. Phys. 77, 137–185 (2005), <a href="https://doi.org/10.1103/RevModPhys.77.137">DOI</a>, <a href="https://diposit.ub.edu/server/api/core/bitstreams/62e31955-cfc1-4a30-b136-75e1f9791864/content">университетский PDF</a></td>
+<td>Раздел II полностью: печатные стр. 139–144, PDF 3–8, от заголовка II на стр. 139 до начала III на стр. 144; подразделы II.A и II.B, уравнения (1)–(22), рисунок 1. Весь 49-страничный обзор не прочитан.</td>
+<td>Общая фазовая модель, (1), стр. 139; нормировка <span class="arithmatex">\(K_{ij}=K/N&gt;0\)</span>, II.A, стр. 140; различие построения стационарного состояния и доказательства его устойчивости, II.B, стр. 141–144. Авторы этого обзора — <strong>Acebrón et al., не Arenas et al.</strong></td>
+</tr>
+<tr>
+<td>Smith et al., <em>A plausible model of phyllotaxis</em>, PNAS 103, 1301–1306 (2006), <a href="https://doi.org/10.1073/pnas.0510457103">DOI</a>, <a href="https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf">авторский PDF</a></td>
+<td>Вся основная шестистраничная статья: PDF 1–6 = печатные 1301–1306, включая уравнения, рисунки 1–5, методы и список литературы. Отдельно прочитан весь девятистраничный PDF приложения с текстом, таблицами и рисунками 6–8; <a href="../research-smith-supplement/">точные локаторы и выявленное расхождение</a>. Видео не просмотрены.</td>
+<td>На стр. 1302, Data Set 2 и рис. 2D: опыт с 20 µM NPA, 24 часа. На стр. 1303, Data Set 4 и (2)–(3): предполагаемые формы обратной связи не выданы за непосредственно измеренные законы. На стр. 1304–1306 описаны необходимые дополнительные предпосылки, несколько типов узоров и ограничения модели.</td>
+</tr>
+<tr>
+<td>Jönsson et al., <em>An auxin-driven polarized transport model for phyllotaxis</em>, PNAS 103, 1633–1638 (2006), <a href="https://doi.org/10.1073/pnas.0509839103">DOI</a>, <a href="https://computableplant.ics.uci.edu/PNAS.103.5.1533(2006)/fullpaper.pdf">авторский PDF</a></td>
+<td>Вся основная шестистраничная статья: PDF 1–6 = печатные 1633–1638, включая уравнения, рисунки 1–6, методы и литературу. Отдельно прочитаны все 14 PDF-приложений; <a href="../research-jonsson-supplement/">объём чтения и уточнения модели</a>. Видео не просмотрены. Число <code>1533</code> в URL не является печатной страницей.</td>
+<td>Стр. 1634: извлечение PIN1 из конфокальных изображений; стр. 1635: упрощённая динамика, подгонка параметров, её смещение и нестабильность растущей модели; стр. 1636–1638: ограничения двумерности, альтернативы и предпосылки PIN1-обратной связи, (2)–(4).</td>
+</tr>
+</tbody>
+</table>
+<p>Обе PNAS-работы поддерживают правдоподобие моделей в рассмотренных условиях и воспроизведение определённых наблюдений. Они также рассматривают спиральные и мутовчатые/двурядные варианты. Совпадение геометрического узора не устанавливает единственный механизм. DR5 служит репортёрным сигналом, а его яркость здесь не объявляется прямым измерением концентрации ауксина. Точное правило ориентации PIN1 в этих публикациях частично является гипотезой; его современный экспериментальный статус этой работой не пересматривался.</p>
+<p>Обсуждение открытых задач в обзоре 2005 года относится к состоянию науки <strong>на момент его написания</strong>. Теорема для <span class="arithmatex">\(N=2\)</span> ниже не решает задачу устойчивости непрерывного предела <span class="arithmatex">\(N\to\infty\)</span>.</p>
+<h2 id="math-kuramoto-n2">Теорема MATH-KURAMOTO-N2: два осциллятора с притягивающей связью<a class="headerlink" href="#math-kuramoto-n2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">Предпосылки и правильная нормировка<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Пусть <span class="arithmatex">\(\theta_1,\theta_2\)</span> — фазы в радианах, определённые по модулю <span class="arithmatex">\(2\pi\)</span>, <span class="arithmatex">\(\omega_1,\omega_2\)</span> — постоянные собственные угловые частоты, <span class="arithmatex">\(K\geq0\)</span>. Связь симметрична, синусоидальна; задержек, шума, изменения амплитуд и внешнего воздействия в модели нет. Используется нормировка обзора, <span class="arithmatex">\(K_{ij}=K/N\)</span>, при <span class="arithmatex">\(N=2\)</span>:</p>
+<div class="arithmatex">\[
+\dot\theta_1=\omega_1+\frac K2\sin(\theta_2-\theta_1),\qquad
+\dot\theta_2=\omega_2+\frac K2\sin(\theta_1-\theta_2).
+\]</div>
+<p>Самодействие равно нулю, потому что <span class="arithmatex">\(\sin0=0\)</span>. Если коэффициент каждой отдельной связи обозначен <span class="arithmatex">\(\kappa\)</span>, то <strong><span class="arithmatex">\(K=2\kappa\)</span></strong>. При такой другой записи порог по расстройке равен <span class="arithmatex">\(2\kappa\)</span>, а не <span class="arithmatex">\(\kappa\)</span>.</p>
+<p>Определим <span class="arithmatex">\(\Delta=\theta_1-\theta_2\)</span>, <span class="arithmatex">\(\Delta\omega=\omega_1-\omega_2\)</span> и развёрнутую среднюю фазу <span class="arithmatex">\(m=(\theta_1+\theta_2)/2\)</span>. Вычитая уравнения и используя нечётность синуса, получаем</p>
+<div class="arithmatex">\[
+\boxed{\dot\Delta=\Delta\omega-K\sin\Delta},\qquad
+\dot m=\frac{\omega_1+\omega_2}{2}=\bar\omega.
+\]</div>
+<p>При измерении времени в секундах <span class="arithmatex">\(\omega_i\)</span> и <span class="arithmatex">\(K\)</span> имеют размерность обратного времени; радиан трактуется как безразмерная угловая мера. Название поля, форма рисунка или количество его элементов сами по себе не определяют эти параметры.</p>
+<h3 id="_4">Утверждение<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Для <span class="arithmatex">\(K&gt;0\)</span> постоянная относительная фаза существует <strong>тогда и только тогда, когда</strong> <span class="arithmatex">\(|\Delta\omega|\leq K\)</span>. При строгом <span class="arithmatex">\(|\Delta\omega|&lt;K\)</span> на окружности имеются два различных равновесия:</p>
+<div class="arithmatex">\[
+\Delta_s=\arcsin(\Delta\omega/K),\qquad
+\Delta_u=\pi-\arcsin(\Delta\omega/K)\pmod{2\pi}.
+\]</div>
+<p><span class="arithmatex">\(\Delta_s\)</span> локально экспоненциально асимптотически устойчива как <strong>относительная фаза</strong>, а <span class="arithmatex">\(\Delta_u\)</span> неустойчива. На границе <span class="arithmatex">\(|\Delta\omega|=K\)</span> остаётся одно полуустойчивое равновесие, притягивающее лишь с одной локальной стороны; оно не является устойчивым по Ляпунову. При <span class="arithmatex">\(|\Delta\omega|&gt;K\)</span> происходит проскальзывание фаз. При <span class="arithmatex">\(K=0\)</span> результат определяется отдельно.</p>
+<h3 id="_5">Полное доказательство<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><strong>1. Корректность потока и существование равновесий.</strong> Правая часть <span class="arithmatex">\(f(x)=\Delta\omega-K\sin x\)</span> гладкая, <span class="arithmatex">\(|f'(x)|\leq K\)</span> и <span class="arithmatex">\(|f(x)|\leq|\Delta\omega|+K\)</span>. Поэтому решение единственно и продолжается для всех конечных времён. Условие равновесия <span class="arithmatex">\(f(x)=0\)</span> при <span class="arithmatex">\(K&gt;0\)</span> равносильно <span class="arithmatex">\(\sin x=\Delta\omega/K\)</span>. Диапазон синуса — <span class="arithmatex">\([-1,1]\)</span>; отсюда эквивалентность с <span class="arithmatex">\(|\Delta\omega|\leq K\)</span>. При строгом неравенстве синус достигает заданного значения ровно в двух точках одного периода, приведённых выше.</p>
+<p><strong>2. Устойчивая ветвь.</strong> Для <span class="arithmatex">\(x=\Delta_s\)</span> имеем <span class="arithmatex">\(\cos x&gt;0\)</span>. Выберем <span class="arithmatex">\(\eta&gt;0\)</span> и <span class="arithmatex">\(c&gt;0\)</span> так, чтобы <span class="arithmatex">\(\cos(x+e)\geq c\)</span> при <span class="arithmatex">\(|e|\leq\eta\)</span>. Такое соседство существует по непрерывности косинуса. Для ошибки <span class="arithmatex">\(e=\Delta-x\)</span> и <span class="arithmatex">\(V(e)=e^2/2\)</span> теорема о среднем даёт</p>
+<div class="arithmatex">\[
+\dot e=-K\bigl(\sin(x+e)-\sin x\bigr)
+=-K\cos(x+\xi)e,\qquad |\xi|\leq|e|.
+\]</div>
+<p>Следовательно,</p>
+<div class="arithmatex">\[
+\dot V=e\dot e\leq-Kce^2=-2KcV.
+\]</div>
+<p>Если <span class="arithmatex">\(|e(0)|&lt;\eta\)</span>, убывание <span class="arithmatex">\(V\)</span> не позволяет решению выйти из этого соседства. Интегрирование неравенства даёт <span class="arithmatex">\(|e(t)|\leq|e(0)|e^{-Kct}\)</span>. Тем самым доказаны локальная устойчивость и экспоненциальное притяжение. Линейная скорость затухания в самом равновесии равна</p>
+<div class="arithmatex">\[
+f'(\Delta_s)=-K\cos\Delta_s=-\sqrt{K^2-(\Delta\omega)^2}&lt;0.
+\]</div>
+<p>Это локальная линейная скорость, а не заявленная глобальная оценка для любых начальных фаз.</p>
+<p><strong>3. Неустойчивая ветвь.</strong> В точке <span class="arithmatex">\(\Delta_u\)</span> косинус отрицателен. Можно выбрать соседство, где <span class="arithmatex">\(\cos(\Delta_u+e)\leq-c&lt;0\)</span>. Тот же расчёт теперь даёт <span class="arithmatex">\(\dot V\geq2KcV\)</span>. Для любого ненулевого достаточно малого возмущения модуль ошибки увеличивается и достигает границы фиксированного малого соседства за конечное время. Следовательно, это равновесие неустойчиво.</p>
+<p><strong>4. Граница.</strong> Пусть <span class="arithmatex">\(\Delta\omega=K&gt;0\)</span>, <span class="arithmatex">\(x=\pi/2\)</span> и <span class="arithmatex">\(\Delta=x+e\)</span>. Тогда точно</p>
+<div class="arithmatex">\[
+\dot e=K(1-\cos e)=2K\sin^2(e/2)\geq0.
+\]</div>
+<p>Для малого <span class="arithmatex">\(e&lt;0\)</span> ошибка возрастает к нулю. Через равновесие она не перескакивает по единственности решения. Если бы её предел оставался отрицательным, правая часть имела бы положительную нижнюю границу рядом с этим пределом, что противоречило бы сходимости. Значит, слева есть притяжение. Для любого малого <span class="arithmatex">\(e&gt;0\)</span> ошибка возрастает и выходит из фиксированного правого соседства: на отрезке от <span class="arithmatex">\(e(0)&gt;0\)</span> до его правой границы скорость положительна и имеет положительный минимум. Сколь угодно близкие правые начальные условия поэтому покидают заданное соседство. Устойчивости по Ляпунову нет. При <span class="arithmatex">\(\Delta\omega=-K\)</span> замена <span class="arithmatex">\(\Delta\mapsto-\Delta\)</span> сводит задачу к предыдущей и меняет стороны местами. На окружности траектория может позднее обойти период и приблизиться с притягивающей стороны; это не восстанавливает утраченную локальную устойчивость.</p>
+<p><strong>5. Вне порога.</strong> Если <span class="arithmatex">\(|\Delta\omega|&gt;K\)</span>, знак <span class="arithmatex">\(f(\Delta)\)</span> совпадает со знаком <span class="arithmatex">\(\Delta\omega\)</span>, причём <span class="arithmatex">\(|f(\Delta)|\geq|\Delta\omega|-K&gt;0\)</span>. Развёрнутая разность фаз проходит любой конечный интервал за конечное время и не может стать постоянной. Это проскальзывание, а не фазовая фиксация.</p>
+<p><strong>6. Нулевая связь.</strong> При <span class="arithmatex">\(K=0\)</span> уравнение интегрируется точно:</p>
+<div class="arithmatex">\[
+\Delta(t)=\Delta(0)+\Delta\omega t.
+\]</div>
+<p>Если также <span class="arithmatex">\(\Delta\omega=0\)</span>, любая относительная фаза — равновесие. Малое возмущение остаётся постоянным: это нейтральная устойчивость без притяжения. Если <span class="arithmatex">\(\Delta\omega\ne0\)</span>, имеется равномерный дрейф. Делить на <span class="arithmatex">\(K\)</span> в этом случае нельзя.</p>
+<p><strong>7. Почему не доказана асимптотическая устойчивость всей пары фаз.</strong> Для любого постоянного <span class="arithmatex">\(a\)</span> одновременно с <span class="arithmatex">\((\theta_1,\theta_2)\)</span> решением является <span class="arithmatex">\((\theta_1+a,\theta_2+a)\)</span>. Возмущение общей фазы сохраняется, поскольку <span class="arithmatex">\(m(t)=m(0)+\bar\omega t\)</span>. Стабильность установлена после исключения этой нейтральной симметрии — для <span class="arithmatex">\(\Delta\)</span> на окружности. В запертой ветви обе частоты равны <span class="arithmatex">\(\bar\omega\)</span>, но при ненулевой расстройке сами фазы различны. Это завершает доказательство с точно указанной областью действия.</p>
+<table>
+<thead>
+<tr>
+<th>Условия</th>
+<th>Существование постоянной <span class="arithmatex">\(\Delta\)</span></th>
+<th>Устойчивость относительной фазы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$K&gt;0,\</td>
+<td>\Delta\omega</td>
+<td>&lt;K$</td>
+</tr>
+<tr>
+<td>$K&gt;0,\</td>
+<td>\Delta\omega</td>
+<td>=K$</td>
+</tr>
+<tr>
+<td>$K&gt;0,\</td>
+<td>\Delta\omega</td>
+<td>&gt;K$</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K=0,\ \Delta\omega=0\)</span></td>
+<td>Вся окружность</td>
+<td>Нейтральная, без притяжения</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K=0,\ \Delta\omega\ne0\)</span></td>
+<td>Нет</td>
+<td>Равномерный дрейф</td>
+</tr>
+</tbody>
+</table>
+<h2 id="math-charge-nonidentifiability">Теорема MATH-CHARGE-NONIDENTIFIABILITY: числовая подпись не определяет заряд в СИ<a class="headerlink" href="#math-charge-nonidentifiability" title="Permanent link">&para;</a></h2>
+<p>Рассмотрим только данное безразмерное число <span class="arithmatex">\(q=45\)</span> из подписи. Предположим даже наиболее простую линейную размерную модель <span class="arithmatex">\(Q=Q_0q\)</span>, где <span class="arithmatex">\(Q\)</span> измеряется в кулонах, а <span class="arithmatex">\(Q_0&gt;0\)</span> — неизвестный масштаб. Значение <span class="arithmatex">\(Q\)</span> <strong>неидентифицируемо</strong> без дополнительного определения <span class="arithmatex">\(Q_0\)</span>.</p>
+<p><strong>Доказательство контрпримером единственности.</strong> Дополнение A полагает <span class="arithmatex">\(Q_0=1\ \mathrm{C}\)</span> и даёт <span class="arithmatex">\(Q=45\ \mathrm{C}\)</span>. Дополнение B полагает <span class="arithmatex">\(Q_0=10^{-6}\ \mathrm{C}\)</span> и даёт <span class="arithmatex">\(Q=45\ \mathrm{\mu C}\)</span>. Обе модели сохраняют ту же подпись <span class="arithmatex">\(q=45\)</span>, но предсказывают заряды, различающиеся в миллион раз. Из посылки <span class="arithmatex">\(q=45\)</span> нельзя логически выбрать единственное значение <span class="arithmatex">\(Q\)</span>: для любого положительного масштаба получается ещё одно совместимое дополнение. Указание нескольких относительных чисел или их знаков не устраняет свободу общего множителя. Ни A, ни B не названы измеренной физической моделью.</p>
+<p>Это относится к понятиям 294, 434 и 435 как ограничение допустимого вывода из их подписей. Чтобы получить измеряемую физическую гипотезу, потребуются операциональное определение величины, единица, закон связи с наблюдаемым сигналом, калибровка и неопределённость. Назвать диаграмму «двуполярной», «триполярной» или «45-Charge» недостаточно. В коде <code>scale_charge_assuming_calibration(45)</code> без явно заданного масштаба вызывает ошибку; функция с масштабом проверяет только арифметику условного преобразования, а не его физическую обоснованность.</p>
+<h2 id="proposed_not_tested">Биологические гипотезы: статус <code>proposed_not_tested</code><a class="headerlink" href="#proposed_not_tested" title="Permanent link">&para;</a></h2>
+<p>Это <strong>проект регистрации</strong>, зафиксированный в репозитории до сбора каких-либо новых данных. Он не зарегистрирован во внешнем реестре и не прошёл независимую биологическую экспертизу. Исторические результаты двух статей уже известны составителю. Ни значения порогов ниже, ни число растений не объявляются оценками из этих статей. Никаких новых данных, успешных опытов или мощности 80% здесь не заявлено.</p>
+<h3 id="_6">Общие правила до начала исследования<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Популяция проекта — Arabidopsis thaliana, фон Columbia, линия DR5rev::GFP с подтверждённой идентичностью, начало развития соцветия. Предлагаемые условия — 22 °C, 16 часов света/8 часов темноты; состав среды, освещение, оптика, регистрация 3D-поверхности, фоновая коррекция и версия сегментации должны быть приложены к окончательной регистрации. Это условия <strong>нового протокола</strong>. Прочитанные приложения уточняют методы авторов, но не предоставляют фактические параметры нашей лаборатории, технического пилота и новых наблюдений. <a href="../empirical-execution/">Исполняемый процесс регистрации и анализа</a> сохраняет исходные пороги и отделяет синтетические проверки от реальных данных.</p>
+<p>До основной выборки необходим отдельный технический пилот: 12 растений, не включаемых в подтверждающий анализ. Он проверит жизнеспособность при съёмке, точность угла не хуже 2°, совместимость среды/растворителя и возможность наблюдать заданные стадии. Пилот не служит для выбора наиболее красивого угла или подгонки подтверждающих порогов. Если он потребует изменения протокола, выпускается новая версия до набора основной выборки с описанием изменения. <strong>Текущая версия не готова к началу эксперимента без этих технических спецификаций.</strong></p>
+<p>До обработки основных изображений фиксируются список растений/пар, блоки, случайное распределение вмешательства, временные окна, маски сегментации, параметры ниже и версия кода. Разметчик изображений не видит группу; анализатор не получает раскрытие групп до замораживания таблицы измерений. Нельзя исключать растение потому, что его угол не похож на золотой, узор оказался мутовчатым или лечение не дало ожидаемого эффекта. Полные исходные изображения, временные метки, признаки качества, исключения до рандомизации и пропуски публикуются вместе с анализом.</p>
+<p>Два первичных исхода используют по 10 000 стратифицированных bootstrap-перевыборок, seed <code>20261203</code>, двухсторонний <strong>номинальный 97.5% интервал</strong> каждый. Для семейства из двух исходов это заранее выбранная поправка Bonferroni; приближённый bootstrap не гарантирует точное конечновыборочное покрытие. Ресемплируются независимые растения либо рандомизированные пары <strong>внутри заранее заданных блоков</strong>. Клетки и органы не становятся независимыми репликами. Любой неполный первичный набор означает <code>inconclusive</code>: подставлять нулевую ошибку или отбрасывать неудачные растения запрещено. Пропуски и чувствительность анализируются отдельно. Численность фиксирована по проекту; добавление растений до получения желаемого результата запрещено.</p>
+<h3 id="bio-golden-angle-cohort">BIO-GOLDEN-ANGLE-COHORT: ограниченное утверждение об угле<a class="headerlink" href="#bio-golden-angle-cohort" title="Permanent link">&para;</a></h3>
+<p><strong>Гипотеза.</strong> В необработанной целевой популяции среднее по растениям абсолютное круговое отклонение последовательного угла образования примордиев от фиксированного золотого угла не превосходит 15°. Это гипотеза о среднем в указанном режиме, а не о каждом растении, органе или виде.</p>
+<p>Планируются 48 растений в трёх блоках по 16. Временная 3D-съёмка каждые два часа, максимум семь суток, задаёт хронологию примордиев. Первые три наблюдённых угловых приращения служат только для фиксации направления спирали <span class="arithmatex">\(s_i=\operatorname{sign}\sum_{j=1}^3\sin\delta_{ij}\)</span>. При нулевой или неразрешимой с учётом ошибки сумме направление считается неизвестным. Затем оцениваются <strong>следующие шесть</strong> приращений; направление не переопределяется по ним. Сохраняются также исходные знаковые углы и возможные смены направления.</p>
+<p>Для <span class="arithmatex">\(\alpha=360^\circ/\varphi^2\)</span> и каждого растения:</p>
+<div class="arithmatex">\[
+e_i=\frac16\sum_{j=1}^6
+\left|\operatorname{wrap}_{[-180^\circ,180^\circ]}
+(\delta_{ij}-s_i\alpha)\right|,\qquad
+\mu_e=\mathbb E[e_i].
+\]</div>
+<p>Каждое растение получает один вес. Векторная/круговая геометрия предотвращает ошибку, при которой 359° и 1° считаются далёкими углами. Свобода выбрать знак отдельно для каждого приращения исключена: чередование <span class="arithmatex">\(+\alpha,-\alpha\)</span> не считается одной устойчивой спиралью.</p>
+<p>Для полного набора из 48 растений верхняя граница интервала <span class="arithmatex">\(&lt;15^\circ\)</span> поддерживает гипотезу в исследованной области; нижняя <span class="arithmatex">\(&gt;15^\circ\)</span> её опровергает в этой области. Пересечение порога, равенство ему, неизвестное направление либо отсутствие шести последующих наблюдений дают неопределённый исход. Двурядный пример 180° имеет отклонение около 42.4922°: он показывает, что критерий способен отклонить незолотой узор. Это вычислительный контроль, а не проведённый биологический опыт.</p>
+<h3 id="bio-auxin-contrast">BIO-AUXIN-CONTRAST: проверяемое вмешательство<a class="headerlink" href="#bio-auxin-contrast" title="Permanent link">&para;</a></h3>
+<p><strong>Гипотеза.</strong> В целевой системе после 24 часов воздействия 20 µM NPA средний контраст пространственного сигнала DR5 ниже, чем при контроле растворителя, по меньшей мере на 0.10. Доза и время мотивированы рис. 2D Smith, стр. 1302; новая метрика и порог 0.10 выбраны для будущего протокола, не извлечены из рисунка как измеренный эффект.</p>
+<p>Планируются 48 заранее сформированных пар растений, всего 96, в трёх блоках по 16 пар. Пары формируются по партии и исходному размеру меристемы до вмешательства; внутри пары случайно назначаются NPA и контроль растворителя. Состав и одинаковая конечная концентрация растворителя фиксируются после технического пилота до рандомизации. Обработка и съёмка в паре выполняются одинаково, кроме NPA.</p>
+<p>В зарегистрированной периферической зоне L1 заранее фиксируются 24 равных азимутальных сектора. По скорректированной яркости в каждом секторе вычисляется</p>
+<div class="arithmatex">\[
+C_i=\frac{P_{90}-P_{10}}{P_{90}+P_{10}},\qquad
+d_p=C_{p,\mathrm{control}}-C_{p,\mathrm{NPA}},\qquad
+\mu_d=\mathbb E[d_p].
+\]</div>
+<p>Квантили получаются линейной интерполяцией упорядоченных 24 значений. Нулевой сигнал, невалидная маска или неустановленный фон — пропуск измерения, а не доказанная однородность. Контраст одинаковой положительной яркости равен нулю. Стратифицированный bootstrap применяется к 48 парным разностям, сохраняя блоки. Нижняя граница интервала <span class="arithmatex">\(&gt;0.10\)</span> поддерживает целевую величину эффекта; верхняя <span class="arithmatex">\(&lt;0.10\)</span> опровергает её; пересечение или касание порога даёт <code>inconclusive</code>.</p>
+<p>Отдельно регистрируются образование примордиев, локальные максимумы, жизнеспособность и PIN1, если его независимое измерение технически доступно. Гибель/повреждение более 10% клеток L1 в образце или сильная фототоксичность блокируют механистическое заключение, а не исключаются ради улучшения результата. Положительный эффект NPA поддержал бы участие чувствительного к этому вмешательству процесса в пространственной организации репортёра. Сам по себе он <strong>не доказывает</strong> конкретную формулу транспорта, исключительную роль PIN1, направление причинной связи между всеми компонентами или универсальность золотого угла. Для проверки именно правила поляризации PIN1 нужны отдельные измерения/вмешательства и независимая оценка альтернативных моделей; этого опыта здесь нет.</p>
+<h2 id="_7">Реализация и воспроизводимость<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><code>concept_engine/research_dynamics.py</code> реализует правильную нормировку пары, классификацию всех граничных режимов, RK4 как численную иллюстрацию, отказ от перевода подписи в СИ без масштаба, круговую ошибку, контраст и воспроизводимый bootstrap. Аналитическое решение при <span class="arithmatex">\(\Delta\omega=0\)</span>,
+<span class="arithmatex">\(\tan(\Delta(t)/2)=\tan(\Delta(0)/2)e^{-Kt}\)</span> в ветви <span class="arithmatex">\((-\pi,\pi)\)</span>, используется для независимой проверки интегратора. Численные тесты не заменяют приведённого доказательства.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PYTHONPATH</span><span class="o">=</span>concept_engine<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>concept_engine/test_research_dynamics.py<span class="w"> </span>-v
+</code></pre></div>
+<p>Для будущей полной таблицы независимых единиц, а не сгенерированных измерений, параметры анализа задаются явно:</p>
+<div class="highlight"><pre><span></span><code><span class="n">interval</span> <span class="o">=</span> <span class="n">bootstrap_mean_interval</span><span class="p">(</span>
+    <span class="n">unit_values</span><span class="p">,</span> <span class="n">strata</span><span class="o">=</span><span class="n">blocks</span><span class="p">,</span> <span class="n">resamples</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
+    <span class="n">confidence</span><span class="o">=</span><span class="mf">0.975</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">20261203</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Помощники анализа проверяют арифметические входы, но не удостоверяют происхождение изображений, полноту выборки или соблюдение регистрации. Решение <code>supported_in_scope</code> допустимо только после отдельной проверки полного протокола; оно не устанавливает универсальный биологический закон и не обновляет автоматически никакие флаги каталога. Все тестовые данные в <code>test_research_dynamics.py</code> синтетические.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

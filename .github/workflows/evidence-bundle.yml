@@ -5,6 +5,8 @@ on:
       - 'evidence_tools/**'
       - 'data/selector_v5_ci_2026-12-06/**'
       - 'data/selector_v5_bundle_audit_2026-12-06.json'
+      - 'data/selector_v6_ci_2026-12-06/**'
+      - 'data/selector_v6_bundle_audit_2026-12-06.json'
       - '.github/workflows/evidence-bundle.yml'
   push:
     branches: [main]
@@ -12,14 +14,23 @@ on:
       - 'evidence_tools/**'
       - 'data/selector_v5_ci_2026-12-06/**'
       - 'data/selector_v5_bundle_audit_2026-12-06.json'
+      - 'data/selector_v6_ci_2026-12-06/**'
+      - 'data/selector_v6_bundle_audit_2026-12-06.json'
       - '.github/workflows/evidence-bundle.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   preserved-evidence:
+    name: Preserved ${{ matrix.version }} evidence
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [v5, v6]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      EVIDENCE_VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,33 +43,49 @@ jobs:
           set -euo pipefail
           mkdir -p build/complete-evidence
           python -m unittest evidence_tools.test_bundle -v 2>&1 | tee build/complete-evidence/tests.log
-      - name: Audit the complete preserved v5 snapshot including its failed quality gate
+      - name: Audit the complete preserved snapshot including its failed quality gate
         run: >-
           python -m evidence_tools.bundle
+          --package data/selector_${{ matrix.version }}_ci_2026-12-06
           --output build/complete-evidence/replay.json
       - name: Keep historical quality failure explicit
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
+          version = os.environ['EVIDENCE_VERSION']
           result = json.loads(Path('build/complete-evidence/replay.json').read_text())
-          recorded = json.loads(Path('data/selector_v5_bundle_audit_2026-12-06.json').read_text())
+          recorded = json.loads(Path(f'data/selector_{version}_bundle_audit_2026-12-06.json').read_text())
           for field in ('head_sha', 'head_tree_sha', 'checkout_sha', 'ci_workflow_status',
-                        'model_quality_status', 'model_quality_failures'):
+                        'model_quality_status', 'model_quality_failures', 'failed_model_sources',
+                        'complete_model_report_coverage', 'results'):
               assert result[field] == recorded[field], field
           assert result['status'] == 'retained_evidence_verified'
-          assert result['model_quality_status'] == 'failed'
-          assert result['new_model_inference'] is False
+          assert result['ci_workflow_status'] == result['model_quality_status'] == 'failed'
+          assert result['complete_model_report_coverage'] is True
+          assert result['model_quality_failures'] == result['failed_model_sources'] == ['integration']
+          for field in ('new_model_inference', 'new_browser_execution', 'new_kernel_execution'):
+              assert result[field] is False, field
+          diagnostics = {
+              name: recorded['results'][name]['diagnostic_failures']
+              for name in recorded['model_quality_failures']
+          }
+          assert diagnostics and all(diagnostics.values()), 'Historical failure details are required'
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('## Preserved v5 evidence\n\n')
+              summary.write(f'## Preserved {version} evidence\n\n')
               summary.write('All retained artifacts and exact-source report replays verified.\n\n')
-              summary.write('**Historical v5 model quality remains FAILED:** integration challenge false abstention 6/24 exceeded the original 10% limit.\n\n')
+              summary.write(f"Evaluated source commit: `{recorded['head_sha']}`.\n\n")
+              summary.write(f'**Historical {version} model quality remains FAILED.**\n\n')
+              for name, failures in diagnostics.items():
+                  for failure in failures:
+                      summary.write(f'- **{name}:** {failure}\n')
+              summary.write('\n')
               summary.write('This successful job checks evidence integrity. Current model quality is checked independently by the live regression and knowledge integration workflows.\n')
           PY
       - name: Preserve audit and test evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: keum-complete-preserved-evidence
+          name: keum-complete-preserved-evidence-${{ matrix.version }}
           path: build/complete-evidence/
           retention-days: 30

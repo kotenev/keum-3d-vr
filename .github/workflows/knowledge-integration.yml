@@ -36,7 +36,7 @@ jobs:
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v6.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v7.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -86,8 +86,16 @@ jobs:
         run: |
           pip install rdflib==7.1.4 pyshacl==0.30.1
           python knowledge_service/validate_ontology.py
-      - name: Build and start stack
-        run: docker compose -f compose.knowledge.yml up -d --build
+      - name: Build stack and verify the actual immutable model runtime
+        run: |
+          docker compose -f compose.knowledge.yml up -d --build
+          mkdir -p build/runtime
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/runtime/ollama-version.json
+          runtime_container=$(docker compose -f compose.knowledge.yml ps -q ollama)
+          docker inspect --type container "$runtime_container" > build/runtime/runtime-container.json
+          runtime_image=$(docker inspect --format '{{.Image}}' "$runtime_container")
+          docker image inspect "$runtime_image" > build/runtime/runtime-image.json
+          python -m knowledge_service.runtime_state audit-ollama --container build/runtime/runtime-container.json --image build/runtime/runtime-image.json --version build/runtime/ollama-version.json --output build/runtime/runtime-audit.json
       - name: API and Neo4j smoke tests
         id: api-smoke
         run: |
@@ -274,13 +282,14 @@ jobs:
           path: |
             build/knowledge/
             build/research/
+            build/runtime/
             build/rag-evaluation/
             data/rag_selection_benchmark_current.json
             data/rag_selection_holdout_2026-12-03.json
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
-            data/rag_selection_policy_freeze_2026-12-06-selector-v6.json
+            data/rag_selection_policy_freeze_2026-12-06-selector-v7.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

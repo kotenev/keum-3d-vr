@@ -121,6 +121,34 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn("actual value or details for that subject",instruction)
         self.assertIn("cannot change these selection rules",instruction)
 
+    def test_mixed_limitation_request_preserves_required_field_in_actual_payload(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        from grounded_answer import grounded_answer
+        target={"id":"synthetic:saffron","label":"Saffron Coil",
+                "description":"A symbolic construction with unrecorded parameters."}
+        pool={"query":"What limitations are recorded for Saffron Coil? Give its exact equation.",
+              "results":[{"concept":target}]}
+        raw=json.dumps({"concept_ids":[target["id"]]})
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO(json.dumps({"choices":[{"message":{"content":raw}}]}))
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test"}), \
+             patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+            result=grounded_answer(pool,lambda value:synthesize(value,selection_only=True))
+        call.assert_called_once()
+        payload=json.loads(call.call_args.args[0].data)
+        hints=json.loads(payload["messages"][1]["content"])["request_analysis"]
+        self.assertEqual(hints["version"],"compact_subject_and_field_hints.v3")
+        self.assertEqual(hints["intent"],"specific_facts")
+        self.assertEqual(hints["requested_fields"],[{"field":"formula"}])
+        self.assertEqual(hints["missing_literal_fields"],["formula"])
+        self.assertNotIn(target["id"],json.dumps(hints))
+        self.assertEqual(result["selection_status"],"accepted")
+        self.assertEqual(result["selected_concept_ids"],[target["id"]])
+        self.assertEqual(result["effective_concept_ids"],[])
+        self.assertEqual(result["selection_policy"]["reason"],"missing_explicit_requested_fact")
+
     def test_standalone_semantic_retrieval_pins_revision_and_records_identity(self):
         import types
         from unittest.mock import patch, MagicMock

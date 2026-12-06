@@ -124,7 +124,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integration evidence changed"):
             module.original_v4_integration_evaluation(self.root)
 
-    def test_v6_distinguishes_previous_v5_from_original_v4_and_retains_failed_challenge(self):
+    def test_v7_distinguishes_previous_v6_from_original_v4_and_retains_both_failed_gates(self):
         manifest = module.read(self.root / module.MANIFEST)
         preceding = manifest["previous_ci_evaluation"]
         self.assertEqual(manifest["previous_freeze_manifest"], module.PREVIOUS.as_posix())
@@ -134,10 +134,13 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         self.assertTrue(preceding["complete_model_report_coverage"])
         self.assertEqual(preceding["workflow_conclusions"]["rag"], "success")
         self.assertEqual(preceding["workflow_conclusions"]["integration"], "failure")
-        self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["raw_exact_count"], 57)
-        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["raw_exact_count"], 54)
+        self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["raw_exact_count"], 58)
+        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["raw_exact_count"], 51)
         self.assertFalse(preceding["integration"]["accepted"])
-        self.assertEqual(preceding["integration"]["suites"]["challenge"]["false_abstention_rate"], 0.25)
+        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["pipeline_exact_count"], 53)
+        self.assertEqual(preceding["integration"]["suites"]["fixture"]["false_abstention_rate"], 4 / 24)
+        self.assertIn("complete-preserved-evidence", preceding["workflow_conclusions"])
+        self.assertEqual(preceding["integration"]["suites"]["challenge"]["false_abstention_rate"], 7 / 24)
         self.assertNotIn("previous_exposed_evaluation", manifest)
         self.assertNotIn("previous_integration_evaluation", manifest)
         self.assertEqual(manifest["historical_evaluation_files_sha256"][module.PREVIOUS_AUDIT.as_posix()],
@@ -148,13 +151,14 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                                  module.sha(path))
         self.assertIn("evidence_tools/bundle.py", manifest["implementation_files_sha256"])
 
-    def test_v5_artifact_report_log_or_exact_source_audit_cannot_be_substituted(self):
+    def test_v6_artifact_report_log_or_exact_source_audit_cannot_be_substituted(self):
         base = self.root / module.PREVIOUS_BUNDLE
         bundle = module.read(base / "bundle.json")
         integration = next(report for report in bundle["reports"] if report["kind"] == "integration")
-        paths = [base / "rag/isolated_2026_12_06/artifact.zip",
-                 base / "rag/bilingual_2026_12_04/live.json",
-                 base / "rag/isolated_2026_12_06/github-job.log.gz",
+        rag_source = next(source for source in bundle["sources"] if source["name"] == "rag")
+        rag_report = next(report for report in bundle["reports"] if report["kind"] == "rag")
+        paths = [base / rag_source["artifacts"][0]["path"],
+                 base / rag_report["path"], base / rag_source["logs"][0]["path"],
                  base / integration["acceptance"], base / "bundle.json", self.root / module.PREVIOUS_AUDIT]
         for path in paths:
             original = path.read_bytes()
@@ -165,7 +169,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             finally:
                 path.write_bytes(original)
 
-    def test_v5_audit_cannot_invent_acceptance_or_omit_failure_even_with_rebound_hash(self):
+    def test_v6_audit_cannot_invent_acceptance_or_omit_failure_even_with_rebound_hash(self):
         path = self.root / module.PREVIOUS_AUDIT
         original_bytes, original = path.read_bytes(), module.read(path)
         mutations = (
@@ -191,7 +195,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         finally:
             path.write_bytes(original_bytes)
 
-    def test_v5_bundle_cannot_drop_failed_workflow_even_with_rebound_hash(self):
+    def test_v6_bundle_cannot_drop_failed_workflow_even_with_rebound_hash(self):
         path = self.root / module.PREVIOUS_BUNDLE / "bundle.json"
         bundle = module.read(path)
         bundle["sources"] = [source for source in bundle["sources"] if source["name"] != "integration"]
@@ -241,6 +245,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             lambda value: value.update(implementer_had_read_challenge_cases_at_freeze=False),
             lambda value: value.update(challenge_path="data/different.json"),
             lambda value: value["runtime_identity"].update(llm_digest="0" * 64),
+            lambda value: value["runtime_identity"].update(llm_runtime_image="ollama/ollama:latest"),
             lambda value: value["validation"].update(live_regression_status="passed"),
             lambda value: value["suites"]["isolated_2026_12_06"]["thresholds"].update(min_end_to_end_exact_match=0.1),
             lambda value: value["suites"]["bilingual_2026_12_04"].update(original_quality_status="passed"),

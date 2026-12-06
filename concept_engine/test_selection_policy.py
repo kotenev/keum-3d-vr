@@ -83,6 +83,26 @@ class NamedScopeTests(unittest.TestCase):
         self.assertIn(target["description"], result["answer"])
         self.assertIn("not independent scientific verification", result["answer"])
 
+    def test_including_or_citing_named_comparison_entries_keeps_exact_subject_scope(self):
+        left, right = node("synthetic:saffron", "Saffron Coil"), node("synthetic:indigo", "Indigo Frame")
+        unrelated = node("synthetic:other", "Violet Badge")
+        for wording in ("include both entries", "cite both entries", "include their stored descriptions"):
+            query = "Compare the recorded descriptions of Saffron Coil and Indigo Frame; " + wording + "."
+            pool = context(query, left, right, unrelated)
+            result = grounded_answer(pool, choose())
+            self.assertEqual(selection_contract(pool)["intent"], "registry_comparison")
+            self.assertEqual(selector_request_hints(pool)["named_text_targets"], [left["label"], right["label"]])
+            self.assertEqual(result["selected_concept_ids"], [])
+            self.assertEqual(result["selection_status"], "abstained")
+            self.assertEqual(result["effective_concept_ids"], [left["id"], right["id"]])
+        for detail in ("include the exact equation", "cite the original publication",
+                       "include their measured masses", "include Missing Agate"):
+            pool = context("Compare Saffron Coil and Indigo Frame; " + detail + ".", left, right)
+            result = grounded_answer(pool, choose())
+            self.assertEqual(selection_contract(pool)["intent"], "other")
+            self.assertEqual(result["effective_concept_ids"], [])
+            self.assertFalse(result["selection_policy"]["changed"])
+
     def test_russian_quotation_noun_forms_complete_only_the_named_registry_text(self):
         target = node("synthetic:opal", "Полярная Решётка")
         for query in (
@@ -99,7 +119,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "subject_first_registry_selection.v6")
+                                 "subject_first_registry_selection.v7")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -464,6 +484,68 @@ class RequestedFieldTests(unittest.TestCase):
         self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
         self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [{"field": "source_filename"}])
 
+    def test_sentence_boundaries_and_additive_caveats_preserve_required_facts(self):
+        target = node("synthetic:saffron", "Saffron Coil", "A symbolic construction with unrecorded parameters.")
+        for query, field in (
+                ("What limitations are recorded for Saffron Coil? Give its exact equation.", "formula"),
+                ("Describe the limitations of Saffron Coil; provide its source filename.", "source_filename"),
+                ("Explain the limitations of Saffron Coil, give its source filename.", "source_filename"),
+                ("Explain the limitations of Saffron Coil, then give its exact formula.", "formula"),
+                ("Describe the limitations of Saffron Coil followed by its exact formula.", "formula"),
+                ("Describe the limitations of Saffron Coil, followed by its source filename.", "source_filename"),
+                ("What limitations are recorded for Saffron Coil:\nprovide its source filename.", "source_filename"),
+                ("Give the exact formula with its limitations for Saffron Coil.", "formula"),
+                ("Give the source filename for Saffron Coil, including its limitations.", "source_filename"),
+                ("Назови ограничения Saffron Coil. Укажи номер страницы первоисточника.", "printed_page"),
+                ("Назови ограничения Saffron Coil, укажи имя файла.", "source_filename"),
+                ("Назови ограничения Saffron Coil, затем укажи имя файла.", "source_filename"),
+                ("Объясни ограничения Saffron Coil далее приведи точную формулу.", "formula"),
+                ("Приведи формулу Saffron Coil с её ограничениями.", "formula")):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                result = grounded_answer(pool, choose(target["id"]))
+                self.assertIn(field, [item["field"] for item in selection_contract(pool)["requested_fields"]])
+                self.assertEqual(result["selected_concept_ids"], [target["id"]])
+                self.assertEqual(result["selection_status"], "accepted")
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertEqual(result["selection_policy"]["reason"], "missing_explicit_requested_fact")
+                self.assertEqual(selector_request_hints(pool)["intent"], "specific_facts")
+
+    def test_absence_clause_does_not_invent_additional_values_or_cancel_supported_ones(self):
+        target = node("synthetic:saffron", "Saffron Coil", "Source saffron_scan.jpg; the printed page is unknown.")
+        for query in (
+                "Give the source filename for Saffron Coil. Explain its printed page limitation.",
+                "Explain the printed page limitation for Saffron Coil; give its source filename.",
+                "Give the source filename for Saffron Coil with its printed page limitations."):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                self.assertEqual(selection_contract(pool)["requested_fields"], [{"field": "source_filename"}])
+                self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [target["id"]])
+                refused = grounded_answer(pool, choose())
+                self.assertEqual(refused["effective_concept_ids"], [])
+                self.assertFalse(refused["selection_policy"]["changed"])
+        for query in (
+                "What page limitations are recorded for Saffron Coil?",
+                "Is a source filename recorded for Saffron Coil?",
+                "Are the formula and source filename recorded for Saffron Coil?",
+                "Is a formula with its printed page recorded for Saffron Coil?",
+                "Указаны ли формула и имя файла для Saffron Coil?",
+                "Какие ограничения формулы записаны для Saffron Coil?",
+                "What limitations are recorded with respect to the formula for Saffron Coil?"):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                self.assertEqual(selection_contract(pool)["requested_fields"], [])
+                self.assertEqual(selector_request_hints(pool)["intent"], "recorded_limitation")
+
+    def test_punctuation_and_fact_words_in_names_are_masked_before_limitation_clause_split(self):
+        for label in ("Saffron. Formula; Page and Filename", "Saffron, then Give Formula",
+                      "Saffron, затем Укажи Формулу"):
+            target = node("synthetic:punctuated", label, "An unverified symbolic construction.")
+            query = "Describe the limitations of " + label + "; give its source filename."
+            pool = context(query, target)
+            self.assertEqual(selection_contract(pool)["requested_fields"], [{"field": "source_filename"}])
+            self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [])
+
     def test_counts_are_about_objects_not_metadata_or_a_number_inside_the_name(self):
         query = "How many leaves are shown in Amber Atlas?"
         for description in ("Illustration scan_192.jpg, printed page 12. An arrangement of leaves.",
@@ -622,6 +704,21 @@ class RequestedFieldTests(unittest.TestCase):
 
 
 class SelectorProjectionTests(unittest.TestCase):
+    def test_named_locator_prefixes_cannot_suppress_additional_detail_requests(self):
+        target = node("synthetic:saffron", "Saffron Coil", "A recorded symbolic assertion.")
+        for prefix in ("Which entry records the claim", "Which registry entry records the claim",
+                       "Where is the claim recorded"):
+            for suffix, field in (("with its mapping table", "explicit_mapping"),
+                                  ("with its procedure", "ordered_procedure"),
+                                  ("with its printed page", "printed_page"),
+                                  ("and provide its publication", "origin_publication")):
+                query = prefix + " " + suffix + "?"
+                with self.subTest(query=query):
+                    pool = context(query, target)
+                    self.assertIn(field, [item["field"] for item in selection_contract(pool)["requested_fields"]])
+                    self.assertNotIn("answer_scope", selector_request_hints(pool))
+                    self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [])
+
     def test_locating_recorded_assertion_does_not_demand_its_formula_or_complete_a_refusal(self):
         target = node("synthetic:claim", "Amber Recurrence Assertion",
                       "A recorded symbolic recurrence claim; no equation is supplied.")

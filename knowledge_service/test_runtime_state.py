@@ -7,8 +7,8 @@ import unittest
 from unittest.mock import patch
 
 from knowledge_service.runtime_state import (
-    GraphCache, audit_model, audit_points, embedding_identity, graph_revision,
-    index_spec, DEFAULT_LLM_DIGEST, DEFAULT_LLM_MODEL,
+    GraphCache, audit_model, audit_points, audit_ollama_runtime, embedding_identity, graph_revision,
+    index_spec, main, DEFAULT_LLM_DIGEST, DEFAULT_LLM_MODEL, DEFAULT_OLLAMA_IMAGE,
 )
 
 
@@ -99,6 +99,56 @@ class RuntimeStateTests(unittest.TestCase):
                               ({"models": [{**row, "digest": "0" * 64}]}, DEFAULT_LLM_DIGEST),
                               ({"models": [row]}, "latest")):
             self.assertFalse(audit_model(metadata, DEFAULT_LLM_MODEL, pin)["current"])
+
+    def test_runtime_audit_links_manifest_to_running_container_image(self):
+        # A manifest digest is not the container's image configuration digest.
+        image_id = "sha256:" + "a" * 64
+        container = [{"Config": {"Image": DEFAULT_OLLAMA_IMAGE}, "Image": image_id,
+                      "State": {"Running": True}}]
+        image = [{"Id": image_id, "RepoDigests": [DEFAULT_OLLAMA_IMAGE]}]
+        version = {"version": "0.40.20"}
+        report = audit_ollama_runtime(container, image, version)
+        self.assertTrue(report["current"])
+        self.assertTrue(all(report["checks"].values()))
+        self.assertNotEqual(report["container_image_id"], DEFAULT_OLLAMA_IMAGE.split("@", 1)[1])
+        changed = audit_ollama_runtime(container, image, {"version": "0.40.21"})
+        self.assertNotEqual(report["source_metadata_sha256"]["version"], changed["source_metadata_sha256"]["version"])
+
+    def test_mutable_missing_stopped_or_mismatched_runtime_never_passes(self):
+        image_id = "sha256:" + "a" * 64
+        container = [{"Config": {"Image": DEFAULT_OLLAMA_IMAGE}, "Image": image_id,
+                      "State": {"Running": True}}]
+        image = [{"Id": image_id, "RepoDigests": [DEFAULT_OLLAMA_IMAGE]}]
+        version = {"version": "0.40.20"}
+        mutations = (
+            ([], image, version, DEFAULT_OLLAMA_IMAGE),
+            (container * 2, image, version, DEFAULT_OLLAMA_IMAGE),
+            (container, image * 2, version, DEFAULT_OLLAMA_IMAGE),
+            ([{**container[0], "Config": {"Image": "ollama/ollama:latest"}}], image, version, DEFAULT_OLLAMA_IMAGE),
+            ([{**container[0], "Config": []}], image, version, DEFAULT_OLLAMA_IMAGE),
+            ([{**container[0], "State": {"Running": False}}], image, version, DEFAULT_OLLAMA_IMAGE),
+            ([{**container[0], "Image": "sha256:" + "b" * 64}], image, version, DEFAULT_OLLAMA_IMAGE),
+            (container, [{**image[0], "RepoDigests": ["ollama/ollama@sha256:" + "c" * 64]}], version, DEFAULT_OLLAMA_IMAGE),
+            (container, [{**image[0], "RepoDigests": None}], version, DEFAULT_OLLAMA_IMAGE),
+            (container, image, {}, DEFAULT_OLLAMA_IMAGE),
+            (container, image, {"version": " "}, DEFAULT_OLLAMA_IMAGE),
+            (container, image, version, "ollama/ollama:latest"),
+        )
+        for observed_container, observed_image, observed_version, expected in mutations:
+            with self.subTest(container=observed_container, image=observed_image, version=observed_version, expected=expected):
+                self.assertFalse(audit_ollama_runtime(observed_container, observed_image, observed_version, expected)["current"])
+
+    def test_runtime_cli_preserves_failure_report_and_returns_nonzero(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name, value in (("container", []), ("image", []), ("version", {"version": "0.40.20"})):
+                (root / (name + ".json")).write_text(json.dumps(value), encoding="utf-8")
+            out = root / "runtime-audit.json"
+            arguments = ["audit-ollama", "--output", str(out)]
+            for name in ("container", "image", "version"):
+                arguments += ["--" + name, str(root / (name + ".json"))]
+            self.assertEqual(main(arguments), 1)
+            self.assertFalse(json.loads(out.read_text())["current"])
 
 
 if __name__ == "__main__":

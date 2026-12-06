@@ -6,7 +6,7 @@ on:
       - 'knowledge_service/**'
       - 'validation/current_rag.py'
       - 'validation/test_current_rag.py'
-      - 'data/rag_selection_policy_freeze_2026-12-06-selector-v6.json'
+      - 'data/rag_selection_policy_freeze_2026-12-06-selector-v7.json'
       - 'data/isolated_rag_2026-12-04/**'
       - 'data/isolated_rag_2026-12-06/**'
       - 'data/isolated_rag_first_run_2026-12-06/**'
@@ -40,8 +40,13 @@ jobs:
           python -m validation.current_rag offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
       - name: Start exact runtime and observe its installed model
         run: |
-          docker run -d --name keum-current-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
+          runtime_image=$(python -c 'from knowledge_service.runtime_state import DEFAULT_OLLAMA_IMAGE; print(DEFAULT_OLLAMA_IMAGE)')
+          docker run -d --name keum-current-ollama -p 127.0.0.1:11434:11434 "$runtime_image"
           curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/current-rag/ollama-version.json
+          docker inspect --type container keum-current-ollama > build/current-rag/runtime-container.json
+          runtime_image_id=$(docker inspect --format '{{.Image}}' keum-current-ollama)
+          docker image inspect "$runtime_image_id" > build/current-rag/runtime-image.json
+          python -m knowledge_service.runtime_state audit-ollama --container build/current-rag/runtime-container.json --image build/current-rag/runtime-image.json --version build/current-rag/ollama-version.json --output build/current-rag/runtime-audit.json
           docker exec keum-current-ollama ollama pull qwen2.5:3b
           curl -fsS http://localhost:11434/api/tags > build/current-rag/observed-model-metadata.json
           curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/current-rag/warmup.json
@@ -65,7 +70,7 @@ jobs:
           path: |
             data/isolated_rag_2026-12-04/
             data/isolated_rag_2026-12-06/
-            data/rag_selection_policy_freeze_2026-12-06-selector-v6.json
+            data/rag_selection_policy_freeze_2026-12-06-selector-v7.json
             build/current-rag/
           retention-days: 30
       - name: Stop disposable runtime

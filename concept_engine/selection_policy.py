@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v6"
-SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v2"
+POLICY_VERSION = "subject_first_registry_selection.v7"
+SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v3"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -93,7 +93,7 @@ _FRAME_WORDS = set("""
     record records recorded registry register catalog catalogue entry entries
     quote quotes quoting show give provide explain compare comparison contrast
     list tell term terms name names named mean means meaning corresponding
-    stored saved wording text texts return reproduce verbatim card cards
+    stored saved wording text texts return reproduce verbatim card cards include cite
     id ids identifier identifiers
     в во из для о об по с со и или а у к на за только пожалуйста мне нам его её
     ее их этой этого эти это этот тот ту данного данной соответствующее базового
@@ -322,13 +322,102 @@ def _count_word(word):
     return word
 
 
+def _recorded_presence_request(text):
+    return bool(re.search(
+        r"^(?:is|are|was|were)\b.*\b(?:recorded|stated|given|known|missing|absent)\b"
+        r"|^(?:does|do)\b.*\b(?:record|state|give|specify|mention)\b"
+        r"|\b(?:указан\w*|извест\w*|записан\w*|отсутству\w*|есть)\s+ли\b", text, re.I))
+
+
 def _reported_absence_request(text):
     """An explicit question about a recorded limitation is not a value request."""
     return bool(re.search(
-        r"\b(?:limitation|limitations|caveat|caveats|uncertainty|ограничени\w*|оговорк\w*|неопредел[её]нност\w*)\b"
-        r"|^(?:is|are|was|were)\b.*\b(?:recorded|stated|given|known|missing|absent)\b"
-        r"|^(?:does|do)\b.*\b(?:record|state|give|specify|mention)\b"
-        r"|\b(?:указан\w*|извест\w*|записан\w*|отсутству\w*|есть)\s+ли\b", text, re.I))
+        r"\b(?:limitations?|caveats?|uncertainty|ограничени\w*|оговорк\w*|неопредел[её]нност\w*)\b",
+        text, re.I)) or _recorded_presence_request(text)
+
+
+def _query_without_named_labels(query, names):
+    """Mask complete matched names while retaining request punctuation.
+
+    Token-only residuals cannot distinguish a limitation question from a new
+    sentence demanding its value. Masking precedes clause splitting so a
+    semicolon, period or conjunction inside a registry label is not a request
+    boundary. Matching uses the same Unicode/token rules as named_entities.
+    """
+    text = unicodedata.normalize("NFKC", str(query)).casefold()
+    tokens = list(re.finditer(r"[^\W_]+", text))
+    token_words = [token.group() for token in tokens]
+    spans = []
+    for record in names["records"]:
+        label = words(record["label"])
+        for start in range(len(tokens) - len(label) + 1):
+            if label and token_words[start:start + len(label)] == label:
+                spans.append((tokens[start].start(), tokens[start + len(label) - 1].end()))
+    # Replace from the right, merging overlapping exact-name occurrences.
+    merged = []
+    for start, end in sorted(spans):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    for start, end in reversed(merged):
+        text = text[:start] + " " + text[end:]
+    return text
+
+
+_DETAIL_MODIFIER = (
+    r"(?:the|its|their|an?|all|these|known|recorded|exact|explicit|complete|original|"
+    r"е[её]|его|их|все|всеми|известн\w*|записан\w*|точн\w*|явн\w*|полн\w*|исходн\w*)"
+)
+_SUPPLEMENTARY_DETAIL = re.compile(
+    r"\b(?:with|including|followed\s+by|с|со|включая)\s+(?=(?:" + _DETAIL_MODIFIER + r"\s+){0,4}"
+    r"(?:limitations?|caveats?|uncertainty|formulas?|equations?|(?:source\s+)?filename|"
+    r"file\s+name|(?:printed\s+)?pages?|mapping\s+table|procedure|steps|publication|"
+    r"ограничени\w*|оговорк\w*|неопредел[её]нност\w*|формул\w*|уравнени\w*|"
+    r"имен\w*\s+файл\w*|файл\w*|(?:печатн\w*\s+)?страниц\w*|"
+    r"таблиц\w*\s+соответств\w*|процедур\w*|шаг\w*|публикаци\w*)\b)", re.I)
+_REQUEST_DIRECTIVE = (
+    r"(?:what|which|how|give|provide|show|supply|return|write|include|produce|state|"
+    r"describe|explain|cite|derive|calculate|compute|что|каков\w*|какой|какая|сколько|"
+    r"дай|дайте|приведи|приведите|покажи|покажите|напиши|напишите|укажи|укажите|"
+    r"назови|назовите|объясни|объясните|выведи|выведите|вычисли|вычислите)"
+)
+
+
+def _limitation_value_clauses(names, query):
+    """Keep separately requested values; a limitation applies to its clause."""
+    text = _query_without_named_labels(query, names) if query else " ".join(names["residual_words"])
+    # A comma or 'then' only starts a new request before an actual directive;
+    # ordinary noun lists remain in the original limitation/presence scope.
+    sentences = re.split(
+        r"[;:?!\n]+|\.(?=\s+\S)|,\s*(?:(?:then|затем|далее)\s+)?(?=" + _REQUEST_DIRECTIVE + r"\b)"
+        r"|\b(?:then|затем|далее)\s+(?=" + _REQUEST_DIRECTIVE + r"\b)", text)
+    values = []
+    for sentence in sentences:
+        conjunction = r"\b(?:and|but|also|и|но|также|а)\b"
+        if _recorded_presence_request(" ".join(words(sentence))):
+            # 'Are the equation and filename recorded?' asks whether both
+            # exist, not for their values. Only a new directive/question
+            # leaves that yes/no scope.
+            conjunction += r"(?=\s+" + _REQUEST_DIRECTIVE + r"\b)"
+        for clause in re.split(conjunction, sentence):
+            # A value plus its caveats is still a value request. Restrict
+            # additive prepositions to concrete detail nouns: 'with respect
+            # to a formula' is not a request for the equation itself.
+            parts = (_SUPPLEMENTARY_DETAIL.split(clause)
+                     if _reported_absence_request(clause) and not _recorded_presence_request(" ".join(words(clause)))
+                     else [clause])
+            values.extend(" ".join(words(part)) for part in parts
+                          if words(part) and not _reported_absence_request(" ".join(words(part))))
+    return values
+
+
+def _explicit_detail_request(text, field_pattern):
+    """A locator/classification may also explicitly ask to supply a detail."""
+    return bool(re.search(
+        r"\b(?:give|provide|show|supply|return|write|include|produce|state|with|including|"
+        r"дай|дайте|приведи|приведите|покажи|покажите|напиши|напишите|укажи|укажите|"
+        r"добавь|с|со|включая)(?:\s+\w+){0,3}\s+(?:" + field_pattern + r")\b", text, re.I))
 
 
 def _recorded_assertion_lookup(text):
@@ -375,15 +464,15 @@ def _requested_fields(names, query=""):
         # A limitation in one clause cannot cancel a value requested in a
         # different clause. Conversely, its absent field must not contaminate
         # an independent, answerable filename/value request.
-        clauses = re.split(r"\b(?:and|but|also|и|но|также|а)\b", text)
-        value_clauses = [clause.strip() for clause in clauses if clause.strip() and not _reported_absence_request(clause.strip())]
-        if len(clauses) == 1 or not value_clauses:
+        value_clauses = _limitation_value_clauses(names, query)
+        if not value_clauses:
             return [], "recorded_limitation"
         text = " ".join(value_clauses)
     classification = bool(_CLASSIFICATION.search(text))
     descriptive = classification or bool(_DESCRIPTIVE_LOOKUP.search(text))
     fields = []
     precise_page = re.search(r"\bpage\s+number\b|\bномер\w*\s+страниц\w*|\b(?:exact|точн\w*)\s+(?:printed\s+|печатн\w*\s+)?(?:page|страниц\w*)", text, re.I)
+    precise_page = precise_page or _explicit_detail_request(text, r"pages?|страниц\w*")
     if re.search(r"\b(?:pages?|страниц\w*)\b", text, re.I) and (not descriptive or precise_page):
         fields.append({"field": "printed_page"})
     if re.search(r"\b(?:filename|file\s+name|файл\w*)\b", text, re.I):
@@ -396,7 +485,8 @@ def _requested_fields(names, query=""):
     precise_steps = ((not classification and re.search(r"\b(?:steps|шаг\w*)\b", text, re.I)) or re.search(
         r"\bstep\s+by\s+step\b|\b(?:exact|точн\w*)\s+(?:sequence|procedure|steps|последовательност\w*|порядк\w*|шаг\w*)"
         r"|\b(?:list|give|provide|perform|execute|перечисл\w*|выполн\w*)(?:\s+\w+){0,3}\s+(?:steps|шаг\w*)", text, re.I))
-    if re.search(r"\b(?:sequence|steps|procedure|порядк\w*|последовательност\w*|шаг\w*)\b", text, re.I) and (not descriptive or precise_steps):
+    precise_steps = precise_steps or _explicit_detail_request(text, r"sequence|steps|procedure|порядк\w*|последовательност\w*|процедур\w*|шаг\w*")
+    if re.search(r"\b(?:sequence|steps|procedure|порядк\w*|последовательност\w*|процедур\w*|шаг\w*)\b", text, re.I) and (not descriptive or precise_steps):
         fields.append({"field": "ordered_procedure"})
     precise_formula = re.search(r"\b(?:exact|explicit|точн\w*|явн\w*)(?:\s+\w+){0,2}\s+(?:formulas?|equations?|формул\w*|уравнени\w*)", text, re.I)
     precise_formula = precise_formula or re.search(
@@ -425,11 +515,13 @@ def _requested_fields(names, query=""):
                                               r"|\b(?:год|дат[ау])\s+создания\b", text, re.I))):
         fields.append({"field": "origin_year"})
     precise_publication = re.search(r"\b(?:original|initial|первоначальн\w*)\s+(?:publication|публикаци\w*)", text, re.I)
+    precise_publication = precise_publication or _explicit_detail_request(text, r"publication|публикаци\w*")
     if re.search(r"\b(?:publication|публикаци\w*)\b", text, re.I) and (not descriptive or precise_publication):
         fields.append({"field": "origin_publication"})
     mapping = re.search(r"\b(?:mapping|matching|correspondences?|сопоставлен\w*|соответств\w*)\b", text, re.I)
     explicit_table = re.search(r"\b(?:table|таблиц\w*)\b", text, re.I)
     precise_table = re.search(r"\b(?:complete|exact|one\s+to\s+one|полн\w*|точн\w*|взаимно\s+однозначн\w*)\b", text, re.I)
+    precise_table = precise_table or _explicit_detail_request(text, r"table|таблиц\w*")
     if mapping and explicit_table and (not descriptive or precise_table):
         fields.append({"field": "explicit_mapping"})
     goal = ("recorded_assertion_lookup" if assertion_lookup and not fields else

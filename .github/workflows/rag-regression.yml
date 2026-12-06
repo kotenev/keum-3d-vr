@@ -1,22 +1,28 @@
-name: KEUM exposed bilingual RAG regression
+name: KEUM current exposed RAG regressions
 on:
   pull_request:
     paths:
       - 'concept_engine/**'
       - 'knowledge_service/**'
-      - 'validation/rag_regression.py'
-      - 'validation/test_rag_regression.py'
-      - 'data/rag_selection_policy_freeze_2026-12-06-retrieval.json'
+      - 'validation/current_rag.py'
+      - 'validation/test_current_rag.py'
+      - 'data/rag_selection_policy_freeze_2026-12-06-evidence.json'
       - 'data/isolated_rag_2026-12-04/**'
-      - 'data/rag_evaluation_runs/2026-12-04-isolated-original/**'
+      - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
       - '.github/workflows/rag-regression.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   exposed-regression:
+    name: Exposed ${{ matrix.suite }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [bilingual_2026_12_04, isolated_2026_12_06]
     env:
       KEUM_LLM_BASE_URL: http://localhost:11434/v1
       KEUM_LLM_MODEL: qwen2.5:3b
@@ -26,37 +32,41 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.11'
-      - name: Verify the original failure, immutable cases and current implementation
+      - name: Verify the new implementation and both unchanged sealed suites
         run: |
-          python -m unittest validation.test_rag_regression -v
-          python -m validation.rag_regression verify
-          python -m validation.rag_regression offline --output build/rag-regression/offline.json
-      - name: Start exact runtime and capture observed model identity
+          python -m unittest validation.test_current_rag -v
+          python -m validation.current_rag verify
+          python -m validation.current_rag offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
+      - name: Start exact runtime and observe its installed model
         run: |
-          docker run -d --name keum-regression-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
-          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/rag-regression/ollama-version.json
-          docker exec keum-regression-ollama ollama pull qwen2.5:3b
-          curl -fsS http://localhost:11434/api/tags > build/rag-regression/observed-model-metadata.json
-          curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/rag-regression/warmup.json
-      - name: Evaluate all exposed questions with the original strict thresholds
-        run: python -m validation.rag_regression run --output build/rag-regression/inference --observed-metadata build/rag-regression/observed-model-metadata.json
+          docker run -d --name keum-current-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/current-rag/ollama-version.json
+          docker exec keum-current-ollama ollama pull qwen2.5:3b
+          curl -fsS http://localhost:11434/api/tags > build/current-rag/observed-model-metadata.json
+          curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/current-rag/warmup.json
+      - name: Evaluate every case with its original strict thresholds
+        run: >-
+          python -m validation.current_rag run
+          --suite ${{ matrix.suite }}
+          --output build/current-rag/inference
+          --observed-metadata build/current-rag/observed-model-metadata.json
       - name: Capture actual runtime evidence including failures
         if: always()
         run: |
-          mkdir -p build/rag-regression
-          docker inspect keum-regression-ollama > build/rag-regression/container.json || true
-          docker logs keum-regression-ollama > build/rag-regression/ollama.log 2>&1 || true
-      - name: Preserve complete responses and both original and current evidence
+          mkdir -p build/current-rag
+          docker inspect keum-current-ollama > build/current-rag/container.json || true
+          docker logs keum-current-ollama > build/current-rag/ollama.log 2>&1 || true
+      - name: Preserve complete responses, original questions and the current freeze
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: exposed-bilingual-rag-regression
+          name: exposed-rag-${{ matrix.suite }}
           path: |
             data/isolated_rag_2026-12-04/
-            data/rag_selection_policy_freeze_2026-12-06-retrieval.json
-            data/rag_evaluation_runs/2026-12-04-isolated-original/
-            build/rag-regression/
+            data/isolated_rag_2026-12-06/
+            data/rag_selection_policy_freeze_2026-12-06-evidence.json
+            build/current-rag/
           retention-days: 30
       - name: Stop disposable runtime
         if: always()
-        run: docker rm -f keum-regression-ollama || true
+        run: docker rm -f keum-current-ollama || true

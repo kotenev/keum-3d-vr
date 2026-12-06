@@ -31,12 +31,12 @@ jobs:
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python -m validation.rag_regression verify
+          python -m validation.current_rag verify
           python - <<'PY'
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-retrieval.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-evidence.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -47,7 +47,7 @@ jobs:
           challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
           assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
           assert manifest["implementer_had_read_challenge_cases_at_freeze"] is True
-          assert manifest["evaluation_role"] == "exposed_regression_after_retrieval_revision"
+          assert manifest["evaluation_role"] == "exposed_regression_after_two_isolated_failures"
           previous_path = Path(manifest["previous_freeze_manifest"])
           assert hashlib.sha256(previous_path.read_bytes()).hexdigest() == manifest["previous_freeze_manifest_sha256"]
           for name, expected_sha in manifest["historical_failure_files_sha256"].items():
@@ -280,7 +280,7 @@ jobs:
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
-            data/rag_selection_policy_freeze_2026-12-04-attribution.json
+            data/rag_selection_policy_freeze_2026-12-06-evidence.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

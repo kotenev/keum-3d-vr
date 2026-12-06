@@ -2,16 +2,16 @@
 
 This module knows labels and descriptions, not evaluation cases or gold IDs.
 It can complete an unambiguous request to quote named records, and refuse a
-physical conversion whose unit-bearing calibration is missing. Other semantic
-questions remain the selector's responsibility. None of these checks verifies
-the scientific truth of a registry description.
+selection when a specifically requested factual field has no literal support.
+Field matches are necessary textual cues, not semantic or scientific proof;
+the selector still determines whether they answer the question.
 """
 import math
 import re
 import unicodedata
 
 
-POLICY_VERSION = "named_registry_scope_units_and_attribution.v3"
+POLICY_VERSION = "named_registry_scope_requested_fields.v4"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -199,9 +199,10 @@ _UNIT_FAMILIES = {
     "electric_charge": (r"(?:[µμukmn]?C|(?:мк|м|н|к)?Кл|(?i:(?:micro|milli|nano|kilo)?coulombs?|(?:микро|милли|нано|кило)?кулон(?:а|ов|ах|ы)?))", {"coulomb", "coulombs", "кулон", "кулона", "кулонах", "кулоны", "кулонов"}),
     "magnetic_flux_density": (r"(?:[µμumn]?T|(?:мк|м|н)?Тл|(?i:(?:micro|milli|nano)?teslas?|(?:микро|милли|нано)?тесл(?:а|ах|ы)?))", {"tesla", "teslas", "тесла", "теслах", "теслы", "тесл"}),
     "mass": (r"(?:kg|g|mg|кг|г|мг|(?i:(?:micro|milli|kilo)?grams?|(?:микро|милли|кило)?грамм(?:а|ов|ах|ы)?))", {"kilogram", "kilograms", "grams", "килограммах", "килограмм", "килограмма", "килограммов"}),
-    "length": (r"(?:km|cm|mm|nm|[µμu]?m|(?:мк|м|с|н|к)?м|(?i:(?:nano|micro|milli|centi|kilo)?met(?:er|re)s?|(?:нано|микро|милли|санти|кило)?метр(?:а|ов|ах|ы)?))", {"meter", "meters", "metre", "metres", "метрах", "метр", "метра", "метров"}),
+    "length": (r"(?:km|cm|mm|nm|[µμu]?m|(?:мк|м|с|н|к)?м|(?i:(?:nano|micro|milli|centi|kilo)?met(?:er|re)s?|(?:нано|микро|милли|санти|кило)?метр(?:а|ов|ах|ы)?))", {"meter", "meters", "metre", "metres", "centimeter", "centimeters", "centimetre", "centimetres", "millimeter", "millimeters", "millimetre", "millimetres", "метрах", "метр", "метра", "метров", "сантиметр", "сантиметра", "сантиметров", "сантиметрах", "миллиметр", "миллиметра", "миллиметров", "миллиметрах"}),
     "energy": (r"(?:[µμumk]?J|(?:мк|м|к)?Дж|(?i:(?:micro|milli|kilo)?joules?|(?:микро|милли|кило)?джоул(?:ь|я|ей|ях|и)))", {"joule", "joules", "джоуль", "джоуля", "джоулях", "джоулей"}),
     "frequency": (r"(?:[mkMGT]?Hz|[мкМГ]?Гц|(?i:(?:milli|kilo|mega|giga)?hertz|(?:милли|кило|мега|гига)?герц(?:а|ов|ах|ы)?))", {"hertz", "герц", "герца", "герцах", "герцов"}),
+    "angle": (r"(?:°|(?i:degrees?|градус(?:а|ов|ах|ы)?))", {"degree", "degrees", "градус", "градуса", "градусах", "градусов"}),
 }
 _NUMBER = r"(?<![\w.])[+-]?(?:\d+(?:[.,]\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
 _DENIED_CALIBRATION = re.compile(
@@ -218,6 +219,7 @@ _QUANTITY_WORDS = {
     "electric_charge": {"charge", "заряд"}, "magnetic_flux_density": {"field", "induction", "поле", "индукция"},
     "mass": {"mass", "масса"}, "length": {"length", "distance", "длина", "расстояние"},
     "energy": {"energy", "энергия"}, "frequency": {"frequency", "частота"},
+    "angle": {"angle", "угол"},
 }
 
 
@@ -247,6 +249,239 @@ def _unit_bearing_statements(description, label, family):
                 statements.append(sentence.strip())
                 break
     return statements
+
+
+_PAGE = re.compile(
+    r"\b(?:pages?|страниц[а-яё]*)(?:\s+(?:number|no\.?|номер))?\s*(?:(?:is|was|это)\s*)?[:№=]?\s*(?:\d+|[IVXLCDM]+)\b", re.I)
+_FILE = re.compile(r"(?<![\w/])[-\w]+\.(?:png|jpe?g|gif|webp|svg|tiff?|pdf)\b", re.I)
+_MEASUREMENTS = {
+    "diameter": ("length", r"\bdiameters?\b|\bдиаметр\w*"),
+    "radius": ("length", r"\bradi(?:us|i)\b|\bрадиус\w*"),
+    "angle": ("angle", r"\bangles?\b|\b(?:угол|угл\w*)"),
+    "length": ("length", r"\blengths?\b|\bдлин\w*"),
+    "distance": ("length", r"\bdistances?\b|\bрасстояни\w*"),
+    "mass": ("mass", r"\b(?:mass|weight)\b|\bмасс\w*"),
+    "energy": ("energy", r"\benergy\b|\bэнерги\w*"),
+    "frequency": ("frequency", r"\bfrequenc(?:y|ies)\b|\bчастот\w*"),
+    "charge": ("electric_charge", r"\bcharge\b|\bзаряд\w*"),
+}
+_VALUE_REQUEST = re.compile(
+    r"\b(?:calculate|compute|exact|measured|measurement|calibrated|numerical|value)\b"
+    r"|\b(?:значени\w*|точн\w*|измеренн\w*|калиброванн\w*|численн\w*)", re.I)
+_COUNT_MARKER = re.compile(r"\b(?:how\s+many|number\s+of|count\s+of|сколько|количество)\s+", re.I)
+_COUNT_END = re.compile(
+    r"\b(?:is|are|was|were|does|do|has|have|in|on|of|for|from|shown|depicted|recorded|stated|"
+    r"в|во|на|у|из|для|показан\w*|изображен\w*|изображён\w*|указан\w*|содерж\w*|описан\w*)\b", re.I)
+_COUNT_NUMERALS = set("""
+zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen
+fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy
+eighty ninety hundred thousand dozen
+ноль один одна одно два две три четыре пять шесть семь восемь девять десять одиннадцать
+двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать
+девятнадцать двадцать тридцать сорок пятьдесят шестьдесят семьдесят восемьдесят
+девяносто сто тысяча
+""".split())
+_COUNT_METADATA = {"page", "pages", "figure", "fig", "plate", "страница", "странице", "страницы", "рисунок", "рисунка", "таблица", "таблицы"}
+# General object morphology only. These aliases never identify a registry entry
+# or create a quantity; the matching cardinal must occur in the visible text.
+_COUNT_OBJECTS = (
+    ("leaf", "leaves", "лист", "листа", "листья", "листьев"),
+    ("petal", "petals", "лепесток", "лепестка", "лепестки", "лепестков"),
+    ("node", "nodes", "узел", "узла", "узлы", "узлов"),
+    ("axis", "axes", "ось", "оси", "осей"),
+    ("cell", "cells", "ячейка", "ячейки", "ячеек"),
+    ("ring", "rings", "кольцо", "кольца", "колец"),
+    ("point", "points", "точка", "точки", "точек"),
+    ("ray", "rays", "луч", "луча", "лучи", "лучей"),
+)
+_COUNT_ALIASES = {form: group[0] for group in _COUNT_OBJECTS for form in group}
+_CLASSIFICATION = re.compile(
+    r"\b(?:kind|type|category|categories|framework|grouped|belongs?|broader)\b"
+    r"|\b(?:групп\w*|категори\w*|относят\w*|относит\w*|тип[ау]?)\b", re.I)
+_DESCRIPTIVE_LOOKUP = re.compile(
+    r"\b(?:what|which)\s+(?:records?|entry|entries)\b"
+    r"|\b(?:какой|какая|какие|какую)\s+(?:запис\w*|карточк\w*)"
+    r"|^(?:describe|опиши|опишите)\b|^what\s+does\b.*\bdescribe\b", re.I)
+
+
+def _count_word(word):
+    if word in _COUNT_ALIASES:
+        return _COUNT_ALIASES[word]
+    if len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "is", "us")):
+        return word[:-1]
+    return word
+
+
+def _reported_absence_request(text):
+    """An explicit question about a recorded limitation is not a value request."""
+    return bool(re.search(
+        r"\b(?:limitation|limitations|caveat|caveats|uncertainty|ограничени\w*|оговорк\w*|неопредел[её]нност\w*)\b"
+        r"|^(?:is|are|was|were)\b.*\b(?:recorded|stated|given|known|missing|absent)\b"
+        r"|^(?:does|do)\b.*\b(?:record|state|give|specify|mention)\b"
+        r"|\b(?:указан\w*|извест\w*|записан\w*|отсутству\w*|есть)\s+ли\b", text, re.I))
+
+
+def _requested_fields(names):
+    # Full names are masked before intent detection. A number, 'Page' or
+    # 'Degree' inside a title is not automatically a request for that field.
+    text = " ".join(names["residual_words"])
+    if _reported_absence_request(text):
+        # A limitation in one clause cannot cancel a value requested in a
+        # different clause. Conversely, its absent field must not contaminate
+        # an independent, answerable filename/value request.
+        clauses = re.split(r"\b(?:and|but|also|и|но|также|а)\b", text)
+        value_clauses = [clause.strip() for clause in clauses if clause.strip() and not _reported_absence_request(clause.strip())]
+        if len(clauses) == 1 or not value_clauses:
+            return [], "recorded_limitation"
+        text = " ".join(value_clauses)
+    classification = bool(_CLASSIFICATION.search(text))
+    descriptive = classification or bool(_DESCRIPTIVE_LOOKUP.search(text))
+    fields = []
+    precise_page = re.search(r"\bpage\s+number\b|\bномер\w*\s+страниц\w*|\b(?:exact|точн\w*)\s+(?:printed\s+|печатн\w*\s+)?(?:page|страниц\w*)", text, re.I)
+    if re.search(r"\b(?:pages?|страниц\w*)\b", text, re.I) and (not descriptive or precise_page):
+        fields.append({"field": "printed_page"})
+    if re.search(r"\b(?:filename|file\s+name|файл\w*)\b", text, re.I):
+        fields.append({"field": "source_filename"})
+    count = _COUNT_MARKER.search(text)
+    if count and not any(item["field"] == "printed_page" for item in fields):
+        phrase = _COUNT_END.split(text[count.end():], maxsplit=1)[0].strip()
+        subject = words(phrase)
+        fields.append({"field": "object_count", "counted_object": subject[-1] if subject else None})
+    precise_steps = ((not classification and re.search(r"\b(?:steps|шаг\w*)\b", text, re.I)) or re.search(
+        r"\bstep\s+by\s+step\b|\b(?:exact|точн\w*)\s+(?:sequence|procedure|steps|последовательност\w*|порядк\w*|шаг\w*)"
+        r"|\b(?:list|give|provide|perform|execute|перечисл\w*|выполн\w*)(?:\s+\w+){0,3}\s+(?:steps|шаг\w*)", text, re.I))
+    if re.search(r"\b(?:sequence|steps|procedure|порядк\w*|последовательност\w*|шаг\w*)\b", text, re.I) and (not descriptive or precise_steps):
+        fields.append({"field": "ordered_procedure"})
+    precise_formula = re.search(r"\b(?:exact|explicit|точн\w*|явн\w*)(?:\s+\w+){0,2}\s+(?:formula|equation|формул\w*|уравнени\w*)", text, re.I)
+    if re.search(r"\b(?:formul\w*|equation|формул\w*|уравнени\w*)\b", text, re.I) and (not descriptive or precise_formula):
+        fields.append({"field": "formula"})
+    for quantity, (family, pattern) in _MEASUREMENTS.items():
+        unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(text)))
+        direct_quantity_question = re.search(r"^(?:what\s+is\s+(?:the\s+)?|каков[ао]?\s+)(?:" + pattern + r")", text, re.I)
+        if re.search(pattern, text, re.I) and (_VALUE_REQUEST.search(text) or unit_requested or direct_quantity_question):
+            fields.append({"field": "measured_" + quantity, "quantity_family": family,
+                           "quantity": quantity})
+    if (re.search(r"\bwho\b.*\b(?:coined|introduced|originated|authored|invented|created)\b", text, re.I)
+            or re.search(r"\boriginal\s+author\b|\b(?:кто\s+\w*|первоначальн\w*\s+автор\w*)", text, re.I)):
+        fields.append({"field": "origin_author"})
+    if re.search(r"\b(?:which|what)\s+year\b|\b(?:каком|котором)\s+году\b", text, re.I):
+        fields.append({"field": "origin_year"})
+    precise_publication = re.search(r"\b(?:original|initial|первоначальн\w*)\s+(?:publication|публикаци\w*)", text, re.I)
+    if re.search(r"\b(?:publication|публикаци\w*)\b", text, re.I) and (not descriptive or precise_publication):
+        fields.append({"field": "origin_publication"})
+    return fields, "registry_classification" if classification and not fields else "descriptive_or_relational"
+
+
+def _count_statements(sentences, label, subject):
+    statements = []
+    for sentence in sentences:
+        tokens, label_tokens = words(sentence), words(label)
+        inside_label = set()
+        if label_tokens:
+            for start in range(len(tokens) - len(label_tokens) + 1):
+                if tokens[start:start + len(label_tokens)] == label_tokens:
+                    inside_label.update(range(start, start + len(label_tokens)))
+        for index, token in enumerate(tokens):
+            if index in inside_label or not (token.isdecimal() or token in _COUNT_NUMERALS):
+                continue
+            previous = tokens[index - 1] if index else ""
+            following = tokens[index + 1:index + 6]
+            for boundary, word in enumerate(following):
+                if word in {"and", "or", "with", "of", "in", "on", "for", "и", "или", "с", "со", "из", "для", "на", "в"}:
+                    following = following[:boundary]
+                    break
+            if previous in _COUNT_METADATA or not following or following[0] in {"jpg", "jpeg", "png", "pdf"}:
+                continue
+            if subject and _count_word(subject) not in {_count_word(word) for word in following}:
+                continue
+            # A bare page/figure number, year, filename, or number within the
+            # name is not an asserted count of the requested object.
+            if not subject and (following[0] in _COUNT_METADATA or not following[0].isalpha()):
+                continue
+            statements.append(sentence)
+            break
+    return statements
+
+
+def _field_statements(row, field):
+    description = row["description"]
+    # Keep field-bearing clauses separate from parenthetical/adjacent caveats:
+    # an unknown page does not erase a stated filename, and unknown authorship
+    # does not erase a page. Every emitted fragment remains literal source text.
+    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?;])\s+|\n+|[()]|,\s+(?=[^\W\d_])", description)
+                 if sentence.strip() and not _DENIED_CALIBRATION.search(sentence)
+                 and not _EXAMPLE_OR_OTHER_SCOPE.search(sentence)]
+    kind = field["field"]
+    if kind == "printed_page":
+        return [sentence for sentence in sentences if _PAGE.search(sentence)]
+    if kind == "source_filename":
+        return [sentence for sentence in sentences if _FILE.search(sentence)]
+    if kind == "object_count":
+        return _count_statements(sentences, row["label"], field["counted_object"])
+    if kind.startswith("measured_"):
+        pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + _UNIT_FAMILIES[field["quantity_family"]][0] + r")(?!\w)")
+        supported = []
+        for sentence in sentences:
+            if not re.search(_MEASUREMENTS[field["quantity"]][1], sentence, re.I):
+                continue
+            if any(math.isfinite(float(match.group(1).replace(",", "."))) for match in pattern.finditer(sentence)):
+                supported.append(sentence)
+        return supported
+    if kind == "ordered_procedure":
+        # A heading mentioning a procedure/code is insufficient. Require an
+        # actual ordered list or at least two explicit sequencing clauses.
+        numbered = re.findall(r"(?:^|\n)\s*(\d+)[.)]\s+\S[^\n]*", description)
+        if len(numbered) >= 2 and list(map(int, numbered)) == list(range(1, len(numbered) + 1)):
+            if not _DENIED_CALIBRATION.search(description):
+                return [description]
+        sequence = " ".join(sentences)
+        if re.search(
+            r"\b(?:first|initially)\b\s*[:,]?\s*\w.+\b(?:then|next|finally)\b\s*[:,]?\s*\w"
+            r"|\b(?:сначала|сперва)\b\s*[:,]?\s*\w.+\b(?:затем|далее|потом)\b\s*[:,]?\s*\w", sequence, re.I):
+            return [description]
+        return []
+    if kind == "formula":
+        return [sentence for sentence in sentences if "=" in sentence and
+                (re.search(r"[+*/^²³]|\b(?:formula|equation|формул\w*|уравнени\w*)\b", sentence, re.I)
+                 or re.search(r"\b[A-Za-z]{1,2}\s*=\s*[A-Za-z]{1,3}\b", sentence))]
+    if kind == "origin_author":
+        return [sentence for sentence in sentences if re.search(
+            r"\b(?:coined|introduced|authored|written|invented|created)\s+by\s+\w+"
+            r"|\b(?:author|creator|автор)\s*[:=]\s*\w+"
+            r"|\b(?:введ[её]н|создан|предложен)\w*\s+(?:автором\s+)?[А-ЯЁ][а-яё]+", sentence, re.I)
+            or re.search(r"\b(?:[A-Z][a-z]+\s+){1,4}(?:first\s+)?(?:coined|introduced|authored|invented|created)\b", sentence)]
+    if kind == "origin_year":
+        return [sentence for sentence in sentences if re.search(r"\b[12]\d{3}\b", sentence) and re.search(
+            r"\b(?:coined|introduced|published|publication|year|authored|created|invented)\b"
+            r"|\b(?:год\w*|опубликован\w*|введ[её]н\w*|создан\w*)", sentence, re.I)]
+    if kind == "origin_publication":
+        return [sentence for sentence in sentences if re.search(
+            r"(?i:\b(?:publication|публикация|книга|журнал)\s*[:=]\s*"
+            r"|\b(?:published\s+in|опубликован\w*\s+в)\s+)"
+            r"(?:[\"'«“][^\"'»”]+[\"'»”]|[A-ZА-ЯЁ][\w'-]+)", sentence)]
+    return []
+
+
+def requested_fact_support(rows, names, conversion=False):
+    """Expose literal field cues. No answer IDs or entailment are inferred here.
+
+    Only absent required cues can veto a model selection. Present cues still
+    need the model to check the entity, requested relationship and completeness.
+    In particular these diagnostics never turn a raw refusal into a success.
+    """
+    fields, goal = _requested_fields(names)
+    # Conversion has its own explicit calibration contract. A declared model
+    # scale may answer that request without asserting an observed measurement.
+    if conversion:
+        fields = [field for field in fields if not field["field"].startswith("measured_")]
+    support = []
+    for row in rows:
+        evidence = {field["field"]: _field_statements(row, field) for field in fields}
+        support.append({"concept_id": row["id"],
+                        "literal_field_cues": {key: value for key, value in evidence.items() if value},
+                        "missing_fields": [key for key, value in evidence.items() if not value]})
+    return {"requested_fields": fields, "descriptive_goal": goal, "record_field_support": support,
+            "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation"}
 
 
 def selection_contract(context):
@@ -310,6 +545,7 @@ def selection_contract(context):
             "calibration_scope": "all_explicitly_named_records" if named_ids else "candidate_checks_not_all_required",
             "calibration_evidence": calibration, "missing_calibration": calibration_missing,
             "attribution_limitations": attribution_evidence, "missing_attribution_limitations": missing_attribution,
+            **requested_fact_support(rows, names, conversion=convert),
             "scope": "registry_text_selection_not_scientific_validation"}
 
 
@@ -338,6 +574,12 @@ def apply_selection_contract(context, selected_ids):
             effective = list(contract["required_named_ids"])
             if set(effective) != set(selected_ids):
                 reason = "complete_exact_named_registry_scope"
+    if effective and contract["requested_fields"]:
+        supported = {field for row in contract["record_field_support"] if row["concept_id"] in effective
+                     for field in row["literal_field_cues"]}
+        missing = [field["field"] for field in contract["requested_fields"] if field["field"] not in supported]
+        if missing:
+            effective, reason = [], "missing_explicit_requested_fact"
     changed = set(effective) != set(selected_ids)
     return effective, {"version": POLICY_VERSION, "applied": True, "changed": changed,
                        "reason": reason, "contract": contract,

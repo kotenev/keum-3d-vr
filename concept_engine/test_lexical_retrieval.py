@@ -2,7 +2,7 @@
 import copy
 import unittest
 from knowledge_graph import retrieve
-from lexical_retrieval import terms
+from lexical_retrieval import terms, rank
 from grounded_answer import evidence, grounded_answer
 
 
@@ -66,6 +66,45 @@ class BilingualRetrievalTests(unittest.TestCase):
         result = grounded_answer(context, lambda _: '{"concept_ids":[]}')
         self.assertEqual(result["selected_concept_ids"], [])
         self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_productive_adjective_cognates_cross_scripts_without_translated_titles(self):
+        target = node("example:detector", "Macroscopic detector", "An instrument diagram.")
+        nodes = [target, node("example:balance", "Electronic balance", "An instrument diagram.")]
+        original = copy.deepcopy(nodes)
+        context = retrieve({"nodes": nodes, "edges": []}, "Макроскопические измерения")
+        self.assertEqual(context["results"][0]["concept"]["id"], target["id"])
+        self.assertTrue(any(term.startswith("cross-script:word:")
+                            for term in context["results"][0]["matched_search_terms"]))
+        self.assertEqual(nodes, original)
+        self.assertEqual(context["results"][0]["concept"]["description"], "An instrument diagram.")
+
+    def test_cross_script_name_inflection_and_consonant_features_are_general(self):
+        nodes = [node("example:observatory", "Kepler observatory", "Instrument archive."),
+                 node("example:building", "Experimental centre", "Facility archive.")]
+        graph = {"nodes": nodes, "edges": []}
+        self.assertEqual(retrieve(graph, "Наблюдения Кеплера")["results"][0]["concept"]["id"],
+                         "example:observatory")
+        hit = retrieve(graph, "История центра")["results"][0]
+        self.assertEqual(hit["concept"]["id"], "example:building")
+        self.assertIn("cross-script:consonants:sntr", hit["matched_search_terms"])
+        # The auxiliary channel works in the opposite direction as well.
+        reverse = {"nodes": [node("example:reverse", "Макроскопический детектор", "Схема прибора.")], "edges": []}
+        self.assertEqual(retrieve(reverse, "Macroscopic instrument")["results"][0]["concept"]["id"],
+                         "example:reverse")
+
+    def test_cognate_channel_does_not_fuzz_same_script_or_short_acronyms(self):
+        for query, label in (("phantom", "fantom"), ("RSA", "РСА"), ("AES256", "АЕС256")):
+            with self.subTest(query=query):
+                self.assertEqual(rank([node("example:unrelated", label, "")], query), [])
+
+    def test_exact_lexical_evidence_outweighs_cross_script_hints(self):
+        nodes = [node("example:exact", "Макроскопический", "Diagram."),
+                 node("example:approximate", "Macroscopic", "Diagram.")]
+        ranked = rank(nodes, "макроскопический")
+        self.assertEqual(ranked[0][1], "example:exact")
+        self.assertGreater(ranked[0][0], ranked[1][0])
+        self.assertEqual(rank(nodes, "макроскопический макроскопический"), ranked)
+        self.assertEqual(rank(nodes[::-1], "макроскопический"), ranked)
 
     def test_retrieval_limit_rejects_boolean_and_out_of_bounds(self):
         for value in (True, 0, 21, 1.5):

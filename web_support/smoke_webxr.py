@@ -10,6 +10,7 @@ from pathlib import Path
 
 from web_support.offline import ROOT
 from web_support.smoke_offline import local_server
+from web_support.xr_evidence import audit_file
 
 
 def sha(path):
@@ -146,6 +147,11 @@ def run(output, browser_path=None):
                     assert captured['xr_callback_intervals']['callbacks'] > 0
                     assert captured['xr_callback_intervals']['median'] > 0
                     assert captured['state_samples'][-1]['presenting'] is False
+                    capture_audit = audit_file(capture_path)
+                    assert capture_audit['status'] == 'valid_capture', capture_audit['errors']
+                    assert capture_audit['hardware_qualified'] is False
+                    (output / (name + '-diagnostics-audit.json')).write_text(
+                        json.dumps(capture_audit, ensure_ascii=False, indent=2) + '\n')
                     report['checks'][name + '_diagnostic_export'] = 'passed'
                 context.close()
                 # Browser without XR is a separate context with no emulator.
@@ -170,7 +176,7 @@ def run(output, browser_path=None):
         report["error"] = {"type": type(exc).__name__, "message": str(exc)}
     report["files_sha256"] = {name: sha(ROOT / name) for name in (
         "src.js", "knowledge-xr.js", "webxr-session.js", "xr-diagnostics.js", "web_support/smoke_webxr.py",
-        "web_support/fixtures/iwer/manifest.json")}
+        "web_support/xr_evidence.py", "web_support/fixtures/iwer/manifest.json")}
     report["screenshots_sha256"] = {p.name: sha(p) for p in sorted(output.glob("*.png"))}
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({key: report[key] for key in ("status", "checks", "page_errors")}, ensure_ascii=False))

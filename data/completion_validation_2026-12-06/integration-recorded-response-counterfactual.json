@@ -1,0 +1,129 @@
+{
+  "scope": "RECORDED_RESPONSE_POLICY_COUNTERFACTUAL_NO_NEW_MODEL_INFERENCE_OR_RETRIEVAL",
+  "limitations": "Same recorded raw outputs and original visible record IDs; not a new inference or evaluation of the changed prompt/retrieval.",
+  "policy_version": "named_registry_scope_requested_fields.v4",
+  "implementation_sha256": {
+    "concept_engine/selection_policy.py": "075bd83cae65e7df513aa0ff73e4c46006cda4e896a4f1eecd90d07cd4ebbde7",
+    "concept_engine/knowledge_platform.py": "c9d55546f714a1d561960f3506187a77ff58ba56fb94bf73f754b7ec62e16735"
+  },
+  "suites": {
+    "fixture": {
+      "input_report": "data/ci_validation_2026-12-06/integration/fixture-live.json",
+      "input_report_sha256": "51de7fd419f4906559446eed85c726d20608a0016f944e8877e9c4fe2d824d5e",
+      "case_count": 32,
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [],
+      "recorded_selection_exact_all_cases": {
+        "correct": 32,
+        "denominator": 32,
+        "includes_inputs_without_a_model_response": true
+      },
+      "recorded_model_completed_exact": {
+        "correct": 32,
+        "denominator": 32,
+        "scope": "Actually completed recorded selector_response envelopes with status=response and a string response; invalid structured outputs count as incorrect."
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 32,
+        "denominator": 32,
+        "scope": "Pipeline policy replay of recorded outputs, not new model inference."
+      },
+      "recorded_selection_status_counts": {
+        "accepted": 24,
+        "abstained": 8
+      },
+      "cases_without_completed_model_response": []
+    },
+    "former-holdout": {
+      "input_report": "data/ci_validation_2026-12-06/integration/former-holdout-live.json",
+      "input_report_sha256": "338fa9dd7a94aaca552127580eb24c6ae598fe1edc2398d1edc6229b40512ac0",
+      "case_count": 28,
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "h25",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:500"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "h26",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:434"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        }
+      ],
+      "recorded_selection_exact_all_cases": {
+        "correct": 26,
+        "denominator": 28,
+        "includes_inputs_without_a_model_response": true
+      },
+      "recorded_model_completed_exact": {
+        "correct": 26,
+        "denominator": 28,
+        "scope": "Actually completed recorded selector_response envelopes with status=response and a string response; invalid structured outputs count as incorrect."
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 28,
+        "denominator": 28,
+        "scope": "Pipeline policy replay of recorded outputs, not new model inference."
+      },
+      "recorded_selection_status_counts": {
+        "accepted": 22,
+        "abstained": 6
+      },
+      "cases_without_completed_model_response": []
+    },
+    "exposed-challenge": {
+      "input_report": "data/ci_validation_2026-12-06/integration/exposed-challenge-live.json",
+      "input_report_sha256": "2fb3ef73526d092037ca1970f39e5279d17059ea73b19eccdcf5a91650d3623f",
+      "case_count": 36,
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "n26",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:75"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        }
+      ],
+      "recorded_selection_exact_all_cases": {
+        "correct": 34,
+        "denominator": 36,
+        "includes_inputs_without_a_model_response": true
+      },
+      "recorded_model_completed_exact": {
+        "correct": 33,
+        "denominator": 35,
+        "scope": "Actually completed recorded selector_response envelopes with status=response and a string response; invalid structured outputs count as incorrect."
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 35,
+        "denominator": 36,
+        "scope": "Pipeline policy replay of recorded outputs, not new model inference."
+      },
+      "recorded_selection_status_counts": {
+        "accepted": 26,
+        "abstained": 9,
+        "not_attempted": 1
+      },
+      "cases_without_completed_model_response": [
+        {
+          "id": "n30",
+          "selection_attempted": false,
+          "selection_status": "not_attempted"
+        }
+      ]
+    }
+  },
+  "denominator_policy": "All-case exact counts compare stored selected/effective ID sets across all inputs, including inputs with no model response. Raw-completed quality uses only actually completed recorded selector responses; invalid structured responses cannot count as correct. Counterfactual outputs are not new model responses."
+}

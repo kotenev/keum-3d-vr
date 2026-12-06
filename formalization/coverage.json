@@ -69,12 +69,18 @@
       "theorems": [
         "KEUM.kuramoto_relative_equation",
         "KEUM.kuramoto_mean_equation",
-        "KEUM.kuramoto_equilibrium_iff"
+        "KEUM.kuramoto_equilibrium_iff",
+        "KEUM.kuramoto_field_derivative",
+        "KEUM.kuramoto_principal_slope_negative_iff",
+        "KEUM.kuramoto_secondary_slope_positive",
+        "KEUM.kuramoto_boundary_slopes",
+        "KEUM.kuramoto_zero_coupling_solution",
+        "KEUM.kuramoto_zero_coupling_unique",
+        "KEUM.kuramoto_common_phase_invariance"
       ],
-      "proved_scope": "Exact relative/mean equations with per-edge K/2 and equilibrium existence iff absolute detuning is at most K for K>0.",
+      "proved_scope": "Exact relative/mean equations with per-edge K/2 and equilibrium existence iff absolute detuning is at most K for K>0; derivative of the actual scalar field, precisely negative principal slope inside the locking range, positive secondary slope, zero boundary slopes, explicit zero-coupling flow and uniqueness among differentiable solutions, and invariance under common phase shifts.",
       "remaining_obligations": [
-        "Global ODE existence/uniqueness, local exponential stability, instability of the other branch and boundary semistability have not been formalized.",
-        "The K=0 time-dependent solution and the neutral common-phase mode remain in the written proof, not in this kernel coverage."
+        "Global existence/uniqueness for nonzero coupling, full nonlinear local exponential stability, instability of the other branch and boundary semistability have not been formalized. Derivative signs alone do not close these ODE obligations."
       ]
     },
     {
@@ -137,12 +143,18 @@
       "coverage": "partial_registered_statement",
       "theorems": [
         "KEUM.phyllotaxis_growth_iff",
-        "KEUM.phyllotaxis_six_cell_counterexample"
+        "KEUM.phyllotaxis_six_cell_counterexample",
+        "KEUM.cosine_le_of_between_first_and_reflection",
+        "KEUM.ring_mode_cosine_max",
+        "KEUM.ring_mode_cosine_lt_one",
+        "KEUM.phyllotaxis_finite_mode_threshold",
+        "KEUM.phyllotaxis_ring_threshold_limit",
+        "KEUM.phyllotaxis_ring_zero_mode",
+        "KEUM.phyllotaxis_six_cell_all_values_negative"
       ],
-      "proved_scope": "The exact eigenvalue sign criterion for every real c<1 and positive T,P; exact strict decay for the three proposed six-cell cosine values at D/(TP)=3/10.",
+      "proved_scope": "Exact eigenvalue sign criterion; maximum cosine and strict cosine<1 over every nonzero frequency 2*pi*k/N for 1<=k<N; exact iff growth threshold for equation (25) on these frequencies for every N>=5; N-to-infinity threshold limit 1/2, neutral zero mode, and strict negativity of the equation-(25) expression at every nonzero N=6 frequency for D/(TP)=3/10.",
       "remaining_obligations": [
-        "The discrete Fourier eigenvalue derivation from equation (25) and the maximum over all allowed ring wave numbers are not formalized.",
-        "The N-to-infinity cosine limit and identification of the N=6 cosine values with those wave numbers remain outside this formalization."
+        "The discrete Fourier eigenvalue derivation and completeness from the original periodic linearized operator are not formalized. The checked threshold takes the eigenvalue expression in equation (25) as its specified modal expression, and does not by itself identify all eigenvalues of that operator."
       ]
     },
     {
@@ -153,12 +165,20 @@
       "theorems": [
         "KEUM.laplace_mass_zero",
         "KEUM.laplace_energy_identity",
-        "KEUM.laplace_energy_nonnegative"
+        "KEUM.laplace_energy_nonnegative",
+        "KEUM.laplace_zero_iff_edge_constant",
+        "KEUM.laplace_component_mass_zero",
+        "KEUM.laplace_kernel_eq_support",
+        "KEUM.laplace_kernel_dimension",
+        "KEUM.laplace_rank_dimension",
+        "KEUM.laplace_connected_component_mass_zero",
+        "KEUM.diffusion_component_mass_constant",
+        "KEUM.diffusion_energy_derivative",
+        "KEUM.diffusion_energy_antitone"
       ],
-      "proved_scope": "For every finite real symmetric weight array, total mass derivative is zero and the exact Dirichlet identity holds; nonnegative weights make its quadratic form nonnegative.",
+      "proved_scope": "For every finite real symmetric nonnegative weight array: total and closed-component mass derivative zero, exact Dirichlet identity and nonnegative quadratic form; kernel precisely states constant on positive edges; exact kernel equality with the positive support graph, nullity c and rank n-c. For every everywhere differentiable solution of q_dot=-Lq, each closed-component mass is constant and squared distance to any kernel state is antitone; ODE existence is not inferred.",
       "remaining_obligations": [
-        "Component-specific mass conservation and the kernel dimension n-c are not formalized.",
-        "The matrix-exponential positivity and real-time convergence to component means require additional spectral/ODE proofs."
+        "The nonnegative matrix-exponential flow, its identification with the solution of the initial-value problem, and long-time convergence to component means are not yet formalized."
       ]
     },
     {
@@ -171,12 +191,22 @@
         "KEUM.euler_nonnegative_sufficient",
         "KEUM.euler_nonnegative_iff",
         "KEUM.euler_bound_iff",
-        "KEUM.euler_mass_conservation"
+        "KEUM.euler_mass_conservation",
+        "KEUM.euler_nonnegative_all_times",
+        "KEUM.euler_component_mass_all_times",
+        "KEUM.euler_zero_graph_all_times",
+        "KEUM.euler_boundary_unit_edge",
+        "KEUM.euler_boundary_even",
+        "KEUM.euler_boundary_odd",
+        "KEUM.euler_boundary_two_distinct_subsequences",
+        "KEUM.euler_boundary_has_no_limit",
+        "KEUM.euler_star_norm_energy_identity",
+        "KEUM.euler_star_norm_stable",
+        "KEUM.euler_star_not_positive"
       ],
-      "proved_scope": "For all finite arrays of nonnegative weights with zero diagonal and every h>=0, preservation of every nonnegative vector is equivalent to h<=1/dmax for a positive attained maximum degree; symmetric weights conserve total mass.",
+      "proved_scope": "For all finite arrays of nonnegative weights with zero diagonal and every h>=0, preservation of every nonnegative vector is equivalent to h<=1/dmax for a positive attained maximum degree. Nonnegativity and closed-component masses are preserved at every natural iteration under the stated assumptions; the zero graph is the identity for every step and time. The unit-edge boundary trajectory has a strict period-two cycle and no real limit. The actual four-node star at h=2/5 is nonexpansive in squared Euclidean norm but maps a nonnegative basis vector to a vector with center -1/5.",
       "remaining_obligations": [
-        "Convergence for 0<h<1/dmax and the boundary nonconvergence example are not included in the Lean theorem set.",
-        "The zero-edge case and the four-node norm-stability comparison are not separately formalized."
+        "General convergence to component means for every finite weighted graph at 0<h<1/dmax is not yet included in the Lean theorem set."
       ]
     },
     {
@@ -228,12 +258,27 @@
     "KEUM.charge_nonidentifiability": "formalization/KEUM/Algebra.lean",
     "KEUM.code_nonuniqueness": "formalization/KEUM/Algebra.lean",
     "KEUM.common_scale_preserves_ratio": "formalization/KEUM/Algebra.lean",
+    "KEUM.cosine_le_of_between_first_and_reflection": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.diffusion_component_mass_constant": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.diffusion_energy_antitone": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.diffusion_energy_derivative": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.dynamic_observation_rank": "formalization/KEUM/Algebra.lean",
     "KEUM.euler_bound_iff": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_boundary_even": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_has_no_limit": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_odd": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_two_distinct_subsequences": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_unit_edge": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_component_mass_all_times": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.euler_convex_form": "formalization/KEUM/Graphs.lean",
     "KEUM.euler_mass_conservation": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_nonnegative_all_times": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.euler_nonnegative_iff": "formalization/KEUM/Graphs.lean",
     "KEUM.euler_nonnegative_sufficient": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_star_norm_energy_identity": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_star_norm_stable": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_star_not_positive": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_zero_graph_all_times": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.fib_binet": "formalization/KEUM/Algebra.lean",
     "KEUM.fib_ratio_error": "formalization/KEUM/Algebra.lean",
     "KEUM.fib_ratio_error_signed": "formalization/KEUM/Algebra.lean",
@@ -248,12 +293,25 @@
     "KEUM.golden_fraction_irrational": "formalization/KEUM/Algebra.lean",
     "KEUM.golden_rotation_ne_whole_turn": "formalization/KEUM/Algebra.lean",
     "KEUM.kernel_line_indistinguishable": "formalization/KEUM/Algebra.lean",
+    "KEUM.kuramoto_boundary_slopes": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_common_phase_invariance": "formalization/KEUM/DynamicsExtensions.lean",
     "KEUM.kuramoto_equilibrium_iff": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_field_derivative": "formalization/KEUM/DynamicsExtensions.lean",
     "KEUM.kuramoto_mean_equation": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_principal_slope_negative_iff": "formalization/KEUM/DynamicsExtensions.lean",
     "KEUM.kuramoto_relative_equation": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_secondary_slope_positive": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_zero_coupling_solution": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_zero_coupling_unique": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.laplace_component_mass_zero": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_connected_component_mass_zero": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.laplace_energy_identity": "formalization/KEUM/Graphs.lean",
     "KEUM.laplace_energy_nonnegative": "formalization/KEUM/Graphs.lean",
+    "KEUM.laplace_kernel_dimension": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_kernel_eq_support": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.laplace_mass_zero": "formalization/KEUM/Graphs.lean",
+    "KEUM.laplace_rank_dimension": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_zero_iff_edge_constant": "formalization/KEUM/GraphExtensions.lean",
     "KEUM.linearState_eq_power": "formalization/KEUM/Algebra.lean",
     "KEUM.mitochondrial_tga": "formalization/KEUM/Algebra.lean",
     "KEUM.observationMap_apply": "formalization/KEUM/Algebra.lean",
@@ -264,13 +322,19 @@
     "KEUM.path_initial_states_nonnegative": "formalization/KEUM/Dynamics.lean",
     "KEUM.path_reflection_all_times": "formalization/KEUM/Dynamics.lean",
     "KEUM.path_reflection_commutes": "formalization/KEUM/Dynamics.lean",
+    "KEUM.phyllotaxis_finite_mode_threshold": "formalization/KEUM/FiniteRing.lean",
     "KEUM.phyllotaxis_growth_iff": "formalization/KEUM/Dynamics.lean",
+    "KEUM.phyllotaxis_ring_threshold_limit": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_ring_zero_mode": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_six_cell_all_values_negative": "formalization/KEUM/FiniteRing.lean",
     "KEUM.phyllotaxis_six_cell_counterexample": "formalization/KEUM/Dynamics.lean",
     "KEUM.pin1_distinct_positive_rates": "formalization/KEUM/Algebra.lean",
     "KEUM.pin1_scale_equilibrium": "formalization/KEUM/Algebra.lean",
     "KEUM.pin1_scale_equilibrium_iff": "formalization/KEUM/Algebra.lean",
     "KEUM.projection_kernel_dimension": "formalization/KEUM/Algebra.lean",
     "KEUM.projection_not_injective": "formalization/KEUM/Algebra.lean",
+    "KEUM.ring_mode_cosine_lt_one": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.ring_mode_cosine_max": "formalization/KEUM/FiniteRing.lean",
     "KEUM.standard_tga": "formalization/KEUM/Algebra.lean",
     "KEUM.static_three_views_bound": "formalization/KEUM/Algebra.lean",
     "KEUM.tga_index": "formalization/KEUM/Algebra.lean",
@@ -280,16 +344,19 @@
     "KEUM.word_cardinality": "formalization/KEUM/Algebra.lean"
   },
   "files_sha256": {
-    ".github/workflows/formal-proofs.yml": "6bc70e3b0e0cfa164d240183c9fb2bc2d346e759ec8ac8229927588af6c40cfa",
+    ".github/workflows/formal-proofs.yml": "3d393122a0841de4e328279752c0f3ec1373f15db260a433432dd3e51c16bcfe",
     "data/research_dynamics_evidence_2026-12-03.json": "2c03e6ba219532abaac541b3db1df1ee18cc043836fbca5f21e5edc5bb85bfe5",
     "data/research_genetic_code_evidence_2026-12-03.json": "642af751db5843c2fb398f011bcd48d273717bc9562ba11ffca49599a943cd84",
     "data/research_genetic_code_tables_2026-12-03.json": "631f9b53df6bf1d62aee0e6750b9f41e6c54b93dc034f447a748e9f14b94196f",
     "data/research_graph_evidence_2026-12-04.json": "1f17f99ebe59ffda093d52afbf3cde4043ec391cc74f329c61d97523826ba57c",
     "data/research_jonsson_supplement_evidence_2026-12-03.json": "eda9278a68e99a6dacbf811db6a68ef6362edd68286a669dc61bcea7d51a5a39",
     "data/research_math_evidence_2026-12-03.json": "74f0f49b000f2479f348ea0c4e9b981f9a8d84626f5d1266b24690ecc4edadee",
-    "formalization/KEUM.lean": "4b3d4bf682b0a7fc2598f01cb0659673bda12c8746ee17816f121bd7cbd88227",
+    "formalization/KEUM.lean": "5a0f70022f0379da3ecf81fb5d7b0d936e474bea473223b5d703619dd3935dfd",
     "formalization/KEUM/Algebra.lean": "703b0e1f41f42311a128d5f69d720499d748663b0e9e0ac1315d243a8a401b7d",
     "formalization/KEUM/Dynamics.lean": "45e3ebd7ad26878d60ff3b17df3f4643800fd195915e9963df6150a6acc2c551",
+    "formalization/KEUM/DynamicsExtensions.lean": "83e5072e306f882c99fd6389db878b5d8653e3dc9655d1ad84cdc219072d12c0",
+    "formalization/KEUM/FiniteRing.lean": "c949e4b8fcc60d588754e3ed2a32d037d12dc761db1b38a30878965e48b2b493",
+    "formalization/KEUM/GraphExtensions.lean": "1b74e6098d3fc94ed20f2097adb2b9d75553de3400baba77b830990124fa286c",
     "formalization/KEUM/Graphs.lean": "6f563b292de2570fa2459024515c4796050a772d77cac8192c80959ac4c5d98c",
     "formalization/lake-manifest.json": "f02502a2c5968c47fa0dbff29b32aba960099f4cf8d1b74a8683e193ecbcfa9b",
     "formalization/lakefile.toml": "a8af1ecc3853e0c5244e67142d94dabf063386017aec74c209add3321ef003c6",

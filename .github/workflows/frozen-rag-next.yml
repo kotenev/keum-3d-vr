@@ -1,69 +1,52 @@
-name: KEUM new isolated-author frozen RAG evaluation
+name: KEUM first isolated RAG evidence replay
 on:
   pull_request:
     paths:
       - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'validation/frozen_rag_archive.py'
+      - 'validation/test_frozen_rag_archive.py'
+      - '.github/workflows/frozen-rag-next.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  frozen-evaluation:
+  preserved-first-result:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
-    env:
-      KEUM_LLM_BASE_URL: http://localhost:11434/v1
-      KEUM_LLM_MODEL: qwen2.5:3b
-      KEUM_LLM_RETRIES: '0'
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.11'
-      - name: Read the immutable pre-authoring baseline
-        id: protocol
-        run: |
-          python - <<'PY'
-          import json, os, re
-          from pathlib import Path
-          value = json.loads(Path("data/isolated_rag_2026-12-06/protocol.json").read_text())["baseline_commit"]
-          assert re.fullmatch(r"[0-9a-f]{40}", value)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("baseline=" + value + "\n")
-          PY
+          python-version: '3.12'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ steps.protocol.outputs.baseline }}
-          path: build/frozen-rag/baseline
-      - name: Verify the complete sealed suite and unchanged implementation
+          ref: 552de37a0c26fb2d666c5a82ea12a2b01dc13461
+          path: build/first-isolated-baseline
+      - name: Verify sealed first-run bytes and replay with the exact original implementation
         run: |
-          python -m unittest validation.test_frozen_rag -v
-          python -m validation.frozen_rag verify --package data/isolated_rag_2026-12-06 --baseline build/frozen-rag/baseline
-      - name: Start exact runtime and observe its installed model
+          python -m unittest validation.test_frozen_rag_archive -v
+          python -m validation.frozen_rag_archive verify \
+            --package data/isolated_rag_first_run_2026-12-06 \
+            --baseline build/first-isolated-baseline \
+            --output build/first-isolated-replay/report.json
+      - name: Keep the original quality failure visible and separate from integrity
         run: |
-          docker run -d --name keum-frozen-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
-          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/frozen-rag/ollama-version.json
-          docker exec keum-frozen-ollama ollama pull qwen2.5:3b
-          curl -fsS http://localhost:11434/api/tags > build/frozen-rag/observed-model-metadata.json
-          curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/frozen-rag/warmup.json
-      - name: Run every case with the pre-authoring gates
-        run: python -m validation.frozen_rag run --package data/isolated_rag_2026-12-06 --baseline build/frozen-rag/baseline --output build/frozen-rag/inference --observed-metadata build/frozen-rag/observed-model-metadata.json
-      - name: Preserve runtime diagnostics
-        if: always()
-        run: |
-          mkdir -p build/frozen-rag
-          docker inspect keum-frozen-ollama > build/frozen-rag/container.json || true
-          docker logs keum-frozen-ollama > build/frozen-rag/ollama.log 2>&1 || true
-      - name: Upload complete reports and the original seal even on failure
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path('build/first-isolated-replay/report.json').read_text())
+          assert result['status'] == 'original_evidence_verified'
+          assert result['original_result']['original_gate_status'] == 'failed', 'Historical failure must not be rewritten'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Original isolated quality result: FAILED\n\n')
+              summary.write('Integrity and recorded-response replay passed. This is not a new inference or a quality pass.\n\n')
+              summary.write('Current quality is evaluated separately by both **KEUM current exposed RAG regressions** jobs, with the original cases and thresholds.\n')
+          PY
+      - name: Preserve the original outcome and replay evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: new-isolated-author-rag-evaluation
-          path: |
-            data/isolated_rag_2026-12-06/
-            build/frozen-rag/inference/
-            build/frozen-rag/*.json
-            build/frozen-rag/ollama.log
+          name: first-isolated-rag-evidence-replay
+          path: build/first-isolated-replay/
           retention-days: 30
-      - name: Stop disposable runtime
-        if: always()
-        run: docker rm -f keum-frozen-ollama || true

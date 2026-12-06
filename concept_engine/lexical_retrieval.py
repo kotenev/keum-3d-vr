@@ -3,15 +3,19 @@
 Field-weighted BM25 discounts catalogue boilerplate. A small public, inspectable
 RU/EN search vocabulary and conservative affix normalization improve inflected
 queries. These are retrieval hints, never source text, evidence or answer IDs.
-This is not a general translator or a linguistic lemmatizer.
+A lower-weight cross-script channel links approximate Latin/Cyrillic cognates
+without expanding source text. This is not a general translator or a linguistic
+lemmatizer; transliteration matches are retrieval hints, never identity claims.
 """
 from collections import Counter
 import math
 import re
 import unicodedata
 
-VERSION = "bilingual_field_bm25.v1"
-PARAMETERS = {"k1": 1.2, "b": 0.75, "label_weight": 3.0}
+VERSION = "bilingual_field_bm25.v2"
+PARAMETERS = {"k1": 1.2, "b": 0.75, "label_weight": 3.0,
+              "cross_script_weight": 0.55, "cross_script_skeleton_weight": 0.3,
+              "cross_script_min_letters": 5, "cross_script_skeleton_min_letters": 4}
 
 _STOP = set("""
 a an the and or of to from for in on at by with as is are was were be been being
@@ -114,11 +118,15 @@ def _stem(word):
 _ALIASES = {_stem(word): group[0] for group in _VOCABULARY for word in group}
 
 
-def terms(text):
+def _words(text):
     normalized = unicodedata.normalize("NFKC", str(text)).casefold().replace("ё", "е")
     normalized = re.sub(r"\bde[-‐‑–—\s]+manifestation\b", "demanifestation", normalized)
+    return re.findall(r"[^\W_]+", normalized)
+
+
+def terms(text):
     result = []
-    for word in re.findall(r"[^\W_]+", normalized):
+    for word in _words(text):
         if word in _STOP or (len(word) < 2 and not word.isdecimal()):
             continue
         stem = _stem(word)
@@ -126,26 +134,98 @@ def terms(text):
     return result
 
 
+# Deterministic transliteration, applied only across writing systems. No entity
+# names or domain-specific synonym table is used. Retaining full-word and long
+# consonant features separately limits collisions from short abbreviations.
+_CYRILLIC = str.maketrans(dict(zip(
+    "абвгдежзийклмнопрстуфхцчшщъыьэюя",
+    ("a", "b", "v", "g", "d", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p",
+     "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"))))
+
+
+def _cross_script_tokens(text):
+    """Approximate cognate features; zero cross-script matches means no bonus.
+
+    This is deliberately not fuzzy matching inside a language. Short acronyms,
+    numbers, mixed alphanumerics and already translated vocabulary are excluded.
+    Morphological correspondences -ический/-ical/-ic are productive adjective
+    patterns, rather than a list of translated titles or evaluation answers.
+    """
+    result = []
+    for word in _words(text):
+        if word in _STOP or word in _NUMERIC:
+            continue
+        script = "cyrillic" if re.fullmatch(r"[а-я]+", word) else (
+            "latin" if re.fullmatch(r"[a-z]+", word) else None)
+        if script is None:
+            continue
+        stem = _stem(word)
+        if stem in _ALIASES:
+            continue
+        if script == "cyrillic":
+            stem = re.sub(r"ическ$", "ик", stem).translate(_CYRILLIC)
+        else:
+            stem = re.sub(r"ical(?:ly)?$", "ic", stem)
+        # Broad pronunciation correspondences, with all uncertainty confined
+        # to a separately weighted ranking feature. Source spelling is retained.
+        stem = re.sub(r"shch|sch", "sh", stem)
+        stem = re.sub(r"ph", "f", stem)
+        stem = re.sub(r"kh|ch", "k", stem)
+        stem = re.sub(r"ts|c(?=[eiy])", "s", stem)
+        stem = stem.translate(str.maketrans({"c": "k", "q": "k", "w": "v", "x": "ks"}))
+        stem = re.sub(r"(.)\1+", r"\1", stem)
+        if len(stem) < PARAMETERS["cross_script_min_letters"]:
+            continue
+        skeleton = re.sub(r"[aeiouy]", "", stem)
+        variants = [("word:" + stem, PARAMETERS["cross_script_weight"])]
+        if len(skeleton) >= PARAMETERS["cross_script_skeleton_min_letters"]:
+            variants.append(("consonants:" + skeleton, PARAMETERS["cross_script_skeleton_weight"]))
+        result.append((script, tuple(variants)))
+    return result
+
+
+def _cross_script_document(label, description):
+    weighted = {"latin": Counter(), "cyrillic": Counter()}
+    for text, weight in ((label, PARAMETERS["label_weight"]), (description, 1.0)):
+        for script, variants in _cross_script_tokens(text):
+            for feature, _ in variants:
+                weighted[script][feature] += weight
+    return weighted
+
+
 def rank(concepts, query):
-    """Return scores plus matched search features; exact names are handled above."""
+    """Rank exact lexical evidence plus lower-weight cross-script cognate hints."""
     query_terms = set(terms(query))
-    documents, frequencies = [], Counter()
+    query_cognates = set(_cross_script_tokens(query))
+    documents, frequencies, cognate_frequencies = [], Counter(), Counter()
     for node in concepts:
         labels, descriptions = Counter(terms(node["label"])), Counter(terms(node.get("description", "")))
         weighted = {term: PARAMETERS["label_weight"] * labels[term] + descriptions[term]
                     for term in labels.keys() | descriptions.keys()}
+        cognates = _cross_script_document(node["label"], node.get("description", ""))
         frequencies.update(weighted.keys())
-        documents.append((node["id"], weighted, sum(weighted.values())))
-    average_length = sum(length for _, _, length in documents) / max(1, len(documents))
+        cognate_frequencies.update(cognates["latin"].keys() | cognates["cyrillic"].keys())
+        documents.append((node["id"], weighted, sum(weighted.values()), cognates))
+    average_length = sum(length for _, _, length, _ in documents) / max(1, len(documents))
     result = []
-    for identifier, document, length in documents:
+    for identifier, document, length, cognates in documents:
+        normalization = PARAMETERS["k1"] * (1 - PARAMETERS["b"] + PARAMETERS["b"] * length / max(1, average_length))
+        def contribution(tf, frequency):
+            idf = math.log1p((len(documents) - frequency + 0.5) / (frequency + 0.5))
+            return idf * tf * (PARAMETERS["k1"] + 1) / (tf + normalization)
         matched = sorted(query_terms & document.keys())
-        score = 0.0
-        for term in matched:
-            tf = document[term]
-            idf = math.log1p((len(documents) - frequencies[term] + 0.5) / (frequencies[term] + 0.5))
-            normalization = PARAMETERS["k1"] * (1 - PARAMETERS["b"] + PARAMETERS["b"] * length / max(1, average_length))
-            score += idf * tf * (PARAMETERS["k1"] + 1) / (tf + normalization)
+        score = sum(contribution(document[term], frequencies[term]) for term in matched)
+        extra = {}
+        for source_script, variants in sorted(query_cognates):
+            other_script = "latin" if source_script == "cyrillic" else "cyrillic"
+            candidates = [(weight * contribution(cognates[other_script][feature], cognate_frequencies[feature]), feature)
+                          for feature, weight in variants if feature in cognates[other_script]]
+            if candidates:
+                value, feature = max(candidates)
+                # A word and its consonant skeleton never count twice, and
+                # repeating a query term cannot amplify this auxiliary channel.
+                extra[feature] = max(extra.get(feature, 0.0), value)
+        score += sum(extra.values())
         if score > 0:
-            result.append((score, identifier, matched))
+            result.append((score, identifier, matched + ["cross-script:" + feature for feature in sorted(extra)]))
     return sorted(result, key=lambda row: (-row[0], row[1]))

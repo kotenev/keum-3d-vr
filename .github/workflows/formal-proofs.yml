@@ -48,7 +48,7 @@ jobs:
       - name: Fetch pinned Mathlib dependency cache
         working-directory: formalization
         run: |
-          lake exe cache get Mathlib.NumberTheory.Real.GoldenRatio Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.SpecificLimits.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Tactic
+          lake exe cache get Mathlib.NumberTheory.Real.GoldenRatio Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecificLimits.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Combinatorics.SimpleGraph.LapMatrix Mathlib.Tactic
       - name: Build all proofs and check every transitive axiom
         run: python -m validation.formal_proofs --output build/formal-proofs/report.json
       - name: Preserve proof verification evidence

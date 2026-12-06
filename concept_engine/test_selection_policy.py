@@ -46,7 +46,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "named_registry_scope_units_and_attribution.v3")
+                                 "named_registry_scope_requested_fields.v4")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -361,6 +361,177 @@ class DimensionalScopeTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in compact["concepts"]], ["entry"])
         self.assertEqual(compact["concepts"][0]["description"], result["evidence"][0]["excerpt"])
         self.assertEqual(len(result["evidence"][0]["excerpt"]), 1200)
+
+
+class RequestedFieldTests(unittest.TestCase):
+    def selected(self, question, description, label="Amber Atlas"):
+        target = node("synthetic:atlas", label, description)
+        return grounded_answer(context(question, target), choose(target["id"]))
+
+    def test_page_value_needs_a_page_not_a_filename_or_recorded_absence(self):
+        query = "Give the printed page number for Amber Atlas."
+        for description in ("Illustration plate_321.jpg; no printed page is given.",
+                            "Illustration plate_321.jpg, figure 18.", "The page is not 18."):
+            with self.subTest(description=description):
+                result = self.selected(query, description)
+                self.assertEqual(result["selected_concept_ids"], ["synthetic:atlas"])
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertEqual(result["selection_policy"]["reason"], "missing_explicit_requested_fact")
+        for description in ("Illustration plate_321.jpg, printed page 18.", "Печатная страница 18.", "Printed page xviii."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_a_limitation_or_presence_question_does_not_request_the_absent_value(self):
+        description = "The source plate has no printed page; authorship is unknown."
+        for question in ("What page limitation is recorded for Amber Atlas?",
+                         "Is a printed page stated for Amber Atlas?",
+                         "Указана ли печатная страница для Amber Atlas?"):
+            result = self.selected(question, description)
+            self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+            self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+        # A question beginning 'What is' is still a value request.
+        result = self.selected("What is the printed page given for Amber Atlas?", description)
+        self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_filename_remains_present_when_another_source_field_is_absent(self):
+        result = self.selected("What is the source filename for Amber Atlas?",
+                               "Illustration amber_82.jpg (printed page unknown).")
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        self.assertEqual(self.selected("What is the source filename for Amber Atlas?",
+                                       "A symbolic illustration.")["effective_concept_ids"], [])
+
+    def test_a_mixed_limitation_request_cannot_erase_an_independent_required_value(self):
+        description = "Illustration amber_82.jpg (printed page unknown); authorship is unknown."
+        for query in ("Give the printed page for Amber Atlas and explain its attribution limitations.",
+                      "Does Amber Atlas state its attribution limitations and what is its printed page?",
+                      "Укажите печатную страницу Amber Atlas и объясните ограничения атрибуции."):
+            result = self.selected(query, description)
+            self.assertEqual(result["effective_concept_ids"], [])
+            self.assertIn({"field": "printed_page"}, result["selection_policy"]["contract"]["requested_fields"])
+        result = self.selected("Give the filename for Amber Atlas and explain its printed page limitation.", description)
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [{"field": "source_filename"}])
+
+    def test_counts_are_about_objects_not_metadata_or_a_number_inside_the_name(self):
+        query = "How many leaves are shown in Amber Atlas?"
+        for description in ("Illustration scan_192.jpg, printed page 12. An arrangement of leaves.",
+                            "Three axes and several leaves.", "There are not four leaves."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+        for description in ("Four leaves surround the central circle.", "Четыре листа вокруг круга.",
+                            "The drawing contains 4 leaves."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+        result = self.selected("How many petals are shown by Eight Petal Wheel?",
+                               "Eight Petal Wheel is a symbolic title.", label="Eight Petal Wheel")
+        self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_count_can_precede_a_full_symbolic_name_and_never_completes_raw_refusal(self):
+        target = node("synthetic:finials", "Amber Ring Finials", "Четыре Amber Ring Finials.")
+        pool = context("Сколько finials указано в описании Amber Ring?", target)
+        accepted = grounded_answer(pool, choose(target["id"]))
+        self.assertEqual(accepted["effective_concept_ids"], [target["id"]])
+        refused = grounded_answer(pool, choose())
+        self.assertEqual(refused["selected_concept_ids"], [])
+        self.assertEqual(refused["effective_concept_ids"], [])
+        self.assertFalse(refused["selection_policy"]["changed"])
+
+    def test_measurement_needs_the_requested_quantity_and_finite_units(self):
+        questions = ("Find the calibrated diameter of Amber Atlas in centimeters.",
+                     "Найдите калиброванное значение диаметра Amber Atlas в сантиметрах.")
+        for query in questions:
+            for description in ("A symbolic disc.", "The radius is 4 cm.", "The diameter is not 4 cm.",
+                                "The diameter is 1e309 cm."):
+                self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+            for description in ("The declared diameter is 4 cm.", "Диаметр равен 4 сантиметра."):
+                self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+        query = "What is the exact angle in degrees between the axes of Amber Atlas?"
+        self.assertEqual(self.selected(query, "Intersecting symbolic axes.")["effective_concept_ids"], [])
+        for description in ("The angle between the axes is 35 degrees.", "Угол между осями равен 35°."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_an_ordered_procedure_needs_steps_not_a_heading(self):
+        query = "In what exact sequence should the steps of Amber Atlas be performed?"
+        for description in ("Heading of an activation procedure.", "Two steps are mentioned but not described."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+        for description in ("1. Align the circle.\n2. Rotate the outer ring.",
+                            "First align the circle. Then rotate the outer ring.",
+                            "Сначала совместите круг; затем поверните внешнее кольцо."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_origin_requires_all_requested_fields(self):
+        query = "Who first coined Amber Atlas, in which year, and in which original publication?"
+        for description in ("Author-defined geometric models.",
+                            "The term was coined by Mira Ellis in 1891.",
+                            "First published in Field Notes in 1891; the author is unknown."):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+        description = 'Mira Ellis coined the term in 1891. First published in "Field Notes".'
+        self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_multiple_selected_sources_can_jointly_supply_requested_fields(self):
+        items = [node("synthetic:author", "Authorship Entry", "The term was coined by Mira Ellis."),
+                 node("synthetic:year", "Date Entry", "The term was introduced in 1891."),
+                 node("synthetic:book", "Book Entry", 'Original publication: "Field Notes".')]
+        pool = context("Who coined the term, in which year, and in which original publication?", *items)
+        ids = [item["id"] for item in items]
+        result = grounded_answer(pool, choose(*ids))
+        self.assertEqual(result["effective_concept_ids"], ids)
+        self.assertFalse(result["selection_policy"]["changed"])
+        self.assertEqual(grounded_answer(pool, choose(*ids[:2]))["effective_concept_ids"], [])
+
+    def test_formula_requires_an_expression_and_never_borrows_a_hidden_suffix(self):
+        query = "Give the recurrence formula for Amber Atlas."
+        self.assertEqual(self.selected(query, "A title about a recurrence.")["effective_concept_ids"], [])
+        self.assertEqual(self.selected(query, "The formula is x(n+1) = 2*x(n).")["effective_concept_ids"], ["synthetic:atlas"])
+        self.assertEqual(self.selected(query, "x " * 650 + "Formula: x(n+1) = 2*x(n).")["effective_concept_ids"], [])
+
+    def test_plain_lookup_and_comparison_do_not_inherit_words_inside_names(self):
+        a = node("synthetic:a", "Four Page Steps", "An unverified symbolic category.")
+        b = node("synthetic:b", "Degree Formula", "Another symbolic category.")
+        for query in ("Quote Four Page Steps.", "Compare Four Page Steps and Degree Formula."):
+            pool = context(query, a, b)
+            self.assertEqual(selection_contract(pool)["requested_fields"], [])
+            self.assertTrue(grounded_answer(pool, choose())["effective_concept_ids"])
+
+    def test_category_diagnostic_does_not_claim_truth_or_force_a_positive_selection(self):
+        target = node("synthetic:member", "Amber Gates", "Авторские символические матрицы. Термин: Amber Gates.")
+        pool = context("What broader framework contains the entry called Amber Gates?", target)
+        contract = selection_contract(pool)
+        self.assertEqual(contract["descriptive_goal"], "registry_classification")
+        self.assertEqual(contract["requested_fields"], [])
+        self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [target["id"]])
+        self.assertEqual(grounded_answer(pool, choose())["effective_concept_ids"], [])
+
+    def test_describing_a_symbolic_quantity_does_not_request_a_measurement(self):
+        description = "A symbolic classification of energy, without physical calibration."
+        for query in ("Which record describes the symbolic energy category?",
+                      "What kind of energy model does Amber Atlas describe?",
+                      "Describe the symbolic mass imagery of Amber Atlas."):
+            result = self.selected(query, description)
+            self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+            self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_descriptive_field_topics_do_not_demand_the_values_or_a_procedure(self):
+        for query, description in (
+                ("What kind of formula does Amber Atlas describe?", "A symbolic recurrence category."),
+                ("What does the illustrated page about Amber Atlas describe?", "A circle with symbolic petals."),
+                ("Describe the procedure category of Amber Atlas.", "A symbolic alignment procedure."),
+                ("What kind of steps does Amber Atlas describe?", "Symbolic alignment stages."),
+                ("В какой записи символическая последовательность представлена тремя стадиями?", "Три стадии символической последовательности.")):
+            result = self.selected(query, description)
+            self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+            self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        items = [node("synthetic:a", "Amber Atlas", "Symbolic recurrence category."),
+                 node("synthetic:b", "Silver Token", "Symbolic closed-form category.")]
+        pool = context("Compare the formula categories of Amber Atlas and Silver Token.", *items)
+        self.assertEqual(selection_contract(pool)["requested_fields"], [])
+        self.assertEqual(grounded_answer(pool, choose("synthetic:a", "synthetic:b"))["effective_concept_ids"], ["synthetic:a", "synthetic:b"])
+
+    def test_describe_is_not_a_blanket_bypass_for_requested_exact_fields(self):
+        for query, required in (("Describe the exact procedure steps of Amber Atlas.", "ordered_procedure"),
+                                ("Describe the exact recurrence formula of Amber Atlas.", "formula"),
+                                ("Describe the category and give the page number for Amber Atlas.", "printed_page"),
+                                ("Describe the category and give the original publication for Amber Atlas.", "origin_publication")):
+            result = self.selected(query, "A symbolic category without detailed values.")
+            self.assertIn(required, [field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]])
+            self.assertEqual(result["effective_concept_ids"], [])
 
 
 if __name__ == "__main__":

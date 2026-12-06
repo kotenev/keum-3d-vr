@@ -38,6 +38,48 @@ class KnowledgeTests(unittest.TestCase):
             self.assertEqual(synthesize({"query":"Merkaba","results":[]}),"Merkaba concept:41")
             self.assertEqual(call.call_count,2)
 
+    def test_selection_model_is_called_with_literal_field_diagnostics_and_raw_output_is_retained(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        from grounded_answer import grounded_answer
+        target={"id":"synthetic:source","label":"Amber Diagram",
+                "description":"Source amber_12.jpg; the printed page is unknown."}
+        pool={"query":"Give the printed page number for Amber Diagram.","results":[{"concept":target}]}
+        raw='{"concept_ids":["synthetic:source"]}'
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO(json.dumps({"choices":[{"message":{"content":raw}}]}))
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test"}), \
+             patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+            result=grounded_answer(pool,lambda value:synthesize(value,selection_only=True))
+        call.assert_called_once()
+        payload=json.loads(call.call_args.args[0].data)
+        analysis=json.loads(payload["messages"][1]["content"])["request_analysis"]
+        self.assertEqual(analysis["requested_fields"],[{"field":"printed_page"}])
+        self.assertEqual(analysis["record_field_support"][0]["missing_fields"],["printed_page"])
+        self.assertEqual(result["selected_concept_ids"],[target["id"]])
+        self.assertEqual(result["selection_status"],"accepted")
+        self.assertEqual(result["effective_concept_ids"],[])
+
+    def test_category_context_still_calls_model_and_preserves_a_raw_refusal(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        target={"id":"synthetic:member","label":"Amber Gates",
+                "description":"Symbolic geometry. Term: Amber Gates."}
+        pool={"query":"What broader framework contains the entry called Amber Gates?","results":[{"concept":target}]}
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO('{"choices":[{"message":{"content":"{\\"concept_ids\\":[]}"}}]}')
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test"}), \
+             patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+            self.assertEqual(synthesize(pool,selection_only=True),'{"concept_ids":[]}')
+        call.assert_called_once()
+        payload=json.loads(call.call_args.args[0].data)
+        analysis=json.loads(payload["messages"][1]["content"])["request_analysis"]
+        self.assertEqual(analysis["descriptive_goal"],"registry_classification")
+        self.assertEqual(analysis["requested_fields"],[])
+        self.assertIn("member entry",payload["messages"][0]["content"])
+
     def test_standalone_semantic_retrieval_pins_revision_and_records_identity(self):
         import types
         from unittest.mock import patch, MagicMock

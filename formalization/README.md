@@ -1,11 +1,11 @@
 # KEUM: checked mathematical statements
 
-This project contains **53 theorem declarations** checked with **Lean 4.28.0** and
+This project contains **87 theorem declarations** checked with **Lean 4.28.0** and
 Mathlib commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`.
 The mapping covers all **14** mathematical statements in the research register:
 **10 complete registered statements**, and **4 explicitly partial statements**.
-The 53 declarations include intermediate lemmas and wrappers around existing
-Mathlib results; they are not 53 new mathematical discoveries.
+The 87 declarations include intermediate lemmas and wrappers around existing
+Mathlib results; they are not 87 new mathematical discoveries.
 
 [`coverage.json`](coverage.json) binds the exact source bytes, dependency lock,
 original statement records and theorem inventory. The claim-to-theorem mapping
@@ -20,7 +20,7 @@ The supplied `lean-toolchain` selects the exact release, and `lake-manifest.json
 locks all dependencies. From this directory:
 
 ```bash
-lake exe cache get Mathlib.NumberTheory.Real.GoldenRatio Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.SpecificLimits.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Tactic
+lake exe cache get Mathlib.NumberTheory.Real.GoldenRatio Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.SpecificLimits.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Combinatorics.SimpleGraph.LapMatrix Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Tactic
 lake build
 ```
 
@@ -60,25 +60,58 @@ a successful theorem verification. Missing Lean or a failed build returns code
 - `KEUM/Graphs.lean`: arbitrary finite real symmetric weights, total mass,
   Dirichlet identity, positive semidefiniteness, Euler convex form and the exact
   nonnegative-state preservation threshold.
+- `KEUM/GraphExtensions.lean`: exact positive-support kernel, nullity `c` and rank
+  `n-c`; conservation in every closed component and decay of squared distance
+  to a kernel state for every differentiable diffusion solution. Euler
+  nonnegativity and component masses at all natural times, the zero-edge case,
+  a boundary trajectory with no limit, and the actual four-node-star counterexample
+  separating norm stability from preservation of nonnegative states.
+- `KEUM/DynamicsExtensions.lean`: derivative and branch slopes of the actual
+  Kuramoto field, explicit zero-coupling flow and uniqueness among differentiable
+  solutions, and common-phase invariance. A derivative sign is not identified
+  with a complete nonlinear stability proof.
+- `KEUM/FiniteRing.lean`: maximum cosine over all admitted nonzero ring frequencies,
+  strict growth threshold for the specified equation (25) modal expression, its
+  infinite-size limit, the neutral zero mode, and strict negativity of the
+  equation-(25) expression at all nonzero six-cell frequencies in the registered example.
 
 ## Remaining formal obligations
 
-1. Kuramoto: full ODE existence, local exponential stability, unstable branch,
-   semistability at equality, and the explicit zero-coupling flow.
-2. Finite-ring phyllotaxis: derive the Fourier spectrum from the registered
-   equation (25), prove the maximum cosine over the actual ring modes, and the
-   infinite-size limit. The current six-cell calculation checks the proposed
-   eigenvalue inputs without claiming this unproved identification.
-3. Continuous graph diffusion: component-specific mass and kernel dimension,
-   nonnegative matrix-exponential flow, and long-time convergence.
-4. Euler: strict-step convergence, the boundary cycle, and the separate zero-edge
-   and norm-stability examples.
+1. Kuramoto: global ODE existence/uniqueness for nonzero coupling, full nonlinear
+   local exponential stability, instability of the other branch, and boundary
+   semistability. The new zero-coupling solution and derivative signs close
+   their specific sub-obligations, not these nonlinear ODE results.
+2. Finite-ring phyllotaxis: derive the complete discrete Fourier spectrum from
+   the original periodic linearized operator. The maximum over all admitted
+   frequencies, the threshold of the specified equation (25) expression, its
+   limit, and the actual six-cell frequency inequalities are now checked.
+   These do not independently identify every eigenvalue of the original operator.
+3. Continuous graph diffusion: positivity of the matrix-exponential flow,
+   identification with the solution of the initial-value problem, and long-time
+   convergence to component means. Component masses, kernel dimension/rank and
+   energy dissipation for differentiable solutions are now checked.
+4. Euler: general convergence to component means under the strict step condition
+   for arbitrary finite weighted graphs. The boundary nonconvergence, zero-edge
+   case, all-time nonnegativity/conservation, and norm-stability comparison are
+   now checked.
 
 These are retained in the machine-readable mapping. No partial statement is
 counted as fully formalized. The original source register and all empirical
 statuses remain unchanged.
 
-The recorded local run is [`verification-2026-12-06.json`](verification-2026-12-06.json),
-with the complete [axiom audit](verification-2026-12-06.axioms.jsonl) and
-[build output](verification-2026-12-06.build.log). A replay creates a new report;
-it does not retrospectively change this run.
+## Verification evidence
+
+The reviewed extension run is
+[`verification-2026-12-06-extension-reviewed.json`](verification-2026-12-06-extension-reviewed.json),
+with its complete [87-declaration axiom audit](verification-2026-12-06-extension-reviewed.axioms.jsonl)
+and [build output](verification-2026-12-06-extension-reviewed.build.log).
+The final review clarified that the six-cell result checks the sign of the
+specified modal expression, and does not alone establish the spectrum of the
+original periodic operator.
+
+The original 53-declaration run is preserved without modification:
+[`verification-2026-12-06.json`](verification-2026-12-06.json),
+[original axiom audit](verification-2026-12-06.axioms.jsonl), and
+[original build output](verification-2026-12-06.build.log). Its source and coverage
+snapshot is commit `552de37a0c26fb2d666c5a82ea12a2b01dc13461`.
+A replay creates a new report; it does not retrospectively change either run.

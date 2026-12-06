@@ -1,0 +1,143 @@
+{
+  "scope": "RECORDED_RESPONSE_POLICY_COUNTERFACTUAL_NO_NEW_MODEL_INFERENCE_OR_RETRIEVAL",
+  "limitations": "Same recorded raw outputs and original visible record IDs; this does not evaluate the changed prompt or lexical retrieval. It is not a new independent model evaluation.",
+  "policy_version": "named_registry_scope_requested_fields.v4",
+  "implementation_sha256": {
+    "concept_engine/selection_policy.py": "075bd83cae65e7df513aa0ff73e4c46006cda4e896a4f1eecd90d07cd4ebbde7",
+    "concept_engine/knowledge_platform.py": "c9d55546f714a1d561960f3506187a77ff58ba56fb94bf73f754b7ec62e16735"
+  },
+  "suites": {
+    "old_exposed": {
+      "input_report": "data/ci_validation_2026-12-06/exposed-rag/live.json",
+      "input_report_sha256": "c317e10b394add305791665cc2ebe444e1cb49ef213e889e17704492166e7ed8",
+      "case_count": 60,
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "isolated-ai-20261204-031",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:416"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ],
+      "recorded_selection_exact_all_cases": {
+        "correct": 52,
+        "denominator": 60,
+        "includes_inputs_without_a_model_response": true
+      },
+      "recorded_model_completed_exact": {
+        "correct": 52,
+        "denominator": 60,
+        "scope": "Actually completed recorded selector_response envelopes with status=response and a string response; invalid structured outputs count as incorrect."
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 53,
+        "denominator": 60,
+        "scope": "Pipeline policy replay of recorded outputs, not new model inference."
+      },
+      "recorded_selection_status_counts": {
+        "accepted": 38,
+        "abstained": 22
+      },
+      "cases_without_completed_model_response": []
+    },
+    "new_first_failed": {
+      "input_report": "data/isolated_rag_first_run_2026-12-06/live.json",
+      "input_report_sha256": "0841000245e7933d2be1c54d638c94441e8439bbe58e7db7b8369f1584402e3b",
+      "case_count": 60,
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "isolated-20261206-042",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:443",
+            "concept:276"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-045",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:449"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-048",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:535"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-050",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:275"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        },
+        {
+          "id": "isolated-20261206-055",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:523"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-057",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:299",
+            "concept:164",
+            "concept:431"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-059",
+          "expected_ids": [],
+          "recorded_raw_ids": [
+            "concept:327"
+          ],
+          "counterfactual_effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ],
+      "recorded_selection_exact_all_cases": {
+        "correct": 45,
+        "denominator": 60,
+        "includes_inputs_without_a_model_response": true
+      },
+      "recorded_model_completed_exact": {
+        "correct": 45,
+        "denominator": 60,
+        "scope": "Actually completed recorded selector_response envelopes with status=response and a string response; invalid structured outputs count as incorrect."
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 52,
+        "denominator": 60,
+        "scope": "Pipeline policy replay of recorded outputs, not new model inference."
+      },
+      "recorded_selection_status_counts": {
+        "abstained": 17,
+        "accepted": 43
+      },
+      "cases_without_completed_model_response": []
+    }
+  },
+  "denominator_policy": "All-case exact counts compare stored selected/effective ID sets across all inputs, including inputs with no model response. Raw-completed quality uses only actually completed recorded selector responses; invalid structured responses cannot count as correct. Counterfactual outputs are not new model responses."
+}

@@ -1,0 +1,386 @@
+"""Versioned current RAG regression after two preserved isolated-author failures.
+
+Both suites are now exposed. Their original questions, labels, model identity
+and quality gates remain byte-bound to the original GitHub artifacts. Historical
+frozen harnesses are kept unchanged and are not used to verify current edits.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "concept_engine") not in sys.path:
+    sys.path.insert(0, str(ROOT / "concept_engine"))
+
+from evaluate_selection import (IMPLEMENTATION_FILES, build, digest, evaluate, model_identity,
+                                validate_benchmark)
+from knowledge_service.evaluation_acceptance import verify_report
+from knowledge_service.runtime_state import DEFAULT_LLM_DIGEST, DEFAULT_LLM_MODEL, GRAPH_INPUTS, embedding_identity
+from lexical_retrieval import VERSION as LEXICAL_VERSION
+from selection_policy import CONTEXT_VERSION, POLICY_VERSION
+from validation.frozen_rag_archive import bounded_archive, canonical_path, strict_json
+from validation.rag_regression import write_new
+
+MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-evidence.json")
+PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-retrieval.json")
+PREVIOUS_SHA256 = "85b7471c7b0bbb5eafa75ef2ef3760962931427a9c8e9522ff0d97ac45b551a1"
+ROLE = "exposed_regression_after_two_isolated_failures"
+SUITE_FILES = ("author-catalog.json", "benchmark.json", "declaration.json", "intake.json",
+               "model-metadata.json", "protocol.json", "seal.json")
+SUITES = {
+    "bilingual_2026_12_04": {
+        "package": "data/isolated_rag_2026-12-04",
+        "archive": "data/rag_evaluation_runs/2026-12-04-isolated-original/artifact.zip",
+        "archive_sha256": "9e3f2e79f9e7e28c3edb3d88abe96c5ba05aa84d83172652f87244e4efa516b6",
+        "archive_size_bytes": 91323, "original_run_id": 47375147256,
+        "original_report": "build/isolated-rag/inference/live.json",
+        "original_summary": "build/isolated-rag/inference/summary.json",
+    },
+    "isolated_2026_12_06": {
+        "package": "data/isolated_rag_2026-12-06",
+        "archive": "data/isolated_rag_first_run_2026-12-06/artifact.zip",
+        "archive_sha256": "4c85421b06e8d8814ef6c072292e63780471779e12cef1d60018375cc62e16ec",
+        "archive_size_bytes": 94477, "original_run_id": 47672911019,
+        "original_report": "build/frozen-rag/inference/live.json",
+        "original_summary": "build/frozen-rag/inference/summary.json",
+    },
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path):
+    return strict_json(Path(path).read_bytes())
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def checkout_sha(root):
+    value = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    require(re.fullmatch(r"[0-9a-f]{40}", value) is not None, "A full checkout commit identity is required")
+    return value
+
+
+def previous_manifest(root):
+    require(sha(root / PREVIOUS) == PREVIOUS_SHA256, "The published previous implementation checkpoint changed")
+    previous = read(root / PREVIOUS)
+    require(sha(canonical_path(root, previous["previous_freeze_manifest"])) ==
+            previous["previous_freeze_manifest_sha256"], "The attribution implementation checkpoint changed")
+    challenge = canonical_path(root, previous["challenge_path"])
+    require(sha(challenge) == previous["challenge_file_sha256_announced_before_implementation"],
+            "The previously announced challenge changed")
+    return previous
+
+
+def runtime_identity():
+    return {"llm_model": DEFAULT_LLM_MODEL, "llm_digest": DEFAULT_LLM_DIGEST,
+            "embedding": embedding_identity(), "lexical_evaluation_uses_embeddings": False}
+
+
+def suite_contract(name, root=ROOT):
+    require(name in SUITES, "Unknown exposed suite")
+    source = SUITES[name]
+    archive_path = canonical_path(root, source["archive"])
+    require(archive_path.stat().st_size == source["archive_size_bytes"] and
+            sha(archive_path) == source["archive_sha256"], "Original failed archive changed")
+    files = bounded_archive(archive_path)
+    bindings = {}
+    for filename in SUITE_FILES:
+        member = source["package"] + "/" + filename
+        path = canonical_path(root, member)
+        require(path.read_bytes() == files[member], "Sealed suite differs from original evaluated bytes: " + member)
+        bindings[member] = sha(path)
+    protocol = read(root / source["package"] / "protocol.json")
+    benchmark = read(root / source["package"] / "benchmark.json")
+    registration = benchmark["pre_registration"]
+    require(protocol["case_count"] == len(benchmark["cases"]) == 60 and
+            protocol["retrieval"] == registration["retrieval"] == "lexical" and
+            protocol["k"] == registration["k"] == 8 and
+            protocol["thresholds"] == registration["thresholds"], "Original complete evaluation contract changed")
+    require(protocol["model"] == DEFAULT_LLM_MODEL and protocol["model_digest"] == DEFAULT_LLM_DIGEST and
+            protocol["independent_human_validation"] is False and benchmark["independent_human_validation"] is False,
+            "Original model identity or authorship scope changed")
+    metadata = read(root / source["package"] / "model-metadata.json")
+    require(model_identity(metadata, protocol["model"])["digest"] == protocol["model_digest"],
+            "Sealed model metadata differs from the original protocol")
+    original = strict_json(files[source["original_report"]])
+    original_summary = strict_json(files[source["original_summary"]])
+    require(original["gates_passed"] is False and original_summary["status"] == "failed",
+            "The two original quality failures must remain explicit")
+    require(original["configured_gates"] == protocol["thresholds"], "Original thresholds differ from sealed protocol")
+    return {"suite": name, "package": source["package"], "benchmark": source["package"] + "/benchmark.json",
+            "protocol": source["package"] + "/protocol.json",
+            "model_metadata": source["package"] + "/model-metadata.json", "case_count": 60,
+            "files_sha256": bindings, "thresholds": protocol["thresholds"], "retrieval": "lexical", "k": 8,
+            "model": protocol["model"], "model_digest": protocol["model_digest"],
+            "evaluation_timeout_seconds": protocol["evaluation_timeout_seconds"],
+            "request_timeout_seconds": protocol.get("request_timeout_seconds", 60),
+            "original_run_id": source["original_run_id"], "original_archive": source["archive"],
+            "original_archive_sha256": source["archive_sha256"], "original_quality_status": "failed",
+            "original_gate_failures": original["gate_failures"], "evaluation_role": ROLE,
+            "independent_holdout": False, "independent_human_validation": False}
+
+
+def implementation_files(root, previous):
+    paths = set(previous["implementation_files_sha256"])
+    for directory in ("concept_engine", "knowledge_service", "validation"):
+        paths.update(path.relative_to(root).as_posix() for path in (root / directory).rglob("*.py") if path.is_file())
+    paths.update(path.relative_to(root).as_posix() for path in (root / ".github/workflows").glob("*") if path.is_file())
+    paths.update({"validation/current_rag.py", "validation/test_current_rag.py"})
+    return {name: sha(canonical_path(root, name)) for name in sorted(paths)}
+
+
+def historical_bindings(root, previous):
+    failures = dict(previous["historical_failure_files_sha256"])
+    evaluations = dict(previous["historical_evaluation_files_sha256"])
+    for name, expected in {**failures, **evaluations}.items():
+        require(sha(canonical_path(root, name)) == expected, "Previously preserved evidence changed: " + name)
+    for source in SUITES.values():
+        directory = root / Path(source["archive"]).parent
+        for path in sorted(directory.rglob("*")):
+            if path.is_file():
+                failures[path.relative_to(root).as_posix()] = sha(path)
+    old_manifests = {path.relative_to(root).as_posix(): sha(path)
+                     for path in sorted((root / "data").glob("rag_selection_policy_freeze_*.json"))
+                     if path.relative_to(root) != MANIFEST}
+    require(PREVIOUS.as_posix() in old_manifests and
+            "data/rag_selection_policy_freeze_2026-12-04-attribution.json" in old_manifests,
+            "Both prior implementation checkpoints are required")
+    return failures, evaluations, old_manifests
+
+
+def freeze(root=ROOT):
+    root = Path(root).resolve()
+    require(not (root / MANIFEST).exists(), "Never overwrite a published implementation checkpoint")
+    previous = previous_manifest(root)
+    contracts = {name: suite_contract(name, root) for name in SUITES}
+    graph = build()
+    for contract in contracts.values():
+        validate_benchmark(read(root / contract["benchmark"]), graph)
+    bindings = implementation_files(root, previous)
+    failures, evaluations, checkpoints = historical_bindings(root, previous)
+    manifest = {**previous, "schema": "keum.rag_implementation_freeze.v1",
+                "frozen_at": datetime.now(timezone.utc).isoformat(), "baseline_commit": checkout_sha(root),
+                "baseline_commit_scope": "Parent checkout at freeze; the finalized working-tree implementation is identified by its complete file bindings",
+                "evaluation_role": ROLE, "policy_version": POLICY_VERSION, "context_version": CONTEXT_VERSION,
+                "retrieval_version": LEXICAL_VERSION, "implementation_files_sha256": bindings,
+                "implementation_digest_sha256": digest(bindings),
+                "previous_freeze_manifest": PREVIOUS.as_posix(), "previous_freeze_manifest_sha256": sha(root / PREVIOUS),
+                "historical_failure_files_sha256": failures, "historical_evaluation_files_sha256": evaluations,
+                "historical_manifest_files_sha256": checkpoints,
+                "isolated_suite_files_sha256": {name: value for contract in contracts.values() for name, value in contract["files_sha256"].items()},
+                "canonical_inputs_sha256_at_freeze": {name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS},
+                "suites": contracts, "independent_holdout": False, "independent_human_validation": False,
+                "implementer_had_read_challenge_cases_at_freeze": True,
+                "change_scope": "Current retrieval, request support and selector revision evaluated as exposed regressions after two preserved isolated-author failures",
+                "runtime_identity": runtime_identity(),
+                "validation": {"live_regression_status": "not_run_at_implementation_freeze", "independent_human_validation": False},
+                "independent_evaluation_status": "Both first isolated-author evaluations failed; their original artifacts, gold and gates are preserved. All current uses are exposed regressions."}
+    write_new(root / MANIFEST, manifest)
+    return verify(root)
+
+
+def verify(root=ROOT):
+    root = Path(root).resolve()
+    manifest, previous = read(root / MANIFEST), previous_manifest(root)
+    require(manifest["schema"] == "keum.rag_implementation_freeze.v1" and manifest["evaluation_role"] == ROLE and
+            manifest["independent_holdout"] is False and manifest["independent_human_validation"] is False,
+            "Current regression requires the explicit exposed role")
+    require(manifest["implementer_had_read_challenge_cases_at_freeze"] is True and
+            manifest["challenge_path"] == previous["challenge_path"] and
+            manifest["challenge_file_sha256_announced_before_implementation"] ==
+            previous["challenge_file_sha256_announced_before_implementation"], "Challenge history or exposure changed")
+    require(manifest["policy_version"] == POLICY_VERSION and manifest["context_version"] == CONTEXT_VERSION and
+            manifest["retrieval_version"] == LEXICAL_VERSION and manifest["runtime_identity"] == runtime_identity(),
+            "Current runtime or policy identity differs from freeze")
+    require(manifest["validation"] == {"live_regression_status": "not_run_at_implementation_freeze",
+            "independent_human_validation": False}, "A freeze is not evidence that the current live regression passed")
+    require(manifest["previous_freeze_manifest"] == PREVIOUS.as_posix() and
+            manifest["previous_freeze_manifest_sha256"] == sha(root / PREVIOUS), "Previous implementation checkpoint changed")
+    bindings = implementation_files(root, previous)
+    require(bindings == manifest["implementation_files_sha256"] and digest(bindings) == manifest["implementation_digest_sha256"],
+            "Current implementation, helper, test or workflow differs from freeze")
+    failures, evaluations, checkpoints = historical_bindings(root, previous)
+    require(failures == manifest["historical_failure_files_sha256"] and
+            evaluations == manifest["historical_evaluation_files_sha256"] and
+            checkpoints == manifest["historical_manifest_files_sha256"], "Historical evidence binding set changed")
+    require({name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS} == manifest["canonical_inputs_sha256_at_freeze"],
+            "Canonical graph inputs changed")
+    contracts = {name: suite_contract(name, root) for name in SUITES}
+    require(contracts == manifest["suites"] and {name: value for contract in contracts.values()
+            for name, value in contract["files_sha256"].items()} == manifest["isolated_suite_files_sha256"],
+            "Frozen suite contracts or bindings changed")
+    graph = build()
+    for contract in contracts.values():
+        validate_benchmark(read(root / contract["benchmark"]), graph)
+    return {"status": "verified", "manifest": MANIFEST.as_posix(), "manifest_sha256": sha(root / MANIFEST),
+            "implementation_digest_sha256": manifest["implementation_digest_sha256"], "evaluation_role": ROLE,
+            "suites": contracts, "independent_holdout": False, "independent_human_validation": False}
+
+
+def output_location(path, root):
+    path, root = Path(path).resolve(), Path(root).resolve()
+    for name in ("data", "concept_engine", "knowledge_service", "validation", ".github"):
+        require(not path.is_relative_to(root / name), "Do not write evaluation outputs into frozen inputs or implementation")
+    require(not path.exists(), "Preserve existing evaluation outputs; use a new path")
+    return path
+
+
+def offline(suite, output, root=ROOT):
+    root = Path(root).resolve()
+    verified = verify(root)
+    require(suite in verified["suites"], "Unknown exposed suite")
+    contract = verified["suites"][suite]
+    output = output_location(output, root)
+    report = evaluate(build(), read(root / contract["benchmark"]), mode="offline", retrieval="lexical", k=8)
+    require(verify(root)["manifest_sha256"] == verified["manifest_sha256"], "Inputs changed during offline evaluation")
+    report.update(evaluation_role=ROLE, suite_name=suite, independent_holdout=False,
+                  independent_human_validation=False, new_model_inference=False,
+                  manifest_sha256=verified["manifest_sha256"], original_quality_status="failed")
+    write_new(output, report)
+    return {"status": "offline_retrieval_evaluated", "suite": suite, "evaluation_role": ROLE,
+            "case_count": report["case_count"], "retrieval": report["retrieval"],
+            "complete_positive_context_count": sum(bool(row["expected_ids"]) and row["context_complete"] for row in report["cases"]),
+            "new_model_inference": False, "model_quality_status": "not_evaluated", "independent_holdout": False}
+
+
+def audit_report(report, contract, observed, observed_file, root=ROOT):
+    root = Path(root).resolve()
+    require(isinstance(report, dict) and isinstance(report.get("selection_quality"), dict),
+            "A complete live report and raw model metrics are required")
+    expected_identity = model_identity(observed, contract["model"])
+    require(expected_identity["digest"] == contract["model_digest"] and report["model_identity"] == expected_identity,
+            "Reported or observed model identity differs from original contract")
+    benchmark_path = root / contract["benchmark"]
+    benchmark = read(benchmark_path)
+    require(report["benchmark_file_sha256"] == sha(benchmark_path) and report["benchmark_sha256"] == digest(benchmark),
+            "Evaluated benchmark file or content binding differs")
+    require(report["model_metadata_file_sha256"] == sha(observed_file), "Observed metadata file binding differs")
+    require(report["input_files_sha256"] == {name: sha(root / name) for name in ("data/catalog.json", "data/references.json")},
+            "Evaluated canonical input hashes differ")
+    require(report["implementation_sha256"] == {name: sha(root / "concept_engine" / name) for name in IMPLEMENTATION_FILES},
+            "Evaluated selector implementation hashes differ")
+    require(report["case_count"] == contract["case_count"] and report["evaluation_timeout_seconds"] == contract["evaluation_timeout_seconds"],
+            "Evaluation omitted cases or changed its budget")
+    configuration = report["model_configuration"]
+    require(configuration == {"temperature": 0, "max_tokens": 96, "selection_policy_version": POLICY_VERSION,
+            "response_format": "json_schema", "request_timeout_seconds": contract["request_timeout_seconds"], "retries": 0},
+            "Unexpected live request configuration")
+    require(report["model"] == contract["model"], "Reported model name differs from the original contract")
+    replay = verify_report(report, benchmark, build(), contract["thresholds"], contract["retrieval"])
+    require(report["status"] == replay["status"], "Live execution status differs from replay")
+    return replay
+
+
+def run(suite, output, observed_metadata, root=ROOT):
+    root = Path(root).resolve()
+    verified = verify(root)
+    require(suite in verified["suites"], "Unknown exposed suite")
+    contract = verified["suites"][suite]
+    observed_bytes = Path(observed_metadata).read_bytes()
+    metadata = strict_json(observed_bytes)
+    identity = model_identity(metadata, contract["model"])
+    require(identity["digest"] == contract["model_digest"], "Observed model differs from the original frozen identity")
+    output = output_location(output, root)
+    output.mkdir(parents=True)
+    observed_file = output / "observed-model-metadata.json"
+    observed_file.write_bytes(observed_bytes)
+    began = datetime.now(timezone.utc).isoformat()
+    command = [sys.executable, "concept_engine/evaluate_selection.py", "--benchmark", contract["benchmark"],
+               "--mode", "live", "--retrieval", "lexical", "--k", "8", "--preregistered-gates",
+               "--model-metadata", str(observed_file), "--timeout", str(contract["evaluation_timeout_seconds"]),
+               "--request-timeout", str(contract["request_timeout_seconds"]), "--out", str(output / "live.json")]
+    env = dict(os.environ, PYTHONPATH=str(root / "concept_engine"), KEUM_LLM_MODEL=contract["model"],
+               KEUM_LLM_RETRIES="0", KEUM_LLM_RESPONSE_FORMAT="json_schema")
+    exit_code, report, replay, error, report_bytes = None, None, None, None, None
+    with (output / "evaluation.log").open("w", encoding="utf-8") as log:
+        try:
+            completed = subprocess.run(command, cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                       timeout=contract["evaluation_timeout_seconds"] + 120)
+            exit_code = completed.returncode
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            error = type(exc).__name__ + ": " + str(exc)
+            log.write("\nEvaluation process failed: " + error + "\n")
+    try:
+        require(verify(root)["manifest_sha256"] == verified["manifest_sha256"], "Freeze changed during live inference")
+        require((output / "live.json").is_file() and (output / "live.md").is_file(), "Complete evaluation outputs are missing")
+        report_bytes = (output / "live.json").read_bytes()
+        candidate = strict_json(report_bytes)
+        require(isinstance(candidate, dict), "Live report must be a JSON object")
+        report = candidate
+        replay = audit_report(report, contract, read(observed_file), observed_file, root)
+        require(observed_file.read_bytes() == observed_bytes == Path(observed_metadata).read_bytes(),
+                "Observed model metadata changed during evaluation")
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        detail = type(exc).__name__ + ": " + str(exc)
+        error = detail if error is None else error + "; " + detail
+    files = {}
+    try:
+        files = {path.name: sha(path) for path in sorted(output.iterdir()) if path.is_file()}
+        require(report_bytes is None or files.get("live.json") == hashlib.sha256(report_bytes).hexdigest(),
+                "Captured live report changed after its recorded-response audit")
+        require(files.get(observed_file.name) == hashlib.sha256(observed_bytes).hexdigest(),
+                "Observed model metadata changed after its recorded-response audit")
+    except (OSError, ValueError) as exc:
+        detail = type(exc).__name__ + ": " + str(exc)
+        error = detail if error is None else error + "; " + detail
+    passed = exit_code == 0 and error is None and replay is not None and replay["gates_passed"] is True
+    quality = report.get("selection_quality") if isinstance(report, dict) else None
+    attempted = quality.get("attempted_cases") if isinstance(quality, dict) else None
+    summary = {"schema": "keum.current-exposed-rag-run.v1", "evaluation_role": ROLE, "suite": suite,
+               "started_at": began, "finished_at": datetime.now(timezone.utc).isoformat(),
+               "checkout_sha": checkout_sha(root), "manifest": MANIFEST.as_posix(),
+               "manifest_sha256": verified["manifest_sha256"],
+               "implementation_digest_sha256": verified["implementation_digest_sha256"],
+               "original_archive_sha256": contract["original_archive_sha256"], "original_quality_status": "failed",
+               "process_exit_code": exit_code, "status": "passed" if passed else "failed", "audit_error": error,
+               "recorded_response_audit": replay, "model_identity": identity, "independent_holdout": False,
+               "independent_human_validation": False, "configured_gates": contract["thresholds"],
+               "new_model_inference": bool(replay is not None and type(attempted) is int and attempted > 0),
+               "model_execution_evidence_status": "captured_response_replay_verified" if replay is not None else "unverifiable",
+               "source_attribution_quality": "not_evaluated",
+               "audited_report_sha256": hashlib.sha256(report_bytes).hexdigest() if report_bytes is not None else None,
+               "files_sha256": files}
+    write_new(output / "summary.json", summary)
+    return summary
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("freeze", "verify", "offline", "run"))
+    parser.add_argument("--suite", choices=tuple(SUITES))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--observed-metadata", type=Path)
+    args = parser.parse_args(argv)
+    if args.action == "freeze":
+        result = freeze()
+    elif args.action == "verify":
+        result = verify()
+    else:
+        if args.suite is None or args.output is None:
+            parser.error("offline/run require --suite and --output")
+        if args.action == "offline":
+            result = offline(args.suite, args.output)
+        else:
+            if args.observed_metadata is None:
+                parser.error("run requires --observed-metadata")
+            result = run(args.suite, args.output, args.observed_metadata)
+    import json
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return int(args.action == "run" and result["status"] != "passed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

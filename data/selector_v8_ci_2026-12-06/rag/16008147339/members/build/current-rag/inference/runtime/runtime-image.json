@@ -1,0 +1,62 @@
+[
+    {
+        "Id": "sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+        "RepoTags": [
+            "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535"
+        ],
+        "RepoDigests": [
+            "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-04T00:56:58.616745049Z",
+        "Config": {
+            "ExposedPorts": {
+                "11434/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "OLLAMA_HOST=0.0.0.0:11434"
+            ],
+            "Entrypoint": [
+                "/bin/ollama"
+            ],
+            "Cmd": [
+                "serve"
+            ],
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 3471070515,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:2dbe8c98febd7694a110964da523db76d0540c7a6477b38c2f25122d81b5b24a",
+                "sha256:2de4762857adac5e45faf6fb0f18c520fa21a1850f4ea1669dca6f033d90c6bb",
+                "sha256:eaf55f959e80fd4288db2e89ac9f52e22293d606dc9c9ebdc6bfe941bcc373c7",
+                "sha256:85243934a6709b585050425f99588d8d36ce1708c7f3d4195931de1a2334dfc4"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-06T20:17:12.410967775Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+            "size": 647
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/ollama/ollama"
+                }
+            ]
+        }
+    }
+]

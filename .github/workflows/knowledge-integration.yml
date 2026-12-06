@@ -36,7 +36,7 @@ jobs:
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-evidence.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v5.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -280,7 +280,7 @@ jobs:
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
-            data/rag_selection_policy_freeze_2026-12-06-evidence.json
+            data/rag_selection_policy_freeze_2026-12-06-selector-v5.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

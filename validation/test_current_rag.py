@@ -34,6 +34,8 @@ def copy_inputs(root):
     for source in module.SUITES.values():
         names.update(source["package"] + "/" + name for name in module.SUITE_FILES)
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / source["archive"]).parent.rglob("*") if path.is_file())
+    for directory in (module.PREVIOUS_EVALUATION, module.PREVIOUS_INTEGRATION):
+        names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*") if path.is_file())
     for name in names:
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -69,6 +71,58 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             self.assertEqual(contract["thresholds"]["min_end_to_end_exact_match"], 0.85)
             self.assertEqual(contract["thresholds"]["min_correct_abstention_rate"], 0.85)
             self.assertIn(contract["original_archive"], manifest["historical_failure_files_sha256"])
+
+    def test_version_advance_retains_entire_preceding_failed_matrix(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        preceding = manifest["previous_exposed_evaluation"]
+        self.assertEqual(preceding["manifest_sha256"], module.PREVIOUS_EVALUATION_SHA256)
+        self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
+        self.assertEqual(preceding["quality_status"], "failed")
+        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["raw_exact_count"], 39)
+        self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["raw_completed_count"], 50)
+        self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["budget_exhausted_count"], 8)
+        for path in (self.root / module.PREVIOUS_EVALUATION).rglob("*"):
+            if path.is_file():
+                self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()], module.sha(path))
+
+    def test_changed_preceding_zip_report_log_or_snapshot_cannot_be_refrozen(self):
+        base = self.root / module.PREVIOUS_EVALUATION
+        for name in ("isolated_2026_12_06/artifact.zip", "bilingual_2026_12_04/live.json",
+                     "isolated_2026_12_06/github-job.log.gz", "manifest.json"):
+            path = base / name
+            original = path.read_bytes()
+            try:
+                path.write_bytes(original + b" ")
+                with self.subTest(path=name), self.assertRaises(ValueError):
+                    module.previous_exposed_evaluation(self.root)
+            finally:
+                path.write_bytes(original)
+
+    def test_preceding_snapshot_cannot_be_relabelled_even_with_recomputed_file_hash(self):
+        base = self.root / module.PREVIOUS_EVALUATION
+        summary_path = base / "isolated_2026_12_06/summary.json"
+        summary = module.read(summary_path)
+        summary["status"] = "passed"
+        write(summary_path, summary)
+        snapshot = module.read(base / "manifest.json")
+        snapshot["files_sha256"]["isolated_2026_12_06/summary.json"] = module.sha(summary_path)
+        write(base / "manifest.json", snapshot)
+        with self.assertRaisesRegex(ValueError, "snapshot manifest changed"):
+            module.previous_exposed_evaluation(self.root)
+
+    def test_integration_failure_and_every_snapshot_file_are_bound(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        integration = manifest["previous_integration_evaluation"]
+        self.assertEqual(integration["manifest_sha256"], module.PREVIOUS_INTEGRATION_SHA256)
+        self.assertEqual(integration["acceptance_status"], "diagnostic_failure")
+        self.assertFalse(integration["accepted"])
+        for path in (self.root / module.PREVIOUS_INTEGRATION).rglob("*"):
+            if path.is_file():
+                self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()], module.sha(path))
+        path = self.root / module.PREVIOUS_INTEGRATION / "artifact.zip"
+        path.write_bytes(path.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "integration evidence changed"):
+            module.previous_integration_evaluation(self.root)
 
     def test_freeze_cannot_overwrite_existing_checkpoint(self):
         before = (self.root / module.MANIFEST).read_bytes()

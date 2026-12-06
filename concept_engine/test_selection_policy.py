@@ -4,7 +4,7 @@ import unittest
 from grounded_answer import grounded_answer
 from knowledge_graph import preserve_named_results, retrieve
 from knowledge_platform import compact_context
-from selection_policy import named_entities, selection_contract
+from selection_policy import named_entities, selection_contract, selector_request_hints
 
 
 def node(cid, label, description="An unverified symbolic registry description."):
@@ -46,7 +46,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "named_registry_scope_requested_fields.v4")
+                                 "subject_first_registry_selection.v5")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -532,6 +532,75 @@ class RequestedFieldTests(unittest.TestCase):
             result = self.selected(query, "A symbolic category without detailed values.")
             self.assertIn(required, [field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]])
             self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_plural_equations_require_an_expression_but_equation_categories_do_not(self):
+        for query in ("What are the differential equations for Amber Atlas?",
+                      "Give the exact equations for Amber Atlas."):
+            self.assertEqual(self.selected(query, "An author-defined vector model.")["effective_concept_ids"], [])
+            self.assertEqual(self.selected(query, "Equations: x' = -2*x; y' = -3*y.")["effective_concept_ids"], ["synthetic:atlas"])
+        result = self.selected("What category of equations does Amber Atlas describe?", "Symbolic differential equations.")
+        self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_artist_and_creation_year_require_both_values_in_either_language(self):
+        for query in ("Name the artist and year of creation of Amber Atlas.",
+                      "Назовите художника и год создания Amber Atlas."):
+            for description in ("A decorative composition.", "Artist: Mira Ellis.", "Created in 1884."):
+                self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+            for description in ("Artist: Mira Ellis. Created in 1884.", "Художник: Мира Эллис. Год создания: 1884."):
+                self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+        self.assertEqual(self.selected("Describe the artist category of Amber Atlas.",
+                                       "A symbolic artist category.")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_an_explicit_mapping_table_needs_pairs_not_a_title_or_header(self):
+        query = "Provide the complete one-to-one table matching colors to shapes in Amber Atlas."
+        for description in ("Symbolic correspondences between colors and shapes.",
+                            "A complete mapping table.", "| Color | Shape |\n| --- | --- |",
+                            "| Color | Shape |\n| --- | --- |\n| Unknown | Unknown |"):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], [])
+        for description in ("Red → circle; blue → square.",
+                            "Red corresponds to circle; blue corresponds to square.",
+                            "| Color | Shape |\n| --- | --- |\n| Red | Circle |\n| Blue | Square |"):
+            self.assertEqual(self.selected(query, description)["effective_concept_ids"], ["synthetic:atlas"])
+        result = self.selected("What category of correspondence tables does Amber Atlas describe?",
+                               "Symbolic correspondence tables.")
+        self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+
+
+class SelectorProjectionTests(unittest.TestCase):
+    def test_projection_keeps_full_audit_separate_without_repeated_candidate_ids_or_excerpts(self):
+        target = node("synthetic:target", "Amber Disc", "The angle is unrecorded.")
+        unrelated = node("synthetic:foreign", "Cobalt Wheel", "The angle is 43 degrees.")
+        pool = context("What is the exact angle in degrees of Amber Disc?", target, unrelated)
+        full = selection_contract(pool)
+        hints = selector_request_hints(pool)
+        self.assertTrue(full["record_field_support"][1]["literal_field_cues"])
+        self.assertEqual(hints["requested_fields"], full["requested_fields"])
+        serialized = json.dumps(hints)
+        for forbidden in (target["id"], unrelated["id"], unrelated["description"], "43", "record_field_support", "literal_field_cues", "required_named_ids"):
+            self.assertNotIn(forbidden, serialized)
+        self.assertLess(len(serialized), len(json.dumps(full)) // 2)
+
+    def test_projection_reports_absent_cues_without_suggesting_answer_ids(self):
+        pool = context("Give the printed page number for Amber Atlas.",
+                       node("synthetic:atlas", "Amber Atlas", "An unpaginated plate."))
+        hints = selector_request_hints(pool)
+        self.assertEqual(hints["missing_literal_fields"], ["printed_page"])
+        self.assertEqual(hints["intent"], "specific_facts")
+        self.assertNotIn("concept_ids", hints)
+        self.assertNotIn("record_field_support", hints)
+
+    def test_projection_retains_lookup_scope_and_joint_field_support(self):
+        items = [node("synthetic:a", "Amber Atlas", "Artist: Mira Ellis."),
+                 node("synthetic:b", "Silver Token", "Created in 1884.")]
+        hints = selector_request_hints(context("Compare Amber Atlas and Silver Token.", *items))
+        self.assertEqual(hints["named_text_targets"], ["Amber Atlas", "Silver Token"])
+        self.assertNotIn("requested_fields", hints)
+        pool = context("Name the artist and year of creation.", *items)
+        hints = selector_request_hints(pool)
+        self.assertEqual([field["field"] for field in hints["requested_fields"]], ["origin_author", "origin_year"])
+        self.assertNotIn("missing_literal_fields", hints)
 
 
 if __name__ == "__main__":

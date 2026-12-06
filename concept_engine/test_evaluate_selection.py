@@ -427,6 +427,31 @@ class SelectionEvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Replay request analysis differs"):
             evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=live)
 
+    def test_request_analysis_digest_binds_actual_http_input_and_keeps_full_policy_audit(self):
+        import io
+        from unittest.mock import MagicMock
+        cases = [{"id": "missing_page", "query": "Give the exact printed page number for Target.",
+                  "relevant_ids": [], "candidate_ids": ["concept:2", "concept:1", "concept:3"]}]
+        raw = '{"concept_ids":["concept:2"]}'
+        response = MagicMock()
+        response.__enter__.return_value = io.StringIO(json.dumps({
+            "choices": [{"message": {"content": raw}}]}))
+        with patch.dict("os.environ", {"KEUM_LLM_BASE_URL": "http://localhost:11434/v1",
+                                       "KEUM_LLM_MODEL": "test", "KEUM_LLM_RETRIES": "0"}), \
+             patch("knowledge_platform.urllib.request.urlopen", return_value=response) as call:
+            report = evaluate(self.graph, self.benchmark(cases), mode="live", retrieval="fixture")
+        call.assert_called_once()
+        transmitted = json.loads(call.call_args.args[0].data)
+        actual_analysis = json.loads(transmitted["messages"][1]["content"])["request_analysis"]
+        row = report["cases"][0]
+        self.assertEqual(row["selector_request_analysis_sha256"], digest(actual_analysis))
+        self.assertNotIn("record_field_support", actual_analysis)
+        self.assertIn("record_field_support", row["selection_policy"]["contract"])
+        self.assertNotEqual(digest(row["selection_policy"]["contract"]), digest(actual_analysis))
+        self.assertEqual(row["selector_response"]["response"], raw)
+        self.assertEqual(row["selected_ids"], ["concept:2"])
+        self.assertEqual(row["effective_selected_ids"], [])
+
     def test_replay_rejects_retrieval_algorithm_drift_without_text_changes(self):
         benchmark = self.benchmark()
         report = evaluate(self.graph, benchmark, mode="live", retrieval="lexical",

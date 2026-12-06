@@ -6,10 +6,11 @@ on:
       - 'knowledge_service/**'
       - 'validation/current_rag.py'
       - 'validation/test_current_rag.py'
-      - 'data/rag_selection_policy_freeze_2026-12-06-evidence.json'
+      - 'data/rag_selection_policy_freeze_2026-12-06-selector-v5.json'
       - 'data/isolated_rag_2026-12-04/**'
       - 'data/isolated_rag_2026-12-06/**'
       - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'data/current_rag_ci_2026-12-06/**'
       - '.github/workflows/rag-regression.yml'
   workflow_dispatch:
 permissions:
@@ -64,7 +65,7 @@ jobs:
           path: |
             data/isolated_rag_2026-12-04/
             data/isolated_rag_2026-12-06/
-            data/rag_selection_policy_freeze_2026-12-06-evidence.json
+            data/rag_selection_policy_freeze_2026-12-06-selector-v5.json
             build/current-rag/
           retention-days: 30
       - name: Stop disposable runtime

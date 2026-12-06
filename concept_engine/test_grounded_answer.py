@@ -154,7 +154,11 @@ class SelectionContractTests(unittest.TestCase):
         self.assertIn("does not endorse its truth", prompt)
         self.assertIn("explicit unit or dimensional calibration", prompt)
         self.assertEqual(set(supplied), {"records", "question", "request_analysis"})
-        self.assertEqual(supplied["request_analysis"]["required_named_ids"], ["concept:2"])
+        expected_names = [hit["concept"]["label"] for hit in self.ctx["results"]
+                          if hit["concept"]["id"] == "concept:2"]
+        self.assertEqual(supplied["request_analysis"]["named_text_targets"], expected_names)
+        self.assertNotIn("required_named_ids", supplied["request_analysis"])
+        self.assertNotIn("record_field_support", supplied["request_analysis"])
         self.assertNotIn("relevant_ids", json.dumps(supplied))
 
     def test_legacy_json_mode_requires_explicit_configuration(self):

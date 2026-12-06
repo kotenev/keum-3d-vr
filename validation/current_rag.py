@@ -28,9 +28,14 @@ from selection_policy import CONTEXT_VERSION, POLICY_VERSION
 from validation.frozen_rag_archive import bounded_archive, canonical_path, strict_json
 from validation.rag_regression import write_new
 
-MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-evidence.json")
-PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-retrieval.json")
-PREVIOUS_SHA256 = "85b7471c7b0bbb5eafa75ef2ef3760962931427a9c8e9522ff0d97ac45b551a1"
+MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v5.json")
+PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-evidence.json")
+PREVIOUS_SHA256 = "9c8dd737a384114e6c516fca9e0f3cfebc3a2ebfe49d15be0beb00486e52f591"
+PREVIOUS_EVALUATION = Path("data/current_rag_ci_2026-12-06")
+PREVIOUS_EVALUATION_SHA256 = "c467f98a351b28e758aa420910f6323529bd75df9e4fd0daf30053bb99959f9a"
+PREVIOUS_EVALUATED_COMMIT = "134ce24b72a0ab1aff68c0ca59d4c3d244d73653"
+PREVIOUS_INTEGRATION = Path("data/current_validation_ci_2026-12-06/integration")
+PREVIOUS_INTEGRATION_SHA256 = "ebca5178d91f794bd767878c3fa0f374769a2d87cedf373ef8342c0ddf83c66f"
 ROLE = "exposed_regression_after_two_isolated_failures"
 SUITE_FILES = ("author-catalog.json", "benchmark.json", "declaration.json", "intake.json",
                "model-metadata.json", "protocol.json", "seal.json")
@@ -77,7 +82,10 @@ def previous_manifest(root):
     require(sha(root / PREVIOUS) == PREVIOUS_SHA256, "The published previous implementation checkpoint changed")
     previous = read(root / PREVIOUS)
     require(sha(canonical_path(root, previous["previous_freeze_manifest"])) ==
-            previous["previous_freeze_manifest_sha256"], "The attribution implementation checkpoint changed")
+            previous["previous_freeze_manifest_sha256"], "An earlier implementation checkpoint changed")
+    for field in ("historical_manifest_files_sha256", "canonical_inputs_sha256_at_freeze"):
+        for name, expected in previous.get(field, {}).items():
+            require(sha(canonical_path(root, name)) == expected, "Previously bound checkpoint or canonical input changed: " + name)
     challenge = canonical_path(root, previous["challenge_path"])
     require(sha(challenge) == previous["challenge_file_sha256_announced_before_implementation"],
             "The previously announced challenge changed")
@@ -142,6 +150,93 @@ def implementation_files(root, previous):
     return {name: sha(canonical_path(root, name)) for name in sorted(paths)}
 
 
+def previous_exposed_evaluation(root):
+    """Verify the complete saved v4 evaluation without re-scoring it as v5.
+
+    Both ZIPs and their original-source replays are anchored by the snapshot
+    manifest. Historical model errors and budget failure remain explicit.
+    """
+    directory = root / PREVIOUS_EVALUATION
+    require(sha(directory / "manifest.json") == PREVIOUS_EVALUATION_SHA256,
+            "The published-implementation evaluation snapshot manifest changed")
+    manifest = read(directory / "manifest.json")
+    require(manifest["schema"] == "keum.current-rag-ci-archive.v1" and manifest["status"] == "complete" and
+            manifest["integrity_status"] == "verified" and manifest["quality_status"] == "failed" and
+            manifest["head_sha"] == PREVIOUS_EVALUATED_COMMIT and manifest["run_id"] == 47676281535 and
+            manifest["run_attempt"] == 1 and manifest["workflow_conclusion"] == "failure" and
+            manifest["freeze_manifest"] == PREVIOUS.as_posix() and manifest["freeze_manifest_sha256"] == PREVIOUS_SHA256,
+            "The preceding exposed failures and their source checkpoint must remain explicit")
+    require(manifest["evaluation_role"] == ROLE and manifest["independent_holdout"] is False and
+            manifest["independent_human_validation"] is False and set(manifest["suites"]) == set(SUITES),
+            "The preceding evaluation scope changed")
+    names = {path.relative_to(directory).as_posix() for path in directory.rglob("*")
+             if path.is_file() and path != directory / "manifest.json"}
+    require(names == set(manifest["files_sha256"]), "The complete preceding evaluation file set changed")
+    for name, expected in manifest["files_sha256"].items():
+        require(sha(canonical_path(directory, name)) == expected, "Previously captured exposed evaluation changed: " + name)
+    for name, result in manifest["suites"].items():
+        package = directory / name
+        require(result["directory"] == name and result["quality_status"] == "failed" and result["job_conclusion"] == "failure",
+                "A preceding matrix failure was relabelled")
+        archive = package / "artifact.zip"
+        require(archive.stat().st_size == result["artifact_size_bytes"] and sha(archive) == result["artifact_sha256"],
+                "A preceding matrix artifact changed")
+        files = bounded_archive(archive)
+        prefix = "build/current-rag/inference/"
+        for filename in ("live.json", "summary.json", "observed-model-metadata.json"):
+            require((package / filename).read_bytes() == files[prefix + filename], "Preceding readable report differs from original ZIP")
+        require(files[PREVIOUS.as_posix()] == (root / PREVIOUS).read_bytes(), "Preceding ZIP freeze binding differs")
+        summary, replay = read(package / "summary.json"), read(package / "baseline-replay.json")
+        protocol = read(root / SUITES[name]["package"] / "protocol.json")
+        require(summary["status"] == "failed" and summary["configured_gates"] == protocol["thresholds"] and
+                summary["recorded_response_audit"]["gates_passed"] is False and summary["audit_error"] is None,
+                "Preceding failed gates changed")
+        require(replay["status"] == "verified" and replay["source_commit"] == PREVIOUS_EVALUATED_COMMIT and
+                replay["source_snapshot"] == "fresh_git_archive_no_replacement_objects" and
+                replay["recorded_response_audit"] == summary["recorded_response_audit"] and
+                replay["new_model_inference"] is False,
+                "Historical replay must retain the original evaluated implementation")
+    return {"directory": PREVIOUS_EVALUATION.as_posix(), "manifest_sha256": PREVIOUS_EVALUATION_SHA256,
+            "source_commit": PREVIOUS_EVALUATED_COMMIT, "run_id": manifest["run_id"],
+            "workflow_conclusion": "failure", "quality_status": "failed", "suites": manifest["suites"],
+            "verification_scope": "pinned_complete_snapshot_and_original_source_replay_record_not_rescored_with_current_code"}
+
+
+def previous_integration_evaluation(root):
+    """Keep the original v4 integration raw-model failures and complete archive."""
+    directory = root / PREVIOUS_INTEGRATION
+    require(sha(directory / "manifest.json") == PREVIOUS_INTEGRATION_SHA256,
+            "The preceding integration snapshot manifest changed")
+    manifest = read(directory / "manifest.json")
+    require(manifest["schema"] == "keum.current-integration-ci-evidence.v1" and
+            manifest["status"] == "failed_quality_result_preserved_and_verified" and
+            manifest["evidence_integrity_status"] == "verified" and
+            manifest["head_sha"] == PREVIOUS_EVALUATED_COMMIT and manifest["run_id"] == 47676281517 and
+            manifest["workflow_conclusion"] == manifest["job_conclusion"] == "failure" and
+            manifest["acceptance_status"] == "diagnostic_failure" and manifest["accepted"] is False and
+            manifest["freeze_manifest_file_sha256"] == PREVIOUS_SHA256,
+            "The preceding integration quality failure must remain explicit")
+    names = {path.relative_to(directory).as_posix() for path in directory.rglob("*")
+             if path.is_file() and path != directory / "manifest.json"}
+    require(names == set(manifest["files_sha256"]), "The complete preceding integration file set changed")
+    for name, expected in manifest["files_sha256"].items():
+        require(sha(canonical_path(directory, name)) == expected, "Previously captured integration evidence changed: " + name)
+    require(manifest["artifact_id"] == 15999519922 and sha(directory / "artifact.zip") == manifest["archive_sha256"] and
+            manifest["archive_sha256"] == "f2d536123c7ea46db67813fd89a8b88df75e07fff2f24bbff7d0f1d9ff729fee" and
+            (directory / "artifact.zip").stat().st_size == manifest["archive_size_bytes"],
+            "The preceding complete integration artifact changed")
+    replay = manifest["recorded_response_replay"]
+    require(replay["source_commit"] == PREVIOUS_EVALUATED_COMMIT and replay["status"] == "exact_match" and
+            replay["new_model_inference"] is False and manifest["independent_holdout"] is False and
+            manifest["independent_human_validation"] is False,
+            "Preceding integration replay source or evaluation scope changed")
+    return {"directory": PREVIOUS_INTEGRATION.as_posix(), "manifest_sha256": PREVIOUS_INTEGRATION_SHA256,
+            "source_commit": PREVIOUS_EVALUATED_COMMIT, "run_id": manifest["run_id"],
+            "workflow_conclusion": "failure", "acceptance_status": "diagnostic_failure", "accepted": False,
+            "artifact_sha256": manifest["archive_sha256"], "diagnostic_failures": manifest["diagnostic_failures"],
+            "verification_scope": "pinned_complete_snapshot_and_original_source_replay_record_not_rescored_with_current_code"}
+
+
 def historical_bindings(root, previous):
     failures = dict(previous["historical_failure_files_sha256"])
     evaluations = dict(previous["historical_evaluation_files_sha256"])
@@ -152,13 +247,20 @@ def historical_bindings(root, previous):
         for path in sorted(directory.rglob("*")):
             if path.is_file():
                 failures[path.relative_to(root).as_posix()] = sha(path)
+    preceding = previous_exposed_evaluation(root)
+    integration = previous_integration_evaluation(root)
+    for directory in (PREVIOUS_EVALUATION, PREVIOUS_INTEGRATION):
+        for path in sorted((root / directory).rglob("*")):
+            if path.is_file():
+                name = path.relative_to(root).as_posix()
+                evaluations[name] = sha(canonical_path(root, name))
     old_manifests = {path.relative_to(root).as_posix(): sha(path)
                      for path in sorted((root / "data").glob("rag_selection_policy_freeze_*.json"))
                      if path.relative_to(root) != MANIFEST}
     require(PREVIOUS.as_posix() in old_manifests and
             "data/rag_selection_policy_freeze_2026-12-04-attribution.json" in old_manifests,
             "Both prior implementation checkpoints are required")
-    return failures, evaluations, old_manifests
+    return failures, evaluations, old_manifests, preceding, integration
 
 
 def freeze(root=ROOT):
@@ -170,7 +272,7 @@ def freeze(root=ROOT):
     for contract in contracts.values():
         validate_benchmark(read(root / contract["benchmark"]), graph)
     bindings = implementation_files(root, previous)
-    failures, evaluations, checkpoints = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, preceding, integration = historical_bindings(root, previous)
     manifest = {**previous, "schema": "keum.rag_implementation_freeze.v1",
                 "frozen_at": datetime.now(timezone.utc).isoformat(), "baseline_commit": checkout_sha(root),
                 "baseline_commit_scope": "Parent checkout at freeze; the finalized working-tree implementation is identified by its complete file bindings",
@@ -180,11 +282,13 @@ def freeze(root=ROOT):
                 "previous_freeze_manifest": PREVIOUS.as_posix(), "previous_freeze_manifest_sha256": sha(root / PREVIOUS),
                 "historical_failure_files_sha256": failures, "historical_evaluation_files_sha256": evaluations,
                 "historical_manifest_files_sha256": checkpoints,
+                "previous_exposed_evaluation": preceding,
+                "previous_integration_evaluation": integration,
                 "isolated_suite_files_sha256": {name: value for contract in contracts.values() for name, value in contract["files_sha256"].items()},
                 "canonical_inputs_sha256_at_freeze": {name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS},
                 "suites": contracts, "independent_holdout": False, "independent_human_validation": False,
                 "implementer_had_read_challenge_cases_at_freeze": True,
-                "change_scope": "Current retrieval, request support and selector revision evaluated as exposed regressions after two preserved isolated-author failures",
+                "change_scope": "Selector v5 compact model diagnostics, minimal-selection prompt and request-support revision; both prior exposed matrix failures and both original isolated-author failures remain preserved",
                 "runtime_identity": runtime_identity(),
                 "validation": {"live_regression_status": "not_run_at_implementation_freeze", "independent_human_validation": False},
                 "independent_evaluation_status": "Both first isolated-author evaluations failed; their original artifacts, gold and gates are preserved. All current uses are exposed regressions."}
@@ -212,10 +316,12 @@ def verify(root=ROOT):
     bindings = implementation_files(root, previous)
     require(bindings == manifest["implementation_files_sha256"] and digest(bindings) == manifest["implementation_digest_sha256"],
             "Current implementation, helper, test or workflow differs from freeze")
-    failures, evaluations, checkpoints = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, preceding, integration = historical_bindings(root, previous)
     require(failures == manifest["historical_failure_files_sha256"] and
             evaluations == manifest["historical_evaluation_files_sha256"] and
-            checkpoints == manifest["historical_manifest_files_sha256"], "Historical evidence binding set changed")
+            checkpoints == manifest["historical_manifest_files_sha256"] and
+            preceding == manifest["previous_exposed_evaluation"] and
+            integration == manifest["previous_integration_evaluation"], "Historical evidence binding set changed")
     require({name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS} == manifest["canonical_inputs_sha256_at_freeze"],
             "Canonical graph inputs changed")
     contracts = {name: suite_contract(name, root) for name in SUITES}

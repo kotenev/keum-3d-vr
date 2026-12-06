@@ -19,7 +19,7 @@ from grounded_answer import evidence, grounded_answer, select_evidence
 from knowledge_graph import ROOT, build, retrieve
 from knowledge_platform import LLMUnavailable
 from selection_policy import (CONTEXT_VERSION, MAX_DESCRIPTION_CHARACTERS, MAX_VISIBLE_RECORDS,
-                              POLICY_VERSION, selection_contract)
+                              POLICY_VERSION, selector_request_hints)
 from lexical_retrieval import VERSION as LEXICAL_VERSION, PARAMETERS as LEXICAL_PARAMETERS
 
 
@@ -195,7 +195,7 @@ def replay_responses(payload, graph, benchmark, retrieval, k):
         if row.get("selector_context_sha256", context_digest) != context_digest:
             raise ValueError("Replay selector context differs for " + row["id"])
         analysis_digest = row.get("selector_request_analysis_sha256")
-        if analysis_digest is not None and analysis_digest != digest(selection_contract(context)):
+        if analysis_digest is not None and analysis_digest != digest(selector_request_hints(context)):
             raise ValueError("Replay request analysis differs for " + row["id"])
         captured[row["id"]] = response
     return captured
@@ -320,7 +320,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
             "selection_attempted": answer["selection_attempted"], "selection_status": status,
             "selector_response": captured,
             "selector_context_sha256": digest({"query": case["query"], "evidence": available_rows}),
-            "selector_request_analysis_sha256": digest(selection_contract(context)),
+            "selector_request_analysis_sha256": digest(selector_request_hints(context)),
             "selected_ids": answer["selected_concept_ids"], "selection_scores": selection_scores,
             "effective_selected_ids": answer["effective_concept_ids"],
             "selection_policy": answer["selection_policy"],

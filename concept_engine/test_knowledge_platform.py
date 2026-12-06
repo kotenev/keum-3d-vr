@@ -56,10 +56,17 @@ class KnowledgeTests(unittest.TestCase):
         payload=json.loads(call.call_args.args[0].data)
         analysis=json.loads(payload["messages"][1]["content"])["request_analysis"]
         self.assertEqual(analysis["requested_fields"],[{"field":"printed_page"}])
-        self.assertEqual(analysis["record_field_support"][0]["missing_fields"],["printed_page"])
+        self.assertEqual(analysis["missing_literal_fields"],["printed_page"])
+        self.assertNotIn("record_field_support",analysis)
+        self.assertEqual(result["selection_policy"]["contract"]["record_field_support"][0]["missing_fields"],["printed_page"])
         self.assertEqual(result["selected_concept_ids"],[target["id"]])
         self.assertEqual(result["selection_status"],"accepted")
         self.assertEqual(result["effective_concept_ids"],[])
+        self.assertEqual(payload["max_tokens"],96)
+        self.assertEqual(payload["temperature"],0)
+        self.assertEqual(payload["response_format"]["type"],"json_schema")
+        self.assertNotIn(target["id"],json.dumps(analysis))
+        self.assertEqual(json.loads(payload["messages"][1]["content"])["records"],[target])
 
     def test_category_context_still_calls_model_and_preserves_a_raw_refusal(self):
         import io,json
@@ -76,8 +83,8 @@ class KnowledgeTests(unittest.TestCase):
         call.assert_called_once()
         payload=json.loads(call.call_args.args[0].data)
         analysis=json.loads(payload["messages"][1]["content"])["request_analysis"]
-        self.assertEqual(analysis["descriptive_goal"],"registry_classification")
-        self.assertEqual(analysis["requested_fields"],[])
+        self.assertEqual(analysis["intent"],"registry_classification")
+        self.assertNotIn("requested_fields",analysis)
         self.assertIn("member entry",payload["messages"][0]["content"])
 
     def test_standalone_semantic_retrieval_pins_revision_and_records_identity(self):

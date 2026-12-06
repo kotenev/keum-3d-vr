@@ -11,7 +11,8 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "named_registry_scope_requested_fields.v4"
+POLICY_VERSION = "subject_first_registry_selection.v5"
+SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v1"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -352,8 +353,8 @@ def _requested_fields(names):
         r"|\b(?:list|give|provide|perform|execute|перечисл\w*|выполн\w*)(?:\s+\w+){0,3}\s+(?:steps|шаг\w*)", text, re.I))
     if re.search(r"\b(?:sequence|steps|procedure|порядк\w*|последовательност\w*|шаг\w*)\b", text, re.I) and (not descriptive or precise_steps):
         fields.append({"field": "ordered_procedure"})
-    precise_formula = re.search(r"\b(?:exact|explicit|точн\w*|явн\w*)(?:\s+\w+){0,2}\s+(?:formula|equation|формул\w*|уравнени\w*)", text, re.I)
-    if re.search(r"\b(?:formul\w*|equation|формул\w*|уравнени\w*)\b", text, re.I) and (not descriptive or precise_formula):
+    precise_formula = re.search(r"\b(?:exact|explicit|точн\w*|явн\w*)(?:\s+\w+){0,2}\s+(?:formulas?|equations?|формул\w*|уравнени\w*)", text, re.I)
+    if re.search(r"\b(?:formul\w*|equations?|формул\w*|уравнени\w*)\b", text, re.I) and (not descriptive or precise_formula):
         fields.append({"field": "formula"})
     for quantity, (family, pattern) in _MEASUREMENTS.items():
         unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(text)))
@@ -362,13 +363,21 @@ def _requested_fields(names):
             fields.append({"field": "measured_" + quantity, "quantity_family": family,
                            "quantity": quantity})
     if (re.search(r"\bwho\b.*\b(?:coined|introduced|originated|authored|invented|created)\b", text, re.I)
-            or re.search(r"\boriginal\s+author\b|\b(?:кто\s+\w*|первоначальн\w*\s+автор\w*)", text, re.I)):
+            or re.search(r"\boriginal\s+author\b|\b(?:кто\s+\w*|первоначальн\w*\s+автор\w*)", text, re.I)
+            or (not descriptive and re.search(r"\b(?:artist|painter|illustrator|художник\w*)\b", text, re.I))):
         fields.append({"field": "origin_author"})
-    if re.search(r"\b(?:which|what)\s+year\b|\b(?:каком|котором)\s+году\b", text, re.I):
+    if (re.search(r"\b(?:which|what)\s+year\b|\b(?:каком|котором)\s+году\b", text, re.I)
+            or (not descriptive and re.search(r"\b(?:year|date)\s+of\s+creation\b|\bcreation\s+(?:year|date)\b"
+                                              r"|\b(?:год|дат[ау])\s+создания\b", text, re.I))):
         fields.append({"field": "origin_year"})
     precise_publication = re.search(r"\b(?:original|initial|первоначальн\w*)\s+(?:publication|публикаци\w*)", text, re.I)
     if re.search(r"\b(?:publication|публикаци\w*)\b", text, re.I) and (not descriptive or precise_publication):
         fields.append({"field": "origin_publication"})
+    mapping = re.search(r"\b(?:mapping|matching|correspondences?|сопоставлен\w*|соответств\w*)\b", text, re.I)
+    explicit_table = re.search(r"\b(?:table|таблиц\w*)\b", text, re.I)
+    precise_table = re.search(r"\b(?:complete|exact|one\s+to\s+one|полн\w*|точн\w*|взаимно\s+однозначн\w*)\b", text, re.I)
+    if mapping and explicit_table and (not descriptive or precise_table):
+        fields.append({"field": "explicit_mapping"})
     return fields, "registry_classification" if classification and not fields else "descriptive_or_relational"
 
 
@@ -442,23 +451,39 @@ def _field_statements(row, field):
         return []
     if kind == "formula":
         return [sentence for sentence in sentences if "=" in sentence and
-                (re.search(r"[+*/^²³]|\b(?:formula|equation|формул\w*|уравнени\w*)\b", sentence, re.I)
+                (re.search(r"[+*/^²³]|\b(?:formulas?|equations?|формул\w*|уравнени\w*)\b", sentence, re.I)
                  or re.search(r"\b[A-Za-z]{1,2}\s*=\s*[A-Za-z]{1,3}\b", sentence))]
     if kind == "origin_author":
         return [sentence for sentence in sentences if re.search(
-            r"\b(?:coined|introduced|authored|written|invented|created)\s+by\s+\w+"
-            r"|\b(?:author|creator|автор)\s*[:=]\s*\w+"
+            r"\b(?:coined|introduced|authored|written|invented|created|painted|drawn|illustrated)\s+by\s+\w+"
+            r"|\b(?:author|creator|artist|painter|illustrator|автор|художник)\s*[:=]\s*\w+"
             r"|\b(?:введ[её]н|создан|предложен)\w*\s+(?:автором\s+)?[А-ЯЁ][а-яё]+", sentence, re.I)
-            or re.search(r"\b(?:[A-Z][a-z]+\s+){1,4}(?:first\s+)?(?:coined|introduced|authored|invented|created)\b", sentence)]
+            or re.search(r"\b(?:[A-Z][a-z]+\s+){1,4}(?:first\s+)?(?:coined|introduced|authored|invented|created|painted|drew|illustrated)\b", sentence)]
     if kind == "origin_year":
         return [sentence for sentence in sentences if re.search(r"\b[12]\d{3}\b", sentence) and re.search(
-            r"\b(?:coined|introduced|published|publication|year|authored|created|invented)\b"
-            r"|\b(?:год\w*|опубликован\w*|введ[её]н\w*|создан\w*)", sentence, re.I)]
+            r"\b(?:coined|introduced|published|publication|year|date|authored|created|invented|painted|drawn)\b"
+            r"|\b(?:год\w*|дата|опубликован\w*|введ[её]н\w*|создан\w*)", sentence, re.I)]
     if kind == "origin_publication":
         return [sentence for sentence in sentences if re.search(
             r"(?i:\b(?:publication|публикация|книга|журнал)\s*[:=]\s*"
             r"|\b(?:published\s+in|опубликован\w*\s+в)\s+)"
             r"(?:[\"'«“][^\"'»”]+[\"'»”]|[A-ZА-ЯЁ][\w'-]+)", sentence)]
+    if kind == "explicit_mapping":
+        pairs = [sentence for sentence in sentences if re.search(
+            r"\w[^;\n]*\s*(?:→|->|↔|\bmaps?\s+to\b|\bcorresponds?\s+to\b|\bсоответству\w*)\s*\w", sentence, re.I)]
+        if pairs:
+            return pairs
+        # A Markdown table needs a separator and at least one actual data row;
+        # a table title or a header alone does not state any correspondence.
+        lines = [line.strip() for line in description.splitlines() if line.strip()]
+        for index in range(1, len(lines) - 1):
+            if re.fullmatch(r"\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?", lines[index]):
+                cells = [cell.strip() for cell in lines[index + 1].strip("|").split("|")]
+                table = "\n".join(lines[index - 1:index + 2])
+                if (len(cells) >= 2 and all(re.search(r"\w", cell) for cell in cells)
+                        and not _DENIED_CALIBRATION.search(table) and not _EXAMPLE_OR_OTHER_SCOPE.search(table)):
+                    return [description]
+        return []
     return []
 
 
@@ -547,6 +572,40 @@ def selection_contract(context):
             "attribution_limitations": attribution_evidence, "missing_attribution_limitations": missing_attribution,
             **requested_fact_support(rows, names, conversion=convert),
             "scope": "registry_text_selection_not_scientific_validation"}
+
+
+def selector_request_hints(context):
+    """The small diagnostic projection actually sent to the selector.
+
+    Keep the complete contract for audit and pipeline checks. Repeating every
+    candidate ID and its excerpts here gives unrelated field matches a second
+    presentation next to the question; it is not additional evidence. These
+    hints contain no candidate IDs, scores, field excerpts or suggested answer.
+    """
+    contract = selection_contract(context)
+    fields = contract["requested_fields"]
+    hints = {"version": SELECTOR_HINTS_VERSION,
+             "intent": contract["intent"] if contract["intent"] != "other" else
+                       ("specific_facts" if fields else contract["descriptive_goal"])}
+    if contract["intent"] in {"registry_lookup", "registry_comparison", "registry_attribution_limitations"}:
+        hints["named_text_targets"] = [row["label"] for row in contract["named_records"]]
+        if contract["ambiguous_names"]:
+            hints["ambiguous_names"] = True
+        if contract["missing_visible_named_ids"]:
+            hints["named_text_context_incomplete"] = True
+    if fields:
+        hints["requested_fields"] = fields
+        present = {field for row in contract["record_field_support"] for field in row["literal_field_cues"]}
+        missing = [field["field"] for field in fields if field["field"] not in present]
+        if missing:
+            hints["missing_literal_fields"] = missing
+    if contract["calibration_requirements"]:
+        hints["calibration_quantities"] = contract["calibration_requirements"]
+        present = {row["quantity_family"] for row in contract["calibration_evidence"]}
+        missing = [family for family in contract["calibration_requirements"] if family not in present]
+        if missing:
+            hints["missing_literal_calibration"] = missing
+    return hints
 
 
 def apply_selection_contract(context, selected_ids):

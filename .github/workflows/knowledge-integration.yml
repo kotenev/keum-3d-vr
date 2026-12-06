@@ -36,7 +36,7 @@ jobs:
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v7.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v8.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -126,6 +126,7 @@ jobs:
           docker compose -f compose.knowledge.yml up -d --no-deps api
           docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:3b
           curl -fsS http://localhost:11434/api/tags > /tmp/ollama-models.json
+          cp /tmp/ollama-models.json build/runtime/observed-model-metadata.json
           curl -fsS http://localhost:11434/api/show -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b"}' > /tmp/ollama-model-info.json
           curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
           python -c "import json; assert json.load(open('/tmp/llm-warmup.json'))['done'] is True"
@@ -264,7 +265,7 @@ jobs:
       - name: Save strict acceptance result before artifact upload
         if: always()
         run: |
-          python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation
+          python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -289,7 +290,7 @@ jobs:
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
-            data/rag_selection_policy_freeze_2026-12-06-selector-v7.json
+            data/rag_selection_policy_freeze_2026-12-06-selector-v8.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json
@@ -304,7 +305,7 @@ jobs:
             /tmp/neo4j-sync-smoke.json
       - name: Enforce acceptance after preserving diagnostics
         if: always()
-        run: python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --strict
+        run: python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime --strict
       - name: Stop stack
         if: always()
         run: docker compose -f compose.knowledge.yml down -v

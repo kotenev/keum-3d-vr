@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v7"
-SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v3"
+POLICY_VERSION = "subject_first_registry_selection.v8"
+SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v4"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -212,9 +212,14 @@ _UNIT_FAMILIES = {
     "length": (r"(?:km|cm|mm|nm|[µμu]?m|(?:мк|м|с|н|к)?м|(?i:(?:nano|micro|milli|centi|kilo)?met(?:er|re)s?|(?:нано|микро|милли|санти|кило)?метр(?:а|ов|ах|ы)?))", {"meter", "meters", "metre", "metres", "centimeter", "centimeters", "centimetre", "centimetres", "millimeter", "millimeters", "millimetre", "millimetres", "метрах", "метр", "метра", "метров", "сантиметр", "сантиметра", "сантиметров", "сантиметрах", "миллиметр", "миллиметра", "миллиметров", "миллиметрах"}),
     "energy": (r"(?:[µμumk]?J|(?:мк|м|к)?Дж|(?i:(?:micro|milli|kilo)?joules?|(?:микро|милли|кило)?джоул(?:ь|я|ей|ях|и)))", {"joule", "joules", "джоуль", "джоуля", "джоулях", "джоулей"}),
     "frequency": (r"(?:[mkMGT]?Hz|[мкМГ]?Гц|(?i:(?:milli|kilo|mega|giga)?hertz|(?:милли|кило|мега|гига)?герц(?:а|ов|ах|ы)?))", {"hertz", "герц", "герца", "герцах", "герцов"}),
+    "electric_current": (r"(?:[µμumk]?A|(?:мк|м|к)?А|(?i:(?:micro|milli|kilo)?amperes?|amps?|(?:микро|милли|кило)?ампер(?:а|ов|ах|ы)?))", {"ampere", "amperes", "amp", "amps", "ампер", "ампера", "амперах", "амперы", "амперов"}),
+    "angular_speed": (r"(?i:rpm|rps|rev/(?:min|s)|rad/s|об/(?:мин|с)|рад/с|(?:revolutions?|rotations?)\s+per\s+(?:minute|second)|обор(?:от|ота|отов)\s+в\s+(?:минуту|секунду))", {"rpm", "rps", "revolutions", "rotations", "оборотов", "оборота"}),
     "angle": (r"(?:°|(?i:degrees?|градус(?:а|ов|ах|ы)?))", {"degree", "degrees", "градус", "градуса", "градусах", "градусов"}),
 }
 _NUMBER = r"(?<![\w.])[+-]?(?:\d+(?:[.,]\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
+# Do not take A from A/m², rpm from rpm/s, or m from m^2. A prefix
+# of a compound unit cannot supply a different physical dimension.
+_UNIT_END = r"(?!\w)(?!\s*(?:[/^·*]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]))"
 _DENIED_CALIBRATION = re.compile(
     r"\b(?:not|no|without|unmeasured|uncalibrated|unknown|unspecified|unestablished)\b"
     r"|\b(?:не|нет|без)\b|неустановлен|неизвестн|неопредел[её]н", re.I)
@@ -229,6 +234,8 @@ _QUANTITY_WORDS = {
     "electric_charge": {"charge", "заряд"}, "magnetic_flux_density": {"field", "induction", "поле", "индукция"},
     "mass": {"mass", "масса"}, "length": {"length", "distance", "длина", "расстояние"},
     "energy": {"energy", "энергия"}, "frequency": {"frequency", "частота"},
+    "electric_current": {"current", "currents", "ток", "тока", "токи"},
+    "angular_speed": {"speed", "rotation", "скорость", "вращение"},
     "angle": {"angle", "угол"},
 }
 
@@ -236,7 +243,7 @@ _QUANTITY_WORDS = {
 def _unit_bearing_statements(description, label, family):
     unit_pattern = _UNIT_FAMILIES[family][0]
     # Case-sensitive symbols; spelled names are explicitly case-insensitive.
-    pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + unit_pattern + r")(?!\w)")
+    pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + unit_pattern + r")" + _UNIT_END)
     statements = []
     for sentence in re.split(r"(?<=[.!?;])\s+|\n+", description):
         if _DENIED_CALIBRATION.search(sentence) or _EXAMPLE_OR_OTHER_SCOPE.search(sentence):
@@ -274,10 +281,32 @@ _MEASUREMENTS = {
     "energy": ("energy", r"\benergy\b|\bэнерги\w*"),
     "frequency": ("frequency", r"\bfrequenc(?:y|ies)\b|\bчастот\w*"),
     "charge": ("electric_charge", r"\bcharge\b|\bзаряд\w*"),
+    "current": ("electric_current", r"\bcurrents?\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b"),
+    "rotation_speed": ("angular_speed", r"\b(?:rotation(?:al)?|angular)\s+speeds?\b|\bскорост\w*\s+вращени\w*|\bуглов\w*\s+скорост\w*"),
 }
+_CURRENT_ADJECTIVE = re.compile(
+    r"\bcurrent(?=\s+(?:(?:values?\s+of)\s+)?(?:(?:the|its|measured|calibrated|recorded|exact|numerical)\s+){0,4}(?:"
+    + "|".join(pattern for quantity, (_, pattern) in _MEASUREMENTS.items() if quantity != "current") + r"))", re.I)
 _VALUE_REQUEST = re.compile(
-    r"\b(?:calculate|compute|exact|measured|measurement|calibrated|numerical|value)\b"
+    r"\b(?:calculate|compute|exact|measured|measurements?|calibrated|numerical|values?)\b"
     r"|\b(?:значени\w*|точн\w*|измеренн\w*|калиброванн\w*|численн\w*)", re.I)
+_SERIAL_NUMBER = r"\bserial\s+numbers?\b|\bсерийн\w*\s+номер\w*\b"
+_UNRESOLVED_SERIAL_VALUES = {"pending", "requested", "awaiting", "unassigned", "unavailable", "unknown",
+                             "unspecified", "unset", "missing", "none", "null", "n/a", "na", "tbd", "tba",
+                             "ожидается", "ожидает", "запрошен", "запрошено", "отсутствует", "неизвестен"}
+_MEASUREMENT_UNCERTAINTY = re.compile(
+    r"\b(?:measurement|experimental|absolute|relative|standard|numerical)\s+(?:uncertaint(?:y|ies)|errors?)\b"
+    r"|\buncertaint(?:y|ies)\s+(?:of|in)\s+(?:the\s+)?measurements?\b"
+    r"|\bпогрешност\w*(?:\s+измерени\w*)?\b"
+    r"|\b(?:измерительн\w*|стандартн\w*|численн\w*)\s+неопредел[её]нност\w*", re.I)
+_SCHEDULE = r"\b(?:schedule|timetable)\b|\bрасписани\w*\b"
+_CALENDAR_DATE = re.compile(
+    r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})\b"
+    r"|\b(?:\d{1,2}\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december)"
+    r"\s+(?:\d{1,2},?\s+)?\d{4}\b"
+    r"|\b\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+\d{4}\b"
+    r"|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье)\b", re.I)
+_CLOCK_TIME = re.compile(r"\b(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\b")
 _COUNT_MARKER = re.compile(r"\b(?:how\s+many|number\s+of|count\s+of|сколько|количество)\s+", re.I)
 _COUNT_END = re.compile(
     r"\b(?:is|are|was|were|does|do|has|have|in|on|of|for|from|shown|depicted|recorded|stated|"
@@ -331,9 +360,20 @@ def _recorded_presence_request(text):
 
 def _reported_absence_request(text):
     """An explicit question about a recorded limitation is not a value request."""
+    uncertainty = _MEASUREMENT_UNCERTAINTY.pattern
+    quoted_uncertainty = _MEASUREMENT_UNCERTAINTY.search(text) and re.search(
+        r"\b(?:quote|quoting|wording|verbatim|процитир\w*|цитат\w*|формулировк\w*|дословн\w*)\b", text, re.I)
+    numerical_uncertainty = re.search(
+        r"\b(?:exact|numerical|numeric|values?|точн\w*|численн\w*|значени\w*)(?:\s+\w+){0,3}\s+(?:"
+        + uncertainty + r")|(?:" + uncertainty + r")\s+values?\b", text, re.I)
+    if quoted_uncertainty and not numerical_uncertainty:
+        return True
+    # A numerical measurement uncertainty is a requested datum; a general
+    # uncertainty/caveat or a yes/no question about its presence remains text.
+    limitation_text = _MEASUREMENT_UNCERTAINTY.sub(" ", text)
     return bool(re.search(
         r"\b(?:limitations?|caveats?|uncertainty|ограничени\w*|оговорк\w*|неопредел[её]нност\w*)\b",
-        text, re.I)) or _recorded_presence_request(text)
+        limitation_text, re.I)) or _recorded_presence_request(text)
 
 
 def _query_without_named_labels(query, names):
@@ -376,6 +416,11 @@ _SUPPLEMENTARY_DETAIL = re.compile(
     r"ограничени\w*|оговорк\w*|неопредел[её]нност\w*|формул\w*|уравнени\w*|"
     r"имен\w*\s+файл\w*|файл\w*|(?:печатн\w*\s+)?страниц\w*|"
     r"таблиц\w*\s+соответств\w*|процедур\w*|шаг\w*|публикаци\w*)\b)", re.I)
+_LIMITATION_ADJUNCT = re.compile(
+    r"\b(?:despite|notwithstanding|regardless\s+of|in\s+spite\s+of|without|"
+    r"несмотря\s+на|независимо\s+от|без)\s+(?=(?:" + _DETAIL_MODIFIER + r"\s+){0,4}"
+    r"(?:(?:attribution|source|provenance|атрибуци\w*|источник\w*)\s+)?"
+    r"(?:limitations?|caveats?|uncertainty|ограничени\w*|оговорк\w*|неопредел[её]нност\w*)\b)", re.I)
 _REQUEST_DIRECTIVE = (
     r"(?:what|which|how|give|provide|show|supply|return|write|include|produce|state|"
     r"describe|explain|cite|derive|calculate|compute|что|каков\w*|какой|какая|сколько|"
@@ -404,7 +449,8 @@ def _limitation_value_clauses(names, query):
             # A value plus its caveats is still a value request. Restrict
             # additive prepositions to concrete detail nouns: 'with respect
             # to a formula' is not a request for the equation itself.
-            parts = (_SUPPLEMENTARY_DETAIL.split(clause)
+            parts = ([_part for part in _SUPPLEMENTARY_DETAIL.split(clause)
+                      for _part in _LIMITATION_ADJUNCT.split(part)]
                      if _reported_absence_request(clause) and not _recorded_presence_request(" ".join(words(clause)))
                      else [clause])
             values.extend(" ".join(words(part)) for part in parts
@@ -471,7 +517,7 @@ def _requested_fields(names, query=""):
     classification = bool(_CLASSIFICATION.search(text))
     descriptive = classification or bool(_DESCRIPTIVE_LOOKUP.search(text))
     fields = []
-    precise_page = re.search(r"\bpage\s+number\b|\bномер\w*\s+страниц\w*|\b(?:exact|точн\w*)\s+(?:printed\s+|печатн\w*\s+)?(?:page|страниц\w*)", text, re.I)
+    precise_page = re.search(r"\bpage\s+number\b|\bномер\w*\s+(?:печатн\w*\s+)?страниц\w*|\b(?:exact|точн\w*)\s+(?:printed\s+|печатн\w*\s+)?(?:page|страниц\w*)", text, re.I)
     precise_page = precise_page or _explicit_detail_request(text, r"pages?|страниц\w*")
     if re.search(r"\b(?:pages?|страниц\w*)\b", text, re.I) and (not descriptive or precise_page):
         fields.append({"field": "printed_page"})
@@ -501,11 +547,29 @@ def _requested_fields(names, query=""):
             and not (assertion_lookup and formula_topic and not precise_formula)):
         fields.append({"field": "formula"})
     for quantity, (family, pattern) in _MEASUREMENTS.items():
-        unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(text)))
-        direct_quantity_question = re.search(r"^(?:what\s+is\s+(?:the\s+)?|каков[ао]?\s+)(?:" + pattern + r")", text, re.I)
-        if re.search(pattern, text, re.I) and (_VALUE_REQUEST.search(text) or unit_requested or direct_quantity_question):
+        quantity_text = _CURRENT_ADJECTIVE.sub("", text) if quantity == "current" else text
+        unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(quantity_text)))
+        direct_quantity_question = re.search(r"^(?:what\s+is\s+(?:the\s+)?|каков[ао]?\s+)(?:" + pattern + r")", quantity_text, re.I)
+        # In English 'current measured diameter' uses current as an adjective,
+        # not as an additional electric quantity. A unit, plural noun or an
+        # explicit current-value phrase disambiguates that otherwise bare word.
+        if quantity == "current" and not unit_requested and not direct_quantity_question and not re.search(
+                r"\bcurrents\b|\b(?:electric(?:al)?|measured|calibrated)\s+current\b"
+                r"|\bcurrent\s+(?:value|measurement|is|equals)\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b", quantity_text, re.I):
+            continue
+        if re.search(pattern, quantity_text, re.I) and (_VALUE_REQUEST.search(quantity_text) or unit_requested or direct_quantity_question):
             fields.append({"field": "measured_" + quantity, "quantity_family": family,
                            "quantity": quantity})
+    if re.search(_SERIAL_NUMBER, text, re.I) and (not classification or _explicit_detail_request(text, _SERIAL_NUMBER)):
+        fields.append({"field": "instrument_serial_number"})
+    if _MEASUREMENT_UNCERTAINTY.search(text) and (not classification or _explicit_detail_request(
+            text, _MEASUREMENT_UNCERTAINTY.pattern) or re.search(r"\b(?:exact|numerical|values?|точн\w*|численн\w*|значени\w*)\b", text, re.I)):
+        fields.append({"field": "measurement_uncertainty"})
+    if re.search(_SCHEDULE, text, re.I) and (not descriptive or _explicit_detail_request(text, _SCHEDULE) or (
+            not classification and re.search(r"\b(?:future|upcoming|next|будущ\w*|предстоящ\w*|ближайш\w*)\b", text, re.I))):
+        standard = next((name.upper() for name in ("utc", "gmt") if name in words(text)), None)
+        fields.append({"field": "event_schedule", "time_required": bool(standard or re.search(
+            r"\btimes?\b|\bврем(?:я|ени|енем)\b", text, re.I)), "time_standard": standard})
     if (re.search(r"\bwho\b.*\b(?:coined|introduced|originated|authored|invented|created)\b", text, re.I)
             or re.search(r"\boriginal\s+author\b|\b(?:кто\s+\w*|первоначальн\w*\s+автор\w*)", text, re.I)
             or (not descriptive and re.search(r"\b(?:artist|painter|illustrator|художник\w*)\b", text, re.I))):
@@ -560,15 +624,65 @@ def _count_statements(sentences, label, subject):
     return statements
 
 
+_FIELD_CLAUSE_HEADS = {
+    "printed_page": r"(?:(?:printed|source|original)\s+)?pages?|(?:печатн\w*\s+)?страниц\w*",
+    "source_filename": r"(?:source\s+)?filename|file\s+name|имя\s+файл\w*|файл\w*",
+    "formula": r"formulas?|equations?|формул\w*|уравнени\w*",
+    "origin_author": r"author(?:ship)?|creator|artist|painter|illustrator|автор\w*|художник\w*",
+    "origin_year": r"(?:creation\s+)?year|date|год\w*|дат[ауы]",
+    "origin_publication": r"(?:original\s+)?publication|публикаци\w*",
+    "ordered_procedure": r"procedure|steps|sequence|процедур\w*|шаг\w*|последовательност\w*",
+    "instrument_serial_number": _SERIAL_NUMBER,
+    "measurement_uncertainty": _MEASUREMENT_UNCERTAINTY.pattern,
+    "event_schedule": _SCHEDULE,
+}
+_FIELD_JOINER = r"(?:but|whereas|while|and|но|а|однако|и|тогда\s+как)"
+_FIELD_CONJUNCTION = re.compile(
+    r",\s*(?=[^\W\d_])|\s+" + _FIELD_JOINER + r"\s+", re.I)
+
+
+def _independent_field_clauses(sentence, kind):
+    """Keep a different field's explicit caveat out of a literal value cue.
+
+    Split only before another named field, not before a pronoun referring
+    back to this value. A later mention of this same field also retains the
+    whole clause, so 'but the author says the equation is unknown' cannot
+    validate an earlier equation-shaped string.
+    """
+    own = _FIELD_CLAUSE_HEADS.get(kind)
+    if not own:
+        return re.split(r",\s+(?=[^\W\d_])", sentence)
+    boundaries = []
+    for match in _FIELD_CONJUNCTION.finditer(sentence):
+        prefix = sentence[:match.start()]
+        tail = sentence[match.end():]
+        heads = [other for other, head in _FIELD_CLAUSE_HEADS.items()
+                 if re.match(r"(?:" + _FIELD_JOINER + r"\s+)?(?:(?:the|its|their|е[её]|его|их)\s+){0,2}(?:"
+                             + head + r")\b", tail, re.I)]
+        independent_prefix = (not re.search(r"\b(?:" + own + r")\b", prefix, re.I)
+                              and any(re.search(r"\b(?:" + head + r")\b", prefix, re.I)
+                                      for other, head in _FIELD_CLAUSE_HEADS.items() if other != kind))
+        if (kind in heads and independent_prefix) or (
+                heads and kind not in heads and not re.search(r"\b(?:" + own + r")\b", tail, re.I)):
+            boundaries.append((match.start(), match.end()))
+    parts, start = [], 0
+    for left, right in boundaries:
+        parts.append(sentence[start:left])
+        start = right
+    return parts + [sentence[start:]]
+
+
 def _field_statements(row, field):
     description = row["description"]
+    kind = field["field"]
     # Keep field-bearing clauses separate from parenthetical/adjacent caveats:
     # an unknown page does not erase a stated filename, and unknown authorship
     # does not erase a page. Every emitted fragment remains literal source text.
-    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.!?;])\s+|\n+|[()]|,\s+(?=[^\W\d_])", description)
+    sentences = [sentence.strip()
+                 for part in re.split(r"(?<=[.!?;])\s+|\n+|[()]", description)
+                 for sentence in _independent_field_clauses(part, kind)
                  if sentence.strip() and not _DENIED_CALIBRATION.search(sentence)
                  and not _EXAMPLE_OR_OTHER_SCOPE.search(sentence)]
-    kind = field["field"]
     if kind == "printed_page":
         return [sentence for sentence in sentences if _PAGE.search(sentence)]
     if kind == "source_filename":
@@ -576,7 +690,7 @@ def _field_statements(row, field):
     if kind == "object_count":
         return _count_statements(sentences, row["label"], field["counted_object"])
     if kind.startswith("measured_"):
-        pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + _UNIT_FAMILIES[field["quantity_family"]][0] + r")(?!\w)")
+        pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + _UNIT_FAMILIES[field["quantity_family"]][0] + r")" + _UNIT_END)
         supported = []
         for sentence in sentences:
             if not re.search(_MEASUREMENTS[field["quantity"]][1], sentence, re.I):
@@ -584,6 +698,23 @@ def _field_statements(row, field):
             if any(math.isfinite(float(match.group(1).replace(",", "."))) for match in pattern.finditer(sentence)):
                 supported.append(sentence)
         return supported
+    if kind == "instrument_serial_number":
+        pattern = re.compile(r"(?:" + _SERIAL_NUMBER + r")\s*(?:(?::|=|\bis\b|\bравен\b)\s*([\w/-]+)"
+                             r"|\s+((?=[\w/-]*\d)[\w/-]+))", re.I)
+        return [sentence for sentence in sentences if any(
+            value.casefold() not in _UNRESOLVED_SERIAL_VALUES and any(char.isalnum() for char in value)
+            for match in pattern.finditer(sentence) for value in [match.group(1) or match.group(2)])]
+    if kind == "measurement_uncertainty":
+        pattern = re.compile(r"(?:±\s*|(?:" + _MEASUREMENT_UNCERTAINTY.pattern + r")\s*"
+                             r"(?:(?:is|was|equals?|составляет|равна)\s*)?[:=]?\s*)(" + _NUMBER + r")", re.I)
+        return [sentence for sentence in sentences if any(
+            math.isfinite(float(match.group(1).replace(",", "."))) for match in pattern.finditer(sentence))]
+    if kind == "event_schedule":
+        # These are literal scheduling cues, not verification that an event
+        # is future, complete or observable from a requested location.
+        return [sentence for sentence in sentences if _CALENDAR_DATE.search(sentence)
+                and (not field["time_required"] or _CLOCK_TIME.search(sentence))
+                and (not field["time_standard"] or re.search(r"\b" + field["time_standard"] + r"\b", sentence, re.I))]
     if kind == "ordered_procedure":
         # A heading mentioning a procedure/code is insufficient. Require an
         # actual ordered list or at least two explicit sequencing clauses.
@@ -735,26 +866,39 @@ def selector_request_hints(context):
     hints = {"version": SELECTOR_HINTS_VERSION,
              "intent": contract["intent"] if contract["intent"] != "other" else
                        ("specific_facts" if fields else contract["descriptive_goal"])}
+    named_ids = set(contract["required_named_ids"])
     if contract["intent"] in {"registry_lookup", "registry_comparison", "registry_attribution_limitations"}:
         hints["named_text_targets"] = [row["label"] for row in contract["named_records"]]
         if contract["intent"] == "registry_lookup":
             hints["answer_scope"] = "stored_registry_wording_and_ids"
-        if contract["ambiguous_names"]:
-            hints["ambiguous_names"] = True
-        if contract["missing_visible_named_ids"]:
-            hints["named_text_context_incomplete"] = True
-    elif contract["descriptive_goal"] == "recorded_assertion_lookup":
+    elif named_ids:
+        hints["named_subjects"] = [row["label"] for row in contract["named_records"]]
+    if contract["ambiguous_names"]:
+        hints["ambiguous_names"] = True
+    if contract["missing_visible_named_ids"]:
+        hints["named_context_incomplete"] = True
+    if contract["descriptive_goal"] == "recorded_assertion_lookup":
         hints["answer_scope"] = "locate_recorded_assertion_not_establish_its_truth"
     if fields:
         hints["requested_fields"] = fields
-        present = {field for row in contract["record_field_support"] for field in row["literal_field_cues"]}
+        # A nearby record's page or measurement does not supply a named
+        # subject's missing field. Multiple named records may still provide
+        # complementary requested parts; this is not per-field entailment.
+        present = {field for row in contract["record_field_support"]
+                   if not named_ids or row["concept_id"] in named_ids
+                   for field in row["literal_field_cues"]}
         missing = [field["field"] for field in fields if field["field"] not in present]
         if missing:
             hints["missing_literal_fields"] = missing
     if contract["calibration_requirements"]:
         hints["calibration_quantities"] = contract["calibration_requirements"]
-        present = {row["quantity_family"] for row in contract["calibration_evidence"]}
-        missing = [family for family in contract["calibration_requirements"] if family not in present]
+        if named_ids:
+            absent = {row["quantity_family"] for row in contract["missing_calibration"]
+                      if row["concept_id"] in named_ids}
+            missing = [family for family in contract["calibration_requirements"] if family in absent]
+        else:
+            present = {row["quantity_family"] for row in contract["calibration_evidence"]}
+            missing = [family for family in contract["calibration_requirements"] if family not in present]
         if missing:
             hints["missing_literal_calibration"] = missing
     return hints

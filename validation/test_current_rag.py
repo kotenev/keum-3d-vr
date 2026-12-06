@@ -13,6 +13,7 @@ from unittest import mock
 
 from validation import current_rag as module
 from evaluate_selection import check_gates, registry_text
+from knowledge_service.runtime_state import audit_ollama_runtime
 
 
 def write(path, value):
@@ -26,7 +27,7 @@ def copy_inputs(root):
     names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), previous["challenge_path"], *module.GRAPH_INPUTS}
     for field in ("implementation_files_sha256", "historical_failure_files_sha256", "historical_evaluation_files_sha256"):
         names.update(previous[field])
-    for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools"):
+    for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools", "web_support"):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*.py") if path.is_file())
     names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / ".github/workflows").glob("*") if path.is_file())
     names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / "data").glob("rag_selection_policy_freeze_*.json")
@@ -124,11 +125,11 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integration evidence changed"):
             module.original_v4_integration_evaluation(self.root)
 
-    def test_v7_distinguishes_previous_v6_from_original_v4_and_retains_both_failed_gates(self):
+    def test_v8_retains_original_v6_failures_separately_from_previous_v7(self):
         manifest = module.read(self.root / module.MANIFEST)
-        preceding = manifest["previous_ci_evaluation"]
+        preceding = manifest["original_v6_ci_evaluation"]
         self.assertEqual(manifest["previous_freeze_manifest"], module.PREVIOUS.as_posix())
-        self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
+        self.assertEqual(preceding["source_commit"], module.V6_EVALUATED_COMMIT)
         self.assertNotEqual(preceding["source_commit"], manifest["original_v4_exposed_evaluation"]["source_commit"])
         self.assertEqual(preceding["quality_status"], "failed")
         self.assertTrue(preceding["complete_model_report_coverage"])
@@ -143,34 +144,34 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         self.assertEqual(preceding["integration"]["suites"]["challenge"]["false_abstention_rate"], 7 / 24)
         self.assertNotIn("previous_exposed_evaluation", manifest)
         self.assertNotIn("previous_integration_evaluation", manifest)
-        self.assertEqual(manifest["historical_evaluation_files_sha256"][module.PREVIOUS_AUDIT.as_posix()],
-                         module.PREVIOUS_AUDIT_SHA256)
-        for path in (self.root / module.PREVIOUS_BUNDLE).rglob("*"):
+        self.assertEqual(manifest["historical_evaluation_files_sha256"][module.V6_AUDIT.as_posix()],
+                         module.V6_AUDIT_SHA256)
+        for path in (self.root / module.V6_BUNDLE).rglob("*"):
             if path.is_file():
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
                                  module.sha(path))
         self.assertIn("evidence_tools/bundle.py", manifest["implementation_files_sha256"])
 
     def test_v6_artifact_report_log_or_exact_source_audit_cannot_be_substituted(self):
-        base = self.root / module.PREVIOUS_BUNDLE
+        base = self.root / module.V6_BUNDLE
         bundle = module.read(base / "bundle.json")
         integration = next(report for report in bundle["reports"] if report["kind"] == "integration")
         rag_source = next(source for source in bundle["sources"] if source["name"] == "rag")
         rag_report = next(report for report in bundle["reports"] if report["kind"] == "rag")
         paths = [base / rag_source["artifacts"][0]["path"],
                  base / rag_report["path"], base / rag_source["logs"][0]["path"],
-                 base / integration["acceptance"], base / "bundle.json", self.root / module.PREVIOUS_AUDIT]
+                 base / integration["acceptance"], base / "bundle.json", self.root / module.V6_AUDIT]
         for path in paths:
             original = path.read_bytes()
             try:
                 path.write_bytes(original + b" ")
                 with self.subTest(path=path.relative_to(self.root).as_posix()), self.assertRaises(ValueError):
-                    module.previous_ci_evaluation(self.root)
+                    module.original_v6_ci_evaluation(self.root)
             finally:
                 path.write_bytes(original)
 
     def test_v6_audit_cannot_invent_acceptance_or_omit_failure_even_with_rebound_hash(self):
-        path = self.root / module.PREVIOUS_AUDIT
+        path = self.root / module.V6_AUDIT
         original_bytes, original = path.read_bytes(), module.read(path)
         mutations = (
             lambda value: value.update(model_quality_status="passed"),
@@ -189,27 +190,63 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 mutate(changed)
                 write(path, changed)
                 with self.subTest(mutation=index), \
-                     mock.patch.object(module, "PREVIOUS_AUDIT_SHA256", module.sha(path)), \
+                     mock.patch.object(module, "V6_AUDIT_SHA256", module.sha(path)), \
                      self.assertRaises(ValueError):
-                    module.previous_ci_evaluation(self.root)
+                    module.original_v6_ci_evaluation(self.root)
         finally:
             path.write_bytes(original_bytes)
 
     def test_v6_bundle_cannot_drop_failed_workflow_even_with_rebound_hash(self):
-        path = self.root / module.PREVIOUS_BUNDLE / "bundle.json"
+        path = self.root / module.V6_BUNDLE / "bundle.json"
         bundle = module.read(path)
         bundle["sources"] = [source for source in bundle["sources"] if source["name"] != "integration"]
         bundle["reports"] = [report for report in bundle["reports"] if report["kind"] != "integration"]
         write(path, bundle)
-        with mock.patch.object(module, "PREVIOUS_BUNDLE_SHA256", module.sha(path)), \
+        with mock.patch.object(module, "V6_BUNDLE_SHA256", module.sha(path)), \
              self.assertRaisesRegex(ValueError, "workflow or its failure was omitted"):
-            module.previous_ci_evaluation(self.root)
+            module.original_v6_ci_evaluation(self.root)
 
     def test_freeze_cannot_overwrite_existing_checkpoint(self):
         before = (self.root / module.MANIFEST).read_bytes()
         with self.assertRaisesRegex(ValueError, "Never overwrite"):
             module.freeze(self.root)
         self.assertEqual((self.root / module.MANIFEST).read_bytes(), before)
+
+    def test_v8_binds_complete_v7_without_relabelling_the_observed_outcome(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        preceding = manifest["previous_ci_evaluation"]
+        audit = module.read(self.root / module.PREVIOUS_AUDIT)
+        self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
+        self.assertNotEqual(preceding["source_commit"], manifest["original_v6_ci_evaluation"]["source_commit"])
+        self.assertEqual(preceding["quality_status"], audit["model_quality_status"])
+        self.assertEqual(len(preceding["workflow_conclusions"]), 10)
+        self.assertTrue(preceding["complete_model_report_coverage"])
+        for path in (self.root / module.PREVIOUS_BUNDLE).rglob("*"):
+            if path.is_file():
+                self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
+                                 module.sha(path))
+
+    def test_v7_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
+        path = self.root / module.PREVIOUS_AUDIT
+        original_bytes, original = path.read_bytes(), module.read(path)
+        mutations = (
+            lambda value: value.update(model_quality_status="passed" if value["model_quality_status"] == "failed" else "failed"),
+            lambda value: value.update(complete_model_report_coverage=False),
+            lambda value: value["results"].pop("integration"),
+            lambda value: value["results"]["integration"].update(accepted=not value["results"]["integration"]["accepted"]),
+            lambda value: value.update(head_sha=module.V6_EVALUATED_COMMIT),
+            lambda value: value.update(new_model_inference=True),
+        )
+        try:
+            for index, mutate in enumerate(mutations):
+                changed = copy.deepcopy(original)
+                mutate(changed)
+                write(path, changed)
+                with self.subTest(mutation=index), \
+                     mock.patch.object(module, "PREVIOUS_AUDIT_SHA256", module.sha(path)), self.assertRaises(ValueError):
+                    module.previous_ci_evaluation(self.root)
+        finally:
+            path.write_bytes(original_bytes)
 
     def test_changed_sources_workflows_canonical_inputs_or_archives_fail(self):
         names = ["concept_engine/selection_policy.py", "knowledge_service/evaluation_acceptance.py",
@@ -227,7 +264,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 path.write_bytes(original)
 
     def test_new_python_helper_cannot_escape_source_bindings(self):
-        for directory in ("knowledge_service", "evidence_tools"):
+        for directory in ("knowledge_service", "evidence_tools", "web_support"):
             path = self.root / directory / "new_helper.py"
             path.write_text("VALUE = 'not in the freeze'\n", encoding="utf-8")
             try:
@@ -295,6 +332,14 @@ class SyntheticLiveAuditTests(unittest.TestCase):
         self.metadata = {"models": [{"name": module.DEFAULT_LLM_MODEL, "digest": module.DEFAULT_LLM_DIGEST}]}
         self.metadata_file = self.root / "observed.json"
         write(self.metadata_file, self.metadata)
+        container = [{"Config": {"Image": module.DEFAULT_OLLAMA_IMAGE},
+                      "State": {"Running": True}, "Image": "sha256:" + "a" * 64}]
+        image = [{"Id": "sha256:" + "a" * 64, "RepoDigests": [module.DEFAULT_OLLAMA_IMAGE]}]
+        version = {"version": "synthetic-runtime-1"}
+        for name, value in (("runtime-container.json", container), ("runtime-image.json", image),
+                            ("ollama-version.json", version),
+                            ("runtime-audit.json", audit_ollama_runtime(container, image, version))):
+            write(self.root / name, value)
         write(self.root / "data/synthetic.json", self.benchmark)
         for name in ("data/catalog.json", "data/references.json"):
             write(self.root / name, {})
@@ -364,7 +409,8 @@ class SyntheticLiveAuditTests(unittest.TestCase):
             with self.subTest(mutation=index), self.assertRaises(ValueError):
                 module.audit_report(changed, self.contract, self.metadata, self.metadata_file, self.root)
 
-    def execute_fixture(self, report, *, exit_code=0, missing=False, error=None, changed_freeze=False):
+    def execute_fixture(self, report, *, exit_code=0, missing=False, error=None, changed_freeze=False,
+                        change_runtime=False):
         output = self.root / "build" / ("run-" + str(len(list(self.root.glob("build/run-*")))))
         def execute(command, **kwargs):
             self.assertIn("--preregistered-gates", command)
@@ -377,6 +423,8 @@ class SyntheticLiveAuditTests(unittest.TestCase):
             if not missing:
                 write(output / "live.json", report)
                 (output / "live.md").write_text("Synthetic full report fixture\n", encoding="utf-8")
+            if change_runtime:
+                write(self.root / "ollama-version.json", {"version": "changed-during-inference"})
             return subprocess.CompletedProcess(command, exit_code)
         verification = [self.verified, dict(self.verified, manifest_sha256="d" * 64)] if changed_freeze else [self.verified, self.verified]
         with mock.patch.object(module, "verify", side_effect=verification), \
@@ -397,6 +445,37 @@ class SyntheticLiveAuditTests(unittest.TestCase):
         self.assertFalse(result["independent_holdout"])
         self.assertEqual(result["original_quality_status"], "failed")
         self.assertEqual(result["files_sha256"]["live.json"], module.sha(output / "live.json"))
+        runtime = module.audit_run_runtime(result, output / "runtime")
+        self.assertTrue(runtime["audit"]["current"])
+        self.assertEqual(len(runtime["files_sha256"]), 4)
+
+    def test_missing_or_changed_runtime_is_rejected_before_model_execution(self):
+        path = self.root / "runtime-audit.json"
+        path.unlink()
+        output = self.root / "build/must-not-run"
+        with mock.patch.object(module, "verify", return_value=self.verified), \
+             mock.patch.object(module.subprocess, "run") as execute, self.assertRaises((OSError, ValueError)):
+            module.run("bilingual_2026_12_04", output, self.metadata_file, self.root)
+        execute.assert_not_called()
+        self.assertFalse(output.exists())
+
+    def test_runtime_changes_during_inference_preserve_a_failed_result(self):
+        result, output = self.execute_fixture(self.report(), change_runtime=True)
+        self.assertEqual(result["status"], "failed")
+        self.assertIsNotNone(result["audit_error"])
+        self.assertEqual(module.read(output / "runtime/ollama-version.json"),
+                         {"version": "synthetic-runtime-1"})
+        self.assertTrue(result["new_model_inference"])
+
+    def test_retained_run_cannot_omit_or_substitute_runtime_bindings(self):
+        result, output = self.execute_fixture(self.report())
+        for mutate in (lambda value: value.pop("runtime_evidence"),
+                       lambda value: value["files_sha256"].pop("runtime/runtime-image.json"),
+                       lambda value: value["runtime_evidence"]["audit"].update(version="invented")):
+            changed = copy.deepcopy(result)
+            mutate(changed)
+            with self.assertRaisesRegex(ValueError, "runtime"):
+                module.audit_run_runtime(changed, output / "runtime")
 
     def test_quality_failure_cannot_be_hidden_by_zero_process_exit(self):
         report = self.report(raw_error=True)
@@ -465,7 +544,7 @@ class SyntheticLiveAuditTests(unittest.TestCase):
     def test_cli_returns_nonzero_for_preserved_failure(self):
         with mock.patch.object(module, "run", return_value={"status": "failed"}), redirect_stdout(io.StringIO()):
             self.assertEqual(module.main(["run", "--suite", "bilingual_2026_12_04", "--observed-metadata", "observed.json",
-                                          "--output", "build/inference"]), 1)
+                                          "--runtime-dir", "build/runtime", "--output", "build/inference"]), 1)
 
     def test_output_paths_preserve_existing_results_and_bound_inputs(self):
         for path in (self.metadata_file, self.root / "data/new.json", self.root / "validation/new.json",

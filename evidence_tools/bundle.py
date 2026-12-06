@@ -276,7 +276,7 @@ def snapshot_commit(repository, commit, destination):
 
 
 REPLAY_PROGRAM = r'''
-import hashlib, json, os, pathlib, sys
+import hashlib, inspect, json, os, pathlib, sys
 base, package, tasks_path, output = map(pathlib.Path, sys.argv[1:])
 sys.path.insert(0, str(base))
 sys.path.insert(0, str(base / "concept_engine"))
@@ -305,6 +305,9 @@ for task in tasks:
         result = current_rag.audit_report(report, contract, observed,
                                          package / task["observed_metadata"], root=base)
         summary = read(package / task["summary"])
+        if hasattr(current_rag, "audit_run_runtime"):
+            require("runtime_directory" in task, "Runtime-bound RAG run requires its original runtime directory")
+            current_rag.audit_run_runtime(summary, package / task["runtime_directory"])
         require(summary["recorded_response_audit"] == result and summary["audit_error"] is None and
                 summary["process_exit_code"] == (0 if result["gates_passed"] else 1) and
                 summary["checkout_sha"] == task["expected_checkout"] and
@@ -321,7 +324,12 @@ for task in tasks:
             report = read(directory / filename)
             require(report["model_identity"] == model_identity(observed, report["model"]),
                     "Integration model identity differs from captured runtime metadata")
-        result = evaluation_acceptance.assess(directory, root=base)
+        if "runtime_dir" in inspect.signature(evaluation_acceptance.assess).parameters:
+            require("runtime_directory" in task, "Runtime-bound integration requires its original runtime directory")
+            result = evaluation_acceptance.assess(directory, root=base,
+                                                  runtime_dir=package / task["runtime_directory"])
+        else:
+            result = evaluation_acceptance.assess(directory, root=base)
         require(not result["execution_failures"], "Integration replay integrity failure: " + str(result["execution_failures"]))
         recorded = read(package / task["acceptance"])
         require(all(recorded.get(key) == value for key, value in result.items() if key != "observed_at_utc"),
@@ -361,6 +369,12 @@ for task in tasks:
                   "browser_version": report["browser_version"], "emulator": report["emulator"],
                   "physical_headset_tested": False, "hardware_identity_attested": False,
                   "capture_audits": audits, "new_browser_execution": False}
+    elif kind == "webxr_graph":
+        from web_support.smoke_webxr_graph import audit_production_graph_report
+        directory = package / task["directory"]
+        require(package / task["path"] == directory / "report.json",
+                "Production graph report must belong to its retained artifact directory")
+        result = audit_production_graph_report(directory, root=base)
     elif kind in {"offline", "editorial"}:
         report = read(package / task["path"])
         count = 5 if kind == "offline" else 6
@@ -413,9 +427,19 @@ def report_paths(report):
     result = [report["path"]] if "path" in report else []
     result.extend(report[key] for key in ("observed_metadata", "summary", "coverage", "axioms", "build_log", "distribution", "acceptance") if key in report)
     result.extend(report.get("captures", []))
+    if "runtime_directory" in report:
+        require(report["kind"] in {"rag", "integration"}, "Runtime evidence belongs to a model report")
+        runtime_files = ("runtime-container.json", "runtime-image.json", "ollama-version.json", "runtime-audit.json")
+        if report["kind"] == "integration":
+            runtime_files += ("observed-model-metadata.json",)
+        result.extend(report["runtime_directory"] + "/" + name for name in runtime_files)
     if report["kind"] == "integration":
         result.extend(report["directory"] + "/" + name for name in
                       ("live.json", "holdout-live.json", "challenge-live.json", "workflow-outcomes.json"))
+    if report["kind"] == "webxr_graph":
+        result.extend(report["directory"] + "/" + name for name in
+                      ("loaded-graph.json", "production-graph-diagnostics.json", "production-graph-diagnostics-audit.json",
+                       "production-graph-desktop.png", "production-graph-vr.png"))
     return result
 
 

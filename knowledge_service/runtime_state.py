@@ -179,6 +179,40 @@ def audit_ollama_runtime(container_metadata, image_metadata, version_metadata,
             "scope": "Observed Docker container, image manifest identity and API version; not model quality or independent scientific validation"}
 
 
+def audit_ollama_runtime_evidence(runtime_dir, expected_image=DEFAULT_OLLAMA_IMAGE):
+    """Recompute a saved runtime audit from its portable, original JSON files.
+
+    A copied ``current: true`` flag is not evidence on its own. Both the raw
+    Docker/API documents and the saved audit must agree with the current
+    immutable-image contract. Hash the bytes actually parsed, so callers can
+    bind the same evidence before and after inference without absolute paths.
+    This verifies the observations; it does not assert continuous availability.
+    """
+    def unique(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError("Duplicate JSON key in runtime evidence")
+            value[key] = item
+        return value
+
+    def nonfinite(_value):
+        raise ValueError("Nonfinite JSON number in runtime evidence")
+
+    names = ("runtime-container.json", "runtime-image.json", "ollama-version.json", "runtime-audit.json")
+    directory = Path(runtime_dir)
+    raw = {name: (directory / name).read_bytes() for name in names}
+    documents = {name: json.loads(value, object_pairs_hook=unique, parse_constant=nonfinite)
+                 for name, value in raw.items()}
+    audit = audit_ollama_runtime(documents[names[0]], documents[names[1]], documents[names[2]], expected_image)
+    if not audit["current"]:
+        raise ValueError("Observed runtime does not match the pinned running image")
+    if documents[names[3]] != audit:
+        raise ValueError("Saved runtime audit differs from its original Docker/API evidence")
+    return {"audit": audit,
+            "files_sha256": {name: hashlib.sha256(value).hexdigest() for name, value in raw.items()}}
+
+
 def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description="Verify an observed immutable Ollama runtime")

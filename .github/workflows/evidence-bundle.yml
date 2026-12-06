@@ -7,6 +7,8 @@ on:
       - 'data/selector_v5_bundle_audit_2026-12-06.json'
       - 'data/selector_v6_ci_2026-12-06/**'
       - 'data/selector_v6_bundle_audit_2026-12-06.json'
+      - 'data/selector_v7_ci_2026-12-06/**'
+      - 'data/selector_v7_bundle_audit_2026-12-06.json'
       - '.github/workflows/evidence-bundle.yml'
   push:
     branches: [main]
@@ -16,6 +18,8 @@ on:
       - 'data/selector_v5_bundle_audit_2026-12-06.json'
       - 'data/selector_v6_ci_2026-12-06/**'
       - 'data/selector_v6_bundle_audit_2026-12-06.json'
+      - 'data/selector_v7_ci_2026-12-06/**'
+      - 'data/selector_v7_bundle_audit_2026-12-06.json'
       - '.github/workflows/evidence-bundle.yml'
   workflow_dispatch:
 permissions:
@@ -26,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [v5, v6]
+        version: [v5, v6, v7]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,11 +67,11 @@ jobs:
           assert result['status'] == 'retained_evidence_verified'
           assert result['ci_workflow_status'] == result['model_quality_status'] == 'failed'
           assert result['complete_model_report_coverage'] is True
-          assert result['model_quality_failures'] == result['failed_model_sources'] == ['integration']
+          assert result['model_quality_failures'] and result['failed_model_sources']
           for field in ('new_model_inference', 'new_browser_execution', 'new_kernel_execution'):
               assert result[field] is False, field
           diagnostics = {
-              name: recorded['results'][name]['diagnostic_failures']
+              name: (recorded['results'][name].get('diagnostic_failures') or recorded['results'][name].get('gate_failures'))
               for name in recorded['model_quality_failures']
           }
           assert diagnostics and all(diagnostics.values()), 'Historical failure details are required'

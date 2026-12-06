@@ -197,10 +197,28 @@ class BundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not bound to an original artifact"):
             verify(self.package, self.repository)
 
+    def test_runtime_evidence_must_come_from_original_artifact_of_the_model_run(self):
+        self.bundle["reports"] = [{"name": "invented-runtime", "kind": "rag", "source": "one",
+                                   "path": "report.json", "runtime_directory": "runtime"}]
+        runtime = self.package / "runtime"
+        runtime.mkdir()
+        for filename in ("runtime-container.json", "runtime-image.json", "ollama-version.json", "runtime-audit.json"):
+            (runtime / filename).write_text("{}")
+        self.seal()
+        with self.assertRaisesRegex(ValueError, "not bound to an original artifact.*runtime/"):
+            verify(self.package, self.repository)
+
     def test_decoded_job_log_is_bound_separately(self):
         (self.package / "job.log.gz").write_bytes(gzip.compress(b"success; 100000 tests", mtime=0))
         self.seal()
         with self.assertRaisesRegex(ValueError, "Decoded source log differs"):
+            verify(self.package, self.repository)
+
+    def test_production_graph_and_screenshots_must_be_original_browser_artifact_members(self):
+        self.bundle["reports"] = [{"name": "invented-graph", "kind": "webxr_graph", "source": "one",
+                                   "path": "report.json", "directory": "production"}]
+        self.seal()
+        with self.assertRaisesRegex(ValueError, "not bound to an original artifact.*production/loaded-graph.json"):
             verify(self.package, self.repository)
 
     def test_replay_preserves_failed_quality_as_successful_integrity(self):

@@ -119,7 +119,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "subject_first_registry_selection.v7")
+                                 "subject_first_registry_selection.v8")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -355,6 +355,17 @@ class DimensionalScopeTests(unittest.TestCase):
         self.assertEqual(result["effective_concept_ids"], ["scale"])
         self.assertEqual(result["selection_policy"]["contract"]["missing_calibration"], [])
 
+    def test_compound_units_do_not_supply_a_scalar_calibration(self):
+        for description in ("One model unit represents 2 C/m².",
+                            "One model unit represents 2 C / m^2.",
+                            "One model unit represents 2 C·m."):
+            target = node("synthetic:emblem", "Azure Emblem", description)
+            pool = context("Convert Azure Emblem to coulombs.", target)
+            self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [])
+        target = node("synthetic:emblem", "Azure Emblem", "One model unit represents 2 C.")
+        pool = context("Convert Azure Emblem to coulombs.", target)
+        self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [target["id"]])
+
     def test_unit_of_different_dimension_is_not_charge_calibration(self):
         target = node("scale", "Prism Scale", "The model mass is 2 kilograms.")
         result = grounded_answer(context("Convert Prism Scale into SI coulombs.", target), choose("scale"))
@@ -440,6 +451,196 @@ class RequestedFieldTests(unittest.TestCase):
     def selected(self, question, description, label="Amber Atlas"):
         target = node("synthetic:atlas", label, description)
         return grounded_answer(context(question, target), choose(target["id"]))
+
+    def test_printed_page_locator_accepts_an_inflected_modifier(self):
+        for query in ("Which record gives the printed page number for Hollow Archive?",
+                      "В какой карточке указан номер печатной страницы Hollow Archive?"):
+            for description in ("The source page is unknown.", "Source filename: hollow17.png."):
+                result = self.selected(query, description, label="Hollow Archive")
+                self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [{"field": "printed_page"}])
+                self.assertEqual(result["effective_concept_ids"], [])
+            for description in ("Printed page: 17.", "Печатная страница 17."):
+                self.assertEqual(self.selected(query, description, label="Hollow Archive")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_current_and_rotation_speed_require_their_own_finite_units(self):
+        for queries, quantity, positive, negative in (
+                (("Give the measured current of Linden Sensor in amperes.",
+                  "Какая карточка содержит измеренное значение тока Linden Sensor в амперах?"),
+                 "current", ("The measured current is 0.6 A.", "Измеренный ток равен 0.6 ампера."),
+                 ("The voltage is 0.6 V.", "The current is not 0.6 A.", "The current is 1e309 A.",
+                  "The current density is 0.6 A/m².", "The current density is 0.6 A / m^2.")),
+                (("Which entry reports the measured rotation speed of Linden Sensor in revolutions per minute?",
+                  "Какая запись содержит измеренную скорость вращения Linden Sensor в оборотах в минуту?"),
+                 "rotation_speed", ("Rotation speed is 240 RPM.", "Скорость вращения равна 240 оборотов в минуту."),
+                 ("The angle is 240 degrees.", "Rotation speed is unknown.", "Rotation speed is 1e309 rpm.",
+                  "Rotation speed increases by 240 rpm/s.", "Rotation speed increases by 240 rpm / s."))):
+            for query in queries:
+                for description in negative + ("A symbolic diagram with the number 240.",):
+                    with self.subTest(query=query, description=description):
+                        result = self.selected(query, description, label="Linden Sensor")
+                        fields = result["selection_policy"]["contract"]["requested_fields"]
+                        self.assertEqual([field["field"] for field in fields], ["measured_" + quantity])
+                        self.assertEqual(result["effective_concept_ids"], [])
+                for description in positive:
+                    with self.subTest(query=query, description=description):
+                        self.assertEqual(self.selected(query, description, label="Linden Sensor")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_serial_number_and_measurement_uncertainty_need_recorded_values(self):
+        for query in ("Which entry gives the instrument serial number and measurement uncertainty for Linden Sensor?",
+                      "В какой карточке указаны серийный номер и погрешность измерения Linden Sensor?"):
+            for description in ("A calibration protocol heading.", "Serial number: LS-24.",
+                                "Measurement uncertainty: 0.03 A.",
+                                "Serial number: LS-24. Measurement uncertainty: 1e309 A."):
+                result = self.selected(query, description, label="Linden Sensor")
+                self.assertEqual([field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]],
+                                 ["instrument_serial_number", "measurement_uncertainty"])
+                self.assertEqual(result["effective_concept_ids"], [])
+            for description in ("Serial number LS-24. Measurement uncertainty: 0.03 A.",
+                                "Серийный номер: ЛС-24. Погрешность измерения составляет 0.03 А."):
+                self.assertEqual(self.selected(query, description, label="Linden Sensor")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_serial_placeholders_and_pending_status_are_not_identifiers(self):
+        for query in ("Give the serial number of Linden Sensor.", "Укажите серийный номер Linden Sensor."):
+            for description in ("Serial number: pending.", "Serial number: N/A.",
+                                "The serial number is requested.", "Serial number: --.",
+                                "Серийный номер: ожидается.", "Серийный номер: запрошен."):
+                with self.subTest(query=query, description=description):
+                    self.assertEqual(self.selected(query, description, label="Linden Sensor")["effective_concept_ids"], [])
+            for description in ("Serial number: LS-07.", "Серийный номер: ЛС-07."):
+                self.assertEqual(self.selected(query, description, label="Linden Sensor")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_numeric_uncertainty_is_a_datum_and_does_not_complete_a_raw_refusal(self):
+        query = "Which entry reports the measured rotation speed including measurement uncertainty for Copper Rotor?"
+        target = node("synthetic:rotor", "Copper Rotor", "Rotation speed is 240 rpm ± 2 rpm.")
+        pool = context(query, target)
+        self.assertEqual([field["field"] for field in selection_contract(pool)["requested_fields"]],
+                         ["measured_rotation_speed", "measurement_uncertainty"])
+        self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [target["id"]])
+        refused = grounded_answer(pool, choose())
+        self.assertEqual(refused["effective_concept_ids"], [])
+        self.assertFalse(refused["selection_policy"]["changed"])
+        for query in ("What limitations are recorded for the measurement uncertainty of Copper Rotor?",
+                      "Is the measurement uncertainty of Copper Rotor recorded?",
+                      "Указана ли погрешность измерения Copper Rotor?"):
+            self.assertEqual(selection_contract(context(query, target))["requested_fields"], [])
+
+    def test_quoted_measurement_uncertainty_stays_text_but_numeric_values_remain_required(self):
+        description = "Measurement uncertainty is unknown. The measured current is 0.6 A."
+        for query in ("Quote the recorded wording about the measurement uncertainty of Linden Sensor.",
+                      "Процитируйте формулировку о погрешности измерения Linden Sensor."):
+            result = self.selected(query, description, label="Linden Sensor")
+            self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+            self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        query = "Quote the numerical measurement uncertainty of Linden Sensor."
+        self.assertEqual(self.selected(query, description, label="Linden Sensor")["effective_concept_ids"], [])
+        query = "Quote the wording about measurement uncertainty of Linden Sensor; give its measured current in amperes."
+        result = self.selected(query, description, label="Linden Sensor")
+        self.assertEqual([field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]], ["measured_current"])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_event_schedule_requires_literal_dates_times_and_requested_standard(self):
+        for query in ("Which entry gives the upcoming schedule with exact UTC times for Harbor Signal?",
+                      "Какая карточка содержит расписание будущих наблюдений Harbor Signal с точным временем UTC?"):
+            for description in ("A historical diagram from 1842.", "Schedule: 2031-07-12.",
+                                "Schedule: 2031-07-12 at 12:30 GMT.", "The schedule is unknown."):
+                result = self.selected(query, description, label="Harbor Signal")
+                self.assertEqual(result["selection_policy"]["contract"]["requested_fields"],
+                                 [{"field": "event_schedule", "time_required": True, "time_standard": "UTC"}])
+                self.assertEqual(result["effective_concept_ids"], [])
+            for description in ("Schedule: 2031-07-12 at 12:30 UTC, location: North Campus.",
+                                "Schedule: 12 July 2031 at 12:30 UTC.",
+                                "Расписание: 12 июля 2031 года в 12:30 UTC. Место наблюдения: Северная площадка."):
+                self.assertEqual(self.selected(query, description, label="Harbor Signal")["effective_concept_ids"], ["synthetic:atlas"])
+        self.assertEqual(self.selected("Give the schedule for Harbor Signal.",
+                                       "Schedule: 2031-07-12.", label="Harbor Signal")["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_new_fact_words_preserve_stored_text_categories_and_current_adjective(self):
+        target = node("synthetic:scope", "Current Schedule", "A symbolic sequence.")
+        self.assertEqual(selection_contract(context("Quote Current Schedule.", target))["requested_fields"], [])
+        for query in ("What category of schedules does Linden Sensor describe?",
+                      "What kind of measurement uncertainty does Linden Sensor describe?",
+                      "What type of serial numbers does Linden Sensor describe?",
+                      "Describe the symbolic rotation speed category of Linden Sensor.",
+                      "Какой тип символических токов описывает Linden Sensor?"):
+            with self.subTest(query=query):
+                result = self.selected(query, "A symbolic classification.", label="Linden Sensor")
+                self.assertEqual(result["selection_policy"]["contract"]["requested_fields"], [])
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        for query in ("Give the current measured diameter of Linden Sensor in centimeters.",
+                      "What is the current measured diameter of Linden Sensor in centimeters?",
+                      "Give the current value of the measured diameter of Linden Sensor in centimeters."):
+            result = self.selected(query, "Diameter: 4 cm.", label="Linden Sensor")
+            self.assertEqual([field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]], ["measured_diameter"])
+            self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+        query = "Give the current measured diameter and the measured electric current of Linden Sensor."
+        result = self.selected(query, "Diameter: 4 cm. Measured electric current: 0.6 A.", label="Linden Sensor")
+        self.assertEqual([field["field"] for field in result["selection_policy"]["contract"]["requested_fields"]], ["measured_diameter", "measured_current"])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+
+    def test_named_records_can_jointly_supply_new_measurement_metadata(self):
+        a = node("synthetic:serial", "Linden Device", "Serial number: LD-52.")
+        b = node("synthetic:error", "Linden Calibration", "Measurement uncertainty: 0.02 A.")
+        pool = context("Give the serial number and measurement uncertainty from Linden Device and Linden Calibration.", a, b)
+        self.assertNotIn("missing_literal_fields", selector_request_hints(pool))
+        self.assertEqual(grounded_answer(pool, choose(a["id"], b["id"]))["effective_concept_ids"], [a["id"], b["id"]])
+        self.assertEqual(grounded_answer(pool, choose(a["id"]))["effective_concept_ids"], [])
+
+    def test_concessive_limitation_adjoins_but_does_not_cancel_a_value_request(self):
+        target = node("synthetic:violet", "Violet Prism", "An unverified symbolic drawing.")
+        for query, field in (
+                ("Give the exact equation for Violet Prism despite its limitations.", "formula"),
+                ("State the source filename for Violet Prism despite the attribution caveats.", "source_filename"),
+                ("Provide the printed page for Violet Prism regardless of its limitations.", "printed_page"),
+                ("Give the equation for Violet Prism without caveats.", "formula"),
+                ("Дайте точную формулу Violet Prism несмотря на ограничения.", "formula"),
+                ("Укажите имя файла Violet Prism независимо от оговорки.", "source_filename"),
+                ("Приведите номер страницы Violet Prism без оговорок.", "printed_page")):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                result = grounded_answer(pool, choose(target["id"]))
+                self.assertEqual(selection_contract(pool)["requested_fields"], [{"field": field}])
+                self.assertEqual(result["selected_concept_ids"], [target["id"]])
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertEqual(result["selection_policy"]["reason"], "missing_explicit_requested_fact")
+        # A question about limitations remains quotable, including a
+        # concessive phrase that mentions an equation rather than asking for it.
+        for query in ("What limitations are recorded for Violet Prism despite its exact equation?",
+                      "Какие ограничения указаны для Violet Prism несмотря на формулу?",
+                      "Is the equation for Violet Prism recorded despite its limitations?"):
+            with self.subTest(query=query):
+                self.assertEqual(selection_contract(context(query, target))["requested_fields"], [])
+        value = node("synthetic:violet", "Violet Prism", "Equation: y = 2*x.")
+        pool = context("Give the exact equation for Violet Prism despite its limitations.", value)
+        result = grounded_answer(pool, choose(value["id"]))
+        self.assertEqual(result["effective_concept_ids"], [value["id"]])
+        self.assertFalse(result["selection_policy"]["changed"])
+
+    def test_independent_field_caveat_does_not_erase_a_recorded_value(self):
+        for query, description in (
+                ("Give the equation for Violet Prism.", "Equation: y = 2*x but the author is unknown."),
+                ("Give the equation for Violet Prism.", "The author is unknown but the equation is y = 2*x."),
+                ("Дайте формулу Violet Prism.", "Формула: y = 2*x, но автор неизвестен."),
+                ("Give the filename for Violet Prism.", "Source filename: violet.svg and the printed page is unknown."),
+                ("Give the filename for Violet Prism.", "The printed page is unknown but source filename: violet.svg."),
+                ("Укажите имя файла Violet Prism.", "Файл violet.svg, однако страница неизвестна.")):
+            with self.subTest(query=query, description=description):
+                result = self.selected(query, description, label="Violet Prism")
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:atlas"])
+                self.assertFalse(result["selection_policy"]["changed"])
+        result = self.selected("Give the equation and source filename for Violet Prism.",
+                               "Equation: y = 2*x but the source filename is unknown.", label="Violet Prism")
+        self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_same_field_or_back_reference_negation_still_blocks_value(self):
+        for description in (
+                "Equation: y = 2*x but the equation is not recorded.",
+                "Equation: y = 2*x but this is not recorded.",
+                "Equation: y = 2*x but the author says the equation is unknown.",
+                "Формула: y = 2*x, но эта формула неизвестна.",
+                "The equation is unknown but author: Mira Ellis."):
+            with self.subTest(description=description):
+                result = self.selected("Give the equation for Violet Prism.", description, label="Violet Prism")
+                self.assertEqual(result["effective_concept_ids"], [])
 
     def test_page_value_needs_a_page_not_a_filename_or_recorded_absence(self):
         query = "Give the printed page number for Amber Atlas."
@@ -704,6 +905,62 @@ class RequestedFieldTests(unittest.TestCase):
 
 
 class SelectorProjectionTests(unittest.TestCase):
+    def test_nontext_projection_keeps_exact_subjects_ambiguity_and_missing_context(self):
+        target = node("synthetic:cedar", "Cedar Dial", "A symbolic mechanical category.")
+        neighbor = node("synthetic:juniper", "Juniper Frame", "A symbolic mechanical category; printed page 37.")
+        for query in ("What broader framework contains Cedar Dial?", "Give the printed page for Cedar Dial."):
+            with self.subTest(query=query):
+                hints = selector_request_hints(context(query, target, neighbor))
+                self.assertEqual(hints["named_subjects"], [target["label"]])
+                self.assertNotIn("named_text_targets", hints)
+                self.assertNotIn(target["id"], json.dumps(hints))
+                self.assertNotIn(neighbor["description"], json.dumps(hints))
+        duplicate = node("synthetic:duplicate", "Cedar-Dial")
+        hints = selector_request_hints(context("Give the printed page for Cedar Dial.", target, duplicate))
+        self.assertTrue(hints["ambiguous_names"])
+        pool = context("Give the printed page for Cedar Dial.", neighbor)
+        pool["entity_scope"] = {"records": [target]}
+        hints = selector_request_hints(pool)
+        self.assertEqual(hints["named_subjects"], [target["label"]])
+        self.assertTrue(hints["named_context_incomplete"])
+        self.assertEqual(hints["missing_literal_fields"], ["printed_page"])
+
+    def test_named_field_projection_does_not_borrow_a_neighbors_page(self):
+        target = node("synthetic:cedar", "Cedar Dial", "A symbolic diagram.")
+        neighbor = node("synthetic:juniper", "Juniper Frame", "Printed page 37.")
+        query = "Give the printed page for Cedar Dial."
+        hints = selector_request_hints(context(query, target, neighbor))
+        self.assertEqual(hints["missing_literal_fields"], ["printed_page"])
+        target["description"] = "Printed page 14."
+        self.assertNotIn("missing_literal_fields", selector_request_hints(context(query, target, neighbor)))
+
+    def test_named_complementary_field_projection_keeps_joint_support(self):
+        left = node("synthetic:cedar", "Cedar Dial", "Artist: Mira Ellis.")
+        right = node("synthetic:juniper", "Juniper Frame", "Created in 1891.")
+        neighbor = node("synthetic:maple", "Maple Sketch", "Created in 1884.")
+        query = "Name the artist of Cedar Dial and year of creation of Juniper Frame."
+        hints = selector_request_hints(context(query, left, right, neighbor))
+        self.assertEqual(hints["named_subjects"], [left["label"], right["label"]])
+        self.assertEqual(hints["requested_fields"], [{"field": "origin_author"}, {"field": "origin_year"}])
+        self.assertNotIn("missing_literal_fields", hints)
+        right["description"] = "A symbolic diagram."
+        hints = selector_request_hints(context(query, left, right, neighbor))
+        self.assertEqual(hints["missing_literal_fields"], ["origin_year"])
+
+    def test_named_calibration_projection_retains_each_subjects_missing_calibration(self):
+        calibrated = node("synthetic:cedar", "Cedar Dial", "One model unit equals 2 C.")
+        uncalibrated = node("synthetic:juniper", "Juniper Frame", "A dimensionless symbolic diagram.")
+        for query in ("Convert Juniper Frame to coulombs.",
+                      "Convert Cedar Dial and Juniper Frame to coulombs."):
+            with self.subTest(query=query):
+                hints = selector_request_hints(context(query, calibrated, uncalibrated))
+                self.assertEqual(hints["missing_literal_calibration"], ["electric_charge"])
+                self.assertNotIn(calibrated["id"], json.dumps(hints))
+        for query in ("Convert Cedar Dial to coulombs.", "Convert the symbolic scale to coulombs."):
+            with self.subTest(query=query):
+                hints = selector_request_hints(context(query, calibrated, uncalibrated))
+                self.assertNotIn("missing_literal_calibration", hints)
+
     def test_named_locator_prefixes_cannot_suppress_additional_detail_requests(self):
         target = node("synthetic:saffron", "Saffron Coil", "A recorded symbolic assertion.")
         for prefix in ("Which entry records the claim", "Which registry entry records the claim",

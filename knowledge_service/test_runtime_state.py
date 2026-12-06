@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,7 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from knowledge_service.runtime_state import (
-    GraphCache, audit_model, audit_points, audit_ollama_runtime, embedding_identity, graph_revision,
+    GraphCache, audit_model, audit_points, audit_ollama_runtime, audit_ollama_runtime_evidence,
+    embedding_identity, graph_revision,
     index_spec, main, DEFAULT_LLM_DIGEST, DEFAULT_LLM_MODEL, DEFAULT_OLLAMA_IMAGE,
 )
 
@@ -16,6 +18,23 @@ def graph(label="A"):
     return {"nodes": [{"id": "concept:1", "kind": "concept", "label": label, "description": "Text"},
                       {"id": "concept:2", "kind": "concept", "label": "B", "description": "More text"}],
             "edges": [{"source": "concept:1", "target": "concept:2", "kind": "related", "status": "unverified"}]}
+
+
+def write_runtime_evidence(folder):
+    """Synthetic Docker/API observations, only for isolated unit tests."""
+    root = Path(folder)
+    root.mkdir(parents=True, exist_ok=True)
+    image_id = "sha256:" + "a" * 64
+    container = [{"Config": {"Image": DEFAULT_OLLAMA_IMAGE}, "Image": image_id,
+                  "State": {"Running": True}}]
+    image = [{"Id": image_id, "RepoDigests": [DEFAULT_OLLAMA_IMAGE]}]
+    version = {"version": "0.40.20"}
+    documents = {"runtime-container.json": container, "runtime-image.json": image,
+                 "ollama-version.json": version,
+                 "runtime-audit.json": audit_ollama_runtime(container, image, version)}
+    for name, value in documents.items():
+        (root / name).write_text(json.dumps(value), encoding="utf-8")
+    return root
 
 
 class RuntimeStateTests(unittest.TestCase):
@@ -149,6 +168,52 @@ class RuntimeStateTests(unittest.TestCase):
                 arguments += ["--" + name, str(root / (name + ".json"))]
             self.assertEqual(main(arguments), 1)
             self.assertFalse(json.loads(out.read_text())["current"])
+
+    def test_portable_runtime_evidence_recomputes_audit_and_binds_original_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = write_runtime_evidence(folder)
+            result = audit_ollama_runtime_evidence(root)
+            self.assertTrue(result["audit"]["current"])
+            self.assertEqual(len(result["files_sha256"]), 4)
+            for name, expected in result["files_sha256"].items():
+                self.assertEqual(expected, hashlib.sha256((root / name).read_bytes()).hexdigest())
+                self.assertNotIn(str(root), name)
+
+    def test_portable_runtime_evidence_rejects_stale_or_forged_saved_audit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = write_runtime_evidence(folder)
+            (root / "ollama-version.json").write_text('{"version": "different"}')
+            with self.assertRaisesRegex(ValueError, "Saved runtime audit differs"):
+                audit_ollama_runtime_evidence(root)
+            write_runtime_evidence(root)
+            path = root / "runtime-audit.json"
+            saved = json.loads(path.read_text())
+            saved["source_metadata_sha256"]["container"] = "0" * 64
+            path.write_text(json.dumps(saved))
+            with self.assertRaisesRegex(ValueError, "Saved runtime audit differs"):
+                audit_ollama_runtime_evidence(root)
+
+    def test_portable_runtime_evidence_requires_the_raw_running_image(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = write_runtime_evidence(folder)
+            path = root / "runtime-container.json"
+            container = json.loads(path.read_text())
+            container[0]["State"]["Running"] = False
+            path.write_text(json.dumps(container))
+            with self.assertRaisesRegex(ValueError, "pinned running image"):
+                audit_ollama_runtime_evidence(root)
+            path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                audit_ollama_runtime_evidence(root)
+
+    def test_portable_runtime_evidence_rejects_duplicate_and_nonfinite_json(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = write_runtime_evidence(folder)
+            for content in ('{"version":"0.40.20","version":"0.40.20"}',
+                            '{"version":"0.40.20","extra":NaN}'):
+                (root / "ollama-version.json").write_text(content)
+                with self.subTest(content=content), self.assertRaises(ValueError):
+                    audit_ollama_runtime_evidence(root)
 
 
 if __name__ == "__main__":

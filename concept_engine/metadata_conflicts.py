@@ -27,11 +27,13 @@ from urllib.parse import urlsplit, urlunsplit
 
 if __package__:
     from .bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
+    from .doi_alias_evidence import verify_alias
     from .primary_author_evidence import canonical_digest, verify_primary_author
     from .review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from .verify_bibliography_batch import message_digest, metadata_check
 else:
     from bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
+    from doi_alias_evidence import verify_alias
     from primary_author_evidence import canonical_digest, verify_primary_author
     from review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from verify_bibliography_batch import message_digest, metadata_check
@@ -886,6 +888,27 @@ def verify_resolution(decision, finding, root=ROOT, evidence_mode="raw_source"):
         checked[binding["path"]] = raw
     verification = decision.get("verification", {})
     kind = verification.get("type")
+    if kind == "doi_resolver_alias":
+        evidence_path = verification.get("evidence")
+        initial_path = verification.get("initial_check")
+        if evidence_path not in checked or initial_path not in checked:
+            raise ValueError("doi_alias_evidence_not_hash_bound")
+        evidence = json.loads(checked[evidence_path])
+        proof = verify_alias(evidence, root, evidence_mode)
+        historical = json.loads(checked[initial_path])
+        pinned = verify_alias(evidence, root, "pinned_metadata_extraction")
+        if (historical.get("mode") != "raw_source" or historical.get("raw_source_revalidated") is not True):
+            raise ValueError("doi_alias_initial_check_must_revalidate_bytes")
+        historical.update(mode="pinned_metadata_extraction", raw_source_revalidated=False)
+        if historical != pinned:
+            raise ValueError("doi_alias_initial_check_mismatch")
+        identifiers = {proof["alias_doi"], proof["canonical_doi"]}
+        observed = {doi(value["value"]) for value in finding["observed_values"] if value["state"] == "known"}
+        if (finding["field"] != "doi" or finding["classification"] != "conflict"
+                or not finding["subject"].startswith("record-with-conflicting-doi:")
+                or observed != identifiers or decision.get("selected_value") != proof["canonical_doi"]):
+            raise ValueError("doi_alias_finding_or_selected_value_mismatch")
+        return proof
     if kind == "primary_author_proof":
         if finding["field"] != "author":
             raise ValueError("author_proof_cannot_resolve_other_fields")

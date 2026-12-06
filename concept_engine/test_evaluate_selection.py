@@ -77,11 +77,20 @@ class SelectionEvaluationTests(unittest.TestCase):
         self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
         self.assertIsNone(report["selection_quality"]["quality_given_complete_context"])
 
-    def test_visible_recall_detects_five_item_context_limit(self):
+    def test_visible_recall_includes_the_eighth_retrieved_record(self):
         nodes = [{"id": f"concept:{n}", "kind": "concept", "label": "match", "description": "same"} for n in range(1, 9)]
         graph = {"nodes": nodes, "edges": []}
-        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:1"], "candidate_ids": ["concept:1"]}]
+        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:8"], "candidate_ids": ["concept:8"]}]
         report = evaluate(graph, self.benchmark(cases), mode="offline", k=8)
+        self.assertEqual(report["retrieval"]["mean_recall_at_k"], 1)
+        self.assertEqual(report["retrieval"]["visible_context_recall"], 1)
+        self.assertEqual(report["context_configuration"]["max_records"], 8)
+
+    def test_visible_recall_still_exposes_truncation_above_the_bounded_window(self):
+        nodes = [{"id": f"concept:{n:02d}", "kind": "concept", "label": "match", "description": "same"} for n in range(1, 10)]
+        graph = {"nodes": nodes, "edges": []}
+        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:09"], "candidate_ids": ["concept:09"]}]
+        report = evaluate(graph, self.benchmark(cases), mode="offline", k=9)
         self.assertEqual(report["retrieval"]["mean_recall_at_k"], 1)
         self.assertEqual(report["retrieval"]["visible_context_recall"], 0)
 

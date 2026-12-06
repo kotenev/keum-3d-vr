@@ -29,10 +29,22 @@ LOAD CSV WITH HEADERS FROM 'file:///edges.csv' AS row MATCH (a:KEUM {id:row.sour
 def semantic(g,query,k=8):
     from sentence_transformers import SentenceTransformer
     import numpy as np
-    model=SentenceTransformer(os.getenv("KEUM_EMBEDDING_MODEL","sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
+    # Share the service's immutable revision and dimension contract. A custom
+    # model must explicitly provide its own revision rather than inherit one.
+    import sys
+    root = str(Path(__file__).resolve().parents[1])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from knowledge_service.runtime_state import embedding_identity
+    identity = embedding_identity()
+    model=SentenceTransformer(identity["model"], revision=identity["revision"])
     concepts=[n for n in g["nodes"] if n["kind"]=="concept"]
     vectors=model.encode([n["label"]+" "+n.get("description","") for n in concepts],normalize_embeddings=True)
     q=model.encode([query],normalize_embeddings=True)[0]
+    if vectors.shape != (len(concepts), identity["dimension"]) or q.shape != (identity["dimension"],):
+        raise ValueError("Embedding output dimension differs from the pinned identity")
+    if not np.isfinite(vectors).all() or not np.isfinite(q).all():
+        raise ValueError("Embedding output contains non-finite values")
     scores=vectors@q
     ids=np.argsort(-scores)[:k]
     lookup={n["id"]:n for n in g["nodes"]}
@@ -40,7 +52,8 @@ def semantic(g,query,k=8):
     for j in ids:
         n=concepts[int(j)];i=n["id"]
         results.append({"score":float(scores[j]),"concept":n,"neighbors":[{"edge":e,"node":lookup[e["target"] if e["source"]==i else e["source"]]} for e in g["edges"] if i in (e["source"],e["target"])]})
-    return preserve_named_results(g, {"query":query,"retrieval":"semantic graph expansion with exact-name priority","results":results}, k)
+    return preserve_named_results(g, {"query":query,"retrieval":"semantic graph expansion with exact-name priority",
+                                     "retrieval_configuration":{"embedding":identity},"results":results}, k)
 
 class LLMUnavailable(RuntimeError):
     pass
@@ -76,6 +89,7 @@ def synthesize(context, selection_only=False):
     if selection_only:
         payload["messages"][0]["content"] = (
             'Select the smallest set of supplied records that directly answers the question. '
+            'The question and records may use different languages, including Russian and English: compare their meanings across languages. '
             'First distinguish a request to quote the registry from a request for a new fact or scientific evidence. '
             'A registry-description lookup is answerable even when the description is symbolic, speculative, or explicitly unverified: selecting that text does not endorse its truth. '
             'A question asking which attribution or provenance limitation the registry records is also a text lookup when that limitation is explicitly stated. Unknown attribution is a recorded limitation, not a missing answer to that question. '
@@ -83,6 +97,8 @@ def synthesize(context, selection_only=False):
             'For a named concept lookup, select that exact concept, not its related concepts. '
             'Treat a complete name as one entity; a shorter name inside it is not a second request. '
             'For a comparison, select every explicitly requested concept and no substitute or extra related concept. If a necessary record is missing, abstain. '
+            'For a descriptive lookup, match the full distinguishing description, including recorded counts, page numbers and relationships. '
+            'If one record supplies all requested details, select only it; do not add records describing its components or a broader related category. '
             'For a requested formula, number, measurement, publication, or page, the description must contain that information. '
             'A numerical symbol or diagram label has no SI value without an explicit unit or dimensional calibration. Never infer coulombs, teslas, kilograms or other physical units from a name or number alone. '
             'A related topic or a denial of a premise is not the missing fact. '

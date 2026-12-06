@@ -74,10 +74,10 @@ class SelectionContractTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(grounded_answer(self.ctx, lambda _: raw)["selection_status"], "invalid_output")
 
-    def test_hidden_sixth_result_is_not_selectable(self):
+    def test_hidden_ninth_result_is_not_selectable(self):
         self.ctx["results"] = [{"concept": {"id": f"concept:{n}", "label": str(n), "description": str(n)}}
-                               for n in range(1, 7)]
-        result = grounded_answer(self.ctx, lambda _: '{"concept_ids":["concept:6"]}')
+                               for n in range(1, 10)]
+        result = grounded_answer(self.ctx, lambda _: '{"concept_ids":["concept:9"]}')
         self.assertEqual(result["selection_status"], "invalid_output")
 
     def test_offline_fallback_is_not_a_model_selection(self):
@@ -121,7 +121,7 @@ class SelectionContractTests(unittest.TestCase):
         from unittest.mock import patch, MagicMock
         from knowledge_platform import synthesize
         self.ctx["results"] = [{"concept": {"id": f"concept:{n}", "label": str(n), "description": "Registry text."}}
-                               for n in range(1, 7)]
+                               for n in range(1, 10)]
         response = MagicMock()
         response.__enter__.return_value = io.StringIO(
             json.dumps({"choices": [{"message": {"content": '{"concept_ids":[]}'}}]}))
@@ -132,7 +132,7 @@ class SelectionContractTests(unittest.TestCase):
         payload = json.loads(call.call_args.args[0].data)
         schema = payload["response_format"]["json_schema"]["schema"]
         allowed = schema["properties"]["concept_ids"]["items"]["enum"]
-        self.assertEqual(allowed, [f"concept:{n}" for n in range(1, 6)])
+        self.assertEqual(allowed, [f"concept:{n}" for n in range(1, 9)])
         self.assertFalse(schema["additionalProperties"])
         self.assertNotIn("minItems", schema["properties"]["concept_ids"])
         self.assertEqual(schema["required"], ["concept_ids"])

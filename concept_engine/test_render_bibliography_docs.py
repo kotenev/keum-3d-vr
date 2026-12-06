@@ -55,6 +55,18 @@ class BibliographyDocumentationTests(unittest.TestCase):
         self.assertEqual(inputs, original)
         self.assertEqual(set(first), set(OUTPUTS))
 
+    def test_jats_table_renders_observed_label_and_id_without_pdf_or_html_fields(self):
+        inputs = self.inputs()
+        row = copy.deepcopy(inputs[2]["reviews"][0])
+        row.update(id="JATS-TABLE", doi="10.1234/fixture", source_sha256="a" * 64)
+        row["locator"] = {"kind": "jats_table", "section": "Table 1.", "table_id": "T1", "table_label": "Table 1."}
+        inputs[2]["reviews"] = [row]
+        state = prepare(*inputs)
+        self.assertEqual(state["summary"]["unique_jats_tables"], 1)
+        rendered = render(state)["bibliography-coverage-audit.md"]
+        self.assertIn("JATS: Table 1.; ID T1", rendered)
+        self.assertIn("Различные проверенные JATS-таблицы | 1", rendered)
+
     def test_check_reports_stale_without_writing(self):
         rendered = render(prepare(*self.inputs()))
         with tempfile.TemporaryDirectory() as directory:

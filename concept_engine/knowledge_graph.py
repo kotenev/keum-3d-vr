@@ -1,8 +1,9 @@
 """Build KEUM knowledge graph and local graph retrieval; no external dependencies."""
-import argparse, json, re, math
+import argparse, json, re
 from pathlib import Path
 from collections import Counter, defaultdict
 from selection_policy import named_entities
+from lexical_retrieval import PARAMETERS as LEXICAL_PARAMETERS, VERSION as LEXICAL_VERSION, rank
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding="utf-8"))
 def tokens(s): return set(re.findall(r"[^\W_]+",s.lower()))
@@ -46,7 +47,7 @@ def preserve_named_results(graph, context, k=8):
     Semantic similarity and token overlap can rank a shorter related label above
     the requested one. Exact matches are injected from the same registry, with
     no fabricated similarity score. All requested names remain in entity_scope
-    even when k or the five-record model window cannot contain the whole set.
+    even when k or the bounded model window cannot contain the whole set.
     """
     nodes = {node["id"]: node for node in graph["nodes"]}
     scope = named_entities(context.get("query", ""),
@@ -71,19 +72,18 @@ def preserve_named_results(graph, context, k=8):
 
 
 def retrieve(graph,query,k=8):
-    q=tokens(query); adj=defaultdict(list); nodes={n["id"]:n for n in graph["nodes"]}
+    if isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= 20:
+        raise ValueError("k must be an integer in [1, 20]")
+    adj=defaultdict(list); nodes={n["id"]:n for n in graph["nodes"]}
     for e in graph["edges"]:
         adj[e["source"]].append(e);adj[e["target"]].append(e)
-    ranked=[]
-    for n in nodes.values():
-        if n["kind"]!="concept": continue
-        t=tokens(n["label"]+" "+n.get("description",""))
-        s=len(q&t)/math.sqrt(max(1,len(t)))
-        if s: ranked.append((s,n["id"]))
+    ranked=rank([node for node in nodes.values() if node["kind"] == "concept"], query)
     out=[]
-    for score,i in sorted(ranked,reverse=True)[:k]:
-        out.append({"score":score,"concept":nodes[i],"neighbors":[{"edge":e,"node":nodes[e["target"] if e["source"]==i else e["source"]]} for e in adj[i]]})
-    return preserve_named_results(graph, {"query":query,"retrieval":"lexical graph expansion with exact-name priority; not LLM-generated answer","results":out}, k)
+    for score,i,matched in ranked[:k]:
+        out.append({"score":score,"matched_search_terms":matched,"concept":nodes[i],"neighbors":[{"edge":e,"node":nodes[e["target"] if e["source"]==i else e["source"]]} for e in adj[i]]})
+    return preserve_named_results(graph, {"query":query,"retrieval":"bilingual field-weighted BM25 with exact-name priority; not an answer",
+                                         "retrieval_configuration":{"version":LEXICAL_VERSION,**LEXICAL_PARAMETERS,
+                                                                    "embedding_model":None,"translation_model":None},"results":out}, k)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--output",default="build/knowledge_graph.json");p.add_argument("--query");a=p.parse_args()
     g=build();o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True);o.write_text(json.dumps(g,ensure_ascii=False),encoding="utf-8")

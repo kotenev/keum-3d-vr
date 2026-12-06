@@ -7,21 +7,22 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 612 |
-| Тематические связи «концепция — запись» | 7328 |
-| Записи с editor-reviewed-metadata | 593 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 82 |
-| Различные проверенные PDF-страницы | 41 |
+| Библиографические записи | 613 |
+| Тематические связи «концепция — запись» | 7329 |
+| Записи с editor-reviewed-metadata | 594 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
+| Различные проверенные PDF-страницы | 50 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 79 |
+| Различные проверенные JATS-таблицы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 88 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 609 |
+| Предварительные группы произведений | 610 |
 
 ## Как различать уровни проверки
 
 **Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
 
-**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
+**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML/JATS и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
 
 **Научное утверждение:** счётчик берётся только из отдельного булева флага `scientific_evidence_for_claim` в каталоге. Генератор не устанавливает этот флаг и не выводит его из числа ссылок, статуса метаданных или найденных цитат. Для содержательной оценки требуется отдельное рассмотрение конкретного утверждения и границ применимости доказательств.
 
@@ -71,7 +72,7 @@
 | electromagnetism | 3 | 3 | 0 |
 | empirical test of astrology | 1 | 1 | 0 |
 | empirical test of therapeutic touch | 1 | 1 | 0 |
-| euclidean-geometry | 1 | 0 | 0 |
+| euclidean-geometry | 1 | 0 | 1 |
 | fibonacci | 2 | 2 | 0 |
 | fluid dynamics | 2 | 2 | 0 |
 | fluid dynamics and turbulence | 1 | 1 | 0 |
@@ -82,7 +83,7 @@
 | geometric celestial mechanics | 1 | 1 | 0 |
 | geometry | 2 | 2 | 0 |
 | geometry and group theory | 1 | 1 | 0 |
-| graph-theory | 1 | 0 | 0 |
+| graph-theory | 1 | 0 | 1 |
 | gravity | 1 | 1 | 0 |
 | group theory | 1 | 1 | 0 |
 | hermeticism | 2 | 2 | 0 |
@@ -134,7 +135,7 @@
 | oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
 | philosophy of science | 1 | 1 | 0 |
-| phyllotaxis | 32 | 32 | 3 |
+| phyllotaxis | 33 | 33 | 4 |
 | phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
 | phyllotaxis and developmental dynamics | 1 | 1 | 0 |
 | phyllotaxis and experimental physics | 1 | 1 | 0 |
@@ -1098,9 +1099,11 @@ V. I. Arnold (1978). [Источник / библиографическая за
 
 Fan R. K. Chung (1997). [Источник / библиографическая запись](<https://cseweb.ucsd.edu/~fan/research/spectral_graph.html>).
 
-Тип: `scientific`; статус: `verified-landing`; область: `graph-theory`. Связей с концепциями: **66**; локализованных отрывков: **0**.
+Тип: `scientific`; статус: `verified-landing`; область: `graph-theory`. Связей с концепциями: **66**; локализованных отрывков: **4**.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [PAGE-CHUNG-P2-NORMALIZED-LAPLACIAN-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p2-normalized-laplacian-2026-12-06), [PAGE-CHUNG-P3-INCIDENCE-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p3-incidence-2026-12-06), [PAGE-CHUNG-P7-COMPONENT-SPECTRA-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p7-component-spectra-2026-12-06), [PAGE-CHUNG-P6-STAR-SPECTRUM-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p6-star-spectrum-2026-12-06).
 
 <a id="ref-math-coxeter"></a>
 ### MATH-COXETER — Regular Polytopes
@@ -1120,9 +1123,11 @@ H. S. M. Coxeter (1973). [Источник / библиографическая 
 
 Euclid (classical). [Источник / библиографическая запись](<https://mathcs.clarku.edu/~djoyce/elements/elements.html>).
 
-Тип: `mathematics-classic`; статус: `text-collection`; область: `euclidean-geometry`. Связей с концепциями: **149**; локализованных отрывков: **0**.
+Тип: `mathematics-classic`; статус: `text-collection`; область: `euclidean-geometry`. Связей с концепциями: **149**; локализованных отрывков: **5**.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Отдельные проверки отрывков:** [PAGE-EUCLID-IV11-REGULAR-PENTAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv11-regular-pentagon-2026-12-06), [PAGE-EUCLID-IV2-INSCRIBED-TRIANGLE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv2-inscribed-triangle-2026-12-06), [PAGE-EUCLID-IV6-INSCRIBED-SQUARE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv6-inscribed-square-2026-12-06), [PAGE-EUCLID-I9-ANGLE-BISECTION-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-i9-angle-bisection-2026-12-06), [PAGE-EUCLID-IV15-REGULAR-HEXAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv15-regular-hexagon-2026-12-06).
 
 <a id="ref-math-koshy-fib"></a>
 ### MATH-KOSHY-FIB — Fibonacci and Lucas Numbers with Applications
@@ -4267,6 +4272,21 @@ Bihai Shi; Teva Vernoux (2019). [Источник / библиографичес
 **Границы использования:** The indexed abstract describes pattern formation at the shoot apical meristem, organ initiation and phyllotaxis. This supports a bounded bibliographic connection to concept 577. Full publication text and page-specific claims have not been reviewed.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic-index metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1016/bs.ctdb.2018.10.003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-74c150db6e97b357"></a>
+### REV-DOI-74c150db6e97b357 — Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment
+
+Jonathan Swinton; Erinma Ochu; The MSI Turing's Sunflower Consortium (2016). [Источник / библиографическая запись](<https://doi.org/10.1098/rsos.160091>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **2**.
+
+издание: Royal Society Open Science; издатель: The Royal Society; том: 3; выпуск: 5; номер статьи: 160091; DOI: 10.1098/rsos.160091.
+
+**Границы использования:** Citizen-science sunflower parastichy counts provide a limited published observational comparison for concept 577. Tables 1 and 3 include Fibonacci and non-Fibonacci structure; their counts do not validate universal golden-ratio, energy, therapeutic or KEUM claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; дата: 2026-12-06T15:28:43.903513+00:00; метод: ai\_assisted\_source\_review; [источник метаданных](<https://api.crossref.org/works/10.1098/rsos.160091>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-SWINTON-2016-TABLE1-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table1-2026-12-06), [PAGE-SWINTON-2016-TABLE3-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table3-2026-12-06).
 
 <a id="ref-rev-doi-74d07d7ef5d4e728"></a>
 ### REV-DOI-74d07d7ef5d4e728 — On the Correlated&lt;i&gt;k&lt;/i&gt;-Distribution Method for Radiative Transfer in Nonhomogeneous Atmospheres
@@ -8087,9 +8107,9 @@ W3C (n.d.). [Источник / библиографическая запись]
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
-| `data/page_attributions.json` | `673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81` |
-| `data/references.json` | `812c4bdf5be15a30e9c0c06bdd3b8114bda8847d1f8eb46607a4b9bf7b32dc39` |
+| `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
+| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

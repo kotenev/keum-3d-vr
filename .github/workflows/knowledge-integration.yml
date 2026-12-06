@@ -31,11 +31,12 @@ jobs:
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          python -m validation.rag_regression verify
           python - <<'PY'
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-04-attribution.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-06-retrieval.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -46,7 +47,7 @@ jobs:
           challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
           assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
           assert manifest["implementer_had_read_challenge_cases_at_freeze"] is True
-          assert manifest["evaluation_role"] == "exposed_regression_after_policy_revision"
+          assert manifest["evaluation_role"] == "exposed_regression_after_retrieval_revision"
           previous_path = Path(manifest["previous_freeze_manifest"])
           assert hashlib.sha256(previous_path.read_bytes()).hexdigest() == manifest["previous_freeze_manifest_sha256"]
           for name, expected_sha in manifest["historical_failure_files_sha256"].items():
@@ -62,7 +63,7 @@ jobs:
                     "evaluation_role": manifest["evaluation_role"],
                     "implementer_had_read_challenge_cases_at_freeze": True,
                     "previous_freeze_manifest_sha256": manifest["previous_freeze_manifest_sha256"],
-                    "scope": "current release byte binding before model setup; exposed regression after inspecting the original failed challenge; not independent human validation"}
+                    "scope": "current release byte binding before model setup; exposed regression after inspecting original failed suites; not independent human validation"}
           out = Path("build/rag-evaluation/challenge-preflight.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
@@ -75,7 +76,7 @@ jobs:
           python -m unittest discover -s concept_engine -p 'test_*.py' -v
           python -m unittest discover -s knowledge_service -p 'test_*.py' -v
           mkdir -p build/research
-          python -m concept_engine.replay_deferred_followup > build/research/deferred-followup-replay.json
+          python -m concept_engine.replay_source_review > build/research/source-review-replay.json
           python concept_engine/knowledge_platform.py
           python knowledge_service/extract_claims.py
           python -m knowledge_service.claims --output build/research/claim-opposition-audit.json

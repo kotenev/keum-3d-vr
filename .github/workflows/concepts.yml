@@ -41,8 +41,8 @@ jobs:
           python3 concept_engine/bibliography_dedup.py --fail-on-conflict
           python3 concept_engine/page_review.py
           python3 concept_engine/resolve_bibliographic_pointers.py --plan data/bibliography_pointer_canonical_updates_2026-12-03.json --evidence data/bibliography_pointer_evidence_2026-12-03.json --verify-applied --report build/bibliography/pointer-apply-audit.json
-      - name: Replay all historical imports, publisher amendment and passage additions
-        run: python3 -m concept_engine.replay_deferred_followup > build/bibliography/deferred-followup-replay.json
+      - name: Replay historical imports, primary readings, JATS tables and DOI alias
+        run: python3 -m concept_engine.replay_source_review > build/bibliography/source-review-replay.json
       - name: Validate research evidence bindings and bounded calculations
         run: |
           mkdir -p build/research
@@ -52,6 +52,8 @@ jobs:
           python3 -m concept_engine.research_graph_dynamics --output build/research/graph-checks.json
           python3 -m knowledge_service.research > build/research/statement-index.json
           python3 -m knowledge_service.claims --output build/research/claim-opposition-audit.json
+      - name: Reproduce primary published phyllotaxis tables and retain unresolved source findings
+        run: python3 -m concept_engine.published_phyllotaxis verify --output build/research/published-phyllotaxis-replay.json
       - name: Prepare review packet with no fabricated decisions
         run: |
           python3 -m concept_engine.editorial_review prepare --output-dir build/editorial-review
@@ -94,6 +96,7 @@ jobs:
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts-offline.json
       - name: Build current evidence queue and reject stale status documentation
@@ -132,7 +135,7 @@ jobs:
             build/bibliography/reconciliation.json
             build/bibliography/metadata-conflicts-offline.json
             build/bibliography/pointer-apply-audit.json
-            build/bibliography/deferred-followup-replay.json
+            build/bibliography/source-review-replay.json
             build/bibliography/page-review-audit.json
             build/research/
             build/editorial-review/

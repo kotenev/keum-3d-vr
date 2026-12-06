@@ -113,6 +113,16 @@ def validate_review(row, catalog=None, refs=None):
             raise ValueError("HTML source must not invent page numbers")
         if not _text(locator.get("paragraph_hint")):
             raise ValueError("HTML locator lacks a paragraph locator")
+    elif locator.get("kind") == "jats_table":
+        if set(locator) != {"kind", "section", "table_id", "table_label"} or not all(
+                _text(locator.get(key)) for key in ("section", "table_id", "table_label")):
+            raise ValueError("JATS table requires an exact table ID and observed label")
+        if locator["section"] != locator["table_label"] or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]*", locator["table_id"]):
+            raise ValueError("Invalid JATS table locator")
+        if not isinstance(row.get("source_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", row["source_sha256"]):
+            raise ValueError("JATS source lacks a SHA-256 fingerprint")
+        if not _text(row.get("doi")):
+            raise ValueError("JATS article DOI is required")
     else:
         raise ValueError("Unknown locator kind")
     if refs is not None:
@@ -173,9 +183,12 @@ def location_counts(verified):
                   r["locator"]["kind"], r["locator"].get("pdf_page_index")
                   if r["locator"]["kind"] == "pdf_page" else r["locator"]["section"])
                  for r in verified}
-    return {"unique_source_locations": len(locations),
+    result = {"unique_source_locations": len(locations),
             "unique_pdf_pages": sum(location[1] == "pdf_page" for location in locations),
             "unique_html_sections": sum(location[1] == "html_section" for location in locations)}
+    if any(location[1] == "jats_table" for location in locations):
+        result["unique_jats_tables"] = sum(location[1] == "jats_table" for location in locations)
+    return result
 
 
 def audit(catalog, refs, reviews):

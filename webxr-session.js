@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createXRDiagnostics} from './xr-diagnostics.js';
 
 /** Shared immersive session lifecycle. Native WebXR is never replaced here. */
 export function createXRSession({renderer, scene, camera, controls, host,
@@ -17,6 +18,7 @@ export function createXRSession({renderer, scene, camera, controls, host,
   box.append(button, status);
   if (host) host.style.zIndex = '1001';
   (host || document.body).append(box);
+  const diagnostics = createXRDiagnostics(box);
 
   const rig = new THREE.Group(); scene.add(rig); rig.add(camera);
   const ray = new THREE.Raycaster(); ray.far = 100;
@@ -51,7 +53,7 @@ export function createXRSession({renderer, scene, camera, controls, host,
     texture.needsUpdate = true;
   }
   function snapshot() {
-    return {state, supported, presenting: renderer.xr.isPresenting, controlsEnabled: controls.enabled,
+    return {state, supported, presenting: Boolean(session && renderer.xr.isPresenting), controlsEnabled: controls.enabled,
       referenceSpace, visibility: session?.visibilityState || null, poseAvailable,
       frames: frameCount, views: lastViewCount, connectedControllers: connected,
       selections: selectionCount, lastSelection, camera: camera.position.toArray(),
@@ -60,7 +62,8 @@ export function createXRSession({renderer, scene, camera, controls, host,
   function publish() {
     box.dataset.state = state; box.dataset.frames = String(frameCount);
     box.dataset.selections = String(selectionCount); box.dataset.views = String(lastViewCount);
-    document.dispatchEvent(new CustomEvent('keum-xr-state', {detail: snapshot()}));
+    const current = snapshot(); diagnostics?.record(current);
+    document.dispatchEvent(new CustomEvent('keum-xr-state', {detail: current}));
   }
   function setState(next, message) {
     state = next; status.textContent = message;
@@ -181,6 +184,7 @@ export function createXRSession({renderer, scene, camera, controls, host,
     snapshot,
     update(frame) {
       if (!renderer.xr.isPresenting || !session) return;
+      if (state === 'presenting') diagnostics?.frame();
       frameCount++;
       const pose = frame?.getViewerPose(renderer.xr.getReferenceSpace());
       poseAvailable = Boolean(pose); lastViewCount = pose?.views.length || 0;
@@ -189,6 +193,7 @@ export function createXRSession({renderer, scene, camera, controls, host,
     },
     async dispose() {
       disposed = true; if (session) await session.end();
+      diagnostics?.dispose();
       button.removeEventListener('click', enter); navigator.xr?.removeEventListener('devicechange', checkSupport);
       window.removeEventListener('pagehide', hide);
       renderer.domElement.removeEventListener('webglcontextlost', contextLostHandler);

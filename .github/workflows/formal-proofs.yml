@@ -1,0 +1,62 @@
+name: KEUM Lean mathematical proofs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalization/**'
+      - 'validation/formal_proofs.py'
+      - 'validation/test_formal_proofs.py'
+      - 'data/research_*'
+      - '.github/workflows/formal-proofs.yml'
+  pull_request:
+    paths:
+      - 'formalization/**'
+      - 'validation/formal_proofs.py'
+      - 'validation/test_formal_proofs.py'
+      - 'data/research_*'
+      - '.github/workflows/formal-proofs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate exact sources and negative proof-gate cases
+        run: |
+          python -m unittest validation.test_formal_proofs -v
+          python -m validation.formal_proofs --source-only --output build/formal-proofs/preflight.json
+      - name: Install exact official Lean release with pinned SHA-256
+        env:
+          LEAN_RELEASE_SHA256: ceb3a3f844f7aebf63245e2b51c28d5b0ed38942c19f93cf3febd520302160bd
+        run: |
+          curl --fail --location --retry 3 --max-time 300 https://github.com/leanprover/lean4/releases/download/v4.28.0/lean-4.28.0-linux.tar.zst --output "$RUNNER_TEMP/lean.tar.zst"
+          python - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          raw = Path(os.environ['RUNNER_TEMP'], 'lean.tar.zst').read_bytes()
+          assert len(raw) == 520948633
+          assert hashlib.sha256(raw).hexdigest() == os.environ['LEAN_RELEASE_SHA256']
+          PY
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.28.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib dependency cache
+        working-directory: formalization
+        run: |
+          lake exe cache get Mathlib.NumberTheory.Real.GoldenRatio Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse Mathlib.Analysis.SpecificLimits.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.Tactic
+      - name: Build all proofs and check every transitive axiom
+        run: python -m validation.formal_proofs --output build/formal-proofs/report.json
+      - name: Preserve proof verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keum-lean-proof-audit
+          path: |
+            build/formal-proofs/
+            formalization/coverage.json
+          retention-days: 30

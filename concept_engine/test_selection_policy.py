@@ -151,11 +151,11 @@ class NamedScopeTests(unittest.TestCase):
         self.assertEqual(result["selection_policy"]["reason"], "incomplete_named_context")
         self.assertEqual(result["selection_policy"]["contract"]["missing_visible_named_ids"], ["b"])
 
-    def test_hidden_sixth_named_record_prevents_partial_comparison_answer(self):
-        items = [node(str(i), f"Entity {i}") for i in range(6)]
+    def test_hidden_ninth_named_record_prevents_partial_comparison_answer(self):
+        items = [node(str(i), f"Entity {i}") for i in range(9)]
         graph = {"nodes": items, "edges": []}
-        pool = retrieve(graph, "Compare " + " and ".join(item["label"] for item in items), k=8)
-        result = grounded_answer(pool, choose("0", "1", "2", "3", "4"))
+        pool = retrieve(graph, "Compare " + " and ".join(item["label"] for item in items), k=9)
+        result = grounded_answer(pool, choose("0", "1", "2", "3", "4", "5", "6", "7"))
         self.assertEqual(result["effective_concept_ids"], [])
         self.assertEqual(result["selection_policy"]["reason"], "incomplete_named_context")
 

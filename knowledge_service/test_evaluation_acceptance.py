@@ -70,7 +70,7 @@ class AcceptanceTests(unittest.TestCase):
         (root / "concept_engine").mkdir()
         for filename in ("catalog.json", "references.json"):
             (root / "data" / filename).write_text("{}")
-        for name in ("grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py", "selection_policy.py", "evaluate_selection.py"):
+        for name in acceptance.IMPLEMENTATION_FILES:
             (root / "concept_engine" / name).write_bytes((acceptance.ROOT / "concept_engine" / name).read_bytes())
         outcomes = dict.fromkeys(acceptance.REQUIRED_STEPS, "success")
         for name, (filename, benchmark_path, retrieval, outcome) in acceptance.SUITES.items():

@@ -12,6 +12,9 @@ import unicodedata
 
 
 POLICY_VERSION = "named_registry_scope_units_and_attribution.v3"
+CONTEXT_VERSION = "eight_records_1200_characters.v2"
+MAX_VISIBLE_RECORDS = 8
+MAX_DESCRIPTION_CHARACTERS = 1200
 
 
 def words(text):
@@ -21,12 +24,14 @@ def words(text):
 def visible_records(context):
     """The identical bounded text is used by the model, validator and renderer."""
     rows = []
-    for hit in context.get("results", [])[:5]:
+    for hit in context.get("results", []):
         node = hit["concept"]
         description = str(node.get("description") or "").strip()
         if description:
             rows.append({"id": node["id"], "label": node["label"],
-                         "description": description[:1200]})
+                         "description": description[:MAX_DESCRIPTION_CHARACTERS]})
+            if len(rows) == MAX_VISIBLE_RECORDS:
+                break
     return rows
 
 

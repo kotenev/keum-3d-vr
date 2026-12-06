@@ -46,9 +46,11 @@ jobs:
           --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
           --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
           --review-evidence data/bibliography_primary_review_2026-12-04/metadata-index-evidence.json
+          --review-evidence data/deferred_followup_2026-12-04/metadata-evidence.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts.json
       - name: Export bibliography
@@ -61,6 +63,7 @@ jobs:
           python3 concept_engine/audit_online_bibliography.py --fail-on-error
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
       - name: Upload editorial candidate queue
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

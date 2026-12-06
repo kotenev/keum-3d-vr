@@ -214,6 +214,19 @@ class CacheTest(unittest.TestCase):
         ledger["reviews"][0]["locator"]["section"] = "Absent section"
         self.assertEqual(self.cache.check_pages(ledger, catalog, refs)["blocked_count"], 1)
 
+    def test_jats_adapter_selects_xml_and_checks_exact_article_and_table(self):
+        raw = b'<article><front><article-meta><article-id pub-id-type="doi">10.1234/fixture</article-id></article-meta></front><body><table-wrap id="T1"><label>Table 1.</label><caption><p>An exact test passage</p></caption></table-wrap></body></article>'
+        self.put(raw, media="application/xml")
+        ledger, catalog, refs = self.page_fixture(raw)
+        row = ledger["reviews"][0]
+        row["doi"] = "10.1234/fixture"
+        row["locator"] = {"kind": "jats_table", "section": "Table 1.", "table_id": "T1", "table_label": "Table 1."}
+        report = self.cache.check_pages(ledger, catalog, refs)
+        self.assertEqual(report["matched_count"], 1)
+        self.assertEqual(report["results"][0]["status"], "matched_table_excerpt")
+        self.assertFalse(report["results"][0]["numerical_claim_verified"])
+        self.assertFalse(report["results"][0]["page_location_claimed"])
+
     def test_adapter_rechecks_distinct_pinned_versions_of_same_url(self):
         old = self.put()
         new_raw = self.raw.replace(b"exact", b"other")

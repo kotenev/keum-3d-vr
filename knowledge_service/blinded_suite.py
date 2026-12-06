@@ -16,13 +16,13 @@ from knowledge_service.evaluation_acceptance import FIXTURE_GATES, read
 from knowledge_service.runtime_state import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_POLICY = "data/rag_selection_policy_freeze_2026-12-04-attribution.json"
+DEFAULT_POLICY = "data/rag_selection_policy_freeze_2026-12-06-retrieval.json"
 EXPOSED = ("data/rag_selection_benchmark_current.json", "data/rag_selection_holdout_2026-12-03.json",
-           "data/rag_selection_challenge_2026-12-03.json")
+           "data/rag_selection_challenge_2026-12-03.json", "data/isolated_rag_2026-12-04/benchmark.json")
 DECLARATION_KEYS = {"schema", "suite_author", "implementation_author", "evaluation_operator", "suite_authored_at",
                     "suite_sealed_at", "implementer_had_seen_cases", "evaluation_started", "labels_review_status"}
 REQUIRED_IMPLEMENTATION_FILES = {"concept_engine/" + name for name in (
-    "selection_policy.py", "grounded_answer.py", "knowledge_graph.py", "knowledge_platform.py", "evaluate_selection.py")}
+    "selection_policy.py", "grounded_answer.py", "knowledge_graph.py", "lexical_retrieval.py", "knowledge_platform.py", "evaluate_selection.py")}
 
 
 def bound(root, name):

@@ -13,7 +13,7 @@ import json
 import os
 from pathlib import Path
 
-from evaluate_selection import build, check_gates, evaluate
+from evaluate_selection import IMPLEMENTATION_FILES, build, check_gates, evaluate
 from knowledge_service.runtime_state import DEFAULT_LLM_DIGEST, DEFAULT_LLM_MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,10 +29,13 @@ FIXTURE_GATES = {"min_exact_match": 0.50, "max_invalid_rate": 0.10,
                  "min_correct_abstention_rate": 0.75, "max_false_abstention_rate": 0.10,
                  "min_end_to_end_exact_match": None}
 REQUIRED_STEPS = ("preflight_step", "unit_tests_step", "rdf_step", "api_smoke_step", "index_smoke_step", "model_smoke_step")
-CASE_FIELDS = ("id", "expected_ids", "selected_ids", "selection_status", "selection_attempted", "selection_scores",
+CASE_FIELDS = ("id", "query", "kind", "expected_ids", "retrieved_ids", "visible_ids",
+               "retrieval_recall", "retrieval_precision", "reciprocal_rank", "visible_recall", "context_complete",
+               "selected_ids", "selection_status", "selection_attempted", "selection_scores",
                "effective_selected_ids", "end_to_end_scores", "answer_status", "fallback_reason", "returned_ids",
                "selection_policy", "selector_context_sha256", "selector_request_analysis_sha256")
 METRIC_FIELDS = ("case_count", "answerable_cases", "unanswerable_cases", "selection_status_counts",
+                 "retrieval", "retrieval_configuration", "context_configuration",
                  "end_to_end_quality", "pipeline_policy", "fallback_count", "fallback_rate", "registry_drift")
 QUALITY_FIELDS = ("attempted_cases", "completed_responses", "valid_responses", "invalid_outputs", "unavailable_cases",
                   "invalid_output_rate", "unavailable_rate", "quality", "correct_abstention_rate", "false_abstention_rate")
@@ -120,8 +123,7 @@ def assess(directory, root=ROOT):
             expected_inputs = {p: sha(root / p) for p in ("data/catalog.json", "data/references.json")}
             if report.get("input_files_sha256") != expected_inputs:
                 raise ValueError("Canonical input binding differs")
-            implementation = {p: sha(root / "concept_engine" / p) for p in (
-                "grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py", "selection_policy.py", "evaluate_selection.py")}
+            implementation = {p: sha(root / "concept_engine" / p) for p in IMPLEMENTATION_FILES}
             if report.get("implementation_sha256") != implementation:
                 raise ValueError("Current implementation binding differs")
             model_name = os.getenv("KEUM_LLM_MODEL", DEFAULT_LLM_MODEL)
@@ -151,7 +153,7 @@ def assess(directory, root=ROOT):
     return {"schema": "keum.rag-acceptance.v1", "observed_at_utc": datetime.now(timezone.utc).isoformat(),
             "status": status, "accepted": status == "accepted", "execution_failures": execution,
             "diagnostic_failures": diagnostic, "suites": suites, "source_files_sha256": bindings,
-            "evaluation_role": "exposed_regression_after_policy_revision",
+            "evaluation_role": "exposed_regression_after_retrieval_revision",
             "independent_holdout": False, "new_model_inference_during_audit": False,
             "scope": "Existing raw-model gates plus exact recorded-response replay and actual execution outcomes; no scientific or human-validation claim"}
 

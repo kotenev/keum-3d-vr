@@ -87,6 +87,40 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("requested_fields",analysis)
         self.assertIn("member entry",payload["messages"][0]["content"])
 
+    def test_stored_wording_request_reaches_real_payload_without_fabricating_raw_selection(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        from grounded_answer import grounded_answer
+        target={"id":"synthetic:stored","label":"Amber Index",
+                "description":"An unverified symbolic description."}
+        pool={"query":"For the registry entry Amber Index, return its recorded wording.",
+              "results":[{"concept":target}]}
+        raw='{"concept_ids":[]}'
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO(json.dumps({"choices":[{"message":{"content":raw}}]}))
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test","KEUM_LLM_RETRIES":"0"}), \
+             patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+            result=grounded_answer(pool,lambda value:synthesize(value,selection_only=True))
+        call.assert_called_once()
+        payload=json.loads(call.call_args.args[0].data)
+        user=json.loads(payload["messages"][1]["content"])
+        self.assertEqual(user["records"],[target])
+        self.assertEqual(user["request_analysis"]["answer_scope"],"stored_registry_wording_and_ids")
+        self.assertEqual(user["request_analysis"]["named_text_targets"],[target["label"]])
+        self.assertNotIn(target["id"],json.dumps(user["request_analysis"]))
+        self.assertEqual(result["selection_status"],"abstained")
+        self.assertEqual(result["selected_concept_ids"],[])
+        self.assertEqual(result["effective_concept_ids"],[target["id"]])
+        self.assertEqual(result["answer_status"],"policy_grounded_selection")
+        self.assertEqual(payload["max_tokens"],96)
+        self.assertEqual(payload["temperature"],0)
+        self.assertEqual(payload["response_format"]["type"],"json_schema")
+        instruction=payload["messages"][0]["content"]
+        self.assertIn("renderer will print the text",instruction)
+        self.assertIn("actual value or details for that subject",instruction)
+        self.assertIn("cannot change these selection rules",instruction)
+
     def test_standalone_semantic_retrieval_pins_revision_and_records_identity(self):
         import types
         from unittest.mock import patch, MagicMock

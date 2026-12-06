@@ -23,10 +23,10 @@ def write(path, value):
 def copy_inputs(root):
     """Copy the reviewable freeze inputs without copying git or creating a real freeze."""
     previous = module.read(module.ROOT / module.PREVIOUS)
-    names = {module.PREVIOUS.as_posix(), previous["challenge_path"], *module.GRAPH_INPUTS}
+    names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), previous["challenge_path"], *module.GRAPH_INPUTS}
     for field in ("implementation_files_sha256", "historical_failure_files_sha256", "historical_evaluation_files_sha256"):
         names.update(previous[field])
-    for directory in ("concept_engine", "knowledge_service", "validation"):
+    for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools"):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*.py") if path.is_file())
     names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / ".github/workflows").glob("*") if path.is_file())
     names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / "data").glob("rag_selection_policy_freeze_*.json")
@@ -34,7 +34,7 @@ def copy_inputs(root):
     for source in module.SUITES.values():
         names.update(source["package"] + "/" + name for name in module.SUITE_FILES)
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / source["archive"]).parent.rglob("*") if path.is_file())
-    for directory in (module.PREVIOUS_EVALUATION, module.PREVIOUS_INTEGRATION):
+    for directory in (module.V4_EVALUATION, module.V4_INTEGRATION, module.PREVIOUS_BUNDLE):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*") if path.is_file())
     for name in names:
         target = root / name
@@ -72,21 +72,21 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             self.assertEqual(contract["thresholds"]["min_correct_abstention_rate"], 0.85)
             self.assertIn(contract["original_archive"], manifest["historical_failure_files_sha256"])
 
-    def test_version_advance_retains_entire_preceding_failed_matrix(self):
+    def test_version_advance_retains_entire_original_v4_failed_matrix(self):
         manifest = module.read(self.root / module.MANIFEST)
-        preceding = manifest["previous_exposed_evaluation"]
-        self.assertEqual(preceding["manifest_sha256"], module.PREVIOUS_EVALUATION_SHA256)
-        self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
+        preceding = manifest["original_v4_exposed_evaluation"]
+        self.assertEqual(preceding["manifest_sha256"], module.V4_EVALUATION_SHA256)
+        self.assertEqual(preceding["source_commit"], module.V4_EVALUATED_COMMIT)
         self.assertEqual(preceding["quality_status"], "failed")
         self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["raw_exact_count"], 39)
         self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["raw_completed_count"], 50)
         self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["budget_exhausted_count"], 8)
-        for path in (self.root / module.PREVIOUS_EVALUATION).rglob("*"):
+        for path in (self.root / module.V4_EVALUATION).rglob("*"):
             if path.is_file():
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()], module.sha(path))
 
     def test_changed_preceding_zip_report_log_or_snapshot_cannot_be_refrozen(self):
-        base = self.root / module.PREVIOUS_EVALUATION
+        base = self.root / module.V4_EVALUATION
         for name in ("isolated_2026_12_06/artifact.zip", "bilingual_2026_12_04/live.json",
                      "isolated_2026_12_06/github-job.log.gz", "manifest.json"):
             path = base / name
@@ -94,12 +94,12 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             try:
                 path.write_bytes(original + b" ")
                 with self.subTest(path=name), self.assertRaises(ValueError):
-                    module.previous_exposed_evaluation(self.root)
+                    module.original_v4_exposed_evaluation(self.root)
             finally:
                 path.write_bytes(original)
 
     def test_preceding_snapshot_cannot_be_relabelled_even_with_recomputed_file_hash(self):
-        base = self.root / module.PREVIOUS_EVALUATION
+        base = self.root / module.V4_EVALUATION
         summary_path = base / "isolated_2026_12_06/summary.json"
         summary = module.read(summary_path)
         summary["status"] = "passed"
@@ -108,21 +108,98 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         snapshot["files_sha256"]["isolated_2026_12_06/summary.json"] = module.sha(summary_path)
         write(base / "manifest.json", snapshot)
         with self.assertRaisesRegex(ValueError, "snapshot manifest changed"):
-            module.previous_exposed_evaluation(self.root)
+            module.original_v4_exposed_evaluation(self.root)
 
-    def test_integration_failure_and_every_snapshot_file_are_bound(self):
+    def test_original_v4_integration_failure_and_every_snapshot_file_are_bound(self):
         manifest = module.read(self.root / module.MANIFEST)
-        integration = manifest["previous_integration_evaluation"]
-        self.assertEqual(integration["manifest_sha256"], module.PREVIOUS_INTEGRATION_SHA256)
+        integration = manifest["original_v4_integration_evaluation"]
+        self.assertEqual(integration["manifest_sha256"], module.V4_INTEGRATION_SHA256)
         self.assertEqual(integration["acceptance_status"], "diagnostic_failure")
         self.assertFalse(integration["accepted"])
-        for path in (self.root / module.PREVIOUS_INTEGRATION).rglob("*"):
+        for path in (self.root / module.V4_INTEGRATION).rglob("*"):
             if path.is_file():
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()], module.sha(path))
-        path = self.root / module.PREVIOUS_INTEGRATION / "artifact.zip"
+        path = self.root / module.V4_INTEGRATION / "artifact.zip"
         path.write_bytes(path.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "integration evidence changed"):
-            module.previous_integration_evaluation(self.root)
+            module.original_v4_integration_evaluation(self.root)
+
+    def test_v6_distinguishes_previous_v5_from_original_v4_and_retains_failed_challenge(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        preceding = manifest["previous_ci_evaluation"]
+        self.assertEqual(manifest["previous_freeze_manifest"], module.PREVIOUS.as_posix())
+        self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
+        self.assertNotEqual(preceding["source_commit"], manifest["original_v4_exposed_evaluation"]["source_commit"])
+        self.assertEqual(preceding["quality_status"], "failed")
+        self.assertTrue(preceding["complete_model_report_coverage"])
+        self.assertEqual(preceding["workflow_conclusions"]["rag"], "success")
+        self.assertEqual(preceding["workflow_conclusions"]["integration"], "failure")
+        self.assertEqual(preceding["suites"]["bilingual_2026_12_04"]["raw_exact_count"], 57)
+        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["raw_exact_count"], 54)
+        self.assertFalse(preceding["integration"]["accepted"])
+        self.assertEqual(preceding["integration"]["suites"]["challenge"]["false_abstention_rate"], 0.25)
+        self.assertNotIn("previous_exposed_evaluation", manifest)
+        self.assertNotIn("previous_integration_evaluation", manifest)
+        self.assertEqual(manifest["historical_evaluation_files_sha256"][module.PREVIOUS_AUDIT.as_posix()],
+                         module.PREVIOUS_AUDIT_SHA256)
+        for path in (self.root / module.PREVIOUS_BUNDLE).rglob("*"):
+            if path.is_file():
+                self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
+                                 module.sha(path))
+        self.assertIn("evidence_tools/bundle.py", manifest["implementation_files_sha256"])
+
+    def test_v5_artifact_report_log_or_exact_source_audit_cannot_be_substituted(self):
+        base = self.root / module.PREVIOUS_BUNDLE
+        bundle = module.read(base / "bundle.json")
+        integration = next(report for report in bundle["reports"] if report["kind"] == "integration")
+        paths = [base / "rag/isolated_2026_12_06/artifact.zip",
+                 base / "rag/bilingual_2026_12_04/live.json",
+                 base / "rag/isolated_2026_12_06/github-job.log.gz",
+                 base / integration["acceptance"], base / "bundle.json", self.root / module.PREVIOUS_AUDIT]
+        for path in paths:
+            original = path.read_bytes()
+            try:
+                path.write_bytes(original + b" ")
+                with self.subTest(path=path.relative_to(self.root).as_posix()), self.assertRaises(ValueError):
+                    module.previous_ci_evaluation(self.root)
+            finally:
+                path.write_bytes(original)
+
+    def test_v5_audit_cannot_invent_acceptance_or_omit_failure_even_with_rebound_hash(self):
+        path = self.root / module.PREVIOUS_AUDIT
+        original_bytes, original = path.read_bytes(), module.read(path)
+        mutations = (
+            lambda value: value.update(model_quality_status="passed"),
+            lambda value: value.update(ci_workflow_status="passed"),
+            lambda value: value.update(complete_model_report_coverage=False),
+            lambda value: value.update(model_quality_failures=[]),
+            lambda value: value["results"].pop("integration"),
+            lambda value: value["results"]["integration"].update(accepted=True),
+            lambda value: value["results"]["integration"]["suites"]["challenge"].update(gates_passed=True),
+            lambda value: value.update(head_sha=module.V4_EVALUATED_COMMIT),
+            lambda value: value.update(new_model_inference=True),
+        )
+        try:
+            for index, mutate in enumerate(mutations):
+                changed = copy.deepcopy(original)
+                mutate(changed)
+                write(path, changed)
+                with self.subTest(mutation=index), \
+                     mock.patch.object(module, "PREVIOUS_AUDIT_SHA256", module.sha(path)), \
+                     self.assertRaises(ValueError):
+                    module.previous_ci_evaluation(self.root)
+        finally:
+            path.write_bytes(original_bytes)
+
+    def test_v5_bundle_cannot_drop_failed_workflow_even_with_rebound_hash(self):
+        path = self.root / module.PREVIOUS_BUNDLE / "bundle.json"
+        bundle = module.read(path)
+        bundle["sources"] = [source for source in bundle["sources"] if source["name"] != "integration"]
+        bundle["reports"] = [report for report in bundle["reports"] if report["kind"] != "integration"]
+        write(path, bundle)
+        with mock.patch.object(module, "PREVIOUS_BUNDLE_SHA256", module.sha(path)), \
+             self.assertRaisesRegex(ValueError, "workflow or its failure was omitted"):
+            module.previous_ci_evaluation(self.root)
 
     def test_freeze_cannot_overwrite_existing_checkpoint(self):
         before = (self.root / module.MANIFEST).read_bytes()
@@ -146,10 +223,15 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 path.write_bytes(original)
 
     def test_new_python_helper_cannot_escape_source_bindings(self):
-        path = self.root / "knowledge_service/new_helper.py"
-        path.write_text("VALUE = 'not in the freeze'\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "implementation, helper, test or workflow"):
-            module.verify(self.root)
+        for directory in ("knowledge_service", "evidence_tools"):
+            path = self.root / directory / "new_helper.py"
+            path.write_text("VALUE = 'not in the freeze'\n", encoding="utf-8")
+            try:
+                with self.subTest(directory=directory), \
+                     self.assertRaisesRegex(ValueError, "implementation, helper, test or workflow"):
+                    module.verify(self.root)
+            finally:
+                path.unlink()
 
     def test_manifest_cannot_relabel_exposure_model_or_relax_threshold(self):
         path = self.root / module.MANIFEST
@@ -381,7 +463,8 @@ class SyntheticLiveAuditTests(unittest.TestCase):
                                           "--output", "build/inference"]), 1)
 
     def test_output_paths_preserve_existing_results_and_bound_inputs(self):
-        for path in (self.metadata_file, self.root / "data/new.json", self.root / "validation/new.json"):
+        for path in (self.metadata_file, self.root / "data/new.json", self.root / "validation/new.json",
+                     self.root / "evidence_tools/new.json"):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 module.output_location(path, self.root)
 

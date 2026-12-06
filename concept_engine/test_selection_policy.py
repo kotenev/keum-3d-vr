@@ -20,6 +20,59 @@ def choose(*ids):
 
 
 class NamedScopeTests(unittest.TestCase):
+    def test_stored_wording_framing_keeps_quote_scope_and_raw_refusal_distinct(self):
+        target = node("synthetic:stored", "Amber Index", "An unverified symbolic registry description.")
+        for query in (
+                "Покажи сохранённое описание записи «Amber Index» и её ID.",
+                "Нужна карточка Amber Index: воспроизведи только её описание.",
+                "Верните сохраненный текст карточки Amber Index дословно.",
+                "For the registry entry Amber Index, return its recorded wording.",
+                "Reproduce the stored text of the Amber Index card and its identifier.",
+                "Show the saved description of Amber Index verbatim."):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                result = grounded_answer(pool, choose())
+                self.assertEqual(selection_contract(pool)["intent"], "registry_lookup")
+                self.assertEqual(result["selection_status"], "abstained")
+                self.assertEqual(result["selected_concept_ids"], [])
+                self.assertEqual(result["effective_concept_ids"], [target["id"]])
+                self.assertEqual(result["selection_policy"]["reason"], "complete_exact_named_registry_scope")
+                hints = selector_request_hints(pool)
+                self.assertEqual(hints["answer_scope"], "stored_registry_wording_and_ids")
+                self.assertEqual(hints["named_text_targets"], [target["label"]])
+                self.assertNotIn(target["id"], json.dumps(hints))
+
+    def test_stored_wording_does_not_hide_unavailable_facts_or_unknown_names(self):
+        target = node("synthetic:stored", "Amber Index")
+        for query in (
+                "Return the stored description and exact measured mass of Amber Index.",
+                "Reproduce the original publication and author of Amber Index.",
+                "Show the saved description of Amber Index and prove its scientific truth.",
+                "Покажи сохранённое описание Amber Index и номер страницы в первоисточнике.",
+                "Воспроизведи описание Amber Index и переведи его энергию в джоули.",
+                "For the registry entry Missing Opal, return its recorded wording."):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                result = grounded_answer(pool, choose())
+                self.assertNotEqual(selection_contract(pool)["intent"], "registry_lookup")
+                self.assertEqual(result["effective_concept_ids"], [])
+                self.assertFalse(result["selection_policy"]["changed"])
+                self.assertNotIn("answer_scope", selector_request_hints(pool))
+
+    def test_extended_quote_scope_preserves_duplicate_and_missing_context_guards(self):
+        left, right = node("synthetic:left", "Amber Index"), node("synthetic:right", "Amber-Index")
+        pool = context("Return the stored wording of Amber Index.", left, right)
+        result = grounded_answer(pool, choose(left["id"]))
+        self.assertEqual(result["selection_policy"]["reason"], "ambiguous_exact_name")
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertTrue(selector_request_hints(pool)["ambiguous_names"])
+        other = node("synthetic:other", "Silver Token")
+        query = "Reproduce the stored descriptions of Amber Index and Silver Token."
+        missing = retrieve({"nodes": [left, other], "edges": []}, query, k=1)
+        result = grounded_answer(missing, choose(left["id"]))
+        self.assertEqual(result["effective_concept_ids"], [])
+        self.assertEqual(result["selection_policy"]["reason"], "incomplete_named_context")
+
     def test_symbolic_quote_repairs_false_refusal_without_rewriting_raw_decision(self):
         target = node("registry:aurora", "Aurora Loom")
         result = grounded_answer(context("Aurora Loom: quote its registry description.", target), choose())
@@ -46,7 +99,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "subject_first_registry_selection.v5")
+                                 "subject_first_registry_selection.v6")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -569,6 +622,54 @@ class RequestedFieldTests(unittest.TestCase):
 
 
 class SelectorProjectionTests(unittest.TestCase):
+    def test_locating_recorded_assertion_does_not_demand_its_formula_or_complete_a_refusal(self):
+        target = node("synthetic:claim", "Amber Recurrence Assertion",
+                      "A recorded symbolic recurrence claim; no equation is supplied.")
+        for query in (
+                "Where is the claim about a symbolic recurrence formula recorded in the catalog?",
+                "Which registry entry mentions the assertion about a symbolic formula?",
+                "Где в каталоге записано утверждение о символической формуле?",
+                "Какая карточка содержит утверждение о символической формуле?"):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                full, hints = selection_contract(pool), selector_request_hints(pool)
+                self.assertEqual(full["requested_fields"], [])
+                self.assertEqual(hints["intent"], "recorded_assertion_lookup")
+                self.assertEqual(hints["answer_scope"], "locate_recorded_assertion_not_establish_its_truth")
+                self.assertNotIn(target["id"], json.dumps(hints))
+                refused = grounded_answer(pool, choose())
+                self.assertEqual(refused["selected_concept_ids"], [])
+                self.assertEqual(refused["effective_concept_ids"], [])
+                self.assertFalse(refused["selection_policy"]["changed"])
+                selected = grounded_answer(pool, choose(target["id"]))
+                self.assertEqual(selected["effective_concept_ids"], [target["id"]])
+
+    def test_assertion_lookup_cannot_hide_actual_equations_measurements_or_first_sources(self):
+        target = node("synthetic:claim", "Amber Recurrence Assertion", "A symbolic claim without detailed values.")
+        for query, field in (
+                ("Which registry entry gives the exact equation for a symbolic recurrence claim?", "formula"),
+                ("Where is the claim about a recurrence recorded and give its formula?", "formula"),
+                ("Which entry mentions the claim about a recurrence; provide its equation?", "formula"),
+                ("Какая карточка содержит утверждение о формуле, приведи само уравнение?", "formula"),
+                ("Where is the claim recorded? Write its equation.", "formula"),
+                ("Where is the claim recorded? Include its formula.", "formula"),
+                ("Где записано утверждение о формуле? Напиши само уравнение.", "formula"),
+                ("Where is the claim about a recurrence recorded with its equation?", "formula"),
+                ("Which registry entry records the claim with its source filename?", "source_filename"),
+                ("Where is the claim recorded with its file name?", "source_filename"),
+                ("Какая карточка содержит утверждение с именем файла?", "source_filename"),
+                ("Which registry entry describes the claim with the number of petals?", "object_count"),
+                ("Where is the statement about the procedure recorded with all steps?", "ordered_procedure"),
+                ("Where is the claim recorded with its mapping table?", "explicit_mapping"),
+                ("Which entry records the claim and gives its exact mass in kilograms?", "measured_mass"),
+                ("Which entry records the claim with its original publication?", "origin_publication"),
+                ("Какая карточка содержит утверждение и номер страницы первоисточника?", "printed_page")):
+            with self.subTest(query=query):
+                pool = context(query, target)
+                self.assertIn(field, [item["field"] for item in selection_contract(pool)["requested_fields"]])
+                self.assertNotIn("answer_scope", selector_request_hints(pool))
+                self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [])
+
     def test_projection_keeps_full_audit_separate_without_repeated_candidate_ids_or_excerpts(self):
         target = node("synthetic:target", "Amber Disc", "The angle is unrecorded.")
         unrelated = node("synthetic:foreign", "Cobalt Wheel", "The angle is 43 degrees.")

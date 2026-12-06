@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v5"
-SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v1"
+POLICY_VERSION = "subject_first_registry_selection.v6"
+SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v2"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -93,6 +93,8 @@ _FRAME_WORDS = set("""
     record records recorded registry register catalog catalogue entry entries
     quote quotes quoting show give provide explain compare comparison contrast
     list tell term terms name names named mean means meaning corresponding
+    stored saved wording text texts return reproduce verbatim card cards
+    id ids identifier identifiers
     в во из для о об по с со и или а у к на за только пожалуйста мне нам его её
     ее их этой этого эти это этот тот ту данного данной соответствующее базового
     что как какой какое какая какие именно означает означают сказано говорит
@@ -102,6 +104,11 @@ _FRAME_WORDS = set("""
     описания описании определение определения понятие понятия термин термина
     термины дай дайте приведи приведите покажи покажите процитируй процитируйте
     опиши опишите объясни объясните сравни сравните сопоставь сопоставьте
+    сохранённое сохраненное сохранённый сохраненный сохранённую сохраненную
+    сохранённые сохраненные сохранённого сохраненного сохранённой сохраненной
+    карточка карточки карточке карточку карточек текст текста тексту тексте тексты
+    верни верните воспроизведи воспроизведите дословно нужна нужен нужно нужны
+    идентификатор идентификаторы
 """.split()) | _RUSSIAN_QUOTE_NOUNS
 _COMPARE_WORDS = {"compare", "comparison", "contrast", "versus", "vs", "сравни", "сравните", "сопоставь", "сопоставьте"}
 _TEXT_REQUEST_WORDS = {"quote", "quotes", "quoting", "describe", "describes", "described", "description",
@@ -110,7 +117,9 @@ _TEXT_REQUEST_WORDS = {"quote", "quotes", "quoting", "describe", "describes", "d
                        "процитируй", "процитируйте", "описание", "описания", "описании", "опиши", "опишите",
                        "описан", "описана", "описано", "описаны", "определение", "определения", "запись",
                        "записи", "означает", "означают", "названо", "называется", "записан", "записана",
-                       "записано", "записаны", "сообщает", "гласит", "сказано", "говорит"} | _RUSSIAN_QUOTE_NOUNS
+                       "записано", "записаны", "сообщает", "гласит", "сказано", "говорит",
+                       "wording", "text", "texts", "reproduce", "verbatim", "текст", "текста", "тексте",
+                       "тексты", "воспроизведи", "воспроизведите", "дословно"} | _RUSSIAN_QUOTE_NOUNS
 _YES_NO_STARTS = {"is", "are", "was", "were", "does", "do", "can", "could", "will", "would", "should",
                   "ли", "является", "являются", "есть", "были", "было"}
 
@@ -322,10 +331,46 @@ def _reported_absence_request(text):
         r"|\b(?:указан\w*|извест\w*|записан\w*|отсутству\w*|есть)\s+ли\b", text, re.I))
 
 
-def _requested_fields(names):
+def _recorded_assertion_lookup(text):
+    """Recognize locating a recorded assertion, not supplying its claimed fact.
+
+    This only changes field-demand diagnostics. It never names an answer,
+    completes an abstention, or endorses the assertion. Mixed requests and
+    explicit demands for equations, proof or measurements keep normal checks.
+    """
+    if re.search(
+            r"\b(?:and|also|but|и|также|но|а|derive|calculate|compute|prove|verify|validate|"
+            r"experimental|measured|numerical|exact|explicit|give|provide|show|supply|return|write|include|produce|state|"
+            r"original|earliest|first|author|date|year|page|publication|вывед\w*|вычисл\w*|рассчита\w*|"
+            r"докаж\w*|подтверд\w*|проверь\w*|эксперимент\w*|измеренн\w*|численн\w*|точн\w*|явн\w*)\b"
+            r"|\b(?:дай|дайте|приведи|приведите|покажи|покажите|назови|назовите|напиши|напишите|"
+            r"запиши|запишите|укажи|укажите|добавь|автор\w*|"
+            r"первоисточник\w*|первоначальн\w*|публикаци\w*|страниц\w*)\b"
+            r"|\b(?:formula|equation|формул\w*|уравнени\w*)\s+(?:itself|сам[аоу])\b",
+            text, re.I):
+        return False
+    english = (re.search(r"^where\s+is\s+(?:the\s+)?(?:claim|assertion|statement|term)\b", text, re.I)
+               and re.search(r"\b(?:recorded|listed|catalog|catalogue|registry)\b", text, re.I)) or re.search(
+        r"^which\s+(?:(?:catalog|catalogue|registry|source)\s+)?(?:record|entry|card)\s+"
+        r"(?:records|lists|contains|mentions|describes)\s+(?:the\s+)?(?:claim|assertion|statement|term)\b",
+        text, re.I)
+    russian = re.search(
+        r"^где\s+(?:в\s+(?:каталоге|реестре)\s+)?(?:записан\w*|зафиксирован\w*|упомянут\w*)\s+"
+        r"(?:утверждени\w*|заявлени\w*|термин\w*)\b"
+        r"|^какая\s+(?:запись|карточка)\s+(?:каталога\s+|реестра\s+)?"
+        r"(?:содержит|описывает|упоминает)\s+(?:утверждени\w*|заявлени\w*|термин\w*)\b",
+        text, re.I)
+    return bool(english or russian)
+
+
+def _requested_fields(names, query=""):
     # Full names are masked before intent detection. A number, 'Page' or
     # 'Degree' inside a title is not automatically a request for that field.
     text = " ".join(names["residual_words"])
+    # A locator can describe the topic of an assertion without requesting its
+    # actual equation. It cannot remove other fields or a subsequent clause.
+    multiple_clauses = bool(re.search(r"[;:?!](?=\s*\S)|\.(?=\s+\S)", query))
+    assertion_lookup = _recorded_assertion_lookup(text) and not multiple_clauses
     if _reported_absence_request(text):
         # A limitation in one clause cannot cancel a value requested in a
         # different clause. Conversely, its absent field must not contaminate
@@ -354,7 +399,16 @@ def _requested_fields(names):
     if re.search(r"\b(?:sequence|steps|procedure|порядк\w*|последовательност\w*|шаг\w*)\b", text, re.I) and (not descriptive or precise_steps):
         fields.append({"field": "ordered_procedure"})
     precise_formula = re.search(r"\b(?:exact|explicit|точн\w*|явн\w*)(?:\s+\w+){0,2}\s+(?:formulas?|equations?|формул\w*|уравнени\w*)", text, re.I)
-    if re.search(r"\b(?:formul\w*|equations?|формул\w*|уравнени\w*)\b", text, re.I) and (not descriptive or precise_formula):
+    precise_formula = precise_formula or re.search(
+        r"\b(?:give|provide|show|supply|return|derive|write|include|produce|state|with|including|"
+        r"напиши|напишите|приведи|приведите|дай|дайте|покажи|покажите|выведи|укажи|укажите|добавь|с|со|включая)"
+        r"(?:\s+\w+){0,3}\s+(?:formulas?|equations?|формул\w*|уравнени\w*)\b", text, re.I)
+    formula_topic = bool(re.search(
+        r"\b(?:claim|assertion|statement)\s+(?:about|of|that)\b.*\b(?:formulas?|equations?)\b"
+        r"|\b(?:утверждени\w*|заявлени\w*)\s+(?:о|об)\b.*\b(?:формул\w*|уравнени\w*)\b", text, re.I))
+    if (re.search(r"\b(?:formul\w*|equations?|формул\w*|уравнени\w*)\b", text, re.I)
+            and (not descriptive or precise_formula)
+            and not (assertion_lookup and formula_topic and not precise_formula)):
         fields.append({"field": "formula"})
     for quantity, (family, pattern) in _MEASUREMENTS.items():
         unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(text)))
@@ -378,7 +432,9 @@ def _requested_fields(names):
     precise_table = re.search(r"\b(?:complete|exact|one\s+to\s+one|полн\w*|точн\w*|взаимно\s+однозначн\w*)\b", text, re.I)
     if mapping and explicit_table and (not descriptive or precise_table):
         fields.append({"field": "explicit_mapping"})
-    return fields, "registry_classification" if classification and not fields else "descriptive_or_relational"
+    goal = ("recorded_assertion_lookup" if assertion_lookup and not fields else
+            "registry_classification" if classification and not fields else "descriptive_or_relational")
+    return fields, goal
 
 
 def _count_statements(sentences, label, subject):
@@ -487,14 +543,14 @@ def _field_statements(row, field):
     return []
 
 
-def requested_fact_support(rows, names, conversion=False):
+def requested_fact_support(rows, names, conversion=False, query=""):
     """Expose literal field cues. No answer IDs or entailment are inferred here.
 
     Only absent required cues can veto a model selection. Present cues still
     need the model to check the entity, requested relationship and completeness.
     In particular these diagnostics never turn a raw refusal into a success.
     """
-    fields, goal = _requested_fields(names)
+    fields, goal = _requested_fields(names, query=query)
     # Conversion has its own explicit calibration contract. A declared model
     # scale may answer that request without asserting an observed measurement.
     if conversion:
@@ -570,7 +626,7 @@ def selection_contract(context):
             "calibration_scope": "all_explicitly_named_records" if named_ids else "candidate_checks_not_all_required",
             "calibration_evidence": calibration, "missing_calibration": calibration_missing,
             "attribution_limitations": attribution_evidence, "missing_attribution_limitations": missing_attribution,
-            **requested_fact_support(rows, names, conversion=convert),
+            **requested_fact_support(rows, names, conversion=convert, query=context.get("query", "")),
             "scope": "registry_text_selection_not_scientific_validation"}
 
 
@@ -589,10 +645,14 @@ def selector_request_hints(context):
                        ("specific_facts" if fields else contract["descriptive_goal"])}
     if contract["intent"] in {"registry_lookup", "registry_comparison", "registry_attribution_limitations"}:
         hints["named_text_targets"] = [row["label"] for row in contract["named_records"]]
+        if contract["intent"] == "registry_lookup":
+            hints["answer_scope"] = "stored_registry_wording_and_ids"
         if contract["ambiguous_names"]:
             hints["ambiguous_names"] = True
         if contract["missing_visible_named_ids"]:
             hints["named_text_context_incomplete"] = True
+    elif contract["descriptive_goal"] == "recorded_assertion_lookup":
+        hints["answer_scope"] = "locate_recorded_assertion_not_establish_its_truth"
     if fields:
         hints["requested_fields"] = fields
         present = {field for row in contract["record_field_support"] for field in row["literal_field_cues"]}

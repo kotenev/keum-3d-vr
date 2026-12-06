@@ -1,0 +1,587 @@
+{
+  "schema": "keum.ci-evidence-bundle.v1",
+  "repository": "kotenev/keum-3d-vr",
+  "head_sha": "a6c42eb650904e10a2b7c97e2cde182e401503d5",
+  "head_tree_sha": "bac795bb25bd528462fa3857c288a1fd695dfb8a",
+  "checkout_sha": "a9b4181e5d83055958719bc3f31e28854d0f6f92",
+  "checkout_record": "lean/github-checkout-commit.json",
+  "checkout_commit_object": "metadata/checkout-commit.raw",
+  "sources": [
+    {
+      "name": "concept",
+      "run": "unit-docs/concept-github-run.json",
+      "jobs": "unit-docs/concept-github-jobs.json",
+      "run_id": 47681068257,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/concepts.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "unit-docs/concept-job.log.gz",
+          "job_id": 146181980995,
+          "size_bytes": 184806,
+          "sha256": "65145afbbafd263cdf7e45bb90321b37ce36fa3336e51af902500396596b25d1"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "exports/16000589761-metadata.json",
+          "id": 16000589761,
+          "path": "exports/keum-581-models.zip",
+          "sha256": "9244f5a9dd4addbee10d1267d0b66c57c817552ef8b23502054221e0ee8e37ad",
+          "size_bytes": 1492942,
+          "retained_members": {}
+        },
+        {
+          "metadata": "exports/16000649294-metadata.json",
+          "id": 16000649294,
+          "path": "exports/keum-bibliography-audit.zip",
+          "sha256": "1b75e3581da755ab96f20b06d9ef122ac9f7a90869ce0ddef9ed1756c80c7be9",
+          "size_bytes": 4293655,
+          "retained_members": {}
+        }
+      ]
+    },
+    {
+      "name": "reconstruction",
+      "run": "unit-docs/reconstruction-github-run.json",
+      "jobs": "unit-docs/reconstruction-github-jobs.json",
+      "run_id": 47681068206,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/reconstruction.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "unit-docs/reconstruction-job.log.gz",
+          "job_id": 146181980845,
+          "size_bytes": 81835,
+          "sha256": "535fe1044924cea1dc873b791625a8dc7954d59f307ff314c2c668de37675c51"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "exports/15999919440-metadata.json",
+          "id": 15999919440,
+          "path": "exports/keum-workbench-smoke.zip",
+          "sha256": "31e2111639cf501ea27f972d4c28b826ff3517d1c2a4a8b460f6d5b42713ec3b",
+          "size_bytes": 1391953,
+          "retained_members": {}
+        }
+      ]
+    },
+    {
+      "name": "mkdocs",
+      "run": "unit-docs/mkdocs-github-run.json",
+      "jobs": "unit-docs/mkdocs-github-jobs.json",
+      "run_id": 47681068127,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/docs.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "unit-docs/mkdocs-job.log.gz",
+          "job_id": 146181980999,
+          "size_bytes": 30088,
+          "sha256": "ef326feef6cf9bcf72e44e879b17e85ca37b4f1a52f19014f19a598548ada850"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "name": "lean",
+      "run": "lean/github-run.json",
+      "jobs": "lean/github-jobs.json",
+      "run_id": 47681068126,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/formal-proofs.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "lean/github-job.log.gz",
+          "job_id": 146181980893,
+          "size_bytes": 34769,
+          "sha256": "10bd02e406bab8375e7a49b23bae8469612318dfba2b164df653d471d02cc304"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "lean/github-artifacts.json",
+          "id": 16000584972,
+          "path": "lean/artifact.zip",
+          "sha256": "786fe4dd81b4016675b05de559aefddc7eeb4640dd525120c06831778d1cc4a6",
+          "size_bytes": 14031,
+          "retained_members": {
+            "lean/report.axioms.jsonl": "build/formal-proofs/report.axioms.jsonl",
+            "lean/report.build.log": "build/formal-proofs/report.build.log",
+            "lean/preflight.json": "build/formal-proofs/preflight.json",
+            "lean/report.json": "build/formal-proofs/report.json",
+            "lean/coverage.json": "formalization/coverage.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "offline-webxr",
+      "run": "offline-webxr/github-run.json",
+      "jobs": "offline-webxr/github-jobs.json",
+      "run_id": 47681068173,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/offline-atlas.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "offline-webxr/github-job.log.gz",
+          "job_id": 146181981345,
+          "size_bytes": 66066,
+          "sha256": "a8ade3123a78fe01143597c294c007f5cbd7dbce21d74137d97355c30c06cfa3"
+        },
+        {
+          "path": "offline-webxr/github-windows-job.log.gz",
+          "job_id": 146181981070,
+          "size_bytes": 49443,
+          "sha256": "9f80072e9222ceef2d861d0506e6158e2ed8dac3e6c6e0e579443c5584965b2f"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "offline-webxr/github-artifacts.json",
+          "id": 16000634352,
+          "path": "offline-webxr/artifact.zip",
+          "sha256": "85e186da4301cc10e0ddeced433014c3943fb07aa1a06d2917254b1e2cea206a",
+          "size_bytes": 10469902,
+          "retained_members": {
+            "offline-webxr/offline-report.json": "offline-smoke/report.json",
+            "offline-webxr/editorial-report.json": "editorial-ui-smoke/report.json",
+            "offline-webxr/webxr-report.json": "webxr-smoke/report.json",
+            "offline-webxr/keum-offline.zip": "offline/keum-offline.zip",
+            "offline-webxr/atlas-diagnostics.json": "webxr-smoke/atlas-diagnostics.json",
+            "offline-webxr/atlas-diagnostics-audit.json": "webxr-smoke/atlas-diagnostics-audit.json",
+            "offline-webxr/atlas-vr.png": "webxr-smoke/atlas-vr.png",
+            "offline-webxr/knowledge-diagnostics.json": "webxr-smoke/knowledge-diagnostics.json",
+            "offline-webxr/knowledge-diagnostics-audit.json": "webxr-smoke/knowledge-diagnostics-audit.json",
+            "offline-webxr/knowledge-vr.png": "webxr-smoke/knowledge-vr.png"
+          }
+        }
+      ]
+    },
+    {
+      "name": "first-isolated-replay",
+      "run": "first-isolated-replay/github-run.json",
+      "jobs": "metadata/first-isolated-replay-jobs.json",
+      "run_id": 47681068118,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/frozen-rag-next.yml",
+      "conclusion": "success",
+      "logs": [],
+      "artifacts": [
+        {
+          "metadata": "first-isolated-replay/github-artifacts.json",
+          "id": 16000649075,
+          "path": "first-isolated-replay/artifact.zip",
+          "sha256": "4ff8da071736aa07135fb7eaf78a52914504820f9d4ed6d4e644903941a4620d",
+          "size_bytes": 1924,
+          "retained_members": {
+            "first-isolated-replay/members/report.json": "report.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "evidence-audit",
+      "run": "evidence-audit/github-run.json",
+      "jobs": "metadata/evidence-audit-jobs.json",
+      "run_id": 47681068138,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/evidence-audit.yml",
+      "conclusion": "success",
+      "logs": [],
+      "artifacts": [
+        {
+          "metadata": "evidence-audit/github-artifacts.json",
+          "id": 16001042091,
+          "path": "evidence-audit/artifact.zip",
+          "sha256": "5870516b5666ac1a5321c1fffbb3cd2f8c46b1d2557dc8a5c90b4326c336781f",
+          "size_bytes": 10115,
+          "retained_members": {
+            "evidence-audit/members/emulator-review-packet/atlas-audit.json": "emulator-review-packet/atlas-audit.json",
+            "evidence-audit/members/emulator-review-packet/atlas-capture.json": "emulator-review-packet/atlas-capture.json",
+            "evidence-audit/members/emulator-review-packet/knowledge-audit.json": "emulator-review-packet/knowledge-audit.json",
+            "evidence-audit/members/emulator-review-packet/knowledge-capture.json": "emulator-review-packet/knowledge-capture.json",
+            "evidence-audit/members/emulator-review-packet/manifest.json": "emulator-review-packet/manifest.json",
+            "evidence-audit/members/emulator-review-packet/operator-template.json": "emulator-review-packet/operator-template.json",
+            "evidence-audit/members/first-isolated-replay.json": "first-isolated-replay.json",
+            "evidence-audit/members/historical-ci.json": "historical-ci.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rag",
+      "run": "rag/github-run.json",
+      "jobs": "rag/github-jobs.json",
+      "run_id": 47681068132,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/rag-regression.yml",
+      "conclusion": "success",
+      "logs": [
+        {
+          "path": "rag/bilingual_2026_12_04/github-job.log.gz",
+          "job_id": 146181981226,
+          "size_bytes": 67454,
+          "sha256": "d88772633a73979484aa1f14ebc335b864d2aab3e33a754be53ab470792c3943"
+        },
+        {
+          "path": "rag/isolated_2026_12_06/github-job.log.gz",
+          "job_id": 146181980823,
+          "size_bytes": 65500,
+          "sha256": "0b71fda01e5966d5d4bbfa1e54c028a60a7c2486f8df1b0f3b9c1e98fea42d42"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "rag/github-artifacts.json",
+          "id": 16001643931,
+          "path": "rag/bilingual_2026_12_04/artifact.zip",
+          "sha256": "9d266034aee1647c023cde3570b264aef622a28b449bfe7feb18b81be14c7e15",
+          "size_bytes": 170762,
+          "retained_members": {
+            "rag/bilingual_2026_12_04/evaluation.log": "build/current-rag/inference/evaluation.log",
+            "rag/bilingual_2026_12_04/live.json": "build/current-rag/inference/live.json",
+            "rag/bilingual_2026_12_04/live.md": "build/current-rag/inference/live.md",
+            "rag/bilingual_2026_12_04/summary.json": "build/current-rag/inference/summary.json",
+            "rag/bilingual_2026_12_04/observed-model-metadata.json": "build/current-rag/inference/observed-model-metadata.json",
+            "rag/bilingual_2026_12_04/container.json": "build/current-rag/container.json",
+            "rag/bilingual_2026_12_04/offline.json": "build/current-rag/offline.json",
+            "rag/bilingual_2026_12_04/ollama-version.json": "build/current-rag/ollama-version.json",
+            "rag/bilingual_2026_12_04/ollama.log": "build/current-rag/ollama.log",
+            "rag/bilingual_2026_12_04/warmup.json": "build/current-rag/warmup.json"
+          }
+        },
+        {
+          "metadata": "rag/github-artifacts.json",
+          "id": 16001259174,
+          "path": "rag/isolated_2026_12_06/artifact.zip",
+          "sha256": "ed73d8df16405fc548ec7ee55ab365f5a44ad827ede34561d9848a54076d73b4",
+          "size_bytes": 171691,
+          "retained_members": {
+            "rag/isolated_2026_12_06/evaluation.log": "build/current-rag/inference/evaluation.log",
+            "rag/isolated_2026_12_06/live.json": "build/current-rag/inference/live.json",
+            "rag/isolated_2026_12_06/live.md": "build/current-rag/inference/live.md",
+            "rag/isolated_2026_12_06/summary.json": "build/current-rag/inference/summary.json",
+            "rag/isolated_2026_12_06/observed-model-metadata.json": "build/current-rag/inference/observed-model-metadata.json",
+            "rag/isolated_2026_12_06/container.json": "build/current-rag/container.json",
+            "rag/isolated_2026_12_06/offline.json": "build/current-rag/offline.json",
+            "rag/isolated_2026_12_06/ollama-version.json": "build/current-rag/ollama-version.json",
+            "rag/isolated_2026_12_06/ollama.log": "build/current-rag/ollama.log",
+            "rag/isolated_2026_12_06/warmup.json": "build/current-rag/warmup.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "run": "integration/github-run.json",
+      "jobs": "integration/github-jobs.json",
+      "run_id": 47681068163,
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/knowledge-integration.yml",
+      "conclusion": "failure",
+      "logs": [
+        {
+          "path": "integration/github-job.log.gz",
+          "job_id": 146181980765,
+          "size_bytes": 586456,
+          "sha256": "53c5e3cd895edd50ad0bc0e80183d4b0f7bbb1cb3aaaf8ffc69daa344d102f99"
+        }
+      ],
+      "artifacts": [
+        {
+          "metadata": "integration/github-artifacts.json",
+          "id": 16002830010,
+          "path": "integration/artifact.zip",
+          "sha256": "5db094efb52e160648b9ff06bfd1922aea0a0994330657a75426d45b984b3cb5",
+          "size_bytes": 1666753,
+          "retained_members": {
+            "integration/acceptance.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/acceptance.json",
+            "integration/challenge-live-pipeline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-live-pipeline.json",
+            "integration/challenge-live-raw-model.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-live-raw-model.json",
+            "integration/challenge-live.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-live.json",
+            "integration/challenge-live.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-live.md",
+            "integration/challenge-offline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-offline.json",
+            "integration/challenge-offline.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-offline.md",
+            "integration/challenge-preflight.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-preflight.json",
+            "integration/holdout-live-pipeline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-live-pipeline.json",
+            "integration/holdout-live-raw-model.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-live-raw-model.json",
+            "integration/holdout-live.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-live.json",
+            "integration/holdout-live.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-live.md",
+            "integration/holdout-offline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-offline.json",
+            "integration/holdout-offline.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-offline.md",
+            "integration/live-pipeline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/live-pipeline.json",
+            "integration/live-raw-model.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/live-raw-model.json",
+            "integration/live.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/live.json",
+            "integration/live.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/live.md",
+            "integration/offline.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/offline.json",
+            "integration/offline.md": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/offline.md",
+            "integration/workflow-outcomes.json": "home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/workflow-outcomes.json",
+            "integration/inputs/rag_selection_benchmark_current.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_benchmark_current.json",
+            "integration/inputs/rag_selection_holdout_2026-12-03.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_holdout_2026-12-03.json",
+            "integration/inputs/rag_selection_challenge_2026-12-03.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_challenge_2026-12-03.json",
+            "integration/inputs/rag_selection_policy_freeze_2026-12-03.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_policy_freeze_2026-12-03.json",
+            "integration/inputs/rag_selection_policy_freeze_2026-12-04.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_policy_freeze_2026-12-04.json",
+            "integration/inputs/rag_selection_policy_freeze_2026-12-06-selector-v5.json": "home/runner/work/keum-3d-vr/keum-3d-vr/data/rag_selection_policy_freeze_2026-12-06-selector-v5.json",
+            "integration/runtime/keum-compose.log": "tmp/keum-compose.log",
+            "integration/runtime/index.json": "tmp/index.json",
+            "integration/runtime/semantic.json": "tmp/semantic.json",
+            "integration/runtime/llm.json": "tmp/llm.json",
+            "integration/runtime/ollama-models.json": "tmp/ollama-models.json",
+            "integration/runtime/llm-warmup.json": "tmp/llm-warmup.json",
+            "integration/runtime/ollama-model-info.json": "tmp/ollama-model-info.json",
+            "integration/runtime/ready.json": "tmp/ready.json",
+            "integration/runtime/index-status.json": "tmp/index-status.json",
+            "integration/runtime/neo4j-sync.json": "tmp/neo4j-sync.json",
+            "integration/runtime/neo4j-audit.json": "tmp/neo4j-audit.json",
+            "integration/runtime/neo4j-sync-smoke.json": "tmp/neo4j-sync-smoke.json"
+          }
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "name": "lean",
+      "kind": "lean",
+      "source": "lean",
+      "path": "lean/report.json",
+      "coverage": "lean/coverage.json",
+      "axioms": "lean/report.axioms.jsonl",
+      "build_log": "lean/report.build.log"
+    },
+    {
+      "name": "webxr",
+      "kind": "webxr",
+      "source": "offline-webxr",
+      "path": "offline-webxr/webxr-report.json",
+      "captures": [
+        "offline-webxr/atlas-diagnostics.json",
+        "offline-webxr/knowledge-diagnostics.json"
+      ]
+    },
+    {
+      "name": "offline",
+      "kind": "offline",
+      "source": "offline-webxr",
+      "path": "offline-webxr/offline-report.json",
+      "distribution": "offline-webxr/keum-offline.zip"
+    },
+    {
+      "name": "editorial",
+      "kind": "editorial",
+      "source": "offline-webxr",
+      "path": "offline-webxr/editorial-report.json"
+    },
+    {
+      "name": "first-isolated-replay",
+      "kind": "historical_replay",
+      "source": "first-isolated-replay",
+      "path": "first-isolated-replay/members/report.json"
+    },
+    {
+      "name": "historical-ci",
+      "kind": "historical_replay",
+      "source": "evidence-audit",
+      "path": "evidence-audit/members/historical-ci.json"
+    },
+    {
+      "name": "bilingual_2026_12_04",
+      "kind": "rag",
+      "suite": "bilingual_2026_12_04",
+      "source": "rag",
+      "path": "rag/bilingual_2026_12_04/live.json",
+      "summary": "rag/bilingual_2026_12_04/summary.json",
+      "observed_metadata": "rag/bilingual_2026_12_04/observed-model-metadata.json"
+    },
+    {
+      "name": "isolated_2026_12_06",
+      "kind": "rag",
+      "suite": "isolated_2026_12_06",
+      "source": "rag",
+      "path": "rag/isolated_2026_12_06/live.json",
+      "summary": "rag/isolated_2026_12_06/summary.json",
+      "observed_metadata": "rag/isolated_2026_12_06/observed-model-metadata.json"
+    },
+    {
+      "name": "integration",
+      "kind": "integration",
+      "source": "integration",
+      "directory": "integration",
+      "acceptance": "integration/acceptance.json",
+      "observed_metadata": "integration/runtime/ollama-models.json"
+    }
+  ],
+  "scope": "Retained observed GitHub metadata and original artifact bytes. Hashes establish consistency, not independent source authenticity. All model replays use the exact evaluated commit, without new inference. No physical hardware or human-review claim.",
+  "files_sha256": {
+    "offline-webxr/README.md": "5d7c706f546a66958530727bb32eb21528d6c0bd7e8d37c2675296aac3df88d7",
+    "offline-webxr/github-run.json": "20d2a39d7f51980735b46ede3037798b37d7b298a456c8aa61edd27ef09ef9d5",
+    "offline-webxr/atlas-vr.png": "01772ea11b4f742b40f8afddea9e19afbd43304ce71c2fbf0d41df01a08c2f49",
+    "offline-webxr/validation.json": "6cfe8cea0aaba29c5e72d43ccaca74769f941281692cd9f722fa57cccccf88ca",
+    "offline-webxr/offline-report.json": "b8c1bad5452505888aaa932b22329eab1e96b942ae1f61a9895be97d0132d2c3",
+    "offline-webxr/github-windows-job.log.gz": "0b57aa3a361b5621d805da25bcdc884b0aec486695acaa1dd9edbbcf6a54b743",
+    "offline-webxr/knowledge-commit-audit.json": "caf953854a68451a8391165c7508b0387e94ba7d12d545c8c078a4a306e8913d",
+    "offline-webxr/github-jobs.json": "33bbb7411889986e2daa6c51b01ffb2f09ef18c90016dc6fc83852fe845d324f",
+    "offline-webxr/knowledge-vr.png": "d5bd48ff35c849217b5a8a54369f13cda13d0dc322d2f3f2ce549548499cd6bb",
+    "offline-webxr/atlas-diagnostics-audit.json": "aac59b00c95b5bbc92723cc109f3dde1cc6bf80e941468cf79f4df47fcb8a9a7",
+    "offline-webxr/job-log-inventory.json": "ca488772722aab3414893d220c99f56038adf044e5149bf2c11798288e7a94e6",
+    "offline-webxr/knowledge-diagnostics-audit.json": "90ac64b41acbc9500ddac896b4b0255580ac2d435b585f8938e718a3275f80a3",
+    "offline-webxr/artifact-inventory.json": "6ef4bca4e96fec4f75e443bc9c3a250903725df93ed26c8440c285e0fe250970",
+    "offline-webxr/editorial-report.json": "708d38ee639f1300ea28247ea863c942b5cdf622d3c859afc1a55c07672d8d14",
+    "offline-webxr/github-job.log.gz": "662e776325c39bd99c8d5411a3050e0363933ec904b7f7d2078438dfdaeb12bf",
+    "offline-webxr/github-artifacts.json": "bbdd8495d576ed9c2211fd6a5425c276cce34240bfe5140bc4f51cb66f999035",
+    "offline-webxr/github-checkout-commit.json": "e6112aa4d73a7842836e76e0217d51b2eb9c0984b4ab9caa9256d286e3022472",
+    "offline-webxr/knowledge-diagnostics.json": "2ccd4e5d39c8983ba7f14eec3da15bf7bffaca6d29faae205dd43efc2385c9fb",
+    "offline-webxr/visual-review.json": "624f7c12b07f8d2346a19d72ebb3f6be05285aeaf029c04d71f6407c8a5e2250",
+    "offline-webxr/offline-distribution.json": "3f501c819f041946743aa15eb458a259092136dea07b418d317c7fb5b47b45d8",
+    "offline-webxr/keum-offline.zip": "b74530d577104ff30ed13174c7c8edfe23f9dc76cfcdcac0934665c67b045247",
+    "offline-webxr/atlas-commit-audit.json": "c04d5b5799356f05ed9a80acad04456bce705420cf0b6c709db58e6f54f40ef7",
+    "offline-webxr/webxr-report.json": "42ff38aadd10433c3f54cf30389ad69c9a2fc152d380eee98c6392b141e32016",
+    "offline-webxr/artifact.zip": "85e186da4301cc10e0ddeced433014c3943fb07aa1a06d2917254b1e2cea206a",
+    "offline-webxr/atlas-diagnostics.json": "6aaa6692b957cf0edb4845f7e2bfc31ea54ac3532d0f0569ab64ecf57b3d299a",
+    "offline-webxr/manifest.json": "96695000f04e5411b438ff2df567c7b62e30f8ccb3eaa9c2c366411e8200104a",
+    "first-isolated-replay/github-run.json": "5557dc782fcace01196e6a76bbc22408374a1b858340e7e3ef2c4b8faef1a0a0",
+    "first-isolated-replay/github-jobs.json": "7ab98e04f02dc911ecb3ecc51f3221b07bee5a4fccd41911d465b2b8b5d1b3b0",
+    "first-isolated-replay/github-artifacts.json": "8cceed2d63c37a8d8e03b4f76860dbce89f066364c171f9cd4b51c7a5bf0d481",
+    "first-isolated-replay/artifact.zip": "4ff8da071736aa07135fb7eaf78a52914504820f9d4ed6d4e644903941a4620d",
+    "first-isolated-replay/manifest.json": "18519063a1a5cc88443ab3d325de13926b060eb43f5bc066bedde016da37c527",
+    "first-isolated-replay/members/report.json": "3cc4b3b873fe50ea6c02e5117f28d873188ca7b17f6a8befbe62897aecd9bb10",
+    "metadata/checkout-commit.raw": "ee872edf7491460d4d8c8d98ab5f07f0722d1f71bb2a419a56c7dc0e873ce1f4",
+    "metadata/evidence-audit-jobs.json": "0ee18d6336a774238ea80400d938dbae1d58875f0c2e65b850b70cab27b92f1f",
+    "metadata/first-isolated-replay-jobs.json": "6b20e4211df855f1ba28dc764586251331bc570fcb887050a9a0f84e3da4a44a",
+    "rag/github-run.json": "02d57b47017f16a6b7b31c6f1742f8306257978bd802a47b59df52760357b76d",
+    "rag/github-jobs.json": "2b1d751e06ebb93aa070cf619f99a6462ff35132e10851f2b68b224e2a9d75fe",
+    "rag/job-log-inventory.json": "2d7fc4d6da2e932ba50f989934bd4c84d3f7f85d7fe9b51ef2a471a53ed1da08",
+    "rag/github-artifacts.json": "1f0d193eaab0000c543d7a4c7531edec0d83ad95070985722c73747b12a27ac5",
+    "rag/bilingual_2026_12_04/warmup.json": "4a22586f3ebeb98607ab0cb01654c6165e566df54d695e7048647557e8913cc2",
+    "rag/bilingual_2026_12_04/ollama.log": "dedf0c5d4475d00bd52b1d3f744f4ee363cce68935cc085bea08d64fb3a7759d",
+    "rag/bilingual_2026_12_04/observed-model-metadata.json": "8dcbd5a107723e83b710399b704929a458c6e88b249449f5f34f687df909c4f7",
+    "rag/bilingual_2026_12_04/container.json": "1e03b6790a2c839b9960b8abe7728cb44d328e7bb7ae241129ef6d0d23cd2f57",
+    "rag/bilingual_2026_12_04/artifact-inventory.json": "9a5c1c7bdaf17325d3311b66b23e7aae4adbb5f546800df852e34b44e904a5fd",
+    "rag/bilingual_2026_12_04/evaluation.log": "876d3cbbcb5e0d80fdd0868922f2d0e0b020866e208f6dd7b574a2303300130b",
+    "rag/bilingual_2026_12_04/live.json": "0f4681b3a2fdf38ce4b8927be167ba7ce9323156eaf503d965eca8b3fc4e7744",
+    "rag/bilingual_2026_12_04/github-job.log.gz": "8c92b58ca5db1b89b1c787be56b6d79bc68be6c8533ef9463fd618b4bcaff6d0",
+    "rag/bilingual_2026_12_04/ollama-version.json": "1bf054cfc3998de40a06f187d9cb14e745af629ca514d10f2806f5db8cdaca96",
+    "rag/bilingual_2026_12_04/offline.json": "d766f150a0f41214a76a3f518c507b6f79f6d614f590f04db5657eabb44f786d",
+    "rag/bilingual_2026_12_04/summary.json": "5d345ade3a29b6fd3b2f592b02b13257a0867bff5d0786616ea63c6a4caf687c",
+    "rag/bilingual_2026_12_04/artifact.zip": "9d266034aee1647c023cde3570b264aef622a28b449bfe7feb18b81be14c7e15",
+    "rag/bilingual_2026_12_04/live.md": "f39159b07da22e827e1a015bf4e1819eabecc7be03eacd5b6fe500e1bb356fc9",
+    "rag/isolated_2026_12_06/warmup.json": "893ed9fc17d87a12d0a40a9bafc9d35998d5c798c18ca16320ccc4f013c90e7e",
+    "rag/isolated_2026_12_06/ollama.log": "ad2684e357cccdf41871cc77f66ee00823c8d78dd7d63208da3cfdb44d17f351",
+    "rag/isolated_2026_12_06/observed-model-metadata.json": "17981edde38a4b05a907777ba67714e325105ded73143b699a33313b26d0e23e",
+    "rag/isolated_2026_12_06/container.json": "86ab3d0006dc5432f529db06aa4a467365913620af5ead3d757137db1d21876b",
+    "rag/isolated_2026_12_06/artifact-inventory.json": "b84b28cece28763dd219fafed4fad23793f3196b6e7b1273b6ba540dbf5f4dd1",
+    "rag/isolated_2026_12_06/evaluation.log": "96edb5945017029fdec3aea530628c3e97d64ebeaad8418a9ffcfc34c1eeff1a",
+    "rag/isolated_2026_12_06/live.json": "009bfd15c0dbf3dc05db7ac44faa064e7d2c05e2e289b677710da7fb145a0ae7",
+    "rag/isolated_2026_12_06/github-job.log.gz": "951fc39980f6f5be6e9aaa2dfa38c377ed0a1010fe565a5097fa6d50679d02df",
+    "rag/isolated_2026_12_06/ollama-version.json": "1bf054cfc3998de40a06f187d9cb14e745af629ca514d10f2806f5db8cdaca96",
+    "rag/isolated_2026_12_06/offline.json": "0d294b4e20a09fb505c84e8e808667599c5c8fdb183ef666f356605b9b68476b",
+    "rag/isolated_2026_12_06/summary.json": "ff7f89ccc6bfb22e687e5c979168b3fc6d546be1d0cf85b29f2c9f422c83871d",
+    "rag/isolated_2026_12_06/artifact.zip": "ed73d8df16405fc548ec7ee55ab365f5a44ad827ede34561d9848a54076d73b4",
+    "rag/isolated_2026_12_06/live.md": "d54f0dddf037c3212d6fcabceedbca8499870e5e9bd9e4abfb3c920db8c1b08d",
+    "lean/github-run.json": "3720a1131384df771bfc088eb56db5c07191fb8236582f0586baad43f6528845",
+    "lean/preflight.json": "fce0420c70d627ff74d449e95169c0be433bac0f21acb33df1021f7e1f3d00ad",
+    "lean/github-jobs.json": "c21ea6115c0557cc406076fe48a6be5a1a30c2083dda8b0101e8c95499a908fd",
+    "lean/report.json": "038cc35fa9d9a35a224d4f766c6df608005df4a5555eddb694327b2db336452a",
+    "lean/job-log-inventory.json": "a7e8fd804bf7c69d78dcd3273eb9a09b9535d4867766a9b04a604baae5c60f35",
+    "lean/artifact-inventory.json": "6617dd9504865e7bc2ecad10b58e9d78b627912c0da47b5d7a7e00ef639302ff",
+    "lean/coverage.json": "9ee697dfcdbac1ec0c5a090dc9598e736f79a1e821feb7910552a934c4961996",
+    "lean/github-job.log.gz": "c9f67edd7fed03745bc9db66754b23434015ae74f13d8428474dcafdf5fbe545",
+    "lean/github-artifacts.json": "bf43b7a1db5d15135bb46e66ea726c61d533d057164ae3bf7f00433ab0fe6bd2",
+    "lean/github-checkout-commit.json": "eae256034ae3756f9374eb0128489a21db5321ec6053f27a14cf2fcba3805c25",
+    "lean/report.build.log": "e34f49b91f635756488b4ff9f15b03e6bdc0f5c89a7c818a382d11c3aeffe04d",
+    "lean/report.axioms.jsonl": "2bc5426df956c1e737e7f071af3ee10cc82481300b5efedeffcf51b7d0b630b1",
+    "lean/artifact.zip": "786fe4dd81b4016675b05de559aefddc7eeb4640dd525120c06831778d1cc4a6",
+    "lean/manifest.json": "73fc29723f95a7be8d1f6cccae53b857e9da32d931b48d22b41ee2c1d7d8441c",
+    "integration/github-run.json": "db953499f8358f5361d1b595e1aef29ff5f8356c11e8125a0065e3a70bda0bec",
+    "integration/challenge-live-raw-model.json": "d687b223deed999b5c27d442d829ed7326927ae1487279f0336b9438f84a87d7",
+    "integration/github-jobs.json": "db9ff13c22da774cc3190954361ff06e03ffa41a8d04f29721d05897f41ce054",
+    "integration/challenge-live.md": "1c83f081bef45191790a48330bcda36c4caceba8a36706dcc630de80b4c67252",
+    "integration/challenge-live.json": "e00b9935147e33fd42f71626642eb381d9fa9cf5166be0021e6d45a37fa0ab7a",
+    "integration/holdout-offline.json": "7e3e224df299f313a7b9ecbb30192f074f817682aac49102717298582da0fcda",
+    "integration/offline.md": "9fdc0d8dd69e1693aaf87ee87872fe9ea80fd248cdafe87fc484f072c81add79",
+    "integration/job-log-inventory.json": "03ceb8286548b6ea715a3b34679dfdb136a969b084c1a00256df3a91d7421554",
+    "integration/artifact-inventory.json": "ac16f5baca862fc37c86382e14c73104fadceb8081801727ef2534e12089725c",
+    "integration/holdout-live-pipeline.json": "f36d0227cbdfdc2d4fd8b69eef99bffc5eab1198e1fbb45095fdf1aa1765c5ed",
+    "integration/challenge-live-pipeline.json": "b9d78fb766887664d02e492ff0080e8bb69aae68dc4351083799b45466dadead",
+    "integration/live-raw-model.json": "a2163a113c72c75d4f8eda4701b48e79776db62021c7acf36b823b5ca5cc4e16",
+    "integration/challenge-offline.md": "a16644d52dafed9fc1347a114ea8be6354e789fdffd5c73b160a968a02c19e24",
+    "integration/live.json": "7c67f0a234eff51145c9616f7a313982c3c05a5189ac11a3f6d504b26017da0b",
+    "integration/acceptance.json": "3df1eea90891e9ebe7fa44907f6bbdc7aa998ae4ec6b0418a78ad18b130f72ee",
+    "integration/github-job.log.gz": "4777b89ae5811633ee58bb0fdb44a3cbef147772f22e8704e4594105985adcb1",
+    "integration/github-artifacts.json": "1f574a4b61a41e964a222a00e3198140bf71d4963e84cefdfff0567373d49aea",
+    "integration/challenge-preflight.json": "8193a4ecfc0422ed45baec08590537729f46b9a31454de7bef947f0cd553f9a1",
+    "integration/holdout-live.json": "58c6a9c87d447da9b2ead40e6ae8313f5514a8e5740e6bbd1b585770821c9f22",
+    "integration/offline.json": "a49dba2f639b9c66ad637db85f68f799b8db6f9a871ffadba0258279ea91daa9",
+    "integration/holdout-live.md": "a9837caa621f1d6715f5934c859dd6181e030a66a9a2836b173e47ef17606317",
+    "integration/challenge-offline.json": "192b483bfbeddf70ef286b4d63215f9a70a15b86afa561a4326cab2b86024b8c",
+    "integration/workflow-outcomes.json": "670cdababa9e489bfb00f0ee4e65b67c1fcc71a7560f325110fa8c6e22b95153",
+    "integration/holdout-live-raw-model.json": "cafb3ebe48fc21fa07c3589918798f2a995aafac37c14d6106375b8bcfd02740",
+    "integration/artifact.zip": "5db094efb52e160648b9ff06bfd1922aea0a0994330657a75426d45b984b3cb5",
+    "integration/live.md": "9233b1f6d306cc6780dc3c5124a942cf1d7e18a02cd7d4ea54cef0bfa081923e",
+    "integration/retained-members.json": "ba2944901242c2c780518c877bde072f1b9d7a32e73747c565032e7ad778867b",
+    "integration/live-pipeline.json": "ca9a7ad8402b491ecb061b8bb603cb8e6f93fff1c96d05220618eb33c3b8a0ba",
+    "integration/holdout-offline.md": "f59c66baf0edfa97672e150ac69fbebdcd4191a22dcb0681e3ca35939dfb2fc1",
+    "integration/inputs/rag_selection_benchmark_current.json": "f4c84fbcdfcd420718af99338402cc9a983ec5580658021d6bd47f46a817cd1d",
+    "integration/inputs/rag_selection_policy_freeze_2026-12-06-selector-v5.json": "59dea3ff2368f1d0afa8bc10e3737b38abe46f0186d1cd469c176ce67d7d0bea",
+    "integration/inputs/rag_selection_policy_freeze_2026-12-04.json": "ac45ff73af8380a5bd107ae019caf59d60e1dd75e74e0a29750a5bf2c97391db",
+    "integration/inputs/rag_selection_holdout_2026-12-03.json": "63292429092607af132c52a7ce05b6a102241852f31f2249974c7fa4713dcc5f",
+    "integration/inputs/rag_selection_policy_freeze_2026-12-03.json": "6e7aec6833f09802b246cc37c9f697a217640a0ea57d9996963e514108508ca5",
+    "integration/inputs/rag_selection_challenge_2026-12-03.json": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+    "integration/runtime/index-status.json": "6c12d18d75b9ad3cc65cf3a69b018b0d7dfb7711d82bc3022758aa5257c6d61b",
+    "integration/runtime/neo4j-audit.json": "f657aa35d1f2dc4d883f47453125792a626a9b158c16770c9cf76df7e461bc57",
+    "integration/runtime/semantic.json": "52c10b6ab512005776fa78102f7d0ac07ee7fdbd7449880d81e4108715c204ff",
+    "integration/runtime/keum-compose.log": "d806f1196a2166f92e5ec1a139c430790836c7fd0fcfecc064a95d5b79a06f0f",
+    "integration/runtime/ready.json": "ed52b8b162f859707189c86bbd00e42726b3de74869febe68129a6e89c8c98e3",
+    "integration/runtime/llm-warmup.json": "2476b160cb1f9e8ac7618ba3eeafc223ca8a21f05593b02c8c7c0ea8a1fd1156",
+    "integration/runtime/llm.json": "5475c9ca0c9dee9f5edcdaea6d7fc3821ff17e4b67bcca1e8504e58cb5949eb8",
+    "integration/runtime/neo4j-sync-smoke.json": "adcf6fe16f3a1d71abeeeb7da09937a7a83d045ac847962f19d4d4f992dbcc0a",
+    "integration/runtime/index.json": "13569a886dae30cbb68cdae0bf3bc140250cc91630881c66c2c65630cfedf524",
+    "integration/runtime/neo4j-sync.json": "6ecf462aa52a8e8b87d06067c2aeb2c2731a4ac49ea2b8b93c5d2133b4fe8fb0",
+    "integration/runtime/ollama-models.json": "7d23e0ce4b3a579d3c78fbbef83f56f5a04ee229ffb5932061b8c47984711a16",
+    "integration/runtime/ollama-model-info.json": "5a1bb7e8ceea5fb90086551d19caffd255885860c754e01da7e792fc3a2dabb0",
+    "exports/16000649294-metadata.json": "9331f3bc5f735b1053d12371804432d8ee8877ceb8926cd50d02df6bdd6b2e3b",
+    "exports/inventory.json": "96314b766ec291a94752ab7d4a7c7832d0ad82ae782830043196d9de08d3ca26",
+    "exports/15999919440-metadata.json": "984beb1890ea46a334efecfb6c875a05f6ba59649ea486fb191ac9ceabbfa296",
+    "exports/keum-581-models.zip": "9244f5a9dd4addbee10d1267d0b66c57c817552ef8b23502054221e0ee8e37ad",
+    "exports/keum-workbench-smoke.zip": "31e2111639cf501ea27f972d4c28b826ff3517d1c2a4a8b460f6d5b42713ec3b",
+    "exports/16000589761-metadata.json": "76778499dbfc6a65f2f4258697f482c1bdeeb670e81f2b6007083a597a514831",
+    "exports/keum-bibliography-audit.zip": "1b75e3581da755ab96f20b06d9ef122ac9f7a90869ce0ddef9ed1756c80c7be9",
+    "unit-docs/README.md": "eefa5baf9e37f497ffdcf250068f27fb0706885323cfa568f567bf65b18b4e66",
+    "unit-docs/reconstruction-job.log.gz": "e176b7f3aa05710bbf2d6f5e84b3534ddd50cc467584daf51f7b178d28b972f4",
+    "unit-docs/mkdocs-github-jobs.json": "680e5e764c3dd5774f1b9e5075543800932bd0ad7a6cf82cd082ebea83e19d1f",
+    "unit-docs/reconstruction-github-run.json": "4be4dc7e42ff9ff70023e5a94363811754dd712c66e7f85d001c1e897f466b6d",
+    "unit-docs/concept-github-jobs.json": "3eda2086fa8b57443c25ee9af9fdb58c1c0aa9339c8569c01e4437a9a387d6c7",
+    "unit-docs/job-log-inventory.json": "6b085205a80cdc5acf828bf1e33ce0e9eae2f111f33b682056df35fdb28cb092",
+    "unit-docs/mkdocs-github-run.json": "ee4054361ec1bbbf23435a409c94a86b6fd6df08041086c6e3c416121d6860c9",
+    "unit-docs/concept-github-run.json": "e4b65d73fffaf45a584ca11937387455d153731c6a21875a1a20bd38912a32c1",
+    "unit-docs/mkdocs-github-artifacts.json": "f7417e1fb877d3f5934f143cc38ad9e2905476e8f5ac6776507d09441efcd6f6",
+    "unit-docs/github-checkout-commit.json": "e6112aa4d73a7842836e76e0217d51b2eb9c0984b4ab9caa9256d286e3022472",
+    "unit-docs/mkdocs-job.log.gz": "71a35e384d5cfa22f155ebd8b8ab363b7b6331379ca0727320b393a68d587312",
+    "unit-docs/reconstruction-github-artifacts.json": "11b1786cf35576e6b7add80777084a76c17edb43d10fd4f37aa42bb1cbd44673",
+    "unit-docs/reconstruction-github-jobs.json": "883a8f4ce691f8bf0961774ac4fcb4359a1499159a0f14112226b07b5de96632",
+    "unit-docs/concept-github-artifacts.json": "b10f563c8b3e8172cfe0f19cda3d00c44ff5d4a6e6d9a563ac54a3139b68fd6c",
+    "unit-docs/summary.json": "cfe87a1ed620b3e77aa2e44f7a81fd6078b38ceef463ded34af947a38946984b",
+    "unit-docs/manifest.json": "c8de4b307b73c22a96094defc8fa7c003d6139b6dd068d145fdf35a85e78a86a",
+    "unit-docs/concept-job.log.gz": "f4c4ee00f097778c38fb4c40cda126832c16d7127f56adedebf7a3461076962f",
+    "evidence-audit/github-run.json": "74c20bd53755fb93e244443be2159abcded00f438bed695edddb792146af9191",
+    "evidence-audit/github-jobs.json": "fb0a23da7a3d52d0847bf6ddb24dd09e352aed284b268d0918824ba207a6129d",
+    "evidence-audit/github-artifacts.json": "39c4b4956397d4f37035699390307044e9e0c8e6bc02fee9227520df105447ec",
+    "evidence-audit/artifact.zip": "5870516b5666ac1a5321c1fffbb3cd2f8c46b1d2557dc8a5c90b4326c336781f",
+    "evidence-audit/manifest.json": "9a4dbd82d78c63d0a666979aaef77eb1c2ae66d84e4b511805e0ab1374fef850",
+    "evidence-audit/members/historical-ci.json": "16c31e47cef1b373a7fd940feefe2216a9f71e075374773bbcdb0dbec1e2cefc",
+    "evidence-audit/members/first-isolated-replay.json": "3cc4b3b873fe50ea6c02e5117f28d873188ca7b17f6a8befbe62897aecd9bb10",
+    "evidence-audit/members/emulator-review-packet/knowledge-capture.json": "6279eaa8165939db6f0497285aaa17b045b8848e18f796fc073ee03e411e801a",
+    "evidence-audit/members/emulator-review-packet/knowledge-audit.json": "94f54e87406aafec87330c3eb90518902103c7b181bd6ef95adf0fa121cbbe06",
+    "evidence-audit/members/emulator-review-packet/atlas-audit.json": "be4063c313385b389bf03b4a76ead1aff8a04aa83178243ce3171c00abdd8c86",
+    "evidence-audit/members/emulator-review-packet/atlas-capture.json": "305eed9ac9112bdce67c900c94e8f1fac81423ea907890f315f352f437316abc",
+    "evidence-audit/members/emulator-review-packet/operator-template.json": "8e8955d54701c1d6ed95846f031fa533a98817f608cc09d2aaba5bbdf3210310",
+    "evidence-audit/members/emulator-review-packet/manifest.json": "eefd5b9d2bfb113dc51d6c72d36ab2ac02440c1a7a990071c67dce5d3f0fcc8e"
+  }
+}

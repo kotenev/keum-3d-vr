@@ -119,7 +119,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "subject_first_registry_selection.v8")
+                                 "subject_first_registry_selection.v9")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])

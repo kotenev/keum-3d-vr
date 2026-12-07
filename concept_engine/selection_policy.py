@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v8"
+POLICY_VERSION = "subject_first_registry_selection.v9"
 SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v4"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
@@ -208,6 +208,9 @@ _QUANTITY_REQUEST_WORDS = {"number", "numerical", "value", "values", "measured",
 _UNIT_FAMILIES = {
     "electric_charge": (r"(?:[µμukmn]?C|(?:мк|м|н|к)?Кл|(?i:(?:micro|milli|nano|kilo)?coulombs?|(?:микро|милли|нано|кило)?кулон(?:а|ов|ах|ы)?))", {"coulomb", "coulombs", "кулон", "кулона", "кулонах", "кулоны", "кулонов"}),
     "magnetic_flux_density": (r"(?:[µμumn]?T|(?:мк|м|н)?Тл|(?i:(?:micro|milli|nano)?teslas?|(?:микро|милли|нано)?тесл(?:а|ах|ы)?))", {"tesla", "teslas", "тесла", "теслах", "теслы", "тесл"}),
+    # Compound electric-field units are one dimension. Neither bare volts nor
+    # the metre in V/m supplies this quantity or an independent length value.
+    "electric_field_strength": (r"(?:[µμumk]?V\s*/\s*m|(?:мк|м|к)?В\s*/\s*м|(?i:(?:micro|milli|kilo)?volts?\s+per\s+met(?:er|re)s?|(?:микро|милли|кило)?вольт(?:а|ов)?\s+на\s+метр))", set()),
     "mass": (r"(?:kg|g|mg|кг|г|мг|(?i:(?:micro|milli|kilo)?grams?|(?:микро|милли|кило)?грамм(?:а|ов|ах|ы)?))", {"kilogram", "kilograms", "grams", "килограммах", "килограмм", "килограмма", "килограммов"}),
     "length": (r"(?:km|cm|mm|nm|[µμu]?m|(?:мк|м|с|н|к)?м|(?i:(?:nano|micro|milli|centi|kilo)?met(?:er|re)s?|(?:нано|микро|милли|санти|кило)?метр(?:а|ов|ах|ы)?))", {"meter", "meters", "metre", "metres", "centimeter", "centimeters", "centimetre", "centimetres", "millimeter", "millimeters", "millimetre", "millimetres", "метрах", "метр", "метра", "метров", "сантиметр", "сантиметра", "сантиметров", "сантиметрах", "миллиметр", "миллиметра", "миллиметров", "миллиметрах"}),
     "energy": (r"(?:[µμumk]?J|(?:мк|м|к)?Дж|(?i:(?:micro|milli|kilo)?joules?|(?:микро|милли|кило)?джоул(?:ь|я|ей|ях|и)))", {"joule", "joules", "джоуль", "джоуля", "джоулях", "джоулей"}),
@@ -219,7 +222,10 @@ _UNIT_FAMILIES = {
 _NUMBER = r"(?<![\w.])[+-]?(?:\d+(?:[.,]\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
 # Do not take A from A/m², rpm from rpm/s, or m from m^2. A prefix
 # of a compound unit cannot supply a different physical dimension.
-_UNIT_END = r"(?!\w)(?!\s*(?:[/^·*]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]))"
+_UNIT_END = (
+    r"(?!\w)(?!\s*(?:[/^·*]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]))"
+    r"(?!\s*(?i:(?:per|squared|cubed)\b|на\s+(?:метр\w*|секунд\w*|час\w*|квадрат\w*|куб\w*)\b|в\s+(?:квадрат\w*|куб\w*)\b))"
+)
 _DENIED_CALIBRATION = re.compile(
     r"\b(?:not|no|without|unmeasured|uncalibrated|unknown|unspecified|unestablished)\b"
     r"|\b(?:не|нет|без)\b|неустановлен|неизвестн|неопредел[её]н", re.I)
@@ -232,6 +238,7 @@ _MODEL_SCALE_SCOPE = re.compile(
 _RELATION_TO_VALUE = re.compile(r"=|\b(?:represents?|corresponds?|maps?|equals?|is|are)\b|соответств\w*|равн\w*|означа\w*", re.I)
 _QUANTITY_WORDS = {
     "electric_charge": {"charge", "заряд"}, "magnetic_flux_density": {"field", "induction", "поле", "индукция"},
+    "electric_field_strength": {"field", "strength", "поле", "поля", "напряженность", "напряжённость"},
     "mass": {"mass", "масса"}, "length": {"length", "distance", "длина", "расстояние"},
     "energy": {"energy", "энергия"}, "frequency": {"frequency", "частота"},
     "electric_current": {"current", "currents", "ток", "тока", "токи"},
@@ -283,6 +290,8 @@ _MEASUREMENTS = {
     "charge": ("electric_charge", r"\bcharge\b|\bзаряд\w*"),
     "current": ("electric_current", r"\bcurrents?\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b"),
     "rotation_speed": ("angular_speed", r"\b(?:rotation(?:al)?|angular)\s+speeds?\b|\bскорост\w*\s+вращени\w*|\bуглов\w*\s+скорост\w*"),
+    "magnetic_field": ("magnetic_flux_density", r"\b(?:magnetic[-\s]+(?:field|flux\s+density)|flux\s+density|(?:micro|milli|nano)?teslas?)\b|\b(?:магнитн\w*\s+(?:пол\w*|индукци\w*)|(?:микро|милли|нано)?тесл\w*)"),
+    "electric_field": ("electric_field_strength", r"\b(?:electric(?:al)?[-\s]+field(?:\s+strength)?|volts?\s+per\s+met(?:er|re)s?)\b|\b(?:напряж[её]нност\w*\s+(?:электрическ\w*\s+)?пол\w*|электрическ\w*\s+пол\w*|вольт\w*\s+на\s+метр\w*)"),
 }
 _CURRENT_ADJECTIVE = re.compile(
     r"\bcurrent(?=\s+(?:(?:values?\s+of)\s+)?(?:(?:the|its|measured|calibrated|recorded|exact|numerical)\s+){0,4}(?:"
@@ -299,6 +308,46 @@ _MEASUREMENT_UNCERTAINTY = re.compile(
     r"|\buncertaint(?:y|ies)\s+(?:of|in)\s+(?:the\s+)?measurements?\b"
     r"|\bпогрешност\w*(?:\s+измерени\w*)?\b"
     r"|\b(?:измерительн\w*|стандартн\w*|численн\w*)\s+неопредел[её]нност\w*", re.I)
+_CONFIDENCE_INTERVAL = re.compile(
+    r"\bconfidence\s+intervals?\b|\bci\b|\bдоверительн\w*\s+интервал\w*|\bди\b", re.I)
+_CONTROLLED_STUDY = re.compile(
+    r"\b(?:controlled|randomi[sz]ed)\s+(?:(?:clinical|laboratory|pilot|double[-\s]blind)\s+){0,2}(?:stud(?:y|ies)|trials?|experiments?)\b"
+    r"|\bcontrol\s+group\b|\bконтролируем\w*\s+(?:исследован\w*|испытан\w*|эксперимент\w*)"
+    r"|\bрандомизированн\w*\s+(?:клиническ\w*\s+)?(?:исследован\w*|испытан\w*|эксперимент\w*)"
+    r"|\bконтрольн\w*\s+групп\w*", re.I)
+_EXPERIMENT = re.compile(
+    r"\b(?:experiments?|trials?|stud(?:y|ies))\b|\b(?:эксперимент\w*|исследован\w*|испытан\w*)", re.I)
+_EFFECT_SIZE = re.compile(
+    r"\b(?:effect\s+sizes?|mean\s+difference|risk\s+ratio|odds\s+ratio)\b"
+    r"|\b(?:размер\w*|величин\w*)\s+эффект\w*|\bразност\w*\s+средних\b"
+    r"|\bотношени\w*\s+(?:рисков|шансов)\b", re.I)
+_EXPERIMENTAL_RESULT = re.compile(
+    r"\b(?:experimental|empirical)\s+(?:proof|evidence|confirmation|results?|findings?)\b"
+    r"|\b(?:results?|findings?|evidence)\s+(?:of|from)\s+(?:\w+\s+){0,3}(?:experiment|trial|study)\b"
+    r"|\b(?:establish|prove|verify|validate|demonstrate|confirm)\s+experimentally\b"
+    r"|\bexperimentally\s+(?:establish|prove|verify|validate|demonstrate|confirm)\b"
+    r"|\bэкспериментальн\w*\s+(?:доказательств\w*|подтвержден\w*|подтверждён\w*|результат\w*)"
+    r"|\bрезультат\w*\s+(?:\w+\s+){0,2}(?:эксперимент\w*|исследован\w*|испытан\w*)"
+    r"|\b(?:докаж\w*|подтверд\w*|установ\w*|проверь\w*)\s+экспериментально\b"
+    r"|\bэкспериментально\s+(?:докаж\w*|подтверд\w*|установ\w*|проверь\w*)", re.I)
+_AFFIRMATIVE_FINDING_REQUEST = re.compile(
+    r"\b(?:prov(?:e|ing)|establish|confirm|demonstrate|validate)\b"
+    r"|\b(?:докаж\w*|доказ\w*|подтверд\w*|установ\w*)", re.I)
+_OBSERVED_FINDING = re.compile(
+    r"\b(?:found|observed|reported|detected|measured|showed|yielded|documented|revealed)\s+\S"
+    r"|\b(?:did\s+not|failed\s+to)\s+(?:find|show|detect|observe|confirm|support)\s+\S"
+    r"|\b(?:обнаруж\w*|наблюдал\w*|измерен\w*|показал\w*|выявил\w*|зарегистрирован\w*)\s+\S", re.I)
+_NONFACTUAL_SCIENCE = re.compile(
+    r"\b(?:unknown|unavailable|unreported|unrecorded|unspecified|unmeasured|pending|awaiting|planned|"
+    r"proposed|hypothetical|simulated|predicted|expected|would|could|might|will)\b"
+    r"|\bprotocol\s+for\b|\btarget\s+(?:value|field|strength)\b"
+    r"|\b(?:неизвестн\w*|отсутству\w*|неизмеренн\w*|ожидаем\w*|планиру\w*|запланирован\w*|"
+    r"предполагаем\w*|гипотетическ\w*|смоделирован\w*|прогнозируем\w*)"
+    r"|\b(?:not|never|wasn't|weren't|isn't|aren't|hasn't|haven't|didn't)\s+(?:(?:actually|yet|been)\s+){0,2}(?:measur(?:e|ed)|record(?:ed)?|observ(?:e|ed)|report(?:ed)?|conduct(?:ed)?|perform(?:ed)?|made|known|available|given|provided)\b"
+    r"|\bне\s+(?:измер\w*|приведен\w*|приведён\w*|записан\w*|проведен\w*|проведён\w*|наблюдал\w*|оцен\w*|указан\w*)", re.I)
+_SCIENCE_OTHER_SCOPE = re.compile(
+    r"\b(?:example|background|unrelated|another|neighbou?ring)\b|\be\.g\.|\bother\s+(?:study|experiment|device|sample)\b"
+    r"|пример|посторонн|справочн|друг(?:ой|ого|ая)", re.I)
 _SCHEDULE = r"\b(?:schedule|timetable)\b|\bрасписани\w*\b"
 _CALENDAR_DATE = re.compile(
     r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})\b"
@@ -498,6 +547,44 @@ def _recorded_assertion_lookup(text):
     return bool(english or russian)
 
 
+def _scientific_request_text(names, query):
+    """Keep affirmative scientific detail requests in their own clause scope.
+
+    A request to quote a limitation, or 'do not give X', does not demand X.
+    A following independent request remains active. This grammar only finds
+    necessary literal fields; it does not decide the truth of a claim.
+    """
+    text = _query_without_named_labels(query, names) if query else " ".join(names["residual_words"])
+    parts = re.split(
+        r"[;:?!\n]+|\.(?=\s+\S)|\b(?:but|however|но|однако)\b"
+        r"|\b(?:and|и)\b(?=\s+(?:" + _REQUEST_DIRECTIVE + r"\b|do\s+not\b|не\s+))", text)
+    active = []
+    for part in parts:
+        # 'Do not omit X' is an instruction to include X, not a cancellation.
+        part = re.sub(r"\b(?:do\s+not|don['’]t)\s+(?:omit|exclude|skip|withhold|leave\s+out)\b"
+                      r"|\b(?:do\s+not|don['’]t)\s+forget\s+to\b"
+                      r"|\bне\s+(?:пропуска\w*|опуска\w*|исключа\w*|забуд\w*|забыва\w*)\b", " include ", part, flags=re.I)
+        # A negative request ends this local demand, including its noun list.
+        # 'not only X' is additive and is deliberately not a cancellation.
+        negative = re.search(
+            r"\b(?:do\s+not|don['’]t|never|without|без)\b|\bno\s+(?=(?:confidence|experimental|measured|доверительн\w*)\b)|\bnot\b(?!\s+only\b)"
+            r"|\bне\b(?!\s+только\b)", part, re.I)
+        if negative:
+            part = part[:negative.start()]
+        if not part.strip() or _reported_absence_request(" ".join(words(part))):
+            continue
+        if re.search(r"\b(?:wording|statement|text|формулировк\w*|текст\w*|утверждени\w*)\b", part, re.I) and re.search(
+                r"\b(?:quote|quoting|verbatim|процитир\w*|цитат\w*|дословн\w*)\b", part, re.I) and not re.search(
+                r"\b(?:numerical|numeric|exact|values?|численн\w*|точн\w*|значени\w*)\b", part, re.I):
+            continue
+        active.append(part)
+    return " ".join(active)
+
+
+def _electric_field_unit_requested(text):
+    return bool(re.search(_UNIT_FAMILIES["electric_field_strength"][0] + _UNIT_END, text, re.I))
+
+
 def _requested_fields(names, query=""):
     # Full names are masked before intent detection. A number, 'Page' or
     # 'Degree' inside a title is not automatically a request for that field.
@@ -516,6 +603,7 @@ def _requested_fields(names, query=""):
         text = " ".join(value_clauses)
     classification = bool(_CLASSIFICATION.search(text))
     descriptive = classification or bool(_DESCRIPTIVE_LOOKUP.search(text))
+    scientific_text = _scientific_request_text(names, query)
     fields = []
     precise_page = re.search(r"\bpage\s+number\b|\bномер\w*\s+(?:печатн\w*\s+)?страниц\w*|\b(?:exact|точн\w*)\s+(?:printed\s+|печатн\w*\s+)?(?:page|страниц\w*)", text, re.I)
     precise_page = precise_page or _explicit_detail_request(text, r"pages?|страниц\w*")
@@ -547,8 +635,13 @@ def _requested_fields(names, query=""):
             and not (assertion_lookup and formula_topic and not precise_formula)):
         fields.append({"field": "formula"})
     for quantity, (family, pattern) in _MEASUREMENTS.items():
-        quantity_text = _CURRENT_ADJECTIVE.sub("", text) if quantity == "current" else text
+        quantity_text = (scientific_text if quantity in {"magnetic_field", "electric_field"} else
+                         _CURRENT_ADJECTIVE.sub("", text) if quantity == "current" else text)
         unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(quantity_text)))
+        if quantity == "electric_field":
+            unit_requested = _electric_field_unit_requested(quantity_text)
+        if quantity == "magnetic_field":
+            unit_requested |= bool(re.search(r"\b(?:in|в)\s+(?:t|тл)\b", quantity_text, re.I))
         direct_quantity_question = re.search(r"^(?:what\s+is\s+(?:the\s+)?|каков[ао]?\s+)(?:" + pattern + r")", quantity_text, re.I)
         # In English 'current measured diameter' uses current as an adjective,
         # not as an additional electric quantity. A unit, plural noun or an
@@ -557,7 +650,9 @@ def _requested_fields(names, query=""):
                 r"\bcurrents\b|\b(?:electric(?:al)?|measured|calibrated)\s+current\b"
                 r"|\bcurrent\s+(?:value|measurement|is|equals)\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b", quantity_text, re.I):
             continue
-        if re.search(pattern, quantity_text, re.I) and (_VALUE_REQUEST.search(quantity_text) or unit_requested or direct_quantity_question):
+        quantity_present = bool(re.search(pattern, quantity_text, re.I)) or (
+            quantity in {"magnetic_field", "electric_field"} and unit_requested)
+        if quantity_present and (_VALUE_REQUEST.search(quantity_text) or unit_requested or direct_quantity_question):
             fields.append({"field": "measured_" + quantity, "quantity_family": family,
                            "quantity": quantity})
     if re.search(_SERIAL_NUMBER, text, re.I) and (not classification or _explicit_detail_request(text, _SERIAL_NUMBER)):
@@ -565,6 +660,25 @@ def _requested_fields(names, query=""):
     if _MEASUREMENT_UNCERTAINTY.search(text) and (not classification or _explicit_detail_request(
             text, _MEASUREMENT_UNCERTAINTY.pattern) or re.search(r"\b(?:exact|numerical|values?|точн\w*|численн\w*|значени\w*)\b", text, re.I)):
         fields.append({"field": "measurement_uncertainty"})
+    if _CONFIDENCE_INTERVAL.search(scientific_text) and (
+            not descriptive or _explicit_detail_request(scientific_text, _CONFIDENCE_INTERVAL.pattern)
+            or _VALUE_REQUEST.search(scientific_text)):
+        fields.append({"field": "confidence_interval"})
+    experiment_request = _EXPERIMENTAL_RESULT.search(scientific_text) or _EFFECT_SIZE.search(scientific_text)
+    experiment_request = experiment_request or (_CONTROLLED_STUDY.search(scientific_text) and (
+        _VALUE_REQUEST.search(scientific_text) or _AFFIRMATIVE_FINDING_REQUEST.search(scientific_text)
+        or _explicit_detail_request(scientific_text, _CONTROLLED_STUDY.pattern)
+        or re.search(r"\b(?:cite|привед\w*|результат\w*)\b", scientific_text, re.I)))
+    if experiment_request:
+        negative_claim = re.search(
+            r"\b(?:no|without)\s+(?:effect|difference|change|benefit)\b|\bdoes\s+not\s+(?:affect|change)\b"
+            r"|\b(?:отсутствие|отсутствия)\s+(?:эффекта|различий|изменений)\b"
+            r"|\bне\s+(?:влияет|изменяет)\b|\bнет\s+(?:эффекта|различий)\b",
+            _query_without_named_labels(query, names) if query else scientific_text, re.I)
+        fields.append({"field": "experimental_result",
+                       "controlled_required": bool(_CONTROLLED_STUDY.search(scientific_text)),
+                       "numerical_effect_required": bool(_EFFECT_SIZE.search(scientific_text)),
+                       "affirmative_finding_required": bool(_AFFIRMATIVE_FINDING_REQUEST.search(scientific_text) and not negative_claim)})
     if re.search(_SCHEDULE, text, re.I) and (not descriptive or _explicit_detail_request(text, _SCHEDULE) or (
             not classification and re.search(r"\b(?:future|upcoming|next|будущ\w*|предстоящ\w*|ближайш\w*)\b", text, re.I))):
         standard = next((name.upper() for name in ("utc", "gmt") if name in words(text)), None)
@@ -634,6 +748,10 @@ _FIELD_CLAUSE_HEADS = {
     "ordered_procedure": r"procedure|steps|sequence|процедур\w*|шаг\w*|последовательност\w*",
     "instrument_serial_number": _SERIAL_NUMBER,
     "measurement_uncertainty": _MEASUREMENT_UNCERTAINTY.pattern,
+    "measured_magnetic_field": _MEASUREMENTS["magnetic_field"][1] + r"|\bB\s*=",
+    "measured_electric_field": _MEASUREMENTS["electric_field"][1] + r"|\bE\s*=",
+    "confidence_interval": _CONFIDENCE_INTERVAL.pattern,
+    "experimental_result": _EXPERIMENT.pattern + r"|" + _EFFECT_SIZE.pattern,
     "event_schedule": _SCHEDULE,
 }
 _FIELD_JOINER = r"(?:but|whereas|while|and|но|а|однако|и|тогда\s+как)"
@@ -672,9 +790,106 @@ def _independent_field_clauses(sentence, kind):
     return parts + [sentence[start:]]
 
 
+def _scientific_field_clauses(description, kind):
+    """Literal scientific clauses, with denial scoped to the requested fact.
+
+    A stated null finding is a result. Likewise 'no adverse events' does not
+    erase a measured field in the same sentence. Planned observations, denied
+    measurements and unavailable bounds do not supply a literal result.
+    """
+    own = _FIELD_CLAUSE_HEADS[kind]
+    denied = re.compile(
+        r"\b(?:no|without)\s+(?:(?:actual|recorded|observed|measured|available|controlled|experimental|clinical|laboratory|randomi[sz]ed)\s+){0,3}(?:" + own + r")"
+        r"|\b(?:not|isn't|wasn't|aren't|weren't)\s+(?:[+-]?\d|\[|\(|known|available|established|confirmed)"
+        r"|\bне\s+(?:[+-]?\d|равн\w*|установлен\w*|подтвержден\w*|подтверждён\w*)", re.I)
+    return [clause.strip()
+            for sentence in re.split(r"(?<=[.!?])\s+|;\s+(?=[^\W\d_])|\n+", description)
+            for clause in _independent_field_clauses(sentence, kind)
+            if clause.strip() and not _NONFACTUAL_SCIENCE.search(clause)
+            and not _SCIENCE_OTHER_SCOPE.search(clause) and not denied.search(clause)]
+
+
+def _confidence_interval_statements(sentences):
+    # Two finite, ordered bounds are necessary. A confidence percentage,
+    # sample count, p value or ± uncertainty alone is not an interval.
+    pairs = re.compile(
+        r"[\[(]\s*(" + _NUMBER + r")\s*[,;]\s*(" + _NUMBER + r")\s*[\])]"
+        r"|(" + _NUMBER + r")\s*(?:to|through|до|[-–—])\s*(" + _NUMBER + r")", re.I)
+    supported = []
+    for sentence in sentences:
+        if not _CONFIDENCE_INTERVAL.search(sentence):
+            continue
+        for match in pairs.finditer(sentence):
+            lower, upper = [float(value.replace(",", ".")) for value in match.groups() if value is not None]
+            if math.isfinite(lower) and math.isfinite(upper) and lower <= upper:
+                supported.append(sentence)
+                break
+    return supported
+
+
+def _experimental_result_statements(sentences, field):
+    # A study title, its year and n=100 are not observed findings. Context and
+    # an explicit result may span sentences in this record, but are never
+    # borrowed from another record. Present cues still require entailment by
+    # the selector and are never independent experimental verification.
+    sentences = [sentence for sentence in sentences if not re.search(
+        r"\b(?:no|without)\s+(?:(?:experimental|observed|actual|reported|usable|available)\s+){0,3}(?:results?|findings?|data)\b"
+        r"|\b(?:результат\w*|данн\w*)\s+не\s+(?:приведен\w*|приведён\w*|опубликован\w*|получен\w*)", sentence, re.I)]
+    context = [sentence for sentence in sentences if _EXPERIMENT.search(sentence)]
+    if not context or (field["controlled_required"] and not any(_CONTROLLED_STUDY.search(s) for s in context)):
+        return []
+    effect_value = re.compile(
+        r"(?:" + _EFFECT_SIZE.pattern + r")\s*(?:(?:was|is|of|equal\s+to|составил\w*|равн\w*)\s*)?"
+        r"[:=]?\s*(?:(?:Cohen['’]s\s+)?[dgr]\s*=\s*)?(" + _NUMBER + r")", re.I)
+    negative_finding = re.compile(
+        r"\b(?:no|without)\s+(?:evidence|effect|difference|support|benefit)\b"
+        r"|\b(?:did\s+not|failed\s+to)\s+(?:find|show|detect|observe|confirm|support|establish|demonstrate)\b"
+        r"|\b(?:не\s+(?:обнаруж\w*|выявил\w*|подтверд\w*)|нулев\w*\s+эффект\w*)"
+        r"|\b(?:отсутствие|отсутствия)\s+(?:эффекта|различий|подтверждения)\b", re.I)
+    findings = []
+    for sentence in sentences:
+        if field["affirmative_finding_required"] and negative_finding.search(sentence):
+            continue
+        effects = [match for match in effect_value.finditer(sentence)
+                   if math.isfinite(float(match.group(1).replace(",", ".")))]
+        if field["numerical_effect_required"]:
+            valid = bool(effects)
+        else:
+            # A compact experimental results entry can state a physical value
+            # as a labelled number instead of a prose past-tense verb.
+            structured = re.search(r"(?:" + _EXPERIMENT.pattern + r")\s*[:=]|\b(?:results?|результат\w*)\s*[:=]", sentence, re.I)
+            physical_value = structured and any(math.isfinite(float(match.group(1).replace(",", ".")))
+                for unit, _ in _UNIT_FAMILIES.values()
+                for match in re.finditer(r"(" + _NUMBER + r")\s*(?:" + unit + r")" + _UNIT_END, sentence))
+            observed = _OBSERVED_FINDING.search(sentence)
+            # Reporting recruitment, authorship or a sample count is study
+            # metadata, not an outcome. Keep explicit effects/physical results
+            # above independent of this narrow exclusion.
+            metadata_only = re.search(
+                r"\b(?:reported|documented|showed)\s+(?:(?:only|its|their|the|a|an)\s+){0,3}"
+                r"(?:sample\s+(?:size|count)|recruitment|authorship|authors?|funding|registration|methods?|methodology|protocol|year)\b"
+                r"|\b(?:сообщил\w*|указал\w*|приведен\w*|приведён\w*)\s+(?:только\s+)?"
+                r"(?:размер\w*\s+выборк\w*|объ[её]м\w*\s+выборк\w*|методик\w*|автор\w*)", sentence, re.I)
+            valid = bool(effects or (observed and not metadata_only) or physical_value)
+        if valid:
+            findings.append(sentence)
+    # Retain exact source fragments; do not manufacture a merged experiment.
+    return list(dict.fromkeys(context + findings)) if findings else []
+
+
 def _field_statements(row, field):
     description = row["description"]
     kind = field["field"]
+    if kind in {"measured_magnetic_field", "measured_electric_field", "confidence_interval", "experimental_result"}:
+        sentences = _scientific_field_clauses(description, kind)
+        if kind == "confidence_interval":
+            return _confidence_interval_statements(sentences)
+        if kind == "experimental_result":
+            return _experimental_result_statements(sentences, field)
+        unit = _UNIT_FAMILIES[field["quantity_family"]][0]
+        pattern = re.compile(r"(" + _NUMBER + r")\s*(?:" + unit + r")" + _UNIT_END)
+        return [sentence for sentence in sentences if any(
+            math.isfinite(float(match.group(1).replace(",", "."))) for match in pattern.finditer(sentence))]
     # Keep field-bearing clauses separate from parenthetical/adjacent caveats:
     # an unknown page does not erase a stated filename, and unknown authorship
     # does not erase a page. Every emitted fragment remains literal source text.
@@ -818,6 +1033,12 @@ def selection_contract(context):
             else:
                 missing_attribution.append(cid)
     families = [family for family, (_, aliases) in _UNIT_FAMILIES.items() if aliases.intersection(residual)]
+    if _electric_field_unit_requested(_query_without_named_labels(context.get("query", ""), names)):
+        families.append("electric_field_strength")
+        # A metre in volts/metre does not ask for independent length calibration.
+        if not re.search(_MEASUREMENTS["length"][1] + r"|" + _MEASUREMENTS["distance"][1],
+                         " ".join(residual), re.I):
+            families = [family for family in families if family != "length"]
     conversion_positions = [index for index, word in enumerate(residual) if word in _CONVERSION_WORDS]
     positive_conversion = any(not _NEGATION_WORDS.intersection(residual[max(0, index - 2):index])
                               for index in conversion_positions)

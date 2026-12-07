@@ -68,6 +68,48 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn(target["id"],json.dumps(analysis))
         self.assertEqual(json.loads(payload["messages"][1]["content"])["records"],[target])
 
+    def test_missing_data_guard_precedes_subject_without_changing_model_call_records_or_raw_output(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        target={"id":"synthetic:slate","label":"Slate Dial","description":"A symbolic dial with unrecorded parameters."}
+        neighbor={"id":"synthetic:gauge","label":"Silver Gauge",
+                  "description":"Printed page 22. One model unit represents 2 C."}
+        for query,key,missing in (
+                ("Give the printed page number for Slate Dial.","missing_literal_fields",["printed_page"]),
+                ("Convert Slate Dial to coulombs.","missing_literal_calibration",["electric_charge"])):
+            with self.subTest(query=query):
+                pool={"query":query,"results":[{"concept":target},{"concept":neighbor}]}
+                raw='{"concept_ids":["synthetic:slate"]}'
+                response=MagicMock()
+                response.__enter__.return_value=io.StringIO(json.dumps({"choices":[{"message":{"content":raw}}]}))
+                with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test",
+                                               "KEUM_LLM_RETRIES":"0","KEUM_LLM_RESPONSE_FORMAT":"json_schema"}), \
+                     patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+                    # The model still receives the request. Even a response
+                    # violating the new instruction remains the actual raw output.
+                    self.assertEqual(synthesize(pool,selection_only=True),raw)
+                call.assert_called_once()
+                payload=json.loads(call.call_args.args[0].data)
+                user=json.loads(payload["messages"][1]["content"])
+                self.assertEqual(user["question"],query)
+                self.assertEqual(user["records"],[target,neighbor])
+                self.assertEqual(user["request_analysis"][key],missing)
+                self.assertNotIn(target["id"],json.dumps(user["request_analysis"]))
+                instruction=payload["messages"][0]["content"]
+                guard,subject=instruction.split("2. SUBJECT:",1)
+                self.assertIn("1. REQUIRED-DATA CHECK:",guard)
+                self.assertIn("missing_literal_fields or missing_literal_calibration is nonempty",guard)
+                self.assertIn('return {"concept_ids":[]} immediately',guard)
+                self.assertIn("Empty or absent blocker lists do not establish support",guard)
+                self.assertIn("3. FACTS:",subject)
+                schema=payload["response_format"]["json_schema"]["schema"]
+                self.assertEqual(schema["properties"]["concept_ids"]["items"]["enum"],[target["id"],neighbor["id"]])
+                self.assertEqual(schema["properties"]["concept_ids"]["maxItems"],2)
+                self.assertEqual(schema["required"],["concept_ids"])
+                self.assertFalse(schema["additionalProperties"])
+                self.assertEqual((payload["temperature"],payload["max_tokens"]),(0,96))
+
     def test_category_context_still_calls_model_and_preserves_a_raw_refusal(self):
         import io,json
         from unittest.mock import patch, MagicMock
@@ -84,8 +126,35 @@ class KnowledgeTests(unittest.TestCase):
         payload=json.loads(call.call_args.args[0].data)
         analysis=json.loads(payload["messages"][1]["content"])["request_analysis"]
         self.assertEqual(analysis["intent"],"registry_classification")
+        self.assertEqual(analysis["named_subjects"],[target["label"]])
         self.assertNotIn("requested_fields",analysis)
         self.assertIn("member entry",payload["messages"][0]["content"])
+
+    def test_named_relationship_keeps_all_records_and_does_not_force_named_ids(self):
+        import io,json
+        from unittest.mock import patch, MagicMock
+        from knowledge_platform import synthesize
+        items=[{"id":"synthetic:lens","label":"Cedar Lens","description":"A light source."},
+               {"id":"synthetic:prism","label":"Harbor Prism","description":"A receiving prism."},
+               {"id":"synthetic:link","label":"Optical Connection","description":"Cedar Lens illuminates Harbor Prism."}]
+        pool={"query":"How does Cedar Lens connect to Harbor Prism?","results":[{"concept":item} for item in items]}
+        raw='{"concept_ids":["synthetic:link"]}'
+        response=MagicMock()
+        response.__enter__.return_value=io.StringIO(json.dumps({"choices":[{"message":{"content":raw}}]}))
+        with patch.dict("os.environ",{"KEUM_LLM_BASE_URL":"http://localhost:11434/v1","KEUM_LLM_MODEL":"test",
+                                       "KEUM_LLM_RETRIES":"0","KEUM_LLM_RESPONSE_FORMAT":"json_schema"}), \
+             patch("knowledge_platform.urllib.request.urlopen",return_value=response) as call:
+            self.assertEqual(synthesize(pool,selection_only=True),raw)
+        call.assert_called_once()
+        payload=json.loads(call.call_args.args[0].data)
+        user=json.loads(payload["messages"][1]["content"])
+        self.assertEqual(user["records"],items)
+        self.assertEqual(user["request_analysis"]["named_subjects"],["Cedar Lens","Harbor Prism"])
+        self.assertNotIn("missing_literal_fields",user["request_analysis"])
+        self.assertIn("For a direct lookup or classification",payload["messages"][0]["content"])
+        self.assertIn("For relationship questions, match the requested relationship",payload["messages"][0]["content"])
+        self.assertEqual(payload["response_format"]["json_schema"]["schema"]["properties"]["concept_ids"]["items"]["enum"],
+                         [item["id"] for item in items])
 
     def test_stored_wording_request_reaches_real_payload_without_fabricating_raw_selection(self):
         import io,json

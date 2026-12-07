@@ -16,6 +16,7 @@ from pathlib import Path
 if __package__:
     from .bibliography_dedup import isbn13
     from .primary_author_evidence import MODES as PRIMARY_MODES, validate_author_only_result, verify_primary_author
+    from .primary_metadata_review import canonical_primary_review, validate_primary_metadata_result, verify_primary_metadata
     from .review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
         normalize, normalize_doi, require_https, validate_candidate,
         validate_provenance, validate_snapshot)
@@ -24,6 +25,7 @@ if __package__:
 else:
     from bibliography_dedup import isbn13
     from primary_author_evidence import MODES as PRIMARY_MODES, validate_author_only_result, verify_primary_author
+    from primary_metadata_review import canonical_primary_review, validate_primary_metadata_result, verify_primary_metadata
     from review_identity import (REVIEW_SCHEMA, bound_candidates, candidate_doi,
         normalize, normalize_doi, require_https, validate_candidate,
         validate_provenance, validate_snapshot)
@@ -49,7 +51,8 @@ def reviewed_record(row, review):
         raise ValueError("Unsupported reviewed metadata override")
     if updates and (not isinstance(review.get("metadata_note"), str) or not review["metadata_note"].strip()):
         raise ValueError("Reviewed metadata overrides require an explicit sourced rationale")
-    result = {key: copy.deepcopy(row[key]) for key in OVERRIDE_FIELDS if row.get(key) is not None}
+    # Stable field order is required for exact-byte replay across Python processes.
+    result = {key: copy.deepcopy(row[key]) for key in sorted(OVERRIDE_FIELDS) if row.get(key) is not None}
     result.update(copy.deepcopy(updates))
     if "doi" in updates and normalize_doi(updates["doi"]) != candidate_doi(row):
         raise ValueError("DOI identity changes require a separate editorial identity review")
@@ -120,11 +123,15 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
     """
     if primary_mode not in PRIMARY_MODES:
         raise ValueError("Unknown primary evidence mode")
-    candidates, reviews, digest = bound_candidates(discovery_bytes, review_manifest, REVIEW_SCHEMA, "reviews")
+    if not isinstance(review_manifest, dict) or review_manifest.get("schema") != REVIEW_SCHEMA:
+        raise ValueError("Snapshot-bound v2 review manifest required; migrate eligible historical decisions first")
     metadata_snapshots = verified_metadata_snapshots(review_manifest, metadata_bytes)
+    candidates, reviews, digest = bound_candidates(discovery_bytes, review_manifest, REVIEW_SCHEMA, "reviews",
+        primary_metadata_context={"metadata_snapshots": metadata_snapshots, "evidence_bytes": primary_evidence_bytes,
+                                  "source_bytes": primary_source_bytes, "mode": primary_mode})
     catalog, references = copy.deepcopy(catalog), copy.deepcopy(references)
     concepts = {x["id"]: x for x in catalog}
-    accepted, decisions, primary_verifications = [], [], []
+    accepted, decisions, primary_verifications, metadata_verifications = [], [], [], []
     for review in reviews:
         if review.get("status") != "approved":
             decisions.append({"candidate_id": review["candidate_id"], "status": "not_approved"})
@@ -137,6 +144,14 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
         correction = review.get("metadata_correction")
         primary_binding = review.get("primary_author_evidence")
         primary_proof = None
+        metadata_proof = None
+        if "primary_metadata_review" in review:
+            if metadata_snapshots is None or "metadata_correction" in review or "primary_author_evidence" in review:
+                raise ValueError("Primary metadata exceptions require bound metadata and cannot combine with legacy corrections")
+            metadata_proof = verify_primary_metadata(original, review,
+                metadata_snapshots.get(candidate_doi(original), {}), primary_evidence_bytes,
+                primary_source_bytes, primary_mode, digest)
+            metadata_verifications.append(metadata_proof)
         if primary_binding is not None:
             if metadata_snapshots is None or correction is not None:
                 raise ValueError("Primary author exceptions require bound metadata and cannot be combined with other corrections")
@@ -155,8 +170,10 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
         if metadata_snapshots is not None:
             snapshot = metadata_snapshots.get(candidate_doi(original), {})
             verdict = metadata_check(verification_candidate, snapshot)
+            allowed_reasons = ({"author_or_contributor_mismatch"} if primary_proof else
+                               set(metadata_proof["allowed_metadata_reasons"]) if metadata_proof else set())
             unresolved = [reason for reason in verdict["reasons"]
-                          if primary_proof is None or verdict["status"] != "held_for_review" or reason != "author_or_contributor_mismatch"]
+                          if verdict["status"] != "held_for_review" or reason not in allowed_reasons]
             if unresolved:
                 raise ValueError("Candidate fails bound metadata verification: " + repr(unresolved))
             for review_field, snapshot_field in (("metadata_response_sha256", "response_sha256"),
@@ -170,11 +187,13 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
         if metadata_snapshots is not None:
             verdict = metadata_check(row, snapshot)
             unresolved = [reason for reason in verdict["reasons"]
-                          if primary_proof is None or verdict["status"] != "held_for_review" or reason != "author_or_contributor_mismatch"]
+                          if verdict["status"] != "held_for_review" or reason not in allowed_reasons]
             if unresolved:
                 raise ValueError("Reviewed metadata overrides fail bound verification: " + repr(unresolved))
             if primary_proof is not None:
                 validate_author_only_result(original, row, review, snapshot, primary_proof)
+            if metadata_proof is not None:
+                validate_primary_metadata_result(original, row, review, snapshot, metadata_proof)
             if row.get("publication_type") and row["publication_type"] != snapshot["message"].get("type"):
                 raise ValueError("Reviewed publication type disagrees with bound metadata")
         duplicates = duplicate_candidates(row, references["records"])
@@ -192,6 +211,8 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
                              "review_method": "AI-assisted metadata and thematic relevance review",
                              "locator": "Bibliographic metadata only; no page-level evidence",
                              "full_text_reviewed": False, "scientific_evidence_for_claim": False}}
+        if metadata_proof is not None:
+            record["review"]["primary_metadata_decision"] = canonical_primary_review(metadata_proof)
         references["records"].append(record)
         for concept_id in ids:
             concepts[concept_id]["bibliography"]["reference_ids"].append(rid)
@@ -202,6 +223,7 @@ def stage(catalog, references, discovery_bytes, review_manifest, *, metadata_byt
     return catalog, references, {"schema": "keum.bibliography.import.v2", "source_artifact_sha256": digest,
         "accepted": accepted, "accepted_count": len(accepted), "held_count": sum(d["status"] == "held_identity_review" for d in decisions),
         "decisions": decisions, "primary_author_evidence_verification": primary_verifications,
+        "primary_metadata_review_verification": metadata_verifications,
         "full_text_reviews_added": 0, "scientific_claims_verified": 0, **summary}
 
 
@@ -212,7 +234,7 @@ def main():
     parser.add_argument("--reviews", type=Path, required=True)
     parser.add_argument("--metadata-snapshot", type=Path, help="Required when the review manifest binds a metadata snapshot")
     parser.add_argument("--primary-evidence", type=Path, nargs="*", default=[], help="Pinned metadata-only primary evidence JSON snapshots")
-    parser.add_argument("--primary-source", type=Path, nargs="*", default=[], help="Actual HTML/PDF bytes required for new primary author corrections")
+    parser.add_argument("--primary-source", type=Path, nargs="*", default=[], help="Actual HTML/PDF or typed NLM XML bytes required for new metadata exceptions")
     parser.add_argument("--primary-mode", choices=sorted(PRIMARY_MODES), default="raw_source",
                         help="Select pinned_metadata_extraction explicitly only to replay a previously approved extraction")
     parser.add_argument("--output", type=Path, required=True)

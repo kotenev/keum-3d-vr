@@ -7,15 +7,16 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 605 |
-| Тематические связи «концепция — запись» | 7319 |
-| Записи с editor-reviewed-metadata | 585 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
-| Различные проверенные PDF-страницы | 34 |
+| Библиографические записи | 613 |
+| Тематические связи «концепция — запись» | 7329 |
+| Записи с editor-reviewed-metadata | 594 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
+| Различные проверенные PDF-страницы | 50 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 75 |
+| Различные проверенные JATS-таблицы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 88 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 602 |
+| Предварительные группы произведений | 610 |
 
 Каждый ID источника в таблице ведёт на точный URL из `references.json`. Полные реквизиты и ограничения приведены в [реестре источников](bibliography-expanded.md). Тематическая связь сохранена точно из `catalog.json` и не означает подтверждения утверждения.
 
@@ -26,9 +27,9 @@
 | ID | Концепция | Точные тематические ссылки | Отрывки | Научный флаг |
 | ---: | --- | --- | --- | --- |
 | <a id="concept-413"></a>413 | Classical Four Elements | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485] | нет | нет |
-| <a id="concept-414"></a>414 | Elemental Pentagram | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b] | нет | нет |
+| <a id="concept-414"></a>414 | Elemental Pentagram | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b] | [PAGE-EUCLID-IV11-REGULAR-PENTAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv11-regular-pentagon-2026-12-06) | нет |
 | <a id="concept-415"></a>415 | Macrocosm–Microcosm Correspondence | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-GOODRICK-CLARKE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-35928c2ee247bb93], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b], [REV-DOI-fec7dcecbe5841b7] | нет | нет |
-| <a id="concept-416"></a>416 | Circle–Triangle–Square Construction | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-9e9b942d602e30e1], [REV-DOI-f9e7a919352a2210] | нет | нет |
+| <a id="concept-416"></a>416 | Circle–Triangle–Square Construction | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-9e9b942d602e30e1], [REV-DOI-f9e7a919352a2210] | [PAGE-EUCLID-IV2-INSCRIBED-TRIANGLE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv2-inscribed-triangle-2026-12-06), [PAGE-EUCLID-IV6-INSCRIBED-SQUARE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv6-inscribed-square-2026-12-06) | нет |
 | <a id="concept-417"></a>417 | Planetary Metal Correspondences | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-LINDEN-ALCHEMY], [REV-GOODRICK-CLARKE], [REV-DOI-dfc3e79df1521d5f], [REV-DOI-d2652b80d1fda02d], [REV-DOI-c020dfef9a7d959a], [REV-DOI-c0545e3b69b58176], [REV-DOI-25aee012c4e9dbd1], [REV-DOI-89d8c79ef8bfe7c4], [REV-DOI-691d5c15ca8fc532], [REV-DOI-1114466eeeb41d31], [REV-DOI-6e10f3efee085de9], [REV-DOI-32e54d7213881599], [REV-DOI-5fc47c04f8960c6e], [REV-DOI-8ac4d2517364cc00], [REV-DOI-33f37cc10a34026b], [REV-DOI-f7f88a3137bacb4e], [REV-DOI-64f1037b3e5a234f], [REV-DOI-b21011d421f11485] | нет | нет |
 | <a id="concept-418"></a>418 | Spirit–Soul–Body Triad | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8b800670e3981fdf], [REV-DOI-ccc70fab390894c2], [REV-DOI-ce9ea3178d3c73e7], [REV-DOI-10ee8b4caecdfd17], [REV-DOI-3dd4a55b398121ff], [REV-DOI-b6f82dd46775a9c9], [REV-DOI-70aea71a74072edc], [REV-DOI-93c03b8fa83eae16], [REV-DOI-25af2b9e443d26f1], [REV-DOI-65554be2cc11f926], [REV-DOI-9d758a7aaf60200c], [REV-DOI-81f775ed8c5c4679], [REV-DOI-662eec1f81864b00], [REV-DOI-c14f3c183410ab01], [REV-DOI-0cce925b7dd95d10], [REV-DOI-35928c2ee247bb93], [REV-DOI-8d4192b69ca61a3a], [REV-DOI-50802784fda81dd8], [REV-DOI-208cda3e3f39fa05], [REV-DOI-10068622851a23ed], [REV-DOI-30897a2efd1edda9], [REV-DOI-b533bd2ad8cf9999], [REV-DOI-3756e9dc6791ddbe], [REV-DOI-fb7933da83cb7008], [REV-DOI-8057286ce097b78b] | нет | нет |
 | <a id="concept-419"></a>419 | Atma–Buddhi–Manas | [ESOT-AGRIPPA], [ESOT-HERMETICA], [ESOT-JUNG], [HIST-HANEGRAAFF], [ESOT-FORTUNE], [ESOT-REGARDIE], [MATH-EUCLID], [HIST-FAIVRE], [ESOT-HERMETIC-SEARCH], [EXP-ELIADE-FORGE], [EXP-FRAZER], [REV-DOI-8b800670e3981fdf], [REV-DOI-ccc70fab390894c2], [REV-DOI-ce9ea3178d3c73e7], [REV-DOI-10ee8b4caecdfd17], [REV-DOI-3dd4a55b398121ff], [REV-DOI-b6f82dd46775a9c9], [REV-DOI-70aea71a74072edc], [REV-DOI-93c03b8fa83eae16], [REV-DOI-25af2b9e443d26f1], [REV-DOI-65554be2cc11f926], [REV-DOI-9d758a7aaf60200c], [REV-DOI-81f775ed8c5c4679], [REV-DOI-662eec1f81864b00], [REV-DOI-c14f3c183410ab01], [REV-DOI-0cce925b7dd95d10], [ESOT-BLAVATSKY] | нет | нет |
@@ -243,7 +244,7 @@
 | <a id="concept-397"></a>397 | Ecka-LotA Light Grid | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-398"></a>398 | PKA Loti Light Grid | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-399"></a>399 | PCM LotE’ Light Grid | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
-| <a id="concept-400"></a>400 | Veca Lotum Two-Grid Embedding | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
+| <a id="concept-400"></a>400 | Veca Lotum Two-Grid Embedding | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | [PAGE-CHUNG-P7-COMPONENT-SPECTRA-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p7-component-spectra-2026-12-06) | нет |
 | <a id="concept-401"></a>401 | Sixty Shield Nodes per Light Grid | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-402"></a>402 | Twenty-Four Arcing Light Lines | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-403"></a>403 | Singular PCM LotE’ Light Grid | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-CHUNG], [MATH-NEWMAN], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
@@ -255,7 +256,7 @@
 | <a id="concept-436"></a>436 | Ecka-Lota Vertical Axis | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-437"></a>437 | PKA LotI Vertical Axis | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-438"></a>438 | PCM LotE Vertical Axis | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
-| <a id="concept-439"></a>439 | Four Diagonal Axes at 45 Degrees | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
+| <a id="concept-439"></a>439 | Four Diagonal Axes at 45 Degrees | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | [PAGE-EUCLID-I9-ANGLE-BISECTION-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-i9-angle-bisection-2026-12-06) | нет |
 | <a id="concept-440"></a>440 | Manifestation Transduction Sequence | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-441"></a>441 | Ecka-Veca Crystal Body Seed Atoms | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [ESOT-DEANE-I], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
 | <a id="concept-442"></a>442 | Standing-Wave Flame Radiation Units | [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-NIST], [TECH-GLTF], [MATH-COXETER], [MATH-EUCLID], [EXP-CRITCHLOW], [EXP-KITTEL], [EXP-WEYL] | нет | нет |
@@ -492,7 +493,7 @@
 
 | ID | Концепция | Точные тематические ссылки | Отрывки | Научный флаг |
 | ---: | --- | --- | --- | --- |
-| <a id="concept-21"></a>21 | Kathara Grid | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [ESOT-DEANE-I], [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-CHUNG], [MATH-NEWMAN], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
+| <a id="concept-21"></a>21 | Kathara Grid | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [ESOT-DEANE-I], [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-CHUNG], [MATH-NEWMAN], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | [PAGE-CHUNG-P2-NORMALIZED-LAPLACIAN-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p2-normalized-laplacian-2026-12-06) | нет |
 | <a id="concept-22"></a>22 | Kathara Signets | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [ESOT-DEANE-I], [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-23"></a>23 | Kathara Shields | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [ESOT-DEANE-I], [ESOT-DEANE-II], [ESOT-KATHARA], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-24"></a>24 | Divine Blueprint | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
@@ -515,12 +516,12 @@
 | <a id="concept-464"></a>464 | Anatomical Mandala Composition | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-465"></a>465 | Central Triangle and Eye Symbol | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-466"></a>466 | Nested Spiral Motifs | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DOI-1767a8ab56b723fa] | нет | нет |
-| <a id="concept-467"></a>467 | Radial Floral Symmetry | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-FIELD-GOLUBITSKY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-FARMER-GROUPS] | нет | нет |
+| <a id="concept-467"></a>467 | Radial Floral Symmetry | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-FIELD-GOLUBITSKY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-FARMER-GROUPS] | [PAGE-EUCLID-IV15-REGULAR-HEXAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv15-regular-hexagon-2026-12-06) | нет |
 | <a id="concept-468"></a>468 | Human Body and Geometry Overlay | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-469"></a>469 | Sacred Geometry Axis Composition | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-488"></a>488 | Exploded Multilayer Toroidal Assembly | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DOI-23c38c17335cf9b0], [REV-DOI-68d539276dc88d02], [REV-DOI-06aa05b4db13cfd2], [REV-DOI-f6112e13799673bf], [REV-DOI-a223f1e5f9c2ca7c], [REV-DOI-38ed8173e4b20890], [REV-DOI-f2609093bd6a95f2], [REV-DOI-4d0aca443fb5fa3d], [REV-DOI-5cdb2925f65897c0] | нет | нет |
 | <a id="concept-489"></a>489 | Coaxial Ring Stack | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
-| <a id="concept-490"></a>490 | Radial Spoke Networks | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-CHUNG], [MATH-NEWMAN], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-JOSWIG-THEOBALD], [REV-FARRIS-CREATING-SYMMETRY], [REV-DOI-f6112e13799673bf] | нет | нет |
+| <a id="concept-490"></a>490 | Radial Spoke Networks | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-CHUNG], [MATH-NEWMAN], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-JOSWIG-THEOBALD], [REV-FARRIS-CREATING-SYMMETRY], [REV-DOI-f6112e13799673bf] | [PAGE-CHUNG-P6-STAR-SPECTRUM-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p6-star-spectrum-2026-12-06) | нет |
 | <a id="concept-491"></a>491 | Vertical Axis and Layer Coupling | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-492"></a>492 | Bilateral Hands and Geometric Field | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-493"></a>493 | Rotational Layer Symmetry | [MATH-NIST], [ESOT-SEFER], [HIST-SCHOLEM], [TECH-SVG], [MATH-EUCLID], [MATH-COXETER], [MATH-MANDELBROT], [ESOT-FORTUNE], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-TAPP-SYMMETRY], [REV-FARRIS-CREATING-SYMMETRY], [REV-FIELD-GOLUBITSKY], [REV-RADAELLI-CRYSTAL-SYMMETRY], [REV-FARMER-GROUPS], [REV-DOI-23c38c17335cf9b0], [REV-DOI-17f4c98bd9cb5315], [REV-DOI-458496025032842c], [REV-DOI-75ac7bb40fc38d7d], [REV-DOI-a1d35fe36ec63c1f], [REV-DOI-a56f6bc38ce6d00f] | нет | нет |
@@ -540,8 +541,8 @@
 | <a id="concept-573"></a>573 | Fibonacci square tiling | [MATH-KOSHY-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK] | нет | нет |
 | <a id="concept-574"></a>574 | Quarter-circle Fibonacci spiral | [MATH-VAJDA-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-DOI-03e8340ca8ae558c] | нет | нет |
 | <a id="concept-575"></a>575 | Golden logarithmic spiral | [MATH-VAJDA-FIB], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-DOI-03e8340ca8ae558c], [REV-DOI-c1cc2b5a2821cbd3], [REV-DOI-5b9fc97cfa97d2ae], [REV-DOI-1767a8ab56b723fa], [REV-DOI-12e1394bbd1971a3], [REV-DOI-ce26fd2695a8eec9], [REV-DOI-ac5191ebb2f10c87], [REV-DOI-b6dd72c7b938fd88], [REV-DOI-0057e139e575f4fd], [REV-DOI-e896cba274caca01], [REV-DOI-b3cfe8f07a187675], [REV-DOI-3bd9af4369130f79] | нет | нет |
-| <a id="concept-576"></a>576 | Golden angle | [BIO-PRUSINKIEWICZ], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MITCHISON-FIBONACCI] | нет | нет |
-| <a id="concept-577"></a>577 | Phyllotaxis spiral parastichies | [BIO-DOUADY], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MIRABET-PHYLLOTAXIS], [REV-MITCHISON-FIBONACCI], [REV-SMITH-PHYLLOTAXIS], [REV-REINHARDT-AUXIN], [REV-JONSSON-AUXIN], [REV-NISOLI-MAGNETIC-CACTUS], [REV-LEVITOV-ENERGETIC-PHYLLOTAXIS], [REV-BESNARD-CYTOKININ], [REV-LANDREIN-MERISTEM], [REV-ADLER-BARABE-JEAN-HISTORY], [REV-SHIPMAN-NEWELL-PLANFORMS], [REV-RICHARDS-PHYLLOTAXIS-INDEX], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-THORNLEY-MECHANISTIC-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2007], [REV-ADLER-CONTACT-PRESSURE-1974], [REV-TRAAS-PHYLLOTAXIS-2013], [REV-OKABE-PHYSICAL-PHYLLOTAXIS], [REV-REINHARDT-PHYLLOTAXIS-2005], [REV-YOUNG-DIFFUSION-PHYLLOTAXIS], [REV-KUHLEMEIER-REINHARDT-AUXIN], [REV-BAYER-TRANSPORT-PHYLLOTAXIS], [REV-CUMMINGS-STRICKLAND-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2017], [REV-ADLER-CONTACT-PRESSURE-1977], [REV-PRASAD-PLETHORA-PHYLLOTAXIS], [REV-MALYGIN-MORPHODYNAMICS], [REV-BARTLETT-THOMPSON-MERISTEM], [REV-CHAPMAN-PERRY-DIFFUSION], [REV-JEAN-PHYLLOTAXIS-STATUS], [REV-RIVIER-CYLINDRICAL-PATTERNS], [REV-JIN-PHYLLOTAXIS-NANOSIEVES], [HIST-THOMPSON] | [PAGE-JONSSON-2006-1633](bibliography-coverage-audit.md#passage-page-jonsson-2006-1633), [PAGE-SMITH-2006-1304](bibliography-coverage-audit.md#passage-page-smith-2006-1304) | нет |
+| <a id="concept-576"></a>576 | Golden angle | [BIO-PRUSINKIEWICZ], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MITCHISON-FIBONACCI], [REV-DOI-41e077c810eda8bc] | [PAGE-ABOP-2004-100-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-abop-2004-100-golden-angle), [PAGE-ABOP-2004-101-ANGLE-LIMITATION](bibliography-coverage-audit.md#passage-page-abop-2004-101-angle-limitation), [PAGE-PRUSINKIEWICZ-2026-311-MODEL-ASSUMPTIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-311-model-assumptions), [PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-312-conditional-golden-angle) | нет |
+| <a id="concept-577"></a>577 | Phyllotaxis spiral parastichies | [BIO-DOUADY], [ESOT-MILLER-FIB], [MATH-ADAMS], [EXP-LAWLOR], [EXP-CRITCHLOW], [EXP-COXETER-GEOM], [EXP-WEYL], [EXP-MELCHIZEDEK], [REV-JEAN-PHYLLOTAXIS], [REV-OKABE-GOLDEN-ANGLE], [REV-MIRABET-PHYLLOTAXIS], [REV-MITCHISON-FIBONACCI], [REV-SMITH-PHYLLOTAXIS], [REV-REINHARDT-AUXIN], [REV-JONSSON-AUXIN], [REV-NISOLI-MAGNETIC-CACTUS], [REV-LEVITOV-ENERGETIC-PHYLLOTAXIS], [REV-BESNARD-CYTOKININ], [REV-LANDREIN-MERISTEM], [REV-ADLER-BARABE-JEAN-HISTORY], [REV-SHIPMAN-NEWELL-PLANFORMS], [REV-RICHARDS-PHYLLOTAXIS-INDEX], [REV-ROTHEN-KOCH-SPIRAL-PACKING], [REV-THORNLEY-MECHANISTIC-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2007], [REV-ADLER-CONTACT-PRESSURE-1974], [REV-TRAAS-PHYLLOTAXIS-2013], [REV-OKABE-PHYSICAL-PHYLLOTAXIS], [REV-REINHARDT-PHYLLOTAXIS-2005], [REV-YOUNG-DIFFUSION-PHYLLOTAXIS], [REV-KUHLEMEIER-REINHARDT-AUXIN], [REV-BAYER-TRANSPORT-PHYLLOTAXIS], [REV-CUMMINGS-STRICKLAND-PHYLLOTAXIS], [REV-KUHLEMEIER-PHYLLOTAXIS-2017], [REV-ADLER-CONTACT-PRESSURE-1977], [REV-PRASAD-PLETHORA-PHYLLOTAXIS], [REV-MALYGIN-MORPHODYNAMICS], [REV-BARTLETT-THOMPSON-MERISTEM], [REV-CHAPMAN-PERRY-DIFFUSION], [REV-JEAN-PHYLLOTAXIS-STATUS], [REV-RIVIER-CYLINDRICAL-PATTERNS], [REV-JIN-PHYLLOTAXIS-NANOSIEVES], [HIST-THOMPSON], [REV-DOI-c011f8d1136d01ca], [REV-DOI-dabc312023d6ab71], [REV-DOI-dd6bcc14af31b524], [REV-DOI-4cae6a7bcfdce843], [REV-DOI-a7b35cf5665ca5d2], [REV-DOI-41e077c810eda8bc], [BIO-PRUSINKIEWICZ], [REV-DOI-74a379d06e978584], [REV-DOI-74c150db6e97b357] | [PAGE-ABOP-2004-110-PARASTICHY-ORDER](bibliography-coverage-audit.md#passage-page-abop-2004-110-parastichy-order), [PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-303-parastichies), [PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-313-one-to-two-dimensions), [PAGE-SWINTON-2016-TABLE1-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table1-2026-12-06), [PAGE-SWINTON-2016-TABLE3-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table3-2026-12-06), [PAGE-JONSSON-2006-1633](bibliography-coverage-audit.md#passage-page-jonsson-2006-1633), [PAGE-SMITH-2006-1304](bibliography-coverage-audit.md#passage-page-smith-2006-1304) | нет |
 
 ## Спирали и вихри
 
@@ -628,7 +629,7 @@
 | <a id="concept-104"></a>104 | Seven Primary Chakras | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-SAMUEL-JOHNSTON], [REV-COX-SUBTLE], [REV-DE-MICHELIS-YOGA], [REV-DOI-3f4304fd76999288], [REV-DOI-5fd9e6b364b75ba5], [REV-DOI-bad06495d8ffa9c0], [REV-DOI-aa8e35f4fe7bcb6c] | нет | нет |
 | <a id="concept-105"></a>105 | Eight Morphogenetic Chakras | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [BIO-NHGRI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA], [REV-SAMUEL-JOHNSTON] | нет | нет |
 | <a id="concept-106"></a>106 | Kathara Centers | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-DEANE-I], [ESOT-DEANE-II], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
-| <a id="concept-107"></a>107 | Kathara Lines | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-DEANE-I], [ESOT-DEANE-II], [MATH-CHUNG], [MATH-NEWMAN], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
+| <a id="concept-107"></a>107 | Kathara Lines | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-DEANE-I], [ESOT-DEANE-II], [MATH-CHUNG], [MATH-NEWMAN], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | [PAGE-CHUNG-P3-INCIDENCE-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p3-incidence-2026-12-06) | нет |
 | <a id="concept-108"></a>108 | Central Vertical Current | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
 | <a id="concept-109"></a>109 | Antahkarana | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
 | <a id="concept-110"></a>110 | Cranial-Sacral Seals | [ESOT-KATHARA], [HIST-HANEGRAAFF], [BIO-NCBI], [ESOT-LEADBEATER], [ESOT-STEINER], [PSY-JUNG-ARCH], [EXP-AVALON], [EXP-ALBERTS], [EXP-ROSA] | нет | нет |
@@ -689,9 +690,9 @@
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
-| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
-| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
+| `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
+| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -939,6 +940,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-3f729cf8e78f97f3]: <https://doi.org/10.1051/jphys:0198800490110183500>
 [REV-DOI-3f9cf11b5c08ab52]: <https://doi.org/10.5040/9798216402510>
 [REV-DOI-4062d5ad095e8123]: <https://doi.org/10.1017/9781108123815>
+[REV-DOI-41e077c810eda8bc]: <https://doi.org/10.1080/00029890.2025.2600904>
 [REV-DOI-42bbd2e6facc75b2]: <https://doi.org/10.5040/9781350137721>
 [REV-DOI-42ef792c1487e3e3]: <https://doi.org/10.1007/bf01235799>
 [REV-DOI-4356698e41503942]: <https://doi.org/10.1007/bf00413757>
@@ -957,6 +959,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-4974a1370855d9a6]: <https://doi.org/10.5948/upo9781614440185>
 [REV-DOI-4b0760f11e327c5e]: <https://doi.org/10.1002/9783527617784>
 [REV-DOI-4c72480b3dca592f]: <https://doi.org/10.1080/14746700801976940>
+[REV-DOI-4cae6a7bcfdce843]: <https://doi.org/10.1007/978-3-031-94013-2_8>
 [REV-DOI-4cfefb20ceaadbab]: <https://doi.org/10.1002/andp.200051203-510>
 [REV-DOI-4d0aca443fb5fa3d]: <https://doi.org/10.1007/s00454-003-2950-5>
 [REV-DOI-4e304e22d3f2bd96]: <https://doi.org/10.1175/1520-0469(1970)027%3C0960:ipirtd%3E2.0.co;2>
@@ -1014,6 +1017,8 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-718a476a3669a08b]: <https://doi.org/10.1021/acs.jctc.2c00958>
 [REV-DOI-730f505de4558578]: <https://doi.org/10.1007/s10484-023-09582-6>
 [REV-DOI-73e32ecf08a7fd5c]: <https://doi.org/10.1007/978-3-7091-6858-5_1>
+[REV-DOI-74a379d06e978584]: <https://doi.org/10.1016/bs.ctdb.2018.10.003>
+[REV-DOI-74c150db6e97b357]: <https://doi.org/10.1098/rsos.160091>
 [REV-DOI-74d07d7ef5d4e728]: <https://doi.org/10.1175/1520-0469(1992)049%3C2139:otcdmf%3E2.0.co;2>
 [REV-DOI-75ac7bb40fc38d7d]: <https://doi.org/10.1007/s10699-016-9486-7>
 [REV-DOI-75f83135f656d2af]: <https://doi.org/10.1090/memo/0878>
@@ -1084,6 +1089,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-a4b2bf79f33dc4cd]: <https://doi.org/10.1007/978-3-642-79454-4>
 [REV-DOI-a56f6bc38ce6d00f]: <https://doi.org/10.1073/pnas.93.25.14233>
 [REV-DOI-a75461db490112d9]: <https://doi.org/10.1093/actrade/9780192803061.001.0001>
+[REV-DOI-a7b35cf5665ca5d2]: <https://doi.org/10.1071/bt9840043>
 [REV-DOI-a92766a31bd72162]: <https://doi.org/10.2307/1572896>
 [REV-DOI-a98a4b5a8ddfcb54]: <https://doi.org/10.1007/bf01235141>
 [REV-DOI-a9d6e3c226ff64a4]: <https://doi.org/10.1163/156853312x645290>
@@ -1123,6 +1129,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-be293808b8edf8a3]: <https://doi.org/10.1007/bf00708689>
 [REV-DOI-bf51aa63ea0e8d9e]: <https://doi.org/10.1007/978-3-7091-2520-5_2>
 [REV-DOI-bfeac7f97d78e94e]: <https://doi.org/10.1016/0030-4018(82)90234-6>
+[REV-DOI-c011f8d1136d01ca]: <https://doi.org/10.1038/164167a0>
 [REV-DOI-c020dfef9a7d959a]: <https://doi.org/10.1163/9789004625709>
 [REV-DOI-c0545e3b69b58176]: <https://doi.org/10.1007/978-3-0348-8099-2_6>
 [REV-DOI-c0926e4ea214c03e]: <https://doi.org/10.1007/bf01230658>
@@ -1168,10 +1175,12 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-d8eae12b18f013b3]: <https://doi.org/10.1093/oxfordhb/9780198817666.013.13>
 [REV-DOI-da05758d63502fdf]: <https://doi.org/10.1017/cho9780511974007.020>
 [REV-DOI-da24d74866ecbe75]: <https://doi.org/10.3389/fpsyg.2019.01919>
+[REV-DOI-dabc312023d6ab71]: <https://doi.org/10.1093/oxfordjournals.aob.a086304>
 [REV-DOI-db5080ad1b681fbf]: <https://doi.org/10.1163/156852700511568>
 [REV-DOI-dbbd44feaefaf709]: <https://doi.org/10.1107/97809553602060000114>
 [REV-DOI-dcf33918593a6a3b]: <https://doi.org/10.1016/0370-1573(90)90012-q>
 [REV-DOI-dd18384436054a1c]: <https://doi.org/10.1017/s0028688500020737>
+[REV-DOI-dd6bcc14af31b524]: <https://doi.org/10.1023/a:1012316819525>
 [REV-DOI-ded7d6f3e5e0e138]: <https://doi.org/10.3390/brainsci13121612>
 [REV-DOI-df7d792894c7f5cc]: <https://doi.org/10.1071/as04054>
 [REV-DOI-dfc3e79df1521d5f]: <https://doi.org/10.1086/660142>

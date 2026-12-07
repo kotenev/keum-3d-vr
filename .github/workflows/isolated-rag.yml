@@ -1,0 +1,60 @@
+name: KEUM isolated AI-authored RAG evaluation
+on:
+  pull_request:
+    paths:
+      - 'data/isolated_rag_2026-12-04/**'
+      - 'validation/isolated_rag.py'
+      - 'validation/test_isolated_rag.py'
+      - '.github/workflows/isolated-rag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      KEUM_LLM_BASE_URL: http://localhost:11434/v1
+      KEUM_LLM_MODEL: qwen2.5:3b
+      KEUM_LLM_RETRIES: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d92edece77c63a5357c6870c2aa746f3d123d116
+          path: build/isolated-rag/baseline
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Verify the sealed suite and unchanged pre-authoring implementation
+        run: |
+          python -m unittest validation.test_isolated_rag -v
+          python -m validation.isolated_rag verify --baseline build/isolated-rag/baseline
+      - name: Start pinned local inference runtime and verify model identity
+        run: |
+          docker run -d --name keum-isolated-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/isolated-rag/ollama-version.json
+          docker exec keum-isolated-ollama ollama pull qwen2.5:3b
+          curl -fsS http://localhost:11434/api/tags > build/isolated-rag/observed-model-metadata.json
+          curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/isolated-rag/warmup.json
+      - name: Run every sealed case and retain all quality-gate failures
+        run: python -m validation.isolated_rag run --baseline build/isolated-rag/baseline --output build/isolated-rag/inference --observed-metadata build/isolated-rag/observed-model-metadata.json
+      - name: Capture runtime evidence
+        if: always()
+        run: |
+          docker inspect keum-isolated-ollama > build/isolated-rag/container.json || true
+          docker logs keum-isolated-ollama > build/isolated-rag/ollama.log 2>&1 || true
+      - name: Preserve complete reports, original cases and their seal
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: isolated-ai-rag-evaluation
+          path: |
+            data/isolated_rag_2026-12-04/
+            build/isolated-rag/inference/
+            build/isolated-rag/*.json
+            build/isolated-rag/ollama.log
+          retention-days: 30
+      - name: Stop disposable runtime
+        if: always()
+        run: docker rm -f keum-isolated-ollama || true

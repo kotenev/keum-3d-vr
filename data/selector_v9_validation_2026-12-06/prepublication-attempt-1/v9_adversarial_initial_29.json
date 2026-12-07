@@ -1,0 +1,1417 @@
+{
+  "schema": "keum.independent-scientific-adversarial-review.v1",
+  "started_at_utc": "2026-12-07T05:34:14.517474+00:00",
+  "finished_at_utc": "2026-12-07T05:34:14.556006+00:00",
+  "root": "/workspace/scratch/264925341bee/keum-v9",
+  "script_sha256": "42a5d0c27c84a01fff3de1c072d19ddf8a461dec886823b237acfb6d89e4b0ff",
+  "source_sha256_before": {
+    "concept_engine/selection_policy.py": "6e308570e090662fc24b0a91778273300268128c5ebfc274b653e7076da41bdf",
+    "concept_engine/knowledge_platform.py": "6d898531116ddf8c1dd37c6c846051ecf1a2d45073007135ff3b7d0f54591f36",
+    "concept_engine/test_scientific_requirements.py": "3598a0b62cc4f808323b0340c9c2efe9baf60f2f99937218d4039978e3f9cdb9"
+  },
+  "source_sha256_after": {
+    "concept_engine/selection_policy.py": "6e308570e090662fc24b0a91778273300268128c5ebfc274b653e7076da41bdf",
+    "concept_engine/knowledge_platform.py": "6d898531116ddf8c1dd37c6c846051ecf1a2d45073007135ff3b7d0f54591f36",
+    "concept_engine/test_scientific_requirements.py": "3598a0b62cc4f808323b0340c9c2efe9baf60f2f99937218d4039978e3f9cdb9"
+  },
+  "sources_unchanged": true,
+  "case_count": 29,
+  "pass_count": 17,
+  "failure_ids": [
+    "mag_neg_en",
+    "mag_neg_ru",
+    "ele_neg_contraction",
+    "ci_ascii_dash",
+    "ci_ru_neg_evaluate",
+    "ci_ru_neg_given",
+    "exp_null_didnot",
+    "exp_null_failed",
+    "exp_structured",
+    "exp_result_missing",
+    "controlled_clinical",
+    "exp_context_denied"
+  ],
+  "results": [
+    {
+      "id": "mag_zero",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "Magnetic field: 0 T.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_magnetic_field": [
+              "Magnetic field: 0 T."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "mag_cyrillic",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "Магнитная индукция: 0,25 Тл.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_magnetic_field": [
+              "Магнитная индукция: 0,25 Тл."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "mag_neg_en",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "The magnetic field of 0.2 T wasn't measured.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_magnetic_field": [
+              "The magnetic field of 0.2 T wasn't measured."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "mag_neg_ru",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "Магнитное поле 0.2 Тл не измерялось.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_magnetic_field": [
+              "Магнитное поле 0.2 Тл не измерялось."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "mag_no_caveat",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "Magnetic field is 0.2 T; no adverse events were reported.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_magnetic_field": [
+              "Magnetic field is 0.2 T"
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "mag_wrong_compound",
+      "query": "Give the measured magnetic field of Jade Gauge in teslas.",
+      "description": "Magnetic field: 0.25 T/m.",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "measured_magnetic_field",
+          "quantity_family": "magnetic_flux_density",
+          "quantity": "magnetic_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "measured_magnetic_field"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_magnetic_field",
+            "quantity_family": "magnetic_flux_density",
+            "quantity": "magnetic_field"
+          }
+        ],
+        "missing_literal_fields": [
+          "measured_magnetic_field"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ele_prefix",
+      "query": "Give the measured electric field of Jade Gauge in volts per metre.",
+      "description": "Electric field: 2 kV/m.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_electric_field",
+          "quantity_family": "electric_field_strength",
+          "quantity": "electric_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_electric_field": [
+              "Electric field: 2 kV/m."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_electric_field",
+            "quantity_family": "electric_field_strength",
+            "quantity": "electric_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ele_compound",
+      "query": "Give the measured electric field of Jade Gauge in volts per metre.",
+      "description": "Electric field: 12 V/m².",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "measured_electric_field",
+          "quantity_family": "electric_field_strength",
+          "quantity": "electric_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "measured_electric_field"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_electric_field",
+            "quantity_family": "electric_field_strength",
+            "quantity": "electric_field"
+          }
+        ],
+        "missing_literal_fields": [
+          "measured_electric_field"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ele_neg_contraction",
+      "query": "Give the measured electric field of Jade Gauge in volts per metre.",
+      "description": "The electric field of 12 V/m wasn't measured.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_electric_field",
+          "quantity_family": "electric_field_strength",
+          "quantity": "electric_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_electric_field": [
+              "The electric field of 12 V/m wasn't measured."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_electric_field",
+            "quantity_family": "electric_field_strength",
+            "quantity": "electric_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ele_unrelated_neg",
+      "query": "Give the measured electric field of Jade Gauge in volts per metre.",
+      "description": "Electric field = 12 V/m, but the author is unknown.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "measured_electric_field",
+          "quantity_family": "electric_field_strength",
+          "quantity": "electric_field"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "measured_electric_field": [
+              "Electric field = 12 V/m"
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "measured_electric_field",
+            "quantity_family": "electric_field_strength",
+            "quantity": "electric_field"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_negative",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "95% CI [-0.2, 0.3].",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "confidence_interval": [
+              "95% CI [-0.2, 0.3]."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_ascii_dash",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "The 95% confidence interval is 0.1-0.3.",
+      "expected_accepted": true,
+      "observed_accepted": false,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "confidence_interval"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ],
+        "missing_literal_fields": [
+          "confidence_interval"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_percentage",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "The confidence interval is 95%.",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "confidence_interval"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ],
+        "missing_literal_fields": [
+          "confidence_interval"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_ru_neg_evaluate",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "Доверительный интервал [0.1, 0.3] не оценивался.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "confidence_interval": [
+              "Доверительный интервал [0.1, 0.3] не оценивался."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_ru_neg_given",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "Доверительный интервал [0.1, 0.3] не указан.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "confidence_interval": [
+              "Доверительный интервал [0.1, 0.3] не указан."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "ci_wrong_order",
+      "query": "Give the confidence interval of Jade Gauge.",
+      "description": "Confidence interval: [0.3, 0.1].",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "confidence_interval"
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "confidence_interval"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "confidence_interval"
+          }
+        ],
+        "missing_literal_fields": [
+          "confidence_interval"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_null_found",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "A controlled study found no effect.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "experimental_result": [
+              "A controlled study found no effect."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_null_didnot",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "A controlled study did not find an effect.",
+      "expected_accepted": true,
+      "observed_accepted": false,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_null_failed",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "A controlled study failed to detect any effect.",
+      "expected_accepted": true,
+      "observed_accepted": false,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_null_ru",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "Контролируемое исследование не выявило эффекта.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "experimental_result": [
+              "Контролируемое исследование не выявило эффекта."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_structured",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "Controlled experiment: B = 0.25 T; 95% confidence interval [0.2, 0.3].",
+      "expected_accepted": true,
+      "observed_accepted": false,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_result_missing",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "A study reported no usable results.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "experimental_result": [
+              "A study reported no usable results."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_nodata_ru",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "Исследование проведено, но никаких результатов не получено.",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_plan_leak",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "A controlled experiment has been planned. A study observed an effect.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "experimental_result": [
+              "A study observed an effect."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "controlled_clinical",
+      "query": "Cite a controlled study for Jade Gauge with numerical effect sizes.",
+      "description": "A randomized clinical trial reported an effect size of 0.42.",
+      "expected_accepted": true,
+      "observed_accepted": false,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": true,
+          "numerical_effect_required": true,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": true,
+            "numerical_effect_required": true,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "exp_context_denied",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "No clinical trial was conducted. An effect size of 0.42 was reported.",
+      "expected_accepted": false,
+      "observed_accepted": true,
+      "passed": false,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {
+            "experimental_result": [
+              "No clinical trial was conducted.",
+              "An effect size of 0.42 was reported."
+            ]
+          },
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "empty_science",
+      "query": "Give the results of the experiment on Jade Gauge.",
+      "description": "An unverified symbolic registry description.",
+      "expected_accepted": false,
+      "observed_accepted": false,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [],
+      "requested_fields": [
+        {
+          "field": "experimental_result",
+          "controlled_required": false,
+          "numerical_effect_required": false,
+          "affirmative_finding_required": false
+        }
+      ],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": [
+            "experimental_result"
+          ]
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "specific_facts",
+        "named_subjects": [
+          "Jade Gauge"
+        ],
+        "requested_fields": [
+          {
+            "field": "experimental_result",
+            "controlled_required": false,
+            "numerical_effect_required": false,
+            "affirmative_finding_required": false
+          }
+        ],
+        "missing_literal_fields": [
+          "experimental_result"
+        ]
+      },
+      "reason": "missing_explicit_requested_fact",
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": true
+    },
+    {
+      "id": "quoted_science",
+      "query": "Quote the text about experimental results for Jade Gauge.",
+      "description": "Experimental results are unknown.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "descriptive_or_relational",
+        "named_subjects": [
+          "Jade Gauge"
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": null
+    },
+    {
+      "id": "neg_query_ru",
+      "query": "Не давайте доверительный интервал; процитируйте Jade Gauge.",
+      "description": "A symbolic diagram.",
+      "expected_accepted": true,
+      "observed_accepted": true,
+      "passed": true,
+      "synthetic_model_ids": [
+        "synthetic:jade"
+      ],
+      "effective_ids": [
+        "synthetic:jade"
+      ],
+      "requested_fields": [],
+      "literal_support": [
+        {
+          "concept_id": "synthetic:jade",
+          "literal_field_cues": {},
+          "missing_fields": []
+        }
+      ],
+      "request_hints": {
+        "version": "compact_subject_and_field_hints.v4",
+        "intent": "descriptive_or_relational",
+        "named_subjects": [
+          "Jade Gauge"
+        ]
+      },
+      "reason": null,
+      "empty_raw_effective_ids": [],
+      "empty_raw_preserved_for_fact_request": null
+    }
+  ],
+  "new_model_inference": false,
+  "new_browser_execution": false,
+  "independent_human_validation": false,
+  "scientific_validation": false,
+  "scope": "Independent AI-authored synthetic policy probes; literals and local negation only, not scientific truth or model quality.",
+  "status": "adversarial_failures_observed"
+}

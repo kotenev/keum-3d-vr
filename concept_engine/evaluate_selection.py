@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import statistics
@@ -17,11 +18,15 @@ import time
 from grounded_answer import evidence, grounded_answer, select_evidence
 from knowledge_graph import ROOT, build, retrieve
 from knowledge_platform import LLMUnavailable
-from selection_policy import POLICY_VERSION, selection_contract
+from selection_policy import (CONTEXT_VERSION, MAX_DESCRIPTION_CHARACTERS, MAX_VISIBLE_RECORDS,
+                              POLICY_VERSION, selector_request_hints)
+from lexical_retrieval import VERSION as LEXICAL_VERSION, PARAMETERS as LEXICAL_PARAMETERS
 
 
 SCHEMA = "keum.rag_selection_evaluation.v1"
 VALID_SELECTION = {"accepted", "abstained"}
+IMPLEMENTATION_FILES = ("grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py",
+                        "lexical_retrieval.py", "selection_policy.py", "evaluate_selection.py")
 
 
 def digest(value):
@@ -112,7 +117,9 @@ def score_ids(predicted, expected):
 
 
 def mean(values):
-    return sum(values) / len(values) if values else None
+    # Built-in sum changed float accumulation in Python 3.12. fsum makes
+    # cross-version report replays stable without changing any quality gate.
+    return math.fsum(values) / len(values) if values else None
 
 
 def mean_scores(rows, key):
@@ -188,7 +195,7 @@ def replay_responses(payload, graph, benchmark, retrieval, k):
         if row.get("selector_context_sha256", context_digest) != context_digest:
             raise ValueError("Replay selector context differs for " + row["id"])
         analysis_digest = row.get("selector_request_analysis_sha256")
-        if analysis_digest is not None and analysis_digest != digest(selection_contract(context)):
+        if analysis_digest is not None and analysis_digest != digest(selector_request_hints(context)):
             raise ValueError("Replay request analysis differs for " + row["id"])
         captured[row["id"]] = response
     return captured
@@ -313,7 +320,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
             "selection_attempted": answer["selection_attempted"], "selection_status": status,
             "selector_response": captured,
             "selector_context_sha256": digest({"query": case["query"], "evidence": available_rows}),
-            "selector_request_analysis_sha256": digest(selection_contract(context)),
+            "selector_request_analysis_sha256": digest(selector_request_hints(context)),
             "selected_ids": answer["selected_concept_ids"], "selection_scores": selection_scores,
             "effective_selected_ids": answer["effective_concept_ids"],
             "selection_policy": answer["selection_policy"],
@@ -366,8 +373,12 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "model": os.getenv("KEUM_LLM_MODEL") if mode == "live" else None,
         "model_identity": identity,
         "implementation_sha256": {name: hashlib.sha256((ROOT / "concept_engine" / name).read_bytes()).hexdigest()
-                                  for name in ("grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py",
-                                               "selection_policy.py", "evaluate_selection.py")},
+                                  for name in IMPLEMENTATION_FILES},
+        "retrieval_configuration": {"version": LEXICAL_VERSION, **LEXICAL_PARAMETERS,
+                                    "embedding_model": None, "translation_model": None}
+                                   if retrieval == "lexical" else {"version": "fixed_annotated_candidates.v1"},
+        "context_configuration": {"version": CONTEXT_VERSION, "max_records": MAX_VISIBLE_RECORDS,
+                                  "max_description_characters": MAX_DESCRIPTION_CHARACTERS},
         "model_configuration": {"temperature": 0, "max_tokens": 96,
                                 "selection_policy_version": POLICY_VERSION,
                                 "response_format": os.getenv("KEUM_LLM_RESPONSE_FORMAT", "json_schema"),
@@ -448,7 +459,7 @@ def markdown_report(report):
         f"Annotation: `{report['annotation_status']}`. Registry text drift: `{report['registry_drift']}`.", "",
         "| Metric | Value |", "| --- | ---: |",
         f"| Retrieval recall in returned pool | {fmt(report['retrieval']['mean_recall_at_k'])} |",
-        f"| Recall in five-concept visible context | {fmt(report['retrieval']['visible_context_recall'])} |",
+        f"| Recall in bounded visible context | {fmt(report['retrieval']['visible_context_recall'])} |",
         f"| LLM selection precision | {fmt(selected.get('precision'))} |",
         f"| LLM selection recall | {fmt(selected.get('recall'))} |",
         f"| LLM selection F1 | {fmt(selected.get('f1'))} |",

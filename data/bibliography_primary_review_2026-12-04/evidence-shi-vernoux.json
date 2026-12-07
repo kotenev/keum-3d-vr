@@ -1,0 +1,143 @@
+{
+  "schema": "keum.bibliography.primary-metadata-review.v1",
+  "candidate_id": "candidate-sha256-7500b260e2a17e5a34ca726de41e0eea2c49440324aa7b9813632258b5f512ea",
+  "discovery_sha256": "07374e34c172d3c456267e96923a2418767ce768748fb043653eb9de633897cd",
+  "candidate_sha256": "e5127c8b3e675a860031b6871e0d74c0ceace6423b8204dc26f13e096ac7a33f",
+  "crossref": {
+    "doi": "10.1016/bs.ctdb.2018.10.003",
+    "metadata_source": "https://api.crossref.org/works/10.1016/bs.ctdb.2018.10.003",
+    "response_sha256": "672bc4a52f2c3f8d0e28e1c7ee80e6ffa2da57a22f3e96df839193d102bf56bb",
+    "message_sha256": "d277ec9f606931c230bc6be831c0e0de0b0383ddb4756f8dce6c6938e87ad086",
+    "retrieved_at": "2026-12-04T09:02:41.915749+00:00"
+  },
+  "reviewer": "ChatGPT AI-assisted bibliographic-index metadata and narrow thematic review",
+  "reviewed_at": "2026-12-04",
+  "concept_ids": [
+    577
+  ],
+  "reason": "Supplement the absent Crossref author array from the exact NLM PubMed XML record, and distinguish the 2018 electronic publication from the 2019 print-volume year. NLM is a bibliographic index; neither publisher source bytes nor full text were reviewed.",
+  "sources": [
+    {
+      "evidence_id": "INDEX-SHI-VERNOUX-PUBMED-30612633-2026-12-04",
+      "doi": "10.1016/bs.ctdb.2018.10.003",
+      "title": "Patterning at the shoot apical meristem and phyllotaxis.",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30612633&rettype=xml",
+      "source_representation": "raw_pubmed_xml",
+      "source_authority": "bibliographic_index",
+      "pubmed_id": "30612633",
+      "pubmed_model": "Print-Electronic",
+      "raw_source_sha256": "91ee73dce460b5e67210b9e239ef97f5109d450999261ece4fe7870a6282dcae",
+      "raw_source_path": "build/primary-review/source-cache/shi-pubmed.xml",
+      "reviewer": "ChatGPT bibliographic-index metadata review",
+      "reviewed_at": "2026-12-04T10:11:20.624774+00:00",
+      "identity_locators": [
+        {
+          "type": "pubmed_xml",
+          "selector": "pmid",
+          "identity_field": "pmid",
+          "identity_value": "30612633",
+          "expected": [
+            "30612633"
+          ]
+        },
+        {
+          "type": "pubmed_xml",
+          "selector": "doi",
+          "identity_field": "doi",
+          "identity_value": "10.1016/bs.ctdb.2018.10.003",
+          "expected": [
+            "10.1016/bs.ctdb.2018.10.003"
+          ]
+        },
+        {
+          "type": "pubmed_xml",
+          "selector": "title",
+          "identity_field": "title",
+          "identity_value": "Patterning at the shoot apical meristem and phyllotaxis.",
+          "expected": [
+            "Patterning at the shoot apical meristem and phyllotaxis."
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "field": "author",
+          "value": [
+            "Bihai Shi",
+            "Teva Vernoux"
+          ],
+          "qualifier": "author",
+          "locator": {
+            "type": "pubmed_xml",
+            "selector": "authors",
+            "expected": [
+              "Bihai Shi",
+              "Teva Vernoux"
+            ]
+          }
+        },
+        {
+          "field": "year",
+          "value": "2019",
+          "qualifier": "published-print",
+          "locator": {
+            "type": "pubmed_xml",
+            "selector": "print_year",
+            "expected": [
+              "2019"
+            ]
+          }
+        },
+        {
+          "field": "year",
+          "value": "2018",
+          "qualifier": "published-online",
+          "locator": {
+            "type": "pubmed_xml",
+            "selector": "online_year",
+            "expected": [
+              "2018"
+            ]
+          }
+        }
+      ],
+      "extraction_sha256": "ab56d749ae70a3b08ae4c628b80e5bdff66e8a50bf62e93e3fba09cae37d7449"
+    }
+  ],
+  "decisions": {
+    "author": {
+      "kind": "supply_missing_crossref_authors",
+      "selected_authors": [
+        "Bihai Shi",
+        "Teva Vernoux"
+      ],
+      "evidence_ids": [
+        "INDEX-SHI-VERNOUX-PUBMED-30612633-2026-12-04"
+      ]
+    },
+    "publication_dates": {
+      "kind": "distinguish_publication_date_roles",
+      "selected_year": "2019",
+      "selected_role": "published-print",
+      "roles": [
+        {
+          "role": "published-online",
+          "year": "2018",
+          "evidence_ids": [
+            "INDEX-SHI-VERNOUX-PUBMED-30612633-2026-12-04"
+          ]
+        },
+        {
+          "role": "published-print",
+          "year": "2019",
+          "evidence_ids": [
+            "INDEX-SHI-VERNOUX-PUBMED-30612633-2026-12-04"
+          ]
+        }
+      ]
+    }
+  },
+  "full_text_reviewed": false,
+  "scientific_evidence_for_claim": false,
+  "independent_work_verified": false
+}

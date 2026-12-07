@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 527, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 516, in main
+    result = verify(args.package, args.repository)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 482, in verify
+    results = replay_reports(repository, package, bundle["head_sha"], tasks)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 415, in replay_reports
+    base = snapshot_commit(repository, commit, temporary / "baseline")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 259, in snapshot_commit
+    require(total <= 256 * 1024 * 1024, "Excessive committed snapshot bytes")
+  File "/workspace/scratch/561732f3411d/keum-v10-archive/evidence_tools/bundle.py", line 37, in require
+    raise ValueError(message)
+ValueError: Excessive committed snapshot bytes

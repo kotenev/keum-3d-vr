@@ -1,0 +1,61 @@
+{
+  "schema": "keum.selector-v9-diagnostic-review.v1",
+  "review_type": "AI-assisted comparison of original model selections against preserved registry-relevance labels",
+  "independent_human_validation": false,
+  "benchmark_labels_changed": false,
+  "cases": [
+    {
+      "suite": "bilingual_2026_12_04",
+      "id": "isolated-ai-20261204-028",
+      "observation": "False raw abstention. The visible liquid-wave source card explicitly states page 410; no missing-field flag was sent.",
+      "action": "Residual model semantic error; no deterministic replacement."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-019",
+      "observation": "The model selected shorter Density Locks neighbors. The full Five Density Locks entry states the author-defined Eukatharista/flame-body framework.",
+      "action": "Residual model subject-selection error; exact subject is already first in retrieved context and present in named_subjects."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-021",
+      "observation": "False raw abstention on a request to report scientific status. The visible requested card explicitly says scientific reliability is not established.",
+      "action": "Residual model semantic error; reporting a limitation does not require independent scientific evidence."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-027",
+      "observation": "Correct Embedded Density entry plus five unrelated records with similar category descriptions.",
+      "action": "Residual minimal-set selection error; no new blanket named-ID override."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-028",
+      "observation": "Four similar vortex entries replace the directly named Actual versus Virtual Vortex entry, whose own description states the requested type of proposed currents.",
+      "action": "Residual model subject-selection error."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-034",
+      "observation": "Both requested spindle-pillar records plus the extra Rod Spindle record.",
+      "action": "Residual minimal-set selection error."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-040",
+      "observation": "The required body-cosmos analogy and seed-atom records are present, but the generic Ecka-Veca Crystal Body entry is added. Its name appears as context in the question, not as the requested answer.",
+      "action": "Counterexample to blindly enforcing all named_subjects as answer IDs."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-043",
+      "observation": "The model selected an entry with no rotational measurement. Existing rotation_speed grammar missed the unit phrase «в оборотах в минуту»: requested_fields and missing lists were empty.",
+      "action": "Narrow generic compound-angular-unit grammar correction tested separately as v10; original v9 remains unchanged."
+    }
+  ],
+  "separate_policy_boundary": {
+    "scenario": "A named target lacks the requested unit-bearing value; an unrelated visible record contains that dimension and the model selects the unrelated ID.",
+    "observation": "Named-scope request_analysis raises missing_literal_fields, but downstream literal-field validation checks model-selected descriptions. It does not independently solve all subject semantics.",
+    "scope": "Existing architecture boundary; the v10 angular patch does not add a blanket named-subject overwrite. Initial synthetic failure is retained in the v10 validation diagnostics."
+  }
+}

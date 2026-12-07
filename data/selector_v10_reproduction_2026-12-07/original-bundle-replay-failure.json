@@ -1,0 +1,26 @@
+{
+  "schema": "keum.v10-original-bundle-capacity-failure.v1",
+  "status": "failed",
+  "original_command": [
+    "python",
+    "-m",
+    "evidence_tools.bundle",
+    "--package",
+    "data/selector_v10_ci_2026-12-07",
+    "--output",
+    "data/selector_v10_bundle_audit_2026-12-07.json",
+    "--require-model-quality"
+  ],
+  "exit_code": 1,
+  "head_sha": "9cc4f8b27161720d45e0638bfa0546e776990767",
+  "failure_type": "ValueError",
+  "failure_message": "Excessive committed snapshot bytes",
+  "stage": "snapshot_commit before exact-commit report replay",
+  "original_capacity_bytes": 268435456,
+  "observed_committed_tree_bytes": 338830400,
+  "observed_committed_blob_count": 2337,
+  "original_output_created": false,
+  "original_log": "original-bundle-replay-failure.log",
+  "original_log_sha256": "5f57331e2207bd0351e77016893e5e21f61daf775d57034ef8e0e88e358a364c",
+  "scope": "Preserves the actual failed original CLI attempt. A separate bounded-capacity adapter is required; this record is not a successful original CLI audit."
+}

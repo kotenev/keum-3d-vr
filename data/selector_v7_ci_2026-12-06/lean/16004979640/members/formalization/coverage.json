@@ -1,0 +1,367 @@
+{
+  "schema": "keum.formal.coverage.v1",
+  "reviewed_on": "2026-12-06",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "lean_linux_release": {
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.28.0/lean-4.28.0-linux.tar.zst",
+    "sha256": "ceb3a3f844f7aebf63245e2b51c28d5b0ed38942c19f93cf3febd520302160bd",
+    "size_bytes": 520948633,
+    "digest_source": "https://api.github.com/repos/leanprover/lean4/releases/tags/v4.28.0"
+  },
+  "allowed_foundational_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "canonical_records_changed": false,
+  "empirical_validation": false,
+  "mapping_review_method": "AI_assisted_statement_to_theorem_review",
+  "claims": [
+    {
+      "id": "MATH-FIB-BINET",
+      "registered_statement": "For every integer n>=0, F_n=(phi^n-psi^n)/sqrt(5), where phi=(1+sqrt(5))/2 and psi=(1-sqrt(5))/2.",
+      "registered_statement_sha256": "fbd653f28e3c8cd82a70b6e90e9894a1d70eb0e71f2c699f5f9eaf53c627e378",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.fib_binet"
+      ],
+      "proved_scope": "All natural n, the exact-real Binet identity, using the checked Mathlib recurrence proof.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-FIB-RATIO-LIMIT",
+      "registered_statement": "For n>=1, F_(n+1)/F_n-phi=psi^n/F_n=(-1)^n/(phi^n*F_n), so the ratio tends to phi, is never exactly phi at finite n, and alternates around phi.",
+      "registered_statement_sha256": "ce38f97cfb544787d8465070b2af05f95669cbcf335248c51de9b59de1e74c0a",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.fib_ratio_error",
+        "KEUM.fib_ratio_ne_golden",
+        "KEUM.fib_ratio_error_signed",
+        "KEUM.fib_ratio_limit",
+        "KEUM.fib_ratio_even_above",
+        "KEUM.fib_ratio_odd_below"
+      ],
+      "proved_scope": "For every n>=1, both exact error identities, strict even/odd alternation, non-equality at finite n and the real-number limit.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-GOLDEN-ANGLE",
+      "registered_statement": "If two positive unequal arcs of one circle divide a full turn in extreme and mean ratio, the smaller angle is alpha=2*pi/phi^2=pi*(3-sqrt(5)) radians, and no nonzero integer number of exact such rotations is a whole number of turns.",
+      "registered_statement_sha256": "1afb05b7a100be337d6f4238053698f999d682ad57359e822b911b009d023bc1",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.golden_fraction_formula",
+        "KEUM.golden_fraction_inverse",
+        "KEUM.golden_division_fraction",
+        "KEUM.golden_angle_formula",
+        "KEUM.golden_fraction_irrational",
+        "KEUM.golden_rotation_ne_whole_turn"
+      ],
+      "proved_scope": "Positive unequal arcs satisfying the registered ratio have the stated smaller arc fraction and angle; every nonzero integer multiple differs from every whole turn.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-KURAMOTO-N2",
+      "registered_statement": "For a deterministic symmetric N=2 Kuramoto model with per-edge coefficientK/2, Delta_dot=Delta_omega-K*sin(Delta). ForK>0 constant relative phase exists iff|Delta_omega|<=K; local exponential asymptotic stability holds for the principal branch iff|Delta_omega|<K. Equality is semistable;K=0 is neutral or drifting.",
+      "registered_statement_sha256": "41d49c760617c86dbf1d860ce767fe9027b448ef6d033566375ca3152c9f39df",
+      "coverage": "partial_registered_statement",
+      "theorems": [
+        "KEUM.kuramoto_relative_equation",
+        "KEUM.kuramoto_mean_equation",
+        "KEUM.kuramoto_equilibrium_iff",
+        "KEUM.kuramoto_field_derivative",
+        "KEUM.kuramoto_principal_slope_negative_iff",
+        "KEUM.kuramoto_secondary_slope_positive",
+        "KEUM.kuramoto_boundary_slopes",
+        "KEUM.kuramoto_zero_coupling_solution",
+        "KEUM.kuramoto_zero_coupling_unique",
+        "KEUM.kuramoto_common_phase_invariance"
+      ],
+      "proved_scope": "Exact relative/mean equations with per-edge K/2 and equilibrium existence iff absolute detuning is at most K for K>0; derivative of the actual scalar field, precisely negative principal slope inside the locking range, positive secondary slope, zero boundary slopes, explicit zero-coupling flow and uniqueness among differentiable solutions, and invariance under common phase shifts.",
+      "remaining_obligations": [
+        "Global existence/uniqueness for nonzero coupling, full nonlinear local exponential stability, instability of the other branch and boundary semistability have not been formalized. Derivative signs alone do not close these ODE obligations."
+      ]
+    },
+    {
+      "id": "MATH-CHARGE-NONIDENTIFIABILITY",
+      "registered_statement": "A dimensionless diagram labelq=45 does not uniquely determine a physical chargeQ in coulombs when the scale inQ=Q0*q is unspecified.",
+      "registered_statement_sha256": "1bc5d51657181fb73879ca5ea018609422fe19c7e5a3d85472a3f48c90abd91e",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.charge_nonidentifiability",
+        "KEUM.common_scale_preserves_ratio"
+      ],
+      "proved_scope": "Two positive charge scales yield different values for label 45, while arbitrary positive common rescaling preserves all real ratios.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "BIO-TRIPLET-CARDINALITY",
+      "registered_statement": "For four distinct symbols and ordered words of length three without restrictions, there are exactly 64 words; in general a finite alphabet of k symbols has k^n words of length n.",
+      "registered_statement_sha256": "fb364ede774bc088aefaf7a26c7855432e55261588fce70bdf8b10d81d59e07d",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.word_cardinality",
+        "KEUM.triplet_cardinality",
+        "KEUM.triplet_encoding_injective",
+        "KEUM.triplet_encoding_surjective"
+      ],
+      "proved_scope": "Cardinality k^n for all finite ordered words; 64 for four symbols at three positions; injective and surjective base-four encoding.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "BIO-CODE-NONUNIQUENESS",
+      "registered_statement": "The same set of 64 input triplets does not determine a unique assignment function: the explicit NCBI table-1 and table-2 functions differ.",
+      "registered_statement_sha256": "25cf61c83e27ba6767b7a94166b60cae39d8fb52faba74ba49935cc49dbdfd08",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.tga_index",
+        "KEUM.standard_tga",
+        "KEUM.mitochondrial_tga",
+        "KEUM.code_nonuniqueness"
+      ],
+      "proved_scope": "Two complete pinned 64-entry source strings define distinct functions with the same domain; TGA has the source index and maps to distinct characters.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-PIN1-RATE-SCALE",
+      "registered_statement": "For fixed auxin, geometry and total cellular PIN1, an equilibrium localization generated by positive cycling rates k1,k2 does not identify their common absolute rate scale.",
+      "registered_statement_sha256": "e7497e4a1fff9dc117f698120386022c6db802d4dd99e4863051643714442616",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.pin1_scale_equilibrium",
+        "KEUM.pin1_scale_equilibrium_iff",
+        "KEUM.pin1_distinct_positive_rates"
+      ],
+      "proved_scope": "Every positive common rate multiplier preserves and reflects the equilibrium balance; multiplying both positive rates by two gives a distinct positive pair without changing the state.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-PHYLLOTAXIS-FINITE-RING",
+      "registered_statement": "For the specified linearized homogeneous periodic N-cell model with N>=5, D>=0 and T,P>0, a growing nonconstant mode exists iff D/(TP)<cos(2*pi/N)/2.",
+      "registered_statement_sha256": "e4020f60adc18ef775bc3ee2c849436402033d7a72069608078b4899906df5cd",
+      "coverage": "partial_registered_statement",
+      "theorems": [
+        "KEUM.phyllotaxis_growth_iff",
+        "KEUM.phyllotaxis_six_cell_counterexample",
+        "KEUM.cosine_le_of_between_first_and_reflection",
+        "KEUM.ring_mode_cosine_max",
+        "KEUM.ring_mode_cosine_lt_one",
+        "KEUM.phyllotaxis_finite_mode_threshold",
+        "KEUM.phyllotaxis_ring_threshold_limit",
+        "KEUM.phyllotaxis_ring_zero_mode",
+        "KEUM.phyllotaxis_six_cell_all_values_negative"
+      ],
+      "proved_scope": "Exact eigenvalue sign criterion; maximum cosine and strict cosine<1 over every nonzero frequency 2*pi*k/N for 1<=k<N; exact iff growth threshold for equation (25) on these frequencies for every N>=5; N-to-infinity threshold limit 1/2, neutral zero mode, and strict negativity of the equation-(25) expression at every nonzero N=6 frequency for D/(TP)=3/10.",
+      "remaining_obligations": [
+        "The discrete Fourier eigenvalue derivation and completeness from the original periodic linearized operator are not formalized. The checked threshold takes the eigenvalue expression in equation (25) as its specified modal expression, and does not by itself identify all eigenvalues of that operator."
+      ]
+    },
+    {
+      "id": "MATH-GRAPH-DIFFUSION",
+      "registered_statement": "For finite symmetric nonnegative graph weights, q_dot=-(D-W)q conserves component masses, preserves nonnegative states, dissipates squared distance to component means and converges to them; rank(D-W)=n-c.",
+      "registered_statement_sha256": "fd51f341c7f079c2207da04b041e25acc0542e68a43955d75ec648040f759c48",
+      "coverage": "partial_registered_statement",
+      "theorems": [
+        "KEUM.laplace_mass_zero",
+        "KEUM.laplace_energy_identity",
+        "KEUM.laplace_energy_nonnegative",
+        "KEUM.laplace_zero_iff_edge_constant",
+        "KEUM.laplace_component_mass_zero",
+        "KEUM.laplace_kernel_eq_support",
+        "KEUM.laplace_kernel_dimension",
+        "KEUM.laplace_rank_dimension",
+        "KEUM.laplace_connected_component_mass_zero",
+        "KEUM.diffusion_component_mass_constant",
+        "KEUM.diffusion_energy_derivative",
+        "KEUM.diffusion_energy_antitone"
+      ],
+      "proved_scope": "For every finite real symmetric nonnegative weight array: total and closed-component mass derivative zero, exact Dirichlet identity and nonnegative quadratic form; kernel precisely states constant on positive edges; exact kernel equality with the positive support graph, nullity c and rank n-c. For every everywhere differentiable solution of q_dot=-Lq, each closed-component mass is constant and squared distance to any kernel state is antitone; ODE existence is not inferred.",
+      "remaining_obligations": [
+        "The nonnegative matrix-exponential flow, its identification with the solution of the initial-value problem, and long-time convergence to component means are not yet formalized."
+      ]
+    },
+    {
+      "id": "MATH-EULER-POSITIVITY",
+      "registered_statement": "For the assumed undirected diffusion model with d_max>0 and h>=0, I-hL preserves every nonnegative state iff h<=1/d_max. The strict condition 0<h<1/d_max guarantees convergence to component means.",
+      "registered_statement_sha256": "422fca6718713381f3fbd08e92db066bb3c77cc5c5af8d15e98003cdc14394bf",
+      "coverage": "partial_registered_statement",
+      "theorems": [
+        "KEUM.euler_convex_form",
+        "KEUM.euler_nonnegative_sufficient",
+        "KEUM.euler_nonnegative_iff",
+        "KEUM.euler_bound_iff",
+        "KEUM.euler_mass_conservation",
+        "KEUM.euler_nonnegative_all_times",
+        "KEUM.euler_component_mass_all_times",
+        "KEUM.euler_zero_graph_all_times",
+        "KEUM.euler_boundary_unit_edge",
+        "KEUM.euler_boundary_even",
+        "KEUM.euler_boundary_odd",
+        "KEUM.euler_boundary_two_distinct_subsequences",
+        "KEUM.euler_boundary_has_no_limit",
+        "KEUM.euler_star_norm_energy_identity",
+        "KEUM.euler_star_norm_stable",
+        "KEUM.euler_star_not_positive"
+      ],
+      "proved_scope": "For all finite arrays of nonnegative weights with zero diagonal and every h>=0, preservation of every nonnegative vector is equivalent to h<=1/dmax for a positive attained maximum degree. Nonnegativity and closed-component masses are preserved at every natural iteration under the stated assumptions; the zero graph is the identity for every step and time. The unit-edge boundary trajectory has a strict period-two cycle and no real limit. The actual four-node star at h=2/5 is nonexpansive in squared Euclidean norm but maps a nonnegative basis vector to a vector with center -1/5.",
+      "remaining_obligations": [
+        "General convergence to component means for every finite weighted graph at 0<h<1/dmax is not yet included in the Lean theorem set."
+      ]
+    },
+    {
+      "id": "MATH-PROJECTION-15D-NONINJECTIVE",
+      "registered_statement": "A linear map P:R^15->R^3 has a kernel of dimension at least twelve and cannot uniquely recover arbitrary fifteen-dimensional states from one output.",
+      "registered_statement_sha256": "ddfade6f0d1629a1d520e45c135cb9f8811f877a9089ded88329a0016c006f01",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.projection_kernel_dimension",
+        "KEUM.projection_not_injective",
+        "KEUM.kernel_line_indistinguishable"
+      ],
+      "proved_scope": "For every real linear map R^15 to R^3, kernel dimension is at least twelve, the map is not injective, and every kernel direction leaves each affine output line unchanged.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-OBSERVATION-RANK",
+      "registered_statement": "For known x_(k+1)=A*x_k and y_k=C*x_k, m exact observations uniquely determine every x_0 iff O_m=[C;CA;...;CA^(m-1)] has full column rank.",
+      "registered_statement_sha256": "b553e77e1e097024445c113e08334b1e621a55bb790128ebadb035ecb3088272",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.observation_full_rank_iff",
+        "KEUM.linearState_eq_power",
+        "KEUM.observationMap_apply",
+        "KEUM.dynamic_observation_rank",
+        "KEUM.static_three_views_bound"
+      ],
+      "proved_scope": "The actual recursive linear state evolution equals A^k x; stacking C A^k is a linear map, and exact uniqueness on the full state space is equivalent to full column rank. Static three-coordinate observations require at least five samples.",
+      "remaining_obligations": []
+    },
+    {
+      "id": "MATH-GRAPH-HIDDEN-MODE",
+      "registered_statement": "A central sensor on a three-node unit-weight diffusion path cannot distinguish the nonnegative states (2,1,0) and (0,1,2), however many exact Euler observations are collected at step1/4; an endpoint sensor distinguishes all states in three observations.",
+      "registered_statement_sha256": "9cdc7facf26ce66b0d8f0c4792d0f2780b006b300004bbea819eb4f99ac3b35c",
+      "coverage": "complete_registered_statement",
+      "theorems": [
+        "KEUM.path_reflection_commutes",
+        "KEUM.path_reflection_all_times",
+        "KEUM.path_hidden_mode_all_times",
+        "KEUM.path_initial_states_distinct",
+        "KEUM.path_initial_states_nonnegative",
+        "KEUM.path_endpoint_observable"
+      ],
+      "proved_scope": "The registered exact h=1/4 three-node Euler recurrence has equal central outputs at every natural time for the two distinct nonnegative states; three endpoint observations determine every real initial state.",
+      "remaining_obligations": []
+    }
+  ],
+  "declarations": {
+    "KEUM.charge_nonidentifiability": "formalization/KEUM/Algebra.lean",
+    "KEUM.code_nonuniqueness": "formalization/KEUM/Algebra.lean",
+    "KEUM.common_scale_preserves_ratio": "formalization/KEUM/Algebra.lean",
+    "KEUM.cosine_le_of_between_first_and_reflection": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.diffusion_component_mass_constant": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.diffusion_energy_antitone": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.diffusion_energy_derivative": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.dynamic_observation_rank": "formalization/KEUM/Algebra.lean",
+    "KEUM.euler_bound_iff": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_boundary_even": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_has_no_limit": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_odd": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_two_distinct_subsequences": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_boundary_unit_edge": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_component_mass_all_times": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_convex_form": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_mass_conservation": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_nonnegative_all_times": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_nonnegative_iff": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_nonnegative_sufficient": "formalization/KEUM/Graphs.lean",
+    "KEUM.euler_star_norm_energy_identity": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_star_norm_stable": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_star_not_positive": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.euler_zero_graph_all_times": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.fib_binet": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_error": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_error_signed": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_even_above": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_limit": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_ne_golden": "formalization/KEUM/Algebra.lean",
+    "KEUM.fib_ratio_odd_below": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_angle_formula": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_division_fraction": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_fraction_formula": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_fraction_inverse": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_fraction_irrational": "formalization/KEUM/Algebra.lean",
+    "KEUM.golden_rotation_ne_whole_turn": "formalization/KEUM/Algebra.lean",
+    "KEUM.kernel_line_indistinguishable": "formalization/KEUM/Algebra.lean",
+    "KEUM.kuramoto_boundary_slopes": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_common_phase_invariance": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_equilibrium_iff": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_field_derivative": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_mean_equation": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_principal_slope_negative_iff": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_relative_equation": "formalization/KEUM/Dynamics.lean",
+    "KEUM.kuramoto_secondary_slope_positive": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_zero_coupling_solution": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.kuramoto_zero_coupling_unique": "formalization/KEUM/DynamicsExtensions.lean",
+    "KEUM.laplace_component_mass_zero": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_connected_component_mass_zero": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_energy_identity": "formalization/KEUM/Graphs.lean",
+    "KEUM.laplace_energy_nonnegative": "formalization/KEUM/Graphs.lean",
+    "KEUM.laplace_kernel_dimension": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_kernel_eq_support": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_mass_zero": "formalization/KEUM/Graphs.lean",
+    "KEUM.laplace_rank_dimension": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.laplace_zero_iff_edge_constant": "formalization/KEUM/GraphExtensions.lean",
+    "KEUM.linearState_eq_power": "formalization/KEUM/Algebra.lean",
+    "KEUM.mitochondrial_tga": "formalization/KEUM/Algebra.lean",
+    "KEUM.observationMap_apply": "formalization/KEUM/Algebra.lean",
+    "KEUM.observation_full_rank_iff": "formalization/KEUM/Algebra.lean",
+    "KEUM.path_endpoint_observable": "formalization/KEUM/Dynamics.lean",
+    "KEUM.path_hidden_mode_all_times": "formalization/KEUM/Dynamics.lean",
+    "KEUM.path_initial_states_distinct": "formalization/KEUM/Dynamics.lean",
+    "KEUM.path_initial_states_nonnegative": "formalization/KEUM/Dynamics.lean",
+    "KEUM.path_reflection_all_times": "formalization/KEUM/Dynamics.lean",
+    "KEUM.path_reflection_commutes": "formalization/KEUM/Dynamics.lean",
+    "KEUM.phyllotaxis_finite_mode_threshold": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_growth_iff": "formalization/KEUM/Dynamics.lean",
+    "KEUM.phyllotaxis_ring_threshold_limit": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_ring_zero_mode": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_six_cell_all_values_negative": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.phyllotaxis_six_cell_counterexample": "formalization/KEUM/Dynamics.lean",
+    "KEUM.pin1_distinct_positive_rates": "formalization/KEUM/Algebra.lean",
+    "KEUM.pin1_scale_equilibrium": "formalization/KEUM/Algebra.lean",
+    "KEUM.pin1_scale_equilibrium_iff": "formalization/KEUM/Algebra.lean",
+    "KEUM.projection_kernel_dimension": "formalization/KEUM/Algebra.lean",
+    "KEUM.projection_not_injective": "formalization/KEUM/Algebra.lean",
+    "KEUM.ring_mode_cosine_lt_one": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.ring_mode_cosine_max": "formalization/KEUM/FiniteRing.lean",
+    "KEUM.standard_tga": "formalization/KEUM/Algebra.lean",
+    "KEUM.static_three_views_bound": "formalization/KEUM/Algebra.lean",
+    "KEUM.tga_index": "formalization/KEUM/Algebra.lean",
+    "KEUM.triplet_cardinality": "formalization/KEUM/Algebra.lean",
+    "KEUM.triplet_encoding_injective": "formalization/KEUM/Algebra.lean",
+    "KEUM.triplet_encoding_surjective": "formalization/KEUM/Algebra.lean",
+    "KEUM.word_cardinality": "formalization/KEUM/Algebra.lean"
+  },
+  "files_sha256": {
+    ".github/workflows/formal-proofs.yml": "3d393122a0841de4e328279752c0f3ec1373f15db260a433432dd3e51c16bcfe",
+    "data/research_dynamics_evidence_2026-12-03.json": "2c03e6ba219532abaac541b3db1df1ee18cc043836fbca5f21e5edc5bb85bfe5",
+    "data/research_genetic_code_evidence_2026-12-03.json": "642af751db5843c2fb398f011bcd48d273717bc9562ba11ffca49599a943cd84",
+    "data/research_genetic_code_tables_2026-12-03.json": "631f9b53df6bf1d62aee0e6750b9f41e6c54b93dc034f447a748e9f14b94196f",
+    "data/research_graph_evidence_2026-12-04.json": "1f17f99ebe59ffda093d52afbf3cde4043ec391cc74f329c61d97523826ba57c",
+    "data/research_jonsson_supplement_evidence_2026-12-03.json": "eda9278a68e99a6dacbf811db6a68ef6362edd68286a669dc61bcea7d51a5a39",
+    "data/research_math_evidence_2026-12-03.json": "74f0f49b000f2479f348ea0c4e9b981f9a8d84626f5d1266b24690ecc4edadee",
+    "formalization/KEUM.lean": "5a0f70022f0379da3ecf81fb5d7b0d936e474bea473223b5d703619dd3935dfd",
+    "formalization/KEUM/Algebra.lean": "703b0e1f41f42311a128d5f69d720499d748663b0e9e0ac1315d243a8a401b7d",
+    "formalization/KEUM/Dynamics.lean": "45e3ebd7ad26878d60ff3b17df3f4643800fd195915e9963df6150a6acc2c551",
+    "formalization/KEUM/DynamicsExtensions.lean": "83e5072e306f882c99fd6389db878b5d8653e3dc9655d1ad84cdc219072d12c0",
+    "formalization/KEUM/FiniteRing.lean": "c949e4b8fcc60d588754e3ed2a32d037d12dc761db1b38a30878965e48b2b493",
+    "formalization/KEUM/GraphExtensions.lean": "1b74e6098d3fc94ed20f2097adb2b9d75553de3400baba77b830990124fa286c",
+    "formalization/KEUM/Graphs.lean": "6f563b292de2570fa2459024515c4796050a772d77cac8192c80959ac4c5d98c",
+    "formalization/lake-manifest.json": "f02502a2c5968c47fa0dbff29b32aba960099f4cf8d1b74a8683e193ecbcfa9b",
+    "formalization/lakefile.toml": "a8af1ecc3853e0c5244e67142d94dabf063386017aec74c209add3321ef003c6",
+    "formalization/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "validation/formal_proofs.py": "37728e0d3430a37590b9ed3c17abd91a289838e3ab689f9a68b3f55c703d51b9",
+    "validation/test_formal_proofs.py": "46ca2ffd3f6937003e68be6c16b7df687f2f98ef0a154f49ebda514aeb18fa62"
+  }
+}

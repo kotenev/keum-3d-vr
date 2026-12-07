@@ -15,6 +15,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+try:
+    from .alignment import replay_alignment, transform_point, validate_calibration_draft
+except ImportError:
+    from alignment import replay_alignment, transform_point, validate_calibration_draft
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "reconstruction/results/corpus_59.json"
 LINKS = ROOT / "reconstruction/results/concept_image_links_581.json"
@@ -202,6 +207,8 @@ def verify(record, manifest, links, *, source_root=None, model_root=None, now=No
     if not isinstance(record, dict) or record.get("schema") not in ("keum.manual-review.v1", "keum.manual-review.v2"):
         raise ValueError("unknown review schema")
     legacy = record["schema"].endswith(".v1")
+    if legacy and ("alignment" in record or "alignment_draft" in record):
+        raise ValueError("structured alignment requires a v2 review")
     image_id, concept_id = record.get("image_id"), record.get("concept_id")
     if type(image_id) is not int or image_id <= 0:
         raise ValueError("invalid image id")
@@ -224,6 +231,10 @@ def verify(record, manifest, links, *, source_root=None, model_root=None, now=No
     if status not in ("draft", "reviewed", "verified"):
         raise ValueError("invalid status")
     complete = status == "verified"
+    if "alignment_draft" in record:
+        if status != "draft" or "alignment" in record:
+            raise ValueError("unfinished calibration is allowed only in a draft without a fitted alignment")
+        validate_calibration_draft(record["alignment_draft"], image_size=size)
     if legacy and complete:
         raise ValueError("legacy v1 verified lacks source/model evidence; re-review and export v2")
     if not legacy and record.get("coordinate_system") != "source-image-pixels":
@@ -235,13 +246,28 @@ def verify(record, manifest, links, *, source_root=None, model_root=None, now=No
     if not isinstance(a, list) or not isinstance(b, list):
         raise ValueError("points must contain reference/model lists")
     scope, bounds = _scope(record, size, required=complete) if not legacy else (None, [0, 0, *size])
+    has_alignment = "alignment" in record
+    alignment_result = (replay_alignment(record["alignment"], points, image_size=size)
+                        if has_alignment else None)
+    measured_b = ([transform_point(alignment_result["matrix"], point) for point in b]
+                  if has_alignment else b)
     for point in a + b:
         if not isinstance(point, list) or len(point) != 2 or not all(_number(v) for v in point):
             raise ValueError("invalid point")
         if not 0 <= point[0] <= size[0] or not 0 <= point[1] <= size[1]:
             raise ValueError("point outside image")
-        if not bounds[0] <= point[0] <= bounds[2] or not bounds[1] <= point[1] <= bounds[3]:
+        if not has_alignment and (not bounds[0] <= point[0] <= bounds[2] or not bounds[1] <= point[1] <= bounds[3]):
             raise ValueError("point outside declared review scope")
+    if has_alignment:
+        # A fitted model point is recorded in its original source-sized frame;
+        # review scope applies to the actual transformed comparison. Tiny
+        # arithmetic boundary tolerance is not subtracted from residual errors.
+        tolerance = 1e-8 * max(size)
+        for point in a + measured_b:
+            if (not all(_number(v) for v in point)
+                    or not bounds[0] - tolerance <= point[0] <= bounds[2] + tolerance
+                    or not bounds[1] - tolerance <= point[1] <= bounds[3] + tolerance):
+                raise ValueError("transformed validation point outside declared review scope")
     source_checked = model_checked = False
     if not legacy:
         source_binding = record.get("source")
@@ -260,8 +286,8 @@ def verify(record, manifest, links, *, source_root=None, model_root=None, now=No
             if not _text(record.get("reviewer")) or not _text(record.get("notes")):
                 raise ValueError("completed review needs reviewer and justification")
             _review_time(record.get("reviewed_at"), now or datetime.now(timezone.utc))
-    error = rmse(a, b) if a and len(a) == len(b) else None
-    max_error = max(math.dist(x, y) for x, y in zip(a, b)) if a and len(a) == len(b) else None
+    error = rmse(a, measured_b) if a and len(a) == len(b) else None
+    max_error = max(math.dist(x, y) for x, y in zip(a, measured_b)) if a and len(a) == len(b) else None
     if complete:
         if len(a) < 3 or len(a) != len(b):
             raise ValueError("verified requires at least three matched control point pairs")
@@ -292,7 +318,9 @@ def verify(record, manifest, links, *, source_root=None, model_root=None, now=No
         "catalog_link_status": concepts[concept_id].get("link_status", "unknown"),
         "point_count": len(a), "rmse_px": round(error, 4) if error is not None else None,
         "max_error_px": round(max_error, 4) if max_error is not None else None,
-        "chamfer_px2": round(chamfer(a, b), 4) if a and b else None,
+        "chamfer_px2": round(chamfer(a, measured_b), 4) if a and b else None,
+        "alignment_replay": alignment_result,
+        "calibration_draft_present": "alignment_draft" in record,
         "verification_scope": scope, "geometry_verified": complete,
         "manual_declaration_accepted": complete,
         "independent_expert_review_established": False, "scientific_claim_verified": False,

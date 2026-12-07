@@ -10,7 +10,7 @@ services:
     ports: ["127.0.0.1:6333:6333"]
     volumes: [qdrant_data:/qdrant/storage]
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
     ports: ["127.0.0.1:11434:11434"]
     volumes: [ollama_data:/root/.ollama]
   api:
@@ -20,9 +20,16 @@ services:
     environment:
       QDRANT_URL: http://qdrant:6333
       NEO4J_URI: bolt://neo4j:7687
+      NEO4J_DATABASE: ${NEO4J_DATABASE:-neo4j}
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
       KEUM_LLM_BASE_URL: http://ollama:11434/v1
       KEUM_LLM_MODEL: ${KEUM_LLM_MODEL:-qwen2.5:3b}
+      KEUM_LLM_DIGEST: ${KEUM_LLM_DIGEST:-357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b}
+      KEUM_EMBEDDING_MODEL: ${KEUM_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      KEUM_EMBEDDING_REVISION: ${KEUM_EMBEDDING_REVISION:-e8f8c211226b894fcb81acc59f3b34ba3efd5f42}
+      KEUM_EMBEDDING_DIMENSION: ${KEUM_EMBEDDING_DIMENSION:-384}
+      KEUM_GRAPH_CACHE_TTL: ${KEUM_GRAPH_CACHE_TTL:-5}
+      KEUM_GRAPH_SCOPE: ${KEUM_GRAPH_SCOPE:-keum-3d-vr}
       KEUM_LLM_TIMEOUT: ${KEUM_LLM_TIMEOUT:-120}
       KEUM_LLM_RETRIES: ${KEUM_LLM_RETRIES:-1}
       KEUM_LLM_MAX_TOKENS: ${KEUM_LLM_MAX_TOKENS:-192}

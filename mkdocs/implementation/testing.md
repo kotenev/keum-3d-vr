@@ -4,10 +4,18 @@
 
 ```bash
 python3 -m unittest discover -s vector_engine -p 'test_*.py'
+python3 -m unittest discover -s concept_engine -p 'test_*.py'
+PYTHONPATH=concept_engine python3 -m unittest discover -s knowledge_service -p 'test_*.py'
+python3 -m unittest discover -s reconstruction -p 'test_*.py'
+python3 -m unittest discover -s web_support -p 'test_*.py'
+python3 -m concept_engine.replay_deferred_followup
+python3 -m concept_engine.review_backlog docs --output mkdocs/current-status.md --check
 python3 vector_engine/graph_engine.py --preset all --output /tmp/keum_exports
 python3 -m pip install -r requirements-docs.txt
 mkdocs build --strict
 ```
+
+Сервис знаний использует прежний module path `concept_engine`; Docker и integration CI устанавливают его сами. Для ручного запуска в PowerShell предварительно задайте `$env:PYTHONPATH = "concept_engine"`.
 
 ## Инварианты
 
@@ -34,4 +42,6 @@ mkdocs build --strict
 
 ## Статус
 
-Тесты Python в репозитории проверяют графовый генератор; не следует считать, что ими проверена физическая теория или все 49 сканов.
+Тесты проверяют генераторы, метаданные и источниковые локаторы, цепочки повторяемых импортов, блокировки журнала, инструменты реконструкции, разделение эмпирических данных, модели и сервисные контракты. Отдельные браузерные проверки используют реальные локальные интерфейсы и экспортируемые файлы. Ни один результат тестов не удостоверяет физическую теорию, личность рецензента или точность всех изображений.
+
+GitHub Actions запускает Windows-тест конкурентного редакторского журнала, браузерные проверки офлайн-архива и разметчика, а также настоящий Docker integration с Qdrant, Neo4j и Ollama. Последний сохраняет метрики, ответы и исходы диагностики до обязательного финального gate. Его успешный execution не может скрыть неуспешный diagnostic status. Прежние holdout/challenge после использования при разработке считаются известными регрессионными наборами; независимый новый holdout требует отдельного автора и слепого intake.

@@ -1,0 +1,102 @@
+{
+  "schema": "keum.rag-acceptance.v1",
+  "observed_at_utc": "2026-12-06T18:19:15.115003+00:00",
+  "status": "diagnostic_failure",
+  "accepted": false,
+  "execution_failures": [],
+  "diagnostic_failures": [
+    "challenge: false abstention rate = 0.2500, required max 0.1000"
+  ],
+  "suites": {
+    "fixture": {
+      "status": "evaluated",
+      "gates_passed": true,
+      "gate_failures": [],
+      "case_count": 32,
+      "raw_exact_count": 28,
+      "raw_completed_count": 32,
+      "pipeline_exact_count": 32,
+      "false_abstention_rate": 0.041666666666666664,
+      "correct_abstention_rate": 1.0,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "success",
+      "source_complete_report_sha256": "7c67f0a234eff51145c9616f7a313982c3c05a5189ac11a3f6d504b26017da0b"
+    },
+    "holdout": {
+      "status": "evaluated",
+      "gates_passed": true,
+      "gate_failures": [],
+      "case_count": 28,
+      "raw_exact_count": 28,
+      "raw_completed_count": 28,
+      "pipeline_exact_count": 28,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 1.0,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "min_end_to_end_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "success",
+      "source_complete_report_sha256": "58c6a9c87d447da9b2ead40e6ae8313f5514a8e5740e6bbd1b585770821c9f22"
+    },
+    "challenge": {
+      "status": "evaluated",
+      "gates_passed": false,
+      "gate_failures": [
+        "false abstention rate = 0.2500, required max 0.1000"
+      ],
+      "case_count": 36,
+      "raw_exact_count": 29,
+      "raw_completed_count": 35,
+      "pipeline_exact_count": 32,
+      "false_abstention_rate": 0.25,
+      "correct_abstention_rate": 1.0,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "min_end_to_end_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "failure",
+      "source_complete_report_sha256": "e00b9935147e33fd42f71626642eb381d9fa9cf5166be0021e6d45a37fa0ab7a"
+    }
+  },
+  "source_files_sha256": {
+    "workflow-outcomes.json": "670cdababa9e489bfb00f0ee4e65b67c1fcc71a7560f325110fa8c6e22b95153",
+    "live.json": "7c67f0a234eff51145c9616f7a313982c3c05a5189ac11a3f6d504b26017da0b",
+    "holdout-live.json": "58c6a9c87d447da9b2ead40e6ae8313f5514a8e5740e6bbd1b585770821c9f22",
+    "challenge-live.json": "e00b9935147e33fd42f71626642eb381d9fa9cf5166be0021e6d45a37fa0ab7a"
+  },
+  "evaluation_role": "exposed_regression_after_retrieval_revision",
+  "independent_holdout": false,
+  "new_model_inference_during_audit": false,
+  "scope": "Existing raw-model gates plus exact recorded-response replay and actual execution outcomes; no scientific or human-validation claim"
+}

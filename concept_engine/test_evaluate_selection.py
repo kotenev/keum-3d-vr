@@ -77,11 +77,20 @@ class SelectionEvaluationTests(unittest.TestCase):
         self.assertEqual(report["selection_quality"]["quality"]["exact_match"], 0)
         self.assertIsNone(report["selection_quality"]["quality_given_complete_context"])
 
-    def test_visible_recall_detects_five_item_context_limit(self):
+    def test_visible_recall_includes_the_eighth_retrieved_record(self):
         nodes = [{"id": f"concept:{n}", "kind": "concept", "label": "match", "description": "same"} for n in range(1, 9)]
         graph = {"nodes": nodes, "edges": []}
-        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:1"], "candidate_ids": ["concept:1"]}]
+        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:8"], "candidate_ids": ["concept:8"]}]
         report = evaluate(graph, self.benchmark(cases), mode="offline", k=8)
+        self.assertEqual(report["retrieval"]["mean_recall_at_k"], 1)
+        self.assertEqual(report["retrieval"]["visible_context_recall"], 1)
+        self.assertEqual(report["context_configuration"]["max_records"], 8)
+
+    def test_visible_recall_still_exposes_truncation_above_the_bounded_window(self):
+        nodes = [{"id": f"concept:{n:02d}", "kind": "concept", "label": "match", "description": "same"} for n in range(1, 10)]
+        graph = {"nodes": nodes, "edges": []}
+        cases = [{"id": "last", "query": "match", "relevant_ids": ["concept:09"], "candidate_ids": ["concept:09"]}]
+        report = evaluate(graph, self.benchmark(cases), mode="offline", k=9)
         self.assertEqual(report["retrieval"]["mean_recall_at_k"], 1)
         self.assertEqual(report["retrieval"]["visible_context_recall"], 0)
 
@@ -417,6 +426,31 @@ class SelectionEvaluationTests(unittest.TestCase):
         live["cases"][0]["selector_request_analysis_sha256"] = "tampered"
         with self.assertRaisesRegex(ValueError, "Replay request analysis differs"):
             evaluate(self.graph, benchmark, mode="replay", retrieval="fixture", responses=live)
+
+    def test_request_analysis_digest_binds_actual_http_input_and_keeps_full_policy_audit(self):
+        import io
+        from unittest.mock import MagicMock
+        cases = [{"id": "missing_page", "query": "Give the exact printed page number for Target.",
+                  "relevant_ids": [], "candidate_ids": ["concept:2", "concept:1", "concept:3"]}]
+        raw = '{"concept_ids":["concept:2"]}'
+        response = MagicMock()
+        response.__enter__.return_value = io.StringIO(json.dumps({
+            "choices": [{"message": {"content": raw}}]}))
+        with patch.dict("os.environ", {"KEUM_LLM_BASE_URL": "http://localhost:11434/v1",
+                                       "KEUM_LLM_MODEL": "test", "KEUM_LLM_RETRIES": "0"}), \
+             patch("knowledge_platform.urllib.request.urlopen", return_value=response) as call:
+            report = evaluate(self.graph, self.benchmark(cases), mode="live", retrieval="fixture")
+        call.assert_called_once()
+        transmitted = json.loads(call.call_args.args[0].data)
+        actual_analysis = json.loads(transmitted["messages"][1]["content"])["request_analysis"]
+        row = report["cases"][0]
+        self.assertEqual(row["selector_request_analysis_sha256"], digest(actual_analysis))
+        self.assertNotIn("record_field_support", actual_analysis)
+        self.assertIn("record_field_support", row["selection_policy"]["contract"])
+        self.assertNotEqual(digest(row["selection_policy"]["contract"]), digest(actual_analysis))
+        self.assertEqual(row["selector_response"]["response"], raw)
+        self.assertEqual(row["selected_ids"], ["concept:2"])
+        self.assertEqual(row["effective_selected_ids"], [])
 
     def test_replay_rejects_retrieval_algorithm_drift_without_text_changes(self):
         benchmark = self.benchmark()

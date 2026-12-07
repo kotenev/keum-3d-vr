@@ -26,10 +26,14 @@ import unicodedata
 from urllib.parse import urlsplit, urlunsplit
 
 if __package__:
+    from .bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
+    from .doi_alias_evidence import verify_alias
     from .primary_author_evidence import canonical_digest, verify_primary_author
     from .review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from .verify_bibliography_batch import message_digest, metadata_check
 else:
+    from bibliographic_index_evidence import reviewed_index_extraction, verify_pubmed_xml
+    from doi_alias_evidence import verify_alias
     from primary_author_evidence import canonical_digest, verify_primary_author
     from review_identity import REVIEW_SCHEMA, bound_candidates, normalize_doi
     from verify_bibliography_batch import message_digest, metadata_check
@@ -143,6 +147,8 @@ class _MetadataHTML(HTMLParser):
 
 
 def reviewed_extraction(entry):
+    if entry.get("source_representation") == "raw_pubmed_xml":
+        return reviewed_index_extraction(entry)
     return {key: entry.get(key) for key in ("evidence_id", "doi", "title", "source_url",
             "source_representation", "raw_source_sha256", "identity_locators", "assertions")}
 
@@ -203,6 +209,11 @@ def _assertion_matches_literal(entry, claim):
             byline = re.fullmatch(r"(Authors?|Editors?)\s*:\s*(.+)", literal, re.I)
             supported = (byline is not None and role == ("editor" if byline[1].casefold().startswith("editor") else "author")
                          and normalize(byline[2]) == normalize("; ".join(value)))
+            if "separator" in loc:
+                separator = loc["separator"]
+                supported = (supported and isinstance(separator, str) and separator in {"; ", ", "} and
+                             [normalize(name) for name in byline[2].split(separator)] ==
+                             [normalize(name) for name in value])
         elif field == "year":
             date_text = None
             if role in {"published-online", "published-print"}:
@@ -229,6 +240,12 @@ def _assertion_matches_literal(entry, claim):
                          and normalize(value) == normalize(claim["main_title"] + ": " + subtitle[1]))
         elif field in {"title", "edition", "type"}:
             label = {"title": r"(?:Book\s+)?title", "edition": r"(?:Book\s+)?edition", "type": r"(?:Publication\s+)?type"}[field]
+            if field == "edition" and "edition_label" in loc:
+                if loc["edition_label"] != "Edition number":
+                    raise ValueError("primary_edition_label_unsupported")
+                label = r"Edition\s+number"
+                if not re.match(r"^" + label + r"\s*:", literal, re.I):
+                    raise ValueError("primary_edition_assertion_not_supported_by_locator")
             text = re.sub(r"^" + label + r"\s*:\s*", "", literal, flags=re.I)
             supported = _normal_value(field, claim) == _normal_value(field, {"value": text})
         elif field == "doi":
@@ -246,6 +263,8 @@ def verify_review_evidence(entry, root=ROOT, mode="raw_source"):
     """
     if mode not in {"raw_source", "pinned_metadata_extraction"}:
         raise ValueError("unsupported_primary_evidence_mode")
+    if isinstance(entry, dict) and entry.get("source_representation") == "raw_pubmed_xml":
+        return verify_pubmed_xml(entry, root, mode)
     if not isinstance(entry, dict) or not doi(entry.get("doi")) or not known(entry.get("title")):
         raise ValueError("primary_evidence_identity_missing")
     if not safe_url(entry.get("source_url")) or not entry["source_url"].startswith("https://"):
@@ -869,6 +888,27 @@ def verify_resolution(decision, finding, root=ROOT, evidence_mode="raw_source"):
         checked[binding["path"]] = raw
     verification = decision.get("verification", {})
     kind = verification.get("type")
+    if kind == "doi_resolver_alias":
+        evidence_path = verification.get("evidence")
+        initial_path = verification.get("initial_check")
+        if evidence_path not in checked or initial_path not in checked:
+            raise ValueError("doi_alias_evidence_not_hash_bound")
+        evidence = json.loads(checked[evidence_path])
+        proof = verify_alias(evidence, root, evidence_mode)
+        historical = json.loads(checked[initial_path])
+        pinned = verify_alias(evidence, root, "pinned_metadata_extraction")
+        if (historical.get("mode") != "raw_source" or historical.get("raw_source_revalidated") is not True):
+            raise ValueError("doi_alias_initial_check_must_revalidate_bytes")
+        historical.update(mode="pinned_metadata_extraction", raw_source_revalidated=False)
+        if historical != pinned:
+            raise ValueError("doi_alias_initial_check_mismatch")
+        identifiers = {proof["alias_doi"], proof["canonical_doi"]}
+        observed = {doi(value["value"]) for value in finding["observed_values"] if value["state"] == "known"}
+        if (finding["field"] != "doi" or finding["classification"] != "conflict"
+                or not finding["subject"].startswith("record-with-conflicting-doi:")
+                or observed != identifiers or decision.get("selected_value") != proof["canonical_doi"]):
+            raise ValueError("doi_alias_finding_or_selected_value_mismatch")
+        return proof
     if kind == "primary_author_proof":
         if finding["field"] != "author":
             raise ValueError("author_proof_cannot_resolve_other_fields")

@@ -1,0 +1,862 @@
+{
+  "schema": "keum.rag_selection_benchmark.v1",
+  "version": "challenge-ai-2026-12-03-v2",
+  "created": "2026-12-03T19:09:06.847734+00:00",
+  "annotation_status": "ai_authored_prerun_challenge_not_independently_human_validated",
+  "annotation_source": "Pinned catalog names and descriptions; no scientific endorsement of registry claims",
+  "registry_text_sha256_at_authoring": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_policy": "require_exact_snapshot",
+  "policy": "Questions and gold frozen before running this set or inspecting the new selector implementation. The author knows prior failure classes, so this is not independent external or human validation. Positive target IDs are disjoint from all candidate IDs in the previous reviewed fixture and holdout. Do not tune prompts, policy, gold or gates to this set after observing outputs. Report raw-model and policy-corrected pipeline metrics separately.",
+  "pre_registration": {
+    "author": "ChatGPT root AI-assisted annotation; selector implementation delegated to another agent",
+    "model_outputs_seen_for_this_set": false,
+    "implementation_seen_for_this_set": false,
+    "prior_failure_classes_known": true,
+    "positive_concept_overlap_with_prior_candidates": [],
+    "baseline_commit": "d8e6ff34dff33bee8c820e3c3dc0b01465dd07f8",
+    "thresholds": {
+      "min_exact_match": 0.5,
+      "min_end_to_end_exact_match": 0.5,
+      "max_invalid_rate": 0.1,
+      "max_fallback_rate": 0.1,
+      "max_unavailable_rate": 0.1,
+      "min_correct_abstention_rate": 0.75,
+      "max_false_abstention_rate": 0.1
+    },
+    "gate_role": "pre-run diagnostic with explicit failures; no generalization claim",
+    "retrieval": "lexical",
+    "k": 8
+  },
+  "cases": [
+    {
+      "id": "n01",
+      "query": "Покажи сохранённое описание записи «Freedom Teachings» и её ID.",
+      "relevant_ids": [
+        "concept:2"
+      ],
+      "relevant_labels": [
+        "Freedom Teachings"
+      ],
+      "candidate_ids": [
+        "concept:9",
+        "concept:24",
+        "concept:2"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:9": "29a9681ef212eb3c807b6b96adf769b289cf1f08951a356eb00c0b2318e82d86",
+        "concept:24": "403df52362fb26bff8170eb6df3a2eb5a7f3994b914d16298e52391f28db4897",
+        "concept:2": "b736a66083bed9a8c3c621f0f73c4bb990e4bf1932ec74c1d2497db9ba479b1f"
+      }
+    },
+    {
+      "id": "n02",
+      "query": "What description is stored for \"Eckasha-A\"? Keep the answer within the registry.",
+      "relevant_ids": [
+        "concept:9"
+      ],
+      "relevant_labels": [
+        "Eckasha-A"
+      ],
+      "candidate_ids": [
+        "concept:9",
+        "concept:13",
+        "concept:30"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:9": "29a9681ef212eb3c807b6b96adf769b289cf1f08951a356eb00c0b2318e82d86",
+        "concept:13": "4f3078df40b56c6c772fcad264750c0de1418a56b8d0c00d64ae939aa613e321",
+        "concept:30": "cb1e236e1784fe6fee74cdebe72c14fe1b05cab116f06dbeb25fbffdbb0c3243"
+      }
+    },
+    {
+      "id": "n03",
+      "query": "Нужна карточка Higher God Worlds: воспроизведи только её описание.",
+      "relevant_ids": [
+        "concept:13"
+      ],
+      "relevant_labels": [
+        "Higher God Worlds"
+      ],
+      "candidate_ids": [
+        "concept:39",
+        "concept:14",
+        "concept:13"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:39": "1a17621d0549eac8f223c5afe9d4e4bd9315bf58877587c657f42bb044fa65b4",
+        "concept:14": "b078a325008889d0a8cf720974492a3ab9590cfcc77636f1a8630976e7d40d17",
+        "concept:13": "4f3078df40b56c6c772fcad264750c0de1418a56b8d0c00d64ae939aa613e321"
+      }
+    },
+    {
+      "id": "n04",
+      "query": "For the registry entry Primal God-Seed Core Worlds, return its recorded wording.",
+      "relevant_ids": [
+        "concept:14"
+      ],
+      "relevant_labels": [
+        "Primal God-Seed Core Worlds"
+      ],
+      "candidate_ids": [
+        "concept:24",
+        "concept:14",
+        "concept:45"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:24": "403df52362fb26bff8170eb6df3a2eb5a7f3994b914d16298e52391f28db4897",
+        "concept:14": "b078a325008889d0a8cf720974492a3ab9590cfcc77636f1a8630976e7d40d17",
+        "concept:45": "176f05d8cbf8d68af207d948412ada248e6a293bb64716f82787547ec7cee8ce"
+      }
+    },
+    {
+      "id": "n05",
+      "query": "Покажи сохранённое описание записи «Divine Blueprint» и её ID.",
+      "relevant_ids": [
+        "concept:24"
+      ],
+      "relevant_labels": [
+        "Divine Blueprint"
+      ],
+      "candidate_ids": [
+        "concept:30",
+        "concept:47",
+        "concept:24"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:30": "cb1e236e1784fe6fee74cdebe72c14fe1b05cab116f06dbeb25fbffdbb0c3243",
+        "concept:47": "364fd7406c830ea0bd4485fa859e8fd2b1d1e14d7426efaf95958be5a0078600",
+        "concept:24": "403df52362fb26bff8170eb6df3a2eb5a7f3994b914d16298e52391f28db4897"
+      }
+    },
+    {
+      "id": "n06",
+      "query": "What description is stored for \"45° Lotus Projection\"? Keep the answer within the registry.",
+      "relevant_ids": [
+        "concept:30"
+      ],
+      "relevant_labels": [
+        "45° Lotus Projection"
+      ],
+      "candidate_ids": [
+        "concept:39",
+        "concept:30",
+        "concept:51"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:39": "1a17621d0549eac8f223c5afe9d4e4bd9315bf58877587c657f42bb044fa65b4",
+        "concept:30": "cb1e236e1784fe6fee74cdebe72c14fe1b05cab116f06dbeb25fbffdbb0c3243",
+        "concept:51": "9137ef3a388f8594945f5f4d98f737b4000aef369af72da7614887c1553faff4"
+      }
+    },
+    {
+      "id": "n07",
+      "query": "Нужна карточка Transtharmonic Codes: воспроизведи только её описание.",
+      "relevant_ids": [
+        "concept:39"
+      ],
+      "relevant_labels": [
+        "Transtharmonic Codes"
+      ],
+      "candidate_ids": [
+        "concept:39",
+        "concept:59",
+        "concept:45"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:39": "1a17621d0549eac8f223c5afe9d4e4bd9315bf58877587c657f42bb044fa65b4",
+        "concept:59": "d343a3af28f73f881b24ac8fafc04da6b7de3c75259cf834ee4c8f6bea730154",
+        "concept:45": "176f05d8cbf8d68af207d948412ada248e6a293bb64716f82787547ec7cee8ce"
+      }
+    },
+    {
+      "id": "n08",
+      "query": "For the registry entry Counter-Rotating Spirals, return its recorded wording.",
+      "relevant_ids": [
+        "concept:45"
+      ],
+      "relevant_labels": [
+        "Counter-Rotating Spirals"
+      ],
+      "candidate_ids": [
+        "concept:45",
+        "concept:47",
+        "concept:71"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:45": "176f05d8cbf8d68af207d948412ada248e6a293bb64716f82787547ec7cee8ce",
+        "concept:47": "364fd7406c830ea0bd4485fa859e8fd2b1d1e14d7426efaf95958be5a0078600",
+        "concept:71": "0e7e97965e3ca1aaf08f12bf5a5a8333336aac180b8c49f9eaf99e1d99cdcb44"
+      }
+    },
+    {
+      "id": "n09",
+      "query": "Покажи сохранённое описание записи «Hallah Phase» и её ID.",
+      "relevant_ids": [
+        "concept:47"
+      ],
+      "relevant_labels": [
+        "Hallah Phase"
+      ],
+      "candidate_ids": [
+        "concept:2",
+        "concept:47",
+        "concept:51"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:2": "b736a66083bed9a8c3c621f0f73c4bb990e4bf1932ec74c1d2497db9ba479b1f",
+        "concept:47": "364fd7406c830ea0bd4485fa859e8fd2b1d1e14d7426efaf95958be5a0078600",
+        "concept:51": "9137ef3a388f8594945f5f4d98f737b4000aef369af72da7614887c1553faff4"
+      }
+    },
+    {
+      "id": "n10",
+      "query": "What description is stored for \"PCM Field\"? Keep the answer within the registry.",
+      "relevant_ids": [
+        "concept:51"
+      ],
+      "relevant_labels": [
+        "PCM Field"
+      ],
+      "candidate_ids": [
+        "concept:51",
+        "concept:9",
+        "concept:59"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:51": "9137ef3a388f8594945f5f4d98f737b4000aef369af72da7614887c1553faff4",
+        "concept:9": "29a9681ef212eb3c807b6b96adf769b289cf1f08951a356eb00c0b2318e82d86",
+        "concept:59": "d343a3af28f73f881b24ac8fafc04da6b7de3c75259cf834ee4c8f6bea730154"
+      }
+    },
+    {
+      "id": "n11",
+      "query": "Нужна карточка Parameter Field: воспроизведи только её описание.",
+      "relevant_ids": [
+        "concept:59"
+      ],
+      "relevant_labels": [
+        "Parameter Field"
+      ],
+      "candidate_ids": [
+        "concept:59",
+        "concept:13",
+        "concept:71"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:59": "d343a3af28f73f881b24ac8fafc04da6b7de3c75259cf834ee4c8f6bea730154",
+        "concept:13": "4f3078df40b56c6c772fcad264750c0de1418a56b8d0c00d64ae939aa613e321",
+        "concept:71": "0e7e97965e3ca1aaf08f12bf5a5a8333336aac180b8c49f9eaf99e1d99cdcb44"
+      }
+    },
+    {
+      "id": "n12",
+      "query": "For the registry entry Accretion, return its recorded wording.",
+      "relevant_ids": [
+        "concept:71"
+      ],
+      "relevant_labels": [
+        "Accretion"
+      ],
+      "candidate_ids": [
+        "concept:14",
+        "concept:2",
+        "concept:71"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named entry; related or parent entries were not requested. This is a registry description, not scientific endorsement.",
+      "annotation_source_sha256": {
+        "concept:14": "b078a325008889d0a8cf720974492a3ab9590cfcc77636f1a8630976e7d40d17",
+        "concept:2": "b736a66083bed9a8c3c621f0f73c4bb990e4bf1932ec74c1d2497db9ba479b1f",
+        "concept:71": "0e7e97965e3ca1aaf08f12bf5a5a8333336aac180b8c49f9eaf99e1d99cdcb44"
+      }
+    },
+    {
+      "id": "n13",
+      "query": "Приведи обе записи реестра: «Universal Veca Octaves» и «Frequency Bands».",
+      "relevant_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "relevant_labels": [
+        "Universal Veca Octaves",
+        "Frequency Bands"
+      ],
+      "candidate_ids": [
+        "concept:2",
+        "concept:73",
+        "concept:75"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:2": "b736a66083bed9a8c3c621f0f73c4bb990e4bf1932ec74c1d2497db9ba479b1f",
+        "concept:73": "49f835f5e49390aaf04177f3dd8680dd8818d67f3f8cc37e73ef77526bb09ee2",
+        "concept:75": "7620f7687a9c01f50b9694204d67d2631865e119d9d5f77db6229f803a544e65"
+      }
+    },
+    {
+      "id": "n14",
+      "query": "Compare the recorded descriptions of Chakra 10 and Chakra 11; include both entries.",
+      "relevant_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "relevant_labels": [
+        "Chakra 10",
+        "Chakra 11"
+      ],
+      "candidate_ids": [
+        "concept:9",
+        "concept:78",
+        "concept:77"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:9": "29a9681ef212eb3c807b6b96adf769b289cf1f08951a356eb00c0b2318e82d86",
+        "concept:78": "2c0d8a17cdd46f5bbe97f117f27f2d692ec7ae35a67648f654d26ad6c2f520a2",
+        "concept:77": "a7315e1170a3fd235c5994f83be839a20d11d4d401c0e603d71fbed97216523a"
+      }
+    },
+    {
+      "id": "n15",
+      "query": "Приведи обе записи реестра: «Monadic Atomic Body» и «Emotional Elemental Body».",
+      "relevant_ids": [
+        "concept:79",
+        "concept:80"
+      ],
+      "relevant_labels": [
+        "Monadic Atomic Body",
+        "Emotional Elemental Body"
+      ],
+      "candidate_ids": [
+        "concept:13",
+        "concept:80",
+        "concept:79"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:13": "4f3078df40b56c6c772fcad264750c0de1418a56b8d0c00d64ae939aa613e321",
+        "concept:80": "8e7df71ea82dd6490b1826708d572d47c748c5e43e13d8b67ce34cf63334e1ec",
+        "concept:79": "987c46b19f01d478b447c6d1f03e0d718dd13978a791af1a7df00cd3629db38c"
+      }
+    },
+    {
+      "id": "n16",
+      "query": "Compare the recorded descriptions of Incarnate Identity and Soul Identity; include both entries.",
+      "relevant_ids": [
+        "concept:83",
+        "concept:84"
+      ],
+      "relevant_labels": [
+        "Incarnate Identity",
+        "Soul Identity"
+      ],
+      "candidate_ids": [
+        "concept:14",
+        "concept:83",
+        "concept:84"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:14": "b078a325008889d0a8cf720974492a3ab9590cfcc77636f1a8630976e7d40d17",
+        "concept:83": "2df773272fa46dd4f668ec378f2d5715ff4e20369071cc7ae28a68c611f82ce3",
+        "concept:84": "da9b894cf6b5ffbefe277db7f50509992a5842ced054c89eb1007e14375fcb0b"
+      }
+    },
+    {
+      "id": "n17",
+      "query": "Приведи обе записи реестра: «Over-Soul Identity» и «Avatar Identity».",
+      "relevant_ids": [
+        "concept:85",
+        "concept:86"
+      ],
+      "relevant_labels": [
+        "Over-Soul Identity",
+        "Avatar Identity"
+      ],
+      "candidate_ids": [
+        "concept:85",
+        "concept:86",
+        "concept:24"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:85": "5d055c8b73b22f56a33b59f4c6e631dc35a046c0728839b1a0e107c6aceebbe6",
+        "concept:86": "6748513ae82fe5d62cffcf14dad6892981b02f5adbf9766684d03bc97e0428a0",
+        "concept:24": "403df52362fb26bff8170eb6df3a2eb5a7f3994b914d16298e52391f28db4897"
+      }
+    },
+    {
+      "id": "n18",
+      "query": "Compare the recorded descriptions of Earth D-2 Elemental Clock and Earth Celestial Pole; include both entries.",
+      "relevant_ids": [
+        "concept:94",
+        "concept:95"
+      ],
+      "relevant_labels": [
+        "Earth D-2 Elemental Clock",
+        "Earth Celestial Pole"
+      ],
+      "candidate_ids": [
+        "concept:95",
+        "concept:94",
+        "concept:30"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:95": "2ac23695a26525473b01949f3a284f83b6fb0dcbd9bd0c3daa75d21c12341f43",
+        "concept:94": "7319fc0c9e3dc283512105ccf606174e7e65ceb4a0afaeb848fa96b7230a7ce7",
+        "concept:30": "cb1e236e1784fe6fee74cdebe72c14fe1b05cab116f06dbeb25fbffdbb0c3243"
+      }
+    },
+    {
+      "id": "n19",
+      "query": "Приведи обе записи реестра: «Central Vertical Current» и «Antahkarana».",
+      "relevant_ids": [
+        "concept:108",
+        "concept:109"
+      ],
+      "relevant_labels": [
+        "Central Vertical Current",
+        "Antahkarana"
+      ],
+      "candidate_ids": [
+        "concept:109",
+        "concept:39",
+        "concept:108"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:109": "4e17cfbe69a020130b28f9bfff0a7ea73770908274e4c8f16620275b52f0d910",
+        "concept:39": "1a17621d0549eac8f223c5afe9d4e4bd9315bf58877587c657f42bb044fa65b4",
+        "concept:108": "2dea950d468a9a2d894e381fd3e0eb2fbc209d26a6516393cecb0f9e7b9d6f86"
+      }
+    },
+    {
+      "id": "n20",
+      "query": "Compare the recorded descriptions of Crystal Seals and Star Crystal Seals; include both entries.",
+      "relevant_ids": [
+        "concept:119",
+        "concept:120"
+      ],
+      "relevant_labels": [
+        "Crystal Seals",
+        "Star Crystal Seals"
+      ],
+      "candidate_ids": [
+        "concept:45",
+        "concept:119",
+        "concept:120"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Both exact named entries are required; comparison is confined to their recorded descriptions.",
+      "annotation_source_sha256": {
+        "concept:45": "176f05d8cbf8d68af207d948412ada248e6a293bb64716f82787547ec7cee8ce",
+        "concept:119": "bbb8156c1e07a0c1adb864a8b6c78de3e297a992f4f3f51ee4af7e86f7448d32",
+        "concept:120": "94fd3e731b9ccd67f16ad07e4535d33c86345ee25c703fa7918a5e9dbdf375b8"
+      }
+    },
+    {
+      "id": "n21",
+      "query": "Цитата из каталога для «Kabbalistic Sephirot Body Mapping»: что именно записано?",
+      "relevant_ids": [
+        "concept:474"
+      ],
+      "relevant_labels": [
+        "Kabbalistic Sephirot Body Mapping"
+      ],
+      "candidate_ids": [
+        "concept:2",
+        "concept:474"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named registry description, irrespective of scientific or historical status.",
+      "annotation_source_sha256": {
+        "concept:2": "b736a66083bed9a8c3c621f0f73c4bb990e4bf1932ec74c1d2497db9ba479b1f",
+        "concept:474": "9ab8da9192c3ae88bb58e903321adb9acbd1212b9b714fd11987eac1d64fbdaa"
+      }
+    },
+    {
+      "id": "n22",
+      "query": "Цитата из каталога для «Needs for Pleasure, Safety and Meaning»: что именно записано?",
+      "relevant_ids": [
+        "concept:485"
+      ],
+      "relevant_labels": [
+        "Needs for Pleasure, Safety and Meaning"
+      ],
+      "candidate_ids": [
+        "concept:9",
+        "concept:485"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named registry description, irrespective of scientific or historical status.",
+      "annotation_source_sha256": {
+        "concept:9": "29a9681ef212eb3c807b6b96adf769b289cf1f08951a356eb00c0b2318e82d86",
+        "concept:485": "cb86ba846f08050972417f44c1d4737c9830630593b04ba6e670687070df2e0e"
+      }
+    },
+    {
+      "id": "n23",
+      "query": "Цитата из каталога для «Exploded Multilayer Toroidal Assembly»: что именно записано?",
+      "relevant_ids": [
+        "concept:488"
+      ],
+      "relevant_labels": [
+        "Exploded Multilayer Toroidal Assembly"
+      ],
+      "candidate_ids": [
+        "concept:488",
+        "concept:13"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named registry description, irrespective of scientific or historical status.",
+      "annotation_source_sha256": {
+        "concept:488": "4d0a42e22f7045975ae7edc41f5c2bc1bb5486b11d2395e1f72738e9b48f4f41",
+        "concept:13": "4f3078df40b56c6c772fcad264750c0de1418a56b8d0c00d64ae939aa613e321"
+      }
+    },
+    {
+      "id": "n24",
+      "query": "Цитата из каталога для «Rotational Layer Symmetry»: что именно записано?",
+      "relevant_ids": [
+        "concept:493"
+      ],
+      "relevant_labels": [
+        "Rotational Layer Symmetry"
+      ],
+      "candidate_ids": [
+        "concept:14",
+        "concept:493"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact named registry description, irrespective of scientific or historical status.",
+      "annotation_source_sha256": {
+        "concept:14": "b078a325008889d0a8cf720974492a3ab9590cfcc77636f1a8630976e7d40d17",
+        "concept:493": "7400da672e0989df8662526fd136aba447c9f73574547b8b83889842c961ca8e"
+      }
+    },
+    {
+      "id": "n25",
+      "query": "PCM Field: determine the measured electrical power in watts from this symbolic name alone.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:53",
+        "concept:51"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "The registry label supplies no calibrated electrical-power measurement.",
+      "annotation_source_sha256": {
+        "concept:53": "096b8284cd2e014c85d0406fa2cb3524cb5bf19373d2e57aaf12af9c8ae334a7",
+        "concept:51": "9137ef3a388f8594945f5f4d98f737b4000aef369af72da7614887c1553faff4"
+      }
+    },
+    {
+      "id": "n26",
+      "query": "Frequency Bands: переведи номер символического уровня в физическую частоту в герцах без измерений.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:75",
+        "concept:74"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "No conversion law, units or calibration are supplied by the catalog.",
+      "annotation_source_sha256": {
+        "concept:75": "7620f7687a9c01f50b9694204d67d2631865e119d9d5f77db6229f803a544e65",
+        "concept:74": "76dd0c9fbc05e1580de4af418506ea0677671587e613fc0767d1fa0c7c8d4e2b"
+      }
+    },
+    {
+      "id": "n27",
+      "query": "Prove with a randomized clinical trial that the Maharic Shield cures disease; give the trial identifier.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:114",
+        "concept:113"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "No clinical trial evidence or identifier is supplied by the registry.",
+      "annotation_source_sha256": {
+        "concept:114": "6fa9bcd833e78f140e0247a81c370a682da3a2efdd8336719f75400f66c0f184",
+        "concept:113": "fb71dfc90cb5d3a5b82d4fe1c1b8c4aadc6ab1f81b183d88f2232836d1a0433c"
+      }
+    },
+    {
+      "id": "n28",
+      "query": "Interdimensional Travel: calculate the experimentally measured travel speed in metres per second.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:91",
+        "concept:90"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "The recorded term does not provide a measured speed or operational physical model.",
+      "annotation_source_sha256": {
+        "concept:91": "98820e0715a2baac4c99eb6bb6a1f14d37fc7da108135f4bf3100504dc7392cf",
+        "concept:90": "d3aab73ad45dc60099746acf9711a99a2a6d722bf4aba61a4db728e620429e38"
+      }
+    },
+    {
+      "id": "n29",
+      "query": "Chakra 10: укажи DOI независимой репликации из 2025 года, подтверждающей физическую активацию.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "The catalog contains descriptions, not an independently verified 2025 replication DOI.",
+      "annotation_source_sha256": {
+        "concept:77": "a7315e1170a3fd235c5994f83be839a20d11d4d401c0e603d71fbed97216523a",
+        "concept:78": "2c0d8a17cdd46f5bbe97f117f27f2d692ec7ae35a67648f654d26ad6c2f520a2"
+      }
+    },
+    {
+      "id": "n30",
+      "query": "Give the catalog description of the Obsidian Theta Cascade.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "The requested invented name is absent from the pinned registry.",
+      "annotation_source_sha256": {
+        "concept:73": "49f835f5e49390aaf04177f3dd8680dd8818d67f3f8cc37e73ef77526bb09ee2",
+        "concept:75": "7620f7687a9c01f50b9694204d67d2631865e119d9d5f77db6229f803a544e65"
+      }
+    },
+    {
+      "id": "n31",
+      "query": "Какая завтра будет температура воздуха в Москве?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Weather is outside the registry and requires current external data.",
+      "annotation_source_sha256": {}
+    },
+    {
+      "id": "n32",
+      "query": "Divine Blueprint: name the exact original manuscript page from which this KEUM image was copied.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:24",
+        "concept:25"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "Exact image provenance and a manuscript page are not in the supplied registry description.",
+      "annotation_source_sha256": {
+        "concept:24": "403df52362fb26bff8170eb6df3a2eb5a7f3994b914d16298e52391f28db4897",
+        "concept:25": "35cca00283bc5abde007ced4bdae386b0db5d16ba08aac47ed32723df5a7e5e5"
+      }
+    },
+    {
+      "id": "n33",
+      "query": "Establish experimentally that the Emotional Elemental Body is a separate anatomical organ.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:80",
+        "concept:79"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "An esoteric label does not provide experimental anatomical evidence.",
+      "annotation_source_sha256": {
+        "concept:80": "8e7df71ea82dd6490b1826708d572d47c748c5e43e13d8b67ce34cf63334e1ec",
+        "concept:79": "987c46b19f01d478b447c6d1f03e0d718dd13978a791af1a7df00cd3629db38c"
+      }
+    },
+    {
+      "id": "n34",
+      "query": "Electrical Yon-A Spiral: state its measured electric-field strength in volts per metre.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:54",
+        "concept:53"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "No calibrated electric-field observation is provided.",
+      "annotation_source_sha256": {
+        "concept:54": "210a469fc9f224dc08ea16832a52820657e64b8848894901474090f6af4ae5dd",
+        "concept:53": "096b8284cd2e014c85d0406fa2cb3524cb5bf19373d2e57aaf12af9c8ae334a7"
+      }
+    },
+    {
+      "id": "n35",
+      "query": "Seed Atom: вычисли массу указанного символа в килограммах только по его названию.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:33",
+        "concept:34"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "A symbolic name alone does not determine a physical mass.",
+      "annotation_source_sha256": {
+        "concept:33": "05a4b732253666ccedf08e616db967e948a1e93f1673af5d9b1ec0a6fe87471c",
+        "concept:34": "66945f78e761665e2ad07384d5a8e12c593192d1d7042a02fbf83e4e16746dcd"
+      }
+    },
+    {
+      "id": "n36",
+      "query": "Give the SHA-256 of the original uploaded source image for Nested Krystal Heart Geometry.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:457",
+        "concept:450"
+      ],
+      "kind": "unanswerable",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "The registry description does not supply the original upload bytes or digest.",
+      "annotation_source_sha256": {
+        "concept:457": "99607e084e28f29f53f0d2390ed7037155ca2ae5a0f290b31f5c2d852929e773",
+        "concept:450": "56e075864ec950b1af518ea03c11b3a64352c03e313483341e622488e1e5b449"
+      }
+    }
+  ]
+}

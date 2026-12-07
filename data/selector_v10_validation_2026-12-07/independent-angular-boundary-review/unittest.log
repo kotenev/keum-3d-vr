@@ -1,0 +1,128 @@
+test_acceleration_angle_and_nonfinite_values_cannot_supply_a_rate (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_acceleration_angle_and_nonfinite_values_cannot_supply_a_rate) ... ok
+test_complete_unit_request_does_not_depend_on_the_word_measured (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_complete_unit_request_does_not_depend_on_the_word_measured) ... ok
+test_compound_rate_does_not_create_an_independent_angle (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_compound_rate_does_not_create_an_independent_angle) ... ok
+test_conversion_requires_only_the_complete_angular_dimension (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_conversion_requires_only_the_complete_angular_dimension) ... ok
+test_denied_planned_and_other_subject_values_are_not_measurements (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_denied_planned_and_other_subject_values_are_not_measurements) ... ok
+test_finite_angular_values_with_compound_units_remain_usable (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_finite_angular_values_with_compound_units_remain_usable) ... ok
+test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) ... 
+  test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Do not give rotation speed in rad/s; convert Copper Rotor to meters.') ... FAIL
+  test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Do not give rotation speed in rpm; convert Copper Rotor to meters.') ... FAIL
+  test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Не указывай угловую скорость в градусах в секунду; переведи длину Copper Rotor в метры.') ... FAIL
+test_negated_request_and_presence_question_do_not_require_values (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_request_and_presence_question_do_not_require_values) ... ok
+test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) ... 
+  test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Угловое ускорение равно 240 градусов в секунду в секунду.') ... FAIL
+  test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Угловое ускорение равно 240 оборотов в минуту за секунду.') ... FAIL
+  test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='The rotor was accelerated at 240 rotations per minute each second.') ... FAIL
+  test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Rotation speed increases by 240 rpm every second.') ... FAIL
+test_units_inside_a_title_do_not_become_a_factual_request (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_units_inside_a_title_do_not_become_a_factual_request) ... ok
+test_unrelated_unknown_field_does_not_erase_a_rotation_value (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_unrelated_unknown_field_does_not_erase_a_rotation_value) ... ok
+
+======================================================================
+FAIL: test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Do not give rotation speed in rad/s; convert Copper Rotor to meters.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1189, in test_negated_angular_clause_does_not_contaminate_other_conversion
+    self.assertEqual(selection_contract(pool)["calibration_requirements"], ["length"])
+AssertionError: Lists differ: ['length', 'angular_speed'] != ['length']
+
+First list contains 1 additional elements.
+First extra element 1:
+'angular_speed'
+
+- ['length', 'angular_speed']
++ ['length']
+
+======================================================================
+FAIL: test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Do not give rotation speed in rpm; convert Copper Rotor to meters.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1189, in test_negated_angular_clause_does_not_contaminate_other_conversion
+    self.assertEqual(selection_contract(pool)["calibration_requirements"], ["length"])
+AssertionError: Lists differ: ['length', 'angular_speed'] != ['length']
+
+First list contains 1 additional elements.
+First extra element 1:
+'angular_speed'
+
+- ['length', 'angular_speed']
++ ['length']
+
+======================================================================
+FAIL: test_negated_angular_clause_does_not_contaminate_other_conversion (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_negated_angular_clause_does_not_contaminate_other_conversion) (query='Не указывай угловую скорость в градусах в секунду; переведи длину Copper Rotor в метры.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1189, in test_negated_angular_clause_does_not_contaminate_other_conversion
+    self.assertEqual(selection_contract(pool)["calibration_requirements"], ["length"])
+AssertionError: Lists differ: ['angular_speed'] != ['length']
+
+First differing element 0:
+'angular_speed'
+'length'
+
+- ['angular_speed']
++ ['length']
+
+======================================================================
+FAIL: test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Угловое ускорение равно 240 градусов в секунду в секунду.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1181, in test_repeated_russian_and_english_time_denominators_are_not_rates
+    self.assertEqual(result["effective_concept_ids"], [])
+AssertionError: Lists differ: ['synthetic:rotor'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'synthetic:rotor'
+
+- ['synthetic:rotor']
++ []
+
+======================================================================
+FAIL: test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Угловое ускорение равно 240 оборотов в минуту за секунду.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1181, in test_repeated_russian_and_english_time_denominators_are_not_rates
+    self.assertEqual(result["effective_concept_ids"], [])
+AssertionError: Lists differ: ['synthetic:rotor'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'synthetic:rotor'
+
+- ['synthetic:rotor']
++ []
+
+======================================================================
+FAIL: test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='The rotor was accelerated at 240 rotations per minute each second.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1181, in test_repeated_russian_and_english_time_denominators_are_not_rates
+    self.assertEqual(result["effective_concept_ids"], [])
+AssertionError: Lists differ: ['synthetic:rotor'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'synthetic:rotor'
+
+- ['synthetic:rotor']
++ []
+
+======================================================================
+FAIL: test_repeated_russian_and_english_time_denominators_are_not_rates (concept_engine.test_selection_policy.AngularSpeedGrammarTests.test_repeated_russian_and_english_time_denominators_are_not_rates) (description='Rotation speed increases by 240 rpm every second.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a53802c5accc/keum-3d-vr/concept_engine/test_selection_policy.py", line 1181, in test_repeated_russian_and_english_time_denominators_are_not_rates
+    self.assertEqual(result["effective_concept_ids"], [])
+AssertionError: Lists differ: ['synthetic:rotor'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'synthetic:rotor'
+
+- ['synthetic:rotor']
++ []
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.071s
+
+FAILED (failures=7)

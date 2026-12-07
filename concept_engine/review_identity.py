@@ -74,7 +74,7 @@ def validate_snapshot(discovery_bytes, expected_sha256):
     return digest
 
 
-def bound_candidates(discovery_bytes, manifest, schema, decision_field):
+def bound_candidates(discovery_bytes, manifest, schema, decision_field, *, primary_metadata_context=None):
     if not isinstance(manifest, dict) or manifest.get("schema") != schema:
         raise ValueError("Snapshot-bound v2 review manifest required; migrate eligible historical decisions first")
     snapshot = manifest.get("snapshot")
@@ -104,13 +104,12 @@ def bound_candidates(discovery_bytes, manifest, schema, decision_field):
         if cid in seen:
             raise ValueError("Duplicate editorial decision: " + cid)
         seen.add(cid)
-        validate_candidate(lookup[cid], decision)
+        validate_candidate(lookup[cid], decision, primary_metadata_context=primary_metadata_context,
+                           discovery_sha256=digest)
     return lookup, decisions, digest
 
 
-def validate_candidate(row, review):
-    if row.get("identity_conflicts") or row.get("status") == "blocked_identity_conflict":
-        raise ValueError("Candidate has unresolved identity conflicts")
+def validate_candidate(row, review, *, primary_metadata_context=None, discovery_sha256=None):
     if "expected_doi" not in review:
         raise ValueError("Approval lacks expected DOI (explicit null required for DOI-less sources)")
     if candidate_doi(row) != normalize_doi(review["expected_doi"]):
@@ -122,6 +121,24 @@ def validate_candidate(row, review):
     year = review.get("expected_year")
     if isinstance(year, bool) or not isinstance(year, (str, int)) or not str(year).strip() or str(year) != str(row.get("year")):
         raise ValueError("Candidate year mismatch")
+    if row.get("identity_conflicts") or row.get("status") == "blocked_identity_conflict":
+        # All existing callers remain fail-closed. A supplied context contains
+        # evidence bytes, never a trusted "resolved" flag. Verify the complete
+        # unchanged original and exact discovery binding before allowing this
+        # narrowly typed byline preference.
+        if primary_metadata_context is None or "primary_metadata_review" not in review:
+            raise ValueError("Candidate has unresolved identity conflicts")
+        if __package__:
+            from .primary_metadata_review import verify_primary_metadata
+        else:
+            from primary_metadata_review import verify_primary_metadata
+        context = primary_metadata_context
+        proof = verify_primary_metadata(row, review,
+            (context.get("metadata_snapshots") or {}).get(candidate_doi(row), {}),
+            context.get("evidence_bytes"), context.get("source_bytes"), context.get("mode", "raw_source"),
+            discovery_sha256)
+        if not proof["identity_conflicts_resolved"]:
+            raise ValueError("Candidate has unresolved identity conflicts")
 
 
 def validate_provenance(review):

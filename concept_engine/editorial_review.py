@@ -8,14 +8,26 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone
-import fcntl
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import threading
+import time
+
+try:
+    import fcntl
+except ImportError:  # Windows has the CRT byte-range lock instead.
+    fcntl = None
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
 
 from .page_review import validate_reviews
 
@@ -33,6 +45,69 @@ DECISION_KEYS = {"item_id", "item_sha256", "source_row_sha256", "scope", "decisi
                  "reviewed_at", "rationale", "attestation", "supersedes_entry_sha256"}
 ATTESTATION_KEYS = {"scope_acknowledged", "no_scientific_promotion",
                     "source_examined_at_declared_locator", "statement_and_limits_checked", "source_versions"}
+_LOCAL_LEDGER_LOCK = threading.RLock()
+
+
+def lock_backend():
+    """Return a real supported OS lock; never fall back to an unlocked append."""
+    if os.name == "posix" and fcntl is not None:
+        return "posix_flock"
+    if os.name == "nt" and msvcrt is not None:
+        return "windows_byte_range"
+    raise ValueError("unsupported_ledger_lock_platform")
+
+
+@contextmanager
+def ledger_lock(stream, timeout=10.0):
+    """Serialize the entire read/validate/append transaction on one open file.
+
+    Windows permits locking the first byte even on an empty file. No sentinel
+    bytes enter the JSONL ledger. The same range is used for every read/write.
+    A process-local mutex supplements the OS lock for multiple service threads.
+    """
+    backend = lock_backend()
+    if not _LOCAL_LEDGER_LOCK.acquire(timeout=timeout):
+        raise ValueError("ledger_lock_timeout")
+    locked = False
+    try:
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                stream.seek(0)
+                if backend == "posix_flock":
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                else:
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                locked = True
+                break
+            except OSError as exc:
+                if exc.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
+                    raise ValueError("ledger_lock_unavailable") from exc
+                if time.monotonic() >= deadline:
+                    raise ValueError("ledger_lock_timeout") from exc
+                time.sleep(min(0.05, max(0, deadline - time.monotonic())))
+        yield
+    finally:
+        try:
+            if locked:
+                stream.seek(0)
+                if backend == "posix_flock":
+                    fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+                else:
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+        finally:
+            _LOCAL_LEDGER_LOCK.release()
+
+
+def ledger_snapshot(path):
+    """Read a complete ledger under the same lock used by cooperative writers."""
+    lock_backend()
+    path = Path(path)
+    if not path.exists():
+        return b""
+    with path.open("rb", buffering=0) as stream, ledger_lock(stream):
+        stream.seek(0)
+        return stream.read()
 
 
 def encoded(value):
@@ -414,12 +489,12 @@ def append_decisions(ledger_path, packet_raw, decision_raw, inputs,
     document, decision_document_sha256 = _document_bytes(decision_raw, "decision")
     validate_packet(packet, inputs, now)
     reviewer, decisions = validate_decisions(document, packet, packet_sha256, now)
+    lock_backend()  # Fail before creating any file on unsupported platforms.
     path = _protected(ledger_path, inputs, protected_paths, ledger=True)
     path.parent.mkdir(parents=True, exist_ok=True)
-    flags = os.O_RDWR | os.O_CREAT | os.O_APPEND | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDWR | os.O_CREAT | os.O_APPEND | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
     descriptor = os.open(path, flags, 0o600)
-    with os.fdopen(descriptor, "a+b") as stream:
-        fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+    with os.fdopen(descriptor, "a+b", buffering=0) as stream, ledger_lock(stream):
         destination_stat = os.fstat(stream.fileno())
         for source_path in [value["path"] for value in inputs.values()] + [Path(value) for value in protected_paths]:
             source_stat = source_path.stat()
@@ -446,7 +521,23 @@ def append_decisions(ledger_path, packet_raw, decision_raw, inputs,
             new_entries.append(entry); previous = entry["entry_sha256"]; latest[key] = previous
         payload = b"".join((json.dumps(entry, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode() for entry in new_entries)
         _validate_inputs(inputs)
-        stream.write(payload); stream.flush(); os.fsync(stream.fileno())
+        # Short writes are possible. Other cooperative readers/writers stay
+        # outside this transaction until the complete batch is durable.
+        try:
+            remaining = memoryview(payload)
+            while remaining:
+                count = stream.write(remaining)
+                if not count:
+                    raise OSError("ledger append made no progress")
+                remaining = remaining[count:]
+            os.fsync(stream.fileno())
+        except OSError:
+            # Restore only this transaction's new suffix on an ordinary I/O
+            # error. A process/power failure may still leave a partial suffix;
+            # read_ledger rejects it, never silently repairs historical bytes.
+            os.ftruncate(stream.fileno(), len(original))
+            os.fsync(stream.fileno())
+            raise
     return {"ledger": _label(path), "ledger_sha256": raw_digest(original + payload),
             "entries_appended": len(new_entries), "entry_sha256": [entry["entry_sha256"] for entry in new_entries],
             "identity_authenticated": False, "source_bytes_revalidated": False, "canonical_records_changed": 0}
@@ -499,7 +590,7 @@ def main(argv=None):
         else:
             raw = args.packet.read_bytes()
             if args.command == "check":
-                ledger_raw = args.ledger.read_bytes() if args.ledger else b""
+                ledger_raw = ledger_snapshot(args.ledger) if args.ledger else b""
                 if args.expected_ledger_sha256 is not None and (not args.ledger or raw_digest(ledger_raw) != args.expected_ledger_sha256):
                     raise ValueError("ledger_changed_since_expected_hash")
                 result = check_packet(raw, inputs, ledger_raw)

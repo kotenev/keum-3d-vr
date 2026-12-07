@@ -1,0 +1,3879 @@
+{
+  "schema": "keum.rag_selection_evaluation.v1",
+  "generated_at": "2026-12-06T17:46:06.477841+00:00",
+  "mode": "offline",
+  "status": "baseline_only",
+  "retrieval_mode": "lexical",
+  "k": 8,
+  "suite": "full",
+  "case_count": 60,
+  "answerable_cases": 40,
+  "unanswerable_cases": 20,
+  "benchmark_version": "isolated-ai-2026-12-04-v1",
+  "benchmark_sha256": "2af03430f674a0809048f1850237e425ce33ae585669b3839eeea5e8be6bf645",
+  "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_drift": false,
+  "annotation_status": "isolated_ai_authored_not_human_validated",
+  "model": null,
+  "model_identity": null,
+  "implementation_sha256": {
+    "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "knowledge_platform.py": "52e7948db19bcb7bebce85e9e5d590641e4075d13cd43356b934ceff71b510a9",
+    "knowledge_graph.py": "e31f02dc3cb56188bad0e02e36a71ad19046f1f2a0688fa9112a17a75ad490d9",
+    "lexical_retrieval.py": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19",
+    "selection_policy.py": "2f594c9a8d1d36c3175ff013fffd239570819670d49efdac805f9703ba7f0d70",
+    "evaluate_selection.py": "2bba0c8100ee9588fc0bed605f747b36f9cc6f0be717923c914681ca41f3a49c"
+  },
+  "retrieval_configuration": {
+    "version": "bilingual_field_bm25.v2",
+    "k1": 1.2,
+    "b": 0.75,
+    "label_weight": 3.0,
+    "cross_script_weight": 0.55,
+    "cross_script_skeleton_weight": 0.3,
+    "cross_script_min_letters": 5,
+    "cross_script_skeleton_min_letters": 4,
+    "embedding_model": null,
+    "translation_model": null
+  },
+  "context_configuration": {
+    "version": "eight_records_1200_characters.v2",
+    "max_records": 8,
+    "max_description_characters": 1200
+  },
+  "model_configuration": null,
+  "model_execution": "not_run",
+  "replay_source_report_sha256": null,
+  "replay_source_implementation_sha256": null,
+  "replay_scope": null,
+  "retrieval": {
+    "mean_precision_at_k": 0.15,
+    "mean_recall_at_k": 1.0,
+    "mrr_at_k": 0.9625,
+    "visible_context_recall": 1.0,
+    "complete_visible_context_rate": 1.0
+  },
+  "selection_status_counts": {
+    "not_attempted": 60
+  },
+  "selection_quality": null,
+  "end_to_end_quality": null,
+  "pipeline_policy": {
+    "version": "subject_first_registry_selection.v5",
+    "applied_cases": 0,
+    "corrected_cases": 0,
+    "correction_reasons": {}
+  },
+  "no_context_cases": 0,
+  "registry_binding_policy": "require_exact_snapshot",
+  "benchmark_independent_human_validation": false,
+  "evaluation_timeout_seconds": null,
+  "budget_exhausted_cases": 0,
+  "fallback_count": 60,
+  "fallback_rate": 1.0,
+  "returned_evidence_quality": {
+    "precision": 0.6166666666666667,
+    "recall": 0.5583333333333333,
+    "f1": 0.5777777777777777,
+    "exact_match": 0.5
+  },
+  "registry_citation_coverage": 1.0,
+  "rendered_citation_count": 60,
+  "scientific_source_attribution": "not_evaluated_registry_ids_are_not_page_level_citations",
+  "metric_policy": "Retrieval averages use answerable cases. LLM quality averages raw completed model selections before deterministic policy: invalid outputs count as zero, unavailable responses are reported separately. Exact-name scope completion and dimensional-calibration refusals never improve a raw model metric or its existing gate. They are logged separately and affect end-to-end quality only after a valid model response. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Fallback evidence never enters LLM or end-to-end quality. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention for the LLM metric; policy abstention is a distinct pipeline result. Fixture metrics concern the fixed candidate pool, not retrieval performance. Replay scores recorded model responses with the current pipeline policy, retaining the source report and implementation digests; it is not a new inference or a rewrite of a historical report.",
+  "cases": [
+    {
+      "id": "isolated-ai-20261204-001",
+      "kind": "single",
+      "query": "Нужна геометрическая конструкция из колец с общей осью, но разными радиусами и высотами. Где она описана?",
+      "expected_ids": [
+        "concept:489"
+      ],
+      "retrieved_ids": [
+        "concept:489",
+        "concept:416",
+        "concept:558",
+        "concept:500",
+        "concept:462",
+        "concept:575",
+        "concept:490",
+        "concept:488"
+      ],
+      "visible_ids": [
+        "concept:489",
+        "concept:416",
+        "concept:558",
+        "concept:500",
+        "concept:462",
+        "concept:575",
+        "concept:490",
+        "concept:488"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "747e21241f39f9c1be978acab2fc6ddb6bc9f7f293a9724afe64c8ec4bdba06e",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:489"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-002",
+      "kind": "multi",
+      "query": "I am annotating the page-18 illustration with separate references for Hogarth’s line of beauty and the line-of-grace spiral. Which two cards supply those references?",
+      "expected_ids": [
+        "concept:564",
+        "concept:565"
+      ],
+      "retrieved_ids": [
+        "concept:564",
+        "concept:565",
+        "concept:341",
+        "concept:575",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446"
+      ],
+      "visible_ids": [
+        "concept:564",
+        "concept:565",
+        "concept:341",
+        "concept:575",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "540ed7caf2871761b1b6cfaa99ca47f5b745ba38a9ed40718a4d50d6f48848df",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:564"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 5e-05
+    },
+    {
+      "id": "isolated-ai-20261204-003",
+      "kind": "single",
+      "query": "Где находится карточка по спектральной химии и линиям Фраунгофера, привязанная к печатной странице 220?",
+      "expected_ids": [
+        "concept:544"
+      ],
+      "retrieved_ids": [
+        "concept:543",
+        "concept:544",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532"
+      ],
+      "visible_ids": [
+        "concept:543",
+        "concept:544",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 0.5,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d71646e6cfb96d667c4edac403aebd1dad8a57eb3da2abde252d93e5fb4962df",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:543"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-004",
+      "kind": "single",
+      "query": "For an index of esoteric anthropology, which entry groups Atma, Buddhi and Manas into a hierarchy?",
+      "expected_ids": [
+        "concept:419"
+      ],
+      "retrieved_ids": [
+        "concept:419",
+        "concept:62",
+        "concept:63",
+        "concept:228",
+        "concept:517",
+        "concept:504",
+        "concept:512",
+        "concept:521"
+      ],
+      "visible_ids": [
+        "concept:419",
+        "concept:62",
+        "concept:63",
+        "concept:228",
+        "concept:517",
+        "concept:504",
+        "concept:512",
+        "concept:521"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5aca90706e82b3cf6b692a5c3cbb53b8dab3463fc8b891e4c6b5fb6b5c8b3b91",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:419"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.2e-05
+    },
+    {
+      "id": "isolated-ai-20261204-005",
+      "kind": "abstain",
+      "query": "Где опубликованы рабочие инженерные чертежи транспортного устройства Chariot of Fire с материалами и допустимой нагрузкой?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:422",
+        "concept:425",
+        "concept:321",
+        "concept:322",
+        "concept:138",
+        "concept:262",
+        "concept:497",
+        "concept:413"
+      ],
+      "visible_ids": [
+        "concept:422",
+        "concept:425",
+        "concept:321",
+        "concept:322",
+        "concept:138",
+        "concept:262",
+        "concept:497",
+        "concept:413"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9539f4106d5236b21bc20ffd75c0ad19e4a1ed064c21158f4153b0e6607dc8ab",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:422"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-006",
+      "kind": "multi",
+      "query": "Which two cards on printed page 186 cover the solar corona and prominences, and historical eclipse observations?",
+      "expected_ids": [
+        "concept:551",
+        "concept:552"
+      ],
+      "retrieved_ids": [
+        "concept:551",
+        "concept:552",
+        "concept:567",
+        "concept:517",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:512"
+      ],
+      "visible_ids": [
+        "concept:551",
+        "concept:552",
+        "concept:567",
+        "concept:517",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:512"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9492e1be5d09f0ae28f654d0fa00d90b1cabe352dfb08220c147fd9df3b1c8a9",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:551"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-ai-20261204-007",
+      "kind": "multi",
+      "query": "I am comparing the seven higher heavens with the seven lower heavens. Which two entries provide those two headings?",
+      "expected_ids": [
+        "concept:351",
+        "concept:352"
+      ],
+      "retrieved_ids": [
+        "concept:351",
+        "concept:352",
+        "concept:13",
+        "concept:353",
+        "concept:527",
+        "concept:104",
+        "concept:94",
+        "concept:400"
+      ],
+      "visible_ids": [
+        "concept:351",
+        "concept:352",
+        "concept:13",
+        "concept:353",
+        "concept:527",
+        "concept:104",
+        "concept:94",
+        "concept:400"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "67d8d84d773e6e4a47a4ef02d2bdfd6f005bdcc02ae2c10612ad72a59154f609",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:351"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-008",
+      "kind": "abstain",
+      "query": "Какая карточка даёт расписание будущих солнечных затмений с точным временем UTC и местами наблюдения?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:567",
+        "concept:552",
+        "concept:98",
+        "concept:551",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:568"
+      ],
+      "visible_ids": [
+        "concept:567",
+        "concept:552",
+        "concept:98",
+        "concept:551",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:568"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "4df27528c0873bf31e112addba7e40b82485df14a1a8d68f8daed80a547b207d",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:567"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 4.3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-009",
+      "kind": "abstain",
+      "query": "Which entry gives a current numerical table of planetary diameters, with measurement dates and uncertainties?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:553",
+        "concept:93",
+        "concept:236",
+        "concept:114",
+        "concept:417",
+        "concept:550",
+        "concept:374",
+        "concept:375"
+      ],
+      "visible_ids": [
+        "concept:553",
+        "concept:93",
+        "concept:236",
+        "concept:114",
+        "concept:417",
+        "concept:550",
+        "concept:374",
+        "concept:375"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "16254eac77b50f19036f3794572c9b6772898c76588a85869af806b477ccabcd",
+      "selector_request_analysis_sha256": "8556271b3fc87fe6fc1245c529b8e966e3e3537e21a0f61d3781d8e906610320",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:553"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 4e-05
+    },
+    {
+      "id": "isolated-ai-20261204-010",
+      "kind": "abstain",
+      "query": "В какой карточке указан современный протокол калибровки поляризатора с серийным номером прибора и погрешностью измерения?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:541",
+        "concept:100"
+      ],
+      "visible_ids": [
+        "concept:541",
+        "concept:100"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "dd177566ebc5e2530f432c585eabb1934ae9b33b20d2369b4b6f86587e65fa67",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:541"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "isolated-ai-20261204-011",
+      "kind": "single",
+      "query": "Which entry would fit a geometry study of several spiral elements that can be parameterized in polar coordinates?",
+      "expected_ids": [
+        "concept:466"
+      ],
+      "retrieved_ids": [
+        "concept:466",
+        "concept:272",
+        "concept:273",
+        "concept:413",
+        "concept:300",
+        "concept:495",
+        "concept:305",
+        "concept:412"
+      ],
+      "visible_ids": [
+        "concept:466",
+        "concept:272",
+        "concept:273",
+        "concept:413",
+        "concept:300",
+        "concept:495",
+        "concept:305",
+        "concept:412"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "f5561343c15c4d9456101d2a1b956485c5925fe9b6be0366dc4bebd052c3c757",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:466"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-012",
+      "kind": "single",
+      "query": "Какой термин в геометрических шаблонах LotA/LotE задаёт шестьдесят узлов щита на каждую световую решётку?",
+      "expected_ids": [
+        "concept:401"
+      ],
+      "retrieved_ids": [
+        "concept:401",
+        "concept:399",
+        "concept:397",
+        "concept:403",
+        "concept:398",
+        "concept:390",
+        "concept:391",
+        "concept:396"
+      ],
+      "visible_ids": [
+        "concept:401",
+        "concept:399",
+        "concept:397",
+        "concept:403",
+        "concept:398",
+        "concept:390",
+        "concept:391",
+        "concept:396"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8b83c59f41ede7b5a4eec369c615e5bc131799015c9bfacc2508af2a48907067",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:401"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-013",
+      "kind": "single",
+      "query": "Which catalog entry describes Rod and Staff as axial currents in a diagram while leaving their physical mechanism undefined?",
+      "expected_ids": [
+        "concept:424"
+      ],
+      "retrieved_ids": [
+        "concept:55",
+        "concept:424",
+        "concept:423",
+        "concept:189",
+        "concept:188",
+        "concept:191",
+        "concept:462",
+        "concept:342"
+      ],
+      "visible_ids": [
+        "concept:55",
+        "concept:424",
+        "concept:423",
+        "concept:189",
+        "concept:188",
+        "concept:191",
+        "concept:462",
+        "concept:342"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 0.5,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7523a142916a7906c0649bd9c55b2d19847553a74fa248c6be1c52c70f9659e5",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:55"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-014",
+      "kind": "single",
+      "query": "For a note on nodal patterns named after Chladni, which card cites printed page 7?",
+      "expected_ids": [
+        "concept:560"
+      ],
+      "retrieved_ids": [
+        "concept:560",
+        "concept:104",
+        "concept:351",
+        "concept:352",
+        "concept:561",
+        "concept:566",
+        "concept:517",
+        "concept:503"
+      ],
+      "visible_ids": [
+        "concept:560",
+        "concept:104",
+        "concept:351",
+        "concept:352",
+        "concept:561",
+        "concept:566",
+        "concept:517",
+        "concept:503"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9343e2d26f5832779d4b5dac560600f52c8d2bef181920aa469631249c0e9c67",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:560"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-ai-20261204-015",
+      "kind": "single",
+      "query": "В какой записи авторская последовательность трансдукции проявления показана именно четырьмя стадиями?",
+      "expected_ids": [
+        "concept:440"
+      ],
+      "retrieved_ids": [
+        "concept:440",
+        "concept:68",
+        "concept:350",
+        "concept:453",
+        "concept:455",
+        "concept:570",
+        "concept:495",
+        "concept:439"
+      ],
+      "visible_ids": [
+        "concept:440",
+        "concept:68",
+        "concept:350",
+        "concept:453",
+        "concept:455",
+        "concept:570",
+        "concept:495",
+        "concept:439"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8a9fa829570c250ebbf15e351fdbcc4bef00bf66c564b43e0bea9018efdd545d",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:440"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-016",
+      "kind": "single",
+      "query": "Какая запись связывает солнечную атмосферу с затмениями 1858 и 1860 годов и указывает печатную страницу 185?",
+      "expected_ids": [
+        "concept:567"
+      ],
+      "retrieved_ids": [
+        "concept:567",
+        "concept:552",
+        "concept:551",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:568",
+        "concept:531"
+      ],
+      "visible_ids": [
+        "concept:567",
+        "concept:552",
+        "concept:551",
+        "concept:516",
+        "concept:543",
+        "concept:549",
+        "concept:568",
+        "concept:531"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "37699ef20119cd04e711f889845fc31b48de5279adebce6c541f3db3fd51aaaf",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:567"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-017",
+      "kind": "single",
+      "query": "Where can I find the described overlay of a network of circles and links on a human figure?",
+      "expected_ids": [
+        "concept:473"
+      ],
+      "retrieved_ids": [
+        "concept:473",
+        "concept:468",
+        "concept:490",
+        "concept:416",
+        "concept:574",
+        "concept:141",
+        "concept:560",
+        "concept:477"
+      ],
+      "visible_ids": [
+        "concept:473",
+        "concept:468",
+        "concept:490",
+        "concept:416",
+        "concept:574",
+        "concept:141",
+        "concept:560",
+        "concept:477"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "84e4f48dcf189fc6900428ddb02920863d3c6c8b54903d493b55c0dbb933de7b",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:473"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-018",
+      "kind": "single",
+      "query": "Which source card points to the Dulong–Petit table of atomic heat on printed page 156?",
+      "expected_ids": [
+        "concept:553"
+      ],
+      "retrieved_ids": [
+        "concept:553",
+        "concept:554",
+        "concept:360",
+        "concept:359",
+        "concept:369",
+        "concept:281",
+        "concept:504",
+        "concept:546"
+      ],
+      "visible_ids": [
+        "concept:553",
+        "concept:554",
+        "concept:360",
+        "concept:359",
+        "concept:369",
+        "concept:281",
+        "concept:504",
+        "concept:546"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "87cdc1e8cf9f4657e15dd4407f49abf977653bcf5ffa59e78628f3be3b16963d",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:553"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-019",
+      "kind": "abstain",
+      "query": "Which entry supplies a downloadable CAD mesh of the six-petal lotus arc, with dimensions in millimetres?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:194",
+        "concept:35",
+        "concept:446",
+        "concept:63",
+        "concept:508"
+      ],
+      "visible_ids": [
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:194",
+        "concept:35",
+        "concept:446",
+        "concept:63",
+        "concept:508"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "59163514fb0c6a4db041169c2fdda9af1189289d1155a0a81a1985e666ac91c4",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:195"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-020",
+      "kind": "single",
+      "query": "Ищу запись о прямом восхождении и склонении как стандартных экваториальных координатах небесных тел. Какая карточка подходит?",
+      "expected_ids": [
+        "concept:430"
+      ],
+      "retrieved_ids": [
+        "concept:430",
+        "concept:459",
+        "concept:466",
+        "concept:429",
+        "concept:123",
+        "concept:124",
+        "concept:125",
+        "concept:126"
+      ],
+      "visible_ids": [
+        "concept:430",
+        "concept:459",
+        "concept:466",
+        "concept:429",
+        "concept:123",
+        "concept:124",
+        "concept:125",
+        "concept:126"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "c90cefe8b2e615b908819d8800f117314cf91e0f426a7a50e12e79e021f60f6d",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:430"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-021",
+      "kind": "single",
+      "query": "Where is the claim about a perpetual-motion formula for eternal light recorded among the proposed vortex currents?",
+      "expected_ids": [
+        "concept:366"
+      ],
+      "retrieved_ids": [
+        "concept:366",
+        "concept:571",
+        "concept:215",
+        "concept:349",
+        "concept:202",
+        "concept:325",
+        "concept:581",
+        "concept:361"
+      ],
+      "visible_ids": [
+        "concept:366",
+        "concept:571",
+        "concept:215",
+        "concept:349",
+        "concept:202",
+        "concept:325",
+        "concept:581",
+        "concept:361"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5a2f579074aa52079fc216c6a5914eca18b495c945e97c92a3e2061e58a7413b",
+      "selector_request_analysis_sha256": "2896a02f44f9839be58f13335ab5e55867e1025c97c345d5f4adecfefc679a56",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:366"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-ai-20261204-022",
+      "kind": "single",
+      "query": "Which symbolic planetary or spatial term is abbreviated ARPS and expands to angular rotation of particle spin?",
+      "expected_ids": [
+        "concept:100"
+      ],
+      "retrieved_ids": [
+        "concept:100",
+        "concept:268",
+        "concept:315",
+        "concept:72",
+        "concept:175",
+        "concept:176",
+        "concept:410",
+        "concept:93"
+      ],
+      "visible_ids": [
+        "concept:100",
+        "concept:268",
+        "concept:315",
+        "concept:72",
+        "concept:175",
+        "concept:176",
+        "concept:410",
+        "concept:93"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "be2ba9532953ae46641e3d9bc77374dacdbdffa64c04a0fdfb3e166bf6dcc4ac",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:100"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-023",
+      "kind": "abstain",
+      "query": "Где даны координаты пятнадцати чакр в миллиметрах в системе координат МРТ?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:103",
+        "concept:248",
+        "concept:350",
+        "concept:92",
+        "concept:77",
+        "concept:78",
+        "concept:3",
+        "concept:243"
+      ],
+      "visible_ids": [
+        "concept:103",
+        "concept:248",
+        "concept:350",
+        "concept:92",
+        "concept:77",
+        "concept:78",
+        "concept:3",
+        "concept:243"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "06848281a732eb3d2ee38d12d2ad143d3526e7423e8883637ae2b7c58296cfc5",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:103"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-024",
+      "kind": "single",
+      "query": "Нужна карточка о знаке 33 degrees в нижней части композиции, значение которого требует контекстной сверки. Какая это запись?",
+      "expected_ids": [
+        "concept:421"
+      ],
+      "retrieved_ids": [
+        "concept:421",
+        "concept:368",
+        "concept:340",
+        "concept:367",
+        "concept:439",
+        "concept:472",
+        "concept:487",
+        "concept:432"
+      ],
+      "visible_ids": [
+        "concept:421",
+        "concept:368",
+        "concept:340",
+        "concept:367",
+        "concept:439",
+        "concept:472",
+        "concept:487",
+        "concept:432"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7e7b733e5e47ec96a308230fd809773617c09737513888d5063c731f849b7ce6",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:421"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-025",
+      "kind": "abstain",
+      "query": "Which record specifies a copyright holder and an explicit reuse licence for illustration 1000001698.jpg?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:530",
+        "concept:529",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:532",
+        "concept:537"
+      ],
+      "visible_ids": [
+        "concept:530",
+        "concept:529",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:532",
+        "concept:537"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "2bb71753e1fa77bbe38623eeb4eb9bce708062616561d1f9061a1dd562433c73",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:530"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-026",
+      "kind": "abstain",
+      "query": "Where does the catalog give a step-by-step operating procedure and prerequisites for opening dimensional locks?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:151",
+        "concept:395",
+        "concept:152",
+        "concept:284",
+        "concept:157",
+        "concept:214",
+        "concept:74",
+        "concept:82"
+      ],
+      "visible_ids": [
+        "concept:151",
+        "concept:395",
+        "concept:152",
+        "concept:284",
+        "concept:157",
+        "concept:214",
+        "concept:74",
+        "concept:82"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ba3ee9904743d1334424b6ceaa1ed9d9df4774b59843e9af7d87820220019d04",
+      "selector_request_analysis_sha256": "a3d8bba7ac5657ee1d01a71065500ab88538a535753312213c06d26cdb941af6",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:151"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-027",
+      "kind": "single",
+      "query": "Какая карточка на печатной странице 536 посвящена историческому «жизненному эфиру зрения» и помечена как утверждение с неустановленной научной достоверностью?",
+      "expected_ids": [
+        "concept:512"
+      ],
+      "retrieved_ids": [
+        "concept:512",
+        "concept:546",
+        "concept:568",
+        "concept:517",
+        "concept:504",
+        "concept:521",
+        "concept:525",
+        "concept:528"
+      ],
+      "visible_ids": [
+        "concept:512",
+        "concept:546",
+        "concept:568",
+        "concept:517",
+        "concept:504",
+        "concept:521",
+        "concept:525",
+        "concept:528"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "da319ab342adb4c27cb508521ae8c548d9f3ac314645478dea9db151cc68dec1",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:512"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-028",
+      "kind": "single",
+      "query": "Ищу источниковедческую карточку о распространении и отражении волн в жидкости на печатной странице 410. Какая запись соответствует?",
+      "expected_ids": [
+        "concept:520"
+      ],
+      "retrieved_ids": [
+        "concept:520",
+        "concept:521",
+        "concept:442",
+        "concept:196",
+        "concept:443",
+        "concept:271",
+        "concept:276",
+        "concept:386"
+      ],
+      "visible_ids": [
+        "concept:520",
+        "concept:521",
+        "concept:442",
+        "concept:196",
+        "concept:443",
+        "concept:271",
+        "concept:276",
+        "concept:386"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "23bd4b98559574662d0e5f6617ac52083e58ef678dc40392595499782c11b8c4",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:520"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-ai-20261204-029",
+      "kind": "single",
+      "query": "The schematic I need has a vertical PKA LotI axis and two horizontal chambers. Which entry describes that arrangement?",
+      "expected_ids": [
+        "concept:437"
+      ],
+      "retrieved_ids": [
+        "concept:437",
+        "concept:292",
+        "concept:398",
+        "concept:345",
+        "concept:56",
+        "concept:57",
+        "concept:438",
+        "concept:436"
+      ],
+      "visible_ids": [
+        "concept:437",
+        "concept:292",
+        "concept:398",
+        "concept:345",
+        "concept:56",
+        "concept:57",
+        "concept:438",
+        "concept:436"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "dceeb1cdbf108ec67cd619289da4d58e7108a631bb7727248514a555da173f85",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:437"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-030",
+      "kind": "multi",
+      "query": "Какие две карточки на печатной странице 407 посвящены поляризатору с анализатором на рисунке 179 и обыкновенным с необыкновенными лучам?",
+      "expected_ids": [
+        "concept:541",
+        "concept:542"
+      ],
+      "retrieved_ids": [
+        "concept:541",
+        "concept:542",
+        "concept:568",
+        "concept:569",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446"
+      ],
+      "visible_ids": [
+        "concept:541",
+        "concept:542",
+        "concept:568",
+        "concept:569",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d973a363950ea4f74a82766b95e673a9fb14aff49ca6468b0430131ae19298c5",
+      "selector_request_analysis_sha256": "b470307fd26c671f714ded38b69aa4ef4d0f32ff6d033f0205e0e363b98d5bb3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:541"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-031",
+      "kind": "abstain",
+      "query": "Which entry provides numerical side lengths and a complete step-by-step proof for the circle–triangle–square construction?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:416",
+        "concept:573",
+        "concept:465",
+        "concept:574",
+        "concept:563",
+        "concept:493",
+        "concept:415",
+        "concept:473"
+      ],
+      "visible_ids": [
+        "concept:416",
+        "concept:573",
+        "concept:465",
+        "concept:574",
+        "concept:563",
+        "concept:493",
+        "concept:415",
+        "concept:473"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "566a09bc708132c2f838ea7681bc34e85df65adbec776c6d77189adc700bd175",
+      "selector_request_analysis_sha256": "c183a5ef3ab4090662c9e787f152174b77f7c801ffe2c600f4936d2e7561d535",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:416"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-032",
+      "kind": "single",
+      "query": "I need a source card for image inversion at the retina, on printed page 543. Which entry matches?",
+      "expected_ids": [
+        "concept:537"
+      ],
+      "retrieved_ids": [
+        "concept:537",
+        "concept:360",
+        "concept:359",
+        "concept:538",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511"
+      ],
+      "visible_ids": [
+        "concept:537",
+        "concept:360",
+        "concept:359",
+        "concept:538",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "bc8edadb820b918687bdc22c188d8b58d907d5b8192b0b707869b0bfbdbac830",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:537"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-033",
+      "kind": "multi",
+      "query": "Для сравнения ориентаций нужны две самостоятельные карточки: горизонтальная ось Veca и вертикальная ось Veca. Какие две записи выбрать?",
+      "expected_ids": [
+        "concept:56",
+        "concept:57"
+      ],
+      "retrieved_ids": [
+        "concept:437",
+        "concept:56",
+        "concept:57",
+        "concept:345",
+        "concept:400",
+        "concept:438",
+        "concept:436",
+        "concept:491"
+      ],
+      "visible_ids": [
+        "concept:437",
+        "concept:56",
+        "concept:57",
+        "concept:345",
+        "concept:400",
+        "concept:438",
+        "concept:436",
+        "concept:491"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 0.5,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7028178bc8b81cf21b6dad4490a03d3926d8f14ab7a9ace82ee3b248ccaeaf19",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:437"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-034",
+      "kind": "single",
+      "query": "I need the term for the projection angle in the author’s vector-projection model. Which entry should I attach?",
+      "expected_ids": [
+        "concept:269"
+      ],
+      "retrieved_ids": [
+        "concept:269",
+        "concept:259",
+        "concept:576",
+        "concept:258",
+        "concept:261",
+        "concept:504",
+        "concept:266",
+        "concept:270"
+      ],
+      "visible_ids": [
+        "concept:269",
+        "concept:259",
+        "concept:576",
+        "concept:258",
+        "concept:261",
+        "concept:504",
+        "concept:266",
+        "concept:270"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b0acbb4cf45f640fe557c1ef60c463baac426d643126b75221e1d24cfd64f44b",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:269"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-035",
+      "kind": "abstain",
+      "query": "Which entry includes executable interface code and a protocol specification for streaming signals between the depicted brain and electronic blocks?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:463",
+        "concept:484",
+        "concept:335",
+        "concept:460",
+        "concept:101",
+        "concept:461",
+        "concept:451",
+        "concept:36"
+      ],
+      "visible_ids": [
+        "concept:463",
+        "concept:484",
+        "concept:335",
+        "concept:460",
+        "concept:101",
+        "concept:461",
+        "concept:451",
+        "concept:36"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5bed9f5f03f87ee973bdd483b3e9de6a040d845e62fa2fcf92524c1361cfe92f",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:463"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-036",
+      "kind": "single",
+      "query": "Which card records Babbitt’s claims about chromo-mentalism and muscle-reading, with scientific validity left unestablished?",
+      "expected_ids": [
+        "concept:529"
+      ],
+      "retrieved_ids": [
+        "concept:529",
+        "concept:349",
+        "concept:581",
+        "concept:366",
+        "concept:566",
+        "concept:517",
+        "concept:511",
+        "concept:530"
+      ],
+      "visible_ids": [
+        "concept:529",
+        "concept:349",
+        "concept:581",
+        "concept:366",
+        "concept:566",
+        "concept:517",
+        "concept:511",
+        "concept:530"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5cadac1805a96a763d92371e38cd07adb304b70c47a26db62d1f7708254418bf",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:529"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-ai-20261204-037",
+      "kind": "abstain",
+      "query": "Which entry contains a downloadable dataset of self-assessment responses with participant demographics and a data dictionary?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:486",
+        "concept:481",
+        "concept:484"
+      ],
+      "visible_ids": [
+        "concept:486",
+        "concept:481",
+        "concept:484"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "2ec0f4a8109a93103ffdfa3d05c3ccd2a1d9519e118394d5aad40d0e6d44c775",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:486"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "isolated-ai-20261204-038",
+      "kind": "abstain",
+      "query": "Какая карточка устанавливает имя автора и дату создания иллюстрации 1000001684.jpg на основании архивного документа?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:495",
+        "concept:486",
+        "concept:494",
+        "concept:496",
+        "concept:497",
+        "concept:566",
+        "concept:517",
+        "concept:503"
+      ],
+      "visible_ids": [
+        "concept:495",
+        "concept:486",
+        "concept:494",
+        "concept:496",
+        "concept:497",
+        "concept:566",
+        "concept:517",
+        "concept:503"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "1616b598dccefa1a775be0c42519b86165d2b1477b0d24a922236b89713fdcb0",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:495"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-039",
+      "kind": "multi",
+      "query": "For an index of twelve-line sets, which two entries name Eiros–Axiatonal and Radis–Electros respectively?",
+      "expected_ids": [
+        "concept:404",
+        "concept:407"
+      ],
+      "retrieved_ids": [
+        "concept:407",
+        "concept:404",
+        "concept:446",
+        "concept:409",
+        "concept:35",
+        "concept:405",
+        "concept:406",
+        "concept:374"
+      ],
+      "visible_ids": [
+        "concept:407",
+        "concept:404",
+        "concept:446",
+        "concept:409",
+        "concept:35",
+        "concept:405",
+        "concept:406",
+        "concept:374"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "47681421d7bb86d00b35c6ba8787901479453bcc244b7b0070e4330f992a12a5",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:407"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-040",
+      "kind": "single",
+      "query": "Для указателя схем нужна композиция, сопоставляющая схематические тела, электронные блоки и мозг. Какую запись выбрать?",
+      "expected_ids": [
+        "concept:463"
+      ],
+      "retrieved_ids": [
+        "concept:463",
+        "concept:530",
+        "concept:528",
+        "concept:539",
+        "concept:527",
+        "concept:540",
+        "concept:461",
+        "concept:464"
+      ],
+      "visible_ids": [
+        "concept:463",
+        "concept:530",
+        "concept:528",
+        "concept:539",
+        "concept:527",
+        "concept:540",
+        "concept:461",
+        "concept:464"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "bdc31cc94aad2e88a11386845332e2119f7a21adc169283e7e563de59741ffdd",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:463"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-041",
+      "kind": "abstain",
+      "query": "В какой карточке приведены результаты рандомизированного клинического исследования активации двенадцатицепочечной ДНК с числом участников и контрольной группой?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:580",
+        "concept:577",
+        "concept:449",
+        "concept:485",
+        "concept:425",
+        "concept:139",
+        "concept:136",
+        "concept:137"
+      ],
+      "visible_ids": [
+        "concept:580",
+        "concept:577",
+        "concept:449",
+        "concept:485",
+        "concept:425",
+        "concept:139",
+        "concept:136",
+        "concept:137"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "23024745e61b84567779aa4fada9df56e92c91d043d5b016ef912079f4c9a7dc",
+      "selector_request_analysis_sha256": "38b816d4a756eb1a6db5ffe12724d01dc386d0ff77010522cce5ef86f92c4e6b",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:580"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-042",
+      "kind": "abstain",
+      "query": "Где приведён измеренный спектр «психических огней» с длинами волн в нанометрах и таблицей исходных измерений?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:442",
+        "concept:196",
+        "concept:443",
+        "concept:271",
+        "concept:276",
+        "concept:386",
+        "concept:520",
+        "concept:547"
+      ],
+      "visible_ids": [
+        "concept:442",
+        "concept:196",
+        "concept:443",
+        "concept:271",
+        "concept:276",
+        "concept:386",
+        "concept:520",
+        "concept:547"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7158440b021b4a849a204adc6672ad7b62a8525c3e469d736c294ea550c0986d",
+      "selector_request_analysis_sha256": "c183a5ef3ab4090662c9e787f152174b77f7c801ffe2c600f4936d2e7561d535",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:442"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-043",
+      "kind": "single",
+      "query": "Какая карточка прямо описывает двенадцать колёс «Chariot of Fire» как три группы по четыре capstones?",
+      "expected_ids": [
+        "concept:425"
+      ],
+      "retrieved_ids": [
+        "concept:425",
+        "concept:422",
+        "concept:426",
+        "concept:427",
+        "concept:428",
+        "concept:354",
+        "concept:413",
+        "concept:485"
+      ],
+      "visible_ids": [
+        "concept:425",
+        "concept:422",
+        "concept:426",
+        "concept:427",
+        "concept:428",
+        "concept:354",
+        "concept:413",
+        "concept:485"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d4d310840cda335db7a11306ee86ef764ae2e6d9161f6491409f613d8e6d5dd7",
+      "selector_request_analysis_sha256": "38b816d4a756eb1a6db5ffe12724d01dc386d0ff77010522cce5ef86f92c4e6b",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:425"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-044",
+      "kind": "single",
+      "query": "Which entry identifies a lower axis listing Intellect, Imagination, Emotions, Motivation and Feelings?",
+      "expected_ids": [
+        "concept:487"
+      ],
+      "retrieved_ids": [
+        "concept:487",
+        "concept:480",
+        "concept:352",
+        "concept:478",
+        "concept:479",
+        "concept:56",
+        "concept:57",
+        "concept:153"
+      ],
+      "visible_ids": [
+        "concept:487",
+        "concept:480",
+        "concept:352",
+        "concept:478",
+        "concept:479",
+        "concept:56",
+        "concept:57",
+        "concept:153"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e57fa7c58e70e4a7765f4520c8260b345cc0bf079d079c242bcc7177af3cd42d",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:487"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-045",
+      "kind": "abstain",
+      "query": "Какая запись содержит измеренные в амперах значения токов Rod и Staff и методику их измерения?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:55",
+        "concept:424",
+        "concept:423",
+        "concept:189",
+        "concept:188",
+        "concept:191",
+        "concept:342",
+        "concept:190"
+      ],
+      "visible_ids": [
+        "concept:55",
+        "concept:424",
+        "concept:423",
+        "concept:189",
+        "concept:188",
+        "concept:191",
+        "concept:342",
+        "concept:190"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "046d386b086d16ce2ded23e5b85e611059a75d5e1a6c2f751b466ac8db60a088",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:55"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-046",
+      "kind": "abstain",
+      "query": "Which record documents a repeatable experiment sending a physical probe through an Ecka corridor, including measured travel times?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:149",
+        "concept:356",
+        "concept:90",
+        "concept:150",
+        "concept:527",
+        "concept:158",
+        "concept:72",
+        "concept:3"
+      ],
+      "visible_ids": [
+        "concept:149",
+        "concept:356",
+        "concept:90",
+        "concept:150",
+        "concept:527",
+        "concept:158",
+        "concept:72",
+        "concept:3"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e1b8923ac49f9e3c6ebbfdbf2f99ccd97e3b3663bcd0f30652225662ba341fd6",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:149"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-047",
+      "kind": "abstain",
+      "query": "Which card reports laboratory-measured rotation speeds in revolutions per minute for the electrical top spiral and magnetic bottom spiral, including measurement uncertainties?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:340",
+        "concept:341",
+        "concept:53",
+        "concept:54",
+        "concept:505",
+        "concept:346",
+        "concept:72",
+        "concept:401"
+      ],
+      "visible_ids": [
+        "concept:340",
+        "concept:341",
+        "concept:53",
+        "concept:54",
+        "concept:505",
+        "concept:346",
+        "concept:72",
+        "concept:401"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "09848c9ee7b9900f8c571976cd5bdd62a2c94a5cb0c427ab2094b41aaad53517",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:340"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-ai-20261204-048",
+      "kind": "single",
+      "query": "Where is the color wheel showing chromatic gradation on Babbitt’s Plate II catalogued?",
+      "expected_ids": [
+        "concept:507"
+      ],
+      "retrieved_ids": [
+        "concept:507",
+        "concept:509",
+        "concept:508",
+        "concept:523",
+        "concept:524",
+        "concept:513",
+        "concept:547",
+        "concept:514"
+      ],
+      "visible_ids": [
+        "concept:507",
+        "concept:509",
+        "concept:508",
+        "concept:523",
+        "concept:524",
+        "concept:513",
+        "concept:547",
+        "concept:514"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9a17ffa9a675c4b65c17c08535afced760c4dc50632b90e42c8a9598e3f08abb",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:507"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-ai-20261204-049",
+      "kind": "abstain",
+      "query": "Which card provides the actual polar equations and fitted coefficients for the nested spiral motifs?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:466",
+        "concept:361",
+        "concept:360",
+        "concept:365",
+        "concept:457",
+        "concept:172",
+        "concept:173",
+        "concept:501"
+      ],
+      "visible_ids": [
+        "concept:466",
+        "concept:361",
+        "concept:360",
+        "concept:365",
+        "concept:457",
+        "concept:172",
+        "concept:173",
+        "concept:501"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "a880e4a5007b8b6d895c59a13aa1530c5fa13158c78866b264fc96ba52d10b7e",
+      "selector_request_analysis_sha256": "b1809f37ff0504de3c010fafe003c90ea26e13fda7970c6d250aaa5cf1c84f04",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:466"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-050",
+      "kind": "multi",
+      "query": "Какие две словарные позиции отдельно называют проявление и деманифестацию в разделе символических циклов?",
+      "expected_ids": [
+        "concept:68",
+        "concept:69"
+      ],
+      "retrieved_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "visible_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "371bc0cf4d1408120f487692182643e431ee5fb9297659972901bfe025187dd7",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:69"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-051",
+      "kind": "multi",
+      "query": "Какие две записи обозначают набор из 24 вертикальных световых решёток Staff и набор из 24 горизонтальных световых решёток Rod?",
+      "expected_ids": [
+        "concept:390",
+        "concept:391"
+      ],
+      "retrieved_ids": [
+        "concept:391",
+        "concept:390",
+        "concept:437",
+        "concept:55",
+        "concept:424",
+        "concept:345",
+        "concept:445",
+        "concept:446"
+      ],
+      "visible_ids": [
+        "concept:391",
+        "concept:390",
+        "concept:437",
+        "concept:55",
+        "concept:424",
+        "concept:345",
+        "concept:445",
+        "concept:446"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "6dadc51f9dc8f2c8e584120db16528e77de1a8be54e6a12ae8ca3cc491007fed",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:391"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-052",
+      "kind": "single",
+      "query": "В какой схеме социальные идентичности, роли и принадлежность представлены в виде лестницы?",
+      "expected_ids": [
+        "concept:482"
+      ],
+      "retrieved_ids": [
+        "concept:482",
+        "concept:483",
+        "concept:481",
+        "concept:478",
+        "concept:480",
+        "concept:479",
+        "concept:424",
+        "concept:83"
+      ],
+      "visible_ids": [
+        "concept:482",
+        "concept:483",
+        "concept:481",
+        "concept:478",
+        "concept:480",
+        "concept:479",
+        "concept:424",
+        "concept:83"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b61097cdb599fdefc79f0e95effdbe7b3afcc67ee2c1c53c072b7a8abf8558d7",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:482"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-ai-20261204-053",
+      "kind": "single",
+      "query": "Какую карточку открыть для темы поперечной ориентации при диамагнетизме на печатной странице 133?",
+      "expected_ids": [
+        "concept:555"
+      ],
+      "retrieved_ids": [
+        "concept:555",
+        "concept:556",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532"
+      ],
+      "visible_ids": [
+        "concept:555",
+        "concept:556",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "67efe20d4c5c7b4a8f5be611aef82faba4da8344c6c224a49beefc7524840ca0",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:555"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-ai-20261204-054",
+      "kind": "abstain",
+      "query": "В какой записи дан валидированный тест социальной идентичности с полным набором вопросов и коэффициентом надёжности?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:482",
+        "concept:83",
+        "concept:84",
+        "concept:86",
+        "concept:87",
+        "concept:133",
+        "concept:483",
+        "concept:85"
+      ],
+      "visible_ids": [
+        "concept:482",
+        "concept:83",
+        "concept:84",
+        "concept:86",
+        "concept:87",
+        "concept:133",
+        "concept:483",
+        "concept:85"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9268897bf9fe58a82f4f1b76bc66c5d78768419e1c901355365a6b1e133a802e",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:482"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-055",
+      "kind": "single",
+      "query": "Как называется в каталоге предполагаемая система именно из пятнадцати чакр?",
+      "expected_ids": [
+        "concept:103"
+      ],
+      "retrieved_ids": [
+        "concept:103",
+        "concept:248",
+        "concept:77",
+        "concept:78",
+        "concept:243",
+        "concept:104",
+        "concept:105",
+        "concept:329"
+      ],
+      "visible_ids": [
+        "concept:103",
+        "concept:248",
+        "concept:77",
+        "concept:78",
+        "concept:243",
+        "concept:104",
+        "concept:105",
+        "concept:329"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "1c4cdf08640d360157ffaf6d92d6ffddff9027232049e2c81833a02c5fcbe700",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:103"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-056",
+      "kind": "single",
+      "query": "Какая запись подойдёт для примера циклической симметрии в радиальных розетках и цветочных мотивах?",
+      "expected_ids": [
+        "concept:467"
+      ],
+      "retrieved_ids": [
+        "concept:467",
+        "concept:209",
+        "concept:490",
+        "concept:229",
+        "concept:232",
+        "concept:210",
+        "concept:234",
+        "concept:238"
+      ],
+      "visible_ids": [
+        "concept:467",
+        "concept:209",
+        "concept:490",
+        "concept:229",
+        "concept:232",
+        "concept:210",
+        "concept:234",
+        "concept:238"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "03e5f07ce336120061d0e06eb2bde76bd6b2c155081d6fe4a1f8829feae042e9",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:467"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-ai-20261204-057",
+      "kind": "single",
+      "query": "I am cataloguing symbolic element correspondences. Which card pairs carbon with Earth and oxygen with Water?",
+      "expected_ids": [
+        "concept:496"
+      ],
+      "retrieved_ids": [
+        "concept:496",
+        "concept:413",
+        "concept:497",
+        "concept:312",
+        "concept:371",
+        "concept:471",
+        "concept:578",
+        "concept:579"
+      ],
+      "visible_ids": [
+        "concept:496",
+        "concept:413",
+        "concept:497",
+        "concept:312",
+        "concept:371",
+        "concept:471",
+        "concept:578",
+        "concept:579"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ba5eb3bc240d1fa12eb937e843c3d4e8496974177f9839c7900ebcb0c4f38aa1",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:496"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-058",
+      "kind": "single",
+      "query": "Где описана вложенная конструкция из окружности, треугольника и квадрата, для которой каталог допускает точное евклидово описание?",
+      "expected_ids": [
+        "concept:416"
+      ],
+      "retrieved_ids": [
+        "concept:416",
+        "concept:415",
+        "concept:574",
+        "concept:462",
+        "concept:465",
+        "concept:493",
+        "concept:457",
+        "concept:573"
+      ],
+      "visible_ids": [
+        "concept:416",
+        "concept:415",
+        "concept:574",
+        "concept:462",
+        "concept:465",
+        "concept:493",
+        "concept:457",
+        "concept:573"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "f3308d15ba6d926f75ec1f43535c11dc3c19e0fd3ec1f27db9f7e4c23a7154ad",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:416"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-ai-20261204-059",
+      "kind": "single",
+      "query": "Which cosmological-model term explicitly describes two time matrices, each with fifteen dimensions?",
+      "expected_ids": [
+        "concept:355"
+      ],
+      "retrieved_ids": [
+        "concept:355",
+        "concept:3",
+        "concept:350",
+        "concept:356",
+        "concept:504",
+        "concept:72",
+        "concept:248",
+        "concept:103"
+      ],
+      "visible_ids": [
+        "concept:355",
+        "concept:3",
+        "concept:350",
+        "concept:356",
+        "concept:504",
+        "concept:72",
+        "concept:248",
+        "concept:103"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e3dd1ef94a7a4edb2e897b9eb09d32fd5339297e590c157b14e22a0bda59bac4",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:355"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-ai-20261204-060",
+      "kind": "abstain",
+      "query": "Какая карточка прямо сообщает номер печатной страницы цветной таблицы II Бэббита?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:509",
+        "concept:507",
+        "concept:508",
+        "concept:499",
+        "concept:519",
+        "concept:500",
+        "concept:495",
+        "concept:524"
+      ],
+      "visible_ids": [
+        "concept:509",
+        "concept:507",
+        "concept:508",
+        "concept:499",
+        "concept:519",
+        "concept:500",
+        "concept:495",
+        "concept:524"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ad89f8add2d7fa04125ca953719ad72679e4ca36872aee7bbfb3f3fa828ce944",
+      "selector_request_analysis_sha256": "60297232cedd9ff2ae1f67b867b6ba5c843c127675061aabc717d39bce4240ad",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v5",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:509"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    }
+  ],
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "suite_name": "bilingual_2026_12_04",
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "new_model_inference": false,
+  "manifest_sha256": "59dea3ff2368f1d0afa8bc10e3737b38abe46f0186d1cd469c176ce67d7d0bea",
+  "original_quality_status": "failed"
+}

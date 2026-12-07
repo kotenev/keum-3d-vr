@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEUM · Очередь проверки</title><link rel="stylesheet" href="./demos/style.css">
+<style>table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid #42516a}td:last-child{min-width:120px}#summary{display:flex;gap:12px;flex-wrap:wrap}.metric{padding:10px;background:#203650;border-radius:6px}#detail{overflow-wrap:anywhere}select{max-width:100%}</style></head>
+<body><header><a href="./">← Атлас KEUM</a><h1>Очередь проверки</h1><p>Задачи построены из актуальных файлов реестра. Для каждой указан необходимый материал. Чтение, решение рецензента и научное подтверждение учитываются отдельно.</p></header>
+<main><p id="error" role="alert" hidden></p><div id="summary"></div>
+<section><div class="row"><label>Вид работы<select id="kind"><option value="">Все виды</option></select></label><label>Поиск<input id="filter" type="search" placeholder="Название, DOI, ID или понятие"></label></div>
+<p id="count" aria-live="polite"></p><table><thead><tr><th>Задача</th><th>Вид</th><th></th></tr></thead><tbody id="tasks"></tbody></table><button id="more" hidden>Ещё 50</button></section>
+<section id="selected" hidden><h2 id="selected-title"></h2><ul id="requirements"></ul><pre id="detail"></pre><button id="download">Скачать пакет этой задачи</button>
+<p>Пакет содержит задание и привязки файлов. Поле решения пустое. Он не меняет каталог и не создаёт одобрение.</p></section>
+<p>Редакторские решения вводятся в отдельном локальном интерфейсе: python -m concept_engine.editorial_server. Имена, чтение и независимость рецензента программа не подтверждает.</p></main>
+<script type="module" src="./review-backlog.js"></script></body></html>

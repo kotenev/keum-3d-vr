@@ -7,21 +7,22 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 605 |
-| Тематические связи «концепция — запись» | 7319 |
-| Записи с editor-reviewed-metadata | 585 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 75 |
-| Различные проверенные PDF-страницы | 34 |
+| Библиографические записи | 613 |
+| Тематические связи «концепция — запись» | 7329 |
+| Записи с editor-reviewed-metadata | 594 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
+| Различные проверенные PDF-страницы | 50 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 75 |
+| Различные проверенные JATS-таблицы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 88 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 602 |
+| Предварительные группы произведений | 610 |
 
 ## Как различать уровни проверки
 
 **Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
 
-**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
+**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML/JATS и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
 
 **Научное утверждение:** счётчик берётся только из отдельного булева флага `scientific_evidence_for_claim` в каталоге. Генератор не устанавливает этот флаг и не выводит его из числа ссылок, статуса метаданных или найденных цитат. Для содержательной оценки требуется отдельное рассмотрение конкретного утверждения и границ применимости доказательств.
 
@@ -71,7 +72,7 @@
 | electromagnetism | 3 | 3 | 0 |
 | empirical test of astrology | 1 | 1 | 0 |
 | empirical test of therapeutic touch | 1 | 1 | 0 |
-| euclidean-geometry | 1 | 0 | 0 |
+| euclidean-geometry | 1 | 0 | 1 |
 | fibonacci | 2 | 2 | 0 |
 | fluid dynamics | 2 | 2 | 0 |
 | fluid dynamics and turbulence | 1 | 1 | 0 |
@@ -82,7 +83,7 @@
 | geometric celestial mechanics | 1 | 1 | 0 |
 | geometry | 2 | 2 | 0 |
 | geometry and group theory | 1 | 1 | 0 |
-| graph-theory | 1 | 0 | 0 |
+| graph-theory | 1 | 0 | 1 |
 | gravity | 1 | 1 | 0 |
 | group theory | 1 | 1 | 0 |
 | hermeticism | 2 | 2 | 0 |
@@ -134,7 +135,7 @@
 | oscillators | 1 | 0 | 1 |
 | particle physics | 1 | 1 | 0 |
 | philosophy of science | 1 | 1 | 0 |
-| phyllotaxis | 25 | 24 | 1 |
+| phyllotaxis | 33 | 33 | 4 |
 | phyllotaxis and biomechanical modelling | 1 | 1 | 0 |
 | phyllotaxis and developmental dynamics | 1 | 1 | 0 |
 | phyllotaxis and experimental physics | 1 | 1 | 0 |
@@ -322,11 +323,17 @@ M. Nirenberg; T. Caskey; R. Marshall; R. Brimacombe; D. Kellogg; B. Doctor; D. H
 <a id="ref-bio-prusinkiewicz"></a>
 ### BIO-PRUSINKIEWICZ — The Algorithmic Beauty of Plants
 
-Przemyslaw Prusinkiewicz and Aristid Lindenmayer (1990). [Источник / библиографическая запись](<https://algorithmicbotany.org/papers/abop/abop.pdf>).
+Przemyslaw Prusinkiewicz; Aristid Lindenmayer (1990). [Источник / библиографическая запись](<https://algorithmicbotany.org/papers/abop/abop.pdf>).
 
-Тип: `scientific-monograph`; статус: `author-hosted-full-text`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+Тип: `scientific-monograph`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **3**.
+
+издатель: Springer New York; DOI: 10.1007/978-1-4613-8476-2.
 
 **Границы использования:** Mathematical or historical comparison; source does not demonstrate efficacy of magical practices
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted publisher/Crossref metadata and chapter-abstract review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-1-4613-8476-2>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-ABOP-2004-100-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-abop-2004-100-golden-angle), [PAGE-ABOP-2004-101-ANGLE-LIMITATION](bibliography-coverage-audit.md#passage-page-abop-2004-101-angle-limitation), [PAGE-ABOP-2004-110-PARASTICHY-ORDER](bibliography-coverage-audit.md#passage-page-abop-2004-110-parastichy-order).
 
 <a id="ref-bio-watson-crick"></a>
 ### BIO-WATSON-CRICK — Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid
@@ -1092,9 +1099,11 @@ V. I. Arnold (1978). [Источник / библиографическая за
 
 Fan R. K. Chung (1997). [Источник / библиографическая запись](<https://cseweb.ucsd.edu/~fan/research/spectral_graph.html>).
 
-Тип: `scientific`; статус: `verified-landing`; область: `graph-theory`. Связей с концепциями: **66**; локализованных отрывков: **0**.
+Тип: `scientific`; статус: `verified-landing`; область: `graph-theory`. Связей с концепциями: **66**; локализованных отрывков: **4**.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [PAGE-CHUNG-P2-NORMALIZED-LAPLACIAN-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p2-normalized-laplacian-2026-12-06), [PAGE-CHUNG-P3-INCIDENCE-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p3-incidence-2026-12-06), [PAGE-CHUNG-P7-COMPONENT-SPECTRA-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p7-component-spectra-2026-12-06), [PAGE-CHUNG-P6-STAR-SPECTRUM-2026-12-06](bibliography-coverage-audit.md#passage-page-chung-p6-star-spectrum-2026-12-06).
 
 <a id="ref-math-coxeter"></a>
 ### MATH-COXETER — Regular Polytopes
@@ -1114,9 +1123,11 @@ H. S. M. Coxeter (1973). [Источник / библиографическая 
 
 Euclid (classical). [Источник / библиографическая запись](<https://mathcs.clarku.edu/~djoyce/elements/elements.html>).
 
-Тип: `mathematics-classic`; статус: `text-collection`; область: `euclidean-geometry`. Связей с концепциями: **149**; локализованных отрывков: **0**.
+Тип: `mathematics-classic`; статус: `text-collection`; область: `euclidean-geometry`. Связей с концепциями: **149**; локализованных отрывков: **5**.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
+
+**Отдельные проверки отрывков:** [PAGE-EUCLID-IV11-REGULAR-PENTAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv11-regular-pentagon-2026-12-06), [PAGE-EUCLID-IV2-INSCRIBED-TRIANGLE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv2-inscribed-triangle-2026-12-06), [PAGE-EUCLID-IV6-INSCRIBED-SQUARE-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv6-inscribed-square-2026-12-06), [PAGE-EUCLID-I9-ANGLE-BISECTION-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-i9-angle-bisection-2026-12-06), [PAGE-EUCLID-IV15-REGULAR-HEXAGON-2026-12-06](bibliography-coverage-audit.md#passage-page-euclid-iv15-regular-hexagon-2026-12-06).
 
 <a id="ref-math-koshy-fib"></a>
 ### MATH-KOSHY-FIB — Fibonacci and Lucas Numbers with Applications
@@ -3246,6 +3257,21 @@ David W. Snoke (2020). [Источник / библиографическая з
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1017/9781108123815>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-41e077c810eda8bc"></a>
+### REV-DOI-41e077c810eda8bc — Emergence of the Golden Angle in Flower Heads
+
+Przemyslaw Prusinkiewicz (2026). [Источник / библиографическая запись](<https://doi.org/10.1080/00029890.2025.2600904>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **2**; локализованных отрывков: **4**.
+
+издание: The American Mathematical Monthly; издатель: Informa UK Limited; том: 133; выпуск: 4; страницы записи: 303-314; DOI: 10.1080/00029890.2025.2600904.
+
+**Границы использования:** Publisher abstract and author page describe deriving the golden angle from a model extending Fibonacci substitution for flower-head pattern development; publisher introduction explicitly discusses parastichies. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1080/00029890.2025.2600904>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-PRUSINKIEWICZ-2026-311-MODEL-ASSUMPTIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-311-model-assumptions), [PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-312-conditional-golden-angle), [PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-303-parastichies), [PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS](bibliography-coverage-audit.md#passage-page-prusinkiewicz-2026-313-one-to-two-dimensions).
+
 <a id="ref-rev-doi-42bbd2e6facc75b2"></a>
 ### REV-DOI-42bbd2e6facc75b2 — Gnosticism and the History of Religions
 
@@ -3479,6 +3505,19 @@ Wesley J Wildman (2008). [Источник / библиографическая 
 **Границы использования:** Historical or philosophical analysis of cosmology provides context for interpreting KEUM and Babbitt cosmological diagrams; it is not empirical support for their physical assertions. Selected title: The Import of Physical Cosmology for Philosophical Cosmology
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1080/14746700801976940>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-4cae6a7bcfdce843"></a>
+### REV-DOI-4cae6a7bcfdce843 — Statistical Phyllotaxis
+
+Jonathan Swinton (2025). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-031-94013-2_8>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Surveys and Tutorials in the Applied Mathematical Sciences; Mathematical Phyllotaxis; издатель: Springer Nature Switzerland; страницы записи: 101-112; DOI: 10.1007/978-3-031-94013-2\_8; ISBN сборника: 9783031940125, 9783031940132.
+
+**Границы использования:** Publisher abstract discusses empirical surveys, developmental variation and non-Fibonacci patterns as tests of phyllotaxis hypotheses. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-031-94013-2_8>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-4cfefb20ceaadbab"></a>
 ### REV-DOI-4cfefb20ceaadbab — History of the cosmological constant
@@ -4220,6 +4259,34 @@ Xianfeng Gu; Steven J. Gortler; Michael F. Cohen (1997). [Источник / б�
 **Границы использования:** Polyhedral geometry, surfaces and computational construction for the geometric reconstruction engine; mathematical background, without a claim about metaphysical geometry. Selection is based on the title and discovery metadata; full text has not been reviewed.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1007/978-3-7091-6858-5_1>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-74a379d06e978584"></a>
+### REV-DOI-74a379d06e978584 — Patterning at the shoot apical meristem and phyllotaxis
+
+Bihai Shi; Teva Vernoux (2019). [Источник / библиографическая запись](<https://doi.org/10.1016/bs.ctdb.2018.10.003>).
+
+Тип: `scientific-chapter`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Current Topics in Developmental Biology; Plant Development and Evolution; издатель: Elsevier; страницы записи: 81-107; DOI: 10.1016/bs.ctdb.2018.10.003; ISBN сборника: 9780128098042.
+
+**Границы использования:** The indexed abstract describes pattern formation at the shoot apical meristem, organ initiation and phyllotaxis. This supports a bounded bibliographic connection to concept 577. Full publication text and page-specific claims have not been reviewed.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic-index metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1016/bs.ctdb.2018.10.003>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-74c150db6e97b357"></a>
+### REV-DOI-74c150db6e97b357 — Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment
+
+Jonathan Swinton; Erinma Ochu; The MSI Turing's Sunflower Consortium (2016). [Источник / библиографическая запись](<https://doi.org/10.1098/rsos.160091>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **2**.
+
+издание: Royal Society Open Science; издатель: The Royal Society; том: 3; выпуск: 5; номер статьи: 160091; DOI: 10.1098/rsos.160091.
+
+**Границы использования:** Citizen-science sunflower parastichy counts provide a limited published observational comparison for concept 577. Tables 1 and 3 include Fibonacci and non-Fibonacci structure; their counts do not validate universal golden-ratio, energy, therapeutic or KEUM claims.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; дата: 2026-12-06T15:28:43.903513+00:00; метод: ai\_assisted\_source\_review; [источник метаданных](<https://api.crossref.org/works/10.1098/rsos.160091>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [PAGE-SWINTON-2016-TABLE1-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table1-2026-12-06), [PAGE-SWINTON-2016-TABLE3-2026-12-06](bibliography-coverage-audit.md#passage-page-swinton-2016-table3-2026-12-06).
 
 <a id="ref-rev-doi-74d07d7ef5d4e728"></a>
 ### REV-DOI-74d07d7ef5d4e728 — On the Correlated&lt;i&gt;k&lt;/i&gt;-Distribution Method for Radiative Transfer in Nonhomogeneous Atmospheres
@@ -5131,6 +5198,19 @@ Michael Hoskin (2003). [Источник / библиографическая з
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata, identity and relevance review; дата: 2026-12-03; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1093/actrade/9780192803061.001.0001>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-a7b35cf5665ca5d2"></a>
+### REV-DOI-a7b35cf5665ca5d2 — A geometrical model of Phyllotaxis
+
+RF Williams; EG Brittain (1984). [Источник / библиографическая запись](<https://doi.org/10.1071/bt9840043>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Australian Journal of Botany; издатель: CSIRO Publishing; том: 32; выпуск: 1; страницы записи: 43-72; DOI: 10.1071/bt9840043.
+
+**Границы использования:** Official publisher abstract describes a geometric model of available-space constraints and primordium packing, explaining evolution of spiral systems and Fibonacci-related divergence angles. It directly supports a comparative bibliography for phyllotactic models. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1071/bt9840043>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-a92766a31bd72162"></a>
 ### REV-DOI-a92766a31bd72162 — Astrology and Modern Science Revisited
 
@@ -5637,6 +5717,19 @@ R. Simon (1982). [Источник / библиографическая запи
 **Границы использования:** Physical polarization, optical transformations or measurement as context for Babbitt polarizer/analyzer and ordinary/extraordinary ray diagrams; no validation of ether-atomic explanations. Selection is based on the title and discovery metadata; full text has not been reviewed.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1016/0030-4018%2882%2990234-6>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-c011f8d1136d01ca"></a>
+### REV-DOI-c011f8d1136d01ca — Phyllotaxis and Organogenesis in Ferns
+
+C. W. WARDLAW (1949). [Источник / библиографическая запись](<https://doi.org/10.1038/164167a0>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Nature; издатель: Springer Science and Business Media LLC; том: 164; выпуск: 4161; страницы записи: 167-169; DOI: 10.1038/164167a0.
+
+**Границы использования:** Publisher abstract discusses experimental placement of fern primordia, available space, and meristem stresses. This is directly relevant to biological models of phyllotactic pattern formation. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1038/164167a0>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-c020dfef9a7d959a"></a>
 ### REV-DOI-c020dfef9a7d959a — Alchemy Revisited
@@ -6223,6 +6316,19 @@ Jesús de la Fuente; María Carmen González-Torres; Maite Aznárez-Sanado; Jos�
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.3389/fpsyg.2019.01919>); флаг полного текста: нет.
 
+<a id="ref-rev-doi-dabc312023d6ab71"></a>
+### REV-DOI-dabc312023d6ab71 — The Hierarchical Control of Phyllotaxis
+
+R. V. JEAN (1982). [Источник / библиографическая запись](<https://doi.org/10.1093/oxfordjournals.aob.a086304>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Annals of Botany; издатель: Oxford University Press (OUP); том: 49; выпуск: 6; страницы записи: 747-760; DOI: 10.1093/oxfordjournals.aob.a086304.
+
+**Границы использования:** Publisher abstract treats vascular organization, non-vascular plant patterns, and hierarchical coordination of growing primordia. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1093/oxfordjournals.aob.a086304>); флаг полного текста: нет.
+
 <a id="ref-rev-doi-db5080ad1b681fbf"></a>
 ### REV-DOI-db5080ad1b681fbf — NEW AGE RELIGION AND SECULARIZATION
 
@@ -6274,6 +6380,19 @@ J. M. Scott (1996). [Источник / библиографическая за�
 **Границы использования:** Proposed Merkabah background to Pauline imagery; an interpretation in religious studies. Comparative historical/cultural background only; direct occurrence of the linked KEUM concepts and page-level attribution are not verified. No scientific support for metaphysical claims is inferred.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1017/s0028688500020737>); флаг полного текста: нет.
+
+<a id="ref-rev-doi-dd6bcc14af31b524"></a>
+### REV-DOI-dd6bcc14af31b524 — Theory of Phyllotaxis. I. A Geometric Model for Helical Forms of Consecutive Phyllotaxis
+
+A. G. Malygin (2001). [Источник / библиографическая запись](<https://doi.org/10.1023/a:1012316819525>).
+
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `phyllotaxis`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+
+издание: Russian Journal of Developmental Biology; издатель: Springer Science and Business Media LLC; том: 32; выпуск: 5; страницы записи: 328-334; DOI: 10.1023/a:1012316819525.
+
+**Границы использования:** Publisher abstract explicitly describes a geometric model producing oppositely winding helices whose counts are consecutive Fibonacci numbers, under stated growth assumptions. Bibliographic/thematic context only; no source-image attribution, page-level verification, or evidence for a specific KEUM claim.
+
+**Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata and narrow thematic review; дата: 2026-12-04; метод: AI-assisted metadata and thematic relevance review; [источник метаданных](<https://api.crossref.org/works/10.1023/a%3A1012316819525>); флаг полного текста: нет.
 
 <a id="ref-rev-doi-ded7d6f3e5e0e138"></a>
 ### REV-DOI-ded7d6f3e5e0e138 — Breathing Practices for Stress and Anxiety Reduction: Conceptual Framework of Implementation Guidelines Based on a Systematic Review of the Published Literature
@@ -6447,7 +6566,7 @@ G. J. WHITROW; H. BONDI (1954). [Источник / библиографичес
 <a id="ref-rev-doi-e9f2d0d66b4c339a"></a>
 ### REV-DOI-e9f2d0d66b4c339a — Electromagnetic Field Theory
 
-Gerd Mrozynski; Matthias Stallein (2013). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-8348-2178-2>).
+Gerd Mrozynski; Matthias Stallein (2012). [Источник / библиографическая запись](<https://doi.org/10.1007/978-3-8348-2178-2>).
 
 Тип: `scientific-book`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **2**; локализованных отрывков: **0**.
 
@@ -7988,9 +8107,9 @@ W3C (n.d.). [Источник / библиографическая запись]
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `1e8046fe297d873afda8ab753ace66f3acecef9a5dca529a9ae229a42dfe9236` |
-| `data/page_attributions.json` | `78bfd84ca1b4f3cdbf868fdb188426a05651ff044f7939d15b78caca83f93999` |
-| `data/references.json` | `d1e261012ad6062c237a9ee6729981c22f7761a634f65cc800739d860528d601` |
+| `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
+| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py

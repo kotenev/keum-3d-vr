@@ -71,7 +71,7 @@ def local_server():
         thread.join(timeout=5)
 
 
-def run(output):
+def run(output, browser_path=None):
     output = Path(output).resolve()
     require(output.is_relative_to((ROOT / "build").resolve()), "Smoke output must stay under the repository build/ directory")
     output.mkdir(parents=True, exist_ok=True)
@@ -109,7 +109,7 @@ def run(output):
         downloads = []
         with local_server() as base_url, sync_playwright() as playwright:
             try:
-                browser = playwright.chromium.launch(headless=True)
+                browser = playwright.chromium.launch(headless=True, **({'executable_path': browser_path} if browser_path else {}))
                 report["browser_version"] = browser.version
                 context = browser.new_context(viewport={"width": 1440, "height": 1100}, accept_downloads=True)
                 page = context.new_page()
@@ -231,8 +231,9 @@ def run(output):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build/ui-smoke")
+    parser.add_argument("--browser", help="Explicit local Chromium executable; default is Playwright's browser")
     args = parser.parse_args(argv)
-    return run(args.output)
+    return run(args.output, args.browser)
 
 
 if __name__ == "__main__":

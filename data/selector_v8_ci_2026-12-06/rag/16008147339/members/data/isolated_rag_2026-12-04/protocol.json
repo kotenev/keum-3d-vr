@@ -1,0 +1,46 @@
+{
+  "schema": "keum.isolated-rag-protocol.v1",
+  "preregistered_at": "2026-12-04T16:06:23.146049+00:00",
+  "baseline_commit": "d92edece77c63a5357c6870c2aa746f3d123d116",
+  "author_packet_sha256": "80582a62f14583bc763d947ba0025e6ca02ac4883b1b1d3f77744c775a8a6aa5",
+  "harness_sha256": "e413b4e1aceb7d93671691b14152436fe1df87459ca61cb26d9c47898723a86a",
+  "case_count": 60,
+  "language_counts": {
+    "ru": 30,
+    "en": 30
+  },
+  "kind_counts": {
+    "single": 32,
+    "multi": 8,
+    "abstain": 20
+  },
+  "thresholds": {
+    "min_exact_match": 0.75,
+    "min_end_to_end_exact_match": 0.85,
+    "max_invalid_rate": 0.02,
+    "max_unavailable_rate": 0.0,
+    "max_fallback_rate": 0.0,
+    "min_correct_abstention_rate": 0.85,
+    "max_false_abstention_rate": 0.1
+  },
+  "retrieval": "lexical",
+  "k": 8,
+  "evaluation_timeout_seconds": 1800,
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "authoring_constraints": [
+    "Only read this protocol and author-catalog.json; no implementation, prior benchmarks, discussions or outputs.",
+    "Use only eligible concepts; all candidate and target IDs are disjoint from every previous benchmark candidate.",
+    "Create 60 distinct naturally worded questions with the stated counts and 30 each RU/EN; do not generate mere translated pairs.",
+    "Every positive gold must be unambiguously supported by the exact registry description. Cover diverse concepts and question intents; do not assert scientific endorsement.",
+    "Use 32 single-target and 8 exactly-two-target positive cases, with at least 48 distinct positive target IDs.",
+    "Use 20 legitimate abstention cases with no support in the registry; include distinct unsupported evidence, measurement or scope requests, without adding facts to the catalog.",
+    "Each case needs 3 to 5 eligible candidates, all relevant IDs, exact labels, and hashes of every candidate id/label/description.",
+    "Record a per-case annotation rationale grounded only in supplied text, and language=ru or en.",
+    "Do not run retrieval, an LLM, any benchmark or scoring code. Only inspect the packet, construct gold, and check its schema/hash bindings.",
+    "Seal before any inference. Never tune gold, policy or thresholds using test outcomes; preserve all failures."
+  ],
+  "isolation": "New AI subagent with fork_turns=none, an explicit file whitelist and no selector context. Operator attestation only; no external human review.",
+  "independent_human_validation": false,
+  "quality_gate_role": "Diagnostic preregistered first run; failures remain failures and block claims that these thresholds were met."
+}

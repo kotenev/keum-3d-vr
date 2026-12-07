@@ -1,0 +1,360 @@
+{
+  "scope": "RECORDED_RESPONSE_POLICY_COUNTERFACTUAL_NO_NEW_MODEL_INFERENCE_OR_RETRIEVAL",
+  "policy_version": "subject_first_registry_selection.v5",
+  "limitations": "This does not evaluate the changed prompt. Original raw responses and source reports remain unchanged. All-case pipeline counts include inputs without a model response; raw-completed denominators are separate.",
+  "files_sha256": {
+    "concept_engine/selection_policy.py": "2f594c9a8d1d36c3175ff013fffd239570819670d49efdac805f9703ba7f0d70",
+    "concept_engine/knowledge_platform.py": "52e7948db19bcb7bebce85e9e5d590641e4075d13cd43356b934ceff71b510a9"
+  },
+  "suites": {
+    "old_exposed": {
+      "input_report": "data/ci_validation_2026-12-06/exposed-rag/live.json",
+      "input_report_sha256": "c317e10b394add305791665cc2ebe444e1cb49ef213e889e17704492166e7ed8",
+      "case_count": 60,
+      "recorded_model_completed_exact": {
+        "correct": 52,
+        "denominator": 60
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 53,
+        "denominator": 60
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "isolated-ai-20261204-031",
+          "raw_ids": [
+            "concept:416"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ]
+    },
+    "new_first_failed": {
+      "input_report": "data/isolated_rag_first_run_2026-12-06/live.json",
+      "input_report_sha256": "0841000245e7933d2be1c54d638c94441e8439bbe58e7db7b8369f1584402e3b",
+      "case_count": 60,
+      "recorded_model_completed_exact": {
+        "correct": 45,
+        "denominator": 60
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 52,
+        "denominator": 60
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "isolated-20261206-042",
+          "raw_ids": [
+            "concept:443",
+            "concept:276"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-045",
+          "raw_ids": [
+            "concept:449"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-048",
+          "raw_ids": [
+            "concept:535"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-050",
+          "raw_ids": [
+            "concept:275"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        },
+        {
+          "id": "isolated-20261206-055",
+          "raw_ids": [
+            "concept:523"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-057",
+          "raw_ids": [
+            "concept:299",
+            "concept:164",
+            "concept:431"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-059",
+          "raw_ids": [
+            "concept:327"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ]
+    },
+    "v4_new_failed": {
+      "input_report": "data/current_rag_ci_2026-12-06/isolated_2026_12_06/live.json",
+      "input_report_sha256": "c4fdf23f5d94996613b0f66fcf5780c0fd5323dc343d0a78be6e0205c54a06c4",
+      "case_count": 60,
+      "recorded_model_completed_exact": {
+        "correct": 39,
+        "denominator": 60
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 48,
+        "denominator": 60
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "isolated-20261206-042",
+          "raw_ids": [
+            "concept:443",
+            "concept:276"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-045",
+          "raw_ids": [
+            "concept:449"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-046",
+          "raw_ids": [
+            "concept:492"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-048",
+          "raw_ids": [
+            "concept:535",
+            "concept:534",
+            "concept:536"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-050",
+          "raw_ids": [
+            "concept:571"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        },
+        {
+          "id": "isolated-20261206-054",
+          "raw_ids": [
+            "concept:267"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-055",
+          "raw_ids": [
+            "concept:523"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-059",
+          "raw_ids": [
+            "concept:327"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "isolated-20261206-060",
+          "raw_ids": [
+            "concept:475"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ]
+    },
+    "fixture": {
+      "input_report": "data/ci_validation_2026-12-06/integration/fixture-live.json",
+      "input_report_sha256": "51de7fd419f4906559446eed85c726d20608a0016f944e8877e9c4fe2d824d5e",
+      "case_count": 32,
+      "recorded_model_completed_exact": {
+        "correct": 32,
+        "denominator": 32
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 32,
+        "denominator": 32
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": []
+    },
+    "former-holdout": {
+      "input_report": "data/ci_validation_2026-12-06/integration/former-holdout-live.json",
+      "input_report_sha256": "338fa9dd7a94aaca552127580eb24c6ae598fe1edc2398d1edc6229b40512ac0",
+      "case_count": 28,
+      "recorded_model_completed_exact": {
+        "correct": 26,
+        "denominator": 28
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 28,
+        "denominator": 28
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "h25",
+          "raw_ids": [
+            "concept:500"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "h26",
+          "raw_ids": [
+            "concept:434"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        }
+      ]
+    },
+    "exposed-challenge": {
+      "input_report": "data/ci_validation_2026-12-06/integration/exposed-challenge-live.json",
+      "input_report_sha256": "2fb3ef73526d092037ca1970f39e5279d17059ea73b19eccdcf5a91650d3623f",
+      "case_count": 36,
+      "recorded_model_completed_exact": {
+        "correct": 33,
+        "denominator": 35
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 35,
+        "denominator": 36
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "n26",
+          "raw_ids": [
+            "concept:75"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        }
+      ]
+    },
+    "v4_integration_fixture": {
+      "input_report": "data/current_validation_ci_2026-12-06/integration/live.json",
+      "input_report_sha256": "a6ddcea204dbff331610da82518f2cd5cc6079364f3497919b59d3482a4ff8de",
+      "case_count": 32,
+      "recorded_model_completed_exact": {
+        "correct": 32,
+        "denominator": 32
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 32,
+        "denominator": 32
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": []
+    },
+    "v4_integration_holdout": {
+      "input_report": "data/current_validation_ci_2026-12-06/integration/holdout-live.json",
+      "input_report_sha256": "c9d9b560af8a708db905e0818343fbbdec5d2729ede1f7888a3b6e325007a67c",
+      "case_count": 28,
+      "recorded_model_completed_exact": {
+        "correct": 25,
+        "denominator": 28
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 28,
+        "denominator": 28
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "h24",
+          "raw_ids": [
+            "concept:128"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "h25",
+          "raw_ids": [
+            "concept:500"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        },
+        {
+          "id": "h26",
+          "raw_ids": [
+            "concept:434"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        }
+      ]
+    },
+    "v4_integration_challenge": {
+      "input_report": "data/current_validation_ci_2026-12-06/integration/challenge-live.json",
+      "input_report_sha256": "cb09f44d051ca0a856dddf1db87bcf07814a61481a22447baba831de4116f62a",
+      "case_count": 36,
+      "recorded_model_completed_exact": {
+        "correct": 30,
+        "denominator": 35
+      },
+      "counterfactual_effective_exact_all_cases": {
+        "correct": 33,
+        "denominator": 36
+      },
+      "previously_correct_nonempty_raw_answers_changed": [],
+      "changes": [
+        {
+          "id": "n26",
+          "raw_ids": [
+            "concept:75"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_dimensional_calibration"
+        },
+        {
+          "id": "n35",
+          "raw_ids": [
+            "concept:33"
+          ],
+          "effective_ids": [],
+          "reason": "missing_explicit_requested_fact"
+        }
+      ]
+    }
+  },
+  "selector_prompt_not_executed": true
+}

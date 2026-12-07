@@ -7,34 +7,35 @@
 | Показатель | Значение |
 | --- | ---: |
 | Концепции | 581 |
-| Библиографические записи | 612 |
-| Тематические связи «концепция — запись» | 7328 |
-| Записи с editor-reviewed-metadata | 593 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 82 |
-| Различные проверенные PDF-страницы | 41 |
+| Библиографические записи | 613 |
+| Тематические связи «концепция — запись» | 7329 |
+| Записи с editor-reviewed-metadata | 594 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
+| Различные проверенные PDF-страницы | 50 |
 | Различные проверенные HTML-разделы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 79 |
+| Различные проверенные JATS-таблицы | 2 |
+| Пары «концепция — запись» с локализованным отрывком | 88 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
-| Предварительные группы произведений | 609 |
+| Предварительные группы произведений | 610 |
 
 | Дополнительный показатель | Значение |
 | --- | ---: |
 | Концепции без ссылок | 0 |
 | Записи без связей с концепциями | 2 |
-| Концепции с найденными отрывками | 75 |
-| Записи с найденными отрывками | 9 |
-| Тематические пары, ещё не имеющие отрывка | 7249 |
+| Концепции с найденными отрывками | 83 |
+| Записи с найденными отрывками | 12 |
+| Тематические пары, ещё не имеющие отрывка | 7241 |
 | Отрывки: проверка человеком | 0 |
-| Отрывки: проверка с участием ИИ | 82 |
+| Отрывки: проверка с участием ИИ | 93 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
-| Предварительные группы изданий/публикаций | 611 |
+| Предварительные группы изданий/публикаций | 612 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
 
 ## Как различать уровни проверки
 
 **Метаданные:** `editor-reviewed-metadata` означает проверку библиографической записи по указанным в ней источникам. Для нового пакетного импорта это редакторский отбор по контексту и сопоставление DOI, названия, состава авторов, года и типа публикации с привязанными снимками метаданных. Исправление ошибочно записанных в авторы организаций требует отдельного первичного подтверждения. Crossref хранит депонированные издателями сведения; наличие DOI, тип `journal-article` и совпадение реквизитов сами по себе не доказывают прохождение рецензирования, качество исследования или поддержку конкретного утверждения.
 
-**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
+**Отрывок:** статус `verified` в `page_attributions.json` означает, что определённый фрагмент найден в указанном PDF/HTML/JATS и записан с локатором и методом проверки. Отрывок может документировать слова автора, служить сравнением или задавать математическое определение. Он не означает прочтения всего произведения, человеческого одобрения или научной доказанности концепции.
 
 **Научное утверждение:** счётчик берётся только из отдельного булева флага `scientific_evidence_for_claim` в каталоге. Генератор не устанавливает этот флаг и не выводит его из числа ссылок, статуса метаданных или найденных цитат. Для содержательной оценки требуется отдельное рассмотрение конкретного утверждения и границ применимости доказательств.
 
@@ -44,22 +45,22 @@
 
 | Категория | Концепций | Связей | Разных записей | Метаданные проверены | Пар с отрывком | Научных флагов |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Алхимия и символические соответствия | 20 | 379 | 86 | 82 | 1 | 0 |
+| Алхимия и символические соответствия | 20 | 379 | 86 | 82 | 3 | 0 |
 | ДНК и коды | 8 | 100 | 27 | 23 | 0 | 0 |
 | Дыхание и циклы | 18 | 167 | 27 | 25 | 4 | 0 |
 | Коды и Christos | 9 | 102 | 24 | 22 | 0 | 0 |
 | Космология | 73 | 1632 | 125 | 121 | 6 | 0 |
-| Кристаллическое тело | 87 | 886 | 32 | 26 | 0 | 0 |
+| Кристаллическое тело | 87 | 886 | 32 | 26 | 2 | 0 |
 | Матрицы излучения | 41 | 373 | 47 | 43 | 11 | 0 |
 | Меркаба и поля | 50 | 655 | 30 | 26 | 0 | 0 |
 | Пламена и Eukatharista | 25 | 207 | 23 | 22 | 0 | 0 |
 | Планетарные модели | 33 | 438 | 121 | 116 | 5 | 0 |
 | Проекции и голография | 32 | 330 | 60 | 53 | 11 | 0 |
 | Психологические модели | 11 | 143 | 29 | 28 | 0 | 0 |
-| Сакральная геометрия | 50 | 749 | 125 | 116 | 17 | 0 |
+| Сакральная геометрия | 50 | 750 | 126 | 117 | 21 | 0 |
 | Спирали и вихри | 39 | 346 | 54 | 51 | 10 | 0 |
 | Тела Hova | 13 | 115 | 19 | 16 | 0 | 0 |
-| Энергетическая анатомия | 72 | 706 | 49 | 42 | 14 | 0 |
+| Энергетическая анатомия | 72 | 706 | 49 | 42 | 15 | 0 |
 
 Одна запись может относиться к нескольким категориям; числа разных записей по строкам не суммируются в общий размер библиографии.
 
@@ -68,7 +69,7 @@
 | Статус verification | Записей |
 | --- | ---: |
 | `bibliographic-search` | 1 |
-| `editor-reviewed-metadata` | 593 |
+| `editor-reviewed-metadata` | 594 |
 | `text-collection` | 1 |
 | `user-image-visible; attribution unverified` | 2 |
 | `user-supplied-text-not-independent-source` | 1 |
@@ -167,6 +168,15 @@
 | <a id="passage-page-babbitt-1896-567"></a>PAGE-BABBITT-1896-567 | [567](references-by-concept.md#concept-567) | [BABB-PLC] | [печатная с. 185; PDF 209/600; XI The Solar Atmosphere; figures 154–155](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-babbitt-1896-568"></a>PAGE-BABBITT-1896-568 | [568](references-by-concept.md#concept-568) | [BABB-PLC] | [печатная с. 179; PDF 203/600; Segment of the sun; figure 153 and long caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-babbitt-1896-569"></a>PAGE-BABBITT-1896-569 | [569](references-by-concept.md#concept-569) | [BABB-PLC] | [печатная с. 179; PDF 203/600; Segment of the sun; figure 153 and long caption](<https://archive.org/download/principlesofligh00babb/principlesofligh00babb.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-page-chung-p2-normalized-laplacian-2026-12-06"></a>PAGE-CHUNG-P2-NORMALIZED-LAPLACIAN-2026-12-06 | [21](references-by-concept.md#concept-21) | [MATH-CHUNG] | [печатная с. 2; PDF 6/25; 1.2 The Laplacian and eigenvalues](<https://fanchung.ucsd.edu/research/cb/ch1old.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-chung-p3-incidence-2026-12-06"></a>PAGE-CHUNG-P3-INCIDENCE-2026-12-06 | [107](references-by-concept.md#concept-107) | [MATH-CHUNG] | [печатная с. 3; PDF 7/25; 1.2, normalized incidence representation](<https://fanchung.ucsd.edu/research/cb/ch1old.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-chung-p6-star-spectrum-2026-12-06"></a>PAGE-CHUNG-P6-STAR-SPECTRUM-2026-12-06 | [490](references-by-concept.md#concept-490) | [MATH-CHUNG] | [печатная с. 6; PDF 10/25; 1.2, Example 1.3](<https://fanchung.ucsd.edu/research/cb/ch1old.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-chung-p7-component-spectra-2026-12-06"></a>PAGE-CHUNG-P7-COMPONENT-SPECTRA-2026-12-06 | [400](references-by-concept.md#concept-400) | [MATH-CHUNG] | [печатная с. 7; PDF 11/25; 1.3, Lemma 1.7(iv),(vi)](<https://fanchung.ucsd.edu/research/cb/ch1old.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-euclid-i9-angle-bisection-2026-12-06"></a>PAGE-EUCLID-I9-ANGLE-BISECTION-2026-12-06 | [439](references-by-concept.md#concept-439) | [MATH-EUCLID] | [печатная с. 14; PDF 14/517; Book I, Proposition 9; proof continues on printed 15](<https://raw.githubusercontent.com/rfitzp/Elements/5a6699e05a8f61d04a07b1d0be95c87fe1709c03/Elements.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-euclid-iv11-regular-pentagon-2026-12-06"></a>PAGE-EUCLID-IV11-REGULAR-PENTAGON-2026-12-06 | [414](references-by-concept.md#concept-414) | [MATH-EUCLID] | [печатная с. 115; PDF 115/517; Book IV, Proposition 11, construction and proof](<https://raw.githubusercontent.com/rfitzp/Elements/5a6699e05a8f61d04a07b1d0be95c87fe1709c03/Elements.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-euclid-iv15-regular-hexagon-2026-12-06"></a>PAGE-EUCLID-IV15-REGULAR-HEXAGON-2026-12-06 | [467](references-by-concept.md#concept-467) | [MATH-EUCLID] | [печатная с. 120; PDF 120/517; Book IV, Proposition 15, proof; conclusion and corollary on printed 121](<https://raw.githubusercontent.com/rfitzp/Elements/5a6699e05a8f61d04a07b1d0be95c87fe1709c03/Elements.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-euclid-iv2-inscribed-triangle-2026-12-06"></a>PAGE-EUCLID-IV2-INSCRIBED-TRIANGLE-2026-12-06 | [416](references-by-concept.md#concept-416) | [MATH-EUCLID] | [печатная с. 106; PDF 106/517; Book IV, Proposition 2](<https://raw.githubusercontent.com/rfitzp/Elements/5a6699e05a8f61d04a07b1d0be95c87fe1709c03/Elements.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-page-euclid-iv6-inscribed-square-2026-12-06"></a>PAGE-EUCLID-IV6-INSCRIBED-SQUARE-2026-12-06 | [416](references-by-concept.md#concept-416) | [MATH-EUCLID] | [печатная с. 109; PDF 109/517; Book IV, Proposition 6; proof continues on printed 110](<https://raw.githubusercontent.com/rfitzp/Elements/5a6699e05a8f61d04a07b1d0be95c87fe1709c03/Elements.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 | <a id="passage-page-jonsson-2006-1633"></a>PAGE-JONSSON-2006-1633 | [577](references-by-concept.md#concept-577) | [REV-JONSSON-AUXIN] | [печатная с. 1633; PDF 1/6; Opening paragraph of the main text](<https://computableplant.ics.uci.edu/PNAS.103.5.1533(2006)/fullpaper.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-page-kuramoto-2005-139"></a>PAGE-KURAMOTO-2005-139 | [74](references-by-concept.md#concept-74) | [MATH-KURAMOTO] | [печатная с. 139; PDF 3/49; II. The Kuramoto Model, equation (1)](<https://diposit.ub.edu/server/api/core/bitstreams/62e31955-cfc1-4a30-b136-75e1f9791864/content>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 | <a id="passage-page-prusinkiewicz-2026-303-parastichies"></a>PAGE-PRUSINKIEWICZ-2026-303-PARASTICHIES | [577](references-by-concept.md#concept-577) | [REV-DOI-41e077c810eda8bc] | [печатная с. 303; PDF 1/12; 1. Introduction](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
@@ -174,11 +184,13 @@
 | <a id="passage-page-prusinkiewicz-2026-312-conditional-golden-angle"></a>PAGE-PRUSINKIEWICZ-2026-312-CONDITIONAL-GOLDEN-ANGLE | [576](references-by-concept.md#concept-576) | [REV-DOI-41e077c810eda8bc] | [печатная с. 312; PDF 10/12; 5. Emergence of the golden angle](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-prusinkiewicz-2026-313-one-to-two-dimensions"></a>PAGE-PRUSINKIEWICZ-2026-313-ONE-TO-TWO-DIMENSIONS | [577](references-by-concept.md#concept-577) | [REV-DOI-41e077c810eda8bc] | [печатная с. 313; PDF 11/12; 6. Discussion](<https://algorithmicbotany.org/papers/GoldenAngle2026.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
 | <a id="passage-page-smith-2006-1304"></a>PAGE-SMITH-2006-1304 | [577](references-by-concept.md#concept-577) | [REV-SMITH-PHYLLOTAXIS] | [печатная с. 1304; PDF 4/6; Model of Phyllotactic Patterning](<https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-page-swinton-2016-table1-2026-12-06"></a>PAGE-SWINTON-2016-TABLE1-2026-12-06 | [577](references-by-concept.md#concept-577) | [REV-DOI-74c150db6e97b357] | [JATS: Table 1.; ID RSOS160091TB1](<https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4892450/fullTextXML>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-page-swinton-2016-table3-2026-12-06"></a>PAGE-SWINTON-2016-TABLE3-2026-12-06 | [577](references-by-concept.md#concept-577) | [REV-DOI-74c150db6e97b357] | [JATS: Table 3.; ID RSOS160091TB3](<https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4892450/fullTextXML>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-page-versluis-2007-3"></a>PAGE-VERSLUIS-2007-3 | [494](references-by-concept.md#concept-494) | [REV-DOI-3f9cf11b5c08ab52] | [печатная с. 3; PDF 11/19; Chapter One: Introduction — Magic and Mysticism](<https://api.pageplace.de/preview/DT0400.9798765175101_A63334660/preview-9798765175101_A63334660.pdf>) | `ai\_assisted\_source\_review` | `historical\_context` |
 | <a id="passage-section-nhgri-dna-double-helix"></a>SECTION-NHGRI-DNA-DOUBLE-HELIX | [88](references-by-concept.md#concept-88) | [BIO-NHGRI] | [HTML: What is the DNA double helix?; First paragraph under the heading](<https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-section-nist-fibonacci-definition"></a>SECTION-NIST-FIBONACCI-DEFINITION | [570](references-by-concept.md#concept-570) | [MATH-NIST] | [HTML: 24.15(iv) Fibonacci and Lucas Numbers; Definition paragraph before equation 24.15.11](<https://dlmf.nist.gov/24.15#iv>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
 
-Нумерация PDF в этой таблице показана с единицы для чтения; в JSON сохраняется нулевой `pdf_page_index`. HTML-разделы не получают вымышленных номеров страниц.
+Нумерация PDF в этой таблице показана с единицы для чтения; в JSON сохраняется нулевой `pdf_page_index`. HTML-разделы и JATS-таблицы не получают вымышленных номеров страниц.
 
 **PAGE-ABOP-2004-100-GOLDEN-ANGLE:** В изложении плоской модели Фогеля последовательные цветки располагаются с постоянным углом расхождения 137,5°; формула (4.1) задаёт полярный угол и радиальную координату.
 
@@ -468,6 +480,42 @@
 
 Граница интерпретации: Проверено содержание указанной страницы этого исторического издания. Проверка не подтверждает современную научную истинность объяснения, эффективность лечения или точность числовых данных. Пользовательские JPG недоступны; тождество файлов, полнота их реконструкции и вариант изображения не установлены. Проверяющий: ChatGPT visual PDF and text source-passage review; 2026-12-03T19:23:42.529081+00:00.
 
+**PAGE-CHUNG-P2-NORMALIZED-LAPLACIAN-2026-12-06:** В §1.2 разделены ненормированная матрица D−A и нормированный лапласиан D⁻¹ᐟ²(D−A)D⁻¹ᐟ²; для изолированных вершин оговорено соглашение об обратной степени.
+
+Граница интерпретации: Определение применимо после явного выбора конечного графа. Оно не подтверждает, что рисунок Kathara Grid представляет физическую сеть или энергетическое поле. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-CHUNG-P3-INCIDENCE-2026-12-06:** Нормированный лапласиан представлен как SS\*: строки S индексируются вершинами, столбцы — рёбрами; два ненулевых элемента столбца имеют противоположные знаки и нормировку по степеням.
+
+Граница интерпретации: Это линейно-алгебраическая модель связей, а не утверждение о природе Kathara Lines. Ориентация знаков произвольна при соблюдении указанной пары знаков. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-CHUNG-P6-STAR-SPECTRUM-2026-12-06:** Пример 1.3 даёт спектр нормированного лапласиана звезды Sₙ: 0, 1 с кратностью n−2 и 2.
+
+Граница интерпретации: Сравнение относится к точно заданному графу-звезде. Радиальный рисунок с дополнительными окружностями или соединениями нельзя автоматически считать звездой; его собственный спектр здесь не вычислен. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-CHUNG-P7-COMPONENT-SPECTRA-2026-12-06:** Лемма 1.7 связывает кратность нулевого собственного значения с числом компонент; спектр графа получается объединением спектров связных компонент.
+
+Граница интерпретации: Для Veca Lotum Two-Grid Embedding это только условный критерий: сначала необходимо задать вершины и рёбра и проверить отсутствие межсетевых связей. Два нарисованных контура сами по себе не доказывают несвязность. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-EUCLID-I9-ANGLE-BISECTION-2026-12-06:** Предложение I.9 строит биссектрису данного прямолинейного угла; доказательство завершено на следующей странице.
+
+Граница интерпретации: При заранее построенном прямом угле биссекция даёт 45°. Это геометрическое следствие не подтверждает точность четырёх осей на изображении или их физическое действие. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-EUCLID-IV11-REGULAR-PENTAGON-2026-12-06:** В доказательстве IV.11 вписанный пятиугольник получает равные стороны и равные углы посредством равных дуг и биссекций.
+
+Граница интерпретации: Узкое сравнение относится к правильному пятиугольнику и его геометрическому каркасу. Элементальные или духовные соответствия пентаграммы в этом предложении не устанавливаются. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-EUCLID-IV15-REGULAR-HEXAGON-2026-12-06:** В IV.15 построение приводит к шести равным центральным углам и равностороннему равноугольному вписанному шестиугольнику.
+
+Граница интерпретации: Это условная модель шестикратной симметрии, а не утверждение, что всякий цветочный или радиальный орнамент имеет шесть равных секторов; биологические причины не проверяются. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-EUCLID-IV2-INSCRIBED-TRIANGLE-2026-12-06:** Предложение IV.2 строит в заданной окружности треугольник, равноугольный заданному треугольнику.
+
+Граница интерпретации: Источник даёт евклидову конструкцию для компонента circle–triangle. Он не подтверждает происхождение реконструированного рисунка и не задаёт автоматически масштаб относительно квадрата. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-EUCLID-IV6-INSCRIBED-SQUARE-2026-12-06:** Предложение IV.6 начинает построение вписанного квадрата с двух взаимно перпендикулярных диаметров; на странице 110 доказаны равенство сторон и прямые углы.
+
+Граница интерпретации: Это конструкция квадрата в окружности, а не доказательство особого отношения площадей треугольника, квадрата и круга в конкретном рисунке. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
 **PAGE-JONSSON-2006-1633:** Авторы различают мутовчатый филлотаксис с одновременным образованием нескольких примордиев и спиральный с последовательным образованием; связь спиралей с числами Фибоначчи описана как частая.
 
 Граница интерпретации: Биологическая типология и моделирование расположения органов растений. Не утверждает всеобщность чисел Фибоначчи или мистические свойства символа. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
@@ -495,6 +543,14 @@
 **PAGE-SMITH-2006-1304:** В описанных авторами симуляциях один транспортный механизм не обеспечивал устойчивый спиральный филлотаксис; модель дополнили другими факторами.
 
 Граница интерпретации: Ограничение конкретной модели Arabidopsis в статье Smith et al.; не универсальное опровержение транспортных моделей и не подтверждение эзотерических аналогий. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
+
+**PAGE-SWINTON-2016-TABLE1-2026-12-06:** В столбце authors таблицы 1 опубликованы 768 отдельных направленных счётов парастих; 565 отнесены к строгому классу Fibonacci, а 632 — к более широкому Fibonacci structure.
+
+Граница интерпретации: Единица — направленный счёт парастих, не 768 независимых растений. Фотографический пересчёт авторами и первоначальные public counts различаются; оценка частот ограничена добровольной выборкой и правилами классификации. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
+
+**PAGE-SWINTON-2016-TABLE3-2026-12-06:** Таблица 3 публикует 245 пар класса Fibonacci/Fibonacci; сумма её 15 категорий равна 368 парам. В таблице присутствуют также Lucas, удвоенные Fibonacci и другие сочетания.
+
+Граница интерпретации: 368 — воспроизводимая сумма строк Table 3, а не заявленный размер независимой выборки растений. Расхождение с суммой Table 4 (366) и различие sample 191 в caption против sample 36 для (21,20) оставлены открытыми в отдельном аудите; исходная статья не исправлена. Проверяющий: ChatGPT AI-assisted primary-source reading; no independent human certification; 2026-12-06T15:28:43.903513+00:00.
 
 **PAGE-VERSLUIS-2007-3:** Верслёйс предлагает рассматривать алхимические тексты как сочетание магического и мистического направлений; это авторская историко-религиоведческая интерпретация.
 
@@ -545,9 +601,9 @@
 | Канонический файл | SHA-256 |
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
-| `data/catalog.json` | `57127abe92b7823f11348905b9e516ac183d63b7d3d07104b94cfcbfcecf97dc` |
-| `data/page_attributions.json` | `673fefe03de4d1f55f298b6402287f639b69c873321b56b3070e454fcd81cd81` |
-| `data/references.json` | `812c4bdf5be15a30e9c0c06bdd3b8114bda8847d1f8eb46607a4b9bf7b32dc39` |
+| `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
+| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash
 python concept_engine/render_bibliography_docs.py
@@ -873,6 +929,7 @@ python concept_engine/render_bibliography_docs.py --check
 [REV-DOI-730f505de4558578]: <https://doi.org/10.1007/s10484-023-09582-6>
 [REV-DOI-73e32ecf08a7fd5c]: <https://doi.org/10.1007/978-3-7091-6858-5_1>
 [REV-DOI-74a379d06e978584]: <https://doi.org/10.1016/bs.ctdb.2018.10.003>
+[REV-DOI-74c150db6e97b357]: <https://doi.org/10.1098/rsos.160091>
 [REV-DOI-74d07d7ef5d4e728]: <https://doi.org/10.1175/1520-0469(1992)049%3C2139:otcdmf%3E2.0.co;2>
 [REV-DOI-75ac7bb40fc38d7d]: <https://doi.org/10.1007/s10699-016-9486-7>
 [REV-DOI-75f83135f656d2af]: <https://doi.org/10.1090/memo/0878>

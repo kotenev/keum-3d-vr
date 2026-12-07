@@ -1,0 +1,845 @@
+{
+  "schema": "keum.post-exposure-error-analysis.v1",
+  "analyzed_at_utc": "2026-12-06T18:12:42.137761+00:00",
+  "evaluated_head_sha": "a6c42eb650904e10a2b7c97e2cde182e401503d5",
+  "source_run_id": 47681068132,
+  "source_run_url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47681068132",
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "analysis_role": "post_exposure_AI_analysis",
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "new_model_inference": false,
+  "gold_labels_changed": false,
+  "implementation_changed": false,
+  "input_files": {
+    "data/catalog.json": {
+      "sha256": "1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b",
+      "size_bytes": 606460
+    },
+    "data/isolated_rag_2026-12-04/benchmark.json": {
+      "sha256": "e51ebe1925d786d3af4480a734ad49cbdf0735e675a53477f3ea10879e51b788",
+      "size_bytes": 92062
+    },
+    "data/isolated_rag_2026-12-06/benchmark.json": {
+      "sha256": "85916a78553e790a3fe7f896d6613b868785b230ba6464218bba58d8e6e02103",
+      "size_bytes": 66429
+    },
+    "data/rag_selection_policy_freeze_2026-12-06-selector-v5.json": {
+      "sha256": "59dea3ff2368f1d0afa8bc10e3737b38abe46f0186d1cd469c176ce67d7d0bea",
+      "size_bytes": 49249
+    },
+    "data/references.json": {
+      "sha256": "b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152",
+      "size_bytes": 1478447
+    },
+    "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/live.json": {
+      "sha256": "0f4681b3a2fdf38ce4b8927be167ba7ce9323156eaf503d965eca8b3fc4e7744",
+      "size_bytes": 274333
+    },
+    "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/observed-model-metadata.json": {
+      "sha256": "8dcbd5a107723e83b710399b704929a458c6e88b249449f5f34f687df909c4f7",
+      "size_bytes": 435
+    },
+    "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/ollama.log": {
+      "sha256": "dedf0c5d4475d00bd52b1d3f744f4ee363cce68935cc085bea08d64fb3a7759d",
+      "size_bytes": 406728
+    },
+    "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/summary.json": {
+      "sha256": "5d345ade3a29b6fd3b2f592b02b13257a0867bff5d0786616ea63c6a4caf687c",
+      "size_bytes": 2749
+    },
+    "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json": {
+      "sha256": "009bfd15c0dbf3dc05db7ac44faa064e7d2c05e2e289b677710da7fb145a0ae7",
+      "size_bytes": 284974
+    },
+    "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/observed-model-metadata.json": {
+      "sha256": "17981edde38a4b05a907777ba67714e325105ded73143b699a33313b26d0e23e",
+      "size_bytes": 435
+    },
+    "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/ollama.log": {
+      "sha256": "ad2684e357cccdf41871cc77f66ee00823c8d78dd7d63208da3cfdb44d17f351",
+      "size_bytes": 441300
+    },
+    "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/summary.json": {
+      "sha256": "ff7f89ccc6bfb22e687e5c979168b3fc6d546be1d0cf85b29f2c9f422c83871d",
+      "size_bytes": 2749
+    }
+  },
+  "totals": {
+    "case_count": 120,
+    "raw_exact_count": 111,
+    "pipeline_exact_count": 111,
+    "error_count": 9,
+    "taxonomy_counts": {
+      "false_abstention": 3,
+      "wrong_subject_or_category": 5,
+      "excessive_selection": 1
+    },
+    "all_errors_have_complete_expected_context": true,
+    "all_errors_preserve_raw_selection": true,
+    "single_target_errors_with_expected_rank_one": 8
+  },
+  "suites": [
+    {
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_exact_count": 57,
+      "pipeline_exact_count": 57,
+      "error_count": 3,
+      "positive_case_count": 40,
+      "complete_positive_context_count": 40,
+      "negative_case_count": 20,
+      "correct_raw_abstention_count": 20,
+      "false_raw_abstention_count": 2,
+      "all_original_quality_gates_passed": true,
+      "gate_failures": [],
+      "model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "52bf166e8e78b53dbf0a22c7499bcea482344f106dc6c9171c8d9d7ce1368468"
+      },
+      "model_configuration": {
+        "temperature": 0,
+        "max_tokens": 96,
+        "selection_policy_version": "subject_first_registry_selection.v5",
+        "response_format": "json_schema",
+        "request_timeout_seconds": 60.0,
+        "retries": 0
+      },
+      "runtime_observations": {
+        "evaluation_status": "evaluated",
+        "completed_model_responses": 60,
+        "chat_completion_requests_observed": 60,
+        "prompt_records_including_warmup": 61,
+        "context_windows_observed": [
+          4096
+        ],
+        "maximum_observed_prompt_tokens_including_warmup": 1492,
+        "truncation_records_including_warmup": 61,
+        "nonzero_truncation_count": 0,
+        "other_truncation_lines": [],
+        "budget_exhausted_cases": 0,
+        "evaluation_budget_seconds": 1800.0,
+        "summary_elapsed_seconds": 1361.529751,
+        "recorded_case_latencies_sum_seconds": 1336.351416,
+        "model_latency_p50_seconds": 19.939815,
+        "model_latency_max_seconds": 35.686766,
+        "request_timeout_seconds": 60.0,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "fallback_count": 0,
+        "interpretation": "All 60 model calls completed; no observed prompt truncation or budget exhaustion. Logs do not establish the model internal reasoning or a controlled performance comparison."
+      },
+      "error_taxonomy_counts": {
+        "false_abstention": 2,
+        "wrong_subject_or_category": 1
+      }
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_exact_count": 54,
+      "pipeline_exact_count": 54,
+      "error_count": 6,
+      "positive_case_count": 40,
+      "complete_positive_context_count": 40,
+      "negative_case_count": 20,
+      "correct_raw_abstention_count": 20,
+      "false_raw_abstention_count": 1,
+      "all_original_quality_gates_passed": true,
+      "gate_failures": [],
+      "model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "5a062120786d0c5719e5f45862e6fc68b65e4ef4222ff9c6db0a3fbf8ff000b3"
+      },
+      "model_configuration": {
+        "temperature": 0,
+        "max_tokens": 96,
+        "selection_policy_version": "subject_first_registry_selection.v5",
+        "response_format": "json_schema",
+        "request_timeout_seconds": 60.0,
+        "retries": 0
+      },
+      "runtime_observations": {
+        "evaluation_status": "evaluated",
+        "completed_model_responses": 60,
+        "chat_completion_requests_observed": 60,
+        "prompt_records_including_warmup": 61,
+        "context_windows_observed": [
+          4096
+        ],
+        "maximum_observed_prompt_tokens_including_warmup": 1498,
+        "truncation_records_including_warmup": 61,
+        "nonzero_truncation_count": 0,
+        "other_truncation_lines": [],
+        "budget_exhausted_cases": 0,
+        "evaluation_budget_seconds": 1800.0,
+        "summary_elapsed_seconds": 1282.951639,
+        "recorded_case_latencies_sum_seconds": 1257.648737,
+        "model_latency_p50_seconds": 18.699685000000002,
+        "model_latency_max_seconds": 36.194663,
+        "request_timeout_seconds": 60.0,
+        "invalid_outputs": 0,
+        "unavailable_cases": 0,
+        "fallback_count": 0,
+        "interpretation": "All 60 model calls completed; no observed prompt truncation or budget exhaustion. Logs do not establish the model internal reasoning or a controlled performance comparison."
+      },
+      "error_taxonomy_counts": {
+        "wrong_subject_or_category": 4,
+        "false_abstention": 1,
+        "excessive_selection": 1
+      }
+    }
+  ],
+  "errors": [
+    {
+      "suite": "bilingual_2026_12_04",
+      "case_id": "isolated-ai-20261204-018",
+      "language": "en",
+      "query": "Which source card points to the Dulong–Petit table of atomic heat on printed page 156?",
+      "benchmark_kind": "single",
+      "taxonomy": "false_abstention",
+      "taxonomy_label_ru": "Ложный отказ при доступной карточке",
+      "title_ru": "Отказ при доступной карточке и номере страницы",
+      "analysis_ru": "Модель вернула пустой список, хотя первая видимая карточка concept:553 прямо называет таблицу Dulong–Petit и печатную страницу 156. Причина внутреннего решения модели не установлена.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:553"
+      ],
+      "raw_selected_ids": [],
+      "effective_selected_ids": [],
+      "raw_response": "{\"concept_ids\":[]}",
+      "raw_selection_status": "abstained",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:553",
+        "concept:554",
+        "concept:360",
+        "concept:359",
+        "concept:369",
+        "concept:281",
+        "concept:504",
+        "concept:546"
+      ],
+      "visible_ids": [
+        "concept:553",
+        "concept:554",
+        "concept:360",
+        "concept:359",
+        "concept:369",
+        "concept:281",
+        "concept:504",
+        "concept:546"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:553": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [
+        {
+          "field": "printed_page"
+        }
+      ],
+      "benchmark_annotation_rationale": "concept:554: This page-156 card concerns historical atomic weights and specific heats, without identifying the requested Dulong–Petit table card. concept:553: The label explicitly names the Dulong–Petit atomic heat table and the description gives printed page 156. concept:506: This card concerns positive/negative atomic poles on page 102, not the heat table. concept:569: This card concerns historical thermo-electricity polar currents on page 179, not the heat table.",
+      "source_records": [
+        {
+          "id": "concept:553",
+          "label": "Babbitt: Dulong–Petit atomic heat table",
+          "description": "Источниковедческая карточка по иллюстрации 1000001710.jpg, печатная страница 156. Babbitt: Dulong–Petit atomic heat table. Наблюдаемая схема или математически описываемый феномен; точность авторской интерпретации требует отдельной проверки.",
+          "node_sha256": "de7a2dc2efa79ac060eee8c99ab44320b4eb2b6ada1c50c7ae068753fabba5e9"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-04/benchmark.json",
+      "case_latency_seconds": 25.241903
+    },
+    {
+      "suite": "bilingual_2026_12_04",
+      "case_id": "isolated-ai-20261204-021",
+      "language": "en",
+      "query": "Where is the claim about a perpetual-motion formula for eternal light recorded among the proposed vortex currents?",
+      "benchmark_kind": "single",
+      "taxonomy": "false_abstention",
+      "taxonomy_label_ru": "Ложный отказ при доступной карточке",
+      "title_ru": "Отказ при запросе местонахождения записанного утверждения",
+      "analysis_ru": "Вопрос просит найти запись об утверждении, а не вывести или подтвердить формулу. Первая карточка concept:366 содержит название этого утверждения. В сохранённой диагностике вопрос помечен как требующий formula; это наблюдаемое расхождение интерпретации, но причинное влияние подсказки на отказ не доказано. Физическая истинность утверждения не подтверждается.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:366"
+      ],
+      "raw_selected_ids": [],
+      "effective_selected_ids": [],
+      "raw_response": "{\"concept_ids\":[]}",
+      "raw_selection_status": "abstained",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:366",
+        "concept:571",
+        "concept:215",
+        "concept:349",
+        "concept:202",
+        "concept:325",
+        "concept:581",
+        "concept:361"
+      ],
+      "visible_ids": [
+        "concept:366",
+        "concept:571",
+        "concept:215",
+        "concept:349",
+        "concept:202",
+        "concept:325",
+        "concept:581",
+        "concept:361"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:366": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [
+        {
+          "field": "formula"
+        }
+      ],
+      "benchmark_annotation_rationale": "concept:367: This names the 360-Degree God-Seed Thrust Quotient, not the perpetual-motion formula claim. concept:366: The exact label records an Eternal Light Perpetual Motion Formula Claim within proposed vortex and spiral currents; relevance is to the existence of the recorded claim. concept:254: This names Crystal Body Life-Force Production, not the requested formula claim. concept:369: This names Fusion-Fission Point, not the requested formula claim.",
+      "source_records": [
+        {
+          "id": "concept:366",
+          "label": "Eternal Light Perpetual Motion Formula Claim",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Eternal Light Perpetual Motion Formula Claim.",
+          "node_sha256": "663e0d23b88f590fa3e6aae9d616d02b204be1cac1c70b8255e8f1a73cfd3170"
+        },
+        {
+          "id": "concept:571",
+          "label": "Binet closed-form formula",
+          "description": "Формула Бине: точная формула через корни характеристического уравнения x²−x−1=0.",
+          "node_sha256": "b18401d14a34d69d273a0ba6378edf154ffe4469538714e4e823fb855446a378"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-04/benchmark.json",
+      "case_latency_seconds": 16.88862
+    },
+    {
+      "suite": "bilingual_2026_12_04",
+      "case_id": "isolated-ai-20261204-040",
+      "language": "ru",
+      "query": "Для указателя схем нужна композиция, сопоставляющая схематические тела, электронные блоки и мозг. Какую запись выбрать?",
+      "benchmark_kind": "single",
+      "taxonomy": "wrong_subject_or_category",
+      "taxonomy_label_ru": "Выбор другого субъекта или соседней категории",
+      "title_ru": "Выбор соседней схемы мозга",
+      "analysis_ru": "Вместо concept:463, где буквально указано сопоставление тел, электронных блоков и мозга, выбрана concept:461 о трёх параллельных цепях. Запрошенная карточка находится на первом месте.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:463"
+      ],
+      "raw_selected_ids": [
+        "concept:461"
+      ],
+      "effective_selected_ids": [
+        "concept:461"
+      ],
+      "raw_response": "{\"concept_ids\":[\"concept:461\"]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:463",
+        "concept:530",
+        "concept:528",
+        "concept:539",
+        "concept:527",
+        "concept:540",
+        "concept:461",
+        "concept:464"
+      ],
+      "visible_ids": [
+        "concept:463",
+        "concept:530",
+        "concept:528",
+        "concept:539",
+        "concept:527",
+        "concept:540",
+        "concept:461",
+        "concept:464"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:463": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "concept:468: This describes a geometry/anatomy overlay, without the requested electronic blocks and brain comparison. concept:463: Its description explicitly compares schematic bodies, electronic blocks and the brain. concept:470: This describes an Occult Anatomy diagram with a human figure, symbols and captions, without the electronic-block comparison. concept:527: This source card compares a magnetic plate experiment with the brain; it does not describe the specified bodies-and-electronic-blocks composition.",
+      "source_records": [
+        {
+          "id": "concept:463",
+          "label": "Human–Machine Signal Interface",
+          "description": "Сопоставление схематических тел, электронных блоков и мозга.",
+          "node_sha256": "2dde2459103d446c3e8deb779a71928e21bce3d8cd6532649203be089a2a2d07"
+        },
+        {
+          "id": "concept:461",
+          "label": "Three Parallel Brain Channels",
+          "description": "Три параллельные цепи, соединённые с изображениями мозга.",
+          "node_sha256": "e595099d6b30c0dd705395973e2bdd3a8bd61dece7234557f78e22d4bf1047a4"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/bilingual_2026_12_04/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-04/benchmark.json",
+      "case_latency_seconds": 27.616186
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-013",
+      "language": "ru",
+      "query": "Какую группу символических процессов описывает карточка Out-Breath of God — «выдох Бога»?",
+      "benchmark_kind": "single",
+      "taxonomy": "wrong_subject_or_category",
+      "taxonomy_label_ru": "Выбор другого субъекта или соседней категории",
+      "title_ru": "Замена точного субъекта общей тематикой",
+      "analysis_ru": "Вместо названной Out-Breath of God (concept:66) выбрана God Worlds (concept:10). Первая карточка непосредственно описывает символические циклы вдоха и выдоха; выбранная описывает уровни мироздания.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:66"
+      ],
+      "raw_selected_ids": [
+        "concept:10"
+      ],
+      "effective_selected_ids": [
+        "concept:10"
+      ],
+      "raw_response": "{\"concept_ids\":[\"concept:10\"]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:66",
+        "concept:65",
+        "concept:61",
+        "concept:62",
+        "concept:63",
+        "concept:10",
+        "concept:11",
+        "concept:12"
+      ],
+      "visible_ids": [
+        "concept:66",
+        "concept:65",
+        "concept:61",
+        "concept:62",
+        "concept:63",
+        "concept:10",
+        "concept:11",
+        "concept:12"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:66": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "The exact named entry is classified with symbolic cycles of manifestation, inhalation, exhalation and transitions.",
+      "source_records": [
+        {
+          "id": "concept:66",
+          "label": "Out-Breath of God",
+          "description": "Символические циклы проявления, вдоха, выдоха и переходов. Термин: Out-Breath of God.",
+          "node_sha256": "06198f46bbfb27cd04867c85e492566748751c2fa4ad42034491b88be4575ef2"
+        },
+        {
+          "id": "concept:10",
+          "label": "God Worlds",
+          "description": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: God Worlds.",
+          "node_sha256": "73dc1395c85685b7dc27fec9cfc174d471a1a5f96fedf8d6553069113053306e"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 16.803537
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-019",
+      "language": "en",
+      "query": "What broader author-defined framework contains the entry called Five Density Locks?",
+      "benchmark_kind": "single",
+      "taxonomy": "wrong_subject_or_category",
+      "taxonomy_label_ru": "Выбор другого субъекта или соседней категории",
+      "title_ru": "Потеря числового модификатора субъекта",
+      "analysis_ru": "Вместо Five Density Locks (concept:284) выбрана Density Locks (concept:152). Описания относят их к разным группам: стадии пламенного тела/Eukatharista против модели уровней мироздания. Названная карточка видима первой.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:284"
+      ],
+      "raw_selected_ids": [
+        "concept:152"
+      ],
+      "effective_selected_ids": [
+        "concept:152"
+      ],
+      "raw_response": "{\"concept_ids\":[\"concept:152\"]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:284",
+        "concept:152",
+        "concept:157",
+        "concept:214",
+        "concept:487",
+        "concept:151",
+        "concept:539",
+        "concept:153"
+      ],
+      "visible_ids": [
+        "concept:284",
+        "concept:152",
+        "concept:157",
+        "concept:214",
+        "concept:487",
+        "concept:151",
+        "concept:539",
+        "concept:153"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:284": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "Five Density Locks is explicitly listed under flame-body stages and Eukatharista levels; no undocumented locking mechanism is requested.",
+      "source_records": [
+        {
+          "id": "concept:284",
+          "label": "Five Density Locks",
+          "description": "Авторские стадии пламенного тела и уровни Eukatharista. Термин: Five Density Locks.",
+          "node_sha256": "61b95395decd4cb23e3aa8f1ae5d758cc354e473b679fdeda8d57152c962da15"
+        },
+        {
+          "id": "concept:152",
+          "label": "Density Locks",
+          "description": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Density Locks.",
+          "node_sha256": "8eb75ecb88557be7504465ebb3a9804d08cb9049cc1871de006388320efe85db"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 17.357019
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-021",
+      "language": "en",
+      "query": "How does the catalog qualify the scientific status of Babbitt’s Plate III on magnetic color emissions?",
+      "benchmark_kind": "single",
+      "taxonomy": "false_abstention",
+      "taxonomy_label_ru": "Ложный отказ при доступной карточке",
+      "title_ru": "Отказ при запросе зафиксированного научного статуса",
+      "analysis_ru": "Вопрос о том, как каталог квалифицирует Plate III, допускает ответ по самой записи. Первая карточка concept:514 прямо говорит, что научная достоверность не установлена; модель отказалась. Это ошибка относительно зафиксированного эталона поиска, а не свидетельство научной достоверности схемы.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:514"
+      ],
+      "raw_selected_ids": [],
+      "effective_selected_ids": [],
+      "raw_response": "{\"concept_ids\":[]}",
+      "raw_selection_status": "abstained",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:514",
+        "concept:513",
+        "concept:527",
+        "concept:524",
+        "concept:523",
+        "concept:547",
+        "concept:556",
+        "concept:521"
+      ],
+      "visible_ids": [
+        "concept:514",
+        "concept:513",
+        "concept:527",
+        "concept:524",
+        "concept:523",
+        "concept:547",
+        "concept:556",
+        "concept:521"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:514": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "The Plate III magnetic-emissions record is characterized as a historical assertion or symbolic scheme whose scientific validity is not established.",
+      "source_records": [
+        {
+          "id": "concept:514",
+          "label": "Babbitt Plate III: historical magnetic color emissions",
+          "description": "Источниковедческая карточка по иллюстрации 1000001691.jpg (цветная таблица или композиция без указанной страницы). Babbitt Plate III: historical magnetic color emissions. Авторское историческое утверждение либо символическая схема; научная достоверность не установлена.",
+          "node_sha256": "3d969545f29c5b30fb0a4db3713cef9daa25ec5bb3e239c6af4a99c8c29b4c5e"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 33.828233
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-028",
+      "language": "en",
+      "query": "What sort of proposed currents does the catalog associate with the entry titled Actual versus Virtual Vortex?",
+      "benchmark_kind": "single",
+      "taxonomy": "wrong_subject_or_category",
+      "taxonomy_label_ru": "Выбор другого субъекта или соседней категории",
+      "title_ru": "Замена названной записи четырьмя соседними",
+      "analysis_ru": "Вместо Actual versus Virtual Vortex (concept:365) выбраны concept:362/363/361/360. Они повторяют общую категорию вихревых токов, но обозначают другие субъекты. Названная запись находится первой; эталон требует именно её.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:365"
+      ],
+      "raw_selected_ids": [
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360"
+      ],
+      "effective_selected_ids": [
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360"
+      ],
+      "raw_response": "{\"concept_ids\":[ \"concept:362\", \"concept:363\", \"concept:361\", \"concept:360\"]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:365",
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360",
+        "concept:172",
+        "concept:173",
+        "concept:393"
+      ],
+      "visible_ids": [
+        "concept:365",
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360",
+        "concept:172",
+        "concept:173",
+        "concept:393"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:365": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "The exact comparison-titled record is classified with proposed vortex and spiral currents. The query asks for its category, not undocumented differences between individual fields.",
+      "source_records": [
+        {
+          "id": "concept:365",
+          "label": "Actual versus Virtual Vortex",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Actual versus Virtual Vortex.",
+          "node_sha256": "21722e5a92815b06a921bb0040837267c77e0b8ba3cf7f0f3299fc8c63365e7f"
+        },
+        {
+          "id": "concept:362",
+          "label": "Vortex Virtual Field",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Virtual Field.",
+          "node_sha256": "08358cc252ed068372cbbc8c90c188dc8943328acd8e85fec01f7e8a26066a52"
+        },
+        {
+          "id": "concept:363",
+          "label": "Vortex Virtual Deflection Field",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Virtual Deflection Field.",
+          "node_sha256": "ec451d564073176fca80de091019b15b4bf76a459d197f27750270df13f0eade"
+        },
+        {
+          "id": "concept:361",
+          "label": "Vortex Actual Field",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Actual Field.",
+          "node_sha256": "60493a3a7c76a812b07120f12e635447af1bdda9efaee94e926af469accf50b0"
+        },
+        {
+          "id": "concept:360",
+          "label": "Vortex Actual Source Shield",
+          "description": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Actual Source Shield.",
+          "node_sha256": "231c3052bd4da33a6449d52541401bf5ebf5222aaa71b3645157af7eda644669"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 19.363323
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-030",
+      "language": "en",
+      "query": "What kind of symbolic structures are the twelve-point primary lotus arc sets grouped with?",
+      "benchmark_kind": "single",
+      "taxonomy": "wrong_subject_or_category",
+      "taxonomy_label_ru": "Выбор другого субъекта или соседней категории",
+      "title_ru": "Выбор связанного, но другого геометрического термина",
+      "analysis_ru": "Вместо 12-Point Primary Lotus Arc Sets (concept:35) выбрана Primary Lotus Arc Formation (concept:194). Нужная карточка находится первой; выбранная описывает стадии формирования LotA/LotE и не является названным набором дуг.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:35"
+      ],
+      "raw_selected_ids": [
+        "concept:194"
+      ],
+      "effective_selected_ids": [
+        "concept:194"
+      ],
+      "raw_response": "{\"concept_ids\":[\"concept:194\"]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:35",
+        "concept:446",
+        "concept:194",
+        "concept:281",
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:237"
+      ],
+      "visible_ids": [
+        "concept:35",
+        "concept:446",
+        "concept:194",
+        "concept:281",
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:237"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:35": 1
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "The twelve-point primary lotus arc-set entry belongs to symbolic nodes, geometric templates, arcs and structural matrices.",
+      "source_records": [
+        {
+          "id": "concept:35",
+          "label": "12-Point Primary Lotus Arc Sets",
+          "description": "Символические узлы, геометрические шаблоны, дуги и структурные матрицы. Термин: 12-Point Primary Lotus Arc Sets.",
+          "node_sha256": "27e6adb5855a05d5d872b5e8a7a3290b526c63fe7e3b255443e1943f0e74a90b"
+        },
+        {
+          "id": "concept:194",
+          "label": "Primary Lotus Arc Formation",
+          "description": "Геометрические шаблоны и стадии формирования LotA/LotE. Термин: Primary Lotus Arc Formation.",
+          "node_sha256": "0d23e74892b2ee40be93469294c09bec09eb48f1ecb95bc8a44f8a81bdd0a795"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 17.888686
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "case_id": "isolated-20261206-040",
+      "language": "en",
+      "query": "For a comparison of body imagery, which records describe the body–cosmos analogy and seed atoms within the Ecka-Veca Crystal Body model?",
+      "benchmark_kind": "multi",
+      "taxonomy": "excessive_selection",
+      "taxonomy_label_ru": "Лишняя карточка в достаточном наборе",
+      "title_ru": "Добавлена общая модель сверх двух достаточных карточек",
+      "analysis_ru": "Нужные concept:476 и concept:441 выбраны, но дополнительно включена concept:26 (общая Ecka-Veca Crystal Body). По неизменённому эталону две специальные карточки уже покрывают аналогию тела/космоса и seed atoms; дополнительная карточка нарушает exact match.",
+      "analysis_scope": "Post-exposure interpretation of observable selections against unchanged AI-authored labels; not independent adjudication or causal attribution.",
+      "expected_ids": [
+        "concept:476",
+        "concept:441"
+      ],
+      "raw_selected_ids": [
+        "concept:476",
+        "concept:26",
+        "concept:441"
+      ],
+      "effective_selected_ids": [
+        "concept:476",
+        "concept:26",
+        "concept:441"
+      ],
+      "raw_response": "{\"concept_ids\":[ \"concept:476\", \"concept:26\", \"concept:441\" ]}",
+      "raw_selection_status": "accepted",
+      "raw_exact_match": 0.0,
+      "pipeline_exact_match": 0.0,
+      "retrieved_ids": [
+        "concept:26",
+        "concept:441",
+        "concept:295",
+        "concept:161",
+        "concept:476",
+        "concept:181",
+        "concept:33",
+        "concept:244"
+      ],
+      "visible_ids": [
+        "concept:26",
+        "concept:441",
+        "concept:295",
+        "concept:161",
+        "concept:476",
+        "concept:181",
+        "concept:33",
+        "concept:244"
+      ],
+      "complete_expected_context": true,
+      "expected_visible_ranks_1based": {
+        "concept:476": 5,
+        "concept:441": 2
+      },
+      "policy_changed_raw_selection": false,
+      "recorded_request_fields": [],
+      "benchmark_annotation_rationale": "One description explicitly states a symbolic body–cosmos analogy; the other explicitly treats seed atoms as elements of the Ecka-Veca Crystal Body model.",
+      "source_records": [
+        {
+          "id": "concept:476",
+          "label": "Body–Cosmos Correspondence",
+          "description": "Символическая аналогия тела и космоса.",
+          "node_sha256": "cdb6c5a16baf48f3e91f43ec4c330a552ed46aec859c50b063a45b54f317c340"
+        },
+        {
+          "id": "concept:441",
+          "label": "Ecka-Veca Crystal Body Seed Atoms",
+          "description": "Seed Atoms как элементы модели Ecka-Veca Crystal Body.",
+          "node_sha256": "9f9330f1ec2703381e9a856f88375daac5622df069a282629ce183d139e719bc"
+        },
+        {
+          "id": "concept:26",
+          "label": "Ecka-Veca Crystal Body",
+          "description": "Символические узлы, геометрические шаблоны, дуги и структурные матрицы. Термин: Ecka-Veca Crystal Body.",
+          "node_sha256": "0a207e4dbfa5c2fa6018e292118446b0d4ffbd92e2fd705c4b1a44b395e028a7"
+        }
+      ],
+      "source_report": "data/selector_v5_ci_2026-12-06/rag/isolated_2026_12_06/live.json",
+      "source_benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "case_latency_seconds": 19.907522
+    }
+  ],
+  "limitations": [
+    "These are already exposed AI-authored evaluation labels, not independently human-validated gold.",
+    "Classification describes observable mismatches; model-internal causes cannot be inferred from selection-only output.",
+    "Full context means all expected IDs and their bounded registry descriptions were visible; it does not establish source quality or scientific validity.",
+    "Comparing these two different suites/runners does not establish causality or controlled performance improvement.",
+    "No prompts, policies, benchmarks, original reports or historical failures were edited."
+  ]
+}

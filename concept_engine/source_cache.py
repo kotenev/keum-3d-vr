@@ -452,7 +452,7 @@ class SourceCache:
                 "verification": proof, "content_approved": False, "ledger_modified": False, "policy": POLICY}
 
     def check_pages(self, document, catalog, references, timeout=30):
-        """Check each cached version with the existing PDF/HTML locator checker."""
+        """Check each cached version with the PDF/HTML/JATS locator checker."""
         if __package__:
             from .check_page_sources import cache_path, check_sources
             from .page_review import validate_reviews
@@ -474,8 +474,9 @@ class SourceCache:
             row = group[0][1]
             with tempfile.TemporaryDirectory(prefix="page-adapter-", dir=self.root) as temporary:
                 try:
+                    kind = {"pdf_page": "pdf", "html_section": "html", "jats_table": "xml"}[row["locator"]["kind"]]
                     raw, _, _ = self.verified_bytes(source_url=row["source_url"], sha256=row.get("source_sha256"),
-                                                   expected_format="pdf" if row["locator"]["kind"] == "pdf_page" else "html")
+                                                   expected_format=kind)
                     self._atomic(cache_path(temporary, row), raw)
                 except (SourceCacheError, OSError) as exc:
                     error = exc.code if isinstance(exc, SourceCacheError) else "local_cache_io_error"

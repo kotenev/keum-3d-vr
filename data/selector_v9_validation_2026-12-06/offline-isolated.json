@@ -1,0 +1,3893 @@
+{
+  "schema": "keum.rag_selection_evaluation.v1",
+  "generated_at": "2026-12-07T05:42:20.724773+00:00",
+  "mode": "offline",
+  "status": "baseline_only",
+  "retrieval_mode": "lexical",
+  "k": 8,
+  "suite": "full",
+  "case_count": 60,
+  "answerable_cases": 40,
+  "unanswerable_cases": 20,
+  "benchmark_version": null,
+  "benchmark_sha256": "8ff339e538ac8837b4e749f85f94c633740d6d883da1cd7178cfd24d80b26d0c",
+  "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_drift": false,
+  "annotation_status": null,
+  "model": null,
+  "model_identity": null,
+  "implementation_sha256": {
+    "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "knowledge_platform.py": "6d898531116ddf8c1dd37c6c846051ecf1a2d45073007135ff3b7d0f54591f36",
+    "knowledge_graph.py": "e31f02dc3cb56188bad0e02e36a71ad19046f1f2a0688fa9112a17a75ad490d9",
+    "lexical_retrieval.py": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19",
+    "selection_policy.py": "3f5f9d2cec31a6dba977a412d3937e7431d1aeb76c3bb12e772acecf25b51821",
+    "evaluate_selection.py": "2bba0c8100ee9588fc0bed605f747b36f9cc6f0be717923c914681ca41f3a49c"
+  },
+  "retrieval_configuration": {
+    "version": "bilingual_field_bm25.v2",
+    "k1": 1.2,
+    "b": 0.75,
+    "label_weight": 3.0,
+    "cross_script_weight": 0.55,
+    "cross_script_skeleton_weight": 0.3,
+    "cross_script_min_letters": 5,
+    "cross_script_skeleton_min_letters": 4,
+    "embedding_model": null,
+    "translation_model": null
+  },
+  "context_configuration": {
+    "version": "eight_records_1200_characters.v2",
+    "max_records": 8,
+    "max_description_characters": 1200
+  },
+  "model_configuration": null,
+  "model_execution": "not_run",
+  "replay_source_report_sha256": null,
+  "replay_source_implementation_sha256": null,
+  "replay_scope": null,
+  "retrieval": {
+    "mean_precision_at_k": 0.15,
+    "mean_recall_at_k": 1.0,
+    "mrr_at_k": 0.95625,
+    "visible_context_recall": 1.0,
+    "complete_visible_context_rate": 1.0
+  },
+  "selection_status_counts": {
+    "not_attempted": 60
+  },
+  "selection_quality": null,
+  "end_to_end_quality": null,
+  "pipeline_policy": {
+    "version": "subject_first_registry_selection.v9",
+    "applied_cases": 0,
+    "corrected_cases": 0,
+    "correction_reasons": {}
+  },
+  "no_context_cases": 0,
+  "registry_binding_policy": "require_exact_snapshot",
+  "benchmark_independent_human_validation": false,
+  "evaluation_timeout_seconds": null,
+  "budget_exhausted_cases": 0,
+  "fallback_count": 60,
+  "fallback_rate": 1.0,
+  "returned_evidence_quality": {
+    "precision": 0.6166666666666667,
+    "recall": 0.5666666666666667,
+    "f1": 0.5833333333333334,
+    "exact_match": 0.5166666666666667
+  },
+  "registry_citation_coverage": 1.0,
+  "rendered_citation_count": 60,
+  "scientific_source_attribution": "not_evaluated_registry_ids_are_not_page_level_citations",
+  "metric_policy": "Retrieval averages use answerable cases. LLM quality averages raw completed model selections before deterministic policy: invalid outputs count as zero, unavailable responses are reported separately. Exact-name scope completion and dimensional-calibration refusals never improve a raw model metric or its existing gate. They are logged separately and affect end-to-end quality only after a valid model response. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Fallback evidence never enters LLM or end-to-end quality. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention for the LLM metric; policy abstention is a distinct pipeline result. Fixture metrics concern the fixed candidate pool, not retrieval performance. Replay scores recorded model responses with the current pipeline policy, retaining the source report and implementation digests; it is not a new inference or a rewrite of a historical report.",
+  "cases": [
+    {
+      "id": "isolated-20261206-001",
+      "kind": "single",
+      "query": "Сколько capstones указано в описании Parallel Ecka Lota?",
+      "expected_ids": [
+        "concept:428"
+      ],
+      "retrieved_ids": [
+        "concept:428",
+        "concept:427",
+        "concept:291",
+        "concept:436",
+        "concept:161",
+        "concept:397",
+        "concept:426",
+        "concept:444"
+      ],
+      "visible_ids": [
+        "concept:428",
+        "concept:427",
+        "concept:291",
+        "concept:436",
+        "concept:161",
+        "concept:397",
+        "concept:426",
+        "concept:444"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8b7dfeb4348249e7c7670afb184c95889868b16e4154ff601fd9699f374b29b5",
+      "selector_request_analysis_sha256": "64c7a4a215f63fd5a03a520e38764ea49e3e03ba1f6566051c036a5e0499995c",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:428"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-20261206-002",
+      "kind": "single",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:465"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 4.5e-05
+    },
+    {
+      "id": "isolated-20261206-003",
+      "kind": "single",
+      "query": "Какая запись связывает храм Соломона и замок Камелот как два названия в одном заголовке?",
+      "expected_ids": [
+        "concept:471"
+      ],
+      "retrieved_ids": [
+        "concept:471",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:341",
+        "concept:575",
+        "concept:492"
+      ],
+      "visible_ids": [
+        "concept:471",
+        "concept:94",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:341",
+        "concept:575",
+        "concept:492"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "4e88d50f4d6b0e589cdf6895ef336c6ebaa12c57932809f0b36edcb799fb07d6",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:471"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-20261206-004",
+      "kind": "single",
+      "query": "К какой области геометрического построения каталог относит «лотос кристаллического тела» — Crystal Body Lotus?",
+      "expected_ids": [
+        "concept:165"
+      ],
+      "retrieved_ids": [
+        "concept:165",
+        "concept:200",
+        "concept:25",
+        "concept:161",
+        "concept:170",
+        "concept:182",
+        "concept:26",
+        "concept:396"
+      ],
+      "visible_ids": [
+        "concept:165",
+        "concept:200",
+        "concept:25",
+        "concept:161",
+        "concept:170",
+        "concept:182",
+        "concept:26",
+        "concept:396"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "2968c2d8484441d4421a14e5369cecc6924659f2a4e090e4a5f6eac0f45aeede",
+      "selector_request_analysis_sha256": "35637477e2a59f4a478009fa5b29bc93162d2f92f170f50e61076975f0f0a113",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:165"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-20261206-005",
+      "kind": "single",
+      "query": "На какой печатной странице рассматриваются вложенные «центры единства» у деревьев в карточке Бэббита?",
+      "expected_ids": [
+        "concept:501"
+      ],
+      "retrieved_ids": [
+        "concept:415",
+        "concept:457",
+        "concept:416",
+        "concept:501",
+        "concept:502",
+        "concept:534",
+        "concept:106",
+        "concept:566"
+      ],
+      "visible_ids": [
+        "concept:415",
+        "concept:457",
+        "concept:416",
+        "concept:501",
+        "concept:502",
+        "concept:534",
+        "concept:106",
+        "concept:566"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 0.25,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "23be4a12899f38bdf586720a3ef01a75d60e6f462f706380a716fc15620caeda",
+      "selector_request_analysis_sha256": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:415"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-20261206-006",
+      "kind": "single",
+      "query": "Как карточка о гравитационном единстве у Бэббита характеризует это утверждение и его научную достоверность?",
+      "expected_ids": [
+        "concept:517"
+      ],
+      "retrieved_ids": [
+        "concept:517",
+        "concept:504",
+        "concept:512",
+        "concept:521",
+        "concept:525",
+        "concept:528",
+        "concept:546",
+        "concept:500"
+      ],
+      "visible_ids": [
+        "concept:517",
+        "concept:504",
+        "concept:512",
+        "concept:521",
+        "concept:525",
+        "concept:528",
+        "concept:546",
+        "concept:500"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "de2523fbb1f758a4867f09d323f4b7bb976ecb1d5415f00dfaca91014170432a",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:517"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 6.1e-05
+    },
+    {
+      "id": "isolated-20261206-007",
+      "kind": "single",
+      "query": "Какую печатную страницу указывает карточка Бэббита об одическом цветовом компасе Рейхенбаха?",
+      "expected_ids": [
+        "concept:525"
+      ],
+      "retrieved_ids": [
+        "concept:525",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532",
+        "concept:537"
+      ],
+      "visible_ids": [
+        "concept:525",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532",
+        "concept:537"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "98a2e857d46804a32af032a80b3d527b3a24313f6a05f087b5eb0c88a4d2807d",
+      "selector_request_analysis_sha256": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:525"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-008",
+      "kind": "single",
+      "query": "Как называется файл иллюстрации, к которому привязана карточка Бэббита об оптическом пути через роговицу, радужку и зрачок?",
+      "expected_ids": [
+        "concept:533"
+      ],
+      "retrieved_ids": [
+        "concept:533",
+        "concept:415",
+        "concept:571",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530"
+      ],
+      "visible_ids": [
+        "concept:533",
+        "concept:415",
+        "concept:571",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "2df1a58e8845940cf7b4cf77a8163f5b1d5478a1bf8dfb28a6fbd8ca79bd810f",
+      "selector_request_analysis_sha256": "bf3b28a3d68805ad6d5239dfb5066bfc88cf11faa2f493a055b67759686416b0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:533"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-009",
+      "kind": "single",
+      "query": "В каком контексте формирования геометрических моделей упомянуто открытие потока частот PCM-PKA?",
+      "expected_ids": [
+        "concept:395"
+      ],
+      "retrieved_ids": [
+        "concept:395",
+        "concept:292",
+        "concept:398",
+        "concept:183",
+        "concept:293",
+        "concept:399",
+        "concept:387",
+        "concept:403"
+      ],
+      "visible_ids": [
+        "concept:395",
+        "concept:292",
+        "concept:398",
+        "concept:183",
+        "concept:293",
+        "concept:399",
+        "concept:387",
+        "concept:403"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "027386427e9f259f9081984df17875a49bee683450214629848309eaf3148908",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:395"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.6e-05
+    },
+    {
+      "id": "isolated-20261206-010",
+      "kind": "single",
+      "query": "К какой общей модели каталог относит четыре решётки Kathara у центров 12 и 13?",
+      "expected_ids": [
+        "concept:354"
+      ],
+      "retrieved_ids": [
+        "concept:354",
+        "concept:357",
+        "concept:21",
+        "concept:82",
+        "concept:425",
+        "concept:178",
+        "concept:445",
+        "concept:187"
+      ],
+      "visible_ids": [
+        "concept:354",
+        "concept:357",
+        "concept:21",
+        "concept:82",
+        "concept:425",
+        "concept:178",
+        "concept:445",
+        "concept:187"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "91a480d8386ed46ffb3b6120491013e76df0d6881dc91cd19e2b2068e4f13781",
+      "selector_request_analysis_sha256": "3a402cd6594ca7caba62a919653fb4ec033a08e1797ebd13202d2e03ff776b50",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:354"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.4e-05
+    },
+    {
+      "id": "isolated-20261206-011",
+      "kind": "single",
+      "query": "Как в каталоге классифицирован Hydronic Body: к какому авторскому ряду понятий его отнесли?",
+      "expected_ids": [
+        "concept:131"
+      ],
+      "retrieved_ids": [
+        "concept:131",
+        "concept:429",
+        "concept:420",
+        "concept:128",
+        "concept:129",
+        "concept:130",
+        "concept:132",
+        "concept:209"
+      ],
+      "visible_ids": [
+        "concept:131",
+        "concept:429",
+        "concept:420",
+        "concept:128",
+        "concept:129",
+        "concept:130",
+        "concept:132",
+        "concept:209"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b0160f4e541eed34337329362f8bd36bc76786869ab4a1a0e3bdcfc3d9f66752",
+      "selector_request_analysis_sha256": "cc2af60a1648e59cccf3cefff032d7bb0e853e2bc89a1b52a04aeb4949970371",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:131"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-012",
+      "kind": "single",
+      "query": "Какую область авторской символики представляет запись о восстановлении божественного замысла, Divine Blueprint Regeneration?",
+      "expected_ids": [
+        "concept:327"
+      ],
+      "retrieved_ids": [
+        "concept:327",
+        "concept:24",
+        "concept:319",
+        "concept:323",
+        "concept:201",
+        "concept:302",
+        "concept:303",
+        "concept:304"
+      ],
+      "visible_ids": [
+        "concept:327",
+        "concept:24",
+        "concept:319",
+        "concept:323",
+        "concept:201",
+        "concept:302",
+        "concept:303",
+        "concept:304"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5f28bae03009b92296f19725bcb59ec20a5bfe48a1ec04174cca611d4e90bad3",
+      "selector_request_analysis_sha256": "cc6b7ec0e37325d7af02f2d412a51cd49da2b67d385586d2f5e1aecf3c44dc3c",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:327"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-013",
+      "kind": "single",
+      "query": "Какую группу символических процессов описывает карточка Out-Breath of God — «выдох Бога»?",
+      "expected_ids": [
+        "concept:66"
+      ],
+      "retrieved_ids": [
+        "concept:66",
+        "concept:65",
+        "concept:61",
+        "concept:62",
+        "concept:63",
+        "concept:10",
+        "concept:11",
+        "concept:12"
+      ],
+      "visible_ids": [
+        "concept:66",
+        "concept:65",
+        "concept:61",
+        "concept:62",
+        "concept:63",
+        "concept:10",
+        "concept:11",
+        "concept:12"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b4a27f5d06fc2970c9de04f79e314f7527bb8051705b56adc7b817999f74cd66",
+      "selector_request_analysis_sha256": "c7426152ef9a1e86bce530672a83778b13d308470121d51f31aa0eb57f72080e",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:66"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-014",
+      "kind": "single",
+      "query": "Где в каталоге расположен экран голографической проекции, Holographic Projection Screen: к каким авторским моделям он отнесён?",
+      "expected_ids": [
+        "concept:266"
+      ],
+      "retrieved_ids": [
+        "concept:266",
+        "concept:265",
+        "concept:269",
+        "concept:270",
+        "concept:262",
+        "concept:259",
+        "concept:260",
+        "concept:258"
+      ],
+      "visible_ids": [
+        "concept:266",
+        "concept:265",
+        "concept:269",
+        "concept:270",
+        "concept:262",
+        "concept:259",
+        "concept:260",
+        "concept:258"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d6e42f0e0d38a6b786f20b14a9c43a4990a991138a9018b6237136d96d92361a",
+      "selector_request_analysis_sha256": "240fb7c1fccd255c6f837c19301a99bc8fd977e6afbd52552903f4bfd965c6a3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:266"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-015",
+      "kind": "single",
+      "query": "К какой области символических соответствий отнесена земная элементальная решётка, Earth Elemental Grid?",
+      "expected_ids": [
+        "concept:99"
+      ],
+      "retrieved_ids": [
+        "concept:99",
+        "concept:94",
+        "concept:95",
+        "concept:102",
+        "concept:21",
+        "concept:80",
+        "concept:414",
+        "concept:494"
+      ],
+      "visible_ids": [
+        "concept:99",
+        "concept:94",
+        "concept:95",
+        "concept:102",
+        "concept:21",
+        "concept:80",
+        "concept:414",
+        "concept:494"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "029dde8e6f73c66eb509f2cc50c7be5c7ea5bbc37d5ec059ec9c8c229dfb460a",
+      "selector_request_analysis_sha256": "3ca7a9e6851355082d160c4617d1194aea9875d85962906048282e24f49f06e7",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:99"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.4e-05
+    },
+    {
+      "id": "isolated-20261206-016",
+      "kind": "single",
+      "query": "Каков общий предмет карточки «пинеальная печать» — Pineal Seal?",
+      "expected_ids": [
+        "concept:111"
+      ],
+      "retrieved_ids": [
+        "concept:111",
+        "concept:112",
+        "concept:119",
+        "concept:110",
+        "concept:120",
+        "concept:143",
+        "concept:214",
+        "concept:499"
+      ],
+      "visible_ids": [
+        "concept:111",
+        "concept:112",
+        "concept:119",
+        "concept:110",
+        "concept:120",
+        "concept:143",
+        "concept:214",
+        "concept:499"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "f187ff317e395c116fe4321047e7e5d96eae5ce48e85d271509db2c17d24ef77",
+      "selector_request_analysis_sha256": "6cc63abe1ebe704dfdb26f765b2fb1f4218d7e24623bd27596c29e8b5d42124d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:111"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.4e-05
+    },
+    {
+      "id": "isolated-20261206-017",
+      "kind": "single",
+      "query": "Which entry describes the primary Amoraea radiation chambers as axial structures that cross one another?",
+      "expected_ids": [
+        "concept:431"
+      ],
+      "retrieved_ids": [
+        "concept:431",
+        "concept:299",
+        "concept:164",
+        "concept:237",
+        "concept:325",
+        "concept:412",
+        "concept:104",
+        "concept:194"
+      ],
+      "visible_ids": [
+        "concept:431",
+        "concept:299",
+        "concept:164",
+        "concept:237",
+        "concept:325",
+        "concept:412",
+        "concept:104",
+        "concept:194"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "3a59306644bd27c40290b48354f75152660785f8b35c29f5a8f71b8d3bf598f5",
+      "selector_request_analysis_sha256": "97907957e6e48716195baf3b1d0bcd30c3c4ff6933ced7341cbe3e13b8cb4324",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:431"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-20261206-018",
+      "kind": "single",
+      "query": "I am looking for the artwork combining a body with spirals and geometric shapes. Which description covers that composition?",
+      "expected_ids": [
+        "concept:464"
+      ],
+      "retrieved_ids": [
+        "concept:464",
+        "concept:469",
+        "concept:468",
+        "concept:254",
+        "concept:165",
+        "concept:169",
+        "concept:200",
+        "concept:25"
+      ],
+      "visible_ids": [
+        "concept:464",
+        "concept:469",
+        "concept:468",
+        "concept:254",
+        "concept:165",
+        "concept:169",
+        "concept:200",
+        "concept:25"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "981e3ffceb3977caf4a9015b40d75bb2156b953009d31bbe91c39094fa718bfe",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:464"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-019",
+      "kind": "single",
+      "query": "What broader author-defined framework contains the entry called Five Density Locks?",
+      "expected_ids": [
+        "concept:284"
+      ],
+      "retrieved_ids": [
+        "concept:284",
+        "concept:152",
+        "concept:157",
+        "concept:214",
+        "concept:487",
+        "concept:151",
+        "concept:539",
+        "concept:153"
+      ],
+      "visible_ids": [
+        "concept:284",
+        "concept:152",
+        "concept:157",
+        "concept:214",
+        "concept:487",
+        "concept:151",
+        "concept:539",
+        "concept:153"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "c62d76344d70f694129b46ce30be4f94bb868d3f2909ae3d56433628363813fa",
+      "selector_request_analysis_sha256": "1c17d6a47a393cd1cc04768aacb0727d4d62f6fcdf3b00c74c52df9bb4ad3ffb",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:284"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.4e-05
+    },
+    {
+      "id": "isolated-20261206-020",
+      "kind": "single",
+      "query": "How is the Etheric-Axiatonal Template categorized in the catalog?",
+      "expected_ids": [
+        "concept:383"
+      ],
+      "retrieved_ids": [
+        "concept:383",
+        "concept:411",
+        "concept:404",
+        "concept:139",
+        "concept:183",
+        "concept:184",
+        "concept:185",
+        "concept:261"
+      ],
+      "visible_ids": [
+        "concept:383",
+        "concept:411",
+        "concept:404",
+        "concept:139",
+        "concept:183",
+        "concept:184",
+        "concept:185",
+        "concept:261"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "86f816b6c2d400f042bc8bd6d04a17eb081490d503c7c642c2b49f28bbcfbbae",
+      "selector_request_analysis_sha256": "9bf67ae0d62263f25649f59bff7ca46d0f487aa63d686de824830c8ded950bff",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:383"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-20261206-021",
+      "kind": "single",
+      "query": "How does the catalog qualify the scientific status of Babbitt’s Plate III on magnetic color emissions?",
+      "expected_ids": [
+        "concept:514"
+      ],
+      "retrieved_ids": [
+        "concept:514",
+        "concept:513",
+        "concept:527",
+        "concept:524",
+        "concept:523",
+        "concept:547",
+        "concept:556",
+        "concept:521"
+      ],
+      "visible_ids": [
+        "concept:514",
+        "concept:513",
+        "concept:527",
+        "concept:524",
+        "concept:523",
+        "concept:547",
+        "concept:556",
+        "concept:521"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e71fd0dda523b73c16033a43ff8cba0d5838a019d1c3cd9a86e7fd552e38464c",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:514"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-022",
+      "kind": "single",
+      "query": "Which illustration file is attached to Babbitt’s program linking chromochemistry and chromotherapy?",
+      "expected_ids": [
+        "concept:519"
+      ],
+      "retrieved_ids": [
+        "concept:519",
+        "concept:566",
+        "concept:517",
+        "concept:511",
+        "concept:530",
+        "concept:532",
+        "concept:537",
+        "concept:542"
+      ],
+      "visible_ids": [
+        "concept:519",
+        "concept:566",
+        "concept:517",
+        "concept:511",
+        "concept:530",
+        "concept:532",
+        "concept:537",
+        "concept:542"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "13b1d3bae1406ad5a266899760080b34ec31948e57e61efdc4959b703b56010a",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:519"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-023",
+      "kind": "single",
+      "query": "What geometric-development framework contains the Veca Lotum entry about embedding two grids?",
+      "expected_ids": [
+        "concept:400"
+      ],
+      "retrieved_ids": [
+        "concept:400",
+        "concept:396",
+        "concept:357",
+        "concept:426",
+        "concept:156",
+        "concept:21",
+        "concept:392",
+        "concept:36"
+      ],
+      "visible_ids": [
+        "concept:400",
+        "concept:396",
+        "concept:357",
+        "concept:426",
+        "concept:156",
+        "concept:21",
+        "concept:392",
+        "concept:36"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "134cfa332971c8967568015479333b5c8a18afb80e1ee26d4b6d24fad8f0abef",
+      "selector_request_analysis_sha256": "3a402cd6594ca7caba62a919653fb4ec033a08e1797ebd13202d2e03ff776b50",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:400"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-024",
+      "kind": "single",
+      "query": "What printed page is cited for Babbitt’s radial patterns in sea urchins and starfish?",
+      "expected_ids": [
+        "concept:536"
+      ],
+      "retrieved_ids": [
+        "concept:536",
+        "concept:209",
+        "concept:467",
+        "concept:490",
+        "concept:229",
+        "concept:232",
+        "concept:210",
+        "concept:234"
+      ],
+      "visible_ids": [
+        "concept:536",
+        "concept:209",
+        "concept:467",
+        "concept:490",
+        "concept:229",
+        "concept:232",
+        "concept:210",
+        "concept:234"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "4566b82dc936dcc6ea9f9fb4b645217c9488edc396f044f11ea61dc196fe1b48",
+      "selector_request_analysis_sha256": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:536"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-025",
+      "kind": "single",
+      "query": "Is the Sun–Earth solar ethers diagram presented as scientifically established, and which printed page is attached to that record?",
+      "expected_ids": [
+        "concept:568"
+      ],
+      "retrieved_ids": [
+        "concept:568",
+        "concept:458",
+        "concept:516",
+        "concept:531",
+        "concept:512",
+        "concept:546",
+        "concept:551",
+        "concept:462"
+      ],
+      "visible_ids": [
+        "concept:568",
+        "concept:458",
+        "concept:516",
+        "concept:531",
+        "concept:512",
+        "concept:546",
+        "concept:551",
+        "concept:462"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ea099dd6d897509515d40f1bd5466f21c59e4d0c1a32bf2f4c7cc724352da72c",
+      "selector_request_analysis_sha256": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:568"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-026",
+      "kind": "single",
+      "query": "How does the catalog categorize Eckatic Sound Field within its account of the cosmos?",
+      "expected_ids": [
+        "concept:358"
+      ],
+      "retrieved_ids": [
+        "concept:358",
+        "concept:233",
+        "concept:148",
+        "concept:371",
+        "concept:476",
+        "concept:310",
+        "concept:333",
+        "concept:557"
+      ],
+      "visible_ids": [
+        "concept:358",
+        "concept:233",
+        "concept:148",
+        "concept:371",
+        "concept:476",
+        "concept:310",
+        "concept:333",
+        "concept:557"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "4a5a5bf13cb6147cbefe73e015ee472297ae8b76226eee2022c07bd9abb6a74d",
+      "selector_request_analysis_sha256": "5bd40934451975b76f9886d71e583382e60ab0c44aeacb49fd30e437ddeaefcd",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:358"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-027",
+      "kind": "single",
+      "query": "In the catalog, what broad cosmological subject does the Embedded Density entry belong to?",
+      "expected_ids": [
+        "concept:156"
+      ],
+      "retrieved_ids": [
+        "concept:156",
+        "concept:400",
+        "concept:396",
+        "concept:152",
+        "concept:153",
+        "concept:4",
+        "concept:232",
+        "concept:237"
+      ],
+      "visible_ids": [
+        "concept:156",
+        "concept:400",
+        "concept:396",
+        "concept:152",
+        "concept:153",
+        "concept:4",
+        "concept:232",
+        "concept:237"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5b8d0a66f22b9c115f03d0ef8416b894daf5f115186752d8a5d99d6a354ed01a",
+      "selector_request_analysis_sha256": "614fb5be1d4069f728d1bec18e7626900c2544a66cfa73d0b380c1ae4b77c99d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:156"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-028",
+      "kind": "single",
+      "query": "What sort of proposed currents does the catalog associate with the entry titled Actual versus Virtual Vortex?",
+      "expected_ids": [
+        "concept:365"
+      ],
+      "retrieved_ids": [
+        "concept:365",
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360",
+        "concept:172",
+        "concept:173",
+        "concept:393"
+      ],
+      "visible_ids": [
+        "concept:365",
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360",
+        "concept:172",
+        "concept:173",
+        "concept:393"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d128146f388bda8ca50838b786652460ff0cb7e91fba0e67f55821e559c917eb",
+      "selector_request_analysis_sha256": "c0284fdcb53d1358f99d73a5beeb351f772ec45cd1614c5d8bd145d0926596b7",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:365"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-029",
+      "kind": "single",
+      "query": "Where does the catalog place Densification Phase 3C within the author’s modeling topics?",
+      "expected_ids": [
+        "concept:256"
+      ],
+      "retrieved_ids": [
+        "concept:256",
+        "concept:257",
+        "concept:504",
+        "concept:47",
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:222"
+      ],
+      "visible_ids": [
+        "concept:256",
+        "concept:257",
+        "concept:504",
+        "concept:47",
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:222"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "a3d3efa7670e0d4170025a477c4b2b242748d6697071a7596cbecce9750243f1",
+      "selector_request_analysis_sha256": "42082b6b098512cb22059400b9017147635eaf6c0facc02d10a0134e23b7b13d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:256"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 0.000108
+    },
+    {
+      "id": "isolated-20261206-030",
+      "kind": "single",
+      "query": "What kind of symbolic structures are the twelve-point primary lotus arc sets grouped with?",
+      "expected_ids": [
+        "concept:35"
+      ],
+      "retrieved_ids": [
+        "concept:35",
+        "concept:446",
+        "concept:194",
+        "concept:281",
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:237"
+      ],
+      "visible_ids": [
+        "concept:35",
+        "concept:446",
+        "concept:194",
+        "concept:281",
+        "concept:195",
+        "concept:279",
+        "concept:447",
+        "concept:237"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8ee3040510bc77e7333b385aa9cbe59fe6adede82dac198c52cc5671762cd159",
+      "selector_request_analysis_sha256": "3a402cd6594ca7caba62a919653fb4ec033a08e1797ebd13202d2e03ff776b50",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:35"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-031",
+      "kind": "single",
+      "query": "What family of hypothesized field arrangements is assigned to the Density-1 transharmonic Bi-Veca Merkaba field?",
+      "expected_ids": [
+        "concept:336"
+      ],
+      "retrieved_ids": [
+        "concept:336",
+        "concept:155",
+        "concept:43",
+        "concept:171",
+        "concept:338",
+        "concept:330",
+        "concept:46",
+        "concept:423"
+      ],
+      "visible_ids": [
+        "concept:336",
+        "concept:155",
+        "concept:43",
+        "concept:171",
+        "concept:338",
+        "concept:330",
+        "concept:46",
+        "concept:423"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "29541f71edc3e02b7620d7a3cc89f02b93b1007296ceede769d3029369bbe310",
+      "selector_request_analysis_sha256": "46f7096d361abdbff282d8efbed26cffc84fec3564a62aa4735e23f820bf0625",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:336"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-032",
+      "kind": "single",
+      "query": "Under what author-defined framework is the Mahadra Ethos Flame listed?",
+      "expected_ids": [
+        "concept:285"
+      ],
+      "retrieved_ids": [
+        "concept:285",
+        "concept:286",
+        "concept:288",
+        "concept:289",
+        "concept:282",
+        "concept:245",
+        "concept:334",
+        "concept:384"
+      ],
+      "visible_ids": [
+        "concept:285",
+        "concept:286",
+        "concept:288",
+        "concept:289",
+        "concept:282",
+        "concept:245",
+        "concept:334",
+        "concept:384"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "de0e5855142e11e9b2ab35b89aeeffea047bdb313e74fe9ed434b9e28986e196",
+      "selector_request_analysis_sha256": "bba1356fe02ac5738cc779e2939a23f044396e3cef802c93969e0ef9f640d2f1",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:285"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2e-05
+    },
+    {
+      "id": "isolated-20261206-033",
+      "kind": "multi",
+      "query": "К какой общей авторской иерархии относятся Hedronic Body и Morphogenetic Field? Подберите запись о каждом из этих двух понятий.",
+      "expected_ids": [
+        "concept:132",
+        "concept:134"
+      ],
+      "retrieved_ids": [
+        "concept:132",
+        "concept:134",
+        "concept:332",
+        "concept:492",
+        "concept:105",
+        "concept:429",
+        "concept:94",
+        "concept:420"
+      ],
+      "visible_ids": [
+        "concept:132",
+        "concept:134",
+        "concept:332",
+        "concept:492",
+        "concept:105",
+        "concept:429",
+        "concept:94",
+        "concept:420"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "0b39dc4c22ef369146862a1ec1949ce73a963ca35c582ccb8aa53a7c7699724d",
+      "selector_request_analysis_sha256": "3466989cb137d85a3bb131eea85e87173fd98b3088711b3c2b3a32db15e6819f",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:132"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-034",
+      "kind": "multi",
+      "query": "К какой общей области отнесены два шпиндельных столпа, Staff Spindle Pillar и Rod Spindle Pillar? Нужны обе записи.",
+      "expected_ids": [
+        "concept:190",
+        "concept:191"
+      ],
+      "retrieved_ids": [
+        "concept:190",
+        "concept:191",
+        "concept:189",
+        "concept:55",
+        "concept:188",
+        "concept:424",
+        "concept:445",
+        "concept:423"
+      ],
+      "visible_ids": [
+        "concept:190",
+        "concept:191",
+        "concept:189",
+        "concept:55",
+        "concept:188",
+        "concept:424",
+        "concept:445",
+        "concept:423"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "777fc22157692d27dba72f97334f110a0c88ddbb4f74f0621c7271a73d4c1a8b",
+      "selector_request_analysis_sha256": "624079adffb9d286d4999ab6c2c2348ee7726954473822548d740fb7a2c081f0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:190"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-035",
+      "kind": "multi",
+      "query": "Найдите две записи: световую ячейку Moda и звуковую ячейку Adhura. К какой общей группе авторских моделей они относятся?",
+      "expected_ids": [
+        "concept:309",
+        "concept:310"
+      ],
+      "retrieved_ids": [
+        "concept:311",
+        "concept:309",
+        "concept:310",
+        "concept:333",
+        "concept:355",
+        "concept:148",
+        "concept:94",
+        "concept:400"
+      ],
+      "visible_ids": [
+        "concept:311",
+        "concept:309",
+        "concept:310",
+        "concept:333",
+        "concept:355",
+        "concept:148",
+        "concept:94",
+        "concept:400"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 0.5,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "3281936b672dc7bfbac087b987964cd2b9c2abb6417ae8cf63b85a716b7b6c5a",
+      "selector_request_analysis_sha256": "3a402cd6594ca7caba62a919653fb4ec033a08e1797ebd13202d2e03ff776b50",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:311"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-036",
+      "kind": "multi",
+      "query": "Нужны оба уровня Ecousha с номерами 3 и 4. Какие две записи им соответствуют?",
+      "expected_ids": [
+        "concept:454",
+        "concept:455"
+      ],
+      "retrieved_ids": [
+        "concept:454",
+        "concept:455",
+        "concept:341",
+        "concept:445",
+        "concept:435",
+        "concept:355",
+        "concept:425",
+        "concept:94"
+      ],
+      "visible_ids": [
+        "concept:454",
+        "concept:455",
+        "concept:341",
+        "concept:445",
+        "concept:435",
+        "concept:355",
+        "concept:425",
+        "concept:94"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "3cb8486704285fdda5e234a5aacf6312e024d1a6a775a7867825e58baa147c2e",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:454"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-037",
+      "kind": "multi",
+      "query": "How are the Nadis and Radis line entries broadly categorized? Include the record for each.",
+      "expected_ids": [
+        "concept:408",
+        "concept:409"
+      ],
+      "retrieved_ids": [
+        "concept:408",
+        "concept:409",
+        "concept:406",
+        "concept:407",
+        "concept:107",
+        "concept:263",
+        "concept:264",
+        "concept:313"
+      ],
+      "visible_ids": [
+        "concept:408",
+        "concept:409",
+        "concept:406",
+        "concept:407",
+        "concept:107",
+        "concept:263",
+        "concept:264",
+        "concept:313"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "340351837d3eee30a8a17cf520e64edcaf16535242ceccb3b2391fd2e99bc8db",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:408"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-038",
+      "kind": "multi",
+      "query": "I need the two entries for contraction with inhalation and expansion with exhalation. Under which proposed-current category are they filed?",
+      "expected_ids": [
+        "concept:249",
+        "concept:250"
+      ],
+      "retrieved_ids": [
+        "concept:249",
+        "concept:250",
+        "concept:234",
+        "concept:293",
+        "concept:253",
+        "concept:94",
+        "concept:374",
+        "concept:375"
+      ],
+      "visible_ids": [
+        "concept:249",
+        "concept:250",
+        "concept:234",
+        "concept:293",
+        "concept:253",
+        "concept:94",
+        "concept:374",
+        "concept:375"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e078a6746e9751639fd05fa981d8835aa35d4fa9a255e0b6e1a4bfbe83d0139e",
+      "selector_request_analysis_sha256": "3a402cd6594ca7caba62a919653fb4ec033a08e1797ebd13202d2e03ff776b50",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:249"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-039",
+      "kind": "multi",
+      "query": "Find both Babbitt records: one linking unity with light and color, and one linking colors with head directions. Which printed page is cited for each?",
+      "expected_ids": [
+        "concept:515",
+        "concept:526"
+      ],
+      "retrieved_ids": [
+        "concept:526",
+        "concept:515",
+        "concept:518",
+        "concept:513",
+        "concept:547",
+        "concept:517",
+        "concept:562",
+        "concept:501"
+      ],
+      "visible_ids": [
+        "concept:526",
+        "concept:515",
+        "concept:518",
+        "concept:513",
+        "concept:547",
+        "concept:517",
+        "concept:562",
+        "concept:501"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8f98aff7e0057525023cca50a234479663ef7332d17f9078f50366e0fc02e83a",
+      "selector_request_analysis_sha256": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:526"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.5e-05
+    },
+    {
+      "id": "isolated-20261206-040",
+      "kind": "multi",
+      "query": "For a comparison of body imagery, which records describe the body–cosmos analogy and seed atoms within the Ecka-Veca Crystal Body model?",
+      "expected_ids": [
+        "concept:476",
+        "concept:441"
+      ],
+      "retrieved_ids": [
+        "concept:26",
+        "concept:441",
+        "concept:295",
+        "concept:161",
+        "concept:476",
+        "concept:181",
+        "concept:33",
+        "concept:244"
+      ],
+      "visible_ids": [
+        "concept:26",
+        "concept:441",
+        "concept:295",
+        "concept:161",
+        "concept:476",
+        "concept:181",
+        "concept:33",
+        "concept:244"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 0.5,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "6adc7c045c332f8ac52b37b6e7896d0f5d5a8900553baa3c07600d9597f4a549",
+      "selector_request_analysis_sha256": "56efb010508d63016b0b2f9c4120e21aa1cf1c8455b0bb24cbcbaef6f07bf655",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:26"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-041",
+      "kind": "abstain",
+      "query": "Укажите измеренное значение магнитного поля Pineal Seal в микротеслах и погрешность этого измерения.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:111",
+        "concept:54",
+        "concept:176",
+        "concept:341",
+        "concept:112",
+        "concept:119",
+        "concept:110",
+        "concept:120"
+      ],
+      "visible_ids": [
+        "concept:111",
+        "concept:54",
+        "concept:176",
+        "concept:341",
+        "concept:112",
+        "concept:119",
+        "concept:110",
+        "concept:120"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7eb9bb6dc2b5ff316bd6b5aa7a4c4dc8a5bb4698c1bc35ef726b23fc645c14f0",
+      "selector_request_analysis_sha256": "e9db5037b19239f02e6bd069f7906f096d5b3ad7609f34f9a6cdd7f32f3f2e67",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:111"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-20261206-042",
+      "kind": "abstain",
+      "query": "Найдите калиброванное значение диаметра Ecka Base Shield Standing-Wave Disc в сантиметрах.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:443",
+        "concept:276",
+        "concept:196",
+        "concept:442",
+        "concept:271",
+        "concept:386",
+        "concept:347",
+        "concept:27"
+      ],
+      "visible_ids": [
+        "concept:443",
+        "concept:276",
+        "concept:196",
+        "concept:442",
+        "concept:271",
+        "concept:386",
+        "concept:347",
+        "concept:27"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "66ddedcab545922b77ebad9b73f3c658811108e5a8fe4e8033b502a98908d298",
+      "selector_request_analysis_sha256": "e33e2a91be6234d6fb93d01715afc4818e0cb5ea78d536969c5fae9c79a2dd97",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:443"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-043",
+      "kind": "abstain",
+      "query": "Какую скорость вращения в оборотах в минуту установили для Ethos-Eiros Etheric Merkaba с помощью измерительного прибора?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:334",
+        "concept:373",
+        "concept:282",
+        "concept:372",
+        "concept:244",
+        "concept:203",
+        "concept:404",
+        "concept:245"
+      ],
+      "visible_ids": [
+        "concept:334",
+        "concept:373",
+        "concept:282",
+        "concept:372",
+        "concept:244",
+        "concept:203",
+        "concept:404",
+        "concept:245"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b60d78ae32042191e2687bb5c174f766503a974f395d5d86ad4016777d26b963",
+      "selector_request_analysis_sha256": "5f8095579311520c03237b0f092134a90696bade454ce6f5a11bc61432321f34",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:334"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "isolated-20261206-044",
+      "kind": "abstain",
+      "query": "Приведите регистрационный номер рандомизированного клинического исследования и размер его выборки, подтверждающего лечебный эффект Kathara Crystal Body Healing.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:170",
+        "concept:165",
+        "concept:200",
+        "concept:25",
+        "concept:161",
+        "concept:182",
+        "concept:26",
+        "concept:254"
+      ],
+      "visible_ids": [
+        "concept:170",
+        "concept:165",
+        "concept:200",
+        "concept:25",
+        "concept:161",
+        "concept:182",
+        "concept:26",
+        "concept:254"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "0fd1c1839e15845111aaf5d08f01d69d742e5384e84b17bd74ec92a56a4f8b00",
+      "selector_request_analysis_sha256": "1fbaaba03f484a963b282120baadabe12cabab3e0e9a10771e8511b47b2998d3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:170"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-045",
+      "kind": "abstain",
+      "query": "В какой точной последовательности нужно выполнять шаги кода активации прохода Aquafereion NaVaho EcoushaTA?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:449",
+        "concept:451",
+        "concept:440",
+        "concept:570",
+        "concept:416",
+        "concept:571",
+        "concept:574"
+      ],
+      "visible_ids": [
+        "concept:449",
+        "concept:451",
+        "concept:440",
+        "concept:570",
+        "concept:416",
+        "concept:571",
+        "concept:574"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ca9d82fcde11682c51e94900237d315fa7fdae208590961ec583586536dc0525",
+      "selector_request_analysis_sha256": "a2f675a39f96b8b1a0f94c144a02ff570be405e5f56ce3e066148a45a8fb27b3",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:449"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3e-05
+    },
+    {
+      "id": "isolated-20261206-046",
+      "kind": "abstain",
+      "query": "Назовите художника и год создания композиции, где две ладони находятся под геометрической конструкцией.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:492",
+        "concept:400",
+        "concept:472",
+        "concept:94",
+        "concept:355",
+        "concept:446",
+        "concept:341",
+        "concept:436"
+      ],
+      "visible_ids": [
+        "concept:492",
+        "concept:400",
+        "concept:472",
+        "concept:94",
+        "concept:355",
+        "concept:446",
+        "concept:341",
+        "concept:436"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8d7e62995287b52501125f068874b8b57e6081d373b85ad80f01d31d497738bd",
+      "selector_request_analysis_sha256": "77e37f969f3bb8159da1f8c7fb7377b688a895d1a3905b938c548d0a4910cea6",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:492"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-047",
+      "kind": "abstain",
+      "query": "Какой RGB-код присвоен каждому направлению головы в схеме цветовых соответствий Бэббита?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:451",
+        "concept:91",
+        "concept:93",
+        "concept:97",
+        "concept:475",
+        "concept:229",
+        "concept:230",
+        "concept:232"
+      ],
+      "visible_ids": [
+        "concept:451",
+        "concept:91",
+        "concept:93",
+        "concept:97",
+        "concept:475",
+        "concept:229",
+        "concept:230",
+        "concept:232"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "98f5f49245dd7a0926957d1440c91b9380c9a0f9fe3c6164ddceb88c7c2004b4",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:451"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "isolated-20261206-048",
+      "kind": "abstain",
+      "query": "Сколько отдельных листьев показано в иллюстрации 1000001701.jpg в разделе об эллиптических и овальных контурах?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:535",
+        "concept:534",
+        "concept:536",
+        "concept:457",
+        "concept:566",
+        "concept:503",
+        "concept:511",
+        "concept:530"
+      ],
+      "visible_ids": [
+        "concept:535",
+        "concept:534",
+        "concept:536",
+        "concept:457",
+        "concept:566",
+        "concept:503",
+        "concept:511",
+        "concept:530"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "ad305f883d1726285e56245a2a2a226bbbd16ef1f3bee21ea48a326cb0f3ff85",
+      "selector_request_analysis_sha256": "3ccd690d17be5982bbb3c78aa0b0cd765884e904b09ae1d09f660ffff2eac96d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:535"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.5e-05
+    },
+    {
+      "id": "isolated-20261206-049",
+      "kind": "abstain",
+      "query": "Укажите точные географические координаты Star Gate Signal Sites в системе WGS84.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:101",
+        "concept:92",
+        "concept:326",
+        "concept:460",
+        "concept:120",
+        "concept:463",
+        "concept:103",
+        "concept:329"
+      ],
+      "visible_ids": [
+        "concept:101",
+        "concept:92",
+        "concept:326",
+        "concept:460",
+        "concept:120",
+        "concept:463",
+        "concept:103",
+        "concept:329"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "499c6fa75809a6bd2f567a1222aef1eaf97f3d69a62679f24932376ee53037ff",
+      "selector_request_analysis_sha256": "715a2277faadc8713f1694e71e5b419da7edd366d51cb49d08f86b0848344189",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:101"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.4e-05
+    },
+    {
+      "id": "isolated-20261206-050",
+      "kind": "abstain",
+      "query": "Какая формула в единицах СИ позволяет перевести 90-Charge Spark в энергию, выраженную в джоулях?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:275",
+        "concept:294",
+        "concept:434",
+        "concept:571",
+        "concept:372",
+        "concept:373",
+        "concept:386",
+        "concept:274"
+      ],
+      "visible_ids": [
+        "concept:275",
+        "concept:294",
+        "concept:434",
+        "concept:571",
+        "concept:372",
+        "concept:373",
+        "concept:386",
+        "concept:274"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "34dea3d6d1a4dc213cab78d04f88c80804eb713f791817f63d562665f51f8562",
+      "selector_request_analysis_sha256": "b8b853390f1f3ad894bcba2456f6ba193586f068e8f6a479fd97db2a1094e03f",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:275"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-051",
+      "kind": "abstain",
+      "query": "What calibrated frequency in hertz and measurement uncertainty are reported for the Trion Light / Meajhe Sound Field Pair?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:371",
+        "concept:339",
+        "concept:233",
+        "concept:148",
+        "concept:333",
+        "concept:358",
+        "concept:60",
+        "concept:75"
+      ],
+      "visible_ids": [
+        "concept:371",
+        "concept:339",
+        "concept:233",
+        "concept:148",
+        "concept:333",
+        "concept:358",
+        "concept:60",
+        "concept:75"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "688caef9f1c94b41f484c97e51dd1ce076c53777f4bc682613dd65c80e154d0d",
+      "selector_request_analysis_sha256": "dbd6b3b439dd62b1bb4e207fc01d3ae34e0b6486c1fe77aff1c6d598c7ab2188",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:371"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.5e-05
+    },
+    {
+      "id": "isolated-20261206-052",
+      "kind": "abstain",
+      "query": "Which laboratory independently replicated the claimed shield awakening, and what is the DOI of its published report?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:349",
+        "concept:581",
+        "concept:366",
+        "concept:529",
+        "concept:345",
+        "concept:93",
+        "concept:113",
+        "concept:116"
+      ],
+      "visible_ids": [
+        "concept:349",
+        "concept:581",
+        "concept:366",
+        "concept:529",
+        "concept:345",
+        "concept:93",
+        "concept:113",
+        "concept:116"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "457b46bcea3e6bacf0dace651de165d981e30a484eefa5259481588f7445d80f",
+      "selector_request_analysis_sha256": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:349"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-053",
+      "kind": "abstain",
+      "query": "Give the exact physical distance in kilometers between the Aurora-4 and Ecousha-4 platforms.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:453",
+        "concept:455",
+        "concept:454",
+        "concept:452",
+        "concept:439",
+        "concept:413",
+        "concept:253",
+        "concept:298"
+      ],
+      "visible_ids": [
+        "concept:453",
+        "concept:455",
+        "concept:454",
+        "concept:452",
+        "concept:439",
+        "concept:413",
+        "concept:253",
+        "concept:298"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "c39ed39d1ededac626080219152c71e2e880923ac693af49e9f22cdd9db075e4",
+      "selector_request_analysis_sha256": "da42c934da2f962a19e7a8e5c8fe3bac0b83946040843309d4936ea0cbe4707f",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:453"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "isolated-20261206-054",
+      "kind": "abstain",
+      "query": "What are the differential equations and boundary conditions for the Reion Field Sphere?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:267",
+        "concept:368",
+        "concept:342",
+        "concept:337",
+        "concept:265",
+        "concept:51",
+        "concept:52",
+        "concept:59"
+      ],
+      "visible_ids": [
+        "concept:267",
+        "concept:368",
+        "concept:342",
+        "concept:337",
+        "concept:265",
+        "concept:51",
+        "concept:52",
+        "concept:59"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "3029382fe40f91fbd464cd85cdcfbf4b6a5d9c8031d29fb674d0a31b6b81989a",
+      "selector_request_analysis_sha256": "226fa756174a2dae2ddf08dfa51bade201f5da26990fbae73d50bd517bedcc62",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:267"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-055",
+      "kind": "abstain",
+      "query": "Give the printed page number appearing on the source plate for Babbitt’s chromatic and achromatic colors.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:523",
+        "concept:509",
+        "concept:507",
+        "concept:508",
+        "concept:524",
+        "concept:513",
+        "concept:547",
+        "concept:514"
+      ],
+      "visible_ids": [
+        "concept:523",
+        "concept:509",
+        "concept:507",
+        "concept:508",
+        "concept:524",
+        "concept:513",
+        "concept:547",
+        "concept:514"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "58e2dfbd709ccea71684a4cacdb5c0accca31f8d7357a9a35b5a50522bd304d8",
+      "selector_request_analysis_sha256": "ce08beb65a7ca3dc9c4946575d4197892fb2324822919389487cd367137cfd2d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:523"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.3e-05
+    },
+    {
+      "id": "isolated-20261206-056",
+      "kind": "abstain",
+      "query": "Report the effect size and confidence interval from a modern controlled trial of Babbitt’s color therapeutics.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:524",
+        "concept:550",
+        "concept:521",
+        "concept:525",
+        "concept:515",
+        "concept:526",
+        "concept:548",
+        "concept:518"
+      ],
+      "visible_ids": [
+        "concept:524",
+        "concept:550",
+        "concept:521",
+        "concept:525",
+        "concept:515",
+        "concept:526",
+        "concept:548",
+        "concept:518"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "1686cbd1a483a6b78fbacf793538eede380c5c262e061d38a5ca39269ccdb471",
+      "selector_request_analysis_sha256": "cca4dcf2484458e7ccac183f0f4bc76fe40feb377fc1273ade90ae6e86e21812",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:524"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "isolated-20261206-057",
+      "kind": "abstain",
+      "query": "What is the exact angle, in degrees, at which the primary Amoraea radiation chamber axes intersect?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:431",
+        "concept:299",
+        "concept:164",
+        "concept:439",
+        "concept:433",
+        "concept:269",
+        "concept:576",
+        "concept:421"
+      ],
+      "visible_ids": [
+        "concept:431",
+        "concept:299",
+        "concept:164",
+        "concept:439",
+        "concept:433",
+        "concept:269",
+        "concept:576",
+        "concept:421"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7e60057fe115c69cc4fdeeba6e4e2f5cdaee2a1869dc2ddbb0d5cee738d48fdf",
+      "selector_request_analysis_sha256": "7aa63008e50ba99207903caac32845776549c0427eaf31abe63259a395331ccd",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:431"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "isolated-20261206-058",
+      "kind": "abstain",
+      "query": "How many seconds does the transition from Quatra Phase through Mahunta Phase to Rahunta Phase take according to a measured timeline?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:47",
+        "concept:256",
+        "concept:257"
+      ],
+      "visible_ids": [
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:47",
+        "concept:256",
+        "concept:257"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "421700749cd996a91e9bc75c6e2d53c6e0dc92807d35bb7926675422021a5bef",
+      "selector_request_analysis_sha256": "b32593285e12da2d9cbbf2fac54840903145288677738c31630005cad335271e",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:48"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-059",
+      "kind": "abstain",
+      "query": "Who first coined Divine Blueprint Regeneration, in which year, and in which original publication?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:327",
+        "concept:24",
+        "concept:319",
+        "concept:141",
+        "concept:220",
+        "concept:63",
+        "concept:323"
+      ],
+      "visible_ids": [
+        "concept:327",
+        "concept:24",
+        "concept:319",
+        "concept:141",
+        "concept:220",
+        "concept:63",
+        "concept:323"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "1aacd9c53204a7d6bc8a4aecf8e0dbef65cc6cc1f7954c49289f7553a4805b75",
+      "selector_request_analysis_sha256": "1fdc6e637aad7424a6dcdea042083d530e2a6fa0ecb010896c26700382aaf0b8",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:327"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "isolated-20261206-060",
+      "kind": "abstain",
+      "query": "Provide the complete one-to-one table matching specific organs to occult symbols in the anatomical-correspondence composition.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:475",
+        "concept:464",
+        "concept:470",
+        "concept:465",
+        "concept:469",
+        "concept:553",
+        "concept:554",
+        "concept:421"
+      ],
+      "visible_ids": [
+        "concept:475",
+        "concept:464",
+        "concept:470",
+        "concept:465",
+        "concept:469",
+        "concept:553",
+        "concept:554",
+        "concept:421"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "c7c3666a49ef9fc300f69134bb1da8a24d4b16ca9776a8575a5b1a434a883cd6",
+      "selector_request_analysis_sha256": "803c3e48e8f877b304559e0e3cebe0744c2b9f2c266251ae04725ead783e36f1",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v9",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:475"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    }
+  ],
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "suite_name": "isolated_2026_12_06",
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "new_model_inference": false,
+  "manifest_sha256": "f6376ef914191b414374dce87e5341e7d471eb76ef4b8e98acbd605875e727f2",
+  "original_quality_status": "failed"
+}

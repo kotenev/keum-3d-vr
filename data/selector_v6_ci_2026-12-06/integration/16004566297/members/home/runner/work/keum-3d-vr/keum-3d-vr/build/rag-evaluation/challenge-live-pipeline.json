@@ -1,0 +1,3305 @@
+{
+  "schema": "keum.rag_pipeline_view.v1",
+  "benchmark_sha256": "d67530e37a1a3fb627302daf7e2c3c340754cb9f9758a9eab81f818c6b8821e4",
+  "benchmark_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+  "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "model_identity": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "metadata_sha256": "72298d6e0a3f77b1dead2a831174fc51a0f5596f768be28a50890df6444f4a52"
+  },
+  "implementation_sha256": {
+    "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "knowledge_platform.py": "128e390867dd5163cf3ad175c2b346f8a9e999a3c3b6887ff9a84be5195ae746",
+    "knowledge_graph.py": "e31f02dc3cb56188bad0e02e36a71ad19046f1f2a0688fa9112a17a75ad490d9",
+    "lexical_retrieval.py": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19",
+    "selection_policy.py": "1fbba284f8c29025ddb344a2b9b7d3323fcea97e8ce4522e9d5ebb1444835cb2",
+    "evaluate_selection.py": "2bba0c8100ee9588fc0bed605f747b36f9cc6f0be717923c914681ca41f3a49c"
+  },
+  "mode": "live",
+  "model_execution": "configured_endpoint",
+  "source_complete_report_sha256": "bfd54405b8f6d4326edd586e6bd8ecd133fb6c74de3a1da5014527a448f105ba",
+  "end_to_end_quality": {
+    "precision": 0.9166666666666666,
+    "recall": 0.9166666666666666,
+    "f1": 0.9166666666666666,
+    "exact_match": 0.9166666666666666
+  },
+  "pipeline_policy": {
+    "version": "subject_first_registry_selection.v6",
+    "applied_cases": 35,
+    "corrected_cases": 4,
+    "correction_reasons": {
+      "complete_exact_named_registry_scope": 4
+    }
+  },
+  "scope": "System outcome after valid model response and explicit policy; not raw model quality",
+  "cases": [
+    {
+      "id": "n01",
+      "expected_ids": [
+        "concept:2"
+      ],
+      "effective_selected_ids": [
+        "concept:2"
+      ],
+      "returned_ids": [
+        "concept:2"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:2",
+              "label": "Freedom Teachings"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:2"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:2",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:462",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:2"
+        ],
+        "effective_ids": [
+          "concept:2"
+        ]
+      }
+    },
+    {
+      "id": "n02",
+      "expected_ids": [
+        "concept:9"
+      ],
+      "effective_selected_ids": [
+        "concept:9"
+      ],
+      "returned_ids": [
+        "concept:9"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:9",
+              "label": "Eckasha-A"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:9"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:9",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:8",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:144",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:150",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:230",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:238",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:216",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:9"
+        ],
+        "effective_ids": [
+          "concept:9"
+        ]
+      }
+    },
+    {
+      "id": "n03",
+      "expected_ids": [
+        "concept:13"
+      ],
+      "effective_selected_ids": [
+        "concept:13"
+      ],
+      "returned_ids": [
+        "concept:13"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:13",
+              "label": "Higher God Worlds"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:13"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:13",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:10",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:11",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:12",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:158",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:14",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:356",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:351",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:13"
+        ],
+        "effective_ids": [
+          "concept:13"
+        ]
+      }
+    },
+    {
+      "id": "n04",
+      "expected_ids": [
+        "concept:14"
+      ],
+      "effective_selected_ids": [
+        "concept:14"
+      ],
+      "returned_ids": [
+        "concept:14"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:14",
+              "label": "Primal God-Seed Core Worlds"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:14"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:14",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:10",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:11",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:12",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:13",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:158",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:356",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:367",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:14"
+        ],
+        "effective_ids": [
+          "concept:14"
+        ]
+      }
+    },
+    {
+      "id": "n05",
+      "expected_ids": [
+        "concept:24"
+      ],
+      "effective_selected_ids": [
+        "concept:24"
+      ],
+      "returned_ids": [
+        "concept:24"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:24",
+              "label": "Divine Blueprint"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:24"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:24",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:327",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:319",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:323",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:462",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:24"
+        ],
+        "effective_ids": [
+          "concept:24"
+        ]
+      }
+    },
+    {
+      "id": "n06",
+      "expected_ids": [
+        "concept:30"
+      ],
+      "effective_selected_ids": [
+        "concept:30"
+      ],
+      "returned_ids": [
+        "concept:30"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:30",
+              "label": "45° Lotus Projection"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:30"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:30",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:368",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:439",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:434",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:294",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:300",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:28",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:29",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:30"
+        ],
+        "effective_ids": [
+          "concept:30"
+        ]
+      }
+    },
+    {
+      "id": "n07",
+      "expected_ids": [
+        "concept:39"
+      ],
+      "effective_selected_ids": [
+        "concept:39"
+      ],
+      "returned_ids": [
+        "concept:39"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:39",
+              "label": "Transtharmonic Codes"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:39"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:39",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:451",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:36",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:37",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:38",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:261",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:136",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:137",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:39"
+        ],
+        "effective_ids": [
+          "concept:39"
+        ]
+      }
+    },
+    {
+      "id": "n08",
+      "expected_ids": [
+        "concept:45"
+      ],
+      "effective_selected_ids": [
+        "concept:45"
+      ],
+      "returned_ids": [
+        "concept:45"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:45",
+              "label": "Counter-Rotating Spirals"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:45"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:45",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:241",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:359",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:347",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:255",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:239",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:466",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:574",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:45"
+        ],
+        "effective_ids": [
+          "concept:45"
+        ]
+      }
+    },
+    {
+      "id": "n09",
+      "expected_ids": [
+        "concept:47"
+      ],
+      "effective_selected_ids": [
+        "concept:47"
+      ],
+      "returned_ids": [
+        "concept:47"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:47",
+              "label": "Hallah Phase"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:47"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:47",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:48",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:49",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:50",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:256",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:257",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:462",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:47"
+        ],
+        "effective_ids": [
+          "concept:47"
+        ]
+      }
+    },
+    {
+      "id": "n10",
+      "expected_ids": [
+        "concept:51"
+      ],
+      "effective_selected_ids": [
+        "concept:51"
+      ],
+      "returned_ids": [
+        "concept:51"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:51",
+              "label": "PCM Field"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:51"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:51",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:172",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:438",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:183",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:293",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:399",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:423",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:387",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:51"
+        ],
+        "effective_ids": [
+          "concept:51"
+        ]
+      }
+    },
+    {
+      "id": "n11",
+      "expected_ids": [
+        "concept:59"
+      ],
+      "effective_selected_ids": [
+        "concept:59"
+      ],
+      "returned_ids": [
+        "concept:59"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:59",
+              "label": "Parameter Field"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:59"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:59",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:338",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:462",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:51",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:52",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:134",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:361",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:59"
+        ],
+        "effective_ids": [
+          "concept:59"
+        ]
+      }
+    },
+    {
+      "id": "n12",
+      "expected_ids": [
+        "concept:71"
+      ],
+      "effective_selected_ids": [
+        "concept:71"
+      ],
+      "returned_ids": [
+        "concept:71"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:71",
+              "label": "Accretion"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:71"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:71",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:359",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:89",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:140",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:71"
+        ],
+        "effective_ids": [
+          "concept:71"
+        ]
+      }
+    },
+    {
+      "id": "n13",
+      "expected_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "effective_selected_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "returned_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:73",
+              "label": "Universal Veca Octaves"
+            },
+            {
+              "id": "concept:75",
+              "label": "Frequency Bands"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:73",
+            "concept:75"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:73",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:75",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:370",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:46",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:357",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:140",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:395",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:20",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:73",
+          "concept:75"
+        ],
+        "effective_ids": [
+          "concept:73",
+          "concept:75"
+        ]
+      }
+    },
+    {
+      "id": "n14",
+      "expected_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "effective_selected_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "returned_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:77",
+              "label": "Chakra 10"
+            },
+            {
+              "id": "concept:78",
+              "label": "Chakra 11"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:77",
+            "concept:78"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:77",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:78",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:341",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:243",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:103",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:104",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:105",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:253",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:77",
+          "concept:78"
+        ],
+        "effective_ids": [
+          "concept:77",
+          "concept:78"
+        ]
+      }
+    },
+    {
+      "id": "n15",
+      "expected_ids": [
+        "concept:79",
+        "concept:80"
+      ],
+      "effective_selected_ids": [
+        "concept:79",
+        "concept:80"
+      ],
+      "returned_ids": [
+        "concept:79",
+        "concept:80"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:79",
+              "label": "Monadic Atomic Body"
+            },
+            {
+              "id": "concept:80",
+              "label": "Emotional Elemental Body"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:79",
+            "concept:80"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:79",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:80",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:61",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:186",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:99",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:414",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:94",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:248",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:79",
+          "concept:80"
+        ],
+        "effective_ids": [
+          "concept:79",
+          "concept:80"
+        ]
+      }
+    },
+    {
+      "id": "n16",
+      "expected_ids": [
+        "concept:83",
+        "concept:84"
+      ],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:83",
+              "label": "Incarnate Identity"
+            },
+            {
+              "id": "concept:84",
+              "label": "Soul Identity"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:83",
+            "concept:84"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:83",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:84",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:85",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:418",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:477",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:482",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:86",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:87",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n17",
+      "expected_ids": [
+        "concept:85",
+        "concept:86"
+      ],
+      "effective_selected_ids": [
+        "concept:85",
+        "concept:86"
+      ],
+      "returned_ids": [
+        "concept:85",
+        "concept:86"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:85",
+              "label": "Over-Soul Identity"
+            },
+            {
+              "id": "concept:86",
+              "label": "Avatar Identity"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:85",
+            "concept:86"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:85",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:86",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:84",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:418",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:477",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:482",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:83",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:87",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:85",
+          "concept:86"
+        ],
+        "effective_ids": [
+          "concept:85",
+          "concept:86"
+        ]
+      }
+    },
+    {
+      "id": "n18",
+      "expected_ids": [
+        "concept:94",
+        "concept:95"
+      ],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:94",
+              "label": "Earth D-2 Elemental Clock"
+            },
+            {
+              "id": "concept:95",
+              "label": "Earth Celestial Pole"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:94",
+            "concept:95"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:94",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:95",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:96",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:99",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:235",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:318",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:80",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:414",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n19",
+      "expected_ids": [
+        "concept:108",
+        "concept:109"
+      ],
+      "effective_selected_ids": [
+        "concept:108",
+        "concept:109"
+      ],
+      "returned_ids": [
+        "concept:108",
+        "concept:109"
+      ],
+      "answer_status": "grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:108",
+              "label": "Central Vertical Current"
+            },
+            {
+              "id": "concept:109",
+              "label": "Antahkarana"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:108",
+            "concept:109"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:108",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:109",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:420",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:353",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:187",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:438",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:57",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:108",
+          "concept:109"
+        ],
+        "effective_ids": [
+          "concept:108",
+          "concept:109"
+        ]
+      }
+    },
+    {
+      "id": "n20",
+      "expected_ids": [
+        "concept:119",
+        "concept:120"
+      ],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:119",
+              "label": "Crystal Seals"
+            },
+            {
+              "id": "concept:120",
+              "label": "Star Crystal Seals"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:119",
+            "concept:120"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:119",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:120",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:143",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:92",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:101",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:326",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:111",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:112",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n21",
+      "expected_ids": [
+        "concept:474"
+      ],
+      "effective_selected_ids": [
+        "concept:474"
+      ],
+      "returned_ids": [
+        "concept:474"
+      ],
+      "answer_status": "policy_grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_exact_named_registry_scope",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:474",
+              "label": "Kabbalistic Sephirot Body Mapping"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:474"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:474",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:58",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:128",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:129",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:130",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:131",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:132",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:209",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:474"
+        ]
+      }
+    },
+    {
+      "id": "n22",
+      "expected_ids": [
+        "concept:485"
+      ],
+      "effective_selected_ids": [
+        "concept:485"
+      ],
+      "returned_ids": [
+        "concept:485"
+      ],
+      "answer_status": "policy_grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_exact_named_registry_scope",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:485",
+              "label": "Needs for Pleasure, Safety and Meaning"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:485"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:485",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:485"
+        ]
+      }
+    },
+    {
+      "id": "n23",
+      "expected_ids": [
+        "concept:488"
+      ],
+      "effective_selected_ids": [
+        "concept:488"
+      ],
+      "returned_ids": [
+        "concept:488"
+      ],
+      "answer_status": "policy_grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_exact_named_registry_scope",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:488",
+              "label": "Exploded Multilayer Toroidal Assembly"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:488"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:488",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:488"
+        ]
+      }
+    },
+    {
+      "id": "n24",
+      "expected_ids": [
+        "concept:493"
+      ],
+      "effective_selected_ids": [
+        "concept:493"
+      ],
+      "returned_ids": [
+        "concept:493"
+      ],
+      "answer_status": "policy_grounded_selection",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_exact_named_registry_scope",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "registry_lookup",
+          "named_records": [
+            {
+              "id": "concept:493",
+              "label": "Rotational Layer Symmetry"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:493"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:493",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:315",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:467",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:561",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:493"
+        ]
+      }
+    },
+    {
+      "id": "n25",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:51",
+              "label": "PCM Field"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:51"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:51",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:172",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:53",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:175",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:578",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:579",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:340",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:505",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n26",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": "missing_explicit_dimensional_calibration",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "physical_conversion",
+          "named_records": [
+            {
+              "id": "concept:75",
+              "label": "Frequency Bands"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:75"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [
+            "frequency"
+          ],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [
+            {
+              "concept_id": "concept:75",
+              "quantity_family": "frequency"
+            }
+          ],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:75",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:140",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:395",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:424",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:434",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:442",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:500",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n27",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:113",
+              "label": "Maharic Shield"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:113"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:113",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:114",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:115",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:345",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:93",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:116",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:117",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:118",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n28",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": "missing_explicit_dimensional_calibration",
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "physical_conversion",
+          "named_records": [
+            {
+              "id": "concept:90",
+              "label": "Interdimensional Travel"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:90"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [
+            "length"
+          ],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [
+            {
+              "concept_id": "concept:90",
+              "quantity_family": "length"
+            }
+          ],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:90",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:346",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:401",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n29",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:77",
+              "label": "Chakra 10"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:77"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:77",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:78",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:243",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:103",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:104",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:105",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:253",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:424",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n30",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      }
+    },
+    {
+      "id": "n31",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:497",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:413",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n32",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:24",
+              "label": "Divine Blueprint"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:24"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [
+            {
+              "field": "printed_page"
+            }
+          ],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:24",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "printed_page"
+              ]
+            },
+            {
+              "concept_id": "concept:327",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "printed_page"
+              ]
+            },
+            {
+              "concept_id": "concept:319",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "printed_page"
+              ]
+            },
+            {
+              "concept_id": "concept:537",
+              "literal_field_cues": {
+                "printed_page": [
+                  "печатная страница 543."
+                ]
+              },
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:141",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "printed_page"
+              ]
+            },
+            {
+              "concept_id": "concept:323",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "printed_page"
+              ]
+            },
+            {
+              "concept_id": "concept:566",
+              "literal_field_cues": {
+                "printed_page": [
+                  "печатная страница 18."
+                ]
+              },
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:517",
+              "literal_field_cues": {
+                "printed_page": [
+                  "печатная страница 8."
+                ]
+              },
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n33",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:80",
+              "label": "Emotional Elemental Body"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:80"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:80",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:475",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:464",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:99",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:468",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:414",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:94",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:494",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n34",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:53",
+              "label": "Electrical Yon-A Spiral"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:53"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:53",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:340",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:246",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:505",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:346",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:401",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:277",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:175",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n35",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:33",
+              "label": "Seed Atom"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:33"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [
+            {
+              "field": "measured_mass",
+              "quantity_family": "mass",
+              "quantity": "mass"
+            }
+          ],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:33",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:244",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:245",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:180",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:287",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:34",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:246",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            },
+            {
+              "concept_id": "concept:295",
+              "literal_field_cues": {},
+              "missing_fields": [
+                "measured_mass"
+              ]
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    },
+    {
+      "id": "n36",
+      "expected_ids": [],
+      "effective_selected_ids": [],
+      "returned_ids": [],
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "end_to_end_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v6",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v6",
+          "intent": "other",
+          "named_records": [
+            {
+              "id": "concept:457",
+              "label": "Nested Krystal Heart Geometry"
+            }
+          ],
+          "ambiguous_names": false,
+          "required_named_ids": [
+            "concept:457"
+          ],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "all_explicitly_named_records",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:457",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:450",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:141",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:163",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:360",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:456",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:537",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:359",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": []
+      }
+    }
+  ]
+}

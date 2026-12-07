@@ -10,6 +10,7 @@ from pathlib import Path
 
 from web_support.offline import ROOT
 from web_support.smoke_offline import local_server
+from web_support.xr_evidence import audit_file
 
 
 def sha(path):
@@ -72,7 +73,7 @@ def run(output, browser_path=None):
                 page = context.new_page()
                 page.on("pageerror", lambda exc: report["page_errors"].append(str(exc)))
                 for name, path in (("atlas", "/"), ("knowledge", "/knowledge-xr.html")):
-                    page.goto(base + path)
+                    page.goto(base + path + '?xr-diagnostics=1')
                     page.wait_for_function("document.body.dataset.catalogReady === 'true' || document.body.dataset.graphReady === 'true'")
                     wait_state(page, "ready")
                     desktop = page.evaluate("__xrState.camera")
@@ -126,12 +127,32 @@ def run(output, browser_path=None):
                     report["checks"][name + "_controller_disconnect_reconnect"] = "passed"
                     page.locator("#xr-session-button").click(); wait_state(page, "ready")
                     assert page.evaluate("__xrState.controlsEnabled") is True
+                    assert page.evaluate("__xrState.presenting") is False
                     restored = page.evaluate("__xrState.camera")
                     assert max(abs(a - b) for a, b in zip(restored, desktop)) < 1e-8, (restored, desktop)
                     page.locator("#xr-session-button").click(); wait_state(page, "presenting")
                     page.evaluate("__device.activeSession.end()"); wait_state(page, "ready")
                     report["checks"][name + "_exit_restores_camera_and_reentry"] = "passed"
                     report["sessions"][name] = page.evaluate("__xrEvents")
+                    with page.expect_download() as downloaded:
+                        page.locator('#xr-export-diagnostics').click()
+                    capture_path = output / (name + '-diagnostics.json')
+                    downloaded.value.save_as(str(capture_path))
+                    captured = json.loads(capture_path.read_bytes())
+                    assert captured['schema'] == 'keum.xr-diagnostic-capture.v1'
+                    assert captured['physical_headset_tested'] is False
+                    assert captured['hardware_identity_attested'] is False
+                    assert captured['source_changed_during_capture'] is False
+                    assert captured['source_bindings_at_start']['webxr-session.js']['sha256'] == sha(ROOT / 'webxr-session.js')
+                    assert captured['xr_callback_intervals']['callbacks'] > 0
+                    assert captured['xr_callback_intervals']['median'] > 0
+                    assert captured['state_samples'][-1]['presenting'] is False
+                    capture_audit = audit_file(capture_path)
+                    assert capture_audit['status'] == 'valid_capture', capture_audit['errors']
+                    assert capture_audit['hardware_qualified'] is False
+                    (output / (name + '-diagnostics-audit.json')).write_text(
+                        json.dumps(capture_audit, ensure_ascii=False, indent=2) + '\n')
+                    report['checks'][name + '_diagnostic_export'] = 'passed'
                 context.close()
                 # Browser without XR is a separate context with no emulator.
                 native = browser.new_context()
@@ -143,6 +164,7 @@ def run(output, browser_path=None):
                 page.wait_for_function("document.body.dataset.catalogReady === 'true'")
                 assert page.locator(".keum-xr").get_attribute("data-state") == "unavailable"
                 assert page.locator("#xr-session-button").is_disabled()
+                assert page.locator('#xr-export-diagnostics').count() == 0
                 page.locator("#search").fill("171"); page.locator("#catalog .entry").click()
                 assert "#171" in page.locator("#detail").inner_text()
                 report["checks"]["native_unavailable_keeps_desktop_working"] = "passed"
@@ -153,8 +175,8 @@ def run(output, browser_path=None):
         report["status"] = "failed"
         report["error"] = {"type": type(exc).__name__, "message": str(exc)}
     report["files_sha256"] = {name: sha(ROOT / name) for name in (
-        "src.js", "knowledge-xr.js", "webxr-session.js", "web_support/smoke_webxr.py",
-        "web_support/fixtures/iwer/manifest.json")}
+        "src.js", "knowledge-xr.js", "webxr-session.js", "xr-diagnostics.js", "web_support/smoke_webxr.py",
+        "web_support/xr_evidence.py", "web_support/fixtures/iwer/manifest.json")}
     report["screenshots_sha256"] = {p.name: sha(p) for p in sorted(output.glob("*.png"))}
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({key: report[key] for key in ("status", "checks", "page_errors")}, ensure_ascii=False))

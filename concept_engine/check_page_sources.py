@@ -19,6 +19,7 @@ import tempfile
 import unicodedata
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit, urldefrag
 
 if __package__:
@@ -57,7 +58,7 @@ class _HttpsRedirects(urllib.request.HTTPRedirectHandler):
 
 
 def cache_path(cache_dir, row):
-    extension = ".pdf" if row["locator"]["kind"] == "pdf_page" else ".html"
+    extension = {"pdf_page": ".pdf", "html_section": ".html", "jats_table": ".xml"}[row["locator"]["kind"]]
     # A URI fragment is a locator in one representation, not a second file.
     url = urldefrag(row["source_url"])[0]
     return Path(cache_dir) / (hashlib.sha256(url.encode()).hexdigest() + extension)
@@ -216,6 +217,45 @@ def _check_html(row, raw):
             "limitation":"HTML heading scope was checked; paragraph_hint and any printed-page location are not machine-certified. Unpinned HTML may change over time."}
 
 
+def _check_jats(row, raw):
+    # ElementTree does not fetch external DTDs. Explicit entity declarations
+    # are rejected before parsing, including internal expansion payloads.
+    # Require UTF-8/ASCII before inspecting declarations so UTF-16 byte
+    # interleaving cannot evade this guard. Real JATS bytes here are UTF-8.
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeError:
+        raise SourceCheckError("jats_utf8_required") from None
+    encoding = re.search(r"<\?xml\s[^?]*encoding\s*=\s*['\"]([^'\"]+)['\"]", text[:1024], re.I)
+    if "\x00" in text or encoding and encoding.group(1).casefold() not in {"utf-8", "utf8", "us-ascii"}:
+        raise SourceCheckError("jats_utf8_required")
+    if "<!ENTITY" in text.upper():
+        raise SourceCheckError("jats_entity_declaration_forbidden")
+    try:
+        article = ET.fromstring(text)
+    except ET.ParseError:
+        raise SourceCheckError("invalid_jats_xml") from None
+    if article.tag != "article":
+        raise SourceCheckError("source_is_not_jats_article")
+    identifiers = article.findall("./front/article-meta/article-id[@pub-id-type='doi']")
+    if len(identifiers) != 1 or (identifiers[0].text or "").strip().casefold() != row["doi"].casefold():
+        raise SourceCheckError("jats_article_doi_mismatch")
+    locator = row["locator"]
+    tables = [table for table in article.findall(".//table-wrap") if table.get("id") == locator["table_id"]]
+    if len(tables) != 1:
+        raise SourceCheckError("jats_table_id_missing_or_ambiguous")
+    labels = tables[0].findall("./label")
+    if len(labels) != 1 or " ".join("".join(labels[0].itertext()).split()) != locator["table_label"]:
+        raise SourceCheckError("jats_table_label_mismatch")
+    if not passage_text_matches(row, " ".join(tables[0].itertext())):
+        raise SourceCheckError("excerpt_not_found_in_declared_jats_table")
+    return {"status": "matched_table_excerpt", "article_doi": row["doi"], "table_id": locator["table_id"],
+            "table_label": locator["table_label"], "table_identity_verified": True,
+            "excerpt_match": "exact_normalized_text_within_declared_table", "page_location_claimed": False,
+            "numerical_claim_verified": False,
+            "limitation": "Exact article DOI, table ID, label and text anchor only; numerical interpretation, sampling independence and source discrepancies require separate appraisal."}
+
+
 def check_sources(document, catalog, references, cache_dir, online=False, refresh=False, timeout=30):
     if refresh and not online:
         raise ValueError("Refreshing source cache requires --online")
@@ -261,7 +301,9 @@ def check_sources(document, catalog, references, cache_dir, online=False, refres
                 if expected and digest != expected:
                     raise SourceCheckError("source_sha256_mismatch")
                 result["digest_match"] = True if expected else None
-                result.update(_check_pdf(row, raw, path, timeout) if row["locator"]["kind"] == "pdf_page" else _check_html(row, raw))
+                kind = row["locator"]["kind"]
+                result.update(_check_pdf(row, raw, path, timeout) if kind == "pdf_page" else
+                              _check_jats(row, raw) if kind == "jats_table" else _check_html(row, raw))
             except SourceCheckError as exc:
                 result.update({"status":"blocked","error":exc.code})
                 if exc.http_status:

@@ -31,11 +31,12 @@ jobs:
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          python -m validation.current_rag verify
           python - <<'PY'
           import hashlib, json, os, subprocess
           from datetime import datetime, timezone
           from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-04-attribution.json")
+          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-07-selector-v10.json")
           manifest = json.loads(manifest_path.read_text())
           assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
           expected = manifest["implementation_files_sha256"]
@@ -46,7 +47,7 @@ jobs:
           challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
           assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
           assert manifest["implementer_had_read_challenge_cases_at_freeze"] is True
-          assert manifest["evaluation_role"] == "exposed_regression_after_policy_revision"
+          assert manifest["evaluation_role"] == "exposed_regression_after_two_isolated_failures"
           previous_path = Path(manifest["previous_freeze_manifest"])
           assert hashlib.sha256(previous_path.read_bytes()).hexdigest() == manifest["previous_freeze_manifest_sha256"]
           for name, expected_sha in manifest["historical_failure_files_sha256"].items():
@@ -62,7 +63,7 @@ jobs:
                     "evaluation_role": manifest["evaluation_role"],
                     "implementer_had_read_challenge_cases_at_freeze": True,
                     "previous_freeze_manifest_sha256": manifest["previous_freeze_manifest_sha256"],
-                    "scope": "current release byte binding before model setup; exposed regression after inspecting the original failed challenge; not independent human validation"}
+                    "scope": "current release byte binding before model setup; exposed regression after inspecting original failed suites; not independent human validation"}
           out = Path("build/rag-evaluation/challenge-preflight.json")
           out.parent.mkdir(parents=True, exist_ok=True)
           out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
@@ -75,7 +76,7 @@ jobs:
           python -m unittest discover -s concept_engine -p 'test_*.py' -v
           python -m unittest discover -s knowledge_service -p 'test_*.py' -v
           mkdir -p build/research
-          python -m concept_engine.replay_deferred_followup > build/research/deferred-followup-replay.json
+          python -m concept_engine.replay_source_review > build/research/source-review-replay.json
           python concept_engine/knowledge_platform.py
           python knowledge_service/extract_claims.py
           python -m knowledge_service.claims --output build/research/claim-opposition-audit.json
@@ -85,8 +86,16 @@ jobs:
         run: |
           pip install rdflib==7.1.4 pyshacl==0.30.1
           python knowledge_service/validate_ontology.py
-      - name: Build and start stack
-        run: docker compose -f compose.knowledge.yml up -d --build
+      - name: Build stack and verify the actual immutable model runtime
+        run: |
+          docker compose -f compose.knowledge.yml up -d --build
+          mkdir -p build/runtime
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/runtime/ollama-version.json
+          runtime_container=$(docker compose -f compose.knowledge.yml ps -q ollama)
+          docker inspect --type container "$runtime_container" > build/runtime/runtime-container.json
+          runtime_image=$(docker inspect --format '{{.Image}}' "$runtime_container")
+          docker image inspect "$runtime_image" > build/runtime/runtime-image.json
+          python -m knowledge_service.runtime_state audit-ollama --container build/runtime/runtime-container.json --image build/runtime/runtime-image.json --version build/runtime/ollama-version.json --output build/runtime/runtime-audit.json
       - name: API and Neo4j smoke tests
         id: api-smoke
         run: |
@@ -117,6 +126,7 @@ jobs:
           docker compose -f compose.knowledge.yml up -d --no-deps api
           docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:3b
           curl -fsS http://localhost:11434/api/tags > /tmp/ollama-models.json
+          cp /tmp/ollama-models.json build/runtime/observed-model-metadata.json
           curl -fsS http://localhost:11434/api/show -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b"}' > /tmp/ollama-model-info.json
           curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
           python -c "import json; assert json.load(open('/tmp/llm-warmup.json'))['done'] is True"
@@ -255,7 +265,7 @@ jobs:
       - name: Save strict acceptance result before artifact upload
         if: always()
         run: |
-          python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation
+          python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -273,13 +283,14 @@ jobs:
           path: |
             build/knowledge/
             build/research/
+            build/runtime/
             build/rag-evaluation/
             data/rag_selection_benchmark_current.json
             data/rag_selection_holdout_2026-12-03.json
             data/rag_selection_challenge_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
-            data/rag_selection_policy_freeze_2026-12-04-attribution.json
+            data/rag_selection_policy_freeze_2026-12-07-selector-v10.json
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json
@@ -294,7 +305,7 @@ jobs:
             /tmp/neo4j-sync-smoke.json
       - name: Enforce acceptance after preserving diagnostics
         if: always()
-        run: python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --strict
+        run: python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime --strict
       - name: Stop stack
         if: always()
         run: docker compose -f compose.knowledge.yml down -v

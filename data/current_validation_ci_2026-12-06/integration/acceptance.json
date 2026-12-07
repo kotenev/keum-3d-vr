@@ -1,0 +1,105 @@
+{
+  "schema": "keum.rag-acceptance.v1",
+  "observed_at_utc": "2026-12-06T17:24:34.485350+00:00",
+  "status": "diagnostic_failure",
+  "accepted": false,
+  "execution_failures": [],
+  "diagnostic_failures": [
+    "holdout: correct abstention rate = 0.6250, required min 0.7500",
+    "challenge: correct abstention rate = 0.5455, required min 0.7500"
+  ],
+  "suites": {
+    "fixture": {
+      "status": "evaluated",
+      "gates_passed": true,
+      "gate_failures": [],
+      "case_count": 32,
+      "raw_exact_count": 32,
+      "raw_completed_count": 32,
+      "pipeline_exact_count": 32,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 1.0,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "success",
+      "source_complete_report_sha256": "a6ddcea204dbff331610da82518f2cd5cc6079364f3497919b59d3482a4ff8de"
+    },
+    "holdout": {
+      "status": "evaluated",
+      "gates_passed": false,
+      "gate_failures": [
+        "correct abstention rate = 0.6250, required min 0.7500"
+      ],
+      "case_count": 28,
+      "raw_exact_count": 25,
+      "raw_completed_count": 28,
+      "pipeline_exact_count": 28,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.625,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "min_end_to_end_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "failure",
+      "source_complete_report_sha256": "c9d9b560af8a708db905e0818343fbbdec5d2729ede1f7888a3b6e325007a67c"
+    },
+    "challenge": {
+      "status": "evaluated",
+      "gates_passed": false,
+      "gate_failures": [
+        "correct abstention rate = 0.5455, required min 0.7500"
+      ],
+      "case_count": 36,
+      "raw_exact_count": 30,
+      "raw_completed_count": 35,
+      "pipeline_exact_count": 33,
+      "false_abstention_rate": 0.0,
+      "correct_abstention_rate": 0.5454545454545454,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "min_end_to_end_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1
+      },
+      "recorded_response_replay": "exact_current_implementation_no_new_inference",
+      "actual_step_outcome": "failure",
+      "source_complete_report_sha256": "cb09f44d051ca0a856dddf1db87bcf07814a61481a22447baba831de4116f62a"
+    }
+  },
+  "source_files_sha256": {
+    "workflow-outcomes.json": "c44d5cdfc14f81511ffcb8c6ff7559d2e0f290ca37470c6b00ea6a49d7f74c9c",
+    "live.json": "a6ddcea204dbff331610da82518f2cd5cc6079364f3497919b59d3482a4ff8de",
+    "holdout-live.json": "c9d9b560af8a708db905e0818343fbbdec5d2729ede1f7888a3b6e325007a67c",
+    "challenge-live.json": "cb09f44d051ca0a856dddf1db87bcf07814a61481a22447baba831de4116f62a"
+  },
+  "evaluation_role": "exposed_regression_after_retrieval_revision",
+  "independent_holdout": false,
+  "new_model_inference_during_audit": false,
+  "scope": "Existing raw-model gates plus exact recorded-response replay and actual execution outcomes; no scientific or human-validation claim"
+}

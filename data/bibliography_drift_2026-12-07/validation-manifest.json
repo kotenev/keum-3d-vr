@@ -1,0 +1,45 @@
+{
+  "schema": "keum.metadata-drift-validation.v1",
+  "validated_at": "2026-12-07",
+  "base_commit_at_validation": "f0eee2609c56789bb31114daee69a0426ca10fe1",
+  "input_manifest": "data/bibliography_drift_2026-12-07/manifest.json",
+  "input_manifest_sha256": "ff1e8a8b7636dfd328689f0607ebee503bb42f8a36c693d962af4fa79148ccae",
+  "commands": [
+    {
+      "command": "python -m validation.replay_metadata_drift --output build/bibliography-drift-replay",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m unittest concept_engine.test_metadata_conflicts concept_engine.test_audit_online_bibliography concept_engine.test_metadata_drift_review -v",
+      "exit_code": 0,
+      "tests_passed": 72
+    }
+  ],
+  "source_files_sha256": {
+    "validation/replay_metadata_drift.py": "71372d508e94aa8e605c4af3e7aa37d6b79a3cc1564f450b5e806c15c54ee1a3",
+    "concept_engine/test_metadata_drift_review.py": "1c91829f5119956229985d4bd61dfb0b62b8c1c9ba0d2abacacc2aa75a26f252",
+    ".github/workflows/bibliography-online.yml": "5e73f4bbcebfc535592698e3c3731f059855dbc40dbe4e9269ae144a6e3b34a2",
+    "concept_engine/metadata_conflicts.py": "5a06faa6598d449b5a5754d479a91937e94d415c4dbd0367cdf9a2de8011d7ee",
+    "concept_engine/audit_online_bibliography.py": "9915e8d778fe8e87390b911b63c5fa90551bb8ed3ce1e80d1c99f2bcbaa5a740"
+  },
+  "files": {
+    "validation/after.json.gz": {
+      "size_bytes": 3184768,
+      "sha256": "355c4d5851122cadb345b933890aea5a921e780d7f322845a9f9c3393e936da7"
+    },
+    "validation/before.json.gz": {
+      "size_bytes": 3183012,
+      "sha256": "afa11b4e4655e45ccc4ed5fee65f836e1526bfbeba3f8b477e953349f496f84a"
+    },
+    "validation/focused-tests.log": {
+      "size_bytes": 14433,
+      "sha256": "a8f116472222b1553525b497ee0fdc9734310de0fe514ec28cb36017d94da97a"
+    },
+    "validation/replay.json": {
+      "size_bytes": 5450,
+      "sha256": "2857a1697a113c6799a521fe1b8f787eaf10f52479fbcb1095a954da1bd37496"
+    }
+  },
+  "new_online_provider_run": false,
+  "independent_human_validation": false
+}

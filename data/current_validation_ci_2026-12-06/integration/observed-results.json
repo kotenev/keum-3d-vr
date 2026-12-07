@@ -1,0 +1,157 @@
+{
+  "schema": "keum.current-integration-observed-results.v1",
+  "workflow_conclusion": "failure",
+  "acceptance_status": "diagnostic_failure",
+  "accepted": false,
+  "execution_failures": [],
+  "diagnostic_failures": [
+    "holdout: correct abstention rate = 0.6250, required min 0.7500",
+    "challenge: correct abstention rate = 0.5455, required min 0.7500"
+  ],
+  "suites": {
+    "fixture": {
+      "complete_report": "live.json",
+      "all_pipeline_cases": 32,
+      "completed_model_responses": 32,
+      "raw_exact_count": 32,
+      "raw_exact_match_rate_per_completed_response": 1.0,
+      "pipeline_exact_count": 32,
+      "pipeline_exact_match_rate_per_all_cases": 1.0,
+      "model_not_called_count": 0,
+      "correct_abstention_count": 8,
+      "unanswerable_model_response_count": 8,
+      "false_abstention_count": 0,
+      "answerable_model_response_count": 24,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "policy_correction_count": 0,
+      "raw_failed_case_ids": [],
+      "pipeline_failed_case_ids": [],
+      "gates_passed": true,
+      "gate_failures": [],
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      }
+    },
+    "holdout": {
+      "complete_report": "holdout-live.json",
+      "all_pipeline_cases": 28,
+      "completed_model_responses": 28,
+      "raw_exact_count": 25,
+      "raw_exact_match_rate_per_completed_response": 0.8928571428571429,
+      "pipeline_exact_count": 28,
+      "pipeline_exact_match_rate_per_all_cases": 1.0,
+      "model_not_called_count": 0,
+      "correct_abstention_count": 5,
+      "unanswerable_model_response_count": 8,
+      "false_abstention_count": 0,
+      "answerable_model_response_count": 20,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "policy_correction_count": 3,
+      "raw_failed_case_ids": [
+        "h24",
+        "h25",
+        "h26"
+      ],
+      "pipeline_failed_case_ids": [],
+      "gates_passed": false,
+      "gate_failures": [
+        "correct abstention rate = 0.6250, required min 0.7500"
+      ],
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      }
+    },
+    "challenge": {
+      "complete_report": "challenge-live.json",
+      "all_pipeline_cases": 36,
+      "completed_model_responses": 35,
+      "raw_exact_count": 30,
+      "raw_exact_match_rate_per_completed_response": 0.8571428571428571,
+      "pipeline_exact_count": 33,
+      "pipeline_exact_match_rate_per_all_cases": 0.9166666666666666,
+      "model_not_called_count": 1,
+      "correct_abstention_count": 6,
+      "unanswerable_model_response_count": 11,
+      "false_abstention_count": 0,
+      "answerable_model_response_count": 24,
+      "invalid_output_count": 0,
+      "unavailable_count": 0,
+      "fallback_count": 0,
+      "policy_correction_count": 2,
+      "raw_failed_case_ids": [
+        "n25",
+        "n26",
+        "n32",
+        "n34",
+        "n35"
+      ],
+      "pipeline_failed_case_ids": [
+        "n25",
+        "n32",
+        "n34"
+      ],
+      "gates_passed": false,
+      "gate_failures": [
+        "correct abstention rate = 0.5455, required min 0.7500"
+      ],
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      }
+    }
+  },
+  "runtime": {
+    "graph_sha256": "40443fbe8ec9e8b3f5f9a5555ce832f840d3ca0b0dea66e82410cfc8c85ced67",
+    "concept_count": 581,
+    "neo4j_nodes": 1400,
+    "neo4j_edges": 22113,
+    "neo4j_current": true,
+    "neo4j_smoke": {
+      "idempotent_second_sync": true,
+      "stale_owned_data_removed": true,
+      "foreign_relationship_blocked_deletion": true,
+      "blocked_transaction_rolled_back": true,
+      "foreign_node_and_retained_relationship_preserved": true
+    },
+    "qdrant_indexed": 581,
+    "qdrant_current": true,
+    "qdrant_index_sha256": "5d0f22341318662da23f154bc57f6104176282f341cfd864486fcebc1c176ba5",
+    "embedding": {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "dimension": 384,
+      "distance": "cosine",
+      "normalize_embeddings": true
+    },
+    "semantic_top_concept_id": "concept:41",
+    "all_readiness_checks_passed": true,
+    "llm_model": "qwen2.5:3b",
+    "llm_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "llm_smoke_answer_status": "grounded_selection"
+  },
+  "denominator_scope": "Raw accuracy and abstention count completed model responses; pipeline accuracy counts every benchmark case. The challenge has one negative case with no visible retrieval context and no model call.",
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "new_model_inference_during_local_archive_audit": false
+}

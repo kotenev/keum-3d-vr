@@ -8,6 +8,7 @@ on:
       - 'concave_earth.js'
       - 'knowledge-xr*'
       - 'webxr-session.js'
+      - 'xr-diagnostics.js'
       - 'review-backlog*'
       - 'serve.py'
       - 'vendor/**'
@@ -31,6 +32,7 @@ on:
       - 'concave_earth.js'
       - 'knowledge-xr*'
       - 'webxr-session.js'
+      - 'xr-diagnostics.js'
       - 'review-backlog*'
       - 'serve.py'
       - 'vendor/**'
@@ -62,6 +64,7 @@ jobs:
           python -m web_support.build_demo_data --check
           python -m unittest discover -s web_support -p 'test_*.py' -v
       - name: Install browser test dependencies
+        id: browser-dependencies
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
@@ -71,6 +74,9 @@ jobs:
         run: python -m concept_engine.smoke_editorial_workbench
       - name: Exercise stereo WebXR sessions and controllers with a pinned device emulator
         run: python -m web_support.smoke_webxr
+      - name: Render and select the complete production knowledge graph in WebXR
+        if: always() && steps.browser-dependencies.outcome == 'success'
+        run: python -m web_support.smoke_webxr_graph
       - name: Build downloadable offline atlas
         run: python -m web_support.offline bundle --output build/offline/keum-offline.zip
       - name: Preserve archive and browser evidence
@@ -83,6 +89,7 @@ jobs:
             build/offline-smoke/
             build/editorial-ui-smoke/
             build/webxr-smoke/
+            build/webxr-production-graph/
           retention-days: 30
   windows-editorial:
     runs-on: windows-latest
@@ -96,4 +103,4 @@ jobs:
       - name: Test native Windows ledger locking, concurrent append and HTTP gates
         run: python -m unittest concept_engine.test_editorial_review concept_engine.test_editorial_workbench -v
       - name: Replay exact historical and current canonical bytes on Windows
-        run: python -m concept_engine.replay_deferred_followup
+        run: python -m concept_engine.replay_source_review

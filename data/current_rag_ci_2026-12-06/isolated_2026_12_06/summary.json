@@ -1,0 +1,70 @@
+{
+  "schema": "keum.current-exposed-rag-run.v1",
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "suite": "isolated_2026_12_06",
+  "started_at": "2026-12-06T17:00:07.388853+00:00",
+  "finished_at": "2026-12-06T17:15:02.962060+00:00",
+  "checkout_sha": "3eac89ef2a09421aa7cdb93f9063c26236577aee",
+  "manifest": "data/rag_selection_policy_freeze_2026-12-06-evidence.json",
+  "manifest_sha256": "9c8dd737a384114e6c516fca9e0f3cfebc3a2ebfe49d15be0beb00486e52f591",
+  "implementation_digest_sha256": "3ecf3d20c27b53001c0c9171d34d97f93e09d76d0ad0f856b8c2a99c25415965",
+  "original_archive_sha256": "4c85421b06e8d8814ef6c072292e63780471779e12cef1d60018375cc62e16ec",
+  "original_quality_status": "failed",
+  "process_exit_code": 1,
+  "status": "failed",
+  "audit_error": null,
+  "recorded_response_audit": {
+    "status": "evaluated",
+    "gates_passed": false,
+    "gate_failures": [
+      "selection exact match = 0.6500, required min 0.7500",
+      "correct abstention rate = 0.5000, required min 0.8500",
+      "end-to-end exact match = 0.7500, required min 0.8500"
+    ],
+    "case_count": 60,
+    "raw_exact_count": 39,
+    "raw_completed_count": 60,
+    "pipeline_exact_count": 45,
+    "false_abstention_rate": 0.0,
+    "correct_abstention_rate": 0.5,
+    "invalid_output_count": 0,
+    "unavailable_count": 0,
+    "fallback_count": 0,
+    "configured_gates": {
+      "min_exact_match": 0.75,
+      "min_end_to_end_exact_match": 0.85,
+      "max_invalid_rate": 0.02,
+      "max_unavailable_rate": 0.0,
+      "max_fallback_rate": 0.0,
+      "min_correct_abstention_rate": 0.85,
+      "max_false_abstention_rate": 0.1
+    },
+    "recorded_response_replay": "exact_current_implementation_no_new_inference"
+  },
+  "model_identity": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "metadata_sha256": "e13a36f7242c118c9fe48a3ae030a43616e71839bd2a7c44984d762694277203"
+  },
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "configured_gates": {
+    "min_exact_match": 0.75,
+    "min_end_to_end_exact_match": 0.85,
+    "max_invalid_rate": 0.02,
+    "max_unavailable_rate": 0.0,
+    "max_fallback_rate": 0.0,
+    "min_correct_abstention_rate": 0.85,
+    "max_false_abstention_rate": 0.1
+  },
+  "new_model_inference": true,
+  "model_execution_evidence_status": "captured_response_replay_verified",
+  "source_attribution_quality": "not_evaluated",
+  "audited_report_sha256": "c4fdf23f5d94996613b0f66fcf5780c0fd5323dc343d0a78be6e0205c54a06c4",
+  "files_sha256": {
+    "evaluation.log": "0068c6b58ca1bf124e6434400d54c3b25d39f451e8b1f78eedc33bc1d48c3b20",
+    "live.json": "c4fdf23f5d94996613b0f66fcf5780c0fd5323dc343d0a78be6e0205c54a06c4",
+    "live.md": "f656e72a55ef0e712cb3d5b9d865f8d5023030ca9b38468101438147c9884657",
+    "observed-model-metadata.json": "185a2e485ad73b3b1c4f8a531a0c0fd7786389b4bc2d8a7087530015e5736093"
+  }
+}

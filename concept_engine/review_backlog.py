@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_METADATA = ROOT / "data/deferred_followup_2026-12-04/metadata-report.json.gz"
+DEFAULT_METADATA = ROOT / "data/source_review_2026-12-06/metadata-report.json.gz"
 INPUTS = {
     "catalog": "data/catalog.json", "references": "data/references.json",
     "passages": "data/page_attributions.json", "claims": "data/knowledge_claims.json",

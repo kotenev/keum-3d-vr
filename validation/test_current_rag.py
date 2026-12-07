@@ -24,7 +24,8 @@ def write(path, value):
 def copy_inputs(root):
     """Copy the reviewable freeze inputs without copying git or creating a real freeze."""
     previous = module.read(module.ROOT / module.PREVIOUS)
-    names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), previous["challenge_path"], *module.GRAPH_INPUTS}
+    names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), module.V7_AUDIT.as_posix(),
+             previous["challenge_path"], *module.GRAPH_INPUTS}
     for field in ("implementation_files_sha256", "historical_failure_files_sha256", "historical_evaluation_files_sha256"):
         names.update(previous[field])
     for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools", "web_support"):
@@ -35,12 +36,29 @@ def copy_inputs(root):
     for source in module.SUITES.values():
         names.update(source["package"] + "/" + name for name in module.SUITE_FILES)
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / source["archive"]).parent.rglob("*") if path.is_file())
-    for directory in (module.V4_EVALUATION, module.V4_INTEGRATION, module.PREVIOUS_BUNDLE):
+    for directory in (module.V4_EVALUATION, module.V4_INTEGRATION, module.V7_BUNDLE, module.PREVIOUS_BUNDLE):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*") if path.is_file())
     for name in names:
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(module.ROOT / name, target)
+
+
+class HistoricalIdentityTests(unittest.TestCase):
+    def test_published_v8_checkpoint_retains_its_original_v7_predecessor(self):
+        published = module.previous_manifest(module.ROOT)
+        self.assertEqual(published["previous_freeze_manifest"], module.V7_MANIFEST.as_posix())
+        self.assertEqual(published["previous_freeze_manifest_sha256"], module.V7_MANIFEST_SHA256)
+
+    def test_original_v7_is_exactly_the_history_recorded_by_published_v8(self):
+        published = module.read(module.ROOT / module.PREVIOUS)
+        self.assertEqual(module.original_v7_ci_evaluation(module.ROOT), published["previous_ci_evaluation"])
+
+    def test_unfinished_predecessor_cannot_be_frozen_as_complete_history(self):
+        for field in ("PREVIOUS_BUNDLE_SHA256", "PREVIOUS_AUDIT_SHA256"):
+            with self.subTest(field=field), mock.patch.object(module, field, "PENDING"), \
+                 self.assertRaisesRegex(ValueError, "pending original CI completion"):
+                module.previous_ci_evaluation(module.ROOT)
 
 
 class FrozenCurrentInputsTests(unittest.TestCase):
@@ -125,7 +143,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integration evidence changed"):
             module.original_v4_integration_evaluation(self.root)
 
-    def test_v8_retains_original_v6_failures_separately_from_previous_v7(self):
+    def test_v9_retains_original_v6_failures_separately_from_v7_and_previous_v8(self):
         manifest = module.read(self.root / module.MANIFEST)
         preceding = manifest["original_v6_ci_evaluation"]
         self.assertEqual(manifest["previous_freeze_manifest"], module.PREVIOUS.as_posix())
@@ -151,6 +169,20 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
                                  module.sha(path))
         self.assertIn("evidence_tools/bundle.py", manifest["implementation_files_sha256"])
+
+    def test_v9_retains_v7_under_its_own_original_identity(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        original = manifest["original_v7_ci_evaluation"]
+        published_v8 = module.read(self.root / module.PREVIOUS)
+        self.assertEqual(original, published_v8["previous_ci_evaluation"])
+        self.assertEqual(original["source_commit"], module.V7_EVALUATED_COMMIT)
+        self.assertNotEqual(original["source_commit"], manifest["previous_ci_evaluation"]["source_commit"])
+        self.assertEqual(manifest["historical_evaluation_files_sha256"][module.V7_AUDIT.as_posix()],
+                         module.V7_AUDIT_SHA256)
+        for path in (self.root / module.V7_BUNDLE).rglob("*"):
+            if path.is_file():
+                self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
+                                 module.sha(path))
 
     def test_v6_artifact_report_log_or_exact_source_audit_cannot_be_substituted(self):
         base = self.root / module.V6_BUNDLE
@@ -212,12 +244,15 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             module.freeze(self.root)
         self.assertEqual((self.root / module.MANIFEST).read_bytes(), before)
 
-    def test_v8_binds_complete_v7_without_relabelling_the_observed_outcome(self):
+    def test_v9_binds_complete_v8_without_relabelling_the_observed_outcome(self):
         manifest = module.read(self.root / module.MANIFEST)
         preceding = manifest["previous_ci_evaluation"]
         audit = module.read(self.root / module.PREVIOUS_AUDIT)
         self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
         self.assertNotEqual(preceding["source_commit"], manifest["original_v6_ci_evaluation"]["source_commit"])
+        self.assertNotEqual(preceding["source_commit"], manifest["original_v7_ci_evaluation"]["source_commit"])
+        self.assertEqual(module.PREVIOUS_EVALUATED_COMMIT, "fb2082980ea4b4bccb9fab50098f627ae4582d57")
+        self.assertEqual(preceding["integration"], audit["results"]["integration"])
         self.assertEqual(preceding["quality_status"], audit["model_quality_status"])
         self.assertEqual(len(preceding["workflow_conclusions"]), 10)
         self.assertTrue(preceding["complete_model_report_coverage"])
@@ -226,8 +261,8 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
                                  module.sha(path))
 
-    def test_v7_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
-        path = self.root / module.PREVIOUS_AUDIT
+    def assert_replay_rejects_relabelled_audit(self, audit_path, hash_constant, verify):
+        path = self.root / audit_path
         original_bytes, original = path.read_bytes(), module.read(path)
         mutations = (
             lambda value: value.update(model_quality_status="passed" if value["model_quality_status"] == "failed" else "failed"),
@@ -243,10 +278,16 @@ class FrozenCurrentInputsTests(unittest.TestCase):
                 mutate(changed)
                 write(path, changed)
                 with self.subTest(mutation=index), \
-                     mock.patch.object(module, "PREVIOUS_AUDIT_SHA256", module.sha(path)), self.assertRaises(ValueError):
-                    module.previous_ci_evaluation(self.root)
+                     mock.patch.object(module, hash_constant, module.sha(path)), self.assertRaises(ValueError):
+                    verify(self.root)
         finally:
             path.write_bytes(original_bytes)
+
+    def test_v7_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
+        self.assert_replay_rejects_relabelled_audit(module.V7_AUDIT, "V7_AUDIT_SHA256", module.original_v7_ci_evaluation)
+
+    def test_v8_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
+        self.assert_replay_rejects_relabelled_audit(module.PREVIOUS_AUDIT, "PREVIOUS_AUDIT_SHA256", module.previous_ci_evaluation)
 
     def test_changed_sources_workflows_canonical_inputs_or_archives_fail(self):
         names = ["concept_engine/selection_policy.py", "knowledge_service/evaluation_acceptance.py",

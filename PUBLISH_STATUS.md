@@ -4,63 +4,72 @@ Implementation and evidence are published in
 [PR #7](https://github.com/kotenev/keum-3d-vr/pull/7), based on the separate
 [PR #6](https://github.com/kotenev/keum-3d-vr/pull/6) branch.
 
-## Last completely retained live evaluation: v7
+## Last completely retained live evaluation: v8
 
-Evaluated head `edde252a3b9002fc144b61bb2d6ec9536f06fac6` and GitHub merge
-checkout `80d4f195711365d3a331f036579a1d178b2a8f6e` have the same source tree.
-Integration passed its original gates: fixture raw 32/32 and pipeline 32/32,
-former holdout raw 27/28 and pipeline 28/28, challenge raw 34/35 and pipeline
-36/36. The challenge has one no-context case without a model call.
+Evaluated head `fb2082980ea4b4bccb9fab50098f627ae4582d57` and GitHub merge
+checkout `fafbdbeff99daad8172dd5dbb806eefe3df45afe` have the same source tree.
+Eight of ten workflows and eleven of fourteen jobs succeeded. RAG and
+integration failed the original model-quality gates; all execution completed.
 
-Both exposed 60-case regressions failed the original correct raw-abstention
-gate: bilingual 13/20 (65%), isolated 15/20 (75%), minimum 85%. Their raw exact
-scores were 52/60 and 50/60, and pipeline exact scores were 54/60 and 55/60.
-All five suites had zero false abstentions, invalid or unavailable responses,
-fallbacks and budget exhaustion. These are quality failures, not execution
-failures, and policy corrections are not counted as correct model responses.
+| Suite | Raw exact | Pipeline exact | Correct raw abstentions | Original gates |
+| --- | ---: | ---: | ---: | --- |
+| Bilingual | 55/60 | 59/60 | 16/20 | Failed: 80% below 85% |
+| Isolated | 53/60 | 58/60 | 15/20 | Failed: 75% below 85% |
+| Fixture | 32/32 | 32/32 | 8/8 | Passed |
+| Former holdout | 23/28 | 26/28 | 3/8 | Failed: 37.5% below 75% |
+| Challenge | 33/35 | 34/36 | 9/11 | Passed |
 
-The same commit passed 639 concept-engine tests, 87 Lean declarations,
+All 215 model calls completed, with zero false raw abstentions among 148
+positive cases, zero invalid or unavailable responses, fallback and budget
+exhaustion. One challenge case has no context and no model call; its correct
+pipeline abstention does not count as a model response. Integration preserved
+`accepted=false`, `execution_failures=[]`, and the former-holdout quality failure.
+
+The complete original package contains 243 files, including 242 bound files,
+13 original ZIP archives and 14 full job logs. Exact-source replay verifies
+integrity while retaining `model_quality_status=failed`. See the
+[v8 report](mkdocs/ci-validation-v8-2026-12-06.md),
+[complete package](data/selector_v8_ci_2026-12-06/README.md), and
+[216-case analysis](data/selector_v8_error_analysis_2026-12-06/README.md).
+The original v7 and earlier failures remain separately retained.
+
+The same v8 commit passed 656 concept-engine tests, 87 Lean declarations,
 12 WebXR, 5 offline and 6 editorial scenarios, and strict documentation build.
-Nine of ten workflows and eleven of thirteen jobs succeeded. The complete
-original v7 package contains 216 bound files, 12 original ZIP archives and
-13 full job logs. Exact-source replay verifies its integrity while retaining
-`model_quality_status=failed`. See the
-[v7 report](mkdocs/ci-validation-v7-2026-12-06.md) and its complete 216-case
-analysis in `data/selector_v7_error_analysis_2026-12-06/`.
+The new full-production-graph WebXR scenario passed all seven checks with
+1,400 nodes, 22,113 edges and all 581 concepts. Native controller selection,
+search without graph reduction, session reentry and desktop restoration
+passed in Chromium/IWER. Original screenshots and diagnostics are retained;
+this is emulation, not physical-headset qualification or headset performance.
 
-## Current implementation: v8
+## Current implementation: v9
 
-Final prepublication validation passed **926/926 tests**, with no skips,
-including 656 concept-engine tests. All 151 implementation files and the
-checkpoint remained unchanged. Both offline suites retain all 40/40 positive
-contexts, and the strict documentation build passed. Full logs and the
-separate no-inference policy replay are in
-`data/selector_v8_validation_2026-12-06/`.
+[v9](mkdocs/selector-v9-2026-12-06.md) puts the existing missing-data blockers
+first in the model instruction and clarifies exact named-subject selection
+for direct lookup/classification while retaining relationship questions.
+It also recognizes additional requests for measured fields and experimental
+evidence found in the complete v8 integration results. The model still sees
+all retrieved records and the unchanged allowed-ID schema. Raw responses are
+preserved before the separately measured policy correction.
 
-[v8](mkdocs/selector-v8-2026-12-06.md) preserves factual requirements across
-concessive caveats, limits missing-field negation to the relevant clause,
-retains named subjects in compact model hints and scopes missing-field hints
-to the requested subjects. The prompt requires actual subject-specific facts
-before selecting stored text. Synthetic examples cover neighbor-field
-borrowing without adding benchmark answers to the prompt.
+Final local validation passed **963/963 tests with no skips** across all eight
+groups: concept engine 688, knowledge service 63, validation 88, Web/XR 20,
+reconstruction 65, vector 4, astronomy 11, evidence 24. All 152 implementation
+files and the checkpoint remained unchanged. Both offline suites preserve
+complete positive context 40/40. Independent synthetic matrices passed 29/29
+and 5/5 after their original failures were retained. Applying v9 policy to
+the 216 old v8 contexts changes pipeline exact 209/216 to 213/216, with no
+new missing-data blockers among 148 positive cases. This is not new inference.
+The first local full-suite attempt lacked OpenCV; its original failed logs
+are retained separately from the successful run after installing the declared
+reconstruction dependency. See the [complete local package](data/selector_v9_validation_2026-12-06/README.md).
 
-Model acceptance binds the original runtime JSON, observed model metadata,
-inference configuration and response replay. Integration rejects changed
-temperature, output limits, format, retries and time budgets. The retained
-runtime evidence records an observed pinned environment; it does not establish
-continuous attestation throughout inference.
-
-A separate WebXR scenario loads all 1400 canonical graph nodes and 22,113
-edges, checks native rendering and raycast selection, search, session reentry
-and portable diagnostics. It supplements the existing controlled 12-check
-fixture. A real Chromium/IWER run of this new scenario is required in CI;
-its local tests do not establish browser or physical-headset qualification.
-
-Checkpoint v8 retains the full v7, v6 and earlier history with every bound
-failure. Model weights, questions, labels, inference limits and quality
-thresholds are unchanged. New live results belong to the new source commit
-and are reported in the PR and its GitHub Actions artifacts. Recorded model
-responses from v7 cannot establish that v8 passes.
+Checkpoint v9 retains the complete v8, separately identified original v7,
+v6 and earlier evaluations with every bound failure. The evidence workflow
+replays all four full v5-v8 packages with their original quality outcomes.
+Model weights, questions, labels, inference limits and quality thresholds
+are unchanged. New live results belong to the new source commit and are
+reported in the PR and its GitHub Actions artifacts. Replaying stored v8
+responses cannot establish that the v9 model passes.
 
 Publication does not imply a merge to `main`, independent human review,
 physical-headset qualification, or empirical scientific validation.

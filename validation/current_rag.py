@@ -29,9 +29,11 @@ from selection_policy import CONTEXT_VERSION, POLICY_VERSION
 from validation.frozen_rag_archive import bounded_archive, canonical_path, strict_json
 from validation.rag_regression import write_new
 
-MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v8.json")
-PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v7.json")
-PREVIOUS_SHA256 = "4294c654c4107ccd000982580527742e97dd77e3e205cb8fa24e9eba73eb50d4"
+MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v9.json")
+PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v8.json")
+PREVIOUS_SHA256 = "053b5fdcfcefa36fa7da7ef8573467f3b10108d49c036abed997b73c505da4f6"
+V7_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v7.json")
+V7_MANIFEST_SHA256 = "4294c654c4107ccd000982580527742e97dd77e3e205cb8fa24e9eba73eb50d4"
 V6_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v6.json")
 V6_MANIFEST_SHA256 = "7a839df263bf1d0aef921df49a38d276bb1f265244e8c8a6505021a5e00b7147"
 V5_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v5.json")
@@ -51,12 +53,20 @@ V6_AUDIT = Path("data/selector_v6_bundle_audit_2026-12-06.json")
 V6_AUDIT_SHA256 = "f5e3192b11a62709379af4a6ecde0bfe6be638f2cf7fa2a34d85cdd59470ced6"
 V6_EVALUATED_COMMIT = "d534d4f095e4681945528d794307e7bf3229bb17"
 V6_CHECKOUT_COMMIT = "b41759840ab6cb1c1e993b678b2af89489ab2925"
-PREVIOUS_BUNDLE = Path("data/selector_v7_ci_2026-12-06")
-PREVIOUS_BUNDLE_SHA256 = "f032a2e84b9a9531a8567c0cadc403fa82b600ab871c814ca740d273544c1afc"
-PREVIOUS_AUDIT = Path("data/selector_v7_bundle_audit_2026-12-06.json")
-PREVIOUS_AUDIT_SHA256 = "b083e08b9228e9c46fb96027b9834064cf9ec8e4cc88a44fde30fb4053b1add6"
-PREVIOUS_EVALUATED_COMMIT = "edde252a3b9002fc144b61bb2d6ec9536f06fac6"
-PREVIOUS_CHECKOUT_COMMIT = "80d4f195711365d3a331f036579a1d178b2a8f6e"
+V7_BUNDLE = Path("data/selector_v7_ci_2026-12-06")
+V7_BUNDLE_SHA256 = "f032a2e84b9a9531a8567c0cadc403fa82b600ab871c814ca740d273544c1afc"
+V7_AUDIT = Path("data/selector_v7_bundle_audit_2026-12-06.json")
+V7_AUDIT_SHA256 = "b083e08b9228e9c46fb96027b9834064cf9ec8e4cc88a44fde30fb4053b1add6"
+V7_EVALUATED_COMMIT = "edde252a3b9002fc144b61bb2d6ec9536f06fac6"
+V7_CHECKOUT_COMMIT = "80d4f195711365d3a331f036579a1d178b2a8f6e"
+PREVIOUS_BUNDLE = Path("data/selector_v8_ci_2026-12-06")
+# Pinned to the complete original v8 package and its exact-source audit.
+# Its quality failures remain part of the immutable predecessor evaluation.
+PREVIOUS_BUNDLE_SHA256 = "ee2524041c94a130dc2aa490e9d82872b5d0cdef7cb9720d263511bd0538ed52"
+PREVIOUS_AUDIT = Path("data/selector_v8_bundle_audit_2026-12-06.json")
+PREVIOUS_AUDIT_SHA256 = "8c2d56cf94cdef6e71717199b4b3eea876789c693113c0f28faa648f39d3caaf"
+PREVIOUS_EVALUATED_COMMIT = "fb2082980ea4b4bccb9fab50098f627ae4582d57"
+PREVIOUS_CHECKOUT_COMMIT = "fafbdbeff99daad8172dd5dbb806eefe3df45afe"
 ROLE = "exposed_regression_after_two_isolated_failures"
 SUITE_FILES = ("author-catalog.json", "benchmark.json", "declaration.json", "intake.json",
                "model-metadata.json", "protocol.json", "seal.json")
@@ -102,9 +112,9 @@ def checkout_sha(root):
 def previous_manifest(root):
     require(sha(root / PREVIOUS) == PREVIOUS_SHA256, "The published previous implementation checkpoint changed")
     previous = read(root / PREVIOUS)
-    require(previous["previous_freeze_manifest"] == V6_MANIFEST.as_posix() and
-            previous["previous_freeze_manifest_sha256"] == V6_MANIFEST_SHA256,
-            "The published v7 checkpoint must retain its original v6 predecessor")
+    require(previous["previous_freeze_manifest"] == V7_MANIFEST.as_posix() and
+            previous["previous_freeze_manifest_sha256"] == V7_MANIFEST_SHA256,
+            "The published v8 checkpoint must retain its original v7 predecessor")
     require(sha(canonical_path(root, previous["previous_freeze_manifest"])) ==
             previous["previous_freeze_manifest_sha256"], "An earlier implementation checkpoint changed")
     for field in ("historical_manifest_files_sha256", "canonical_inputs_sha256_at_freeze"):
@@ -366,77 +376,80 @@ def original_v6_ci_evaluation(root):
             "verification_scope": "pinned_complete_v6_snapshot_and_exact_evaluated_source_replay_record_not_rescored_with_current_code"}
 
 
-def previous_ci_evaluation(root):
-    """Retain the complete v7 observations without re-scoring them with v8.
+def _retained_ci_evaluation(root, *, version, manifest_path, manifest_sha256,
+                            bundle_path, bundle_sha256, audit_path, audit_sha256,
+                            evaluated_commit, checkout_commit):
+    """Reconcile a pinned historical snapshot with its original exact-source audit.
 
-    The bundle and its exact-source replay are immutable by hash. Independently
-    reconcile that replay with every saved inference summary and acceptance
-    result, including failures; no success is inferred from artifact integrity.
+    This records the actual suite and integration outcomes, including failures.
+    Advancing the current selector never rescores or relabels the old responses.
     """
+    require(all(re.fullmatch(r"[0-9a-f]{64}", value) for value in (bundle_sha256, audit_sha256)),
+            f"The complete {version} bundle and audit identities are pending original CI completion")
     from evidence_tools.bundle import file_inventory
 
-    directory = root / PREVIOUS_BUNDLE
-    require(sha(directory / "bundle.json") == PREVIOUS_BUNDLE_SHA256,
-            "The complete preceding v7 evidence bundle changed")
-    require(sha(root / PREVIOUS_AUDIT) == PREVIOUS_AUDIT_SHA256,
-            "The preceding v7 exact-source audit changed")
-    bundle, audit = read(directory / "bundle.json"), read(root / PREVIOUS_AUDIT)
+    directory = root / bundle_path
+    require(sha(directory / "bundle.json") == bundle_sha256,
+            f"The complete preceding {version} evidence bundle changed")
+    require(sha(root / audit_path) == audit_sha256,
+            f"The preceding {version} exact-source audit changed")
+    bundle, audit = read(directory / "bundle.json"), read(root / audit_path)
     require(bundle["schema"] == "keum.ci-evidence-bundle.v1" and
             bundle["repository"] == "kotenev/keum-3d-vr" and
-            bundle["head_sha"] == PREVIOUS_EVALUATED_COMMIT and
-            bundle["checkout_sha"] == PREVIOUS_CHECKOUT_COMMIT,
-            "The preceding v7 source commit or complete evidence identity changed")
+            bundle["head_sha"] == evaluated_commit and
+            bundle["checkout_sha"] == checkout_commit,
+            f"The preceding {version} source commit or complete evidence identity changed")
     require(file_inventory(directory) == bundle["files_sha256"],
-            "The complete preceding v7 evidence file set or bytes changed")
+            f"The complete preceding {version} evidence file set or bytes changed")
     require(audit["schema"] == "keum.ci-evidence-bundle-audit.v1" and
             audit["status"] == "retained_evidence_verified" and
             all(audit[field] == bundle[field] for field in ("head_sha", "head_tree_sha", "checkout_sha")) and
             all(audit[field] is False for field in ("new_model_inference", "new_browser_execution",
                 "new_kernel_execution", "network_and_child_process_calls_allowed_in_replay", "independent_human_validation")) and
             audit["git_replacement_objects_disabled"] is True,
-            "The preceding v7 replay source or verification scope changed")
+            f"The preceding {version} replay source or verification scope changed")
     required_sources = {"concept", "reconstruction", "mkdocs", "lean", "offline-webxr",
                         "first-isolated-replay", "evidence-audit", "complete-preserved-evidence", "rag", "integration"}
     source_names = [source["name"] for source in bundle["sources"]]
     require(len(source_names) == len(set(source_names)) and set(source_names) == set(audit["sources"]) == required_sources,
-            "A preceding v7 workflow or its failure was omitted")
+            f"A preceding {version} workflow or its failure was omitted")
     for source in bundle["sources"]:
         observed = audit["sources"][source["name"]]
         require(observed["run_id"] == source["run_id"] and
                 observed["run_attempt"] == source["run_attempt"] and
                 observed["workflow_conclusion"] == source["conclusion"],
-                "A preceding v7 workflow outcome was relabelled")
+                f"A preceding {version} workflow outcome was relabelled")
     reports = {report["name"]: report for report in bundle["reports"]}
     require(len(reports) == len(bundle["reports"]) and set(reports) == set(audit["results"]) and
             set(SUITES).issubset(reports) and "integration" in reports,
-            "A preceding v7 model report or its integration result was omitted")
+            f"A preceding {version} model report or its integration result was omitted")
     for name in SUITES:
         descriptor, result = reports[name], audit["results"][name]
         require(descriptor["kind"] == "rag" and descriptor["source"] == "rag" and descriptor["suite"] == name,
-                "A preceding v7 exposed suite was replaced")
+                f"A preceding {version} exposed suite was replaced")
         summary = read(canonical_path(directory, descriptor["summary"]))
-        require(summary["manifest"] == PREVIOUS.as_posix() and summary["manifest_sha256"] == PREVIOUS_SHA256 and
-                summary["checkout_sha"] == PREVIOUS_CHECKOUT_COMMIT and summary["audit_error"] is None and
+        require(summary["manifest"] == manifest_path.as_posix() and summary["manifest_sha256"] == manifest_sha256 and
+                summary["checkout_sha"] == checkout_commit and summary["audit_error"] is None and
                 summary["independent_holdout"] is False and summary["independent_human_validation"] is False and
                 summary["new_model_inference"] is True and
                 result == dict(summary["recorded_response_audit"], independent_holdout=False,
                                independent_human_validation=False),
-                "The preceding v7 suite result differs from its original inference or replay")
+                f"The preceding {version} suite result differs from its original inference or replay")
         require(result["case_count"] == 60 and
                 result["configured_gates"] == read(root / SUITES[name]["package"] / "protocol.json")["thresholds"] and
                 summary["process_exit_code"] == (0 if result["gates_passed"] else 1) and
                 summary["status"] == ("passed" if result["gates_passed"] else "failed"),
-                "The preceding v7 complete suite outcome or original gates changed")
+                f"The preceding {version} complete suite outcome or original gates changed")
     descriptor, integration = reports["integration"], audit["results"]["integration"]
     require(descriptor["kind"] == descriptor["source"] == "integration",
-            "The preceding v7 integration report was replaced")
+            f"The preceding {version} integration report was replaced")
     acceptance = read(canonical_path(directory, descriptor["acceptance"]))
     acceptance.pop("observed_at_utc", None)
     require(integration == acceptance and set(integration["suites"]) == {"fixture", "holdout", "challenge"},
-            "The preceding v7 integration differs from its captured acceptance")
+            f"The preceding {version} integration differs from its captured acceptance")
     model_reports = [report for report in bundle["reports"] if report["kind"] in {"rag", "integration"}]
     require(len(model_reports) == 3 and audit["complete_model_report_coverage"] is True,
-            "The preceding v7 full model report coverage changed")
+            f"The preceding {version} full model report coverage changed")
     failed_reports = sorted(report["name"] for report in model_reports
                       if audit["results"][report["name"]].get("gates_passed") is False or
                       audit["results"][report["name"]].get("accepted") is False)
@@ -446,15 +459,30 @@ def previous_ci_evaluation(root):
             audit["model_quality_status"] == ("failed" if failed_reports or failed_sources else "passed") and
             audit["ci_workflow_status"] == ("passed" if all(source["conclusion"] == "success" for source in bundle["sources"])
                                              else "failed"),
-            "The preceding v7 model or workflow quality outcome was relabelled")
-    return {"directory": PREVIOUS_BUNDLE.as_posix(), "bundle_sha256": PREVIOUS_BUNDLE_SHA256,
-            "audit": PREVIOUS_AUDIT.as_posix(), "audit_sha256": PREVIOUS_AUDIT_SHA256,
-            "source_commit": PREVIOUS_EVALUATED_COMMIT, "checkout_commit": PREVIOUS_CHECKOUT_COMMIT,
+            f"The preceding {version} model or workflow quality outcome was relabelled")
+    return {"directory": bundle_path.as_posix(), "bundle_sha256": bundle_sha256,
+            "audit": audit_path.as_posix(), "audit_sha256": audit_sha256,
+            "source_commit": evaluated_commit, "checkout_commit": checkout_commit,
             "integrity_status": "verified", "quality_status": audit["model_quality_status"],
             "complete_model_report_coverage": True,
             "workflow_conclusions": {name: result["workflow_conclusion"] for name, result in audit["sources"].items()},
             "suites": {name: audit["results"][name] for name in SUITES}, "integration": integration,
-            "verification_scope": "pinned_complete_v7_snapshot_and_exact_evaluated_source_replay_record_not_rescored_with_current_code"}
+            "verification_scope": f"pinned_complete_{version}_snapshot_and_exact_evaluated_source_replay_record_not_rescored_with_current_code"}
+
+def original_v7_ci_evaluation(root):
+    """Retain v7 under its own fixed identity after v8 becomes the predecessor."""
+    return _retained_ci_evaluation(root, version="v7", manifest_path=V7_MANIFEST,
+        manifest_sha256=V7_MANIFEST_SHA256, bundle_path=V7_BUNDLE, bundle_sha256=V7_BUNDLE_SHA256,
+        audit_path=V7_AUDIT, audit_sha256=V7_AUDIT_SHA256,
+        evaluated_commit=V7_EVALUATED_COMMIT, checkout_commit=V7_CHECKOUT_COMMIT)
+
+
+def previous_ci_evaluation(root):
+    """Retain the complete observed v8 evaluation without re-scoring it with v9."""
+    return _retained_ci_evaluation(root, version="v8", manifest_path=PREVIOUS,
+        manifest_sha256=PREVIOUS_SHA256, bundle_path=PREVIOUS_BUNDLE, bundle_sha256=PREVIOUS_BUNDLE_SHA256,
+        audit_path=PREVIOUS_AUDIT, audit_sha256=PREVIOUS_AUDIT_SHA256,
+        evaluated_commit=PREVIOUS_EVALUATED_COMMIT, checkout_commit=PREVIOUS_CHECKOUT_COMMIT)
 
 
 def historical_bindings(root, previous):
@@ -470,12 +498,14 @@ def historical_bindings(root, previous):
     original_v4 = original_v4_exposed_evaluation(root)
     original_v4_integration = original_v4_integration_evaluation(root)
     original_v6 = original_v6_ci_evaluation(root)
+    original_v7 = original_v7_ci_evaluation(root)
     preceding = previous_ci_evaluation(root)
-    for directory in (V4_EVALUATION, V4_INTEGRATION, PREVIOUS_BUNDLE):
+    for directory in (V4_EVALUATION, V4_INTEGRATION, V7_BUNDLE, PREVIOUS_BUNDLE):
         for path in sorted((root / directory).rglob("*")):
             if path.is_file():
                 name = path.relative_to(root).as_posix()
                 evaluations[name] = sha(canonical_path(root, name))
+    evaluations[V7_AUDIT.as_posix()] = sha(root / V7_AUDIT)
     evaluations[PREVIOUS_AUDIT.as_posix()] = sha(root / PREVIOUS_AUDIT)
     old_manifests = {path.relative_to(root).as_posix(): sha(path)
                      for path in sorted((root / "data").glob("rag_selection_policy_freeze_*.json"))
@@ -483,7 +513,7 @@ def historical_bindings(root, previous):
     require(PREVIOUS.as_posix() in old_manifests and
             "data/rag_selection_policy_freeze_2026-12-04-attribution.json" in old_manifests,
             "Both prior implementation checkpoints are required")
-    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, preceding
+    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, original_v7, preceding
 
 
 def freeze(root=ROOT):
@@ -495,7 +525,7 @@ def freeze(root=ROOT):
     for contract in contracts.values():
         validate_benchmark(read(root / contract["benchmark"]), graph)
     bindings = implementation_files(root, previous)
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, preceding = historical_bindings(root, previous)
     inherited = {key: value for key, value in previous.items()
                  if key not in {"previous_exposed_evaluation", "previous_integration_evaluation"}}
     manifest = {**inherited, "schema": "keum.rag_implementation_freeze.v1",
@@ -510,12 +540,13 @@ def freeze(root=ROOT):
                 "original_v4_exposed_evaluation": original_v4,
                 "original_v4_integration_evaluation": original_v4_integration,
                 "original_v6_ci_evaluation": original_v6,
+                "original_v7_ci_evaluation": original_v7,
                 "previous_ci_evaluation": preceding,
                 "isolated_suite_files_sha256": {name: value for contract in contracts.values() for name, value in contract["files_sha256"].items()},
                 "canonical_inputs_sha256_at_freeze": {name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS},
                 "suites": contracts, "independent_holdout": False, "independent_human_validation": False,
                 "implementer_had_read_challenge_cases_at_freeze": True,
-                "change_scope": "Selector v8 preserves facts across concessive caveats, scopes missing-field negation, retains named subjects in compact hints and recognizes additional literal measurement, schedule and page requests; portable model acceptance binds original runtime bytes, observed model metadata, inference configuration and exact response replay; production-graph WebXR is tested separately; the complete v7 and earlier evaluations remain preserved without changing model weights, gold, budgets or thresholds",
+                "change_scope": "Selector v9 puts missing-data diagnostics before subject selection, clarifies direct-subject versus relationship selection, and adds generic literal-evidence checks for measured fields, confidence intervals, effect sizes and experimental reports; the complete v8 evaluation and separately identified v7 and earlier evaluations remain preserved without changing records, model weights, response schema, inference options, gold, budgets or thresholds",
                 "runtime_identity": runtime_identity(),
                 "validation": {"live_regression_status": "not_run_at_implementation_freeze", "independent_human_validation": False},
                 "independent_evaluation_status": "Both first isolated-author evaluations failed; their original artifacts, gold and gates are preserved. All current uses are exposed regressions."}
@@ -543,13 +574,14 @@ def verify(root=ROOT):
     bindings = implementation_files(root, previous)
     require(bindings == manifest["implementation_files_sha256"] and digest(bindings) == manifest["implementation_digest_sha256"],
             "Current implementation, helper, test or workflow differs from freeze")
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, preceding = historical_bindings(root, previous)
     require(failures == manifest["historical_failure_files_sha256"] and
             evaluations == manifest["historical_evaluation_files_sha256"] and
             checkpoints == manifest["historical_manifest_files_sha256"] and
             original_v4 == manifest["original_v4_exposed_evaluation"] and
             original_v4_integration == manifest["original_v4_integration_evaluation"] and
             original_v6 == manifest["original_v6_ci_evaluation"] and
+            original_v7 == manifest["original_v7_ci_evaluation"] and
             preceding == manifest["previous_ci_evaluation"] and
             "previous_exposed_evaluation" not in manifest and "previous_integration_evaluation" not in manifest,
             "Historical evidence binding set changed")

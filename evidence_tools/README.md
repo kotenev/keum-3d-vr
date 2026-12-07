@@ -16,16 +16,19 @@ python -m evidence_tools.bundle \
 python -m evidence_tools.bundle \
   --package data/selector_v7_ci_2026-12-06 \
   --output build/selector-v7-bundle-audit.json
+python -m evidence_tools.bundle \
+  --package data/selector_v8_ci_2026-12-06 \
+  --output build/selector-v8-bundle-audit.json
 ```
 
 По умолчанию проверяется `data/selector_v5_ci_2026-12-06/bundle.json`. Можно
 указать другой каталог через `--package`, репозиторий с исходными Git objects —
 через `--repository`. Отчёт следует сохранять **вне** неизменяемого комплекта.
 
-## Независимая проверка трёх сохранённых версий
+## Отдельная проверка четырёх сохранённых версий
 
 Workflow `.github/workflows/evidence-bundle.yml` запускает отдельные matrix jobs
-для `v5`, `v6` и `v7` с `fail-fast: false`. Каждый job проверяет свой полный комплект,
+для `v5`, `v6`, `v7` и `v8` с `fail-fast: false`. Каждый job проверяет свой полный комплект,
 повторяет подсчёт его исходным кодом и сравнивает все результаты с сохранённым
 аудитом. Исторический неуспех качества обязателен для каждого из этих комплектов:
 
@@ -34,10 +37,12 @@ Workflow `.github/workflows/evidence-bundle.yml` запускает отдель
 | v5 | `a6c42eb650904e10a2b7c97e2cde182e401503d5` | Challenge: 6/24 ложных отказов, 25% при максимуме 10%. |
 | v6 | `d534d4f095e4681945528d794307e7bf3229bb17` | Fixture: 4/24, 16,67%; challenge: 7/24, 29,17%; исходный максимум 10%. |
 | v7 | `edde252a3b9002fc144b61bb2d6ec9536f06fac6` | Bilingual: правильные raw отказы 13/20, 65%; isolated: 15/20, 75%; исходный минимум 85%. Интеграционная приёмка успешна. |
+| v8 | `fb2082980ea4b4bccb9fab50098f627ae4582d57` | Bilingual: правильные raw отказы 16/20, 80%; isolated: 15/20, 75%; исходный минимум 85%. Former holdout: 3/8, 37,5% при минимуме 75%; интеграционная приёмка не пройдена. |
 
 Job summary выводит фактические `diagnostic_failures` или `gate_failures` сохранённого аудита после
 их сравнения с новым точным replay. Артефакты получают разные имена:
-`keum-complete-preserved-evidence-v5`, `keum-complete-preserved-evidence-v6` и `keum-complete-preserved-evidence-v7`.
+`keum-complete-preserved-evidence-v5`, `keum-complete-preserved-evidence-v6`,
+`keum-complete-preserved-evidence-v7` и `keum-complete-preserved-evidence-v8`.
 Успешный job подтверждает целостность свидетельств; текущие реальные ответы
 модели проверяются отдельными RAG и integration workflows. Удаление исторического
 failure или замена его успешным результатом приводит к ошибке проверки.

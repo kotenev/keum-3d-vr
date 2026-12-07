@@ -119,7 +119,7 @@ class NamedScopeTests(unittest.TestCase):
             with self.subTest(query=query):
                 result = grounded_answer(context(query, target), choose())
                 self.assertEqual(result["selection_policy"]["contract"]["version"],
-                                 "subject_first_registry_selection.v9")
+                             "subject_first_registry_selection.v10")
                 self.assertEqual(result["selection_policy"]["contract"]["intent"], "registry_lookup")
                 self.assertEqual(result["selection_status"], "abstained")
                 self.assertEqual(result["selected_concept_ids"], [])
@@ -1056,6 +1056,183 @@ class SelectorProjectionTests(unittest.TestCase):
         hints = selector_request_hints(pool)
         self.assertEqual([field["field"] for field in hints["requested_fields"]], ["origin_author", "origin_year"])
         self.assertNotIn("missing_literal_fields", hints)
+
+
+class AngularSpeedGrammarTests(unittest.TestCase):
+    def selected(self, question, description, *others):
+        target = node("synthetic:rotor", "Copper Rotor", description)
+        pool = context(question, target, *others)
+        return pool, grounded_answer(pool, choose(target["id"]))
+
+    def test_complete_unit_request_does_not_depend_on_the_word_measured(self):
+        for query in (
+                "Какую скорость вращения в оборотах в минуту установили для Copper Rotor с помощью измерительного прибора?",
+                "Give the angular velocity of Copper Rotor in rad / s.",
+                "Report Copper Rotor in rpm.",
+                "Какая угловая скорость Copper Rotor в градусах в секунду?",
+                "State the rotational rate of Copper Rotor in revolutions per minute."):
+            with self.subTest(query=query):
+                pool, result = self.selected(query, "A symbolic diagram with no measurement.")
+                self.assertEqual([field["field"] for field in selection_contract(pool)["requested_fields"]],
+                                 ["measured_rotation_speed"])
+                self.assertEqual(selector_request_hints(pool)["missing_literal_fields"], ["measured_rotation_speed"])
+                self.assertEqual(result["selected_concept_ids"], ["synthetic:rotor"])
+                self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_finite_angular_values_with_compound_units_remain_usable(self):
+        for unit in ("RPM", "rps", "rev / min", "rad / s", "rad min^-1", "rad s-1", "rad s⁻¹",
+                     "rad s^−1", "deg/s", "° / s", "degrees per second", "radians per minute",
+                     "оборотов в минуту", "оборота в секунду", "рад / с", "рад с^-1",
+                     "градусов в секунду"):
+            with self.subTest(unit=unit):
+                pool, result = self.selected("Give the angular velocity of Copper Rotor in rad/s.",
+                                             "Rotation speed is 0.25 " + unit + ".")
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+                self.assertNotIn("missing_literal_fields", selector_request_hints(pool))
+        _, result = self.selected("Укажи угловую скорость Copper Rotor в оборотах в минуту.",
+                                  "Угловая скорость равна 0 оборотов в минуту.")
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+
+    def test_acceleration_angle_and_nonfinite_values_cannot_supply_a_rate(self):
+        for description in ("Rotation speed is 240 degrees.", "Rotation speed is 240.",
+                            "Rotation speed is 240 rpm/s.", "Rotation speed is 240 rpm / s.",
+                            "Rotation speed is 240 rad/s².", "Rotation speed is 240 rad / s^2.",
+                            "Rotation speed is 240 rad s^-2.", "Rotation speed is 240 degrees per second squared.",
+                            "Rotation speed is 240 degrees per second per second.",
+                            "Rotation speed is 240 rpmotor.", "Rotation speed is 1e309 rpm.",
+                            "Rotation speed is NaN rpm.", "Rotation speed is Infinity rad/s."):
+            with self.subTest(description=description):
+                _, result = self.selected("Give the angular speed of Copper Rotor in rad/s.", description)
+                self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_denied_planned_and_other_subject_values_are_not_measurements(self):
+        for description in ("Rotation speed is not 240 rpm.", "No rotation speed of 240 rpm was measured.",
+                            "A planned rotation speed of 240 rpm.", "Target rotation speed is 240 rpm.",
+                            "The predicted rotation speed is 240 rpm.",
+                            "Another device has a rotation speed of 240 rpm.",
+                            "Скорость вращения не измерена; 240 оборотов в минуту планируется.",
+                            "Rotation speed is 240 rpm, but this value is unmeasured."):
+            with self.subTest(description=description):
+                _, result = self.selected("Report Copper Rotor in rpm.", description)
+                self.assertEqual(result["effective_concept_ids"], [])
+        foreign = node("synthetic:foreign", "Cobalt Rotor", "Rotation speed is 240 rpm.")
+        pool, result = self.selected("Report Copper Rotor in rpm.", "A symbolic rotor.", foreign)
+        self.assertEqual(selector_request_hints(pool)["missing_literal_fields"], ["measured_rotation_speed"])
+        self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_unrelated_unknown_field_does_not_erase_a_rotation_value(self):
+        for description in ("The author is unknown, but rotation speed is 240 rpm.",
+                            "Rotation speed is 240 rpm, but the author is unknown.",
+                            "No adverse events were observed; rotation speed is 240 rpm.",
+                            "Автор неизвестен, но угловая скорость равна 25 рад/с."):
+            with self.subTest(description=description):
+                _, result = self.selected("Give the angular speed of Copper Rotor in rpm.", description)
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+
+    def test_denied_angular_equality_cannot_supply_a_measurement(self):
+        for description in ("Rotation speed is not exactly 240 rpm.",
+                            "Rotation speed is not equal to 240 rpm.",
+                            "Rotation speed does not equal 240 rpm.",
+                            "Rotation speed isn't precisely 240 rpm.",
+                            "Rotation speed doesn't equal 240 rpm.",
+                            "Rotation speed is not precisely equal to 240 rad/s.",
+                            "Угловая скорость не составляет 240 оборотов в минуту.",
+                            "Угловая скорость не составила 240 оборотов в минуту.",
+                            "Угловая скорость составляет не ровно 240 оборотов в минуту."):
+            with self.subTest(description=description):
+                pool, result = self.selected("Give the measured rotation speed of Copper Rotor in rpm.", description)
+                self.assertEqual(selector_request_hints(pool)["missing_literal_fields"], ["measured_rotation_speed"])
+                self.assertEqual(result["selected_concept_ids"], ["synthetic:rotor"])
+                self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_additive_negation_and_angular_bounds_retain_literal_cues(self):
+        # A lower/upper bound is a literal rate cue; the selector must still
+        # decide whether a bound answers the actual question. These checks do
+        # not convert the bound into an exact equality or independent evidence.
+        for description in ("Rotation speed is not only 240 rpm, it is stable.",
+                            "Rotation speed is not less than 240 rpm.",
+                            "Rotation speed is not more than 240 rpm.",
+                            "Угловая скорость составляет не менее 240 оборотов в минуту.",
+                            "Угловая скорость составляет не более 240 оборотов в минуту.",
+                            "The length is not exactly 2 meters; rotation speed is 240 rpm.",
+                            "The length is not equal to 2 meters; rotation speed is 240 rpm.",
+                            "Rotation speed is 0 rpm.", "Angular velocity is -2 rad/s."):
+            with self.subTest(description=description):
+                pool, result = self.selected("Give the measured rotation speed of Copper Rotor in rpm.", description)
+                self.assertNotIn("missing_literal_fields", selector_request_hints(pool))
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+
+    def test_separate_recorded_rate_survives_an_angular_equality_denial(self):
+        for denied, stated in (
+                ("Rotation speed is not equal to 240 rpm.", "Rotation speed is 250 rpm."),
+                ("Угловая скорость не составляет 240 оборотов в минуту.",
+                 "Угловая скорость составляет 250 оборотов в минуту.")):
+            with self.subTest(denied=denied):
+                pool, result = self.selected("Give the measured rotation speed of Copper Rotor in rpm.",
+                                             denied + " " + stated)
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+                self.assertEqual(selection_contract(pool)["record_field_support"][0]["literal_field_cues"],
+                                 {"measured_rotation_speed": [stated]})
+
+    def test_negated_request_and_presence_question_do_not_require_values(self):
+        for query in ("Do not give the rotation speed in rpm; quote the description of Copper Rotor.",
+                      "Не указывай угловую скорость в рад/с; процитируй описание Copper Rotor.",
+                      "Is the angular speed of Copper Rotor recorded in rad/s?",
+                      "Указана ли скорость вращения Copper Rotor в оборотах в минуту?",
+                      "Describe the symbolic rotation speed category of Copper Rotor."):
+            with self.subTest(query=query):
+                pool, _ = self.selected(query, "Rotation speed is unknown.")
+                self.assertEqual(selection_contract(pool)["requested_fields"], [])
+                self.assertNotIn("missing_literal_fields", selector_request_hints(pool))
+        for query in ("Do not omit the angular speed of Copper Rotor in rad/s.",
+                      "Не забудь указать скорость вращения Copper Rotor в оборотах в минуту."):
+            pool, result = self.selected(query, "A symbolic rotor.")
+            self.assertEqual(selector_request_hints(pool)["missing_literal_fields"], ["measured_rotation_speed"])
+            self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_compound_rate_does_not_create_an_independent_angle(self):
+        query = "Укажи угловую скорость Copper Rotor в градусах в секунду."
+        pool, result = self.selected(query, "Угловая скорость равна 25 градусов в секунду.")
+        self.assertEqual([field["field"] for field in selection_contract(pool)["requested_fields"]], ["measured_rotation_speed"])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+        query = "Укажи точный угол и угловую скорость Copper Rotor в градусах в секунду."
+        pool, result = self.selected(query, "Угол равен 30 градусов. Угловая скорость равна 25 градусов в секунду.")
+        self.assertEqual([field["field"] for field in selection_contract(pool)["requested_fields"]],
+                         ["measured_angle", "measured_rotation_speed"])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+
+    def test_conversion_requires_only_the_complete_angular_dimension(self):
+        pool, result = self.selected("Convert the angular speed of Copper Rotor to degrees per second.",
+                                      "Copper Rotor angular speed is 2 rad/s.")
+        self.assertEqual(selection_contract(pool)["calibration_requirements"], ["angular_speed"])
+        self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
+        pool, result = self.selected("Convert the angular speed of Copper Rotor to degrees per second.",
+                                      "Copper Rotor angle is 2 degrees.")
+        self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_units_inside_a_title_do_not_become_a_factual_request(self):
+        target = node("synthetic:title", "RPM-12 Angular Speed", "An unverified symbolic registry description.")
+        pool = context("Quote the description of RPM-12 Angular Speed.", target)
+        self.assertEqual(selection_contract(pool)["requested_fields"], [])
+        self.assertEqual(grounded_answer(pool, choose(target["id"]))["effective_concept_ids"], [target["id"]])
+
+    def test_repeated_russian_and_english_time_denominators_are_not_rates(self):
+        for description in ("Угловое ускорение равно 240 градусов в секунду в секунду.",
+                            "Угловое ускорение равно 240 оборотов в минуту за секунду.",
+                            "The rotor was accelerated at 240 rotations per minute each second.",
+                            "Rotation speed increases by 240 rpm every second."):
+            with self.subTest(description=description):
+                _, result = self.selected("Give the angular speed of Copper Rotor in rad/s.", description)
+                self.assertEqual(result["effective_concept_ids"], [])
+
+    def test_negated_angular_clause_does_not_contaminate_other_conversion(self):
+        for query in ("Do not give rotation speed in rad/s; convert Copper Rotor to meters.",
+                      "Do not give rotation speed in rpm; convert Copper Rotor to meters.",
+                      "Не указывай угловую скорость в градусах в секунду; вырази длину Copper Rotor в метрах."):
+            with self.subTest(query=query):
+                pool, result = self.selected(query, "Copper Rotor length is 2 meters.")
+                self.assertEqual(selection_contract(pool)["calibration_requirements"], ["length"])
+                self.assertEqual(result["effective_concept_ids"], ["synthetic:rotor"])
 
 
 if __name__ == "__main__":

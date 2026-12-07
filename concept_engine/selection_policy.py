@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v9"
+POLICY_VERSION = "subject_first_registry_selection.v10"
 SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v4"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
@@ -216,7 +216,13 @@ _UNIT_FAMILIES = {
     "energy": (r"(?:[µμumk]?J|(?:мк|м|к)?Дж|(?i:(?:micro|milli|kilo)?joules?|(?:микро|милли|кило)?джоул(?:ь|я|ей|ях|и)))", {"joule", "joules", "джоуль", "джоуля", "джоулях", "джоулей"}),
     "frequency": (r"(?:[mkMGT]?Hz|[мкМГ]?Гц|(?i:(?:milli|kilo|mega|giga)?hertz|(?:милли|кило|мега|гига)?герц(?:а|ов|ах|ы)?))", {"hertz", "герц", "герца", "герцах", "герцов"}),
     "electric_current": (r"(?:[µμumk]?A|(?:мк|м|к)?А|(?i:(?:micro|milli|kilo)?amperes?|amps?|(?:микро|милли|кило)?ампер(?:а|ов|ах|ы)?))", {"ampere", "amperes", "amp", "amps", "ампер", "ампера", "амперах", "амперы", "амперов"}),
-    "angular_speed": (r"(?i:rpm|rps|rev/(?:min|s)|rad/s|об/(?:мин|с)|рад/с|(?:revolutions?|rotations?)\s+per\s+(?:minute|second)|обор(?:от|ота|отов)\s+в\s+(?:минуту|секунду))", {"rpm", "rps", "revolutions", "rotations", "оборотов", "оборота"}),
+    # A complete angle/turn-per-time unit denotes a rate. Keep its separator:
+    # token sets lose '/' and miss Russian case forms such as 'в оборотах'.
+    "angular_speed": (r"(?i:rpm|rps|(?:rev|rad|deg|°|об|рад|град)\s*/\s*(?:min|s|мин|с)"
+                      r"|(?:rev|rad|deg|°|об|рад|град)\s+(?:[·*]\s*)?(?:min|s|мин|с)\s*(?:\^\s*[-−]\s*1|[-−]\s*1|⁻¹)"
+                      r"|(?:revolutions?|rotations?|radians?|degrees?)\s+per\s+(?:minute|second)s?"
+                      r"|(?:оборот(?:а|ов|ах|ы)?|радиан(?:а|ов|ах|ы)?|градус(?:а|ов|ах|ы)?)\s+(?:в|за)\s+(?:минуту|секунду))",
+                      {"rpm", "rps"}),
     "angle": (r"(?:°|(?i:degrees?|градус(?:а|ов|ах|ы)?))", {"degree", "degrees", "градус", "градуса", "градусах", "градусов"}),
 }
 _NUMBER = r"(?<![\w.])[+-]?(?:\d+(?:[.,]\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
@@ -224,8 +230,19 @@ _NUMBER = r"(?<![\w.])[+-]?(?:\d+(?:[.,]\d+)?|\.\d+)(?:[eE][+-]?\d+)?"
 # of a compound unit cannot supply a different physical dimension.
 _UNIT_END = (
     r"(?!\w)(?!\s*(?:[/^·*]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]))"
-    r"(?!\s*(?i:(?:per|squared|cubed)\b|на\s+(?:метр\w*|секунд\w*|час\w*|квадрат\w*|куб\w*)\b|в\s+(?:квадрат\w*|куб\w*)\b))"
+    r"(?!\s*(?i:(?:per|squared|cubed)\b|(?:each|every)\s+(?:second|minute|hour)s?\b"
+    r"|на\s+(?:метр\w*|секунд\w*|час\w*|квадрат\w*|куб\w*)\b"
+    r"|(?:в|за)\s+(?:(?:кажд\w*)\s+)?(?:секунд\w*|минут\w*|час\w*)\b|в\s+(?:квадрат\w*|куб\w*)\b))"
 )
+_DENIED_ANGULAR_VALUE = re.compile(
+    # Bind the denial to a number with a complete angular-rate unit. A
+    # different quantity's caveat, 'not only', or a stated bound ('not less
+    # than') does not negate this rate's literal cue.
+    r"(?:\b(?:not|isn['’]t|wasn['’]t|aren['’]t|weren['’]t|doesn['’]t|don['’]t|didn['’]t)\s+"
+    r"(?:(?:exactly|precisely)\s+)?(?:(?:equal(?:s)?(?:\s+to)?)\s+)?(?:(?:exactly|precisely)\s+)?"
+    r"|\bне\s+(?:(?:точно|ровно|в\s+точности)\s+)?"
+    r"(?:(?:равн\w*|составля\w*|составил\w*)\s+)?(?:(?:точно|ровно|в\s+точности)\s+)?)"
+    + _NUMBER + r"\s*(?:" + _UNIT_FAMILIES["angular_speed"][0] + r")" + _UNIT_END, re.I)
 _DENIED_CALIBRATION = re.compile(
     r"\b(?:not|no|without|unmeasured|uncalibrated|unknown|unspecified|unestablished)\b"
     r"|\b(?:не|нет|без)\b|неустановлен|неизвестн|неопредел[её]н", re.I)
@@ -242,7 +259,7 @@ _QUANTITY_WORDS = {
     "mass": {"mass", "масса"}, "length": {"length", "distance", "длина", "расстояние"},
     "energy": {"energy", "энергия"}, "frequency": {"frequency", "частота"},
     "electric_current": {"current", "currents", "ток", "тока", "токи"},
-    "angular_speed": {"speed", "rotation", "скорость", "вращение"},
+    "angular_speed": {"speed", "velocity", "rotation", "скорость", "вращение", "вращения"},
     "angle": {"angle", "угол"},
 }
 
@@ -289,7 +306,7 @@ _MEASUREMENTS = {
     "frequency": ("frequency", r"\bfrequenc(?:y|ies)\b|\bчастот\w*"),
     "charge": ("electric_charge", r"\bcharge\b|\bзаряд\w*"),
     "current": ("electric_current", r"\bcurrents?\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b"),
-    "rotation_speed": ("angular_speed", r"\b(?:rotation(?:al)?|angular)\s+speeds?\b|\bскорост\w*\s+вращени\w*|\bуглов\w*\s+скорост\w*"),
+    "rotation_speed": ("angular_speed", r"\b(?:rotation(?:al)?|angular)\s+(?:speeds?|velocit(?:y|ies)|rates?)\b|\bскорост\w*\s+вращени\w*|\bуглов\w*\s+скорост\w*"),
     "magnetic_field": ("magnetic_flux_density", r"\b(?:magnetic[-\s]+(?:field|flux\s+density)|flux\s+density|(?:micro|milli|nano)?teslas?)\b|\b(?:магнитн\w*\s+(?:пол\w*|индукци\w*)|(?:микро|милли|нано)?тесл\w*)"),
     "electric_field": ("electric_field_strength", r"\b(?:electric(?:al)?[-\s]+field(?:\s+strength)?|volts?\s+per\s+met(?:er|re)s?)\b|\b(?:напряж[её]нност\w*\s+(?:электрическ\w*\s+)?пол\w*|электрическ\w*\s+пол\w*|вольт\w*\s+на\s+метр\w*)"),
 }
@@ -585,6 +602,12 @@ def _electric_field_unit_requested(text):
     return bool(re.search(_UNIT_FAMILIES["electric_field_strength"][0] + _UNIT_END, text, re.I))
 
 
+def _angular_speed_unit_requested(text):
+    """Find complete rate units, never bare turns, an angle or acceleration."""
+    return bool(re.search(r"(?<!\w)(?:" + _UNIT_FAMILIES["angular_speed"][0] + r")" + _UNIT_END,
+                          text))
+
+
 def _requested_fields(names, query=""):
     # Full names are masked before intent detection. A number, 'Page' or
     # 'Degree' inside a title is not automatically a request for that field.
@@ -635,13 +658,19 @@ def _requested_fields(names, query=""):
             and not (assertion_lookup and formula_topic and not precise_formula)):
         fields.append({"field": "formula"})
     for quantity, (family, pattern) in _MEASUREMENTS.items():
-        quantity_text = (scientific_text if quantity in {"magnetic_field", "electric_field"} else
+        quantity_text = (scientific_text if quantity in {"magnetic_field", "electric_field", "rotation_speed"} else
                          _CURRENT_ADJECTIVE.sub("", text) if quantity == "current" else text)
+        if quantity == "angle":
+            # 'Угловая скорость' is a rate, not a simultaneous angle request.
+            # A separately stated angle remains in the text and is checked.
+            quantity_text = re.sub(_MEASUREMENTS["rotation_speed"][1], " ", quantity_text, flags=re.I)
         unit_requested = bool(_UNIT_FAMILIES[family][1].intersection(words(quantity_text)))
         if quantity == "electric_field":
             unit_requested = _electric_field_unit_requested(quantity_text)
         if quantity == "magnetic_field":
             unit_requested |= bool(re.search(r"\b(?:in|в)\s+(?:t|тл)\b", quantity_text, re.I))
+        if quantity == "rotation_speed":
+            unit_requested = _angular_speed_unit_requested(quantity_text)
         direct_quantity_question = re.search(r"^(?:what\s+is\s+(?:the\s+)?|каков[ао]?\s+)(?:" + pattern + r")", quantity_text, re.I)
         # In English 'current measured diameter' uses current as an adjective,
         # not as an additional electric quantity. A unit, plural noun or an
@@ -651,7 +680,7 @@ def _requested_fields(names, query=""):
                 r"|\bcurrent\s+(?:value|measurement|is|equals)\b|\bток(?:а|у|ом|и|ов|ах|ами)?\b", quantity_text, re.I):
             continue
         quantity_present = bool(re.search(pattern, quantity_text, re.I)) or (
-            quantity in {"magnetic_field", "electric_field"} and unit_requested)
+            quantity in {"magnetic_field", "electric_field", "rotation_speed"} and unit_requested)
         if quantity_present and (_VALUE_REQUEST.search(quantity_text) or unit_requested or direct_quantity_question):
             fields.append({"field": "measured_" + quantity, "quantity_family": family,
                            "quantity": quantity})
@@ -750,6 +779,7 @@ _FIELD_CLAUSE_HEADS = {
     "measurement_uncertainty": _MEASUREMENT_UNCERTAINTY.pattern,
     "measured_magnetic_field": _MEASUREMENTS["magnetic_field"][1] + r"|\bB\s*=",
     "measured_electric_field": _MEASUREMENTS["electric_field"][1] + r"|\bE\s*=",
+    "measured_rotation_speed": _MEASUREMENTS["rotation_speed"][1] + r"|(?:ω|omega)\s*=",
     "confidence_interval": _CONFIDENCE_INTERVAL.pattern,
     "experimental_result": _EXPERIMENT.pattern + r"|" + _EFFECT_SIZE.pattern,
     "event_schedule": _SCHEDULE,
@@ -880,8 +910,15 @@ def _experimental_result_statements(sentences, field):
 def _field_statements(row, field):
     description = row["description"]
     kind = field["field"]
-    if kind in {"measured_magnetic_field", "measured_electric_field", "confidence_interval", "experimental_result"}:
+    if kind in {"measured_magnetic_field", "measured_electric_field", "measured_rotation_speed",
+                "confidence_interval", "experimental_result"}:
         sentences = _scientific_field_clauses(description, kind)
+        if kind == "measured_rotation_speed":
+            # A target or explicitly denied speed is not an observed rate.
+            sentences = [sentence for sentence in sentences
+                if not _DENIED_ANGULAR_VALUE.search(sentence) and not re.search(
+                r"\btarget\s+(?:(?:rotation(?:al)?|angular)\s+)?(?:speed|velocity|rate)\b"
+                r"|\bцелев\w*\s+(?:углов\w*\s+)?скорост\w*", sentence, re.I)]
         if kind == "confidence_interval":
             return _confidence_interval_statements(sentences)
         if kind == "experimental_result":
@@ -1032,13 +1069,26 @@ def selection_contract(context):
                                              "scope": "registry_text_only_not_source_identity_verification"})
             else:
                 missing_attribution.append(cid)
-    families = [family for family, (_, aliases) in _UNIT_FAMILIES.items() if aliases.intersection(residual)]
+    families = [family for family, (_, aliases) in _UNIT_FAMILIES.items()
+                if family != "angular_speed" and aliases.intersection(residual)]
     if _electric_field_unit_requested(_query_without_named_labels(context.get("query", ""), names)):
         families.append("electric_field_strength")
         # A metre in volts/metre does not ask for independent length calibration.
         if not re.search(_MEASUREMENTS["length"][1] + r"|" + _MEASUREMENTS["distance"][1],
                          " ".join(residual), re.I):
             families = [family for family in families if family != "length"]
+    angular_text = _scientific_request_text(names, context.get("query", ""))
+    if _angular_speed_unit_requested(angular_text):
+        if "angular_speed" not in families:
+            families.append("angular_speed")
+    # A negated angular clause can still contain the word 'degrees'; remove
+    # that compound-unit alias without adding its cancelled rate demand.
+    angular_raw = _query_without_named_labels(context.get("query", ""), names)
+    if _angular_speed_unit_requested(angular_raw):
+        remaining = re.sub(_MEASUREMENTS["rotation_speed"][1], " ", angular_raw, flags=re.I)
+        remaining = re.sub(_UNIT_FAMILIES["angular_speed"][0] + _UNIT_END, " ", remaining)
+        if not re.search(_MEASUREMENTS["angle"][1], remaining, re.I):
+            families = [family for family in families if family != "angle"]
     conversion_positions = [index for index, word in enumerate(residual) if word in _CONVERSION_WORDS]
     positive_conversion = any(not _NEGATION_WORDS.intersection(residual[max(0, index - 2):index])
                               for index in conversion_positions)

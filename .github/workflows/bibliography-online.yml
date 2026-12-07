@@ -24,15 +24,20 @@ jobs:
       - name: Install PDF extraction tools
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Validate canonical bibliography
+        id: canonical
         run: |
           python3 concept_engine/validate_bibliography.py
           python3 concept_engine/render_bibliography_docs.py --check
       - name: Unit tests
         run: python3 -m unittest discover -s concept_engine -p 'test_*.py' -v
+      - name: Replay preserved metadata drift and explicit publisher review
+        run: python3 -m validation.replay_metadata_drift --output build/bibliography/metadata-drift-replay
       - name: Audit duplicate works and editions
         run: python3 concept_engine/bibliography_dedup.py --fail-on-conflict
       - name: Generate page review queue
         run: python3 concept_engine/page_review.py
+      - name: Export validated canonical bibliography before external metadata checks
+        run: python3 concept_engine/export_bibliography.py
       - name: Query Crossref and Open Library
         run: python3 concept_engine/reconcile_sources.py --online --timeout 12 --pause 0.5 --output build/bibliography/reconciliation-online.json
       - name: Discover new literature
@@ -47,22 +52,22 @@ jobs:
           --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
           --review-evidence data/bibliography_primary_review_2026-12-04/metadata-index-evidence.json
           --review-evidence data/deferred_followup_2026-12-04/metadata-evidence.json
+          --review-evidence data/bibliography_drift_2026-12-07/publisher-evidence.json
           --evidence-mode pinned_metadata_extraction
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
-          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/bibliography_drift_2026-12-07/active-resolutions.json
           --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
           --fail-on-stale-resolutions
           --output build/bibliography/metadata-conflicts.json
-      - name: Export bibliography
-        run: python3 concept_engine/export_bibliography.py
       - name: Recheck located source text (diagnostic, no claim promotion)
+        if: ${{ !cancelled() && steps.canonical.outcome == 'success' }}
         run: python3 concept_engine/check_page_sources.py --online
       - name: Recount artifacts and reject API failures or incomplete exports
         if: always()
         run: >-
           python3 concept_engine/audit_online_bibliography.py --fail-on-error
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
-          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/bibliography_drift_2026-12-07/active-resolutions.json
           --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
       - name: Upload editorial candidate queue
         if: always()

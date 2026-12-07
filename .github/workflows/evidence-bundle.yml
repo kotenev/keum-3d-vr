@@ -11,6 +11,8 @@ on:
       - 'data/selector_v7_bundle_audit_2026-12-06.json'
       - 'data/selector_v8_ci_2026-12-06/**'
       - 'data/selector_v8_bundle_audit_2026-12-06.json'
+      - 'data/selector_v9_ci_2026-12-07/**'
+      - 'data/selector_v9_bundle_audit_2026-12-07.json'
       - '.github/workflows/evidence-bundle.yml'
   push:
     branches: [main]
@@ -24,6 +26,8 @@ on:
       - 'data/selector_v7_bundle_audit_2026-12-06.json'
       - 'data/selector_v8_ci_2026-12-06/**'
       - 'data/selector_v8_bundle_audit_2026-12-06.json'
+      - 'data/selector_v9_ci_2026-12-07/**'
+      - 'data/selector_v9_bundle_audit_2026-12-07.json'
       - '.github/workflows/evidence-bundle.yml'
   workflow_dispatch:
 permissions:
@@ -34,11 +38,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [v5, v6, v7, v8]
+        include:
+          - {version: v5, date: '2026-12-06', quality: failed}
+          - {version: v6, date: '2026-12-06', quality: failed}
+          - {version: v7, date: '2026-12-06', quality: failed}
+          - {version: v8, date: '2026-12-06', quality: failed}
+          - {version: v9, date: '2026-12-07', quality: passed}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       EVIDENCE_VERSION: ${{ matrix.version }}
+      EVIDENCE_DATE: ${{ matrix.date }}
+      EXPECTED_QUALITY: ${{ matrix.quality }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -51,39 +62,48 @@ jobs:
           set -euo pipefail
           mkdir -p build/complete-evidence
           python -m unittest evidence_tools.test_bundle -v 2>&1 | tee build/complete-evidence/tests.log
-      - name: Audit the complete preserved snapshot including its failed quality gate
+      - name: Audit the complete preserved snapshot and its original quality outcome
         run: >-
           python -m evidence_tools.bundle
-          --package data/selector_${{ matrix.version }}_ci_2026-12-06
+          --package data/selector_${{ matrix.version }}_ci_${{ matrix.date }}
           --output build/complete-evidence/replay.json
-      - name: Keep historical quality failure explicit
+      - name: Keep historical passing and failing outcomes explicit
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           version = os.environ['EVIDENCE_VERSION']
+          date = os.environ['EVIDENCE_DATE']
+          expected_quality = os.environ['EXPECTED_QUALITY']
           result = json.loads(Path('build/complete-evidence/replay.json').read_text())
-          recorded = json.loads(Path(f'data/selector_{version}_bundle_audit_2026-12-06.json').read_text())
+          recorded = json.loads(Path(f'data/selector_{version}_bundle_audit_{date}.json').read_text())
           for field in ('head_sha', 'head_tree_sha', 'checkout_sha', 'ci_workflow_status',
                         'model_quality_status', 'model_quality_failures', 'failed_model_sources',
                         'complete_model_report_coverage', 'results'):
               assert result[field] == recorded[field], field
           assert result['status'] == 'retained_evidence_verified'
-          assert result['ci_workflow_status'] == result['model_quality_status'] == 'failed'
+          assert result['ci_workflow_status'] == result['model_quality_status'] == expected_quality
           assert result['complete_model_report_coverage'] is True
-          assert result['model_quality_failures'] and result['failed_model_sources']
+          if expected_quality == 'failed':
+              assert result['model_quality_failures'] and result['failed_model_sources']
+          else:
+              assert expected_quality == 'passed'
+              assert not result['model_quality_failures'] and not result['failed_model_sources']
           for field in ('new_model_inference', 'new_browser_execution', 'new_kernel_execution'):
               assert result[field] is False, field
           diagnostics = {
               name: (recorded['results'][name].get('diagnostic_failures') or recorded['results'][name].get('gate_failures'))
               for name in recorded['model_quality_failures']
           }
-          assert diagnostics and all(diagnostics.values()), 'Historical failure details are required'
+          if expected_quality == 'failed':
+              assert diagnostics and all(diagnostics.values()), 'Historical failure details are required'
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               summary.write(f'## Preserved {version} evidence\n\n')
               summary.write('All retained artifacts and exact-source report replays verified.\n\n')
               summary.write(f"Evaluated source commit: `{recorded['head_sha']}`.\n\n")
-              summary.write(f'**Historical {version} model quality remains FAILED.**\n\n')
+              summary.write(f'**Historical {version} quality thresholds: {expected_quality.upper()}.**\n\n')
+              if expected_quality == 'passed':
+                  summary.write('Passing thresholds do not imply error-free answers or independent validation.\n\n')
               for name, failures in diagnostics.items():
                   for failure in failures:
                       summary.write(f'- **{name}:** {failure}\n')

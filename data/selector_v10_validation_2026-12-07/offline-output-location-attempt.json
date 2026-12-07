@@ -1,0 +1,10 @@
+{
+  "status": "stopped_before_evaluation",
+  "commands": [
+    "python -m validation.current_rag offline --suite bilingual_2026_12_04 --output data/selector_v10_validation_2026-12-07/offline-bilingual-final.json",
+    "python -m validation.current_rag offline --suite isolated_2026_12_06 --output data/selector_v10_validation_2026-12-07/offline-isolated-final.json"
+  ],
+  "error": "ValueError: Do not write evaluation outputs into frozen inputs or implementation",
+  "resolution": "Execute into build/ and archive the complete results afterward, leaving the output guard unchanged.",
+  "new_model_inference": false
+}

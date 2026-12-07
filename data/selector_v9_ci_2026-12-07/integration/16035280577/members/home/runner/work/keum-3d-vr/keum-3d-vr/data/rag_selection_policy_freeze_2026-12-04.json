@@ -1,0 +1,45 @@
+{
+  "schema": "keum.rag_implementation_freeze.v1",
+  "frozen_at": "2026-12-04T07:47:37.529613+00:00",
+  "baseline_commit": "e2a0823e6dc8de29c05aae921732d695181e3889",
+  "policy_version": "named_registry_scope_and_units.v2",
+  "implementation_files_sha256": {
+    "concept_engine/selection_policy.py": "8e9ec04b024223c582ead7998932fce430c12d73a49cd1863cae41103e023335",
+    "concept_engine/grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "concept_engine/knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+    "concept_engine/knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+    "concept_engine/evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f",
+    "knowledge_service/api.py": "498e4f1a16fdc7678624bd003d09f6b82846954d5abcfa4058ca66c80e301389",
+    "concept_engine/test_selection_policy.py": "5e388ce0c33ecae6b598b5dcfa1e93b1d5eb00582bcd668cc735b2f9ce3b5d55",
+    "concept_engine/test_grounded_answer.py": "ca6d94376b4b7b582c9d5f9cab135ffa69df8577b35ac5b18ca7dbf0e2f8c3a3",
+    "concept_engine/test_evaluate_selection.py": "8e231a4eee5287c2903fdcacbaeca183a0e3c0ebd8a700062c8e6cf9a6c5bb8a",
+    "concept_engine/test_knowledge_platform.py": "a33e2cf1c5ac1ae5f3e934aeec9a4d800fb9cf4f7909b5ade0ea249e84b859b1"
+  },
+  "implementation_digest_sha256": "d742cb05527793e960b1f66386c1e12ade6f3288df1d8b90544f73213f08c060",
+  "previous_freeze_manifest": "data/rag_selection_policy_freeze_2026-12-03.json",
+  "previous_freeze_manifest_sha256": "6e7aec6833f09802b246cc37c9f697a217640a0ea57d9996963e514108508ca5",
+  "historical_failure_files_sha256": {
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/artifact-audit.json": "15311ed6d6ede59bd457c98c0f8c2fbdc8774ff35a23f6478aba552e3d66ac59",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/challenge-live.json.gz": "e5440fdc72a41bef3c071aeec3746edf29203283195b6d77d38c308d1950c04b",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/challenge-preflight.json": "36a1874a5c66e2d258df8337d0e5a600eb1a8d0b38c0770f7012287ef3ab0925",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/holdout-live.json.gz": "cd46c5369b5a1cfef05e303d40d20229158a5f75d194fbebe6d18fa9dafe6ec3",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/live.json.gz": "74663d8b9975bd8f4fe3fd83d5de389fadf46a2884f89293cd0fd67a11040a3b",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/ollama-models.json": "6d04cc5b4ab81bbed9d611e06090a78064ef96c4dd1e09f6da9070f25c34214d",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/provenance.json": "0340305933d5720a78565ee900238b60067740f64d3038262960cef6986076eb",
+    "data/rag_evaluation_runs/2026-12-04-e2a0823-original/workflow-outcomes.json": "87b353a807efa1fad34752a50dc1ea5c93f90e74abe56ef0d2b1df633fce82e8"
+  },
+  "challenge_path": "data/rag_selection_challenge_2026-12-03.json",
+  "challenge_file_sha256_announced_before_implementation": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+  "implementer_had_read_challenge_cases_at_freeze": true,
+  "challenge_independent_human_validation": false,
+  "evaluation_role": "exposed_regression_after_policy_revision",
+  "change_scope": "Ten exact Russian noun forms for quote requests and five generic contract tests. No benchmark identifiers, gold labels, threshold changes or model-response edits. Original failed challenge preserved.",
+  "validation": {
+    "targeted_tests": 95,
+    "command": "python -m unittest test_selection_policy test_grounded_answer test_knowledge_platform test_evaluate_selection",
+    "working_directory": "concept_engine",
+    "result": "passed",
+    "claim": "Contract regression after inspecting the original challenge; not independent generalization or a fresh model measurement"
+  },
+  "metric_contract": "Raw model selection, false/correct abstention, and existing gates are not corrected by policy. End-to-end results and policy changes are separate. No historical gold, threshold or report file modified."
+}

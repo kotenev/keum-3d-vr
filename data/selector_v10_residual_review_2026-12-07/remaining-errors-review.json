@@ -1,0 +1,568 @@
+{
+  "schema": "keum.remaining-rag-errors-review.v1",
+  "reviewed_at": "2026-12-07T19:03:22.062554+00:00",
+  "status": "seven_original_pipeline_mismatches_classified",
+  "scope": "AI review of seven pipeline mismatches against unchanged AI-authored gold in two exposed v10 RAG suites. No new inference, rescoring, gold changes, source-code changes or threshold changes. Integration suites are outside this review.",
+  "evaluated_commit": "9cc4f8b27161720d45e0638bfa0546e776990767",
+  "checkout_commit": "7904a9f13a3cb067a750032366db69b194a03218",
+  "source_workflow_run": {
+    "id": 47892312947,
+    "url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47892312947",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "job_ids": [
+      146885552511,
+      146885553081
+    ]
+  },
+  "partial_review_sha256": "90fe54d735624e1891c19f85f008c3ebdec9b3431b4d189dfc32710c5c75147f",
+  "catalog": {
+    "path": "data/catalog.json",
+    "git_commit": "9cc4f8b27161720d45e0638bfa0546e776990767",
+    "sha256": "1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b",
+    "matches_evaluated_git_blob": true
+  },
+  "new_model_inference": false,
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "scientific_validation": false,
+  "gold_changed": false,
+  "thresholds_changed": false,
+  "alternative_scoring_applied": false,
+  "causal_code_regression_claim": false,
+  "sources": {
+    "bilingual_2026_12_04": {
+      "artifact_id": 16094106793,
+      "archive_path_relative_to_collection": "ci_audit_v10/rag/16094106793/artifact.zip",
+      "archive_sha256": "3a87dce162cce185452ffd4dc8783effbda59adedec25f4d00960ecf401562b9",
+      "report_member": "build/current-rag/inference/live.json",
+      "report_sha256": "50f58c73694eb57541bbcab7db4e0879c3be883e7a24dc585db2cfbfe49286f0",
+      "benchmark_member": "data/isolated_rag_2026-12-04/benchmark.json",
+      "benchmark_sha256": "e51ebe1925d786d3af4480a734ad49cbdf0735e675a53477f3ea10879e51b788",
+      "declaration_member": "data/isolated_rag_2026-12-04/declaration.json",
+      "declaration_sha256": "3d6538b596639875bca3f541528d606b8573e43f009b850194ceb7586707b969",
+      "declared_suite_author": "isolated_ai_agent:/root/isolated_rag_author",
+      "declared_labels_review_status": "AI author self-check against the registry packet; no independent human review",
+      "case_count": 60,
+      "pipeline_exact_count": 58,
+      "original_gates_passed": true,
+      "original_gate_failures": []
+    },
+    "isolated_2026_12_06": {
+      "artifact_id": 16093876698,
+      "archive_path_relative_to_collection": "ci_audit_v10/rag/16093876698/artifact.zip",
+      "archive_sha256": "2c9bef73103f3e2ef00f09f9e2885391742f150e7eb7fb9f1a6fc69d106b7317",
+      "report_member": "build/current-rag/inference/live.json",
+      "report_sha256": "192cb917ea34fc9b9764fc1913c3051b3f0bd37ae58b4cb0f7f552b23b1e1906",
+      "benchmark_member": "data/isolated_rag_2026-12-06/benchmark.json",
+      "benchmark_sha256": "85916a78553e790a3fe7f896d6613b868785b230ba6464218bba58d8e6e02103",
+      "declaration_member": "data/isolated_rag_2026-12-06/declaration.json",
+      "declaration_sha256": "ac5c5152b50ead964b6d7bdc99890dbb4f15b1751c718371699184a6a1c0a317",
+      "declared_suite_author": "ChatGPT separate AI author /root/isolated_suite_author (no inherited conversation)",
+      "declared_labels_review_status": "AI author self-review against packet only; no independent human review",
+      "case_count": 60,
+      "pipeline_exact_count": 55,
+      "original_gates_passed": true,
+      "original_gate_failures": []
+    }
+  },
+  "summary": {
+    "reviewed_suites": 2,
+    "suite_cases": 120,
+    "pipeline_exact_cases_against_original_gold": 113,
+    "pipeline_mismatches_against_original_gold": 7,
+    "category_counts": {
+      "extra_related_records": 3,
+      "false_raw_abstention": 2,
+      "wrong_named_subject": 2
+    },
+    "all_gold_ids_visible_in_all_seven_cases": true,
+    "policy_changed_in_error_cases": 0,
+    "raw_equals_effective_in_error_cases": true,
+    "higher_priority_gold_review_case_ids": [
+      "isolated-20261206-019",
+      "isolated-20261206-027",
+      "isolated-20261206-040"
+    ]
+  },
+  "gold_review_scope_ru": "Во всех семи случаях gold создан ИИ и не прошёл независимую человеческую проверку. Наличие текста в карточке подтверждает лишь содержание реестра. Повышенный приоритет проверки у вопросов о broader framework, broad subject и области модификатора within the model. Эти замечания не меняют исходные семь ошибок и опубликованные оценки.",
+  "cases": [
+    {
+      "suite": "bilingual_2026_12_04",
+      "id": "isolated-ai-20261204-003",
+      "query": "Где находится карточка по спектральной химии и линиям Фраунгофера, привязанная к печатной странице 220?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:544"
+      ],
+      "raw_selected_ids": [
+        "concept:543",
+        "concept:544"
+      ],
+      "effective_selected_ids": [
+        "concept:543",
+        "concept:544"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:543\",\"concept:544\"]}"
+      },
+      "selection_status": "accepted",
+      "answer_status": "grounded_selection",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:543",
+        "concept:544",
+        "concept:566",
+        "concept:517",
+        "concept:503",
+        "concept:511",
+        "concept:530",
+        "concept:532"
+      ],
+      "visible_context_sha256": "d71646e6cfb96d667c4edac403aebd1dad8a57eb3da2abde252d93e5fb4962df",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:544",
+          "label": "Babbitt: spectral chemistry and Fraunhofer lines",
+          "excerpt": "Источниковедческая карточка по иллюстрации 1000001705.jpg, печатная страница 220. Babbitt: spectral chemistry and Fraunhofer lines. Наблюдаемая схема или математически описываемый феномен; точность авторской интерпретации требует отдельной проверки.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [
+        {
+          "concept_id": "concept:543",
+          "label": "Babbitt: solar spectrum figure 167",
+          "excerpt": "Источниковедческая карточка по иллюстрации 1000001705.jpg, печатная страница 220. Babbitt: solar spectrum figure 167. Наблюдаемая схема или математически описываемый феномен; точность авторской интерпретации требует отдельной проверки.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "original_annotation_rationale": "concept:522: This is Plate I’s solar spectrum and Fraunhofer-lines card, for which a printed page is not supplied; it is not the page-220 spectral-chemistry record. concept:544: The label explicitly combines spectral chemistry and Fraunhofer lines, and the description binds it to printed page 220. concept:543: This page-220 record names solar spectrum figure 167, not the separate spectral-chemistry and Fraunhofer-lines card. concept:507: This is Plate II’s chromatic gradation wheel, not spectral chemistry.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "extra_related_records",
+      "category_ru": "Лишняя связанная карточка",
+      "interpretation_ru": "Модель выбрала правильную карточку 544 и дополнительно 543. Обе относятся к одному изображению и странице 220, но только название и текст 544 явно отвечают сочетанию «спектральная химия и линии Фраунгофера». Совпадения источника и страницы недостаточно для тождественности темы.",
+      "gold_support_ru": "Карточка 544 буквально называет spectral chemistry and Fraunhofer lines и указывает печатную страницу 220.",
+      "gold_review_priority": "routine",
+      "gold_review_question_ru": "Независимо проверить, что критерий требует именно карточку по названной теме и исключает соседнюю иллюстрацию solar spectrum figure 167. Номер страницы и научная интерпретация здесь подтверждаются только текстом реестра."
+    },
+    {
+      "suite": "bilingual_2026_12_04",
+      "id": "isolated-ai-20261204-028",
+      "query": "Ищу источниковедческую карточку о распространении и отражении волн в жидкости на печатной странице 410. Какая запись соответствует?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:520"
+      ],
+      "raw_selected_ids": [],
+      "effective_selected_ids": [],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[]}"
+      },
+      "selection_status": "abstained",
+      "answer_status": "insufficient_evidence",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:520",
+        "concept:521",
+        "concept:442",
+        "concept:196",
+        "concept:443",
+        "concept:271",
+        "concept:276",
+        "concept:386"
+      ],
+      "visible_context_sha256": "23bd4b98559574662d0e5f6617ac52083e58ef678dc40392595499782c11b8c4",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:520",
+          "label": "Babbitt: propagation and reflection of liquid waves",
+          "excerpt": "Источниковедческая карточка по иллюстрации 1000001694.jpg, печатная страница 410. Babbitt: propagation and reflection of liquid waves. Наблюдаемая схема или математически описываемый феномен; точность авторской интерпретации требует отдельной проверки.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [],
+      "original_annotation_rationale": "concept:521: Although bound to page 410, this card concerns a spiral color-channel hypothesis, not liquid-wave propagation and reflection. concept:557: This card concerns compound sound vibrations on page 19. concept:520: The label and description name propagation and reflection of liquid waves and give printed page 410. concept:558: This card concerns concentric progressive rings on page 19, not the requested wave topic and page.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "false_raw_abstention",
+      "category_ru": "Ложный отказ модели",
+      "interpretation_ru": "Модель вернула пустой список при наличии в первом видимом результате карточки с требуемой темой и страницей. Политика не превратила выбор в отказ: исходный ответ уже пуст.",
+      "gold_support_ru": "Карточка 520 буквально содержит propagation and reflection of liquid waves и печатную страницу 410. Соседняя 521 относится к гипотезе спирального цветового канала.",
+      "gold_review_priority": "routine",
+      "gold_review_question_ru": "Проверить эквивалентность русской формулировки английскому названию карточки и корректность исходной привязки страницы. Для выбора записи текстовая поддержка прямая; сам первоисточник заново не проверялся."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-019",
+      "query": "What broader author-defined framework contains the entry called Five Density Locks?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:284"
+      ],
+      "raw_selected_ids": [
+        "concept:152"
+      ],
+      "effective_selected_ids": [
+        "concept:152"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:152\"]}"
+      },
+      "selection_status": "accepted",
+      "answer_status": "grounded_selection",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:284",
+        "concept:152",
+        "concept:157",
+        "concept:214",
+        "concept:487",
+        "concept:151",
+        "concept:539",
+        "concept:153"
+      ],
+      "visible_context_sha256": "c62d76344d70f694129b46ce30be4f94bb868d3f2909ae3d56433628363813fa",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:284",
+          "label": "Five Density Locks",
+          "excerpt": "Авторские стадии пламенного тела и уровни Eukatharista. Термин: Five Density Locks.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [
+        {
+          "concept_id": "concept:152",
+          "label": "Density Locks",
+          "excerpt": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Density Locks.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "original_annotation_rationale": "Five Density Locks is explicitly listed under flame-body stages and Eukatharista levels; no undocumented locking mechanism is requested.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "wrong_named_subject",
+      "category_ru": "Подмена названного предмета",
+      "interpretation_ru": "Вместо Five Density Locks (284) выбрана более общая по названию Density Locks (152). Эти записи имеют разные описания категорий: пламенное тело/Eukatharista у 284 и уровни мироздания/матрицы времени у 152. Видимый текст 152 не устанавливает отношение включения именно Five Density Locks.",
+      "gold_support_ru": "Видимая карточка 284 сообщает: «Авторские стадии пламенного тела и уровни Eukatharista. Термин: Five Density Locks». Это поддерживает её использование как источника записанной категории.",
+      "gold_review_priority": "higher",
+      "gold_review_question_ru": "Вопрос «What broader ... framework contains» допускает чтение как запрос отдельной родительской сущности. Проверить, согласован ли gold=[284] с задачей выбора карточки, содержащей категорию; явного графового отношения contains в видимом фрагменте нет. Не считать редакционную категорию научно установленной иерархией."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-021",
+      "query": "How does the catalog qualify the scientific status of Babbitt’s Plate III on magnetic color emissions?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:514"
+      ],
+      "raw_selected_ids": [],
+      "effective_selected_ids": [],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[]}"
+      },
+      "selection_status": "abstained",
+      "answer_status": "insufficient_evidence",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:514",
+        "concept:513",
+        "concept:527",
+        "concept:524",
+        "concept:523",
+        "concept:547",
+        "concept:556",
+        "concept:521"
+      ],
+      "visible_context_sha256": "e71fd0dda523b73c16033a43ff8cba0d5838a019d1c3cd9a86e7fd552e38464c",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:514",
+          "label": "Babbitt Plate III: historical magnetic color emissions",
+          "excerpt": "Источниковедческая карточка по иллюстрации 1000001691.jpg (цветная таблица или композиция без указанной страницы). Babbitt Plate III: historical magnetic color emissions. Авторское историческое утверждение либо символическая схема; научная достоверность не установлена.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [],
+      "original_annotation_rationale": "The Plate III magnetic-emissions record is characterized as a historical assertion or symbolic scheme whose scientific validity is not established.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "false_raw_abstention",
+      "category_ru": "Ложный отказ модели",
+      "interpretation_ru": "Модель отказалась, хотя вопрос просит сообщить квалификацию в каталоге, а карточка 514 прямо содержит такую квалификацию. Требование нового доказательства научной достоверности в вопросе отсутствует.",
+      "gold_support_ru": "Видимая карточка 514 названа Babbitt Plate III: historical magnetic color emissions и содержит: «Авторское историческое утверждение либо символическая схема; научная достоверность не установлена».",
+      "gold_review_priority": "routine",
+      "gold_review_question_ru": "Подтвердить, что задача — процитировать редакционный статус конкретной карточки Plate III. Это не независимая научная оценка утверждения Бэббита; обоснованность статуса требует отдельного источниковедческого рассмотрения."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-027",
+      "query": "In the catalog, what broad cosmological subject does the Embedded Density entry belong to?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:156"
+      ],
+      "raw_selected_ids": [
+        "concept:152",
+        "concept:153",
+        "concept:156",
+        "concept:232",
+        "concept:237",
+        "concept:4"
+      ],
+      "effective_selected_ids": [
+        "concept:152",
+        "concept:153",
+        "concept:156",
+        "concept:232",
+        "concept:237",
+        "concept:4"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:152\",\"concept:153\",\"concept:156\",\"concept:232\",\"concept:237\",\"concept:4\"]}"
+      },
+      "selection_status": "accepted",
+      "answer_status": "grounded_selection",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:156",
+        "concept:400",
+        "concept:396",
+        "concept:152",
+        "concept:153",
+        "concept:4",
+        "concept:232",
+        "concept:237"
+      ],
+      "visible_context_sha256": "5b8d0a66f22b9c115f03d0ef8416b894daf5f115186752d8a5d99d6a354ed01a",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:156",
+          "label": "Embedded Density",
+          "excerpt": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Embedded Density.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [
+        {
+          "concept_id": "concept:152",
+          "label": "Density Locks",
+          "excerpt": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Density Locks.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:153",
+          "label": "Density Axis",
+          "excerpt": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Density Axis.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:4",
+          "label": "Density Levels",
+          "excerpt": "Модель уровней мироздания, матриц времени, миров и переходов. Термин: Density Levels.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:232",
+          "label": "Density Radial Body",
+          "excerpt": "Символические планетарные, звёздные и пространственные соответствия. Термин: Density Radial Body.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:237",
+          "label": "Galactic Density Structure",
+          "excerpt": "Символические планетарные, звёздные и пространственные соответствия. Термин: Galactic Density Structure.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "original_annotation_rationale": "The exact Embedded Density entry describes a model of cosmic levels, time matrices, worlds and transitions.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "extra_related_records",
+      "category_ru": "Избыточное расширение тематической выборки",
+      "interpretation_ru": "Правильная карточка Embedded Density (156) включена, но к ней добавлены пять карточек с близкими словами Density/Levels/Structure. Три описывают ту же общую область, две — пространственные соответствия; они не устанавливают принадлежность именно Embedded Density.",
+      "gold_support_ru": "Карточка 156 прямо описывает «Модель уровней мироздания, матриц времени, миров и переходов» и называет Embedded Density.",
+      "gold_review_priority": "higher",
+      "gold_review_question_ru": "Формулировка broad cosmological subject может провоцировать выбор нескольких тематических записей. Независимо согласовать требуемую гранулярность: источник категории названной записи либо подбор области. Существующий gold и exact-match остаются неизменными."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-028",
+      "query": "What sort of proposed currents does the catalog associate with the entry titled Actual versus Virtual Vortex?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:365"
+      ],
+      "raw_selected_ids": [
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360"
+      ],
+      "effective_selected_ids": [
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:362\",\"concept:363\",\"concept:361\",\"concept:360\"]}"
+      },
+      "selection_status": "accepted",
+      "answer_status": "grounded_selection",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:365",
+        "concept:362",
+        "concept:363",
+        "concept:361",
+        "concept:360",
+        "concept:172",
+        "concept:173",
+        "concept:393"
+      ],
+      "visible_context_sha256": "d128146f388bda8ca50838b786652460ff0cb7e91fba0e67f55821e559c917eb",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:365",
+          "label": "Actual versus Virtual Vortex",
+          "excerpt": "Предполагаемые вихревые и спиральные токи. Термин: Actual versus Virtual Vortex.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [
+        {
+          "concept_id": "concept:362",
+          "label": "Vortex Virtual Field",
+          "excerpt": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Virtual Field.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:363",
+          "label": "Vortex Virtual Deflection Field",
+          "excerpt": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Virtual Deflection Field.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:361",
+          "label": "Vortex Actual Field",
+          "excerpt": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Actual Field.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:360",
+          "label": "Vortex Actual Source Shield",
+          "excerpt": "Предполагаемые вихревые и спиральные токи. Термин: Vortex Actual Source Shield.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "original_annotation_rationale": "The exact comparison-titled record is classified with proposed vortex and spiral currents. The query asks for its category, not undocumented differences between individual fields.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "wrong_named_subject",
+      "category_ru": "Подмена точного заголовка соседними терминами",
+      "interpretation_ru": "Точно названная карточка 365 пропущена; выбраны четыре соседние Vortex-карточки 362, 363, 361, 360. Они содержат ту же общую характеристику вихревых и спиральных токов, но их видимые описания не связывают эту характеристику с записью Actual versus Virtual Vortex.",
+      "gold_support_ru": "Карточка 365 буквально содержит «Предполагаемые вихревые и спиральные токи. Термин: Actual versus Virtual Vortex». Для вопроса о категории именно этого заголовка она является прямым текстовым источником.",
+      "gold_review_priority": "routine",
+      "gold_review_question_ru": "Проверить правило выбора источника: одинаковая категория у соседей не делает их эквивалентными точному заголовку. Категория «предполагаемые токи» описывает реестр и не подтверждает физическое существование этих токов."
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "id": "isolated-20261206-040",
+      "query": "For a comparison of body imagery, which records describe the body–cosmos analogy and seed atoms within the Ecka-Veca Crystal Body model?",
+      "expected_ids_from_unchanged_ai_gold": [
+        "concept:476",
+        "concept:441"
+      ],
+      "raw_selected_ids": [
+        "concept:476",
+        "concept:26",
+        "concept:441"
+      ],
+      "effective_selected_ids": [
+        "concept:476",
+        "concept:26",
+        "concept:441"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:476\",\"concept:26\",\"concept:441\"]}"
+      },
+      "selection_status": "accepted",
+      "answer_status": "grounded_selection",
+      "pipeline_exact_match_against_original_gold": 0.0,
+      "policy_changed": false,
+      "policy_reason": null,
+      "visible_ids": [
+        "concept:26",
+        "concept:441",
+        "concept:295",
+        "concept:161",
+        "concept:476",
+        "concept:181",
+        "concept:33",
+        "concept:244"
+      ],
+      "visible_context_sha256": "6adc7c045c332f8ac52b37b6e7896d0f5d5a8900553baa3c07600d9597f4a549",
+      "full_visible_context_reproduced_from_catalog": true,
+      "all_gold_ids_visible": true,
+      "gold_visible_records": [
+        {
+          "concept_id": "concept:441",
+          "label": "Ecka-Veca Crystal Body Seed Atoms",
+          "excerpt": "Seed Atoms как элементы модели Ecka-Veca Crystal Body.",
+          "status": "registry_description_not_independent_evidence"
+        },
+        {
+          "concept_id": "concept:476",
+          "label": "Body–Cosmos Correspondence",
+          "excerpt": "Символическая аналогия тела и космоса.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "additional_selected_records": [
+        {
+          "concept_id": "concept:26",
+          "label": "Ecka-Veca Crystal Body",
+          "excerpt": "Символические узлы, геометрические шаблоны, дуги и структурные матрицы. Термин: Ecka-Veca Crystal Body.",
+          "status": "registry_description_not_independent_evidence"
+        }
+      ],
+      "original_annotation_rationale": "One description explicitly states a symbolic body–cosmos analogy; the other explicitly treats seed atoms as elements of the Ecka-Veca Crystal Body model.",
+      "independent_gold_review_required": true,
+      "scientific_truth_asserted": false,
+      "category": "extra_related_records",
+      "category_ru": "Лишняя карточка модели в сравнении",
+      "interpretation_ru": "Обе ожидаемые карточки 476 и 441 найдены, но дополнительно выбрана общая Ecka-Veca Crystal Body (26). В её видимом тексте нет ни body–cosmos analogy, ни seed atoms; она даёт только общий контекст модели.",
+      "gold_support_ru": "Карточка 476 прямо сообщает символическую аналогию тела и космоса; 441 прямо называет Seed Atoms элементами модели Ecka-Veca Crystal Body. Эти два компонента вопроса поддержаны по отдельности.",
+      "gold_review_priority": "higher",
+      "gold_review_question_ru": "Независимо проверить область оборота «within the Ecka-Veca Crystal Body model»: относится ли он только к seed atoms либо также к body–cosmos analogy. Карточка 476 сама не устанавливает принадлежность аналогии модели Ecka-Veca. Проверить также, должен ли общий контекст 26 исключаться из выбранных источников."
+    }
+  ]
+}

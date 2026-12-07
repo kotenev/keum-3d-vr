@@ -1,0 +1,1684 @@
+{
+  "schema": "keum.rag_selection_benchmark.v1",
+  "version": "isolated-ai-2026-12-04-v1",
+  "created_at": "2026-12-04T16:14:07.287927+00:00",
+  "annotation_status": "isolated_ai_authored_not_human_validated",
+  "annotation_source": "data/isolated_rag_2026-12-04/author-catalog.json; frozen registry packet only; SHA256 80582a62f14583bc763d947ba0025e6ca02ac4883b1b1d3f77744c775a8a6aa5",
+  "independent_human_validation": false,
+  "registry_text_sha256_at_authoring": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_policy": "require_exact_snapshot",
+  "policy": "Registry-description selection within the frozen supplied snapshot. Positive cases request records directly supported by the supplied labels and descriptions, including named symbolic concepts, described structures, and source metadata. A recorded historical or symbolic claim is not scientific endorsement. Abstention cases request evidence, measurements, procedures, artifacts or metadata that the packet does not provide; their empty gold follows missing textual support, not assumptions about a selector implementation. All labels were self-checked by an isolated AI author; there has been no independent human validation. This is the preregistered diagnostic first run, and failures must remain failures.",
+  "pre_registration": {
+    "preregistered_at": "2026-12-04T16:06:23.146049+00:00",
+    "baseline_commit": "d92edece77c63a5357c6870c2aa746f3d123d116",
+    "author_packet_sha256": "80582a62f14583bc763d947ba0025e6ca02ac4883b1b1d3f77744c775a8a6aa5",
+    "harness_sha256": "e413b4e1aceb7d93671691b14152436fe1df87459ca61cb26d9c47898723a86a",
+    "case_count": 60,
+    "language_counts": {
+      "ru": 30,
+      "en": 30
+    },
+    "kind_counts": {
+      "single": 32,
+      "multi": 8,
+      "abstain": 20
+    },
+    "thresholds": {
+      "min_exact_match": 0.75,
+      "min_end_to_end_exact_match": 0.85,
+      "max_invalid_rate": 0.02,
+      "max_unavailable_rate": 0.0,
+      "max_fallback_rate": 0.0,
+      "min_correct_abstention_rate": 0.85,
+      "max_false_abstention_rate": 0.1
+    },
+    "retrieval": "lexical",
+    "k": 8,
+    "evaluation_timeout_seconds": 1800,
+    "model": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "quality_gate_role": "Diagnostic preregistered first run; failures remain failures and block claims that these thresholds were met.",
+    "protocol_sha256": "c2893abc515b686b4f4d63edb041a665df30a12e169a213b113eb7ec3a534a51"
+  },
+  "suite_author": "isolated_ai_agent:/root/isolated_rag_author",
+  "author_isolation": {
+    "authorship_type": "isolated_ai_agent",
+    "implementation_seen": false,
+    "previous_benchmarks_seen": false,
+    "prior_conversation_seen": false,
+    "model_outputs_seen": false,
+    "retrieval_outputs_seen": false,
+    "evaluation_run_by_author": false,
+    "authoring_inputs": [
+      "data/isolated_rag_2026-12-04/protocol.json",
+      "data/isolated_rag_2026-12-04/author-catalog.json"
+    ],
+    "attestation_scope": "AI author self-attestation under an explicit input-file whitelist; not an external audit or independent human review."
+  },
+  "cases": [
+    {
+      "id": "isolated-ai-20261204-001",
+      "query": "Нужна геометрическая конструкция из колец с общей осью, но разными радиусами и высотами. Где она описана?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:489"
+      ],
+      "relevant_labels": [
+        "Coaxial Ring Stack"
+      ],
+      "candidate_ids": [
+        "concept:490",
+        "concept:489",
+        "concept:466",
+        "concept:316"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:490: This describes radial spokes and links between concentric rings, without the different-height coaxial stack. concept:489: The description explicitly gives coaxial ring structures with different radii and heights. concept:466: This is a set of spiral motifs parameterizable in polar coordinates, not a ring stack. concept:316: Concentric Field Alignment is a symbolic correspondence term and does not specify the requested stack geometry.",
+      "annotation_source_sha256": {
+        "concept:490": "1e46c89c19db139e540771b1b873b89f0de6e520d6dc2c4f9c1c082d25d8b3b2",
+        "concept:489": "7caba40ebd7fd60278a66d1d8fc3c791bee47aab3d1c6c7eff6e2da0f68051ed",
+        "concept:466": "789fcd5035aec0dfbc114730a6e706bb51e15a70f2cc19dcd5a91717059ea682",
+        "concept:316": "4d8cdffe4b50ac4b7e28918b358df9561e263e9ba6b4781a02b65c2a108ef082"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-002",
+      "query": "I am annotating the page-18 illustration with separate references for Hogarth’s line of beauty and the line-of-grace spiral. Which two cards supply those references?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:564",
+        "concept:565"
+      ],
+      "relevant_labels": [
+        "Babbitt: Hogarth line of beauty",
+        "Babbitt: line of grace spiral"
+      ],
+      "candidate_ids": [
+        "concept:566",
+        "concept:564",
+        "concept:559",
+        "concept:565",
+        "concept:560"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:566: Although also on page 18, this card names gradation of curvature, not either of the two specifically requested references. concept:564: The card names Hogarth’s line of beauty and gives printed page 18, matching the first reference. concept:559: This card concerns ovoid gradation of form on page 19. concept:565: The card names the line-of-grace spiral and gives printed page 18, matching the second reference. concept:560: This card concerns Chladni nodal figures on page 7.",
+      "annotation_source_sha256": {
+        "concept:566": "b7a8eed877ef87a4c8dac1f076ae05adabb47fbbb25a628d90a8129328840215",
+        "concept:564": "46d3b19f4be5c0309992aa577e33225b7b078a4004b6963f6d815d22cd4882d7",
+        "concept:559": "1c3ba332f7ae84c827e2c875d67a8cae12bef20fce644e6a4087051237217db1",
+        "concept:565": "b947ced3420084c42d6c96a10940f40b1b6fc136a497c3e4193a7ca3b76ef91c",
+        "concept:560": "5b53121e366831504c56fe1aed850041b9f7ebedcbea674f6ddb4f1e3c6a7f30"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-003",
+      "query": "Где находится карточка по спектральной химии и линиям Фраунгофера, привязанная к печатной странице 220?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:544"
+      ],
+      "relevant_labels": [
+        "Babbitt: spectral chemistry and Fraunhofer lines"
+      ],
+      "candidate_ids": [
+        "concept:522",
+        "concept:544",
+        "concept:543",
+        "concept:507"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:522: This is Plate I’s solar spectrum and Fraunhofer-lines card, for which a printed page is not supplied; it is not the page-220 spectral-chemistry record. concept:544: The label explicitly combines spectral chemistry and Fraunhofer lines, and the description binds it to printed page 220. concept:543: This page-220 record names solar spectrum figure 167, not the separate spectral-chemistry and Fraunhofer-lines card. concept:507: This is Plate II’s chromatic gradation wheel, not spectral chemistry.",
+      "annotation_source_sha256": {
+        "concept:522": "81ece90e1f51e364aa8871c21196f41eac60ddb8ef46e5f7abc5c422bc2bef9b",
+        "concept:544": "b6bc7813edb1b49a18f17f9646f362ea49d713544f38f41eceaee51d723273aa",
+        "concept:543": "a6eabf6fa409f5d0130ffe7fd6b9447dd9756444e274feb7cbb32a3fac134f18",
+        "concept:507": "3199c33cec5e8a839a8cba32a2811688c2e42d8a076a6410c0a45ee539166d42"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-004",
+      "query": "For an index of esoteric anthropology, which entry groups Atma, Buddhi and Manas into a hierarchy?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:419"
+      ],
+      "relevant_labels": [
+        "Atma–Buddhi–Manas"
+      ],
+      "candidate_ids": [
+        "concept:133",
+        "concept:419",
+        "concept:87",
+        "concept:420"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:133: This names Hova Body Identity Stations within an authorial identity/body hierarchy, not the Atma–Buddhi–Manas group. concept:419: The description explicitly presents an Atma, Buddhi and Manas hierarchy in comparative esoteric anthropology. concept:87: This is the Rishi Identity term in the proposed subtle-body category, not the requested three-part hierarchy. concept:420: This describes Antahkarana and Sutratma as symbolic linking structures, not the requested hierarchy.",
+      "annotation_source_sha256": {
+        "concept:133": "c17215e9958cb5087fcf8befa4b6172bceb6573bb2b34fcedee7eeced8687bf5",
+        "concept:419": "ae73a8df7042048d8d6bdd1f1317a0d45bea62ce877eb521b8073ecc11ae612c",
+        "concept:87": "20f82f1a5784de0808a9a3e4aca3d599b9ed85327b1ee8ea0897ac03f9fd09ca",
+        "concept:420": "a6ca57b9fcd08238e2313fbeb78d2d0057ee980b573e4e0c01afeeb36945d3bc"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-005",
+      "query": "Где опубликованы рабочие инженерные чертежи транспортного устройства Chariot of Fire с материалами и допустимой нагрузкой?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:422",
+        "concept:425",
+        "concept:426",
+        "concept:424"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:422: The description identifies an authorial diagram with twelve wheels and Earth geometry, not engineering drawings, materials or load ratings. concept:425: The description counts wheels and capstone groups but gives no buildable-device specifications. concept:426: The description identifies four Lotum capstones from a legend, without engineering materials or loads. concept:424: The description gives diagrammatic Rod/Staff currents with undefined physical mechanism, not a vehicle design. No requested engineering specification is supplied.",
+      "annotation_source_sha256": {
+        "concept:422": "e9e62c3fe49c648d3015b0deba622f4fce27e523320943fd996bc714c8de1d2b",
+        "concept:425": "79c78db8970a0b29af7c657af29779d9b9b0075cf5fdcf45e5c5bad4918a3910",
+        "concept:426": "4379734972be551afb8fa3a71623caaf8db6f365b6d06ecc4cbd8a101e85a798",
+        "concept:424": "b00643e724ca8207ab05178729fc077e1fafdb50c5eae5d2df22a39c50193fdc"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-006",
+      "query": "Which two cards on printed page 186 cover the solar corona and prominences, and historical eclipse observations?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:551",
+        "concept:552"
+      ],
+      "relevant_labels": [
+        "Babbitt: solar corona and prominences",
+        "Babbitt: historical eclipse observations"
+      ],
+      "candidate_ids": [
+        "concept:551",
+        "concept:549",
+        "concept:552",
+        "concept:567"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:551: The card names solar corona and prominences and specifies printed page 186, matching the first requested topic. concept:549: This card concerns solar spots and the mottled photosphere on page 189. concept:552: The card names historical eclipse observations and specifies printed page 186, matching the second requested topic. concept:567: This card concerns the solar atmosphere and eclipses of 1858/1860 on page 185, not the requested page-186 records.",
+      "annotation_source_sha256": {
+        "concept:551": "88afd2e584c8b0b3df9dbeba7c295a6e18620a8582a3f78085ac9c43f51572f0",
+        "concept:549": "87f590dcff4b9f304a5dc36c26dbc5cac0251fd3ac331bd73c6c26104e7d2c7a",
+        "concept:552": "5d5850072a74895819c0707aaf9f5f5c290fb51663d4f4f442d9f01ced30e098",
+        "concept:567": "38c0e1a6e68f1025ec502d756f4cfb71ac7d4ac306bf193e232cab98c6b528ee"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-007",
+      "query": "I am comparing the seven higher heavens with the seven lower heavens. Which two entries provide those two headings?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:351",
+        "concept:352"
+      ],
+      "relevant_labels": [
+        "Seven Higher Heavens",
+        "Seven Lower Heavens"
+      ],
+      "candidate_ids": [
+        "concept:353",
+        "concept:351",
+        "concept:355",
+        "concept:352",
+        "concept:350"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:353: This names Central Heaven rather than either of the two groups of seven. concept:351: The label explicitly names Seven Higher Heavens and matches the first requested heading. concept:355: This names two fifteen-dimensional time matrices rather than either group of heavens. concept:352: The label explicitly names Seven Lower Heavens and matches the second requested heading. concept:350: This names fifteen manifestation fields rather than either requested heading.",
+      "annotation_source_sha256": {
+        "concept:353": "1b9e09fbf9707d7f201bfe199cacc3ea4d789df603f3470119c01d5a0698a23a",
+        "concept:351": "2aead23cfcfe8cf3ddef42910deb80a98a8e206834ceb8c4af0e144c2fc4961b",
+        "concept:355": "a0123af85a5369bf2ca63b87aa732775c4c19cc1f83541e36849de460ed1a94c",
+        "concept:352": "b7dde24fc6008d9b9dcdd7c224f1b6b33e8e61dee862918edcf850b45705e7ec",
+        "concept:350": "58fa2aa94f8c020cb65a8b8583e1d11619b8977256bc183bce110383c7221c76"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-008",
+      "query": "Какая карточка даёт расписание будущих солнечных затмений с точным временем UTC и местами наблюдения?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:552",
+        "concept:567",
+        "concept:551",
+        "concept:236"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:552: The description names historical eclipse observations, without future dates, UTC times or observing locations. concept:567: The label specifies historical eclipses of 1858 and 1860, without a future schedule. concept:551: The corona/prominences source card has no prediction timetable. concept:236: Planetary Orbital Alignment is only a symbolic-correspondence term, without an eclipse schedule. No supplied description provides the requested forecast.",
+      "annotation_source_sha256": {
+        "concept:552": "5d5850072a74895819c0707aaf9f5f5c290fb51663d4f4f442d9f01ced30e098",
+        "concept:567": "38c0e1a6e68f1025ec502d756f4cfb71ac7d4ac306bf193e232cab98c6b528ee",
+        "concept:551": "88afd2e584c8b0b3df9dbeba7c295a6e18620a8582a3f78085ac9c43f51572f0",
+        "concept:236": "cde632d3f19d01ea708abbbb13363f2a275b7f49a6386701b863826921f83b35"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-009",
+      "query": "Which entry gives a current numerical table of planetary diameters, with measurement dates and uncertainties?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:550",
+        "concept:516",
+        "concept:531",
+        "concept:237"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:550: The card names a historical comparative planetary-size topic, but supplies no numerical diameters, measurement dates or uncertainties. concept:516: The solar-family concentric-diagram card provides no current measurement table. concept:531: The repeated solar-family-diagram variant provides no current numerical measurements. concept:237: Galactic Density Structure is a symbolic-correspondence term rather than a planetary measurement dataset. The requested quantitative table is absent.",
+      "annotation_source_sha256": {
+        "concept:550": "c62539a58a9d6251bf7ad518647a4011370135d9da68e7bf777a3acf3a2bd747",
+        "concept:516": "a87e33c9aedacb234b85326bbf23371742a53c9e4b94f740ace3f81763243edc",
+        "concept:531": "72f70d2b1d827c17657bfff04323fddca15d4981b1d5d606be05a1a905a10f64",
+        "concept:237": "ee77054140d90623b126c215f537026535315d3557d15cb0e83ee926f97848e1"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-010",
+      "query": "В какой карточке указан современный протокол калибровки поляризатора с серийным номером прибора и погрешностью измерения?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:541",
+        "concept:542",
+        "concept:544",
+        "concept:546"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:541: The card locates a historical polarizer/analyzer figure on page 407; it contains no modern calibration protocol, serial number or uncertainty. concept:542: The ordinary/extraordinary-rays source card has no instrument calibration metadata. concept:544: The spectral-chemistry/Fraunhofer-lines source card has no instrument calibration metadata. concept:546: The ether-atomic birefringence explanation is marked scientifically unestablished and supplies no calibration protocol. The requested contemporary instrument record is absent.",
+      "annotation_source_sha256": {
+        "concept:541": "d5fbdfb334baabd122525e82589246c82578ebb5ac414b56756c51fec656ab52",
+        "concept:542": "5aa5732b3ab1de6f9165276f5a957d2d903bc4c946d670f084eda3be01d19977",
+        "concept:544": "b6bc7813edb1b49a18f17f9646f362ea49d713544f38f41eceaee51d723273aa",
+        "concept:546": "e598a7ab3b45f54b97fcb3a286e37c25300fde1684a2a8c806e8496bc9319133"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-011",
+      "query": "Which entry would fit a geometry study of several spiral elements that can be parameterized in polar coordinates?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:466"
+      ],
+      "relevant_labels": [
+        "Nested Spiral Motifs"
+      ],
+      "candidate_ids": [
+        "concept:466",
+        "concept:505",
+        "concept:489",
+        "concept:565"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:466: The description explicitly gives several spiral elements that admit parameterization in polar coordinates. concept:505: This source card names a thermal/electrical spiral taxonomy, without the requested polar-coordinate parameterization description. concept:489: This describes coaxial rings with different radii and heights, not several spiral elements. concept:565: This source card names a line-of-grace spiral but does not supply the requested multiple-motif polar-coordinate description.",
+      "annotation_source_sha256": {
+        "concept:466": "789fcd5035aec0dfbc114730a6e706bb51e15a70f2cc19dcd5a91717059ea682",
+        "concept:505": "a25436622c454a4cf92b360ff4bac91c1a1b6f42736849d4ef4336626056604a",
+        "concept:489": "7caba40ebd7fd60278a66d1d8fc3c791bee47aab3d1c6c7eff6e2da0f68051ed",
+        "concept:565": "b947ced3420084c42d6c96a10940f40b1b6fc136a497c3e4193a7ca3b76ef91c"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-012",
+      "query": "Какой термин в геометрических шаблонах LotA/LotE задаёт шестьдесят узлов щита на каждую световую решётку?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:401"
+      ],
+      "relevant_labels": [
+        "Sixty Shield Nodes per Light Grid"
+      ],
+      "candidate_ids": [
+        "concept:402",
+        "concept:390",
+        "concept:401",
+        "concept:346"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:402: This term counts twenty-four arcing light lines, not sixty shield nodes per grid. concept:390: This term counts twenty-four vertical Staff light grids, not nodes per grid. concept:401: The label explicitly states Sixty Shield Nodes per Light Grid, in the supplied LotA/LotE geometry category. concept:346: This term specifies three signets per shield, not sixty nodes per light grid.",
+      "annotation_source_sha256": {
+        "concept:402": "84181f9260582ecba85edde6858c88fdb324c1f79f7ffd7a2838a859e3b1e109",
+        "concept:390": "b96b657b60b776ce3fb9e77c73f3fdfb82bb7040a59ccf69c00134a822e3f921",
+        "concept:401": "f7baf19e75f4da2e7b674b3bd48140b7510671b3615cd5e85a5e03da0fc4f966",
+        "concept:346": "5b5f1cce603b0c7e719158fbbcf00cf687c731df46609b87d25737fe5eda91f7"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-013",
+      "query": "Which catalog entry describes Rod and Staff as axial currents in a diagram while leaving their physical mechanism undefined?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:424"
+      ],
+      "relevant_labels": [
+        "Rod and Staff Currents"
+      ],
+      "candidate_ids": [
+        "concept:423",
+        "concept:424",
+        "concept:188",
+        "concept:189"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:423: This describes labeled PCM LotE density vortices associated with Rod and Staff, but does not state the requested axial-current description and undefined mechanism. concept:424: The description explicitly gives Rod and Staff axial currents in the diagram and says their physical mechanism is undefined. concept:188: This is the Staff Spindle term in LotA/LotE geometry, without the requested joint-current description. concept:189: This is the Rod Spindle term in LotA/LotE geometry, without the requested joint-current description.",
+      "annotation_source_sha256": {
+        "concept:423": "5af5f8fd71fe856fcf26f0911bf81c4a1de1a7ba95ae7aa80b355a1e42c17d36",
+        "concept:424": "b00643e724ca8207ab05178729fc077e1fafdb50c5eae5d2df22a39c50193fdc",
+        "concept:188": "4427b55c5e9a3e3cd3a04b9e19ba47f5ce9e5c1a3baabbcf5327f588c9afe0ba",
+        "concept:189": "a574571c59194b2aedd03765d0be601992a8ada0f4cd075ac4c9f6c0490b32f3"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-014",
+      "query": "For a note on nodal patterns named after Chladni, which card cites printed page 7?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:560"
+      ],
+      "relevant_labels": [
+        "Babbitt: Chladni nodal figures"
+      ],
+      "candidate_ids": [
+        "concept:557",
+        "concept:561",
+        "concept:560",
+        "concept:558"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:557: This card concerns compound sound vibrations on page 19, not the named page-7 nodal figures. concept:561: Although on page 7, this card names sixfold crystal symmetry, not Chladni nodal figures. concept:560: The card explicitly names Chladni nodal figures and cites printed page 7. concept:558: This card concerns concentric progressive rings on page 19.",
+      "annotation_source_sha256": {
+        "concept:557": "5bbbd94b7cff91779b5193fd98cb662e3081d8eb55c6501880a20d6784d3085f",
+        "concept:561": "792e777532569dda56631015b1ed975dc4416b92628ded29d75bcbad428d85e7",
+        "concept:560": "5b53121e366831504c56fe1aed850041b9f7ebedcbea674f6ddb4f1e3c6a7f30",
+        "concept:558": "49a29630cc7856ad6c79d191ad39979cc43d1a163854556826d2a353968d0b64"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-015",
+      "query": "В какой записи авторская последовательность трансдукции проявления показана именно четырьмя стадиями?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:440"
+      ],
+      "relevant_labels": [
+        "Manifestation Transduction Sequence"
+      ],
+      "candidate_ids": [
+        "concept:169",
+        "concept:440",
+        "concept:181",
+        "concept:70"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:169: Flame Body Activation is a named LotA/LotE formation term, with no four-stage manifestation sequence in its description. concept:440: Its description explicitly says the manifestation transduction sequence is shown in four stages. concept:181: The label names an Ecka-Veca Body Manifestation Sequence, but the supplied description does not specify four stages. concept:70: The label names Transduction Sequence within symbolic cycles, without the four-stage detail requested.",
+      "annotation_source_sha256": {
+        "concept:169": "4748529fc3bc26bbea20ec85b32779b6a86be816483c5110011eea24e904d1cb",
+        "concept:440": "488fc97b535c6241e68658c33a6495e2eb36f3bcf45ee0b210b7447419c5ebd7",
+        "concept:181": "88a1a471210346ea45048e45ce2fda4b25207425e55d6a7cc1b4abd6e63513d9",
+        "concept:70": "c5bfba661b882528c212c86e201c13ed101668b99fcd7608f225777353e2d784"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-016",
+      "query": "Какая запись связывает солнечную атмосферу с затмениями 1858 и 1860 годов и указывает печатную страницу 185?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:567"
+      ],
+      "relevant_labels": [
+        "Babbitt: solar atmosphere eclipse 1858 and 1860"
+      ],
+      "candidate_ids": [
+        "concept:552",
+        "concept:549",
+        "concept:567",
+        "concept:551"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:552: This is a general historical eclipse-observations card on page 186, without the requested 1858/1860 pair and page 185. concept:549: This page-189 record concerns solar spots and a mottled photosphere. concept:567: The label explicitly names the solar atmosphere and eclipses of 1858 and 1860; the description gives printed page 185. concept:551: This page-186 record concerns the solar corona and prominences, not the dated page-185 record.",
+      "annotation_source_sha256": {
+        "concept:552": "5d5850072a74895819c0707aaf9f5f5c290fb51663d4f4f442d9f01ced30e098",
+        "concept:549": "87f590dcff4b9f304a5dc36c26dbc5cac0251fd3ac331bd73c6c26104e7d2c7a",
+        "concept:567": "38c0e1a6e68f1025ec502d756f4cfb71ac7d4ac306bf193e232cab98c6b528ee",
+        "concept:551": "88afd2e584c8b0b3df9dbeba7c295a6e18620a8582a3f78085ac9c43f51572f0"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-017",
+      "query": "Where can I find the described overlay of a network of circles and links on a human figure?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:473"
+      ],
+      "relevant_labels": [
+        "Tree of Life Body Overlay"
+      ],
+      "candidate_ids": [
+        "concept:468",
+        "concept:470",
+        "concept:473",
+        "concept:463"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:468: This is a general geometry/anatomy overlay and does not specify a network of circles and links. concept:470: This is a composite Occult Anatomy chart with a human figure, symbols and labels, without the requested circle-and-link network description. concept:473: The description explicitly states an overlay of a network of circles and links on a human figure. concept:463: This compares schematic bodies, electronic blocks and a brain, rather than the specified network overlay.",
+      "annotation_source_sha256": {
+        "concept:468": "742683adb7c96b7aaec37c26d29a93623368ea9d0bad0a62f6fae33c4503a5b8",
+        "concept:470": "b917a25be80c0c17fab101b170b7d36ab0776b7e2d8e9307c3f56144eb0da776",
+        "concept:473": "19f3c3e93922948abf54e9fea414bf4b694d9ece20b8d097658cc01932c04911",
+        "concept:463": "2dde2459103d446c3e8deb779a71928e21bce3d8cd6532649203be089a2a2d07"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-018",
+      "query": "Which source card points to the Dulong–Petit table of atomic heat on printed page 156?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:553"
+      ],
+      "relevant_labels": [
+        "Babbitt: Dulong–Petit atomic heat table"
+      ],
+      "candidate_ids": [
+        "concept:554",
+        "concept:553",
+        "concept:506",
+        "concept:569"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:554: This page-156 card concerns historical atomic weights and specific heats, without identifying the requested Dulong–Petit table card. concept:553: The label explicitly names the Dulong–Petit atomic heat table and the description gives printed page 156. concept:506: This card concerns positive/negative atomic poles on page 102, not the heat table. concept:569: This card concerns historical thermo-electricity polar currents on page 179, not the heat table.",
+      "annotation_source_sha256": {
+        "concept:554": "a3aae185e02dc1915571c0882c703365babd8aba43bf17ed11398f6e93e5a15d",
+        "concept:553": "de7a2dc2efa79ac060eee8c99ab44320b4eb2b6ada1c50c7ae068753fabba5e9",
+        "concept:506": "da8141c7529ff42b9a6f509c189f8cfe0428d4c717bd29a0cab6852fe1689d3f",
+        "concept:569": "de98f77c5fb131a4e431c0d06f230dfe5ec3d6a0f571d5fdc380d990de21794e"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-019",
+      "query": "Which entry supplies a downloadable CAD mesh of the six-petal lotus arc, with dimensions in millimetres?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:195",
+        "concept:279",
+        "concept:28",
+        "concept:194"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:195: The 6-Petal Lotus Arc description only names a geometric-template term; it supplies no mesh, download or dimensions. concept:279: The 24-Petal Ecka-Lota Lotus Arc Set description supplies no CAD artifact and names a different set. concept:28: The Lotus Arcs description supplies only a symbolic-geometry category and term, without a mesh. concept:194: Primary Lotus Arc Formation is only a named formation term, without CAD data. The requested downloadable dimensional artifact is absent.",
+      "annotation_source_sha256": {
+        "concept:195": "1c83b91bbf3420b7e3a51e06366f30029e563215e66ac4262d3487e692eccee3",
+        "concept:279": "223111ceca9155817cb46df6bf65723eb57d63e83aced2de3f063bd13522fc42",
+        "concept:28": "53177db78b49c4552eaa074ff3acbbf2e3dba803c98b2ecbd437c64fc54438f1",
+        "concept:194": "0d23e74892b2ee40be93469294c09bec09eb48f1ecb95bc8a44f8a81bdd0a795"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-020",
+      "query": "Ищу запись о прямом восхождении и склонении как стандартных экваториальных координатах небесных тел. Какая карточка подходит?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:430"
+      ],
+      "relevant_labels": [
+        "Right Ascension and Declination"
+      ],
+      "candidate_ids": [
+        "concept:429",
+        "concept:98",
+        "concept:430",
+        "concept:97"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:429: This describes the ecliptic and equator axes in an authorial diagram, rather than right ascension and declination. concept:98: This is the symbolic Solar North–South Axis term, not the named equatorial coordinates. concept:430: The description explicitly identifies right ascension and declination as standard equatorial coordinates of celestial bodies. concept:97: This is the symbolic Ecliptic Plane term, not the coordinate pair.",
+      "annotation_source_sha256": {
+        "concept:429": "cf53cb2ec08c3b4e75eb34a686ae5f4f7326834a8f3554c03503eeed45cea1f3",
+        "concept:98": "c868b316a915dfe1d66a9d4b5274325d750d46dc86d1d32b88c184a8f2baf495",
+        "concept:430": "6a0f41ca3598a0cfc0184428da850e8484db4e4557e1a15865c42cb5eacd9036",
+        "concept:97": "c3b89304bab5d3f8f6b5b353389c999159f29df3a1240a2c6cd4b8f51e08311a"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-021",
+      "query": "Where is the claim about a perpetual-motion formula for eternal light recorded among the proposed vortex currents?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:366"
+      ],
+      "relevant_labels": [
+        "Eternal Light Perpetual Motion Formula Claim"
+      ],
+      "candidate_ids": [
+        "concept:367",
+        "concept:366",
+        "concept:254",
+        "concept:369"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:367: This names the 360-Degree God-Seed Thrust Quotient, not the perpetual-motion formula claim. concept:366: The exact label records an Eternal Light Perpetual Motion Formula Claim within proposed vortex and spiral currents; relevance is to the existence of the recorded claim. concept:254: This names Crystal Body Life-Force Production, not the requested formula claim. concept:369: This names Fusion-Fission Point, not the requested formula claim.",
+      "annotation_source_sha256": {
+        "concept:367": "12ed42081134942a699f3aa6b323a00a5aacace64e1f5dfee93b79d08dc4d07a",
+        "concept:366": "663e0d23b88f590fa3e6aae9d616d02b204be1cac1c70b8255e8f1a73cfd3170",
+        "concept:254": "a2fd2283a48d25ba2518a3880a6a7d74a8b250e304627ae1084d5c54881dcc62",
+        "concept:369": "d2106054b6e89bc9cd1c189c68683b9020f70bab9d1d5f6d52b6df9aff1cc4eb"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-022",
+      "query": "Which symbolic planetary or spatial term is abbreviated ARPS and expands to angular rotation of particle spin?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:100"
+      ],
+      "relevant_labels": [
+        "ARPS — Angular Rotation of Particle Spin"
+      ],
+      "candidate_ids": [
+        "concept:98",
+        "concept:100",
+        "concept:236",
+        "concept:96"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:98: This names the Solar North–South Axis, not ARPS. concept:100: The exact label expands ARPS as Angular Rotation of Particle Spin, and the description places it in symbolic planetary, stellar and spatial correspondences. concept:236: This names Planetary Orbital Alignment, not the requested abbreviation. concept:96: This names the False South Celestial Pole, not the requested abbreviation.",
+      "annotation_source_sha256": {
+        "concept:98": "c868b316a915dfe1d66a9d4b5274325d750d46dc86d1d32b88c184a8f2baf495",
+        "concept:100": "36b53950d74ffc092010c58f60d5c95f78f5b453eea34d67a52fb78a1d40796b",
+        "concept:236": "cde632d3f19d01ea708abbbb13363f2a275b7f49a6386701b863826921f83b35",
+        "concept:96": "dc8fca239791cf8aed6c04593c100c0bf6091b51b3d2c50e7440191068bfac38"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-023",
+      "query": "Где даны координаты пятнадцати чакр в миллиметрах в системе координат МРТ?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:103",
+        "concept:104",
+        "concept:105",
+        "concept:110"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:103: The 15-Chakra System description names a proposed subtle-body system but gives no coordinates, millimetres or MRI reference frame. concept:104: The Seven Primary Chakras description supplies no imaging coordinates and names a different count. concept:105: The Eight Morphogenetic Chakras description supplies no imaging coordinates and names a different count. concept:110: Cranial-Sacral Seals is a proposed-subtle-body term without MRI data. No supplied record supports the requested coordinate dataset.",
+      "annotation_source_sha256": {
+        "concept:103": "2f27e008998fdce48d1b7e2221637ed6d17abcf8105776d67cff31318320cdf2",
+        "concept:104": "c8713d2c5243d6277d6a7b9bb287a2750c6693b2214467a1e6ec9136594b257f",
+        "concept:105": "8eab96643eef75730f68bd3fcc213115d871dde2833dc69f9e1e37a74b94b405",
+        "concept:110": "13fd658050373c46d9999f26110985aab348714eba417ca1c4233ff121bd333f"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-024",
+      "query": "Нужна карточка о знаке 33 degrees в нижней части композиции, значение которого требует контекстной сверки. Какая это запись?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:421"
+      ],
+      "relevant_labels": [
+        "Thirty-Three Degree Symbol"
+      ],
+      "candidate_ids": [
+        "concept:340",
+        "concept:421",
+        "concept:300",
+        "concept:368"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:340: The numeric label concerns a clockwise electrical top spiral; its description does not identify a lower-composition degree sign. concept:421: The description explicitly locates the 33 degrees sign in the lower part of a composition and says its meaning requires contextual checking. concept:300: This term names tri-polar 45-degree Tri-Veca radiation, not the 33-degree sign. concept:368: This term names a 45-degree Reion field charge, not the requested sign.",
+      "annotation_source_sha256": {
+        "concept:340": "91bdfb4304096c8433c769d103e946341ee76a2e6ca62cb615b0b02e219151a5",
+        "concept:421": "02c85beedfdd8a768ebc4c98a2face4a79df2f57b2ae41ca0c8946dc645b4e6c",
+        "concept:300": "509aa75365b80b3ce00caecb0f4bde9c4734ff9a079167cff122c72211dc2d24",
+        "concept:368": "545bb947aa610c1a56f860a05e75f8d5a1edf633ee138f64dbb47a16cea18052"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-025",
+      "query": "Which record specifies a copyright holder and an explicit reuse licence for illustration 1000001698.jpg?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:530",
+        "concept:529",
+        "concept:527",
+        "concept:540"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:530: This source card is bound to the requested image and page 504, but it contains no copyright-holder or licence statement. concept:529: This source card is also bound to the requested image and page 504, but it contains no rights or licence statement. concept:527: This card cites a different illustration, 1000001697.jpg, and contains no rights metadata. concept:540: This card cites a different illustration, 1000001703.jpg, and contains no rights metadata. The requested licensing information is absent.",
+      "annotation_source_sha256": {
+        "concept:530": "b9a938e64b69678225bf2b8a7dd389e79e3861296ed0e53681cc83e5ab68315a",
+        "concept:529": "a5ddf2389aca9b682028fecf848cffcebc09f7f79fd63ea8ef23cdbbb43a39c7",
+        "concept:527": "00855e4ca7ab3c104c65706ac3fc0ab5f9f2993406bf30a1ef8cafc28eefe29a",
+        "concept:540": "d57b28459d0a8775d087c0947ee861bc0f44a063e2a0f9aa98a0b3e56ddea371"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-026",
+      "query": "Where does the catalog give a step-by-step operating procedure and prerequisites for opening dimensional locks?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:151",
+        "concept:152",
+        "concept:157",
+        "concept:214"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:151: Dimensional Locks is a cosmological-model term with no opening procedure or prerequisites in its description. concept:152: Density Locks is another model term with no procedure. concept:157: Density Locks Matrix is a model term with no operating instructions. concept:214: Veca Density Lock Seals is an authorial flame-body term without prerequisites or steps. The requested procedural content is absent.",
+      "annotation_source_sha256": {
+        "concept:151": "d8568adce7cb70cd36b274ce71db9ad8fb9444999ab58ffb74c126a079735163",
+        "concept:152": "8eb75ecb88557be7504465ebb3a9804d08cb9049cc1871de006388320efe85db",
+        "concept:157": "eb2f6d4b77fe7cb1cbec0dfd5eb580d933edca212ed67b50bdb22c6de48006bf",
+        "concept:214": "4d014f2e13cf1e0ba8f4e89c8211553080983a34e56969507ae3ce03ce862399"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-027",
+      "query": "Какая карточка на печатной странице 536 посвящена историческому «жизненному эфиру зрения» и помечена как утверждение с неустановленной научной достоверностью?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:512"
+      ],
+      "relevant_labels": [
+        "Babbitt: historical vital ether of vision"
+      ],
+      "candidate_ids": [
+        "concept:510",
+        "concept:538",
+        "concept:512",
+        "concept:511"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:510: This page-536 card concerns iris and ciliary-process anatomy and uses the observable-phenomenon description, not the vital-ether claim. concept:538: This is an unestablished historical inner-light perception hypothesis on page 543, not the requested page-536 vital-ether entry. concept:512: The description names the historical vital ether of vision, binds it to printed page 536, and states scientific validity is not established. concept:511: This page-536 card concerns choroid and retinal anatomy, not the vital-ether hypothesis.",
+      "annotation_source_sha256": {
+        "concept:510": "5782ae6e2f63063cb7cd17555264917428e784195178cc4b33fba3ee0c2da065",
+        "concept:538": "a1549fb3f432a5001af17258ad9a22fbfa0cd32cd18423a850f91f023f1f7750",
+        "concept:512": "351c719c27d3df8311eb4bc9c7255d490c8cdb7e9213e41a575ee62cac55b1ed",
+        "concept:511": "cfc3be8a76c2396918bc311a6e71d2f6779f009fe555a56661aa05865a7417d1"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-028",
+      "query": "Ищу источниковедческую карточку о распространении и отражении волн в жидкости на печатной странице 410. Какая запись соответствует?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:520"
+      ],
+      "relevant_labels": [
+        "Babbitt: propagation and reflection of liquid waves"
+      ],
+      "candidate_ids": [
+        "concept:521",
+        "concept:557",
+        "concept:520",
+        "concept:558"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:521: Although bound to page 410, this card concerns a spiral color-channel hypothesis, not liquid-wave propagation and reflection. concept:557: This card concerns compound sound vibrations on page 19. concept:520: The label and description name propagation and reflection of liquid waves and give printed page 410. concept:558: This card concerns concentric progressive rings on page 19, not the requested wave topic and page.",
+      "annotation_source_sha256": {
+        "concept:521": "2d1ae03b9c4fc392645ea37f3602d39bae43163083bac9e19c760af247c8247c",
+        "concept:557": "5bbbd94b7cff91779b5193fd98cb662e3081d8eb55c6501880a20d6784d3085f",
+        "concept:520": "8c10f3c97ffa5aa85065984f60384708dddf94e7c88a71fc89346eff915aa19b",
+        "concept:558": "49a29630cc7856ad6c79d191ad39979cc43d1a163854556826d2a353968d0b64"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-029",
+      "query": "The schematic I need has a vertical PKA LotI axis and two horizontal chambers. Which entry describes that arrangement?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:437"
+      ],
+      "relevant_labels": [
+        "PKA LotI Vertical Axis"
+      ],
+      "candidate_ids": [
+        "concept:436",
+        "concept:438",
+        "concept:437",
+        "concept:433"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:436: This is the vertical Ecka-Lota axis, not the PKA LotI axis with two horizontal chambers. concept:438: This describes a vertical PCM LotE axis, not the requested PKA LotI arrangement. concept:437: The description explicitly identifies the vertical PKA LotI axis and two horizontal chambers. concept:433: This describes Sha-LA-a chambers and diagonal axes, not the requested arrangement.",
+      "annotation_source_sha256": {
+        "concept:436": "18cfb41aaa2f4afe8aa159c85f0dd068e30818de52612de63c09673cbf4419ff",
+        "concept:438": "0352cbf8624896bd9c8c4a96d853fc257fbb87ddd8250f25a288c878b76ce44d",
+        "concept:437": "28536b350d9f4ac2015c697bba8742a9bcaec358085265fedd74c82548c98cef",
+        "concept:433": "e4db919497e74b63d98b2670595b1d84b3f51cb3bd322b4d116f2f355f3677b1"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-030",
+      "query": "Какие две карточки на печатной странице 407 посвящены поляризатору с анализатором на рисунке 179 и обыкновенным с необыкновенными лучам?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:541",
+        "concept:542"
+      ],
+      "relevant_labels": [
+        "Babbitt: polarizer and analyzer figure 179",
+        "Babbitt: ordinary and extraordinary rays"
+      ],
+      "candidate_ids": [
+        "concept:541",
+        "concept:546",
+        "concept:542",
+        "concept:543"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:541: The card names the polarizer and analyzer in figure 179 and gives page 407, matching the first requested topic. concept:546: This is an ether-atomic explanation of birefringence on page 406, not either requested page-407 record. concept:542: The card names ordinary and extraordinary rays and gives page 407, matching the second requested topic. concept:543: This is solar spectrum figure 167 on page 220, not either requested topic.",
+      "annotation_source_sha256": {
+        "concept:541": "d5fbdfb334baabd122525e82589246c82578ebb5ac414b56756c51fec656ab52",
+        "concept:546": "e598a7ab3b45f54b97fcb3a286e37c25300fde1684a2a8c806e8496bc9319133",
+        "concept:542": "5aa5732b3ab1de6f9165276f5a957d2d903bc4c946d670f084eda3be01d19977",
+        "concept:543": "a6eabf6fa409f5d0130ffe7fd6b9447dd9756444e274feb7cbb32a3fac134f18"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-031",
+      "query": "Which entry provides numerical side lengths and a complete step-by-step proof for the circle–triangle–square construction?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:416",
+        "concept:499",
+        "concept:469",
+        "concept:467"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:416: The description says the nested construction admits exact Euclidean description; it does not provide side lengths or a proof. concept:499: The interlocking-triangular-seals source card supplies neither the requested construction’s numerical dimensions nor a proof. concept:469: The central-axis symbolic composition description supplies neither numerical side lengths nor a Euclidean derivation. concept:467: The radial-floral-symmetry description gives cyclic motifs, not a construction proof. The requested numerical and derivational content is absent.",
+      "annotation_source_sha256": {
+        "concept:416": "733619c09f92beb3230d0f98aa7e30a4ef806b8c891c34a98cdd3b1b9a40f21b",
+        "concept:499": "a9f4a4ee2266bcb6c5730f116c1d7011d33cc3babcfd7e368ee38cdc9506763a",
+        "concept:469": "d71ead9ba46c6298878b7dcf6e2ee1aa50cd33d126800a3658a30634db2f5d5e",
+        "concept:467": "8dc6f8224da00c38ae42699622460907172bff375d85a33427ab45a652da0365"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-032",
+      "query": "I need a source card for image inversion at the retina, on printed page 543. Which entry matches?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:537"
+      ],
+      "relevant_labels": [
+        "Babbitt: retinal image inversion"
+      ],
+      "candidate_ids": [
+        "concept:532",
+        "concept:537",
+        "concept:538",
+        "concept:510"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:532: This card concerns the general machinery of the eye on printed page 534. concept:537: The card explicitly names retinal image inversion and gives printed page 543. concept:538: Although also on page 543, this card names an inner-light perception hypothesis rather than retinal image inversion. concept:510: This card concerns iris and ciliary-process anatomy on printed page 536.",
+      "annotation_source_sha256": {
+        "concept:532": "0b82c011ace1d6085986e97b65022a90a23c7207d1ada65f222806d9d9cd77ec",
+        "concept:537": "e2d3ea7550f779ae4e8c9e48ca9ebff08d6468c1ea29e6a6cf60eee5cc294001",
+        "concept:538": "a1549fb3f432a5001af17258ad9a22fbfa0cd32cd18423a850f91f023f1f7750",
+        "concept:510": "5782ae6e2f63063cb7cd17555264917428e784195178cc4b33fba3ee0c2da065"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-033",
+      "query": "Для сравнения ориентаций нужны две самостоятельные карточки: горизонтальная ось Veca и вертикальная ось Veca. Какие две записи выбрать?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:56",
+        "concept:57"
+      ],
+      "relevant_labels": [
+        "Horizontal Veca Axis",
+        "Vertical Veca Axis"
+      ],
+      "candidate_ids": [
+        "concept:342",
+        "concept:56",
+        "concept:436",
+        "concept:57",
+        "concept:98"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:342: This names a Transharmonic Staff Boundary, not either requested Veca axis. concept:56: The label explicitly names the Horizontal Veca Axis and therefore supports the horizontal member of the requested pair. concept:436: This names the vertical Ecka-Lota axis rather than the vertical Veca axis. concept:57: The label explicitly names the Vertical Veca Axis and therefore supports the vertical member of the requested pair. concept:98: This is the Solar North–South Axis, not either requested Veca axis.",
+      "annotation_source_sha256": {
+        "concept:342": "00667eeae406819150e22bcaf516edd6e5122f720f0cce623a175c0a9dcfba85",
+        "concept:56": "0e310b40fc3bd562a4d214f6d3f2beae1ced0faac4b5766ab78d8fdb8bedf3c0",
+        "concept:436": "18cfb41aaa2f4afe8aa159c85f0dd068e30818de52612de63c09673cbf4419ff",
+        "concept:57": "b9e046c6081fa0aa9d2957b20fc3e2d456d510d74c13e2c3d6cf36ade93faf8c",
+        "concept:98": "c868b316a915dfe1d66a9d4b5274325d750d46dc86d1d32b88c184a8f2baf495"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-034",
+      "query": "I need the term for the projection angle in the author’s vector-projection model. Which entry should I attach?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:269"
+      ],
+      "relevant_labels": [
+        "Vector Projection Angle"
+      ],
+      "candidate_ids": [
+        "concept:268",
+        "concept:269",
+        "concept:270",
+        "concept:265"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:268: This names Angular Facets, not the projection-angle term. concept:269: The label is Vector Projection Angle and the description places it among authorial vector projections, screens and holographic models. concept:270: This names Interwoven Projection Planes, not a projection angle. concept:265: This names a sphere refraction screen, not the projection-angle term.",
+      "annotation_source_sha256": {
+        "concept:268": "5a6f7b0dcee9b0e4c5a6394a5e7b7dca7912b0cc34e11843b73871d5b66a3dc8",
+        "concept:269": "6306d95a5b1a0a9bdf138d652fa2a7b5e48c0ab4e0aa8494e2fe813172c02bee",
+        "concept:270": "fc3d1021a02be6b9672401f6c489effb337a731f20dd77c9517954f3c1ce0a71",
+        "concept:265": "4b32e1ae958708fdb566e3c421d5cde70c5b6d1d1a1236d6a24cf91941e61b9e"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-035",
+      "query": "Which entry includes executable interface code and a protocol specification for streaming signals between the depicted brain and electronic blocks?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:463",
+        "concept:468",
+        "concept:335",
+        "concept:470"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:463: The description compares schematic bodies, electronic blocks and a brain; it supplies no code or signal-streaming protocol. concept:468: The geometry/anatomy overlay is explicitly not an anatomical atlas and supplies no interface code. concept:335: Bio-Etheric Interface System is a proposed-subtle-body term, without software or a signal protocol. concept:470: The Occult Anatomy composition gives a figure, symbols and captions, without code. No supplied entry contains the requested implementation.",
+      "annotation_source_sha256": {
+        "concept:463": "2dde2459103d446c3e8deb779a71928e21bce3d8cd6532649203be089a2a2d07",
+        "concept:468": "742683adb7c96b7aaec37c26d29a93623368ea9d0bad0a62f6fae33c4503a5b8",
+        "concept:335": "7966621a05ad4b1ba179417987c44b3d41782e841e4b7fb2e7869d46da79c7ea",
+        "concept:470": "b917a25be80c0c17fab101b170b7d36ab0776b7e2d8e9307c3f56144eb0da776"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-036",
+      "query": "Which card records Babbitt’s claims about chromo-mentalism and muscle-reading, with scientific validity left unestablished?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:529"
+      ],
+      "relevant_labels": [
+        "Babbitt: chromo-mentalism and muscle-reading claims"
+      ],
+      "candidate_ids": [
+        "concept:530",
+        "concept:529",
+        "concept:539",
+        "concept:528"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:530: This page-504 card concerns a sagittal section of the brain rather than the stated claims. concept:529: The label explicitly names chromo-mentalism and muscle-reading claims, and the description states scientific validity is not established. concept:539: This is an unestablished hypothesis about five leading brain poles, not the requested claims. concept:528: This records a historical brain-pole analogy, not chromo-mentalism and muscle-reading.",
+      "annotation_source_sha256": {
+        "concept:530": "b9a938e64b69678225bf2b8a7dd389e79e3861296ed0e53681cc83e5ab68315a",
+        "concept:529": "a5ddf2389aca9b682028fecf848cffcebc09f7f79fd63ea8ef23cdbbb43a39c7",
+        "concept:539": "bdff12b8c1fd4100227236a1de9da0bfcb922a9f1d3ff66c2a2b5c4af134399a",
+        "concept:528": "c31ef19acf1c8eda951198d1bc56c798251319dca0470d2c150762a7a1bdb92a"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-037",
+      "query": "Which entry contains a downloadable dataset of self-assessment responses with participant demographics and a data dictionary?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:486",
+        "concept:484",
+        "concept:482",
+        "concept:487"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:486: The description names self-knowledge and self-assessment processes in a diagram but supplies no response dataset, demographics or data dictionary. concept:484: The idea/event-stream diagram describes conceptual relations, not recorded participant responses. concept:482: The social-identity ladder description provides no participant dataset. concept:487: The five psychological-domain labels provide no downloadable data or metadata. The requested empirical dataset is absent.",
+      "annotation_source_sha256": {
+        "concept:486": "95f866e2580e0475caaa33a62793c01e580affae9d93d2ad332d1c015e4ad3d9",
+        "concept:484": "3697b243e85d6ef0ab60417518db9b05de885ea76a14881229da0d4539c017b0",
+        "concept:482": "b777178eec8d3b2ef5f9911f887a4a5ee997759331df64caba5e0dbe239a7285",
+        "concept:487": "353ceefaf0a6a435c2602556af5cddd13d9bdc8e065cf5b23379a253370e096d"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-038",
+      "query": "Какая карточка устанавливает имя автора и дату создания иллюстрации 1000001684.jpg на основании архивного документа?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:494",
+        "concept:495",
+        "concept:496",
+        "concept:497"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:494: The description explicitly calls this an image of unknown attribution; it gives no creator, creation date or archival document. concept:495: This card shares the unknown-attribution image and gives no creator/date archival evidence. concept:496: This symbolic-correspondence card shares the unknown-attribution image and supplies no creator/date evidence. concept:497: This symbolic-correspondence card shares the unknown-attribution image and supplies no creator/date evidence. The requested attribution cannot be supported by the packet.",
+      "annotation_source_sha256": {
+        "concept:494": "d1187a8676510ef4cd2357f94d145c1ec6e1d1f0b04da0b5b698a4af0b947ff1",
+        "concept:495": "c82795f0b190998b3ba06f5454f1489ffa2493dd199b212754be2ed13f1d3677",
+        "concept:496": "496386a620e91dafe61475f56e5285c40ea6a1c982cd64fafc2545d238e1775b",
+        "concept:497": "1cf449ce33c0e2ac402115e374ba44b5f2019f360a4fd99f68fc65cbb65d21c7"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-039",
+      "query": "For an index of twelve-line sets, which two entries name Eiros–Axiatonal and Radis–Electros respectively?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:404",
+        "concept:407"
+      ],
+      "relevant_labels": [
+        "Eiros-Axiatonal 12-Line Set",
+        "Radis-Electros 12-Line Set"
+      ],
+      "candidate_ids": [
+        "concept:405",
+        "concept:407",
+        "concept:404",
+        "concept:406"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:405: This is the Ethos-Meridian 12-Line Set, not either requested set. concept:407: The label explicitly gives Radis-Electros 12-Line Set and matches the second requested set. concept:404: The label explicitly gives Eiros-Axiatonal 12-Line Set and matches the first requested set. concept:406: This is the Nadis-Magnos 12-Line Set, not either requested set.",
+      "annotation_source_sha256": {
+        "concept:405": "db99383055a85ea0c366ea52f32caac06ee95bbc2091c09115a88c302f7c7c55",
+        "concept:407": "58bf1a4b533dd144b99dc1555a304dbe7cc0a8be9828aa704b698d40e7fa1c5a",
+        "concept:404": "3f60d3787916490c69e9424171a0ed4fd9e859beb5f2cf880ec94f543c86b8bb",
+        "concept:406": "a453ab1839d168e9f979b9a070871d4ccec179155eed2aede213e12b0b52f364"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-040",
+      "query": "Для указателя схем нужна композиция, сопоставляющая схематические тела, электронные блоки и мозг. Какую запись выбрать?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:463"
+      ],
+      "relevant_labels": [
+        "Human–Machine Signal Interface"
+      ],
+      "candidate_ids": [
+        "concept:468",
+        "concept:463",
+        "concept:470",
+        "concept:527"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:468: This describes a geometry/anatomy overlay, without the requested electronic blocks and brain comparison. concept:463: Its description explicitly compares schematic bodies, electronic blocks and the brain. concept:470: This describes an Occult Anatomy diagram with a human figure, symbols and captions, without the electronic-block comparison. concept:527: This source card compares a magnetic plate experiment with the brain; it does not describe the specified bodies-and-electronic-blocks composition.",
+      "annotation_source_sha256": {
+        "concept:468": "742683adb7c96b7aaec37c26d29a93623368ea9d0bad0a62f6fae33c4503a5b8",
+        "concept:463": "2dde2459103d446c3e8deb779a71928e21bce3d8cd6532649203be089a2a2d07",
+        "concept:470": "b917a25be80c0c17fab101b170b7d36ab0776b7e2d8e9307c3f56144eb0da776",
+        "concept:527": "00855e4ca7ab3c104c65706ac3fc0ab5f9f2993406bf30a1ef8cafc28eefe29a"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-041",
+      "query": "В какой карточке приведены результаты рандомизированного клинического исследования активации двенадцатицепочечной ДНК с числом участников и контрольной группой?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:88",
+        "concept:89",
+        "concept:40",
+        "concept:335"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:88: The description only categorizes the 12-Strand DNA Activation term; it reports no trial, participants or control group. concept:89: The description only categorizes DNA Accretion and supplies no clinical-study evidence. concept:40: The description lists 12-Strand Silicate Matrix among symbolic structural templates, without a DNA-activation trial. concept:335: The description only names Bio-Etheric Interface System in a proposed-subtle-body category, without trial results. The requested evidence is absent from the packet.",
+      "annotation_source_sha256": {
+        "concept:88": "f5a4c4bd97ec5697499597b3ad6f2203a73f11be60ea67d2f98c7c5137722aad",
+        "concept:89": "acbc56e8fbfa71eff315b842a8700bcb6ae7f7501f8c07aaf271d2c66a89c241",
+        "concept:40": "7a59152ba185f5791fe4000edded2be70c74ec506f81f50dee182667ecf961d8",
+        "concept:335": "7966621a05ad4b1ba179417987c44b3d41782e841e4b7fb2e7869d46da79c7ea"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-042",
+      "query": "Где приведён измеренный спектр «психических огней» с длинами волн в нанометрах и таблицей исходных измерений?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:547",
+        "concept:548",
+        "concept:543",
+        "concept:522"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:547: The psychic-lights/colors card is a historical or symbolic claim of unestablished scientific validity and contains no measured spectrum or raw data. concept:548: The cerebral-color-faculties historical card contains no psychic-light spectral measurements. concept:543: The solar-spectrum figure card names a different subject and gives no psychic-light wavelength table. concept:522: The Plate I solar-spectrum/Fraunhofer-lines card names a different subject and supplies no psychic-light measurements. The requested quantitative evidence is absent.",
+      "annotation_source_sha256": {
+        "concept:547": "3833c67e5bb24187d63f87843fdb8ed85b3044c78d322e653cdb697e3af6cefd",
+        "concept:548": "0325ad8df3e597dfbb8b5cc9baff4f8549a82654b346165191e4922f00ddb86c",
+        "concept:543": "a6eabf6fa409f5d0130ffe7fd6b9447dd9756444e274feb7cbb32a3fac134f18",
+        "concept:522": "81ece90e1f51e364aa8871c21196f41eac60ddb8ef46e5f7abc5c422bc2bef9b"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-043",
+      "query": "Какая карточка прямо описывает двенадцать колёс «Chariot of Fire» как три группы по четыре capstones?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:425"
+      ],
+      "relevant_labels": [
+        "Twelve Wheels of the Chariot of Fire"
+      ],
+      "candidate_ids": [
+        "concept:426",
+        "concept:422",
+        "concept:425",
+        "concept:427"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:426: This is four Lotum Capstones (PKA/PCM), not the system of twelve wheels grouped three by four. concept:422: This broader Chariot of Fire diagram mentions twelve wheels and Earth geometry but does not state the three groups of four capstones requested here. concept:425: The description explicitly defines the twelve-wheel system as three groups of four capstones. concept:427: This is four Ecka Lota Capstones, not the twelve-wheel grouping.",
+      "annotation_source_sha256": {
+        "concept:426": "4379734972be551afb8fa3a71623caaf8db6f365b6d06ecc4cbd8a101e85a798",
+        "concept:422": "e9e62c3fe49c648d3015b0deba622f4fce27e523320943fd996bc714c8de1d2b",
+        "concept:425": "79c78db8970a0b29af7c657af29779d9b9b0075cf5fdcf45e5c5bad4918a3910",
+        "concept:427": "f7751de2c1363e976e68d92346c60aeffae0c416fe86514cb63d791afce5c0f8"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-044",
+      "query": "Which entry identifies a lower axis listing Intellect, Imagination, Emotions, Motivation and Feelings?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:487"
+      ],
+      "relevant_labels": [
+        "Five Psychological Domains"
+      ],
+      "candidate_ids": [
+        "concept:482",
+        "concept:487",
+        "concept:486",
+        "concept:484"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:482: This describes a social-identity ladder, without the five lower-axis labels. concept:487: The description lists exactly these five labels on the lower axis. concept:486: This records self-knowledge and self-assessment processes, without the lower-axis domain list. concept:484: This describes idea/event streams and their relations to self-assessment and self-knowledge, not the specified lower axis.",
+      "annotation_source_sha256": {
+        "concept:482": "b777178eec8d3b2ef5f9911f887a4a5ee997759331df64caba5e0dbe239a7285",
+        "concept:487": "353ceefaf0a6a435c2602556af5cddd13d9bdc8e065cf5b23379a253370e096d",
+        "concept:486": "95f866e2580e0475caaa33a62793c01e580affae9d93d2ad332d1c015e4ad3d9",
+        "concept:484": "3697b243e85d6ef0ab60417518db9b05de885ea76a14881229da0d4539c017b0"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-045",
+      "query": "Какая запись содержит измеренные в амперах значения токов Rod и Staff и методику их измерения?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:424",
+        "concept:188",
+        "concept:189",
+        "concept:328"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:424: The description explicitly leaves the Rod/Staff physical mechanism undefined and supplies no measured amperages or method. concept:188: Staff Spindle is only a named LotA/LotE geometry term, without current measurements. concept:189: Rod Spindle is only a named LotA/LotE geometry term, without current measurements. concept:328: The Yan-Yun electromagnetic-density-flow label is categorized as proposed fields and axial configurations; no amperage or measurement method is supplied. The requested quantitative record is absent.",
+      "annotation_source_sha256": {
+        "concept:424": "b00643e724ca8207ab05178729fc077e1fafdb50c5eae5d2df22a39c50193fdc",
+        "concept:188": "4427b55c5e9a3e3cd3a04b9e19ba47f5ce9e5c1a3baabbcf5327f588c9afe0ba",
+        "concept:189": "a574571c59194b2aedd03765d0be601992a8ada0f4cd075ac4c9f6c0490b32f3",
+        "concept:328": "222b4cfd7e7536109e514e8623ac266de233150f21f1a49df46762a258daffb0"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-046",
+      "query": "Which record documents a repeatable experiment sending a physical probe through an Ecka corridor, including measured travel times?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:149",
+        "concept:150",
+        "concept:158",
+        "concept:212"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:149: Ecka Corridor is a term in a cosmological model; the description reports no physical-probe experiment or travel times. concept:150: Eckasha Corridor is another model term with no experimental record. concept:158: Cosmic God-World Corridor is a model term with no physical-probe data. concept:212: Ecka Passage is a named authorial flame-body stage, without an experimental protocol or travel-time measurements. The requested experiment is absent.",
+      "annotation_source_sha256": {
+        "concept:149": "ffc9086c2772e73f901368244743d8254e846fa770451cb3f35068da38e42b41",
+        "concept:150": "727ad93bca68358cbaf86b707761aa0ae662071d1ea632bbcbbf3aae6fa73a24",
+        "concept:158": "2ac4756df10928aeea871158b30641aa9928cac94e511d603e0ddd6195eb044a",
+        "concept:212": "bc9e0008cfda73bc4fc35fa03b970750422ae394c37c928896c7ebecb099b063"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-047",
+      "query": "Which card reports laboratory-measured rotation speeds in revolutions per minute for the electrical top spiral and magnetic bottom spiral, including measurement uncertainties?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:340",
+        "concept:341",
+        "concept:171",
+        "concept:174"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:340: The label contains 33 1/3 CW Electrical Top Spiral, but the description gives no rpm unit, laboratory measurement or uncertainty. concept:341: The label contains 11 2/3 CCW Magnetic Bottom Spiral, but the description gives no rpm unit, laboratory measurement or uncertainty. concept:171: Double Bi-Veca Merkaba is a proposed-field term without measured rotational data. concept:174: Merkaba Peripheral Field is a proposed-field term without measured rotational data. Numeric labels alone do not supply the requested measurements.",
+      "annotation_source_sha256": {
+        "concept:340": "91bdfb4304096c8433c769d103e946341ee76a2e6ca62cb615b0b02e219151a5",
+        "concept:341": "cc948ef63a7cc1cc9ced3ae9727685aee9d902e6ab47b03ab431df0960463156",
+        "concept:171": "10efa8a74cdbfa2c713de5706b90c79604173846bfdf827908dfce82ee88c620",
+        "concept:174": "9084f61bd3314f94e972faf62218a908eaf6b89b63b9c8c4172a6290ee405326"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-048",
+      "query": "Where is the color wheel showing chromatic gradation on Babbitt’s Plate II catalogued?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:507"
+      ],
+      "relevant_labels": [
+        "Babbitt Plate II: chromatic gradation wheel"
+      ],
+      "candidate_ids": [
+        "concept:508",
+        "concept:507",
+        "concept:509",
+        "concept:522"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:508: This Plate II card concerns chromatic contrast petals, not the gradation wheel. concept:507: The card explicitly names Babbitt Plate II’s chromatic gradation wheel. concept:509: This Plate II card concerns chromatic grays, not the wheel. concept:522: This is Plate I’s solar-spectrum/Fraunhofer-lines card, not the Plate II wheel.",
+      "annotation_source_sha256": {
+        "concept:508": "122a1f72ba35124394550fe26419cc34a0009b3646c1a9cea694970ee3010f17",
+        "concept:507": "3199c33cec5e8a839a8cba32a2811688c2e42d8a076a6410c0a45ee539166d42",
+        "concept:509": "7031fbaac609e2fb596b2c2e47504d6897367b6a74f553d5f5df363c97ef1737",
+        "concept:522": "81ece90e1f51e364aa8871c21196f41eac60ddb8ef46e5f7abc5c422bc2bef9b"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-049",
+      "query": "Which card provides the actual polar equations and fitted coefficients for the nested spiral motifs?",
+      "language": "en",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:466",
+        "concept:565",
+        "concept:505",
+        "concept:364"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:466: The description says the motifs admit polar-coordinate parameterization but gives no actual equations or fitted coefficients. concept:565: The line-of-grace spiral source card gives a topic and source location, without polar equations or fitted parameters. concept:505: The thermal/electrical spiral taxonomy card gives no equations or coefficient fits. concept:364: Observable Spiralling Arms is only a proposed-vortex-current term, without equations. The requested mathematical data are not supplied.",
+      "annotation_source_sha256": {
+        "concept:466": "789fcd5035aec0dfbc114730a6e706bb51e15a70f2cc19dcd5a91717059ea682",
+        "concept:565": "b947ced3420084c42d6c96a10940f40b1b6fc136a497c3e4193a7ca3b76ef91c",
+        "concept:505": "a25436622c454a4cf92b360ff4bac91c1a1b6f42736849d4ef4336626056604a",
+        "concept:364": "6589c2aa5069470589984545539e0d205cd85c3442cbffdca0d1f216a3cbb037"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-050",
+      "query": "Какие две словарные позиции отдельно называют проявление и деманифестацию в разделе символических циклов?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:68",
+        "concept:69"
+      ],
+      "relevant_labels": [
+        "Manifestation",
+        "De-manifestation"
+      ],
+      "candidate_ids": [
+        "concept:68",
+        "concept:70",
+        "concept:69",
+        "concept:67"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:68: The label Manifestation names the requested manifestation term in symbolic cycles. concept:70: This is Transduction Sequence, not either of the two requested terms. concept:69: The label De-manifestation names the requested demanifestation term in symbolic cycles. concept:67: This is Great Exhale, not either requested vocabulary term.",
+      "annotation_source_sha256": {
+        "concept:68": "9658a01cd512b4d9a619792f080c340242a49c7530385aac587da5b162c40d2e",
+        "concept:70": "c5bfba661b882528c212c86e201c13ed101668b99fcd7608f225777353e2d784",
+        "concept:69": "ec1c822364ac47c3be234f6a24f7ea260ce840b821aece84974d6f4f7a1234cf",
+        "concept:67": "de8ad92f61a7f6343bc4a0cfe5f587f51bb7d6f3a6bded0439408a2c4de7b6d1"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-051",
+      "query": "Какие две записи обозначают набор из 24 вертикальных световых решёток Staff и набор из 24 горизонтальных световых решёток Rod?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:390",
+        "concept:391"
+      ],
+      "relevant_labels": [
+        "24 Vertical Staff Light Grids",
+        "24 Horizontal Rod Light Grids"
+      ],
+      "candidate_ids": [
+        "concept:390",
+        "concept:394",
+        "concept:402",
+        "concept:391",
+        "concept:396"
+      ],
+      "kind": "multi",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:390: The label explicitly gives 24 Vertical Staff Light Grids, matching the first requested set. concept:394: This names a three-dimensional holographic crystal-body light grid, without either requested 24-grid orientation. concept:402: This counts twenty-four arcing light lines, not the specified light-grid sets. concept:391: The label explicitly gives 24 Horizontal Rod Light Grids, matching the second requested set. concept:396: This names three embedded crystal-body light grids, not the two requested 24-grid sets.",
+      "annotation_source_sha256": {
+        "concept:390": "b96b657b60b776ce3fb9e77c73f3fdfb82bb7040a59ccf69c00134a822e3f921",
+        "concept:394": "393b677becc3e6c0656685597218ab481091a5c9a99982a737b6dd4aa39f46c2",
+        "concept:402": "84181f9260582ecba85edde6858c88fdb324c1f79f7ffd7a2838a859e3b1e109",
+        "concept:391": "cff7280b365a8ec135b8fe4b64a6aca2a94316a24127b7ac5aabd504a0dd563a",
+        "concept:396": "a70582f4e812076d41623ccac896f6f88abcacd4716c9cc873da7b7832021552"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-052",
+      "query": "В какой схеме социальные идентичности, роли и принадлежность представлены в виде лестницы?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:482"
+      ],
+      "relevant_labels": [
+        "Social Identity Ladder"
+      ],
+      "candidate_ids": [
+        "concept:486",
+        "concept:482",
+        "concept:487",
+        "concept:484"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:486: This records self-knowledge and self-assessment processes, not the social-identity ladder. concept:482: The description explicitly gives a ladder of social identities, roles and belonging. concept:487: This lists five domains on a lower axis, not a ladder of social identities. concept:484: This describes streams of ideas and events with self-assessment/self-knowledge relations, not the ladder.",
+      "annotation_source_sha256": {
+        "concept:486": "95f866e2580e0475caaa33a62793c01e580affae9d93d2ad332d1c015e4ad3d9",
+        "concept:482": "b777178eec8d3b2ef5f9911f887a4a5ee997759331df64caba5e0dbe239a7285",
+        "concept:487": "353ceefaf0a6a435c2602556af5cddd13d9bdc8e065cf5b23379a253370e096d",
+        "concept:484": "3697b243e85d6ef0ab60417518db9b05de885ea76a14881229da0d4539c017b0"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-053",
+      "query": "Какую карточку открыть для темы поперечной ориентации при диамагнетизме на печатной странице 133?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:555"
+      ],
+      "relevant_labels": [
+        "Babbitt: diamagnetic transverse alignment"
+      ],
+      "candidate_ids": [
+        "concept:556",
+        "concept:555",
+        "concept:506",
+        "concept:569"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:556: This page-133 card concerns magnetic field lines illustrated with iron filings, not diamagnetic transverse alignment. concept:555: The label specifies diamagnetic transverse alignment and the description identifies printed page 133. concept:506: This card is about positive and negative atomic poles on page 102. concept:569: This card is a historical thermo-electricity polar-current claim on page 179.",
+      "annotation_source_sha256": {
+        "concept:556": "04d48716a1247e6d3ea453381c610660758da2ff66191caf242d4d8758345bb1",
+        "concept:555": "1bf28b3f0c29d05b695193a3aea9fe5a1d09424f015b6fdc03d4f61cdd74bb6e",
+        "concept:506": "da8141c7529ff42b9a6f509c189f8cfe0428d4c717bd29a0cab6852fe1689d3f",
+        "concept:569": "de98f77c5fb131a4e431c0d06f230dfe5ec3d6a0f571d5fdc380d990de21794e"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-054",
+      "query": "В какой записи дан валидированный тест социальной идентичности с полным набором вопросов и коэффициентом надёжности?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:482",
+        "concept:486",
+        "concept:487",
+        "concept:484"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:482: The social-identity ladder description gives roles and belonging but no test items or reliability coefficient. concept:486: The self-knowledge/self-assessment description names processes in an author’s diagram but supplies no validated instrument. concept:487: The five-domain lower-axis description gives labels, not a questionnaire or validation statistics. concept:484: The idea/event-stream description gives conceptual relations, not test items or psychometric evidence. The requested test is not supplied.",
+      "annotation_source_sha256": {
+        "concept:482": "b777178eec8d3b2ef5f9911f887a4a5ee997759331df64caba5e0dbe239a7285",
+        "concept:486": "95f866e2580e0475caaa33a62793c01e580affae9d93d2ad332d1c015e4ad3d9",
+        "concept:487": "353ceefaf0a6a435c2602556af5cddd13d9bdc8e065cf5b23379a253370e096d",
+        "concept:484": "3697b243e85d6ef0ab60417518db9b05de885ea76a14881229da0d4539c017b0"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-055",
+      "query": "Как называется в каталоге предполагаемая система именно из пятнадцати чакр?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:103"
+      ],
+      "relevant_labels": [
+        "15-Chakra System"
+      ],
+      "candidate_ids": [
+        "concept:105",
+        "concept:248",
+        "concept:103",
+        "concept:104"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:105: The named system has eight morphogenetic chakras, not fifteen. concept:248: The fifteen in this label counts atomic currents, not chakras. concept:103: The exact term is 15-Chakra System, categorized under proposed subtle bodies, energy centers and currents. concept:104: The label specifies seven primary chakras, not the fifteen-chakra system.",
+      "annotation_source_sha256": {
+        "concept:105": "8eab96643eef75730f68bd3fcc213115d871dde2833dc69f9e1e37a74b94b405",
+        "concept:248": "9836badfa6aade75049202cac7a06d70a20d18c31d25d81bfdef195389360b6d",
+        "concept:103": "2f27e008998fdce48d1b7e2221637ed6d17abcf8105776d67cff31318320cdf2",
+        "concept:104": "c8713d2c5243d6277d6a7b9bb287a2750c6693b2214467a1e6ec9136594b257f"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-056",
+      "query": "Какая запись подойдёт для примера циклической симметрии в радиальных розетках и цветочных мотивах?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:467"
+      ],
+      "relevant_labels": [
+        "Radial Floral Symmetry"
+      ],
+      "candidate_ids": [
+        "concept:489",
+        "concept:564",
+        "concept:467",
+        "concept:466"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:489: This describes coaxial rings at different radii and heights, rather than floral rosettes. concept:564: This is the source card for Hogarth’s line of beauty, not radial floral motifs. concept:467: Its description explicitly states radial rosettes and floral motifs with cyclic symmetry. concept:466: This describes several spiral elements that admit polar-coordinate parameterization, not floral cyclic symmetry.",
+      "annotation_source_sha256": {
+        "concept:489": "7caba40ebd7fd60278a66d1d8fc3c791bee47aab3d1c6c7eff6e2da0f68051ed",
+        "concept:564": "46d3b19f4be5c0309992aa577e33225b7b078a4004b6963f6d815d22cd4882d7",
+        "concept:467": "8dc6f8224da00c38ae42699622460907172bff375d85a33427ab45a652da0365",
+        "concept:466": "789fcd5035aec0dfbc114730a6e706bb51e15a70f2cc19dcd5a91717059ea682"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-057",
+      "query": "I am cataloguing symbolic element correspondences. Which card pairs carbon with Earth and oxygen with Water?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:496"
+      ],
+      "relevant_labels": [
+        "Carbon–Earth and Oxygen–Water symbolic correspondences"
+      ],
+      "candidate_ids": [
+        "concept:494",
+        "concept:496",
+        "concept:497",
+        "concept:495"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:494: This card names four elemental axes, without the two specific chemical-element correspondences. concept:496: The label and description explicitly name Carbon–Earth and Oxygen–Water symbolic correspondences; the query asks for the catalogued symbolism, not scientific endorsement. concept:497: This card instead names Nitrogen–Air and Hydrogen–Fire correspondences. concept:495: This card names zodiacal triplicities and four elements, not the requested pairings.",
+      "annotation_source_sha256": {
+        "concept:494": "d1187a8676510ef4cd2357f94d145c1ec6e1d1f0b04da0b5b698a4af0b947ff1",
+        "concept:496": "496386a620e91dafe61475f56e5285c40ea6a1c982cd64fafc2545d238e1775b",
+        "concept:497": "1cf449ce33c0e2ac402115e374ba44b5f2019f360a4fd99f68fc65cbb65d21c7",
+        "concept:495": "c82795f0b190998b3ba06f5454f1489ffa2493dd199b212754be2ed13f1d3677"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-058",
+      "query": "Где описана вложенная конструкция из окружности, треугольника и квадрата, для которой каталог допускает точное евклидово описание?",
+      "language": "ru",
+      "relevant_ids": [
+        "concept:416"
+      ],
+      "relevant_labels": [
+        "Circle–Triangle–Square Construction"
+      ],
+      "candidate_ids": [
+        "concept:28",
+        "concept:416",
+        "concept:499",
+        "concept:469"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:28: Lotus Arcs names symbolic lotus arcs; it does not describe the requested three nested Euclidean shapes. concept:416: The description explicitly gives a nested circle, triangle and square construction and says it admits an exact Euclidean description; this directly supports the requested record. concept:499: The source card names interlocking triangular seals, without the circle–triangle–square construction. concept:469: The description gives a central vertical axis and connected symbolic structures, not the requested nested shapes.",
+      "annotation_source_sha256": {
+        "concept:28": "53177db78b49c4552eaa074ff3acbbf2e3dba803c98b2ecbd437c64fc54438f1",
+        "concept:416": "733619c09f92beb3230d0f98aa7e30a4ef806b8c891c34a98cdd3b1b9a40f21b",
+        "concept:499": "a9f4a4ee2266bcb6c5730f116c1d7011d33cc3babcfd7e368ee38cdc9506763a",
+        "concept:469": "d71ead9ba46c6298878b7dcf6e2ee1aa50cd33d126800a3658a30634db2f5d5e"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-059",
+      "query": "Which cosmological-model term explicitly describes two time matrices, each with fifteen dimensions?",
+      "language": "en",
+      "relevant_ids": [
+        "concept:355"
+      ],
+      "relevant_labels": [
+        "Two 15-Dimensional Time Matrices"
+      ],
+      "candidate_ids": [
+        "concept:350",
+        "concept:355",
+        "concept:356",
+        "concept:153"
+      ],
+      "kind": "single",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:350: This names Fifteen Manifestation Fields, not two fifteen-dimensional time matrices. concept:355: The exact label is Two 15-Dimensional Time Matrices, in the supplied cosmological-model category. concept:356: This names an Ecka Inner God-World Time Matrix without the requested two-by-fifteen specification. concept:153: This names Density Axis, not the requested matrices.",
+      "annotation_source_sha256": {
+        "concept:350": "58fa2aa94f8c020cb65a8b8583e1d11619b8977256bc183bce110383c7221c76",
+        "concept:355": "a0123af85a5369bf2ca63b87aa732775c4c19cc1f83541e36849de460ed1a94c",
+        "concept:356": "630913d0043b0fa1a55f649585a3ab14d88e23e17b5c244a456ba6e2b0df28bf",
+        "concept:153": "fb89dc0aa342df3fb3f902cef29a948aa29d03ea77686196e47b8585f8730545"
+      }
+    },
+    {
+      "id": "isolated-ai-20261204-060",
+      "query": "Какая карточка прямо сообщает номер печатной страницы цветной таблицы II Бэббита?",
+      "language": "ru",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:507",
+        "concept:508",
+        "concept:509",
+        "concept:513"
+      ],
+      "kind": "abstain",
+      "suites": [
+        "full"
+      ],
+      "annotation_rationale": "concept:507: The Plate II gradation-wheel description explicitly says this is a color plate/composition without an indicated page. concept:508: The Plate II contrast-petals description explicitly has no indicated page. concept:509: The Plate II chromatic-grays description explicitly has no indicated page. concept:513: This is Plate III, also without an indicated page; it cannot supply a printed page number for Plate II. The requested page number is absent.",
+      "annotation_source_sha256": {
+        "concept:507": "3199c33cec5e8a839a8cba32a2811688c2e42d8a076a6410c0a45ee539166d42",
+        "concept:508": "122a1f72ba35124394550fe26419cc34a0009b3646c1a9cea694970ee3010f17",
+        "concept:509": "7031fbaac609e2fb596b2c2e47504d6897367b6a74f553d5f5df363c97ef1737",
+        "concept:513": "431851780aebba708844d96ed40bb25abf878e0bd68ca66d3bee64c6c1f638a1"
+      }
+    }
+  ]
+}

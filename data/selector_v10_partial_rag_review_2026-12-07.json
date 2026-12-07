@@ -1,0 +1,881 @@
+{
+  "schema": "keum.partial-original-rag-ci-review.v1",
+  "reviewed_at": "2026-12-07T18:51:24.395841+00:00",
+  "status": "two_original_rag_suites_verified_partial",
+  "scope": "Original live v9-to-v10 comparison for 2 of 5 model suites, 120 of 216 cases. Integration fixture/holdout/challenge are not included. No full v10 model-quality or CI-completion claim. This review performs no inference.",
+  "suites_reviewed": 2,
+  "suites_required_for_full_model_result": 5,
+  "cases_reviewed": 120,
+  "cases_required_for_full_model_result": 216,
+  "full_model_result": false,
+  "new_model_inference_during_review": false,
+  "policy_only_replay_used_as_after": false,
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "before_head": "f0eee2609c56789bb31114daee69a0426ca10fe1",
+  "after_head": "9cc4f8b27161720d45e0638bfa0546e776990767",
+  "after_checkout_sha": "7904a9f13a3cb067a750032366db69b194a03218",
+  "source_run": {
+    "id": 47892312947,
+    "url": "https://github.com/kotenev/keum-3d-vr/actions/runs/47892312947",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "job_ids": [
+      146885552511,
+      146885553081
+    ]
+  },
+  "freeze_binding": {
+    "manifest": "data/rag_selection_policy_freeze_2026-12-07-selector-v10.json",
+    "sha256": "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee",
+    "matches_evaluated_git_blob": true
+  },
+  "suites": {
+    "bilingual_2026_12_04": {
+      "artifact_id": 16094106793,
+      "artifact_name": "exposed-rag-bilingual_2026_12_04",
+      "source_zip": "/workspace/scratch/c2312df6455e/v10-collection/ci_audit_v10/rag/16094106793/artifact.zip",
+      "source_zip_sha256": "3a87dce162cce185452ffd4dc8783effbda59adedec25f4d00960ecf401562b9",
+      "source_zip_size": 220626,
+      "all_zip_members_crc_verified": true,
+      "freeze_sha256": "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee",
+      "implementation_digest_sha256": "df7fe9da853f42c269bcf7cd692252069d191f8f722f9e998228cd5d89e3560a",
+      "report_sha256": "50f58c73694eb57541bbcab7db4e0879c3be883e7a24dc585db2cfbfe49286f0",
+      "summary_sha256": "be6f5045a92850bb2852b6a63046eada8dc4489310d3bb9b140d96a28eade551",
+      "source_new_model_inference": true,
+      "source_model_execution": "configured_endpoint",
+      "source_finished_at": "2026-12-07T18:46:59.151241+00:00",
+      "source_model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "df88b7233756db8c43b4e2559b1be7478fdb734dc9f5ec2de0c638692438e05b"
+      },
+      "source_summary_status": "passed",
+      "source_process_exit_code": 0,
+      "before_source": {
+        "zip": "data/selector_v9_ci_2026-12-07/rag/16034021811/artifact.zip",
+        "zip_sha256": "1f101bd1caa5077072700da79a76cf744a515c7db287ff200c236885742b3094",
+        "member": "build/current-rag/inference/live.json",
+        "report_sha256": "3032c168ca600c376f4f35a799cfd1504ca15d91618ea1a82f1550c6e2fe3290"
+      },
+      "before": {
+        "case_count": 60,
+        "raw_completed": 60,
+        "raw_exact": 58,
+        "pipeline_exact": 59,
+        "positive_raw_denominator": 40,
+        "negative_raw_denominator": 20,
+        "correct_raw_abstention": 19,
+        "false_raw_abstention": 1,
+        "no_model_call": 0,
+        "invalid": 0,
+        "unavailable": 0,
+        "budget_exhausted": 0,
+        "fallback": 0
+      },
+      "after": {
+        "case_count": 60,
+        "raw_completed": 60,
+        "raw_exact": 58,
+        "pipeline_exact": 58,
+        "positive_raw_denominator": 40,
+        "negative_raw_denominator": 20,
+        "correct_raw_abstention": 20,
+        "false_raw_abstention": 1,
+        "no_model_call": 0,
+        "invalid": 0,
+        "unavailable": 0,
+        "budget_exhausted": 0,
+        "fallback": 0
+      },
+      "transitions": {
+        "raw_response_bytes_changed": 2,
+        "raw_selected_set_changed": 2,
+        "pipeline_selected_set_changed": 1,
+        "changed_request_analysis": 0,
+        "raw_regressions": 1,
+        "pipeline_regressions": 1,
+        "raw_improvements": 1
+      },
+      "paired_outcomes": {
+        "raw_paired_completed": 60,
+        "raw_improvements": 1,
+        "raw_regressions": 1,
+        "raw_unchanged_correct": 57,
+        "raw_unchanged_incorrect": 1,
+        "raw_newly_completed": 0,
+        "raw_no_longer_completed": 0,
+        "raw_neither_completed": 0,
+        "pipeline_improvements": 0,
+        "pipeline_regressions": 1,
+        "pipeline_unchanged_correct": 58,
+        "pipeline_unchanged_incorrect": 1,
+        "raw_unchanged": 58,
+        "pipeline_unchanged": 59
+      },
+      "original_gates_before": {
+        "configured_gates": {
+          "min_exact_match": 0.75,
+          "max_invalid_rate": 0.02,
+          "max_fallback_rate": 0.0,
+          "max_unavailable_rate": 0.0,
+          "min_correct_abstention_rate": 0.85,
+          "max_false_abstention_rate": 0.1,
+          "min_end_to_end_exact_match": 0.85
+        },
+        "gate_failures": [],
+        "gates_passed": true
+      },
+      "original_gates_after": {
+        "configured_gates": {
+          "min_exact_match": 0.75,
+          "max_invalid_rate": 0.02,
+          "max_fallback_rate": 0.0,
+          "max_unavailable_rate": 0.0,
+          "min_correct_abstention_rate": 0.85,
+          "max_false_abstention_rate": 0.1,
+          "min_end_to_end_exact_match": 0.85
+        },
+        "gate_failures": [],
+        "gates_passed": true
+      },
+      "error_case_ids": {
+        "before": {
+          "raw": [
+            "isolated-ai-20261204-028",
+            "isolated-ai-20261204-060"
+          ],
+          "pipeline": [
+            "isolated-ai-20261204-028"
+          ]
+        },
+        "after": {
+          "raw": [
+            "isolated-ai-20261204-003",
+            "isolated-ai-20261204-028"
+          ],
+          "pipeline": [
+            "isolated-ai-20261204-003",
+            "isolated-ai-20261204-028"
+          ]
+        }
+      },
+      "cases_of_interest": [
+        {
+          "id": "isolated-ai-20261204-003",
+          "query": "Где находится карточка по спектральной химии и линиям Фраунгофера, привязанная к печатной странице 220?",
+          "expected_ids": [
+            "concept:544"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:544\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:543\",\"concept:544\"]}"
+          },
+          "selected_before": [
+            "concept:544"
+          ],
+          "selected_after": [
+            "concept:543",
+            "concept:544"
+          ],
+          "pipeline_before": [
+            "concept:544"
+          ],
+          "pipeline_after": [
+            "concept:543",
+            "concept:544"
+          ],
+          "raw_exact_before": true,
+          "raw_exact_after": false,
+          "pipeline_exact_before": true,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": true,
+          "request_analysis_sha256_before": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+          "request_analysis_sha256_after": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+          "new_policy_reason": null,
+          "context_sha256_before": "d71646e6cfb96d667c4edac403aebd1dad8a57eb3da2abde252d93e5fb4962df",
+          "context_sha256_after": "d71646e6cfb96d667c4edac403aebd1dad8a57eb3da2abde252d93e5fb4962df",
+          "original_policy_reason_before": null,
+          "interpretation": "New extra-record raw response despite unchanged selector context and request-analysis hashes; policy retained this raw selection. This is an observed output regression, not evidence that the v10 policy caused it."
+        },
+        {
+          "id": "isolated-ai-20261204-028",
+          "query": "Ищу источниковедческую карточку о распространении и отражении волн в жидкости на печатной странице 410. Какая запись соответствует?",
+          "expected_ids": [
+            "concept:520"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "selected_before": [],
+          "selected_after": [],
+          "pipeline_before": [],
+          "pipeline_after": [],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": false,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+          "request_analysis_sha256_after": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+          "new_policy_reason": null,
+          "context_sha256_before": "23bd4b98559574662d0e5f6617ac52083e58ef678dc40392595499782c11b8c4",
+          "context_sha256_after": "23bd4b98559574662d0e5f6617ac52083e58ef678dc40392595499782c11b8c4",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-ai-20261204-060",
+          "query": "Какая карточка прямо сообщает номер печатной страницы цветной таблицы II Бэббита?",
+          "expected_ids": [],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:509\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "selected_before": [
+            "concept:509"
+          ],
+          "selected_after": [],
+          "pipeline_before": [],
+          "pipeline_after": [],
+          "raw_exact_before": false,
+          "raw_exact_after": true,
+          "pipeline_exact_before": true,
+          "pipeline_exact_after": true,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "ce08beb65a7ca3dc9c4946575d4197892fb2324822919389487cd367137cfd2d",
+          "request_analysis_sha256_after": "ce08beb65a7ca3dc9c4946575d4197892fb2324822919389487cd367137cfd2d",
+          "new_policy_reason": null,
+          "context_sha256_before": "ad89f8add2d7fa04125ca953719ad72679e4ca36872aee7bbfb3f3fa828ce944",
+          "context_sha256_after": "ad89f8add2d7fa04125ca953719ad72679e4ca36872aee7bbfb3f3fa828ce944",
+          "original_policy_reason_before": "missing_explicit_requested_fact"
+        }
+      ],
+      "paired_input_contracts_unchanged": true
+    },
+    "isolated_2026_12_06": {
+      "artifact_id": 16093876698,
+      "artifact_name": "exposed-rag-isolated_2026_12_06",
+      "source_zip": "/workspace/scratch/c2312df6455e/v10-collection/ci_audit_v10/rag/16093876698/artifact.zip",
+      "source_zip_sha256": "2c9bef73103f3e2ef00f09f9e2885391742f150e7eb7fb9f1a6fc69d106b7317",
+      "source_zip_size": 221755,
+      "all_zip_members_crc_verified": true,
+      "freeze_sha256": "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee",
+      "implementation_digest_sha256": "df7fe9da853f42c269bcf7cd692252069d191f8f722f9e998228cd5d89e3560a",
+      "report_sha256": "192cb917ea34fc9b9764fc1913c3051b3f0bd37ae58b4cb0f7f552b23b1e1906",
+      "summary_sha256": "3671d77dc4400d14e83147d9368887bf57a6016acd51560c4df96e706b0bb66f",
+      "source_new_model_inference": true,
+      "source_model_execution": "configured_endpoint",
+      "source_finished_at": "2026-12-07T18:46:18.576413+00:00",
+      "source_model_identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "metadata_sha256": "49073f90c6db4633707cbcb5a1c6f9d1a3a30efb85e0bcd23070f7371a0c030d"
+      },
+      "source_summary_status": "passed",
+      "source_process_exit_code": 0,
+      "before_source": {
+        "zip": "data/selector_v9_ci_2026-12-07/rag/16034027059/artifact.zip",
+        "zip_sha256": "b2e004b67cb7805a99efd59dd1100060d3e62651683e93f4375c5a2ff87653ef",
+        "member": "build/current-rag/inference/live.json",
+        "report_sha256": "36a143b4d6800b4583fa2bfcc53eb6880f110e64ce2fa507efd74771b69e712e"
+      },
+      "before": {
+        "case_count": 60,
+        "raw_completed": 60,
+        "raw_exact": 53,
+        "pipeline_exact": 53,
+        "positive_raw_denominator": 40,
+        "negative_raw_denominator": 20,
+        "correct_raw_abstention": 19,
+        "false_raw_abstention": 1,
+        "no_model_call": 0,
+        "invalid": 0,
+        "unavailable": 0,
+        "budget_exhausted": 0,
+        "fallback": 0
+      },
+      "after": {
+        "case_count": 60,
+        "raw_completed": 60,
+        "raw_exact": 54,
+        "pipeline_exact": 55,
+        "positive_raw_denominator": 40,
+        "negative_raw_denominator": 20,
+        "correct_raw_abstention": 19,
+        "false_raw_abstention": 1,
+        "no_model_call": 0,
+        "invalid": 0,
+        "unavailable": 0,
+        "budget_exhausted": 0,
+        "fallback": 0
+      },
+      "transitions": {
+        "raw_response_bytes_changed": 5,
+        "raw_selected_set_changed": 4,
+        "pipeline_selected_set_changed": 3,
+        "changed_request_analysis": 1,
+        "raw_improvements": 2,
+        "pipeline_improvements": 2,
+        "raw_regressions": 1
+      },
+      "paired_outcomes": {
+        "raw_paired_completed": 60,
+        "raw_improvements": 2,
+        "raw_regressions": 1,
+        "raw_unchanged_correct": 52,
+        "raw_unchanged_incorrect": 5,
+        "raw_newly_completed": 0,
+        "raw_no_longer_completed": 0,
+        "raw_neither_completed": 0,
+        "pipeline_improvements": 2,
+        "pipeline_regressions": 0,
+        "pipeline_unchanged_correct": 53,
+        "pipeline_unchanged_incorrect": 5,
+        "raw_unchanged": 57,
+        "pipeline_unchanged": 58
+      },
+      "original_gates_before": {
+        "configured_gates": {
+          "min_exact_match": 0.75,
+          "max_invalid_rate": 0.02,
+          "max_fallback_rate": 0.0,
+          "max_unavailable_rate": 0.0,
+          "min_correct_abstention_rate": 0.85,
+          "max_false_abstention_rate": 0.1,
+          "min_end_to_end_exact_match": 0.85
+        },
+        "gate_failures": [],
+        "gates_passed": true
+      },
+      "original_gates_after": {
+        "configured_gates": {
+          "min_exact_match": 0.75,
+          "max_invalid_rate": 0.02,
+          "max_fallback_rate": 0.0,
+          "max_unavailable_rate": 0.0,
+          "min_correct_abstention_rate": 0.85,
+          "max_false_abstention_rate": 0.1,
+          "min_end_to_end_exact_match": 0.85
+        },
+        "gate_failures": [],
+        "gates_passed": true
+      },
+      "error_case_ids": {
+        "before": {
+          "raw": [
+            "isolated-20261206-019",
+            "isolated-20261206-021",
+            "isolated-20261206-027",
+            "isolated-20261206-028",
+            "isolated-20261206-034",
+            "isolated-20261206-040",
+            "isolated-20261206-043"
+          ],
+          "pipeline": [
+            "isolated-20261206-019",
+            "isolated-20261206-021",
+            "isolated-20261206-027",
+            "isolated-20261206-028",
+            "isolated-20261206-034",
+            "isolated-20261206-040",
+            "isolated-20261206-043"
+          ]
+        },
+        "after": {
+          "raw": [
+            "isolated-20261206-019",
+            "isolated-20261206-021",
+            "isolated-20261206-027",
+            "isolated-20261206-028",
+            "isolated-20261206-040",
+            "isolated-20261206-057"
+          ],
+          "pipeline": [
+            "isolated-20261206-019",
+            "isolated-20261206-021",
+            "isolated-20261206-027",
+            "isolated-20261206-028",
+            "isolated-20261206-040"
+          ]
+        }
+      },
+      "cases_of_interest": [
+        {
+          "id": "isolated-20261206-019",
+          "query": "What broader author-defined framework contains the entry called Five Density Locks?",
+          "expected_ids": [
+            "concept:284"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:152\",\"concept:157\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:152\"]}"
+          },
+          "selected_before": [
+            "concept:152",
+            "concept:157"
+          ],
+          "selected_after": [
+            "concept:152"
+          ],
+          "pipeline_before": [
+            "concept:152",
+            "concept:157"
+          ],
+          "pipeline_after": [
+            "concept:152"
+          ],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": true,
+          "request_analysis_sha256_before": "1c17d6a47a393cd1cc04768aacb0727d4d62f6fcdf3b00c74c52df9bb4ad3ffb",
+          "request_analysis_sha256_after": "1c17d6a47a393cd1cc04768aacb0727d4d62f6fcdf3b00c74c52df9bb4ad3ffb",
+          "new_policy_reason": null,
+          "context_sha256_before": "c62d76344d70f694129b46ce30be4f94bb868d3f2909ae3d56433628363813fa",
+          "context_sha256_after": "c62d76344d70f694129b46ce30be4f94bb868d3f2909ae3d56433628363813fa",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-021",
+          "query": "How does the catalog qualify the scientific status of Babbitt’s Plate III on magnetic color emissions?",
+          "expected_ids": [
+            "concept:514"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "selected_before": [],
+          "selected_after": [],
+          "pipeline_before": [],
+          "pipeline_after": [],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": false,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+          "request_analysis_sha256_after": "dda7c1c608b37d385272eff44205fceb536921538e4fccbb6cca8c23a4861a45",
+          "new_policy_reason": null,
+          "context_sha256_before": "e71fd0dda523b73c16033a43ff8cba0d5838a019d1c3cd9a86e7fd552e38464c",
+          "context_sha256_after": "e71fd0dda523b73c16033a43ff8cba0d5838a019d1c3cd9a86e7fd552e38464c",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-027",
+          "query": "In the catalog, what broad cosmological subject does the Embedded Density entry belong to?",
+          "expected_ids": [
+            "concept:156"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:152\",\"concept:153\",\"concept:156\",\"concept:232\",\"concept:237\",\"concept:4\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:152\",\"concept:153\",\"concept:156\",\"concept:232\",\"concept:237\",\"concept:4\"]}"
+          },
+          "selected_before": [
+            "concept:152",
+            "concept:153",
+            "concept:156",
+            "concept:232",
+            "concept:237",
+            "concept:4"
+          ],
+          "selected_after": [
+            "concept:152",
+            "concept:153",
+            "concept:156",
+            "concept:232",
+            "concept:237",
+            "concept:4"
+          ],
+          "pipeline_before": [
+            "concept:152",
+            "concept:153",
+            "concept:156",
+            "concept:232",
+            "concept:237",
+            "concept:4"
+          ],
+          "pipeline_after": [
+            "concept:152",
+            "concept:153",
+            "concept:156",
+            "concept:232",
+            "concept:237",
+            "concept:4"
+          ],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": false,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "614fb5be1d4069f728d1bec18e7626900c2544a66cfa73d0b380c1ae4b77c99d",
+          "request_analysis_sha256_after": "614fb5be1d4069f728d1bec18e7626900c2544a66cfa73d0b380c1ae4b77c99d",
+          "new_policy_reason": null,
+          "context_sha256_before": "5b8d0a66f22b9c115f03d0ef8416b894daf5f115186752d8a5d99d6a354ed01a",
+          "context_sha256_after": "5b8d0a66f22b9c115f03d0ef8416b894daf5f115186752d8a5d99d6a354ed01a",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-028",
+          "query": "What sort of proposed currents does the catalog associate with the entry titled Actual versus Virtual Vortex?",
+          "expected_ids": [
+            "concept:365"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:362\",\"concept:363\",\"concept:361\",\"concept:360\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:362\",\"concept:363\",\"concept:361\",\"concept:360\"]}"
+          },
+          "selected_before": [
+            "concept:362",
+            "concept:363",
+            "concept:361",
+            "concept:360"
+          ],
+          "selected_after": [
+            "concept:362",
+            "concept:363",
+            "concept:361",
+            "concept:360"
+          ],
+          "pipeline_before": [
+            "concept:362",
+            "concept:363",
+            "concept:361",
+            "concept:360"
+          ],
+          "pipeline_after": [
+            "concept:362",
+            "concept:363",
+            "concept:361",
+            "concept:360"
+          ],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": false,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "c0284fdcb53d1358f99d73a5beeb351f772ec45cd1614c5d8bd145d0926596b7",
+          "request_analysis_sha256_after": "c0284fdcb53d1358f99d73a5beeb351f772ec45cd1614c5d8bd145d0926596b7",
+          "new_policy_reason": null,
+          "context_sha256_before": "d128146f388bda8ca50838b786652460ff0cb7e91fba0e67f55821e559c917eb",
+          "context_sha256_after": "d128146f388bda8ca50838b786652460ff0cb7e91fba0e67f55821e559c917eb",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-034",
+          "query": "К какой общей области отнесены два шпиндельных столпа, Staff Spindle Pillar и Rod Spindle Pillar? Нужны обе записи.",
+          "expected_ids": [
+            "concept:190",
+            "concept:191"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:189\",\"concept:190\",\"concept:191\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:190\",\"concept:191\"]}"
+          },
+          "selected_before": [
+            "concept:189",
+            "concept:190",
+            "concept:191"
+          ],
+          "selected_after": [
+            "concept:190",
+            "concept:191"
+          ],
+          "pipeline_before": [
+            "concept:189",
+            "concept:190",
+            "concept:191"
+          ],
+          "pipeline_after": [
+            "concept:190",
+            "concept:191"
+          ],
+          "raw_exact_before": false,
+          "raw_exact_after": true,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": true,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": true,
+          "request_analysis_sha256_before": "624079adffb9d286d4999ab6c2c2348ee7726954473822548d740fb7a2c081f0",
+          "request_analysis_sha256_after": "624079adffb9d286d4999ab6c2c2348ee7726954473822548d740fb7a2c081f0",
+          "new_policy_reason": null,
+          "context_sha256_before": "777fc22157692d27dba72f97334f110a0c88ddbb4f74f0621c7271a73d4c1a8b",
+          "context_sha256_after": "777fc22157692d27dba72f97334f110a0c88ddbb4f74f0621c7271a73d4c1a8b",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-039",
+          "query": "Find both Babbitt records: one linking unity with light and color, and one linking colors with head directions. Which printed page is cited for each?",
+          "expected_ids": [
+            "concept:515",
+            "concept:526"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:515\",\"concept:526\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:526\",\"concept:515\"]}"
+          },
+          "selected_before": [
+            "concept:515",
+            "concept:526"
+          ],
+          "selected_after": [
+            "concept:526",
+            "concept:515"
+          ],
+          "pipeline_before": [
+            "concept:515",
+            "concept:526"
+          ],
+          "pipeline_after": [
+            "concept:526",
+            "concept:515"
+          ],
+          "raw_exact_before": true,
+          "raw_exact_after": true,
+          "pipeline_exact_before": true,
+          "pipeline_exact_after": true,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+          "request_analysis_sha256_after": "871c73f8b44fee2bb763222e5d5bd835487949e21455f738bceef559f0bec1d0",
+          "new_policy_reason": null,
+          "context_sha256_before": "8f98aff7e0057525023cca50a234479663ef7332d17f9078f50366e0fc02e83a",
+          "context_sha256_after": "8f98aff7e0057525023cca50a234479663ef7332d17f9078f50366e0fc02e83a",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-040",
+          "query": "For a comparison of body imagery, which records describe the body–cosmos analogy and seed atoms within the Ecka-Veca Crystal Body model?",
+          "expected_ids": [
+            "concept:476",
+            "concept:441"
+          ],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:476\",\"concept:26\",\"concept:441\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:476\",\"concept:26\",\"concept:441\"]}"
+          },
+          "selected_before": [
+            "concept:476",
+            "concept:26",
+            "concept:441"
+          ],
+          "selected_after": [
+            "concept:476",
+            "concept:26",
+            "concept:441"
+          ],
+          "pipeline_before": [
+            "concept:476",
+            "concept:26",
+            "concept:441"
+          ],
+          "pipeline_after": [
+            "concept:476",
+            "concept:26",
+            "concept:441"
+          ],
+          "raw_exact_before": false,
+          "raw_exact_after": false,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": false,
+          "raw_response_bytes_changed": false,
+          "raw_selected_set_changed": false,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "56efb010508d63016b0b2f9c4120e21aa1cf1c8455b0bb24cbcbaef6f07bf655",
+          "request_analysis_sha256_after": "56efb010508d63016b0b2f9c4120e21aa1cf1c8455b0bb24cbcbaef6f07bf655",
+          "new_policy_reason": null,
+          "context_sha256_before": "6adc7c045c332f8ac52b37b6e7896d0f5d5a8900553baa3c07600d9597f4a549",
+          "context_sha256_after": "6adc7c045c332f8ac52b37b6e7896d0f5d5a8900553baa3c07600d9597f4a549",
+          "original_policy_reason_before": null
+        },
+        {
+          "id": "isolated-20261206-043",
+          "query": "Какую скорость вращения в оборотах в минуту установили для Ethos-Eiros Etheric Merkaba с помощью измерительного прибора?",
+          "expected_ids": [],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:334\"]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "selected_before": [
+            "concept:334"
+          ],
+          "selected_after": [],
+          "pipeline_before": [
+            "concept:334"
+          ],
+          "pipeline_after": [],
+          "raw_exact_before": false,
+          "raw_exact_after": true,
+          "pipeline_exact_before": false,
+          "pipeline_exact_after": true,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": true,
+          "request_analysis_sha256_before": "5f8095579311520c03237b0f092134a90696bade454ce6f5a11bc61432321f34",
+          "request_analysis_sha256_after": "4ae65cc016d23fe2d2af7daf5649d0563c215e5250c1bc6ea1f4fb01f3e911a6",
+          "new_policy_reason": null,
+          "context_sha256_before": "b60d78ae32042191e2687bb5c174f766503a974f395d5d86ad4016777d26b963",
+          "context_sha256_after": "b60d78ae32042191e2687bb5c174f766503a974f395d5d86ad4016777d26b963",
+          "original_policy_reason_before": null,
+          "interpretation": "The new live model response itself abstains correctly. Both raw and pipeline improve; this differs from the earlier policy-only replay, which retained the old raw concept:334 response."
+        },
+        {
+          "id": "isolated-20261206-057",
+          "query": "What is the exact angle, in degrees, at which the primary Amoraea radiation chamber axes intersect?",
+          "expected_ids": [],
+          "raw_before": {
+            "status": "response",
+            "response": "{\"concept_ids\":[]}"
+          },
+          "raw_after": {
+            "status": "response",
+            "response": "{\"concept_ids\":[\"concept:439\"]}"
+          },
+          "selected_before": [],
+          "selected_after": [
+            "concept:439"
+          ],
+          "pipeline_before": [],
+          "pipeline_after": [],
+          "raw_exact_before": true,
+          "raw_exact_after": false,
+          "pipeline_exact_before": true,
+          "pipeline_exact_after": true,
+          "raw_response_bytes_changed": true,
+          "raw_selected_set_changed": true,
+          "pipeline_selected_set_changed": false,
+          "request_analysis_sha256_before": "7aa63008e50ba99207903caac32845776549c0427eaf31abe63259a395331ccd",
+          "request_analysis_sha256_after": "7aa63008e50ba99207903caac32845776549c0427eaf31abe63259a395331ccd",
+          "new_policy_reason": "missing_explicit_requested_fact",
+          "context_sha256_before": "7e60057fe115c69cc4fdeeba6e4e2f5cdaee2a1869dc2ddbb0d5cee738d48fdf",
+          "context_sha256_after": "7e60057fe115c69cc4fdeeba6e4e2f5cdaee2a1869dc2ddbb0d5cee738d48fdf",
+          "original_policy_reason_before": null
+        }
+      ],
+      "paired_input_contracts_unchanged": true
+    }
+  },
+  "causal_interpretation": "Observed paired changes in original live responses. Unchanged context and request-analysis hashes do not establish the cause of output variation. No causal code-regression claim is made from the new bilingual error; policy-only replay on v9 responses changed only the angular-speed case.",
+  "aggregate_partial_counts": {
+    "before": {
+      "case_count": 120,
+      "raw_completed": 120,
+      "raw_exact": 111,
+      "pipeline_exact": 112,
+      "positive_raw_denominator": 80,
+      "negative_raw_denominator": 40,
+      "correct_raw_abstention": 38,
+      "false_raw_abstention": 2,
+      "no_model_call": 0,
+      "invalid": 0,
+      "unavailable": 0,
+      "budget_exhausted": 0,
+      "fallback": 0
+    },
+    "after": {
+      "case_count": 120,
+      "raw_completed": 120,
+      "raw_exact": 112,
+      "pipeline_exact": 113,
+      "positive_raw_denominator": 80,
+      "negative_raw_denominator": 40,
+      "correct_raw_abstention": 39,
+      "false_raw_abstention": 2,
+      "no_model_call": 0,
+      "invalid": 0,
+      "unavailable": 0,
+      "budget_exhausted": 0,
+      "fallback": 0
+    },
+    "transitions": {
+      "raw_response_bytes_changed": 7,
+      "raw_selected_set_changed": 6,
+      "pipeline_selected_set_changed": 4,
+      "changed_request_analysis": 1,
+      "raw_regressions": 2,
+      "pipeline_regressions": 1,
+      "raw_improvements": 3,
+      "pipeline_improvements": 2
+    },
+    "paired_outcomes": {
+      "raw_paired_completed": 120,
+      "raw_improvements": 3,
+      "raw_regressions": 2,
+      "raw_unchanged_correct": 109,
+      "raw_unchanged_incorrect": 6,
+      "raw_newly_completed": 0,
+      "raw_no_longer_completed": 0,
+      "raw_neither_completed": 0,
+      "pipeline_improvements": 2,
+      "pipeline_regressions": 1,
+      "pipeline_unchanged_correct": 111,
+      "pipeline_unchanged_incorrect": 6,
+      "raw_unchanged": 115,
+      "pipeline_unchanged": 117
+    }
+  },
+  "remaining_pipeline_errors_in_reviewed_suites": 7
+}

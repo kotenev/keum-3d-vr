@@ -1,0 +1,31 @@
+{
+  "schema": "keum.rag_implementation_freeze.v1",
+  "frozen_at": "2026-12-03T19:33:46.063789+00:00",
+  "baseline_commit": "d8e6ff34dff33bee8c820e3c3dc0b01465dd07f8",
+  "policy_version": "named_registry_scope_and_units.v1",
+  "implementation_files_sha256": {
+    "concept_engine/selection_policy.py": "3b1fab190e1aa57713a32e01702cbf651a40f6b0db0c8cf55439187ace65b31c",
+    "concept_engine/grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "concept_engine/knowledge_graph.py": "c2aea01b9eec0baa9c9057db17ddab32c91744ea27fbdcfe4e275ed77b82af66",
+    "concept_engine/knowledge_platform.py": "d5ccbe041c0e4fe4a478f37ca1113104d957819e2cd6116c0ff0ebc815086608",
+    "concept_engine/evaluate_selection.py": "8da4e41444a27a09bc6b473d42e67b1239297429e31bf66e3595593d2493f31f",
+    "knowledge_service/api.py": "498e4f1a16fdc7678624bd003d09f6b82846954d5abcfa4058ca66c80e301389",
+    "concept_engine/test_selection_policy.py": "01cdaa679d0b8ba0a26b55bc0fa0d1f52df0dd875c25b3f8818fbd99cea41c86",
+    "concept_engine/test_grounded_answer.py": "ca6d94376b4b7b582c9d5f9cab135ffa69df8577b35ac5b18ca7dbf0e2f8c3a3",
+    "concept_engine/test_evaluate_selection.py": "8e231a4eee5287c2903fdcacbaeca183a0e3c0ebd8a700062c8e6cf9a6c5bb8a",
+    "concept_engine/test_knowledge_platform.py": "a33e2cf1c5ac1ae5f3e934aeec9a4d800fb9cf4f7909b5ade0ea249e84b859b1"
+  },
+  "implementation_digest_sha256": "426b3461a87cd69ce22d51f8b1ae2dd26c3ab648555eb22f6816a385b7a5a30d",
+  "challenge_path": "data/rag_selection_challenge_2026-12-03.json",
+  "challenge_file_sha256_announced_before_implementation": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+  "implementer_had_read_challenge_cases_at_freeze": false,
+  "challenge_independent_human_validation": false,
+  "validation": {
+    "targeted_tests": 90,
+    "command": "python -m unittest test_selection_policy test_grounded_answer test_knowledge_platform test_evaluate_selection",
+    "working_directory": "concept_engine",
+    "independent_peer_review": "Two concrete blockers fixed and reviewed: unrelated unit examples and relational requests; narrow reviewed path passed. Additional relation-verb negative controls passed.",
+    "known_case_regression": "Only already-exposed fixture and holdout were used. Raw model responses and original evidence context hashes preserved; no new model run."
+  },
+  "metric_contract": "Raw model selection, false/correct abstention, and existing gates are not corrected by policy. End-to-end results and policy changes are separate. No historical gold, threshold or report file modified."
+}

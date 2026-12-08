@@ -17,7 +17,8 @@ class WorkflowExtensionTests(unittest.TestCase):
         cls.addClassCleanup(cls.temporary.cleanup)
         cls.root = Path(cls.temporary.name)
         copy_inputs(cls.root)
-        for name in (module.frozen.MANIFEST.as_posix(), module.EXTENSION.as_posix(), *module.HELPERS):
+        for name in (module.frozen.MANIFEST.as_posix(), module.EXTENSION.as_posix(),
+                     module.PREVIOUS_EXTENSION.as_posix(), *module.HELPERS):
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(module.ROOT / name, target)
@@ -43,6 +44,11 @@ class WorkflowExtensionTests(unittest.TestCase):
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["frozen_research_contracts"]["status"], "verified")
         self.assertEqual(report["ci_extension"]["workflow_additions"], [module.ATMOSPHERE])
+        self.assertEqual(report["ci_extension"]["workflow_transformations"],
+                         [module.INTEGRATION, module.REGRESSION])
+        self.assertEqual(report["ci_extension"]["unchanged_frozen_file_count"], 154)
+        self.assertNotEqual(report["ci_extension"]["historical_implementation_digest_sha256"],
+                            report["ci_extension"]["current_workspace_digest_sha256"])
         self.assertFalse(report["new_model_inference"])
         self.assertEqual(report["model_quality_status"], "not_evaluated")
 
@@ -94,8 +100,37 @@ class WorkflowExtensionTests(unittest.TestCase):
 
     def test_original_workflow_snapshot_must_match_historical_hash(self):
         value = module.frozen.read(self.root / module.EXTENSION)
-        value["original_integration_workflow_utf8"] += "\n"
-        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Archived integration workflow")
+        value["original_regression_workflow_utf8"] += "\n"
+        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Archived regression workflow")
+
+    def test_previous_extension_manifest_and_commit_are_not_relabelled(self):
+        self.changed_file_rejected(module.PREVIOUS_EXTENSION,
+                                   (self.root / module.PREVIOUS_EXTENSION).read_bytes() + b"\n",
+                                   "Published atmospheric extension v1")
+        value = module.frozen.read(self.root / module.EXTENSION)
+        value["previous_extension_commit"] = "0" * 40
+        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Published atmospheric extension v1")
+
+    def test_regression_runtime_budget_options_and_failure_handling_cannot_change(self):
+        path, manifest_path = self.root / module.REGRESSION, self.root / module.EXTENSION
+        original, original_manifest = path.read_bytes(), manifest_path.read_bytes()
+        changes = (
+            ("timeout-minutes: 50", "timeout-minutes: 60"),
+            ("KEUM_LLM_RETRIES: '0'", "KEUM_LLM_RETRIES: '1'"),
+            ("qwen2.5:3b", "substitute-model"),
+            ("        run: >-", "        continue-on-error: true\n        run: >-"),
+        )
+        try:
+            for before, after in changes:
+                path.write_bytes(original.replace(before.encode(), after.encode()))
+                extension = json.loads(original_manifest)
+                extension["extension_files_sha256"][module.REGRESSION] = module.frozen.sha(path)
+                manifest_path.write_text(json.dumps(extension))
+                with self.subTest(change=before), self.assertRaisesRegex(ValueError, "Regression changes exceed"):
+                    module.verify(self.root)
+        finally:
+            path.write_bytes(original)
+            manifest_path.write_bytes(original_manifest)
 
     def test_suite_gates_gold_and_original_failure_archive_are_immutable(self):
         for name in ("data/isolated_rag_2026-12-04/protocol.json", "data/isolated_rag_2026-12-04/benchmark.json",

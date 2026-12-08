@@ -6,19 +6,15 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .coupled import source_binding
 from .server import strict_json
 from .smoke import _validate_inputs
 from .settings import PRESETS
 from .viewer import ROOT, export_viewer, render_viewer, validate_gallery
+from .test_artifacts import components_fixture, experiment_fixture
 
 
 def fixture():
-    return {"schema": "keum.atmosphere-gallery.v2", "results": {"synthetic": {
-        "schema": "keum.atmosphere-experiment.v2", "status": "completed",
-        "parameters": {"case": "synthetic"}, "source_binding": source_binding(),
-        "diagnostics": {"source_unchanged_during_run": True},
-        "warnings": ["Synthetic packaging test, not a physical experiment", "</script><img src=x onerror=alert(1)>"]}}}
+    return {"schema": "keum.atmosphere-gallery.v2", "results": {"clear": experiment_fixture()}}
 
 
 class ViewerExportTests(unittest.TestCase):
@@ -34,7 +30,7 @@ class ViewerExportTests(unittest.TestCase):
     def test_stale_or_interrupted_calculation_cannot_be_bundled(self):
         for field in ("source_binding", "diagnostics", "status"):
             value = fixture()
-            value["results"]["synthetic"][field] = {} if field != "status" else "failed"
+            value["results"]["clear"][field] = {} if field != "status" else "failed"
             with self.assertRaises(ValueError):
                 validate_gallery(value)
 
@@ -69,7 +65,7 @@ class ViewerExportTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "standalone HTML does not match"):
                 _validate_inputs(packet, standalone, allow_partial_gallery=True)
             standalone.write_bytes(raw)
-            packet["results"]["synthetic"]["source_binding"]["sha256"] = "0"*64
+            packet["results"]["clear"]["source_binding"]["sha256"] = "0"*64
             with self.assertRaisesRegex(ValueError, "current implementation"):
                 _validate_inputs(packet, standalone, allow_partial_gallery=True)
 
@@ -77,13 +73,16 @@ class ViewerExportTests(unittest.TestCase):
         packet = fixture()
         with self.assertRaisesRegex(ValueError, "missing:"):
             _validate_inputs(packet)
-        specimen = packet["results"]["synthetic"]
+        specimen = packet["results"]["clear"]
         packet["results"] = {key: copy.deepcopy(specimen) for key in PRESETS}
         for key, value in packet["results"].items():
             value["parameters"]["case"] = key
         with self.assertRaisesRegex(ValueError, "computed gallery components"):
             _validate_inputs(packet)
         packet["components"] = {"unit_test": "Synthetic packaging fixture only"}
+        with self.assertRaisesRegex(ValueError, "components.v1"):
+            _validate_inputs(packet)
+        packet["components"] = components_fixture()
         checked, _ = _validate_inputs(packet)
         self.assertEqual(set(checked["results"]), set(PRESETS))
 

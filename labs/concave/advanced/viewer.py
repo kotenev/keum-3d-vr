@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from .coupled import ROOT, source_binding
+from .artifacts import validate_gallery as validate_artifact_gallery
 from .server import strict_json
 
 
@@ -16,21 +17,8 @@ def _hash(raw):
 
 
 def validate_gallery(value):
-    if not isinstance(value, dict):
-        raise ValueError("Expected a gallery object")
-    if value.get("schema") == "keum.atmosphere-experiment.v2":
-        value = {"schema": "keum.atmosphere-gallery.v2", "results": {value["parameters"]["case"]: value}}
-    if value.get("schema") != "keum.atmosphere-gallery.v2" or not isinstance(value.get("results"), dict) or not value["results"]:
-        raise ValueError("Expected a nonempty atmosphere-gallery.v2")
-    binding = source_binding()
-    for experiment in value["results"].values():
-        if experiment.get("schema") != "keum.atmosphere-experiment.v2" or experiment.get("status") != "completed":
-            raise ValueError("Only completed experiments can be bundled")
-        if not experiment.get("diagnostics", {}).get("source_unchanged_during_run"):
-            raise ValueError("An experiment was calculated while its source files changed")
-        if experiment.get("source_binding") != binding:
-            raise ValueError("Calculated experiment does not match the current implementation/data/viewer")
-    return value
+    """Export only evidence matching this checkout; archival imports use artifacts."""
+    return validate_artifact_gallery(value, expected_binding=source_binding())
 
 
 class Audit(HTMLParser):

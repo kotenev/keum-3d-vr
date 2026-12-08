@@ -73,7 +73,7 @@ def _ready(page):
     assert page.locator("#export-button").is_enabled()
 
 
-def _checks(page, entry, output, report, *, live, require_components, run_api, expected_cases):
+def _checks(page, entry, output, report, *, live, require_components, run_api, expected_cases, expected_packet):
     output.mkdir(parents=True, exist_ok=True)
     checks = report.setdefault("checks", {})
     page.goto(entry, wait_until="load")
@@ -128,18 +128,43 @@ def _checks(page, entry, output, report, *, live, require_components, run_api, e
         assert before != after, "Cloud advection did not change its rendered computed field"
         assert page.locator("#mc-context").inner_text() not in ("", "—")
         checks["ionosphere_refraction_cloud_frames_and_mc_rendered"] = "passed"
+        flux_image = page.locator("#mc-canvas").evaluate("canvas=>canvas.toDataURL()")
+        page.locator("#mc-view").select_option("relative_error")
+        assert page.locator("#mc-canvas").get_attribute("data-mode") == "relative_error"
+        assert page.locator("#mc-canvas").evaluate("canvas=>canvas.toDataURL()") != flux_image
+        assert "%" in page.locator("#mc-range-label").inner_text()
+        assert "без траекторий" in page.locator("#mc-statistics").inner_text()
+        assert "Нет зарегистрированных траекторий" in page.locator("#mc-legend").inner_text()
+        assert "не ошибка физической модели" in page.locator("#mc-uncertainty-note").inner_text()
+        page.screenshot(path=str(output/"mc-relative-standard-error.png"), full_page=True)
+        page.locator("#mc-view").select_option("flux")
+        checks["mc_uncertainty_mode_and_unsampled_legend_rendered"] = "passed"
 
     saved = _download(page, output/"before-import.json")
     malformed = json.loads(json.dumps(saved))
     malformed["radiation"].pop("budget", None)
-    for index, raw in enumerate((b'{"schema":"invalid"}', b'{"schema":',
-                                 json.dumps(malformed).encode())):
+    rejected_inputs = [b'{"schema":"invalid"}', b'{"schema":', json.dumps(malformed).encode()]
+    bad_case = json.loads(json.dumps(expected_packet))
+    first_case = next(iter(bad_case["results"]))
+    bad_case["results"][first_case]["parameters"]["case"] = "night" if first_case != "night" else "clear"
+    rejected_inputs.append(json.dumps(bad_case).encode())
+    if "components" in expected_packet:
+        bad_components = json.loads(json.dumps(expected_packet))
+        bad_components["components"]["source_binding"]["sha256"] = "0" * 64
+        rejected_inputs.append(json.dumps(bad_components).encode())
+    if "coupled" in expected_packet.get("validation", {}):
+        for field, invalid in (("source_binding", {"sha256": "0" * 64}), ("source_unchanged_during_study", False)):
+            bad_refinement = json.loads(json.dumps(expected_packet))
+            bad_refinement["validation"]["coupled"][field] = invalid
+            rejected_inputs.append(json.dumps(bad_refinement).encode())
+    for index, raw in enumerate(rejected_inputs):
         page.locator("#import-file").set_input_files({"name": f"invalid-{index}.json",
                                                      "mimeType": "application/json", "buffer": raw})
         page.locator("#notice.error").wait_for(state="visible")
         after_rejection = _download(page, output/f"after-rejected-{index}.json")
         assert after_rejection == saved, "Rejected import altered the active experiment"
     checks["invalid_json_rejected_without_state_loss"] = "passed"
+    report["invalid_import_cases_checked"] = len(rejected_inputs)
     page.locator("#import-file").set_input_files(str(output/"before-import.json"))
     page.wait_for_function("document.getElementById('notice').textContent.includes('импортирован')")
     restored = _download(page, output/"roundtrip.json")
@@ -244,7 +269,7 @@ def run(gallery, output, standalone=None, browser_path=None, skip_api=False,
                         page.on("console", lambda message, label=label: report["console_errors"].append({"run": label, "error": message.text}) if message.type == "error" else None)
                         _checks(page, entry, output/label, current, live=live,
                                 require_components=require_components, run_api=live and not skip_api,
-                                expected_cases=packet["results"])
+                                expected_cases=packet["results"], expected_packet=packet)
                         context.close()
         assert not report["external_requests"], report["external_requests"]
         assert not report["page_errors"], report["page_errors"]

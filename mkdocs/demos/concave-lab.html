@@ -1,0 +1,1615 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Лаборатория KEUM: сравнение геометрии Земли, рассеяния света, облаков и собственного свечения атмосферы.">
+  <title>KEUM · Свет, небо и полая Земля</title>
+  <style data-keum-standalone="stylesheet">
+:root {
+  color-scheme: dark;
+  --bg: #0c1118;
+  --surface: #121b26;
+  --surface-soft: #172230;
+  --field-bg: #0f1721;
+  --ink: #e6edf5;
+  --muted: #9cacc1;
+  --line: #2b3a4d;
+  --accent: #e8bb7e;
+  --accent-soft: #3a2f23;
+  --accent-ink: #1c1813;
+  --sun-color: #efc783;
+  --scatter-color: #85bddd;
+  --earth-color: #78b9a2;
+  --star-color: #b7abd9;
+  --danger: #ffc0b7;
+  --danger-bg: #392326;
+  --focus: #a4d6fa;
+  --shadow: 0 12px 40px rgb(0 0 0 / 12%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f3f5f7;
+    --surface: #ffffff;
+    --surface-soft: #edf2f6;
+    --field-bg: #f7f9fb;
+    --ink: #192a3b;
+    --muted: #52657a;
+    --line: #d3dde7;
+    --accent: #86541c;
+    --accent-soft: #f7ead8;
+    --accent-ink: #ffffff;
+    --sun-color: #a06416;
+    --scatter-color: #296f9a;
+    --earth-color: #307660;
+    --star-color: #76609e;
+    --danger: #8e2d27;
+    --danger-bg: #fcebea;
+    --focus: #176f9f;
+    --shadow: 0 12px 40px rgb(34 55 76 / 5%);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; }
+button, select, input[type="checkbox"], input[type="range"] { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { cursor: not-allowed; opacity: .55; }
+button, select, input, summary, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3, p, figure, dl { margin: 0; }
+h1, h2, h3 { font-weight: 600; }
+h1 { max-width: 22ch; font-size: clamp(29px, 3.8vw, 46px); line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: 16px; line-height: 1.35; letter-spacing: -.015em; }
+h3 { font-size: 15px; line-height: 1.4; }
+.page-shell { width: min(1280px, 100%); margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px); }
+.skip-link { position: absolute; z-index: 20; top: 8px; left: 16px; padding: 10px 18px; transform: translateY(-160%); background: var(--surface); }
+.skip-link:focus { transform: translateY(0); }
+.top-nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.top-nav a { color: var(--muted); text-decoration: none; }
+.top-nav a:hover { color: var(--ink); }
+.brand { flex-shrink: 0; font-weight: 650; letter-spacing: .075em; color: var(--ink) !important; }
+.brand span { color: var(--muted); font-weight: 400; letter-spacing: .015em; }
+.intro { display: grid; gap: 12px; padding: 36px 0 28px; }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+.lead { max-width: 78ch; color: var(--muted); font-size: 15px; }
+main { display: grid; gap: 20px; }
+.scenario-bar { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.2fr) minmax(135px, .55fr); gap: 16px; }
+.select-field { display: grid; gap: 7px; min-width: 0; }
+.select-field > span { font-size: 12px; color: var(--muted); }
+select, input[type="number"] { width: 100%; min-width: 0; min-height: 43px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--field-bg); color: var(--ink); }
+select { padding-right: 28px; text-overflow: ellipsis; }
+.views { display: grid; grid-template-columns: 1fr 1.16fr; gap: 18px; align-items: stretch; }
+.view-panel { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.view-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+.view-kind { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.world-frame, .sky-frame { position: relative; width: 100%; min-height: 280px; aspect-ratio: 1.6; overflow: hidden; }
+.world-frame { display: grid; place-items: center; background: var(--field-bg); }
+.sky-frame { background: #02060c; }
+#world-view { display: block; width: 100%; height: 100%; min-height: 280px; }
+#world-view text { font-family: inherit; }
+#sky-view { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.world-caption, .sky-caption, .render-status { padding: 12px 18px 14px; color: var(--muted); font-size: 12px; }
+.world-caption { flex: 1; }
+.sky-caption { padding-bottom: 4px; }
+.render-status { min-height: 2.8em; padding-top: 0; }
+.pixel-readout { padding: 0 18px 14px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.explanation { padding: 0 0 0 16px; border-left: 3px solid var(--accent); font-size: 15px; }
+.gain-note { padding: 10px 14px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); font-size: 13px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.metric { min-width: 0; padding: 0 24px; }
+.metric:first-child { padding-left: 0; }
+.metric:last-child { padding-right: 0; }
+.metric + .metric { border-left: 1px solid var(--line); }
+.metric-label { font-size: 12px; color: var(--muted); }
+.metric-value { margin: 6px 0; font-variant-numeric: tabular-nums; font-size: clamp(20px, 2.8vw, 29px); line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.metric-unit { font-size: 11px; color: var(--muted); }
+.metrics-note { margin-top: -9px; color: var(--muted); font-size: 12px; }
+.controls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.control-panel { min-width: 0; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.section-index { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .08em; }
+.check-field { display: flex; gap: 10px; align-items: center; min-height: 36px; font-size: 13px; }
+input[type="checkbox"] { width: 17px; height: 17px; margin: 0; flex: 0 0 auto; accent-color: var(--accent); }
+.range-field { min-width: 0; margin-top: 20px; }
+.range-field:first-child { margin-top: 0; }
+.field-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; min-width: 0; }
+.field-heading label { min-width: 0; font-size: 13px; }
+output { flex-shrink: 0; color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 600; }
+input[type="range"] { display: block; width: 100%; height: 30px; margin: 5px 0 0; padding: 0; accent-color: var(--accent); }
+.range-ends { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.field-help { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.control-details { margin-top: 20px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; }
+.control-details > summary { padding: 14px 0 0; font-size: 13px; color: var(--muted); }
+.control-details[open] > summary { color: var(--ink); }
+.control-details .details-content { margin-top: 16px; }
+.details-content > .button { margin-top: 13px; }
+.details-content > .number-field { margin-top: 18px; }
+.number-field { display: grid; gap: 7px; min-width: 0; font-size: 12px; }
+.number-field > span { color: var(--muted); }
+.analysis-area { margin-top: 4px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.diagnostics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.diagnostics:empty, .model-warnings:empty, .comparison:empty, .calculation-result:empty { display: none; }
+.diagnostic-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 20px; }
+.diagnostics dt { color: var(--muted); font-size: 13px; }
+.diagnostics dd { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.diagnostics p { font-size: 13px; }
+.model-warnings { margin: 14px 0 0; padding: 13px 15px 13px 32px; border-left: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink); font-size: 13px; }
+.model-warnings ul { margin: 0; padding-left: 18px; }
+.model-warnings li + li { margin-top: 8px; }
+.experiment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 500; text-align: center; text-decoration: none; }
+.button:hover { background: var(--surface-soft); }
+.button.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.button.primary:hover { filter: brightness(1.08); }
+.import-field { display: grid; gap: 4px; width: min(100%, 300px); font-size: 11px; color: var(--muted); }
+input[type="file"] { max-width: 100%; min-width: 0; color: var(--muted); font-size: 11px; }
+input[type="file"]::file-selector-button { margin-right: 9px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.comparison { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td { font-variant-numeric: tabular-nums; }
+.advanced-area { display: grid; gap: 0; }
+.advanced-details { min-width: 0; border-bottom: 1px solid var(--line); }
+.advanced-details > summary { display: list-item; padding: 18px 0; font-size: 14px; }
+.summary-note { margin-left: 14px; color: var(--muted); font-size: 12px; }
+.advanced-details > .details-content { padding: 0 0 24px; }
+.detail-intro { max-width: 92ch; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+.number-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.number-grid > .range-field { margin-top: 0; }
+.calculation-result { margin-top: 18px; padding: 14px 16px; background: var(--surface-soft); border-radius: 7px; font-size: 13px; overflow-wrap: anywhere; }
+.model-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; color: var(--muted); font-size: 13px; }
+.model-notes h3 { margin-bottom: 8px; color: var(--ink); }
+.model-notes p + p { margin-top: 8px; }
+.equation { color: var(--ink); font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-size: .95em; overflow-wrap: anywhere; }
+.source-list { grid-column: 1 / -1; }
+.source-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: 0; list-style: none; }
+.source-list li { min-width: 0; }
+.source-list li span { display: block; margin-top: 4px; font-size: 12px; }
+.source-list a { overflow-wrap: anywhere; }
+.error-message { padding: 14px 18px; border: 1px solid var(--danger); border-radius: 7px; background: var(--danger-bg); color: var(--danger); overflow-wrap: anywhere; }
+.page-footer { display: flex; justify-content: space-between; gap: 18px; padding: 24px 0 32px; color: var(--muted); font-size: 11px; }
+body[data-ready="false"] .world-frame { opacity: .6; }
+
+@media (min-width: 1100px) {
+  .world-frame, .sky-frame, #world-view { min-height: 320px; }
+}
+
+@media (max-width: 900px) {
+  .views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .world-frame, .sky-frame, #world-view { min-height: 230px; }
+  .number-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scenario-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .quality-field { grid-column: 1 / -1; grid-template-columns: auto minmax(110px, 170px); align-items: center; justify-content: end; gap: 10px; }
+  .quality-field select { min-height: 36px; font-size: 12px; }
+}
+
+@media (max-width: 680px) {
+  .top-nav { align-items: flex-start; padding: 19px 0; font-size: 11px; }
+  .top-nav > a:last-child { max-width: 150px; text-align: right; }
+  .intro { padding: 27px 0 24px; gap: 11px; }
+  .lead { font-size: 14px; }
+  main { gap: 18px; }
+  .views { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .world-frame, .sky-frame, #world-view { min-height: 225px; }
+  .view-heading { padding: 13px 15px; }
+  .world-caption, .sky-caption, .render-status { padding: 10px 15px 12px; }
+  .sky-caption { padding-bottom: 4px; }
+  .render-status { padding-top: 0; }
+  .pixel-readout { padding: 0 15px 12px; }
+  .metrics { padding: 16px 0; }
+  .metric { padding: 0 12px; }
+  .metric-label, .metric-unit { font-size: 11px; }
+  .metric-value { font-size: 21px; }
+  .controls-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .control-panel { padding: 18px; }
+  .section-heading { margin-bottom: 14px; }
+  .explanation { font-size: 14px; }
+  .model-notes { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .source-list { grid-column: auto; }
+  .source-list ul { grid-template-columns: minmax(0, 1fr); }
+  .summary-note { display: block; margin: 4px 0 0 18px; }
+  .page-footer { flex-direction: column; gap: 7px; }
+}
+
+@media (max-width: 420px) {
+  .scenario-bar { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .quality-field { grid-column: auto; }
+  .metrics { grid-template-columns: minmax(0, 1fr); padding: 3px 0; }
+  .metric { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 3px 12px; padding: 12px 0; }
+  .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+  .metric-label { font-size: 12px; }
+  .metric-value { grid-column: 2; grid-row: 1 / 3; margin: 0; text-align: right; font-size: 21px; }
+  .metric-unit { grid-column: 1; font-size: 11px; }
+  .number-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .experiment-actions > .button { flex: 1 1 45%; }
+  .experiment-actions > .primary { flex-basis: 100%; }
+  .import-field { width: 100%; margin-top: 5px; }
+  .diagnostic-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .field-heading { gap: 10px; }
+}
+
+@media (pointer: coarse) {
+  select, input[type="number"], .button { min-height: 44px; }
+  input[type="number"], select { font-size: 16px; }
+  input[type="range"] { height: 40px; }
+  .check-field { min-height: 44px; }
+  .control-details > summary { padding-top: 17px; padding-bottom: 4px; }
+  input[type="file"]::file-selector-button { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  :root { color-scheme: light; --bg: #fff; --surface: #fff; --field-bg: #fff; --ink: #111; --muted: #444; --line: #bbb; --accent: #583b17; }
+  .scenario-bar, .controls-grid, .experiment-actions, .skip-link, .top-nav { display: none; }
+  .page-shell { padding: 0; }
+  .view-panel { box-shadow: none; break-inside: avoid; }
+  .intro { padding-top: 0; }
+  .views { grid-template-columns: 1fr 1fr; }
+  .advanced-details { break-inside: avoid; }
+}
+
+</style>
+<meta name="keum-standalone-schema" content="keum.concave-lab-export.v1">
+<meta name="keum-input-binding-sha256" content="413795625b76969667d97afdb670985cb1c4d9bc1d5fe7d1b128c1f61438ef6a">
+</head>
+<body data-ready="false">
+  <a class="skip-link" href="#laboratory">К модели</a>
+  <div class="page-shell">
+    <header class="page-header">
+      <nav class="top-nav" aria-label="Разделы KEUM">
+        <a class="brand" href="https://github.com/kotenev/keum-3d-vr">KEUM<span aria-hidden="true"> / </span><span>Concave lab</span></a>
+        <a href="https://github.com/kotenev/keum-3d-vr/tree/main/demos">Математические модели <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="intro">
+        <p class="eyebrow">Геометрия · Атмосфера · Наблюдение</p>
+        <h1>Свет, небо и полая Земля</h1>
+        <p class="lead">Исследуйте, как поверхность, источник и облака меняют вид неба. Сопоставьте внешнюю Землю, внутреннюю оболочку и сферическую инверсию.</p>
+      </div>
+    </header>
+
+    <main id="laboratory">
+      <noscript><p class="error-message">Для расчёта этой модели включите JavaScript. Описание уравнений и ссылки на источники доступны ниже.</p></noscript>
+      <p id="error" class="error-message" role="alert" hidden></p>
+
+      <section class="scenario-bar" aria-label="Выбор модели и сценария">
+        <label class="select-field" for="geometry"><span>Геометрия</span>
+          <select id="geometry">
+            <option value="exterior">Внешняя поверхность Земли</option>
+            <option value="concave">Внутренняя поверхность оболочки</option>
+            <option value="inversion">Сферическая инверсия</option>
+          </select>
+        </label>
+        <label class="select-field" for="scenario"><span>Сценарий</span>
+          <select id="scenario">
+            <option value="clear">Ясный день</option>
+            <option value="overcast">Солнце за облаками</option>
+            <option value="rays">Лучи сквозь облака</option>
+            <option value="sunset">Закат</option>
+            <option value="twilight">Сумерки</option>
+            <option value="night">Ночь</option>
+            <option value="concave">Внутреннее Солнце без экрана</option>
+            <option value="screen">Внутреннее Солнце с экраном</option>
+            <option value="airglow">Собственное свечение</option>
+          </select>
+        </label>
+        <label class="select-field quality-field" for="render-quality"><span>Детализация</span>
+          <select id="render-quality">
+            <option value="preview">Быстро</option>
+            <option value="fine">Подробно</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="views" aria-label="Два представления одной сцены">
+        <figure class="view-panel world-panel">
+          <div class="view-heading"><h2>Геометрия мира</h2><span class="view-kind">Разрез</span></div>
+          <div class="world-frame">
+            <svg id="world-view" viewBox="0 0 640 400" role="img" aria-label="Расположение поверхности, Солнца, атмосферы и наблюдателя">
+              <title>Геометрия выбранной модели</title>
+              <desc>После загрузки здесь показаны поверхность, источник, наблюдатель и пути света.</desc>
+            </svg>
+          </div>
+          <figcaption id="world-caption" class="world-caption">Трассы на схеме — геометрические. Размеры объектов могут быть увеличены для наглядности.</figcaption>
+        </figure>
+        <figure class="view-panel sky-panel">
+          <div class="view-heading"><h2>Небо наблюдателя</h2><span class="view-kind">Расчёт света</span></div>
+          <div class="sky-frame">
+            <canvas id="sky-view" width="720" height="450" role="img" aria-label="Рассчитанный вид неба с прямым светом, рассеянием и собственным свечением">Ваш браузер не поддерживает отображение рассчитанного неба. Численные результаты доступны ниже.</canvas>
+          </div>
+          <figcaption id="sky-caption" class="sky-caption">Видимые лучи в небе рассчитываются через рассеяние.</figcaption>
+          <p id="render-status" class="render-status" role="status" aria-live="polite">Подготовка расчёта…</p>
+          <p id="pixel-readout" class="pixel-readout">RGB/E₀ · яркость луча до экспозиции</p>
+        </figure>
+      </section>
+
+      <p id="emission-gain-note" class="gain-note" hidden>Свечение усилено только на изображении. Значение физической яркости в результатах не увеличено.</p>
+      <p id="explanation" class="explanation" aria-live="polite">Выберите условия, чтобы проследить, как свет достигает наблюдателя.</p>
+
+      <section id="metrics" class="metrics" aria-label="Вклады света" data-ready="false">
+        <div class="metric metric-direct">
+          <p id="direct-label" class="metric-label">Прямой свет через слой</p>
+          <p id="direct-value" class="metric-value">—</p>
+          <p id="direct-unit" class="metric-unit">Доля потока, падающего на облачный слой</p>
+        </div>
+        <div class="metric metric-diffuse">
+          <p id="diffuse-label" class="metric-label">Рассеянный свет через слой</p>
+          <p id="diffuse-value" class="metric-value">—</p>
+          <p id="diffuse-unit" class="metric-unit">Доля потока, падающего на облачный слой</p>
+        </div>
+        <div class="metric metric-emission">
+          <p id="emission-label" class="metric-label">Вертикальная яркость двух линий</p>
+          <p id="emission-value" class="metric-value">—</p>
+          <p id="emission-unit" class="metric-unit">Абсолютная яркость, без усиления изображения</p>
+        </div>
+      </section>
+      <p class="metrics-note">Первые два значения описывают оптический бюджет облачного слоя, а не яркость всего неба.</p>
+
+      <section class="controls-grid" aria-label="Условия расчёта">
+        <div class="control-panel">
+          <div class="section-heading"><h2>Источник и наблюдатель</h2><span class="section-index" aria-hidden="true">01</span></div>
+          <label class="check-field" for="sunEnabled"><input id="sunEnabled" type="checkbox" checked><span>Солнечный источник включён</span></label>
+          <div class="range-field" data-exterior-only>
+            <div class="field-heading"><label for="sunElevationDeg">Высота Солнца</label><output id="sunElevationDeg-value" for="sunElevationDeg">18°</output></div>
+            <input id="sunElevationDeg" type="range" min="-18" max="85" step="0.1" value="18">
+            <div class="range-ends" aria-hidden="true"><span>−18° · ниже горизонта</span><span>85°</span></div>
+          </div>
+          <div class="range-field" data-concave-only hidden>
+            <div class="field-heading"><label for="orbitalPhaseDeg">Фаза внутреннего Солнца</label><output id="orbitalPhaseDeg-value" for="orbitalPhaseDeg">0°</output></div>
+            <input id="orbitalPhaseDeg" type="range" min="0" max="360" step="1" value="0">
+          </div>
+          <details class="control-details">
+            <summary>Положение и направление взгляда</summary>
+            <div class="details-content">
+              <div class="range-field" data-exterior-only>
+                <div class="field-heading"><label for="sunAzimuthDeg">Азимут Солнца</label><output id="sunAzimuthDeg-value" for="sunAzimuthDeg">0°</output></div>
+                <input id="sunAzimuthDeg" type="range" min="-180" max="180" step="1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="viewAzimuthDeg">Поворот взгляда от Солнца, °</label><output id="viewAzimuthDeg-value" for="viewAzimuthDeg">0°</output></div>
+                <input id="viewAzimuthDeg" type="range" min="-180" max="180" step="1" value="0">
+                <p class="field-help">0° — к Солнцу; ±180° — в противоположную сторону.</p>
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="viewElevationDeg">Высота направления взгляда, °</label><output id="viewElevationDeg-value" for="viewElevationDeg">25°</output></div>
+                <input id="viewElevationDeg" type="range" min="0" max="80" step="1" value="25">
+              </div>
+              <button id="look-at-sun" class="button" type="button">Направить взгляд на Солнце</button>
+              <label class="number-field" for="observerAltitudeKm"><span>Высота наблюдателя, км</span><input id="observerAltitudeKm" type="number" min="0" max="10" step="0.001" value="0.002" inputmode="decimal"></label>
+              <div class="range-field">
+                <div class="field-heading"><label for="exposure">Экспозиция изображения</label><output id="exposure-value" for="exposure">12</output></div>
+                <input id="exposure" type="range" min="1" max="300" step="1" value="12">
+                <p class="field-help">Меняет отображение яркости, а не рассчитанные потоки света.</p>
+              </div>
+            </div>
+          </details>
+          <details class="control-details" data-concave-only hidden>
+            <summary>Экран внутреннего источника</summary>
+            <div class="details-content">
+              <label class="check-field" for="occultor"><input id="occultor" type="checkbox"><span>Добавить экран</span></label>
+              <p class="field-help">Экран — отдельное условие гипотетической модели. Без него оболочка не закрывает внутреннее Солнце.</p>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorPhaseDeg">Положение экрана</label><output id="occultorPhaseDeg-value" for="occultorPhaseDeg">0°</output></div>
+                <input id="occultorPhaseDeg" type="range" min="0" max="360" step="1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorWidthDeg">Угловая ширина экрана</label><output id="occultorWidthDeg-value" for="occultorWidthDeg">55°</output></div>
+                <input id="occultorWidthDeg" type="range" min="0" max="180" step="1" value="55">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorTransmission">Пропускание экрана</label><output id="occultorTransmission-value" for="occultorTransmission">0</output></div>
+                <input id="occultorTransmission" type="range" min="0" max="1" step="0.01" value="0">
+                <div class="range-ends" aria-hidden="true"><span>Непрозрачный</span><span>Прозрачный</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="control-panel">
+          <div class="section-heading"><h2>Облака и рассеяние</h2><span class="section-index" aria-hidden="true">02</span></div>
+          <div class="range-field">
+            <div class="field-heading"><label for="cloudOpticalDepth">Оптическая толщина облаков τ</label><output id="cloudOpticalDepth-value" for="cloudOpticalDepth">0</output></div>
+            <input id="cloudOpticalDepth" type="range" min="0" max="40" step="0.1" value="0">
+            <div class="range-ends" aria-hidden="true"><span>Прозрачный слой</span><span>Плотный слой</span></div>
+          </div>
+          <div class="range-field">
+            <div class="field-heading"><label for="cloudCoverage">Облачное покрытие</label><output id="cloudCoverage-value" for="cloudCoverage">0</output></div>
+            <input id="cloudCoverage" type="range" min="0" max="1" step="0.01" value="0">
+          </div>
+          <details class="control-details">
+            <summary>Разрывы облаков и частицы</summary>
+            <div class="details-content">
+              <div class="range-field">
+                <div class="field-heading"><label for="cloudGapKm">Ширина разрыва, км</label><output id="cloudGapKm-value" for="cloudGapKm">2</output></div>
+                <input id="cloudGapKm" type="range" min="0.2" max="10" step="0.1" value="2">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="cloudOffsetKm">Смещение облачной полосы, км</label><output id="cloudOffsetKm-value" for="cloudOffsetKm">0</output></div>
+                <input id="cloudOffsetKm" type="range" min="-10" max="10" step="0.1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="rayleighScale">Молекулярное рассеяние</label><output id="rayleighScale-value" for="rayleighScale">1</output></div>
+                <input id="rayleighScale" type="range" min="0" max="3" step="0.05" value="1">
+                <p class="field-help">Множитель плотности молекул; 1 — опорный профиль.</p>
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="aerosolScale">Аэрозольное рассеяние</label><output id="aerosolScale-value" for="aerosolScale">1</output></div>
+                <input id="aerosolScale" type="range" min="0" max="5" step="0.05" value="1">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="aerosolG">Асимметрия рассеяния g</label><output id="aerosolG-value" for="aerosolG">0,76</output></div>
+                <input id="aerosolG" type="range" min="0" max="0.95" step="0.01" value="0.76">
+                <p class="field-help">Большие значения усиливают рассеяние вперёд.</p>
+              </div>
+            </div>
+          </details>
+          <details class="control-details">
+            <summary>Свечение атмосферы</summary>
+            <div class="details-content">
+              <div class="range-field">
+                <div class="field-heading"><label for="airglowRayleigh">Суммарная заданная эмиссия, рэлей (70% 557,7 нм + 30% 630 нм)</label><output id="airglowRayleigh-value" for="airglowRayleigh">200</output></div>
+                <input id="airglowRayleigh" type="range" min="0" max="1000" step="10" value="200">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="emissionGainLog">Усиление свечения только на изображении</label><output id="emissionGainLog-value" for="emissionGainLog">×1</output></div>
+                <input id="emissionGainLog" type="range" min="0" max="9" step="0.25" value="0">
+                <p class="field-help">Позволяет рассмотреть слабое свечение; численная яркость остаётся исходной.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="analysis-area" aria-labelledby="analysis-heading">
+        <div class="section-heading"><h2 id="analysis-heading">Проверка условий модели</h2><span class="section-index" aria-hidden="true">03</span></div>
+        <dl id="diagnostics" class="diagnostics" aria-label="Диагностика расчёта"></dl>
+        <ul id="model-warnings" class="model-warnings" aria-live="polite"></ul>
+        <div class="experiment-actions">
+          <button id="compare" class="button primary" type="button">Сравнить внешнюю модель и инверсию</button>
+          <button id="reset" class="button" type="button">Сбросить условия</button>
+          <button id="export-state" class="button" type="button">Сохранить условия JSON</button>
+          <label class="import-field" for="import-state"><span>Загрузить условия JSON</span><input id="import-state" type="file" accept="application/json,.json"></label>
+        </div>
+        <div id="comparison" class="comparison" aria-live="polite"></div>
+      </section>
+
+      <section class="advanced-area" aria-label="Дополнительные расчёты и уравнения">
+        <details class="advanced-details">
+          <summary><span>Возбуждённый газ</span><span class="summary-note">Производство и распад частиц</span></summary>
+          <div class="details-content">
+            <p class="detail-intro">Отдельный расчёт населённости возбуждённого состояния. Параметры задают условия опыта; они не описывают измеренный состав земной атмосферы.</p>
+            <div class="number-grid">
+              <label class="number-field" for="gasColumnDensity"><span>Столбовая концентрация N*, м⁻²</span><input id="gasColumnDensity" type="number" min="0" step="any" value="1e12" inputmode="decimal"></label>
+              <label class="number-field" for="gasLifetime"><span>Радиационное время жизни τ, с</span><input id="gasLifetime" type="number" min="0.000001" step="any" value="1" inputmode="decimal"></label>
+              <label class="number-field" for="gasQuenchingRate"><span>Частота столкновительного тушения Q, с⁻¹</span><input id="gasQuenchingRate" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"></label>
+              <label class="number-field" for="gasWavelength"><span>Длина волны λ, нм</span><input id="gasWavelength" type="number" min="100" max="2000" step="0.1" value="557.7" inputmode="decimal"></label>
+              <label class="number-field" for="gasProduction"><span>Скорость возбуждения P, м⁻²·с⁻¹</span><input id="gasProduction" type="number" min="0" step="any" value="1e11" inputmode="decimal"></label>
+              <label class="number-field" for="gasTime"><span>Время t, с</span><input id="gasTime" type="number" min="0" step="any" value="5" inputmode="decimal"></label>
+              <label class="number-field" for="gasInitial"><span>Начальная концентрация N₀, м⁻²</span><input id="gasInitial" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+            </div>
+            <div id="gas-result" class="calculation-result" aria-live="polite"></div>
+          </div>
+        </details>
+        <details class="advanced-details">
+          <summary><span>Гравитация и вращение</span><span class="summary-note">Проверка сферической оболочки</span></summary>
+          <div class="details-content">
+            <p class="detail-intro">Ньютоновское поле однородной сферической оболочки внутри полости равно нулю. Центробежное ускорение зависит от широты и не направлено к поверхности одинаково во всех точках.</p>
+            <div class="number-grid">
+              <div class="range-field">
+                <div class="field-heading"><label for="latitudeDeg">Широта</label><output id="latitudeDeg-value" for="latitudeDeg">55,75°</output></div>
+                <input id="latitudeDeg" type="range" min="-90" max="90" step="0.25" value="55.75">
+              </div>
+              <label class="number-field" for="rotationPeriodHours"><span>Период вращения, ч</span><input id="rotationPeriodHours" type="number" min="0.5" max="100" step="any" value="23.9345" inputmode="decimal"></label>
+            </div>
+            <div id="gravity-result" class="calculation-result" aria-live="polite"></div>
+          </div>
+        </details>
+        <details id="equations" class="advanced-details">
+          <summary><span>Уравнения и границы расчёта</span><span class="summary-note">Допущения и источники</span></summary>
+          <div class="details-content model-notes">
+            <div>
+              <h3>Перенос света</h3>
+              <p>Прямой свет ослабляется по закону Бугера — Ламберта: <span class="equation">T = exp(−τ)</span>. Цвет неба и видимость лучей рассчитываются в приближении однократного рассеяния с учётом освещения объёма и пропускания на пути к наблюдателю.</p>
+            </div>
+            <div>
+              <h3>Свет за облаками</h3>
+              <p>Для облачного слоя используется двухпотоковое приближение:</p>
+              <p class="equation">F<sub>прям</sub> / E₀ = exp(−τ / μ)</p>
+              <p class="equation">F<sub>расс</sub> / E₀ = 1 / [1 + τ(1 − g) / (2μ)] − exp(−τ / μ)</p>
+              <p>Здесь μ — косинус зенитного угла. Формулы предполагают отсутствие поглощения и чёрную поверхность под слоем. Это приближение потока через слой; оно не является полным трёхмерным решением переноса в облаках.</p>
+            </div>
+            <div>
+              <h3>Инверсия и внутренняя оболочка</h3>
+              <p>В режиме инверсии <span class="equation">x′ = R²x / |x|²</span> меняется координатная карта внешней модели. Для сохранения физических наблюдений необходимо преобразовывать геометрию, пути и метрику согласованно.</p>
+              <p>У буквальной внутренней оболочки свои условия. В прозрачной полости всенаправленный внутренний источник виден всей поверхности: <span class="equation">(R − S·n) / |S − Rn| &gt; 0</span> при <span class="equation">|S| &lt; R</span>. Экран вводится явно; красивое изображение само по себе не подтверждает такую модель Земли.</p>
+            </div>
+            <div>
+              <h3>Свечение газа</h3>
+              <p>При постоянном возбуждении <span class="equation">dN* / dt = P − (1/τ + Q)N*</span>. Скорость испускания фотонов равна <span class="equation">N* / τ</span>; столкновительное тушение <span class="equation">QN*</span> уменьшает населённость без испускания фотона.</p>
+              <p>Расчёт линии предполагает оптически тонкий излучающий слой и заданное радиационное время жизни. Собственное свечение атмосферы значительно слабее дневного солнечного освещения.</p>
+            </div>
+            <div class="source-list">
+              <h3>Источники</h3>
+              <ul>
+                <li><a href="https://ebruneton.github.io/precomputed_atmospheric_scattering/atmosphere/functions.glsl.html">Eric Bruneton · уравнения атмосферного рассеяния</a><span>Документированная реализация; для понимания интеграла переноса и фазовых функций.</span></li>
+                <li><a href="https://amt.copernicus.org/articles/15/1373/2022/">Norgren et al., 2022 · прямой и рассеянный потоки</a><span>Раздел 2, уравнения 1–2 и условия применимости двухпотокового приближения.</span></li>
+                <li><a href="https://www.nasa.gov/solar-system/why-nasa-watches-airglow-the-colors-of-the-upper-atmospheric-wind/">NASA · собственное свечение атмосферы</a><span>Возбуждение частиц и слабая эмиссия верхних слоёв.</span></li>
+                <li><a href="https://www.weather.gov/owlie/weird-weather">National Weather Service · сумеречные лучи</a><span>Рассеяние света, облачные тени и перспектива.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="page-footer"><span>KEUM · Лаборатория света и геометрии</span><span>Вычислительная модель с явными допущениями</span></footer>
+  </div>
+  <script type="module" data-keum-standalone="application">
+const KEUMPhysics = (() => {
+'use strict';
+/**
+ * KEUM atmosphere laboratory: deterministic numerical functions, without DOM or I/O.
+ * Distances: km; extinction: km^-1; wavelengths: nm. The rendered radiance is
+ * divided by a reference solar irradiance E0 (1361 W m^-2), so its unit is sr^-1.
+ * Exposure and the UI's optional airglow amplification never alter this kernel.
+ * This is single scattering plus an explicitly approximate cloud boundary source,
+ * not a multiple-scattering weather solver. Inversion is a coordinate display of
+ * the exterior calculation, not an additional physical force or optical medium.
+ * Equation / parameter provenance (the implementation here is original):
+ * https://ebruneton.github.io/precomputed_atmospheric_scattering/atmosphere/functions.glsl.html
+ * https://ebruneton.github.io/precomputed_atmospheric_scattering/atmosphere/demo/demo.cc.html
+ * https://amt.copernicus.org/articles/15/1373/2022/ (cloud flux, Eq. 1-2)
+ * https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions (HG conventions)
+ * https://opg.optica.org/ao/abstract.cfm?uri=ao-15-8-1966 (rayleigh unit)
+ */
+
+const PI = Math.PI;
+const DEG = PI / 180;
+const INV4PI = 1 / (4 * PI);
+const EPS = 1e-7;
+const H_PLANCK = 6.62607015e-34;
+const C_LIGHT = 299792458;
+const G_NEWTON = 6.67430e-11;
+const BETA_R = [0.005802339381712381, 0.01355776244792022, 0.033100005976367735];
+const BETA_M_EXT = 0.00444;
+const MIE_ALBEDO = 0.9;
+const SOLAR_ANGULAR_RADIUS = 0.00465;
+const SOLAR_SOLID_ANGLE = 2 * PI * (1 - Math.cos(SOLAR_ANGULAR_RADIUS));
+const NORMALIZATION = 'radiance / reference solar irradiance [sr^-1]';
+const normalizedObjects = new WeakSet();
+const contexts = new WeakMap();
+
+const DEFAULTS = Object.freeze({
+  geometry: 'exterior', sunEnabled: true,
+  sunElevationDeg: 20, sunAzimuthDeg: 0, orbitalPhaseDeg: 0,
+  observerAltitudeKm: 0.002, earthRadiusKm: 6371, atmosphereHeightKm: 120,
+  rayleighScale: 1, aerosolScale: 1, aerosolG: 0.76,
+  cloudOpticalDepth: 4, cloudCoverage: 0.55, cloudBaseKm: 2,
+  cloudThicknessKm: 1, cloudGapKm: 1.2, cloudOffsetKm: 0,
+  airglowRayleigh: 250, exposure: 12,
+  occultor: false, occultorTransmission: 0, occultorPhaseDeg: 0,
+  occultorWidthDeg: 90, latitudeDeg: 55.75, rotationPeriodHours: 23.9345,
+  referenceSolarIrradianceWm2: 1361,
+});
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const length = a => Math.hypot(a[0], a[1], a[2]);
+const addScaled = (a, b, t) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t];
+const subtract = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mean = a => (a[0] + a[1] + a[2]) / 3;
+const mod = (x, n) => ((x % n) + n) % n;
+const smoothstep = (a, b, x) => {
+  const t = clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+function finite(value, fallback, low, high) {
+  const n = Number(value);
+  return clamp(Number.isFinite(n) ? n : fallback, low, high);
+}
+
+function normalizeVector(v) {
+  if (!v || v.length !== 3 || !v.every(Number.isFinite)) {
+    throw new TypeError('Expected a finite vector with three components');
+  }
+  const n = length(v);
+  if (!(n > 0)) throw new RangeError('Direction must be nonzero');
+  return v.map(x => x / n);
+}
+
+function normalizeParameters(input = {}) {
+  if (input && normalizedObjects.has(input)) return input;
+  const o = input && typeof input === 'object' ? input : {};
+  const p = { ...DEFAULTS };
+  p.geometry = ['exterior', 'concave', 'inversion'].includes(o.geometry) ? o.geometry : DEFAULTS.geometry;
+  p.sunEnabled = o.sunEnabled === undefined ? DEFAULTS.sunEnabled : Boolean(o.sunEnabled);
+  p.occultor = o.occultor === undefined ? DEFAULTS.occultor : Boolean(o.occultor);
+  const bounds = {
+    sunElevationDeg: [-18, 85], sunAzimuthDeg: [-180, 180], orbitalPhaseDeg: [0, 360],
+    earthRadiusKm: [1000, 100000], atmosphereHeightKm: [20, 500],
+    observerAltitudeKm: [0.00001, 100], rayleighScale: [0, 5], aerosolScale: [0, 10],
+    aerosolG: [-0.95, 0.95], cloudOpticalDepth: [0, 40], cloudCoverage: [0, 1],
+    cloudBaseKm: [0.1, 20], cloudThicknessKm: [0.05, 10], cloudGapKm: [0.05, 50],
+    cloudOffsetKm: [-1000, 1000], airglowRayleigh: [0, 1000], exposure: [1, 300],
+    occultorTransmission: [0, 1], occultorPhaseDeg: [0, 360], occultorWidthDeg: [0, 180],
+    latitudeDeg: [-90, 90], rotationPeriodHours: [0.1, 1000],
+    referenceSolarIrradianceWm2: [1, 100000],
+  };
+  for (const [key, [lo, hi]] of Object.entries(bounds)) {
+    const value = key === 'latitudeDeg' && o[key] === undefined ? o.latDeg : o[key];
+    p[key] = value === undefined ? DEFAULTS[key] : finite(value, DEFAULTS[key], lo, hi);
+  }
+  p.observerAltitudeKm = Math.min(p.observerAltitudeKm, p.atmosphereHeightKm - 0.001);
+  p.cloudBaseKm = Math.min(p.cloudBaseKm, p.atmosphereHeightKm - 0.1);
+  p.cloudThicknessKm = Math.min(p.cloudThicknessKm, p.atmosphereHeightKm - p.cloudBaseKm);
+  Object.freeze(p);
+  normalizedObjects.add(p);
+  return p;
+}
+
+/** Local directions are [east, up, north]. Only the radial y direction reverses. */
+function localToWorldDirection(v, input = {}) {
+  const p = input.parameters || normalizeParameters(input);
+  return [v[0], p.geometry === 'concave' ? -v[1] : v[1], v[2]];
+}
+
+function worldToLocalDirection(v, input = {}) {
+  return localToWorldDirection(v, input);
+}
+
+function sourceGeometry(input = {}) {
+  const p = input.parameters || normalizeParameters(input);
+  const concave = p.geometry === 'concave';
+  const observer = [0, p.earthRadiusKm + (concave ? -1 : 1) * p.observerAltitudeKm, 0];
+  const orbitRadiusKm = p.earthRadiusKm * 0.57 * 17 / 29;
+  let position = null;
+  let directionWorld;
+  let distanceKm = Infinity;
+  if (concave) {
+    const f = p.orbitalPhaseDeg * DEG;
+    position = [orbitRadiusKm * Math.cos(f), orbitRadiusKm * Math.sin(f) * Math.sin(0.08),
+      orbitRadiusKm * Math.sin(f) * Math.cos(0.08)];
+    const delta = subtract(position, observer);
+    distanceKm = length(delta);
+    directionWorld = delta.map(x => x / distanceKm);
+  } else {
+    const h = p.sunElevationDeg * DEG;
+    const az = p.sunAzimuthDeg * DEG;
+    directionWorld = [Math.cos(h) * Math.sin(az), Math.sin(h), Math.cos(h) * Math.cos(az)];
+  }
+  const direction = worldToLocalDirection(directionWorld, p);
+  return {
+    observer, position, direction, directionWorld,
+    upWorld: [0, concave ? -1 : 1, 0],
+    elevationDeg: Math.asin(clamp(direction[1], -1, 1)) / DEG,
+    azimuthDeg: Math.atan2(direction[0], direction[2]) / DEG,
+    distanceKm: Number.isFinite(distanceKm) ? distanceKm : null,
+    orbitRadiusKm: concave ? orbitRadiusKm : null,
+    angularRadiusRad: SOLAR_ANGULAR_RADIUS,
+    angularRadiusIsProxy: concave,
+    aboveHorizon: direction[1] > 0,
+  };
+}
+
+function sphereInversion(vec, radius = 6371) {
+  if (!(Number.isFinite(radius) && radius > 0) || !vec || vec.length !== 3 || !vec.every(Number.isFinite)) {
+    throw new TypeError('Inversion requires a finite vector and a positive radius');
+  }
+  const norm2 = dot(vec, vec);
+  if (!(norm2 > 0)) throw new RangeError('The inversion centre is singular');
+  const factor = radius * radius / norm2;
+  return vec.map(x => x * factor);
+}
+
+/** Physical line element ds = inverseMetricScale(rho,R) * |dy|. */
+function inverseMetricScale(rho, radius = 6371) {
+  if (!(Number.isFinite(rho) && rho > 0 && Number.isFinite(radius) && radius > 0)) {
+    throw new RangeError('Positive finite radius and rho required; rho=0 represents infinity');
+  }
+  return (radius / rho) ** 2;
+}
+
+function rayleighPhase(mu) {
+  const u = clamp(mu, -1, 1);
+  return 3 * (1 + u * u) / (16 * PI);
+}
+
+/** mu=+1 means forward scattering. HG approximates, rather than solves, Mie scattering. */
+function hgPhase(mu, g = 0.76) {
+  const u = clamp(mu, -1, 1);
+  const a = clamp(g, -0.999, 0.999);
+  return INV4PI * (1 - a * a) / (1 + a * a - 2 * a * u) ** 1.5;
+}
+
+/** Two-stream conservative plane-parallel layer over a black surface; flux fractions. */
+function cloudTransmission(tau, mu, g = 0.85) {
+  if (!(Number.isFinite(tau) && tau >= 0 && Number.isFinite(mu) && Number.isFinite(g) && Math.abs(g) < 1)) {
+    throw new RangeError('Cloud layer requires tau>=0, finite mu and -1<g<1');
+  }
+  if (mu <= 0) return { direct: 0, diffuse: 0, total: 0, reflected: 0, absorbed: 0,
+    applicable: false, reason: 'The plane-parallel solar flux formula requires mu>0',
+    model: 'conservative two-stream; black lower boundary' };
+  const cosine = Math.min(mu, 1);
+  const slantTau = tau / cosine;
+  const direct = Math.exp(-slantTau);
+  const total = 1 / (1 + slantTau * (1 - g) / 2);
+  return { direct, diffuse: Math.max(0, total - direct), total,
+    reflected: 1 - total, absorbed: 0, applicable: true,
+    model: 'conservative two-stream; black lower boundary' };
+}
+
+/** dN/dt = P-N/lifetime, with constant production P and no collisional quenching. */
+function excitationEvolution(N0, production, lifetime, time) {
+  if (![N0, production, time].every(Number.isFinite) || !(Number.isFinite(lifetime) || lifetime === Infinity)
+    || N0 < 0 || production < 0 || lifetime <= 0 || time < 0) {
+    throw new RangeError('Require N0,P,t>=0 and lifetime>0');
+  }
+  if (lifetime === Infinity) return N0 + production * time;
+  const decay = Math.exp(-time / lifetime);
+  return N0 * decay + production * lifetime * -Math.expm1(-time / lifetime);
+}
+
+/** Population loss and radiative photon production are distinct when Q>0. */
+function excitationWithQuenching(N0, production, radiativeRate, quenchRate, time) {
+  if (![N0, production, time].every(Number.isFinite) || N0 < 0 || production < 0 || time < 0) {
+    throw new RangeError('Initial population, production and time must be finite and nonnegative');
+  }
+  if (![radiativeRate, quenchRate].every(Number.isFinite) || radiativeRate < 0 || quenchRate < 0) {
+    throw new RangeError('Radiative and collisional rates must be nonnegative');
+  }
+  const totalRate = radiativeRate + quenchRate;
+  if (!Number.isFinite(totalRate)) throw new RangeError('The total loss rate must be finite');
+  // The no-loss equation is dN/dt=P. Handle it directly, without constructing
+  // an infinite lifetime or attributing non-radiative loss to emitted photons.
+  if (totalRate === 0) return { population: N0 + production * time, radiativeRate, quenchRate,
+    photonsPerSecond: 0, quenchedPerSecond: 0, equilibriumPopulation: null };
+  const population = excitationEvolution(N0, production, 1 / totalRate, time);
+  return { population, radiativeRate, quenchRate,
+    photonsPerSecond: radiativeRate * population,
+    quenchedPerSecond: quenchRate * population,
+    equilibriumPopulation: production / totalRate };
+}
+
+/** Optically thin isotropic line: excited column [m^-2], lifetime [s], wavelength [nm]. */
+function emissionLine(columnDensity, lifetime, wavelengthNm) {
+  if (![columnDensity, wavelengthNm].every(Number.isFinite) || !(Number.isFinite(lifetime) || lifetime === Infinity)
+    || columnDensity < 0 || lifetime <= 0 || wavelengthNm <= 0) {
+    throw new RangeError('Require column>=0, lifetime>0 and wavelength>0');
+  }
+  const photonRadiance = columnDensity / lifetime / (4 * PI);
+  const photonEnergyJ = H_PLANCK * C_LIGHT / (wavelengthNm * 1e-9);
+  return { wavelengthNm, photonEnergyJ, photonRadiance,
+    radianceWm2Sr: photonRadiance * photonEnergyJ,
+    rayleigh: columnDensity / lifetime / 1e10,
+    assumptions: 'optically thin isotropic emission; no collisional quenching' };
+}
+
+function rayleighBrightness(brightnessRayleigh, wavelengthNm) {
+  if (!(Number.isFinite(brightnessRayleigh) && brightnessRayleigh >= 0)) throw new RangeError('Brightness must be nonnegative');
+  return emissionLine(brightnessRayleigh * 1e10, 1, wavelengthNm);
+}
+
+/** Signed radial acceleration [m/s^2] of a uniform finite-thickness spherical shell. */
+function shellGravity(radiusKm, innerRadiusKm = 6371, outerRadiusKm = 6471, massKg = 5.9722e24) {
+  if (![radiusKm, innerRadiusKm, outerRadiusKm, massKg].every(Number.isFinite)
+    || radiusKm < 0 || innerRadiusKm < 0 || outerRadiusKm < innerRadiusKm || massKg < 0) {
+    throw new RangeError('Invalid shell parameters');
+  }
+  if (radiusKm <= innerRadiusKm || massKg === 0) return 0;
+  const fraction = radiusKm >= outerRadiusKm ? 1
+    : (radiusKm ** 3 - innerRadiusKm ** 3) / (outerRadiusKm ** 3 - innerRadiusKm ** 3);
+  return -G_NEWTON * massKg * fraction / (radiusKm * 1000) ** 2;
+}
+
+function centrifugalAcceleration(latitudeDeg = 55.75, periodHours = 23.9345, radiusKm = 6371) {
+  if (![latitudeDeg, periodHours, radiusKm].every(Number.isFinite) || periodHours <= 0 || radiusKm <= 0) {
+    throw new RangeError('Positive rotation period and radius required');
+  }
+  const phi = latitudeDeg * DEG;
+  const omega = 2 * PI / (periodHours * 3600);
+  const magnitude = omega * omega * radiusKm * 1000 * Math.abs(Math.cos(phi));
+  return { magnitudeMps2: magnitude,
+    radialOutwardMps2: omega * omega * radiusKm * 1000 * Math.cos(phi) ** 2,
+    towardEquatorMps2: omega * omega * radiusKm * 1000 * Math.sin(phi) * Math.cos(phi),
+    equatorialMps2: omega * omega * radiusKm * 1000,
+    polarMps2: 0, periodForOneGMinutes: 2 * PI * Math.sqrt(radiusKm * 1000 / 9.80665) / 60 };
+}
+
+function raySphereInterval(origin, direction, radius) {
+  const a = dot(direction, direction);
+  if (!(a > 0 && radius >= 0)) return null;
+  const b = dot(origin, direction);
+  const c = dot(origin, origin) - radius * radius;
+  const discriminant = b * b - a * c;
+  if (discriminant < -1e-8) return null;
+  const root = Math.sqrt(Math.max(0, discriminant));
+  return [(-b - root) / a, (-b + root) / a];
+}
+
+function shellSegments(origin, direction, inner, outer, maxDistance) {
+  const out = raySphereInterval(origin, direction, outer);
+  if (!out) return [];
+  const a = Math.max(0, out[0]);
+  const b = Math.min(maxDistance, out[1]);
+  if (!(b > a + EPS)) return [];
+  const inside = inner > 0 ? raySphereInterval(origin, direction, inner) : null;
+  if (!inside || inside[1] <= a || inside[0] >= b) return [[a, b]];
+  const answer = [];
+  if (inside[0] > a + EPS) answer.push([a, Math.min(b, inside[0])]);
+  if (inside[1] < b - EPS) answer.push([Math.max(a, inside[1]), b]);
+  return answer;
+}
+
+function heightAt(point, ctx) {
+  const r = length(point);
+  return ctx.concave ? ctx.parameters.earthRadiusKm - r : r - ctx.parameters.earthRadiusKm;
+}
+
+function cloudMaskAt(point, input = {}) {
+  const p = input.parameters || normalizeParameters(input);
+  if (p.cloudCoverage <= 0 || p.cloudOpticalDepth <= 0) return 0;
+  if (p.cloudCoverage >= 1) return 1;
+  const period = p.cloudGapKm / (1 - p.cloudCoverage);
+  const x = point[0] + 0.35 * point[2] - p.cloudOffsetKm;
+  const distanceFromGapCentre = Math.abs(mod(x + period / 2, period) - period / 2);
+  const edge = Math.min(0.06, p.cloudGapKm * 0.05, period * p.cloudCoverage * 0.1);
+  return smoothstep(p.cloudGapKm / 2 - edge, p.cloudGapKm / 2 + edge, distanceFromGapCentre);
+}
+
+function atmosphereDensity(point, input = {}) {
+  const ctx = createModelContext(input);
+  const p = ctx.parameters;
+  const h = heightAt(point, ctx);
+  if (h < 0 || h > p.atmosphereHeightKm) return { heightKm: h, rayleigh: 0, aerosol: 0, cloudExtinction: 0 };
+  const cloud = h >= p.cloudBaseKm && h <= p.cloudBaseKm + p.cloudThicknessKm
+    ? p.cloudOpticalDepth / p.cloudThicknessKm * cloudMaskAt(point, ctx) : 0;
+  return { heightKm: h, rayleigh: Math.exp(-h / 8) * p.rayleighScale,
+    aerosol: Math.exp(-h / 1.2) * p.aerosolScale, cloudExtinction: cloud };
+}
+
+function createModelContext(input = {}) {
+  if (input && input.isConcavePhysicsContext === true) return input;
+  const p = normalizeParameters(input);
+  const existing = contexts.get(p);
+  if (existing) return existing;
+  const concave = p.geometry === 'concave';
+  const r = p.earthRadiusKm;
+  const source = sourceGeometry(p);
+  const atmosphereInner = concave ? r - p.atmosphereHeightKm : r;
+  const atmosphereOuter = concave ? r : r + p.atmosphereHeightKm;
+  const emissionHeight = p.airglowRayleigh > 0 ? Math.max(p.atmosphereHeightKm, 340) : p.atmosphereHeightKm;
+  const ctx = {
+    isConcavePhysicsContext: true, parameters: p, concave, source,
+    observer: source.observer,
+    atmosphereInner, atmosphereOuter,
+    traceInner: concave ? r - emissionHeight : r,
+    traceOuter: concave ? r : r + emissionHeight,
+    cloudInner: concave ? r - p.cloudBaseKm - p.cloudThicknessKm : r + p.cloudBaseKm,
+    cloudOuter: concave ? r - p.cloudBaseKm : r + p.cloudBaseKm + p.cloudThicknessKm,
+    // A reference distance fixes the conditional internal source luminosity.
+    sourceReferenceDistanceKm: Math.hypot(r, r * 0.57 * 17 / 29),
+    emissionLines: [
+      { ...rayleighBrightness(p.airglowRayleigh * 0.7, 557.7), heightKm: 90, sigmaKm: 7, displayColor: [0.04, 1, 0.1] },
+      { ...rayleighBrightness(p.airglowRayleigh * 0.3, 630), heightKm: 250, sigmaKm: 25, displayColor: [1, 0.04, 0.015] },
+    ],
+  };
+  Object.freeze(ctx);
+  contexts.set(p, ctx);
+  return ctx;
+}
+
+/** Explicit hypothetical angular mask centred on the source; evaluated per sample. */
+function occultorFactorAt(point, input = {}) {
+  const ctx = createModelContext(input);
+  const p = ctx.parameters;
+  if (!ctx.concave || !p.occultor || p.occultorWidthDeg <= 0) return 1;
+  const delta = subtract(point, ctx.source.position);
+  if (length(delta) < EPS) return 1;
+  const toPoint = normalizeVector(delta);
+  const f = p.occultorPhaseDeg * DEG;
+  const axis = [Math.sin(f), Math.cos(f), 0];
+  const angle = Math.acos(clamp(dot(axis, toPoint), -1, 1));
+  const halfWidth = p.occultorWidthDeg * DEG / 2;
+  const covered = 1 - smoothstep(halfWidth - SOLAR_ANGULAR_RADIUS, halfWidth + SOLAR_ANGULAR_RADIUS, angle);
+  return 1 - covered * (1 - p.occultorTransmission);
+}
+
+function sunRay(point, ctx) {
+  if (ctx.concave) {
+    const d = subtract(ctx.source.position, point);
+    const dist = length(d);
+    return { direction: dist > EPS ? d.map(x => x / dist) : [0, 1, 0], distance: dist,
+      intensity: (ctx.sourceReferenceDistanceKm / Math.max(dist, 1)) ** 2 };
+  }
+  const direction = ctx.source.directionWorld;
+  const boundary = raySphereInterval(point, direction, ctx.atmosphereOuter);
+  return { direction, distance: boundary ? Math.max(0, boundary[1]) : 0, intensity: 1 };
+}
+
+function groundBlocked(point, direction, distance, ctx) {
+  const hits = raySphereInterval(point, direction, ctx.parameters.earthRadiusKm);
+  if (!hits) return false;
+  if (ctx.concave) return hits[1] > EPS && hits[1] < distance - EPS;
+  return hits[0] > EPS && hits[0] < distance - EPS;
+}
+
+/** Exact radial shell clipping prevents missing a 1 km cloud in a long ray. */
+function segmentOpticalDepth(origin, direction, distanceKm, input = {}, steps = 10, includeCloud = true) {
+  const ctx = createModelContext(input);
+  const p = ctx.parameters;
+  const n = Math.max(2, Math.min(128, Math.floor(steps)));
+  const segments = shellSegments(origin, direction, ctx.atmosphereInner, ctx.atmosphereOuter, Math.max(0, distanceKm));
+  let columnR = 0;
+  let columnM = 0;
+  for (const [start, end] of segments) {
+    // Split at closest approach; sample quadratically towards the denser endpoint.
+    const closest = clamp(-dot(origin, direction), start, end);
+    const intervals = closest > start + EPS && closest < end - EPS ? [[start, closest], [closest, end]] : [[start, end]];
+    for (const [a, b] of intervals) {
+      const ha = heightAt(addScaled(origin, direction, a), ctx);
+      const hb = heightAt(addScaled(origin, direction, b), ctx);
+      const fromA = ha <= hb;
+      for (let i = 0; i < n; i++) {
+        const u0 = (i / n) ** 2;
+        const u1 = ((i + 1) / n) ** 2;
+        const u = (u0 + u1) / 2;
+        const t = fromA ? a + (b - a) * u : b - (b - a) * u;
+        const h = Math.max(0, heightAt(addScaled(origin, direction, t), ctx));
+        const ds = (b - a) * (u1 - u0);
+        columnR += Math.exp(-h / 8) * ds * p.rayleighScale;
+        columnM += Math.exp(-h / 1.2) * ds * p.aerosolScale;
+      }
+    }
+  }
+  let cloudTau = 0;
+  if (includeCloud && p.cloudOpticalDepth > 0 && p.cloudCoverage > 0) {
+    for (const [a, b] of shellSegments(origin, direction, ctx.cloudInner, ctx.cloudOuter, distanceKm)) {
+      const count = Math.min(32, Math.max(4, Math.ceil((b - a) / p.cloudGapKm * 2)));
+      const ds = (b - a) / count;
+      for (let i = 0; i < count; i++) cloudTau += cloudMaskAt(addScaled(origin, direction, a + (i + 0.5) * ds), ctx) * ds;
+    }
+    cloudTau *= p.cloudOpticalDepth / p.cloudThicknessKm;
+  }
+  const tau = BETA_R.map(b => b * columnR + BETA_M_EXT * columnM + cloudTau);
+  return { tau, transmittance: tau.map(t => Math.exp(-Math.min(t, 745))),
+    rayleighColumnKm: columnR, aerosolColumnKm: columnM, cloudTau };
+}
+
+function solarTransmittance(point, input = {}, steps = 10, includeCloud = true) {
+  const ctx = createModelContext(input);
+  const ray = sunRay(point, ctx);
+  const mask = occultorFactorAt(point, ctx);
+  const blocked = groundBlocked(point, ray.direction, ray.distance, ctx);
+  if (!ctx.parameters.sunEnabled || blocked || mask === 0) return {
+    rgb: [0, 0, 0], transmittance: [0, 0, 0], tau: [Infinity, Infinity, Infinity],
+    geometricVisibility: !blocked, occultorFactor: mask, intensity: ray.intensity,
+    direction: ray.direction, cloudTau: 0,
+  };
+  const optical = segmentOpticalDepth(point, ray.direction, ray.distance, ctx, steps, includeCloud);
+  return { ...optical, rgb: optical.transmittance.map(t => t * mask * ray.intensity),
+    geometricVisibility: true, occultorFactor: mask, intensity: ray.intensity, direction: ray.direction };
+}
+
+function viewLimit(origin, direction, ctx) {
+  const boundary = raySphereInterval(origin, direction, ctx.traceOuter);
+  if (!boundary || boundary[1] <= EPS) return { distance: 0, ground: false };
+  if (ctx.concave) return { distance: boundary[1], ground: true };
+  const earth = raySphereInterval(origin, direction, ctx.parameters.earthRadiusKm);
+  if (earth && earth[0] > EPS) return { distance: earth[0], ground: true };
+  return { distance: boundary[1], ground: false };
+}
+
+function emissionDensity(point, ctx) {
+  if (ctx.parameters.airglowRayleigh <= 0) return [0, 0, 0];
+  const h = heightAt(point, ctx);
+  const out = [0, 0, 0];
+  for (const line of ctx.emissionLines) {
+    const u = (h - line.heightKm) / line.sigmaKm;
+    if (Math.abs(u) > 5) continue;
+    const j = line.radianceWm2Sr * Math.exp(-0.5 * u * u)
+      / (Math.sqrt(2 * PI) * line.sigmaKm * ctx.parameters.referenceSolarIrradianceWm2);
+    for (let c = 0; c < 3; c++) out[c] += j * line.displayColor[c];
+  }
+  return out;
+}
+
+function cloudBoundaryRadiance(origin, direction, distance, ctx, sunSteps) {
+  const p = ctx.parameters;
+  if (!p.sunEnabled || p.cloudCoverage <= 0 || p.cloudOpticalDepth <= 0) return [0, 0, 0];
+  const cloudSegments = shellSegments(origin, direction, ctx.cloudInner, ctx.cloudOuter, distance);
+  const result = [0, 0, 0];
+  for (const [a, b] of cloudSegments) {
+    const entry = addScaled(origin, direction, a + Math.min((b - a) / 2, 0.01));
+    const mask = cloudMaskAt(entry, ctx);
+    if (mask <= 0) continue;
+    const source = solarTransmittance(entry, ctx, sunSteps, false);
+    const up = normalizeVector(entry).map(x => x * (ctx.concave ? -1 : 1));
+    const mu = dot(up, source.direction);
+    if (mu <= 0) continue;
+    const budget = cloudTransmission(p.cloudOpticalDepth * mask, mu, 0.85);
+    const toCloud = segmentOpticalDepth(origin, direction, a, ctx, sunSteps, true).transmittance;
+    // Flux / pi is a Lambertian radiance. This is a separate approximate boundary
+    // source, not a second addition of the single-scattering cloud contribution.
+    for (let c = 0; c < 3; c++) result[c] += toCloud[c] * source.rgb[c] * mu * budget.diffuse / PI;
+  }
+  return result;
+}
+
+/**
+ * Linear radiance components / E0. Directions are [east,up,north].
+ * Pass a context from createModelContext once for all pixels in a frame.
+ */
+function sampleSky(directionLocal, input = {}, quality = {}) {
+  const ctx = createModelContext(input);
+  const p = ctx.parameters;
+  const dirLocal = normalizeVector(directionLocal);
+  const direction = localToWorldDirection(dirLocal, ctx);
+  const origin = ctx.observer;
+  const nView = Math.max(4, Math.min(128, Math.floor(quality.viewSteps || 20)));
+  const nSun = Math.max(2, Math.min(64, Math.floor(quality.sunSteps || 10)));
+  const end = viewLimit(origin, direction, ctx);
+  const scattered = [0, 0, 0];
+  const emission = [0, 0, 0];
+  const direct = [0, 0, 0];
+  // Integrate the near and far atmospheric shells separately in concave mode;
+  // empty cavity distance must not consume the quadrature resolution.
+  const segments = shellSegments(origin, direction, ctx.traceInner, ctx.traceOuter, end.distance);
+  for (const [a, b] of segments) {
+    const fromA = heightAt(addScaled(origin, direction, a), ctx) <= heightAt(addScaled(origin, direction, b), ctx);
+    for (let i = 0; i < nView; i++) {
+      const u0 = (i / nView) ** 2;
+      const u1 = ((i + 1) / nView) ** 2;
+      const u = (u0 + u1) / 2;
+      const t = fromA ? a + (b - a) * u : b - (b - a) * u;
+      const ds = (b - a) * (u1 - u0);
+      const point = addScaled(origin, direction, t);
+      const density = atmosphereDensity(point, ctx);
+      const viewT = segmentOpticalDepth(origin, direction, t, ctx, nSun, true).transmittance;
+      if (p.sunEnabled && (density.rayleigh > 0 || density.aerosol > 0)) {
+        const sun = solarTransmittance(point, ctx, nSun, true);
+        const cosine = dot(direction, sun.direction);
+        const pr = rayleighPhase(cosine);
+        const pm = hgPhase(cosine, p.aerosolG);
+        for (let c = 0; c < 3; c++) {
+          const coefficient = BETA_R[c] * density.rayleigh * pr
+            + BETA_M_EXT * MIE_ALBEDO * density.aerosol * pm;
+          scattered[c] += viewT[c] * sun.rgb[c] * coefficient * ds;
+        }
+      }
+      const j = emissionDensity(point, ctx);
+      for (let c = 0; c < 3; c++) emission[c] += viewT[c] * j[c] * ds;
+    }
+  }
+  const cloudDiffuse = cloudBoundaryRadiance(origin, direction, end.distance, ctx, nSun);
+  for (let c = 0; c < 3; c++) scattered[c] += cloudDiffuse[c];
+  if (p.sunEnabled && dot(dirLocal, ctx.source.direction) >= Math.cos(SOLAR_ANGULAR_RADIUS)) {
+    const solar = solarTransmittance(origin, ctx, nSun, true);
+    for (let c = 0; c < 3; c++) direct[c] = solar.rgb[c] / SOLAR_SOLID_ANGLE;
+  }
+  return { rgb: direct.map((v, c) => v + scattered[c] + emission[c]), direct, scattered, emission,
+    cloudDiffuse, normalization: NORMALIZATION };
+}
+
+function evaluateModel(input = {}) {
+  const ctx = createModelContext(input);
+  const p = ctx.parameters;
+  const source = ctx.source;
+  const direct = solarTransmittance(ctx.observer, ctx, 24, true);
+  const mu = Math.max(0, source.direction[1]);
+  const cloud = cloudTransmission(p.cloudOpticalDepth, mu, 0.85);
+  const enabled = p.sunEnabled && direct.geometricVisibility;
+  const mask = direct.occultorFactor;
+  const coverage = p.cloudCoverage;
+  const cloudDirect = enabled ? ((1 - coverage) + coverage * cloud.direct) * mask : 0;
+  const cloudDiffuse = enabled ? coverage * cloud.diffuse * mask : 0;
+  const zenith = sampleSky([0, 1, 0], ctx, { viewSteps: 32, sunSteps: 16 });
+  const warnings = [
+    'Однократное рассеяние; облачный диффузный вклад — отдельное двухпоточное приближение, не полное многократное трассирование.',
+    'RGB — три спектральных отсчёта и приближённое отображение линий; это не колориметрическое измерение.',
+  ];
+  if (ctx.concave) warnings.push('Простая внутренняя оболочка не создаёт геометрического захода Солнца. Внутренний источник и его светимость заданы условно.');
+  if (ctx.concave && p.occultor) warnings.push('Угловой экран — дополнительная явно заданная гипотеза; он ослабляет каждый луч к источнику.');
+  if (p.geometry === 'inversion') warnings.push('Инверсия меняет отображаемые координаты. Свет, метрика и препятствия сохраняют внешний физический расчёт.');
+  if (mu < 0.15 && p.cloudOpticalDepth > 0) warnings.push('У горизонта плоскопараллельное облачное приближение имеет ограниченную точность; сумерки считаются сферическими лучами.');
+  const centrifugal = centrifugalAcceleration(p.latitudeDeg, p.rotationPeriodHours, p.earthRadiusKm);
+  return {
+    parameters: p, geometry: p.geometry,
+    sun: { ...source, visible: p.sunEnabled && direct.geometricVisibility && mask > 0,
+      geometricVisibility: direct.geometricVisibility, occultorFactor: mask, enabled: p.sunEnabled },
+    illumination: {
+      directRGB: direct.rgb,
+      directRGBQuantity: 'normal solar beam irradiance / E0; includes visibility and source intensity',
+      diffuseRGB: zenith.scattered,
+      diffuseRGBQuantity: 'zenith sky radiance / E0 [sr^-1]; do not add to irradiance',
+      emissionRGB: zenith.emission,
+      directFraction: cloudDirect, diffuseFraction: cloudDiffuse,
+      totalFraction: cloudDirect + cloudDiffuse,
+      cloud: { ...cloud, coverage, areaWeightedDirect: cloudDirect, areaWeightedDiffuse: cloudDiffuse,
+        budgetQuantity: 'normalized plane-parallel cloud irradiance; distinct from directional sky radiance' },
+      directBeamTransmittance: direct.transmittance,
+      directBeamMean: mean(direct.rgb),
+      zenithRadiance: zenith.rgb,
+      normalization: NORMALIZATION,
+      referenceSolarIrradianceWm2: p.referenceSolarIrradianceWm2,
+      cloudRadianceApproximation: 'Lambertian boundary source E0*mu*Tdiff/pi; no cloud single-scattering double count',
+    },
+    diagnostics: {
+      shellGravityMps2: shellGravity(Math.max(0, p.earthRadiusKm - p.observerAltitudeKm), p.earthRadiusKm, p.earthRadiusKm + 100),
+      shellGravityAssumptions: 'own field of a spherically symmetric shell, empty cavity, Newton inverse-square law',
+      centrifugal, latitudeDeg: p.latitudeDeg, rotationPeriodHours: p.rotationPeriodHours,
+      starCapHalfAngleDeg: Math.asin((17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      starCapAtLegacyCameraDeg: Math.asin(17 / 23) / DEG,
+      concaveSunMinimumElevationDeg: Math.acos((0.57 * 17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      inversionCentre: 'rho=0 corresponds to infinite physical distance; excluded singular coordinate',
+      inverseMetricFormula: 'ds = R^2/rho^2 |dy|',
+      airglow: { verticalRayleigh: p.airglowRayleigh,
+        verticalRadianceWm2Sr: ctx.emissionLines.reduce((sum, line) => sum + line.radianceWm2Sr, 0),
+        lines: ctx.emissionLines.map(({ displayColor, ...line }) => line),
+        emissionIsIndependentOfInstantaneousSun: true,
+        displayAmplificationApplied: false,
+        profileAssumptions: 'illustrative Gaussian layers: O 557.7 nm at 90 km, O 630 nm at 250 km; no chemistry solution' },
+      numericalModel: 'spherical ray clipping, quadrature, single atmospheric scattering, approximate cloud boundary diffusion',
+    }, warnings,
+  };
+}
+
+return Object.freeze({DEFAULTS, normalizeVector, normalizeParameters, localToWorldDirection, worldToLocalDirection, sourceGeometry, sphereInversion, inverseMetricScale, rayleighPhase, hgPhase, cloudTransmission, excitationEvolution, excitationWithQuenching, emissionLine, rayleighBrightness, shellGravity, centrifugalAcceleration, raySphereInterval, cloudMaskAt, atmosphereDensity, createModelContext, occultorFactorAt, segmentOpticalDepth, solarTransmittance, sampleSky, evaluateModel});
+})();
+
+;(() => {
+'use strict';
+const { DEFAULTS, normalizeParameters, evaluateModel, createModelContext, sampleSky, sphereInversion, excitationWithQuenching, emissionLine } = KEUMPhysics;
+
+const $ = id => document.getElementById(id);
+const SCHEMA = 'keum.concave-atmosphere.v1';
+const DEG = Math.PI / 180;
+const DISPLAY_DEFAULTS = Object.freeze({ exposure: 12, emissionGainLog: 0,
+  viewAzimuthDeg: 0, viewElevationDeg: 25, quality: 'preview' });
+const GAS_DEFAULTS = Object.freeze({ gasColumnDensity: 1e12, gasLifetime: 1,
+  gasWavelength: 557.7, gasProduction: 1e11, gasTime: 5, gasInitial: 0, gasQuenchingRate: 0 });
+const PRESETS = Object.freeze({
+  clear: { parameters: { geometry: 'exterior', sunElevationDeg: 35, cloudOpticalDepth: 0, cloudCoverage: 0, aerosolScale: .7, airglowRayleigh: 0 } },
+  overcast: { parameters: { geometry: 'exterior', sunElevationDeg: 35, cloudOpticalDepth: 12, cloudCoverage: 1, aerosolScale: .7, airglowRayleigh: 0 } },
+  rays: { parameters: { geometry: 'exterior', sunElevationDeg: 8, cloudOpticalDepth: 12, cloudCoverage: .6, cloudGapKm: 3.2, cloudOffsetKm: 0, aerosolScale: 2, airglowRayleigh: 0 }, display: { viewElevationDeg: 13, exposure: 18 } },
+  sunset: { parameters: { geometry: 'exterior', sunElevationDeg: 1.5, cloudOpticalDepth: 0, cloudCoverage: 0, aerosolScale: 1.5, airglowRayleigh: 0 }, display: { viewElevationDeg: 15, exposure: 18 } },
+  twilight: { parameters: { geometry: 'exterior', sunElevationDeg: -3, cloudOpticalDepth: 0, cloudCoverage: 0, aerosolScale: .7, airglowRayleigh: 100 }, display: { viewElevationDeg: 15, exposure: 18 } },
+  night: { parameters: { geometry: 'exterior', sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0 }, display: { viewElevationDeg: 25, exposure: 12 } },
+  concave: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: false }, display: { viewElevationDeg: 55, exposure: 12 } },
+  screen: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: true, occultorWidthDeg: 70, occultorPhaseDeg: 0, occultorTransmission: 0 }, display: { viewElevationDeg: 55, exposure: 12 } },
+  airglow: { parameters: { geometry: 'exterior', sunEnabled: false, sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 300 }, display: { viewElevationDeg: 35, exposure: 12, emissionGainLog: 9 } }
+});
+
+let state = { parameters: normalizeParameters({ ...DEFAULTS, ...PRESETS.clear.parameters }),
+  display: { ...DISPLAY_DEFAULTS }, gas: { ...GAS_DEFAULTS } };
+let result;
+let renderRevision = 0;
+let renderingPromise = Promise.resolve();
+let skySamples = [];
+let resizeTimer;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const norm = v => Math.hypot(...v);
+const unit = v => { const n = norm(v); return v.map(x => x / (n || 1)); };
+const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const add = (a, b) => a.map((x, i) => x + b[i]);
+const mul = (a, s) => a.map(x => x * s);
+const finite = (n, name) => { if (!Number.isFinite(n)) throw new Error(`Параметр «${name}» должен быть конечным числом.`); return n; };
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const fmt = (n, digits = 3) => !Number.isFinite(n) ? '—' : Math.abs(n) > 0 && Math.abs(n) < .001 ? n.toExponential(2) : n.toLocaleString('ru-RU', { maximumFractionDigits: digits });
+function setText(id, text) { if ($(id)) $(id).textContent = text; }
+function showError(error) { $('error').hidden = !error; $('error').textContent = error ? String(error.message || error) : ''; }
+
+function validateDisplay(value = {}) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Некорректные параметры изображения.');
+  const out = { ...DISPLAY_DEFAULTS };
+  const ranges = { exposure: [1, 300], emissionGainLog: [0, 9], viewAzimuthDeg: [-180, 180], viewElevationDeg: [0, 80] };
+  for (const [k, [lo, hi]] of Object.entries(ranges)) if (k in value) {
+    if (typeof value[k] !== 'number') throw new Error(`Некорректный тип ${k}.`);
+    const n = finite(value[k], k);
+    if (n < lo || n > hi) throw new Error(`Параметр ${k} вне диапазона ${lo}…${hi}.`);
+    out[k] = n;
+  }
+  if ('quality' in value && !['preview', 'fine'].includes(value.quality)) throw new Error('Неизвестное качество изображения.');
+  out.quality = value.quality || out.quality;
+  return out;
+}
+function validateGas(value = {}) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Некорректные параметры газа.');
+  const out = { ...GAS_DEFAULTS };
+  for (const k of Object.keys(out)) if (k in value) {
+    if (typeof value[k] !== 'number' || !Number.isFinite(value[k]) || value[k] < 0 || value[k] > 1e25) throw new Error(`Некорректное значение ${k}.`);
+    out[k] = value[k];
+  }
+  if (out.gasLifetime <= 0 || out.gasWavelength < 100 || out.gasWavelength > 2000) throw new Error('Время жизни должно быть положительным, длина волны — 100…2000 нм.');
+  if (out.gasQuenchingRate > 1e6) throw new Error('Частота тушения Q превышает 10⁶ с⁻¹.');
+  return out;
+}
+
+function fillControls() {
+  for (const [key, value] of Object.entries({ ...state.parameters, ...state.display, ...state.gas })) {
+    const node = $(key);
+    if (node) { if (node.type === 'checkbox') node.checked = Boolean(value); else node.value = String(value); }
+    setText(`${key}-value`, key === 'emissionGainLog' ? `×${fmt(10 ** value, 0)}` : fmt(Number(value)) + (key.endsWith('Deg') ? '°' : ''));
+  }
+  if ($('render-quality')) $('render-quality').value = state.display.quality;
+  document.querySelectorAll('[data-concave-only]').forEach(node => { node.hidden = state.parameters.geometry !== 'concave'; });
+  document.querySelectorAll('[data-exterior-only]').forEach(node => { node.hidden = state.parameters.geometry === 'concave'; });
+  const gain = 10 ** state.display.emissionGainLog;
+  setText('emission-gain-note', gain === 1 ? 'Собственное свечение показано без отдельного усиления.' : `Собственное свечение на изображении усилено ×${fmt(gain, 0)}. Расчётные значения не изменены.`);
+  $('emission-gain-note').hidden = gain === 1;
+}
+
+function explain(model) {
+  const p = state.parameters;
+  if (!p.sunEnabled) return 'Солнечный источник выключен: прямой и рассеянный солнечный свет исчезают. Остаётся только включённая эмиссия атмосферы.';
+  if (p.geometry === 'concave') {
+    if (p.occultor) return 'У внутреннего источника включён дополнительный угловой экран. Ослабление рассчитывается на путях к наблюдателю и к рассеивающему воздуху.';
+    return 'Внутреннее Солнце находится над местным горизонтом. Простая полая оболочка не создаёт ночную сторону; положение источника и плотность среды определяют освещение.';
+  }
+  if (model.sun.elevationDeg < -12) return 'Земля закрывает прямое Солнце. В этой модели однократное рассеяние становится очень слабым; включённое собственное свечение считается отдельно.';
+  if (model.sun.elevationDeg < 0) return 'Земля закрывает солнечный диск, но часть верхней атмосферы ещё освещена и рассеивает свет к наблюдателю.';
+  if (p.cloudCoverage > .95 && p.cloudOpticalDepth > 5) return 'Облачный слой сильно подавляет прямой диск. Двухпоточное приближение сохраняет диффузный солнечный свет под облаками.';
+  if (p.cloudCoverage > .1 && p.cloudCoverage < .95 && p.cloudOpticalDepth > 2) return 'Просветы и плотные участки облаков создают освещённые объёмы и тени. Их яркость видна благодаря рассеянию в атмосфере.';
+  if (model.sun.elevationDeg < 5) return 'Длинный путь солнечного света через воздух сильнее ослабляет короткие длины волн. Цвет заката рассчитывается через оптическую толщину.';
+  return 'Прямой солнечный свет и рассеянный свет неба вычисляются отдельно. Рэлеевское рассеяние сильнее для коротких длин волн.';
+}
+
+function updateMetrics() {
+  const illum = result.illumination;
+  const direct = Number(illum.directFraction || 0);
+  const diffuse = Number(illum.diffuseFraction || 0);
+  const emission = result.diagnostics.airglow.verticalRadianceWm2Sr;
+  if (![direct, diffuse, emission].every(Number.isFinite)) throw new Error('Расчёт дал нечисловой результат.');
+  $('metrics').dataset.direct = String(direct);
+  $('metrics').dataset.diffuse = String(diffuse);
+  $('metrics').dataset.emission = String(emission);
+  $('metrics').dataset.ready = 'true';
+  setText('direct-value', `${fmt(direct * 100, 4)} %`);
+  setText('diffuse-value', `${fmt(diffuse * 100, 4)} %`);
+  setText('emission-value', `${fmt(emission)} Вт/(м²·ср)`);
+  setText('explanation', explain(result));
+  const p = state.parameters;
+  const diagnostics = result.diagnostics;
+  const r = p.earthRadiusKm;
+  const omega = 2 * Math.PI / ((p.rotationPeriodHours || 23.9345) * 3600);
+  const latitude = (p.latitudeDeg ?? 55.75) * DEG;
+  const acf = omega * omega * r * 1000 * Math.cos(latitude);
+  const rows = [
+    ['Высота источника', `${fmt(result.sun.elevationDeg, 2)}°`],
+    ['Прямой геометрический путь', result.sun.visible ? 'открыт' : 'перекрыт / источник выключен'],
+    ['Облучённость прямым пучком / E₀', fmt(illum.directBeamMean, 6)],
+    ['Яркость неба в зените / E₀', `${illum.diffuseRGB.map(v => fmt(v, 5)).join(' · ')} ср⁻¹ (RGB)`],
+    ['Собственное поле симметричной оболочки', '0 м/с² в её пустой полости'],
+    ['Центробежное ускорение', `${fmt(acf, 5)} м/с², от оси вращения`],
+    ['Звёздный глобус legacy 17/29', `полуугол ${fmt(Math.asin((17 / 29) * r / (r - p.observerAltitudeKm)) / DEG, 2)}° с внутренней позиции`],
+    ['Оптика изображения', 'однократное рассеяние + приближение диффузного облачного слоя'],
+    ['Отсчёты спектра', '680, 550, 440 нм; приближённый цвет'],
+    ['Инверсия', p.geometry === 'inversion' ? 'физика рассчитана в исходных координатах; карта лучей преобразована' : 'не применяется']
+  ];
+  const container = $('diagnostics');
+  container.replaceChildren();
+  for (const [name, value] of rows) {
+    const row = document.createElement('div'); row.className = 'diagnostic-row';
+    const term = document.createElement('dt'); term.textContent = name;
+    const desc = document.createElement('dd'); desc.textContent = value;
+    row.append(term, desc); container.append(row);
+  }
+  const warnings = result.warnings || [];
+  $('model-warnings').replaceChildren();
+  for (const warning of warnings) { const li = document.createElement('li'); li.textContent = warning; $('model-warnings').append(li); }
+  if (diagnostics && typeof diagnostics !== 'object') throw new Error('Некорректная диагностика.');
+  const cf = diagnostics.centrifugal;
+  setText('gravity-result', `Поле оболочки в полости: ${fmt(diagnostics.shellGravityMps2)} м/с². Центробежное ускорение: ${fmt(cf.magnitudeMps2, 5)} м/с²; радиальная составляющая ${fmt(cf.radialOutwardMps2, 5)} м/с². На полюсах — 0. Для 9,80665 м/с² на экваторе нужен период ${fmt(cf.periodForOneGMinutes, 2)} мин; это не создаёт одинаковую тяжесть по всей сфере.`);
+  updateGas();
+}
+
+function updateGas() {
+  const g = state.gas;
+  // Both the analytic population evolution and line conversion live in the numerical module.
+  const kinetics = excitationWithQuenching(g.gasInitial, g.gasProduction, 1 / g.gasLifetime, g.gasQuenchingRate, g.gasTime);
+  const column = kinetics.population;
+  const line = emissionLine(g.gasColumnDensity, g.gasLifetime, g.gasWavelength);
+  const dynamicLine = emissionLine(column, g.gasLifetime, g.gasWavelength);
+  const watts = g.gasColumnDensity / g.gasLifetime * 6.62607015e-34 * 299792458 / (g.gasWavelength * 1e-9) / (4 * Math.PI);
+  const rayleigh = g.gasColumnDensity / g.gasLifetime / 1e10;
+  const steady = g.gasProduction / (1 / g.gasLifetime + g.gasQuenchingRate);
+  setText('gas-result', `При заданной столбовой концентрации: ${fmt(rayleigh)} R; ${fmt(watts)} Вт/(м²·ср). После ${fmt(g.gasTime)} с: N* = ${fmt(column)} м⁻², яркость ${fmt(dynamicLine.rayleigh)} R. Стационарное значение P/(A + Q) = ${fmt(steady)} м⁻². Радиационный выход A/(A + Q) = ${fmt(1 / (1 + g.gasLifetime * g.gasQuenchingRate))}. Столкновительное тушение не добавляет фотоны; химическая сеть не моделируется.`);
+  $('gas-result').dataset.population = String(column);
+  $('gas-result').dataset.radiance = String(watts);
+  $('gas-result').dataset.line = JSON.stringify({ line, dynamicLine });
+}
+
+function svgNode(tag, attrs, parent) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, value] of Object.entries(attrs || {})) node.setAttribute(k, String(value));
+  parent.append(node); return node;
+}
+function drawWorld() {
+  const svg = $('world-view');
+  const width = Math.max(280, Math.round(svg.getBoundingClientRect().width || 500));
+  const height = Math.max(300, Math.min(390, width * .78));
+  const center = [width / 2, height * .54];
+  const radius = Math.min(width * .29, height * .31);
+  const p = state.parameters;
+  const R = p.earthRadiusKm;
+  const inverse = p.geometry === 'inversion';
+  const concave = p.geometry === 'concave';
+  const projection = point => {
+    let v = point;
+    if (inverse && norm(v) > 1e-9) v = sphereInversion(v, R);
+    return [center[0] + v[0] / R * radius, center[1] - v[1] / R * radius];
+  };
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('height', height);
+  svg.replaceChildren();
+  const title = svgNode('title', {}, svg); title.textContent = 'Геометрия источника, поверхности и наблюдателя';
+  const desc = svgNode('desc', {}, svg); desc.textContent = 'Диагностические линии показывают пути света. Геометрия инверсии преобразует исходные пути; она сохраняет физические результаты внешней модели.';
+  const defs = svgNode('defs', {}, svg);
+  const clip = svgNode('clipPath', { id: 'world-clip' }, defs);
+  svgNode('rect', { x: 1, y: 30, width: width - 2, height: height - 60 }, clip);
+  const group = svgNode('g', { 'clip-path': 'url(#world-clip)' }, svg);
+  const label = (text, x, y, anchor = 'middle', parent = svg) => { const node = svgNode('text', { x, y, 'text-anchor': anchor, fill: 'var(--ink)', 'font-size': 12 }, parent); node.textContent = text; return node; };
+  const circle = (rad, attrs) => svgNode('circle', { cx: center[0], cy: center[1], r: rad, ...attrs }, group);
+  const ground = concave || inverse ? 'none' : 'var(--earth-color)';
+  circle(radius, { fill: ground, 'fill-opacity': .25, stroke: 'var(--earth-color)', 'stroke-width': 2 });
+  const atmosphereRadius = concave ? radius * (1 - p.atmosphereHeightKm / R) : inverse ? radius / (1 + p.atmosphereHeightKm / R) : radius * (1 + p.atmosphereHeightKm / R);
+  circle(atmosphereRadius, { fill: 'none', stroke: 'var(--scatter-color)', 'stroke-width': 3, 'stroke-opacity': .65 });
+  if (concave) circle(radius * 17 / 29, { fill: 'none', stroke: 'var(--star-color)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
+  const observer = [0, concave ? R - p.observerAltitudeKm : R + p.observerAltitudeKm, 0];
+  const po = projection(observer);
+  svgNode('circle', { cx: po[0], cy: po[1], r: 4, fill: 'var(--ink)' }, group);
+  label('наблюдатель', po[0] + 9, po[1] - 10, 'start');
+  const h = result.sun.elevationDeg * DEG;
+  const sourcePos = result.sun.position;
+  let source;
+  if (concave && sourcePos) {
+    const horizontal = Math.hypot(sourcePos[0], sourcePos[2]);
+    source = [horizontal, sourcePos[1], 0];
+  } else source = add(observer, mul([Math.cos(h), Math.sin(h), 0], R * 2.4));
+  const sourceDirection = unit(source.map((x, i) => x - observer[i]));
+  const points = [];
+  for (let i = 0; i <= 90; i++) {
+    const distance = R * 2.2 * (i / 90);
+    const point = concave ? add(observer, mul(source.map((v, k) => v - observer[k]), i / 90)) : add(observer, mul(sourceDirection, distance));
+    // The Earth blocks the reference ray: stop its drawn incident segment at the first ground crossing.
+    if (!concave && i > 0 && norm(point) < R - .001) break;
+    points.push(projection(point));
+  }
+  if (points.length > 1) svgNode('path', { d: points.map((v, i) => `${i ? 'L' : 'M'}${v[0].toFixed(3)},${v[1].toFixed(3)}`).join(' '), fill: 'none', stroke: 'var(--sun-color)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, group);
+  // Parallel reference rays or divergent finite-source rays, transformed point by point in inversion mode.
+  for (const theta of [-1.0, -.5, .5, 1.0]) {
+    const target = [R * Math.sin(theta), R * Math.cos(theta), 0];
+    const toSource = concave ? unit(source.map((v, k) => v - target[k])) : sourceDirection;
+    const normal = concave ? mul(target, -1 / R) : mul(target, 1 / R);
+    if (dot(normal, toSource) <= 0) continue;
+    const length = concave ? norm(source.map((v, k) => v - target[k])) : R * 2;
+    const path = Array.from({ length: 65 }, (_, i) => projection(add(target, mul(toSource, length * i / 64))));
+    svgNode('path', { d: path.map((v, i) => `${i ? 'L' : 'M'}${v[0].toFixed(3)},${v[1].toFixed(3)}`).join(' '), fill: 'none', stroke: 'var(--sun-color)', 'stroke-width': 1, 'stroke-opacity': .35, 'stroke-dasharray': '3 6' }, group);
+  }
+  if (concave) {
+    const ps = projection(source);
+    svgNode('circle', { cx: ps[0], cy: ps[1], r: 6, fill: p.sunEnabled ? 'var(--sun-color)' : 'none', stroke: 'var(--sun-color)', 'stroke-width': 2 }, group);
+    label('внутренний источник', center[0], height - 35);
+    if (p.occultor) {
+      const r = 18, a = (p.occultorPhaseDeg - 90) * DEG, half = p.occultorWidthDeg * DEG / 2;
+      const A = [ps[0] + r * Math.cos(a - half), ps[1] + r * Math.sin(a - half)];
+      const B = [ps[0] + r * Math.cos(a + half), ps[1] + r * Math.sin(a + half)];
+      svgNode('path', { d: `M${A} A${r} ${r} 0 ${half > Math.PI / 2 ? 1 : 0} 1 ${B}`, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 4 }, group);
+      label('добавлен экран', center[0], 24);
+    } else label('прозрачная полость · без экрана', center[0], 24);
+  } else if (inverse) {
+    svgNode('circle', { cx: center[0], cy: center[1], r: 3, fill: 'var(--star-color)' }, group);
+    label('r → ∞', center[0], center[1] + 19);
+    label('ρ = R²/r · карта исходных лучей', center[0], 24);
+    label('центр карты — предел бесконечности', center[0], height - 35);
+  } else {
+    label('удалённый источник · параллельный свет', center[0], 24);
+    label(result.sun.aboveHorizon ? 'прямой путь над горизонтом' : 'Земля перекрывает прямой путь', center[0], height - 35);
+  }
+  label('синий контур: граница атмосферы', center[0], height - 14);
+  setText('world-caption', 'Линии — диагностические трассы. Толщина атмосферы показана в масштабе; облачные слои исследуются в виде неба.');
+}
+
+function viewDirection(x, y, aspect) {
+  const azimuth = (result.sun.azimuthDeg + state.display.viewAzimuthDeg) * DEG;
+  const elevation = state.display.viewElevationDeg * DEG;
+  const forward = [Math.cos(elevation) * Math.sin(azimuth), Math.sin(elevation), Math.cos(elevation) * Math.cos(azimuth)];
+  const right = [Math.cos(azimuth), 0, -Math.sin(azimuth)];
+  const up = [-Math.sin(elevation) * Math.sin(azimuth), Math.cos(elevation), -Math.sin(elevation) * Math.cos(azimuth)];
+  const f = Math.tan(36 * DEG);
+  return unit(add(add(forward, mul(right, x * f * aspect)), mul(up, y * f)));
+}
+function tone(value) {
+  const mapped = 1 - Math.exp(-Math.max(0, value) * state.display.exposure);
+  const srgb = mapped <= .0031308 ? 12.92 * mapped : 1.055 * Math.pow(mapped, 1 / 2.4) - .055;
+  return Math.round(clamp(srgb, 0, 1) * 255);
+}
+async function renderSky(revision) {
+  const canvas = $('sky-view');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const fine = state.display.quality === 'fine';
+  const rect = canvas.getBoundingClientRect();
+  const aspect = rect.width > 0 && rect.height > 0 ? rect.width / rect.height : 16 / 9;
+  const width = fine ? 160 : 96, height = Math.round(width / aspect);
+  canvas.width = width; canvas.height = height;
+  const pixels = ctx.createImageData(width, height);
+  const context = createModelContext(state.parameters);
+  const gain = 10 ** state.display.emissionGainLog;
+  const sunRadius = context.source.angularRadiusRad;
+  const sunCosine = Math.cos(sunRadius);
+  const sunSolidAngle = 2 * Math.PI * (1 - sunCosine);
+  const diskRadiance = result.illumination.directRGB.map(v => v / sunSolidAngle);
+  const pixelRadius = Math.atan(2 * Math.tan(36 * DEG) / height) * 1.5;
+  const quality = fine ? { viewSteps: 32, sunSteps: 16 } : { viewSteps: 20, sunSteps: 10 };
+  const samples = new Array(width * height);
+  const begun = performance.now();
+  for (let y = 0; y < height; y++) {
+    if (revision !== renderRevision) return;
+    for (let x = 0; x < width; x++) {
+      const direction = viewDirection(2 * (x + .5) / width - 1, 1 - 2 * (y + .5) / height, width / height);
+      const sample = sampleSky(direction, context, quality);
+      samples[y * width + x] = sample;
+      const values = sample.rgb.map((v, i) => v + (gain - 1) * sample.emission[i]);
+      // Integrate the sub-pixel solar disc rather than losing it between ray centres.
+      // Only nearby pixels need 8×8 angular coverage samples; transfer is the same
+      // finite-disc proxy used by the kernel, with the centre-ray transmittance.
+      if (state.parameters.sunEnabled && dot(direction, context.source.direction) > Math.cos(sunRadius + pixelRadius)) {
+        let hits = 0;
+        for (let sy = 0; sy < 8; sy++) for (let sx = 0; sx < 8; sx++) {
+          const sub = viewDirection(2 * (x + (sx + .5) / 8) / width - 1,
+            1 - 2 * (y + (sy + .5) / 8) / height, width / height);
+          if (dot(sub, context.source.direction) >= sunCosine) hits++;
+        }
+        for (let c = 0; c < 3; c++) values[c] += diskRadiance[c] * hits / 64 - sample.direct[c];
+      }
+      if (!values.every(Number.isFinite)) throw new Error('Неопределённая яркость луча.');
+      const j = (y * width + x) * 4;
+      pixels.data[j] = tone(values[0]); pixels.data[j + 1] = tone(values[1]); pixels.data[j + 2] = tone(values[2]); pixels.data[j + 3] = 255;
+    }
+    if (y % 4 === 3) { ctx.putImageData(pixels, 0, 0); await new Promise(resolve => requestAnimationFrame(resolve)); }
+  }
+  if (revision !== renderRevision) return;
+  ctx.putImageData(pixels, 0, 0); skySamples = samples;
+  canvas.dataset.sampleWidth = String(width); canvas.dataset.sampleHeight = String(height);
+  canvas.dataset.samplesFinite = 'true'; canvas.dataset.elapsedMs = String(Math.round(performance.now() - begun));
+  setText('render-status', `${width} × ${height} лучей · ${quality.viewSteps}/${quality.sunSteps} шагов · ${fmt((performance.now() - begun) / 1000, 1)} с`);
+  setText('sky-caption', `Линейная яркость нормирована на опорную солнечную облучённость (ср⁻¹). Фиксированная экспозиция ×${fmt(state.display.exposure)}; цвет — трёхканальное приближение.`);
+}
+
+function update() {
+  document.body.dataset.rendering = 'true';
+  const revision = ++renderRevision;
+  showError(null);
+  try {
+    fillControls();
+    result = evaluateModel(state.parameters);
+    updateMetrics(); drawWorld();
+    setText('render-status', 'Расчёт лучей…');
+    renderingPromise = renderSky(revision).then(() => {
+      if (revision === renderRevision) { document.body.dataset.rendering = 'false'; document.body.dataset.ready = 'true'; }
+    }).catch(error => { if (revision === renderRevision) { document.body.dataset.rendering = 'false'; showError(error); } });
+  } catch (error) { document.body.dataset.rendering = 'false'; showError(error); }
+  return renderingPromise;
+}
+
+function setPreset(name) {
+  const preset = PRESETS[name]; if (!preset) return;
+  state = { parameters: normalizeParameters({ ...DEFAULTS, sunEnabled: true, occultor: false, ...preset.parameters }),
+    display: { ...DISPLAY_DEFAULTS, ...preset.display }, gas: { ...GAS_DEFAULTS } };
+  $('scenario').value = name; update();
+}
+function markCustom() { $('scenario').value = 'custom'; }
+
+function snapshot() {
+  return { schema: SCHEMA, parameters: { ...state.parameters }, display: { ...state.display }, gas: { ...state.gas },
+    results: result, assumptions: ['single-scattering atmosphere', 'two-stream cloud approximation', 'three spectral samples', 'prescribed airglow source'],
+    observational_validation: false };
+}
+function exportState() {
+  const blob = new Blob([JSON.stringify(snapshot(), null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = 'keum-concave-atmosphere.json'; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function importState(file) {
+  if (!file) return;
+  document.body.dataset.rendering = 'true';
+  try {
+    if (file.size > 200000) throw new Error('Размер файла превышает 200 КБ.');
+    const value = JSON.parse(await file.text());
+    if (!value || value.schema !== SCHEMA) throw new Error('Неизвестная схема файла. Ожидается keum.concave-atmosphere.v1.');
+    if (!value.parameters || typeof value.parameters !== 'object' || Array.isArray(value.parameters)) throw new Error('В файле отсутствуют параметры модели.');
+    for (const [key, expected] of Object.entries(DEFAULTS)) {
+      if (!(key in value.parameters)) throw new Error(`В файле отсутствует параметр ${key}.`);
+      const actual = value.parameters[key];
+      if (typeof actual !== typeof expected || (typeof actual === 'number' && !Number.isFinite(actual))) throw new Error(`Некорректный тип параметра ${key}.`);
+      const field = $(key);
+      if (field && typeof actual === 'number') {
+        if ((field.min !== '' && actual < Number(field.min)) || (field.max !== '' && actual > Number(field.max))) throw new Error(`Параметр ${key} вне диапазона интерфейса.`);
+      }
+    }
+    if (!['exterior', 'concave', 'inversion'].includes(value.parameters.geometry)) throw new Error('Неизвестная геометрия.');
+    const candidate = { parameters: normalizeParameters(value.parameters), display: validateDisplay(value.display), gas: validateGas(value.gas) };
+    for (const key of Object.keys(DEFAULTS)) if (candidate.parameters[key] !== value.parameters[key]) throw new Error(`Параметр ${key} вне допустимой области; файл не изменил модель.`);
+    state = candidate; markCustom(); await update();
+  } catch (error) { document.body.dataset.rendering = 'false'; showError(error); }
+}
+
+function compareGeometries() {
+  try {
+    const exterior = { ...state.parameters, geometry: 'exterior', occultor: false };
+    const inverse = { ...exterior, geometry: 'inversion' };
+    const a = evaluateModel(exterior), b = evaluateModel(inverse);
+    const ca = createModelContext(exterior), cb = createModelContext(inverse);
+    const directions = [[0, 1, 0], unit([0, .1, 1]), unit([.5, .5, .5]), unit([-.4, .2, .8])];
+    let error = Math.abs(a.illumination.directFraction - b.illumination.directFraction);
+    for (const dir of directions) {
+      const sa = sampleSky(dir, ca), sb = sampleSky(dir, cb);
+      sa.rgb.forEach((v, i) => { error = Math.max(error, Math.abs(v - sb.rgb[i])); });
+    }
+    $('comparison').dataset.error = String(error);
+    $('comparison').dataset.equivalent = String(error <= 1e-10);
+    $('comparison').textContent = `Внешняя модель и её инверсионная карта: максимальная разность прямого потока и четырёх направлений яркости ${fmt(error)}. Оптические расчёты одинаковы; меняется отображение координат. Буквальная внутренняя оболочка — отдельная модель.`;
+  } catch (error) { showError(error); }
+}
+
+const customOption = document.createElement('option'); customOption.value = 'custom'; customOption.textContent = 'Свои параметры'; $('scenario').append(customOption);
+for (const key of Object.keys(DEFAULTS)) {
+  if (key in DISPLAY_DEFAULTS) continue;
+  const node = $(key); if (!node) continue;
+  node.addEventListener(node.type === 'range' ? 'input' : 'change', () => {
+    try { const raw = node.type === 'checkbox' ? node.checked : node.tagName === 'SELECT' ? node.value : finite(Number(node.value), key);
+      state.parameters = normalizeParameters({ ...state.parameters, [key]: raw }); markCustom(); update();
+    } catch (error) { showError(error); }
+  });
+}
+for (const key of Object.keys(DISPLAY_DEFAULTS)) {
+  if (key === 'quality') continue;
+  const node = $(key); if (!node) continue;
+  node.addEventListener(node.type === 'range' ? 'input' : 'change', () => {
+    try { state.display = validateDisplay({ ...state.display, [key]: Number(node.value) }); markCustom(); update(); }
+    catch (error) { showError(error); }
+  });
+}
+for (const key of Object.keys(GAS_DEFAULTS)) {
+  $(key)?.addEventListener('change', () => {
+    try { state.gas = validateGas({ ...state.gas, [key]: Number($(key).value) }); updateGas(); showError(null); }
+    catch (error) { showError(error); }
+  });
+}
+$('scenario').addEventListener('change', event => setPreset(event.target.value));
+$('render-quality').addEventListener('change', event => { state.display.quality = event.target.value; update(); });
+$('reset').addEventListener('click', () => setPreset('clear'));
+$('export-state').addEventListener('click', exportState);
+$('import-state').addEventListener('change', event => importState(event.target.files[0]));
+$('compare')?.addEventListener('click', compareGeometries);
+$('look-at-sun')?.addEventListener('click', () => { state.display.viewAzimuthDeg = 0; state.display.viewElevationDeg = clamp(result.sun.elevationDeg, 0, 80); update(); });
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawWorld, 80); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawWorld);
+$('sky-view').addEventListener('pointermove', event => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = Math.floor((event.clientX - rect.left) / rect.width * event.currentTarget.width);
+  const y = Math.floor((event.clientY - rect.top) / rect.height * event.currentTarget.height);
+  const sample = skySamples[y * event.currentTarget.width + x];
+  if (sample && $('pixel-readout')) setText('pixel-readout', `Яркость луча RGB/E₀: ${sample.rgb.map(v => fmt(v, 5)).join(' · ')} ср⁻¹, до экспозиции и усиления.`);
+});
+setPreset('clear');
+
+})();
+</script>
+</body>
+</html>

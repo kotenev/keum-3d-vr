@@ -1,0 +1,37 @@
+name: Atmosphere laboratory browser evidence
+on:
+  push:
+    branches: [feat/atmosphere-photochemistry]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atmosphere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install declared numerical and browser dependencies
+        run: |
+          python -m pip install -r labs/concave/advanced/requirements.txt playwright==1.62.0 nrlmsise00==0.1.2
+          python -m playwright install --with-deps chromium
+      - name: Verify numerical and import boundaries
+        run: |
+          mkdir -p build/atmosphere-smoke
+          python -m unittest discover -s labs/concave/advanced -t . -v > build/atmosphere-smoke/python-tests.log 2>&1
+          node --test labs/concave/advanced/test_viewer.mjs > build/atmosphere-smoke/node-tests.log 2>&1
+      - name: Exercise standalone file and real local API in Chromium
+        run: python -m labs.concave.advanced.smoke --gallery demos/atmosphere-gallery.json --output build/atmosphere-smoke
+      - name: Save actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: atmosphere-laboratory-browser-evidence
+          path: build/atmosphere-smoke/
+          if-no-files-found: error

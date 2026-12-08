@@ -27,7 +27,7 @@ def run_refinements(*, progress=None):
     binding = source_binding()
     base = dict(case="clear", duration_s=20, coupling_step_s=20,
                 uv_step_nm=20, visible_step_nm=25, n_streams=2,
-                eddy_diffusivity_m2_s=10)
+                vertical_refinement=1, eddy_diffusivity_m2_s=10)
     variants = {
         "baseline": {},
         "time_step_half": {"coupling_step_s": 10},

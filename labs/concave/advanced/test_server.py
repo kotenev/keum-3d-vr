@@ -92,6 +92,21 @@ class JobManagerTests(unittest.TestCase):
             self.assertEqual(jobs.records,{})
         finally:jobs.close()
 
+    def test_resource_limit_counts_both_main_step_radiation_solves(self):
+        # This used to pass the work limit because only one of the two
+        # radiation solves in each main coupling interval was counted.
+        called=threading.Event()
+        def runner(config,progress=None):called.set();return small_result(config,progress)
+        jobs=Jobs(runner=runner)
+        try:
+            with self.assertRaisesRegex(ValueError,"resource limit"):
+                jobs.submit({"duration_s":600,"coupling_step_s":60,
+                             "uv_step_nm":10,"visible_step_nm":20,
+                             "vertical_refinement":8,"n_streams":4})
+            self.assertFalse(called.is_set())
+            self.assertEqual(jobs.records,{})
+        finally:jobs.close()
+
 
 class HTTPJobAPITests(unittest.TestCase):
     def setUp(self):

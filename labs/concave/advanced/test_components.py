@@ -106,7 +106,7 @@ class ComponentIntegrationTests(unittest.TestCase):
         self.assertEqual(ion["diagnostics"]["reaction_count"], 33)
 
     def test_bounded_request_guards(self):
-        for arguments in ({"n_packets": 5000}, {"n_packets": True},
+        for arguments in ({"n_packets": 100001}, {"n_packets": True},
                           {"wind_m_s": [10,0,1]}, {"cloud_times_s": [60,0]},
                           {"initial_relative_humidity": 1.5}, {"wavelength_nm": 120}):
             with self.assertRaises(ValueError):

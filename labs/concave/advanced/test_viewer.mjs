@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { number, validateExperiment, validatePacket, validatePacketEvidence, monteCarloCells } from '../../../demos/atmosphere-lab.mjs';
+import { number, validateExperiment, validatePacket, validatePacketEvidence, monteCarloCells, solarTrajectory } from '../../../demos/atmosphere-lab.mjs';
 
 const files = {'synthetic-schema-fixture': 'a'.repeat(64)};
 const binding = {files_sha256:files,sha256:createHash('sha256').update(JSON.stringify(files)).digest('hex')};
@@ -35,6 +35,17 @@ function specimen() {
     display: { srgb: [.4, .6, .9] },
     source_binding: structuredClone(binding), warnings: [],
   };
+}
+
+function boundarySpecimen(mode='reference_o2') {
+  const value=specimen(),enabled=mode!=='none',transmission=enabled?[Math.exp(-1),1,1]:[1,1,1];
+  value.parameters.upper_boundary_screen=mode;
+  value.upper_boundary={mode,enabled,diagnostics:enabled?{fixture:'synthetic import contract'}:null,
+    final_boundary:enabled?{wavelengths_nm:[...value.grid.wavelengths_nm],boundary_altitude_m:value.grid.z_edges_m.at(-1),
+      solar_zenith_deg:90-value.history.at(-1).solar_elevation_deg,optical_depth:[1,0,0],
+      transmittance:[...transmission],shadowed:false}:null};
+  value.radiation.external_direct_screen={enabled,top_boundary_transmittance:[...transmission]};
+  return value;
 }
 
 test('completed experiments and galleries validate without mutating their data', () => {
@@ -87,6 +98,53 @@ test('number formatting preserves zero and makes unavailable values explicit', (
   assert.match(number(1e-8), /e-8/);
   assert.match(number(1e8), /e8/);
   assert.ok(number(12.345).length > 0);
+});
+
+test('moving solar trajectory distinguishes initial controls from the final state', () => {
+  assert.match(solarTrajectory(archive.results.twilight), /-4° → -6°/);
+  assert.match(solarTrajectory(archive.results.twilight), /конечное состояние/);
+  assert.match(solarTrajectory(archive.results.clear), /35°/);
+  assert.doesNotMatch(solarTrajectory(archive.results.clear), /→/);
+});
+
+test('new physical boundary controls reject unsupported values during import', () => {
+  const valid=specimen();Object.assign(valid.parameters,{vertical_refinement:8,surface_altitude_m:0,upper_boundary_screen:'none'});
+  assert.equal(validateExperiment(valid),valid);
+  for(const change of [p=>p.vertical_refinement=9,p=>p.upper_boundary_screen='unknown',p=>p.upper_boundary_screen='reference_o2',p=>p.surface_altitude_m=213,p=>p.surface_altitude_m=-1,
+    p=>Object.assign(p,{surface_altitude_m:3000,cloud_liquid_water_g_m3:.1,cloud_base_m:2000})]){
+    const value=specimen();change(value.parameters);assert.throws(()=>validateExperiment(value));
+  }
+});
+
+test('legacy and explicit boundary modes retain unchanged valid import data', () => {
+  for(const value of [specimen(),boundarySpecimen('none'),boundarySpecimen()]){
+    const before=structuredClone(value);assert.equal(validateExperiment(value),value);assert.deepEqual(value,before);
+  }
+});
+
+test('disabled screen rejects active or nonunit radiation evidence', () => {
+  for(const change of [v=>v.radiation.external_direct_screen.enabled=true,
+    v=>v.radiation.external_direct_screen.top_boundary_transmittance[0]=.5,
+    v=>v.radiation.external_direct_screen.top_boundary_transmittance.pop(),
+    v=>v.upper_boundary.diagnostics={active:true},
+    v=>v.upper_boundary.final_boundary={transmittance:[.5,1,1]}]){
+    const value=boundarySpecimen('none');change(value);assert.throws(()=>validateExperiment(value));
+  }
+});
+
+test('present boundary evidence requires both blocks and nonempty diagnostics', () => {
+  for(const mode of ['none','reference_o2'])for(const block of ['upper_boundary','external_direct_screen']){
+    const value=boundarySpecimen(mode);delete (block==='upper_boundary'?value:value.radiation)[block];
+    assert.throws(()=>validateExperiment(value));
+  }
+  const value=boundarySpecimen();value.upper_boundary.diagnostics={};
+  assert.throws(()=>validateExperiment(value));
+});
+
+test('omitted surface altitude retains the sea level default during import', () => {
+  const value=specimen();value.grid.z_edges_m[0]=213;
+  assert.throws(()=>validateExperiment(value));
+  value.parameters.surface_altitude_m=213;assert.equal(validateExperiment(value),value);
 });
 
 test('real archived gallery, legacy components and historical DISORT retain compatibility', async () => {

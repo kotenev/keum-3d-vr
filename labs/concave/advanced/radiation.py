@@ -278,7 +278,8 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
                  phase_function: Callable | None = None, surface_albedo=0.0,
                  emission_photons_m3_s_nm=None, n_streams=8,
                  direct_geometry="plane_parallel", earth_radius_m=6371000.0,
-                 max_layer_optical_depth=0.5, max_subdivisions=64):
+                 max_layer_optical_depth=0.5, max_subdivisions=64,
+                 direct_external_transmittance: Callable | None = None):
     """Solve all scattering orders for each spectral ordinate.
 
     ``solar_irradiance_W_m2_nm`` is irradiance normal to the solar beam, not
@@ -290,6 +291,12 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
     Spherical direct illumination is an explicitly hybrid approximation.
     Only the diffuse-volume-source budget closes in this mode: no false global
     plane-column energy claim is made for lateral/spherical twilight lighting.
+
+    An optional external absorption screen is sampled on the same straight rays
+    as the local direct beam. Its callable accepts (heights_m, zenith_deg,
+    wavelength_index) and returns one transmission in [0,1] per height. It must
+    describe only material outside this column; no diffuse return is supplied.
+    A plane-parallel external screen must have height-independent transmission.
     """
     edges, waves = np.asarray(z_edges_m, dtype=float), np.asarray(wavelengths_nm, dtype=float)
     if edges.ndim != 1 or len(edges) < 2 or np.any(~np.isfinite(edges)) or np.any(np.diff(edges) <= 0):
@@ -303,6 +310,17 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
     if max_layer_optical_depth <= 0 or not np.isfinite(max_layer_optical_depth) or int(max_subdivisions) != max_subdivisions or not 1 <= max_subdivisions <= 512:
         raise ValueError("Invalid optical subdivision controls")
     nz, nw = len(edges)-1, len(waves)
+    if direct_external_transmittance is not None and not callable(direct_external_transmittance):
+        raise ValueError("direct_external_transmittance must be callable or None")
+
+    def external(points, wave):
+        points = np.atleast_1d(points)
+        if direct_external_transmittance is None:
+            return np.ones(len(points))
+        values = np.asarray(direct_external_transmittance(points, solar_zenith_deg, wave), float)
+        if values.shape != (len(points),) or not np.isfinite(values).all() or np.any((values < 0) | (values > 1)):
+            raise ValueError("External direct transmission must have one finite value in [0,1] per height")
+        return values
     absorption = _array(absorption_m_inv, (nz, nw), "absorption_m_inv")
     scattering = _array(scattering_m_inv, (nz, nw), "scattering_m_inv")
     solar = _array(solar_irradiance_W_m2_nm, (nw,), "solar irradiance")
@@ -330,6 +348,7 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
     direct_boundary = np.zeros((nz+1, nw))
     residuals, phase_corrections, counts, unresolved = [], [], [], []
     direct_scattering_source = np.zeros(nw)
+    external_top = np.ones(nw)
     for wave in range(nw):
         total_tau = extinction[:, wave]*dz
         subdivisions = np.maximum(1, np.minimum(max_subdivisions, np.ceil(total_tau/max_layer_optical_depth))).astype(int)
@@ -358,16 +377,24 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
             nodes, quadrature_weights = leggauss(8)
             positions = (sub_edges[:-1, None]+sub_edges[1:, None])/2 + sub_dz[:, None]*nodes[None, :]/2
             transmissions = spherical_direct_transmittance(positions.ravel(), edges, extinction[:, wave], solar_zenith_deg, earth_radius_m).reshape(-1, 8)
+            transmissions *= external(positions.ravel(), wave).reshape(-1, 8)
             direct_mean = solar[wave]*(transmissions @ quadrature_weights)/2
-            db = solar[wave]*spherical_direct_transmittance(sub_edges, edges, extinction[:, wave], solar_zenith_deg, earth_radius_m).ravel()
+            screen_boundary = external(sub_edges, wave)
+            external_top[wave] = screen_boundary[-1]
+            db = solar[wave]*spherical_direct_transmittance(sub_edges, edges, extinction[:, wave], solar_zenith_deg, earth_radius_m).ravel()*screen_boundary
         elif mu0 > 1e-12:
+            screen_boundary = external(sub_edges, wave)
+            if not np.allclose(screen_boundary, screen_boundary[-1], rtol=1e-12, atol=1e-15):
+                raise ValueError("Plane-parallel external transmission must be independent of height")
+            external_top[wave] = screen_boundary[-1]
             tau_above = np.r_[np.cumsum(sub_tau[::-1])[::-1], 0.0]
-            db = solar[wave]*np.exp(-tau_above/mu0)
+            db = solar[wave]*external_top[wave]*np.exp(-tau_above/mu0)
             d = sub_tau/mu0
             fraction = np.ones_like(d)
             np.divide(-np.expm1(-d), d, out=fraction, where=d > 0)
             direct_mean = db[1:]*fraction
         else:
+            external_top[wave] = external(edges[-1:], wave)[0]
             direct_mean, db = np.zeros(len(owner)), np.zeros(len(owner)+1)
         original_boundaries = np.r_[0, np.cumsum(subdivisions)]
         direct_boundary[:, wave] = db[original_boundaries]
@@ -403,7 +430,7 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
     diffuse_output = up_diffuse[-1]+(1-albedo)*down_diffuse[0]+np.sum(diffuse_absorbed, axis=0)
     diffuse_error = diffuse_input-diffuse_output
     total_absorption = direct_absorbed+diffuse_absorbed
-    total_input = max(mu0, 0)*solar+volume_emission
+    total_input = max(mu0, 0)*solar*external_top+volume_emission
     total_output = up_diffuse[-1]+(1-albedo)*(down_diffuse[0]+direct_down[0])+np.sum(total_absorption, axis=0)
     budget = {
         "units": "W m-2 nm-1", "diffuse_volume_source_input": diffuse_input,
@@ -419,6 +446,7 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
         "scope": ("Full discretised plane-column solar+emission energy balance" if direct_geometry == "plane_parallel"
                   else "Diffuse transport plus prescribed spherical direct-beam volume sources only; no closed 3-D/global solar energy claim"),
         "spherical_side_illumination": direct_geometry == "spherical",
+        "external_screen_included_in_boundary_input": direct_external_transmittance is not None,
     }
     return {
         "z_edges_m": edges.copy(), "wavelengths_nm": waves.copy(),
@@ -443,4 +471,7 @@ def solve_column(*, z_edges_m, wavelengths_nm, solar_irradiance_W_m2_nm,
                         "earth_shadow_boundary_split": direct_geometry == "spherical",
                         "diffuse_geometry": "plane_parallel_column",
                         "polarization": False},
+        "external_direct_screen": {"enabled": direct_external_transmittance is not None,
+                                   "top_boundary_transmittance": external_top,
+                                   "scope": "Prescribed absorption outside this column; external absorption is excluded from the local budget"},
     }

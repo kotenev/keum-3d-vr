@@ -331,41 +331,75 @@ def run_study(plan, output, *, workers=1, resume=False, progress=None):
         checkpoint = _checkpoint(plan, name, value, elapsed)
         _write_new(output / (name + ".json"), checkpoint)
         runs[name] = checkpoint
+
+    failures = {}
+    serial_error = None
+
+    def failed(name, exc, phase):
+        failure = {"type": type(exc).__name__, "message": str(exc), "phase": phase}
+        failures[name] = failure
         if progress:
-            progress({"variant": name, "status": "completed", "metrics": checkpoint["metrics"]})
+            try:
+                progress({"variant": name, "status": "failed", "error": dict(failure)})
+            except Exception as notification_error:
+                # Reporting a failure must not discard its cause or prevent
+                # already submitted results from reaching their checkpoints.
+                failure["notification_error"] = {
+                    "type": type(notification_error).__name__, "message": str(notification_error)}
 
     if workers == 1:
         for name in pending:
-            if progress:
-                progress({"variant": name, "status": "running"})
-            value, elapsed = _execute_variant({**plan["parameters"], **plan["variants"][name]})
-            save(name, value, elapsed)
+            phase = "progress"
+            try:
+                if progress:
+                    progress({"variant": name, "status": "running"})
+                phase = "execution"
+                value, elapsed = _execute_variant({**plan["parameters"], **plan["variants"][name]})
+                phase = "checkpoint"
+                save(name, value, elapsed)
+                phase = "progress"
+                if progress:
+                    progress({"variant": name, "status": "completed", "metrics": runs[name]["metrics"]})
+            except Exception as exc:
+                failed(name, exc, phase)
+                serial_error = exc
+                break  # Preserve serial fail-fast behavior and the original exception type.
     elif pending:
-        failures = {}
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
             futures = {}
             for name in pending:
-                if progress:
-                    progress({"variant": name, "status": "submitted"})
-                future = pool.submit(_execute_variant, {**plan["parameters"], **plan["variants"][name]})
-                futures[future] = name
+                phase = "progress"
+                try:
+                    if progress:
+                        progress({"variant": name, "status": "submitted"})
+                    phase = "submission"
+                    future = pool.submit(_execute_variant, {**plan["parameters"], **plan["variants"][name]})
+                    futures[future] = name
+                except Exception as exc:
+                    failed(name, exc, phase)
+                    break  # Drain previously submitted work before persisting this attempt.
             for future in as_completed(futures):
                 name = futures[future]
+                phase = "execution"
                 try:
                     value, elapsed = future.result()
+                    phase = "checkpoint"
                     save(name, value, elapsed)
-                except Exception as exc:
-                    failures[name] = {"type": type(exc).__name__, "message": str(exc)}
+                    phase = "progress"
                     if progress:
-                        progress({"variant": name, "status": "failed", "error": failures[name]})
-        if failures:
-            attempt = max((int(name.split("-")[1]) for name in failure_history), default=0) + 1
-            _require(attempt <= 999, "Use a new study directory after 999 failed attempts")
-            _write_new(output / f"attempt-{attempt:03d}-failures.json", {
-                "schema": "keum.atmosphere-study-failures.v1", "plan_sha256": plan["plan_sha256"],
-                "observed_at_utc": datetime.now(timezone.utc).isoformat(), "failures": failures,
-                "retained_successful_variants": sorted(runs), "source_binding_after": source_binding()})
-            raise RuntimeError("Study variants failed; successful checkpoints and diagnostics were preserved: " + ", ".join(sorted(failures)))
+                        progress({"variant": name, "status": "completed", "metrics": runs[name]["metrics"]})
+                except Exception as exc:
+                    failed(name, exc, phase)
+    if failures:
+        attempt = max((int(name.split("-")[1]) for name in failure_history), default=0) + 1
+        _require(attempt <= 999, "Use a new study directory after 999 failed attempts")
+        _write_new(output / f"attempt-{attempt:03d}-failures.json", {
+            "schema": "keum.atmosphere-study-failures.v1", "plan_sha256": plan["plan_sha256"],
+            "observed_at_utc": datetime.now(timezone.utc).isoformat(), "failures": failures,
+            "retained_successful_variants": sorted(runs), "source_binding_after": source_binding()})
+        if serial_error is not None:
+            raise serial_error
+        raise RuntimeError("Study variants failed; successful checkpoints and diagnostics were preserved: " + ", ".join(sorted(failures)))
     _require(source_binding() == plan["source_binding"], "Sources changed before study completion")
     report = _report(plan, runs, failure_history)
     _write_new(output / "report.json", report)

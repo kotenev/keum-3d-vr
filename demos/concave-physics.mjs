@@ -203,15 +203,23 @@ export function excitationEvolution(N0, production, lifetime, time) {
 
 /** Population loss and radiative photon production are distinct when Q>0. */
 export function excitationWithQuenching(N0, production, radiativeRate, quenchRate, time) {
+  if (![N0, production, time].every(Number.isFinite) || N0 < 0 || production < 0 || time < 0) {
+    throw new RangeError('Initial population, production and time must be finite and nonnegative');
+  }
   if (![radiativeRate, quenchRate].every(Number.isFinite) || radiativeRate < 0 || quenchRate < 0) {
     throw new RangeError('Radiative and collisional rates must be nonnegative');
   }
   const totalRate = radiativeRate + quenchRate;
-  const population = excitationEvolution(N0, production, totalRate > 0 ? 1 / totalRate : Infinity, time);
+  if (!Number.isFinite(totalRate)) throw new RangeError('The total loss rate must be finite');
+  // The no-loss equation is dN/dt=P. Handle it directly, without constructing
+  // an infinite lifetime or attributing non-radiative loss to emitted photons.
+  if (totalRate === 0) return { population: N0 + production * time, radiativeRate, quenchRate,
+    photonsPerSecond: 0, quenchedPerSecond: 0, equilibriumPopulation: null };
+  const population = excitationEvolution(N0, production, 1 / totalRate, time);
   return { population, radiativeRate, quenchRate,
     photonsPerSecond: radiativeRate * population,
     quenchedPerSecond: quenchRate * population,
-    equilibriumPopulation: totalRate > 0 ? production / totalRate : null };
+    equilibriumPopulation: production / totalRate };
 }
 
 /** Optically thin isotropic line: excited column [m^-2], lifetime [s], wavelength [nm]. */

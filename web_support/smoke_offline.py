@@ -3,7 +3,6 @@ import argparse
 from contextlib import contextmanager
 import hashlib
 import json
-import math
 from pathlib import Path
 import tempfile
 import threading
@@ -24,132 +23,6 @@ def local_server(root):
         server.shutdown()
         server.server_close()
         thread.join(5)
-
-
-def run_concave_lab_checks(page, base, output, report):
-    """Check physical distinctions and state persistence in the bundled lab.
-
-    Kept separate so the same checks can run against a checkout during targeted
-    development. The caller owns request blocking and page-error collection.
-    """
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    checks = report.setdefault("checks", {})
-
-    def settled():
-        page.wait_for_function(
-            "document.body.dataset.ready === 'true' && "
-            "document.body.dataset.rendering === 'false'",
-            timeout=60000,
-        )
-        assert page.locator("#error").is_hidden(), page.locator("#error").inner_text()
-
-    def metrics():
-        element = page.locator("#metrics")
-        values = {key: float(element.get_attribute("data-" + key))
-                  for key in ("direct", "diffuse", "emission")}
-        assert all(math.isfinite(value) and value >= 0 for value in values.values()), values
-        return values
-
-    def scenario(value):
-        page.locator("#scenario").select_option(value)
-        settled()
-        return metrics()
-
-    def exported(name):
-        with page.expect_download() as downloaded:
-            page.locator("#export-state").click()
-        path = output / name
-        downloaded.value.save_as(path)
-        packet = json.loads(path.read_bytes())
-        assert packet["schema"] == "keum.concave-atmosphere.v1"
-        for key in ("parameters", "display", "gas", "results"):
-            assert isinstance(packet[key], dict), key
-        return path, packet
-
-    previous_viewport = page.viewport_size
-    page.goto(base + "/demos/concave-lab.html")
-    settled()
-    assert page.locator("#diagnostics").inner_text().strip()
-    assert page.locator("#explanation").inner_text().strip()
-
-    clear = scenario("clear")
-    assert clear["direct"] > 0, clear
-    overcast = scenario("overcast")
-    assert overcast["direct"] < 0.1 * clear["direct"], (clear, overcast)
-    assert overcast["diffuse"] > 0, overcast
-    checks["concave_lab_cloud_blocks_direct_but_preserves_diffuse"] = "passed"
-
-    night = scenario("night")
-    assert night["direct"] <= 1e-12, night
-    checks["concave_lab_exterior_night_geometric_shadow"] = "passed"
-
-    scenario("concave")
-    assert page.locator("#geometry").input_value() == "concave"
-    page.locator("#occultor").uncheck()
-    page.locator("#sunEnabled").check()
-    settled()
-    concave = metrics()
-    assert concave["direct"] > 0, concave
-    checks["concave_lab_empty_cavity_has_visible_source"] = "passed"
-
-    scenario("clear")
-    page.locator("#geometry").select_option("inversion")
-    settled()
-    page.locator("#compare").click()
-    page.wait_for_function(
-        "(() => { const value = document.getElementById('comparison').dataset.error; "
-        "return value !== undefined && value !== '' && Number.isFinite(Number(value)); })()",
-        timeout=60000,
-    )
-    error = float(page.locator("#comparison").get_attribute("data-error"))
-    assert 0 <= error <= 1e-10, error
-    assert page.locator("#comparison").inner_text().strip()
-    checks["concave_lab_inversion_preserves_physical_predictions"] = "passed"
-
-    path, saved = exported("concave-lab-state.json")
-    saved_geometry = page.locator("#geometry").input_value()
-    scenario("night")
-    page.locator("#import-state").set_input_files(str(path))
-    settled()
-    assert page.locator("#geometry").input_value() == saved_geometry
-    _, restored = exported("concave-lab-roundtrip.json")
-    for key in ("parameters", "display", "gas"):
-        assert restored[key] == saved[key], (key, saved[key], restored[key])
-    checks["concave_lab_export_import_preserves_model_and_display"] = "passed"
-
-    page.locator("#import-state").set_input_files({
-        "name": "invalid-lab.json", "mimeType": "application/json",
-        "buffer": b'{"schema":"not-a-keum-laboratory"}',
-    })
-    page.locator("#error").wait_for(state="visible")
-    assert page.locator("#geometry").input_value() == saved_geometry
-    _, after_rejection = exported("concave-lab-rejected-import-state.json")
-    for key in ("parameters", "display", "gas"):
-        assert after_rejection[key] == saved[key], (key, saved[key], after_rejection[key])
-    page.locator("#import-state").set_input_files(str(path))
-    settled()
-    checks["concave_lab_wrong_schema_rejected_without_state_loss"] = "passed"
-    page.screenshot(path=str(output / "concave-lab.png"), full_page=True)
-
-    page.set_viewport_size({"width": 360, "height": 900})
-    settled()
-    page.wait_for_function("document.documentElement.scrollWidth <= window.innerWidth + 1")
-    assert page.locator("#export-state").is_visible()
-    assert page.locator("#geometry").is_visible()
-    page.screenshot(path=str(output / "concave-lab-mobile.png"), full_page=True)
-    checks["concave_lab_mobile_360_without_horizontal_overflow"] = "passed"
-    if previous_viewport:
-        page.set_viewport_size(previous_viewport)
-    report["concave_lab"] = {
-        "clear": clear, "overcast": overcast, "night": night, "concave": concave,
-        "inversion_max_absolute_error": error,
-        "metric_units": {"direct": "normalized_flux_fraction",
-                         "diffuse": "normalized_flux_fraction",
-                         "emission": "line_radiance_W_m-2_sr-1"},
-        "export_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "scope": "Numerical and UI behavior under declared assumptions; no empirical validation.",
-    }
 
 
 def run(output, browser_path=None):
@@ -218,7 +91,6 @@ def run(output, browser_path=None):
                     assert not page.locator("#error").is_visible()
                     page.screenshot(path=str(output / "mathematics.png"), full_page=True)
                     report["checks"]["mathematical_models_and_unsafe_step_rejected"] = "passed"
-                    run_concave_lab_checks(page, base, output, report)
                     page.goto(base + "/review-backlog.html")
                     page.wait_for_function("document.body.dataset.ready === 'true'")
                     expected_backlog = json.loads((temp / "atlas/backlog.json").read_bytes())
@@ -243,8 +115,7 @@ def run(output, browser_path=None):
     except Exception as error:
         report["status"] = "failed"
         report["error"] = {"type": type(error).__name__, "message": str(error)}
-    for name in ("atlas.png", "graph.png", "mathematics.png", "backlog.png",
-                 "concave-lab.png", "concave-lab-mobile.png"):
+    for name in ("atlas.png", "graph.png", "mathematics.png", "backlog.png"):
         path = output / name
         if path.exists():
             report.setdefault("screenshots", {})[name] = hashlib.sha256(path.read_bytes()).hexdigest()

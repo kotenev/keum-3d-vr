@@ -167,6 +167,24 @@ console.log(JSON.stringify({line:p.emissionLine(1e10,1,557.7),decay:p.excitation
         self.assertEqual(result["noRate"]["population"], 11)
         self.assertEqual(result["noRate"]["photonsPerSecond"], 0)
 
+    def test_no_loss_branch_validates_population_production_time_and_rates(self):
+        result = self.run_kernel("""
+const invalid=[
+ [-1,3,0,0,5],[7,-1,0,0,5],[7,3,0,0,-1],
+ [NaN,3,0,0,5],[7,Infinity,0,0,5],[7,3,0,0,Infinity],
+ [7,3,0,Infinity,5],[7,3,0,NaN,5],[7,3,0,-1,5],[7,3,Infinity,0,5]
+];
+console.log(JSON.stringify({noLoss:p.excitationWithQuenching(7,3,0,0,5),
+ unchanged:p.excitationWithQuenching(7,0,0,0,100),
+ rejected:invalid.map(args=>{try{p.excitationWithQuenching(...args);return false}catch(e){return e instanceof RangeError}})}));
+""")
+        self.assertEqual(result["noLoss"]["population"], 22)
+        self.assertEqual(result["noLoss"]["photonsPerSecond"], 0)
+        self.assertEqual(result["noLoss"]["quenchedPerSecond"], 0)
+        self.assertIsNone(result["noLoss"]["equilibriumPopulation"])
+        self.assertEqual(result["unchanged"]["population"], 7)
+        self.assertEqual(result["rejected"], [True] * 10)
+
     def test_shell_gravity_and_rotation_axis_limits(self):
         result = self.run_kernel("""
 console.log(JSON.stringify({inside:[0,100,6000,6370].map(r=>p.shellGravity(r)),outside:p.shellGravity(7000),

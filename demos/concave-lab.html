@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Лаборатория KEUM: сравнение геометрии Земли, рассеяния света, облаков и собственного свечения атмосферы.">
+  <title>KEUM · Свет, небо и полая Земля</title>
+  <link rel="stylesheet" href="./concave-lab.css">
+</head>
+<body data-ready="false">
+  <a class="skip-link" href="#laboratory">К модели</a>
+  <div class="page-shell">
+    <header class="page-header">
+      <nav class="top-nav" aria-label="Разделы KEUM">
+        <a class="brand" href="../">KEUM<span aria-hidden="true"> / </span><span>Concave lab</span></a>
+        <a href="./">Математические модели <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="intro">
+        <p class="eyebrow">Геометрия · Атмосфера · Наблюдение</p>
+        <h1>Свет, небо и полая Земля</h1>
+        <p class="lead">Исследуйте, как поверхность, источник и облака меняют вид неба. Сопоставьте внешнюю Землю, внутреннюю оболочку и сферическую инверсию.</p>
+      </div>
+    </header>
+
+    <main id="laboratory">
+      <noscript><p class="error-message">Для расчёта этой модели включите JavaScript. Описание уравнений и ссылки на источники доступны ниже.</p></noscript>
+      <p id="error" class="error-message" role="alert" hidden></p>
+
+      <section class="scenario-bar" aria-label="Выбор модели и сценария">
+        <label class="select-field" for="geometry"><span>Геометрия</span>
+          <select id="geometry">
+            <option value="exterior">Внешняя поверхность Земли</option>
+            <option value="concave">Внутренняя поверхность оболочки</option>
+            <option value="inversion">Сферическая инверсия</option>
+          </select>
+        </label>
+        <label class="select-field" for="scenario"><span>Сценарий</span>
+          <select id="scenario">
+            <option value="clear">Ясный день</option>
+            <option value="overcast">Солнце за облаками</option>
+            <option value="rays">Лучи сквозь облака</option>
+            <option value="sunset">Закат</option>
+            <option value="twilight">Сумерки</option>
+            <option value="night">Ночь</option>
+            <option value="concave">Внутреннее Солнце без экрана</option>
+            <option value="screen">Внутреннее Солнце с экраном</option>
+            <option value="airglow">Собственное свечение</option>
+          </select>
+        </label>
+        <label class="select-field quality-field" for="render-quality"><span>Детализация</span>
+          <select id="render-quality">
+            <option value="preview">Быстро</option>
+            <option value="fine">Подробно</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="views" aria-label="Два представления одной сцены">
+        <figure class="view-panel world-panel">
+          <div class="view-heading"><h2>Геометрия мира</h2><span class="view-kind">Разрез</span></div>
+          <div class="world-frame">
+            <svg id="world-view" viewBox="0 0 640 400" role="img" aria-label="Расположение поверхности, Солнца, атмосферы и наблюдателя">
+              <title>Геометрия выбранной модели</title>
+              <desc>После загрузки здесь показаны поверхность, источник, наблюдатель и пути света.</desc>
+            </svg>
+          </div>
+          <figcaption id="world-caption" class="world-caption">Трассы на схеме — геометрические. Размеры объектов могут быть увеличены для наглядности.</figcaption>
+        </figure>
+        <figure class="view-panel sky-panel">
+          <div class="view-heading"><h2>Небо наблюдателя</h2><span class="view-kind">Расчёт света</span></div>
+          <div class="sky-frame">
+            <canvas id="sky-view" width="720" height="450" role="img" aria-label="Рассчитанный вид неба с прямым светом, рассеянием и собственным свечением">Ваш браузер не поддерживает отображение рассчитанного неба. Численные результаты доступны ниже.</canvas>
+          </div>
+          <figcaption id="sky-caption" class="sky-caption">Видимые лучи в небе рассчитываются через рассеяние.</figcaption>
+          <p id="render-status" class="render-status" role="status" aria-live="polite">Подготовка расчёта…</p>
+          <p id="pixel-readout" class="pixel-readout">RGB/E₀ · яркость луча до экспозиции</p>
+        </figure>
+      </section>
+
+      <p id="emission-gain-note" class="gain-note" hidden>Свечение усилено только на изображении. Значение физической яркости в результатах не увеличено.</p>
+      <p id="explanation" class="explanation" aria-live="polite">Выберите условия, чтобы проследить, как свет достигает наблюдателя.</p>
+
+      <section id="metrics" class="metrics" aria-label="Вклады света" data-ready="false">
+        <div class="metric metric-direct">
+          <p id="direct-label" class="metric-label">Прямой свет через слой</p>
+          <p id="direct-value" class="metric-value">—</p>
+          <p id="direct-unit" class="metric-unit">Доля потока, падающего на облачный слой</p>
+        </div>
+        <div class="metric metric-diffuse">
+          <p id="diffuse-label" class="metric-label">Рассеянный свет через слой</p>
+          <p id="diffuse-value" class="metric-value">—</p>
+          <p id="diffuse-unit" class="metric-unit">Доля потока, падающего на облачный слой</p>
+        </div>
+        <div class="metric metric-emission">
+          <p id="emission-label" class="metric-label">Вертикальная яркость двух линий</p>
+          <p id="emission-value" class="metric-value">—</p>
+          <p id="emission-unit" class="metric-unit">Абсолютная яркость, без усиления изображения</p>
+        </div>
+      </section>
+      <p class="metrics-note">Первые два значения описывают оптический бюджет облачного слоя, а не яркость всего неба.</p>
+
+      <section class="controls-grid" aria-label="Условия расчёта">
+        <div class="control-panel">
+          <div class="section-heading"><h2>Источник и наблюдатель</h2><span class="section-index" aria-hidden="true">01</span></div>
+          <label class="check-field" for="sunEnabled"><input id="sunEnabled" type="checkbox" checked><span>Солнечный источник включён</span></label>
+          <div class="range-field" data-exterior-only>
+            <div class="field-heading"><label for="sunElevationDeg">Высота Солнца</label><output id="sunElevationDeg-value" for="sunElevationDeg">18°</output></div>
+            <input id="sunElevationDeg" type="range" min="-18" max="85" step="0.1" value="18">
+            <div class="range-ends" aria-hidden="true"><span>−18° · ниже горизонта</span><span>85°</span></div>
+          </div>
+          <div class="range-field" data-concave-only hidden>
+            <div class="field-heading"><label for="orbitalPhaseDeg">Фаза внутреннего Солнца</label><output id="orbitalPhaseDeg-value" for="orbitalPhaseDeg">0°</output></div>
+            <input id="orbitalPhaseDeg" type="range" min="0" max="360" step="1" value="0">
+          </div>
+          <details class="control-details">
+            <summary>Положение и направление взгляда</summary>
+            <div class="details-content">
+              <div class="range-field" data-exterior-only>
+                <div class="field-heading"><label for="sunAzimuthDeg">Азимут Солнца</label><output id="sunAzimuthDeg-value" for="sunAzimuthDeg">0°</output></div>
+                <input id="sunAzimuthDeg" type="range" min="-180" max="180" step="1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="viewAzimuthDeg">Поворот взгляда от Солнца, °</label><output id="viewAzimuthDeg-value" for="viewAzimuthDeg">0°</output></div>
+                <input id="viewAzimuthDeg" type="range" min="-180" max="180" step="1" value="0">
+                <p class="field-help">0° — к Солнцу; ±180° — в противоположную сторону.</p>
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="viewElevationDeg">Высота направления взгляда, °</label><output id="viewElevationDeg-value" for="viewElevationDeg">25°</output></div>
+                <input id="viewElevationDeg" type="range" min="0" max="80" step="1" value="25">
+              </div>
+              <button id="look-at-sun" class="button" type="button">Направить взгляд на Солнце</button>
+              <label class="number-field" for="observerAltitudeKm"><span>Высота наблюдателя, км</span><input id="observerAltitudeKm" type="number" min="0" max="10" step="0.001" value="0.002" inputmode="decimal"></label>
+              <div class="range-field">
+                <div class="field-heading"><label for="exposure">Экспозиция изображения</label><output id="exposure-value" for="exposure">12</output></div>
+                <input id="exposure" type="range" min="1" max="300" step="1" value="12">
+                <p class="field-help">Меняет отображение яркости, а не рассчитанные потоки света.</p>
+              </div>
+            </div>
+          </details>
+          <details class="control-details" data-concave-only hidden>
+            <summary>Экран внутреннего источника</summary>
+            <div class="details-content">
+              <label class="check-field" for="occultor"><input id="occultor" type="checkbox"><span>Добавить экран</span></label>
+              <p class="field-help">Экран — отдельное условие гипотетической модели. Без него оболочка не закрывает внутреннее Солнце.</p>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorPhaseDeg">Положение экрана</label><output id="occultorPhaseDeg-value" for="occultorPhaseDeg">0°</output></div>
+                <input id="occultorPhaseDeg" type="range" min="0" max="360" step="1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorWidthDeg">Угловая ширина экрана</label><output id="occultorWidthDeg-value" for="occultorWidthDeg">55°</output></div>
+                <input id="occultorWidthDeg" type="range" min="0" max="180" step="1" value="55">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="occultorTransmission">Пропускание экрана</label><output id="occultorTransmission-value" for="occultorTransmission">0</output></div>
+                <input id="occultorTransmission" type="range" min="0" max="1" step="0.01" value="0">
+                <div class="range-ends" aria-hidden="true"><span>Непрозрачный</span><span>Прозрачный</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="control-panel">
+          <div class="section-heading"><h2>Облака и рассеяние</h2><span class="section-index" aria-hidden="true">02</span></div>
+          <div class="range-field">
+            <div class="field-heading"><label for="cloudOpticalDepth">Оптическая толщина облаков τ</label><output id="cloudOpticalDepth-value" for="cloudOpticalDepth">0</output></div>
+            <input id="cloudOpticalDepth" type="range" min="0" max="40" step="0.1" value="0">
+            <div class="range-ends" aria-hidden="true"><span>Прозрачный слой</span><span>Плотный слой</span></div>
+          </div>
+          <div class="range-field">
+            <div class="field-heading"><label for="cloudCoverage">Облачное покрытие</label><output id="cloudCoverage-value" for="cloudCoverage">0</output></div>
+            <input id="cloudCoverage" type="range" min="0" max="1" step="0.01" value="0">
+          </div>
+          <details class="control-details">
+            <summary>Разрывы облаков и частицы</summary>
+            <div class="details-content">
+              <div class="range-field">
+                <div class="field-heading"><label for="cloudGapKm">Ширина разрыва, км</label><output id="cloudGapKm-value" for="cloudGapKm">2</output></div>
+                <input id="cloudGapKm" type="range" min="0.2" max="10" step="0.1" value="2">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="cloudOffsetKm">Смещение облачной полосы, км</label><output id="cloudOffsetKm-value" for="cloudOffsetKm">0</output></div>
+                <input id="cloudOffsetKm" type="range" min="-10" max="10" step="0.1" value="0">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="rayleighScale">Молекулярное рассеяние</label><output id="rayleighScale-value" for="rayleighScale">1</output></div>
+                <input id="rayleighScale" type="range" min="0" max="3" step="0.05" value="1">
+                <p class="field-help">Множитель плотности молекул; 1 — опорный профиль.</p>
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="aerosolScale">Аэрозольное рассеяние</label><output id="aerosolScale-value" for="aerosolScale">1</output></div>
+                <input id="aerosolScale" type="range" min="0" max="5" step="0.05" value="1">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="aerosolG">Асимметрия рассеяния g</label><output id="aerosolG-value" for="aerosolG">0,76</output></div>
+                <input id="aerosolG" type="range" min="0" max="0.95" step="0.01" value="0.76">
+                <p class="field-help">Большие значения усиливают рассеяние вперёд.</p>
+              </div>
+            </div>
+          </details>
+          <details class="control-details">
+            <summary>Свечение атмосферы</summary>
+            <div class="details-content">
+              <div class="range-field">
+                <div class="field-heading"><label for="airglowRayleigh">Суммарная заданная эмиссия, рэлей (70% 557,7 нм + 30% 630 нм)</label><output id="airglowRayleigh-value" for="airglowRayleigh">200</output></div>
+                <input id="airglowRayleigh" type="range" min="0" max="1000" step="10" value="200">
+              </div>
+              <div class="range-field">
+                <div class="field-heading"><label for="emissionGainLog">Усиление свечения только на изображении</label><output id="emissionGainLog-value" for="emissionGainLog">×1</output></div>
+                <input id="emissionGainLog" type="range" min="0" max="9" step="0.25" value="0">
+                <p class="field-help">Позволяет рассмотреть слабое свечение; численная яркость остаётся исходной.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="analysis-area" aria-labelledby="analysis-heading">
+        <div class="section-heading"><h2 id="analysis-heading">Проверка условий модели</h2><span class="section-index" aria-hidden="true">03</span></div>
+        <dl id="diagnostics" class="diagnostics" aria-label="Диагностика расчёта"></dl>
+        <ul id="model-warnings" class="model-warnings" aria-live="polite"></ul>
+        <div class="experiment-actions">
+          <button id="compare" class="button primary" type="button">Сравнить внешнюю модель и инверсию</button>
+          <button id="reset" class="button" type="button">Сбросить условия</button>
+          <button id="export-state" class="button" type="button">Сохранить условия JSON</button>
+          <label class="import-field" for="import-state"><span>Загрузить условия JSON</span><input id="import-state" type="file" accept="application/json,.json"></label>
+        </div>
+        <div id="comparison" class="comparison" aria-live="polite"></div>
+      </section>
+
+      <section class="advanced-area" aria-label="Дополнительные расчёты и уравнения">
+        <details class="advanced-details">
+          <summary><span>Возбуждённый газ</span><span class="summary-note">Производство и распад частиц</span></summary>
+          <div class="details-content">
+            <p class="detail-intro">Отдельный расчёт населённости возбуждённого состояния. Параметры задают условия опыта; они не описывают измеренный состав земной атмосферы.</p>
+            <div class="number-grid">
+              <label class="number-field" for="gasColumnDensity"><span>Столбовая концентрация N*, м⁻²</span><input id="gasColumnDensity" type="number" min="0" step="any" value="1e12" inputmode="decimal"></label>
+              <label class="number-field" for="gasLifetime"><span>Радиационное время жизни τ, с</span><input id="gasLifetime" type="number" min="0.000001" step="any" value="1" inputmode="decimal"></label>
+              <label class="number-field" for="gasQuenchingRate"><span>Частота столкновительного тушения Q, с⁻¹</span><input id="gasQuenchingRate" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"></label>
+              <label class="number-field" for="gasWavelength"><span>Длина волны λ, нм</span><input id="gasWavelength" type="number" min="100" max="2000" step="0.1" value="557.7" inputmode="decimal"></label>
+              <label class="number-field" for="gasProduction"><span>Скорость возбуждения P, м⁻²·с⁻¹</span><input id="gasProduction" type="number" min="0" step="any" value="1e11" inputmode="decimal"></label>
+              <label class="number-field" for="gasTime"><span>Время t, с</span><input id="gasTime" type="number" min="0" step="any" value="5" inputmode="decimal"></label>
+              <label class="number-field" for="gasInitial"><span>Начальная концентрация N₀, м⁻²</span><input id="gasInitial" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+            </div>
+            <div id="gas-result" class="calculation-result" aria-live="polite"></div>
+          </div>
+        </details>
+        <details class="advanced-details">
+          <summary><span>Гравитация и вращение</span><span class="summary-note">Проверка сферической оболочки</span></summary>
+          <div class="details-content">
+            <p class="detail-intro">Ньютоновское поле однородной сферической оболочки внутри полости равно нулю. Центробежное ускорение зависит от широты и не направлено к поверхности одинаково во всех точках.</p>
+            <div class="number-grid">
+              <div class="range-field">
+                <div class="field-heading"><label for="latitudeDeg">Широта</label><output id="latitudeDeg-value" for="latitudeDeg">55,75°</output></div>
+                <input id="latitudeDeg" type="range" min="-90" max="90" step="0.25" value="55.75">
+              </div>
+              <label class="number-field" for="rotationPeriodHours"><span>Период вращения, ч</span><input id="rotationPeriodHours" type="number" min="0.5" max="100" step="any" value="23.9345" inputmode="decimal"></label>
+            </div>
+            <div id="gravity-result" class="calculation-result" aria-live="polite"></div>
+          </div>
+        </details>
+        <details id="equations" class="advanced-details">
+          <summary><span>Уравнения и границы расчёта</span><span class="summary-note">Допущения и источники</span></summary>
+          <div class="details-content model-notes">
+            <div>
+              <h3>Перенос света</h3>
+              <p>Прямой свет ослабляется по закону Бугера — Ламберта: <span class="equation">T = exp(−τ)</span>. Цвет неба и видимость лучей рассчитываются в приближении однократного рассеяния с учётом освещения объёма и пропускания на пути к наблюдателю.</p>
+            </div>
+            <div>
+              <h3>Свет за облаками</h3>
+              <p>Для облачного слоя используется двухпотоковое приближение:</p>
+              <p class="equation">F<sub>прям</sub> / E₀ = exp(−τ / μ)</p>
+              <p class="equation">F<sub>расс</sub> / E₀ = 1 / [1 + τ(1 − g) / (2μ)] − exp(−τ / μ)</p>
+              <p>Здесь μ — косинус зенитного угла. Формулы предполагают отсутствие поглощения и чёрную поверхность под слоем. Это приближение потока через слой; оно не является полным трёхмерным решением переноса в облаках.</p>
+            </div>
+            <div>
+              <h3>Инверсия и внутренняя оболочка</h3>
+              <p>В режиме инверсии <span class="equation">x′ = R²x / |x|²</span> меняется координатная карта внешней модели. Для сохранения физических наблюдений необходимо преобразовывать геометрию, пути и метрику согласованно.</p>
+              <p>У буквальной внутренней оболочки свои условия. В прозрачной полости всенаправленный внутренний источник виден всей поверхности: <span class="equation">(R − S·n) / |S − Rn| &gt; 0</span> при <span class="equation">|S| &lt; R</span>. Экран вводится явно; красивое изображение само по себе не подтверждает такую модель Земли.</p>
+            </div>
+            <div>
+              <h3>Свечение газа</h3>
+              <p>При постоянном возбуждении <span class="equation">dN* / dt = P − (1/τ + Q)N*</span>. Скорость испускания фотонов равна <span class="equation">N* / τ</span>; столкновительное тушение <span class="equation">QN*</span> уменьшает населённость без испускания фотона.</p>
+              <p>Расчёт линии предполагает оптически тонкий излучающий слой и заданное радиационное время жизни. Собственное свечение атмосферы значительно слабее дневного солнечного освещения.</p>
+            </div>
+            <div class="source-list">
+              <h3>Источники</h3>
+              <ul>
+                <li><a href="https://ebruneton.github.io/precomputed_atmospheric_scattering/atmosphere/functions.glsl.html">Eric Bruneton · уравнения атмосферного рассеяния</a><span>Документированная реализация; для понимания интеграла переноса и фазовых функций.</span></li>
+                <li><a href="https://amt.copernicus.org/articles/15/1373/2022/">Norgren et al., 2022 · прямой и рассеянный потоки</a><span>Раздел 2, уравнения 1–2 и условия применимости двухпотокового приближения.</span></li>
+                <li><a href="https://www.nasa.gov/solar-system/why-nasa-watches-airglow-the-colors-of-the-upper-atmospheric-wind/">NASA · собственное свечение атмосферы</a><span>Возбуждение частиц и слабая эмиссия верхних слоёв.</span></li>
+                <li><a href="https://www.weather.gov/owlie/weird-weather">National Weather Service · сумеречные лучи</a><span>Рассеяние света, облачные тени и перспектива.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="page-footer"><span>KEUM · Лаборатория света и геометрии</span><span>Вычислительная модель с явными допущениями</span></footer>
+  </div>
+  <script type="module" src="./concave-lab.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+"""Fail-closed regressions for the separately versioned atmospheric CI scope."""
+import copy
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from ci_support import atmosphere_rag_extension as module
+from validation.test_current_rag import copy_inputs
+
+
+class WorkflowExtensionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temporary.cleanup)
+        cls.root = Path(cls.temporary.name)
+        copy_inputs(cls.root)
+        for name in (module.frozen.MANIFEST.as_posix(), module.EXTENSION.as_posix(), *module.HELPERS):
+            target = cls.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(module.ROOT / name, target)
+
+    def changed_file_rejected(self, name, content, match=None):
+        path = self.root / name
+        before = path.read_bytes() if path.exists() else None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            path.write_bytes(content)
+            with self.assertRaisesRegex(ValueError, match or "."):
+                module.verify(self.root)
+        finally:
+            if before is None:
+                path.unlink()
+            else:
+                path.write_bytes(before)
+
+    def test_explicit_extension_verifies_without_relabelling_the_old_workspace(self):
+        with self.assertRaisesRegex(ValueError, "differs from freeze"):
+            module.frozen.verify(self.root)
+        report = module.verify(self.root)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["frozen_research_contracts"]["status"], "verified")
+        self.assertEqual(report["ci_extension"]["workflow_additions"], [module.ATMOSPHERE])
+        self.assertFalse(report["new_model_inference"])
+        self.assertEqual(report["model_quality_status"], "not_evaluated")
+
+    def test_published_freeze_cannot_be_replaced_or_relabelled(self):
+        value = module.frozen.read(self.root / module.frozen.MANIFEST)
+        value["independent_holdout"] = True
+        self.changed_file_rejected(module.frozen.MANIFEST, json.dumps(value).encode(), "Published selector-v10 freeze changed")
+
+    def test_model_evaluator_acceptance_guards_and_frozen_verifier_cannot_change(self):
+        for name in ("concept_engine/selection_policy.py", "concept_engine/evaluate_selection.py",
+                     "knowledge_service/evaluation_acceptance.py", "validation/current_rag.py"):
+            with self.subTest(path=name):
+                self.changed_file_rejected(name, (self.root / name).read_bytes() + b"\n# changed\n", "frozen selector")
+
+    def test_new_workflow_or_python_helper_cannot_escape_inventory(self):
+        for name in (".github/workflows/unbound.yml", "knowledge_service/unbound.py",
+                     "ci_support/unbound.py"):
+            with self.subTest(path=name):
+                self.changed_file_rejected(name, b"unbound = True\n")
+
+    def test_new_atmospheric_workflow_is_independently_byte_bound(self):
+        self.changed_file_rejected(module.ATMOSPHERE, (self.root / module.ATMOSPHERE).read_bytes() + b"\n", "Extension file bytes")
+
+    def test_missing_bound_source_cannot_pass(self):
+        path = self.root / "concept_engine/selection_policy.py"
+        original = path.read_bytes()
+        try:
+            path.unlink()
+            with self.assertRaises((ValueError, FileNotFoundError)):
+                module.verify(self.root)
+        finally:
+            path.write_bytes(original)
+
+    def test_integration_threshold_change_is_rejected_even_with_rebound_extension(self):
+        path, manifest_path = self.root / module.INTEGRATION, self.root / module.EXTENSION
+        original, original_manifest = path.read_bytes(), manifest_path.read_bytes()
+        try:
+            text = original.decode().replace("--timeout 720", "--timeout 900")
+            self.assertNotEqual(text.encode(), original)
+            path.write_text(text)
+            extension = module.frozen.read(manifest_path)
+            extension["extension_files_sha256"][module.INTEGRATION] = module.frozen.sha(path)
+            manifest_path.write_text(json.dumps(extension))
+            with self.assertRaisesRegex(ValueError, "exceed the explicit"):
+                module.verify(self.root)
+        finally:
+            path.write_bytes(original)
+            manifest_path.write_bytes(original_manifest)
+
+    def test_original_workflow_snapshot_must_match_historical_hash(self):
+        value = module.frozen.read(self.root / module.EXTENSION)
+        value["original_integration_workflow_utf8"] += "\n"
+        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Archived integration workflow")
+
+    def test_suite_gates_gold_and_original_failure_archive_are_immutable(self):
+        for name in ("data/isolated_rag_2026-12-04/protocol.json", "data/isolated_rag_2026-12-04/benchmark.json",
+                     "data/rag_evaluation_runs/2026-12-04-isolated-original/artifact.zip"):
+            with self.subTest(path=name):
+                self.changed_file_rejected(name, (self.root / name).read_bytes() + b" ")
+
+    def test_extension_cannot_claim_new_model_inference(self):
+        value = module.frozen.read(self.root / module.EXTENSION)
+        value["new_model_inference"] = True
+        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Invalid extension scope")
+
+
+if __name__ == "__main__":
+    unittest.main()

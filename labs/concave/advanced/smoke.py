@@ -166,7 +166,22 @@ def _checks(page, entry, output, report, *, live, require_components, run_api, e
         checks["real_local_api_duration_zero_job_completed"] = "passed"
 
     page.set_viewport_size({"width": 360, "height": 900})
-    page.wait_for_function("document.documentElement.scrollWidth <= window.innerWidth+1", timeout=10000)
+    report["mobile_layout"] = {}
+    for tab in ("spectrum", "chemistry", "space", "checks"):
+        page.locator(f'[data-tab="{tab}"]').click()
+        layout = page.evaluate("""() => ({
+            viewport_width: window.innerWidth,
+            document_width: document.documentElement.scrollWidth,
+            overflow_elements: [...document.querySelectorAll('body *')].flatMap(element => {
+                const rect = element.getBoundingClientRect();
+                if (!rect.width || rect.right <= window.innerWidth + 1) return [];
+                return [{tag: element.tagName, id: element.id, class: element.className.baseVal ?? element.className,
+                         left: rect.left, right: rect.right, width: rect.width}];
+            }).slice(0, 30)
+        })""")
+        report["mobile_layout"][tab] = layout
+        page.screenshot(path=str(output/f"mobile-360-{tab}.png"), full_page=True)
+        assert layout["document_width"] <= layout["viewport_width"]+1, {"tab": tab, **layout}
     page.locator('[data-tab="spectrum"]').click()
     page.screenshot(path=str(output/"mobile-360.png"), full_page=True)
     checks["mobile_360_without_horizontal_overflow"] = "passed"
@@ -242,7 +257,7 @@ def run(gallery, output, standalone=None, browser_path=None, skip_api=False,
                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                            for path in sorted(output.rglob("*")) if path.is_file() and path.name != "report.json"}
     (output/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
-    print(json.dumps({key: report[key] for key in ("status", "runs", "external_requests", "page_errors", "console_errors")}, ensure_ascii=False))
+    print(json.dumps({key: report[key] for key in ("status", "runs", "external_requests", "page_errors", "console_errors", "error") if key in report}, ensure_ascii=False))
     return int(report["status"] != "passed")
 
 

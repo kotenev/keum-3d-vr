@@ -13,9 +13,9 @@ python -m labs.concave.advanced serve
 
 Локальная страница `/demos/atmosphere-lab.html` запускает новые вычисления. Галерея содержит рассчитанные примеры; автономный HTML показывает их без сервера. Для воспроизведения отдельного опыта: `python -m labs.concave.advanced run --case overcast`. Проверки ядра: `python -m unittest discover -s labs/concave/advanced -t . -v`; проверка интерфейсного контракта: `node --test labs/concave/advanced/test_viewer.mjs`. Независимое сравнение DISORT и отдельные уточнения сетки не подменяют наблюдательную проверку.
 
-[Открыть готовую интерактивную галерею](https://kotenev.github.io/keum-3d-vr/labs/atmosphere.html) · [Открыть прежнюю геометрическую лабораторию](https://kotenev.github.io/keum-3d-vr/demos/concave-lab.html).
+[Автономный HTML атмосферной галереи](mkdocs/labs/atmosphere.html) · [Открыть прежнюю геометрическую лабораторию](https://kotenev.github.io/keum-3d-vr/demos/concave-lab.html). Новая страница GitHub Pages публикуется после попадания изменений в `main` и успешного шага развёртывания документации.
 
-Проверенная локальная редакция: [исправления, 142 теста ядра, независимое сравнение DISORT и свежие сценарии](data/atmosphere_review_2026-12-08/README.md). Публикация этой редакции и её новый браузерный CI ещё не выполнены.
+Исходный локальный отчёт: [исправления, 142 теста ядра, независимое сравнение DISORT и семь сценариев](data/atmosphere_review_2026-12-08/README.md). Пакет опубликован в review-ветке: [PR #11 и актуальные проверки GitHub Actions](https://github.com/kotenev/keum-3d-vr/pull/11). [Протокол публикации и исправлений CI](data/atmosphere_ci_2026-12-08/README.md) сохраняет исходные неуспехи, повторный расчёт после исправления мобильной вёрстки и отдельную проверку расширения workflow без изменения зафиксированной RAG v10.
 
 ## Лаборатория света и атмосферы — 08.12.2026
 

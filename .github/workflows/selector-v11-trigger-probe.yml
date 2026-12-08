@@ -1,0 +1,65 @@
+name: KEUM selector v11 experiment trigger probe
+on:
+  push:
+    branches: [experiments/selector-v11-blocked-2026-12-08]
+    paths: ['.github/workflows/selector-v11-trigger-probe.yml']
+permissions:
+  contents: read
+jobs:
+  source-and-host-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2c006819d2adb93c87b1c84e4ff1c40c4566c1c9
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the exact candidate without inference
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          mkdir -p ../probe-evidence
+          test "$(git rev-parse HEAD)" = 2c006819d2adb93c87b1c84e4ff1c40c4566c1c9
+          test "$(git rev-parse HEAD^{tree})" = 3db73cfa386279a8bec07f582da6627d51cac0be
+          python -m validation.current_rag verify > ../probe-evidence/candidate-freeze.json
+          python - <<'PY' > ../probe-evidence/probe.json
+          import datetime, json, os, platform
+          print(json.dumps({
+              "schema": "keum.selector-v11-trigger-probe.v1",
+              "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "model_inference_performed": False,
+              "warmups_performed": 0,
+              "experimental_attempts_started": 0,
+              "event": os.environ.get("GITHUB_EVENT_NAME"),
+              "ref": os.environ.get("GITHUB_REF"),
+              "orchestration_commit": os.environ.get("GITHUB_SHA"),
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_arch": os.environ.get("RUNNER_ARCH"),
+              "image_os": os.environ.get("ImageOS"),
+              "image_version": os.environ.get("ImageVersion"),
+              "platform": platform.platform(),
+              "cpu_count": os.cpu_count()
+          }, indent=2))
+          PY
+      - name: Capture the available Docker host without starting a model
+        run: |
+          set -euo pipefail
+          mkdir -p probe-evidence
+          docker version > probe-evidence/docker-version.txt
+          docker info --format '{{json .}}' > probe-evidence/docker-info.json
+          lscpu > probe-evidence/cpu.txt
+          free -b > probe-evidence/memory.txt
+          df -B1 > probe-evidence/disk.txt
+      - name: Preserve probe diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selector-v11-trigger-probe
+          path: probe-evidence/
+          retention-days: 30

@@ -1,0 +1,184 @@
+name: KEUM v11 preregistered paired blocks
+on:
+  push:
+    branches:
+      - experiments/selector-v11-blocked-2026-12-08
+    paths:
+      - '.github/workflows/selector-v11-blocked.yml'
+      - 'experiments/selector_v11_blocked/**'
+permissions:
+  contents: read
+concurrency:
+  group: selector-v11-paired-blocks-2026-12-08
+  cancel-in-progress: false
+jobs:
+  preregistration:
+    name: Bind all six blocks before inference
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      registration: ${{ steps.register.outputs.registration }}
+      candidate: ${{ steps.register.outputs.candidate }}
+      baseline: ${{ steps.register.outputs.baseline }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Record immutable series registration and reject replacement runs
+        id: register
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil, sys
+          root = pathlib.Path('controller').resolve()
+          folder = root / 'experiments/selector_v11_blocked'
+          sys.path.insert(0, str(folder))
+          import driver
+          plan = driver.read(folder / 'plan.json')
+          manifest = driver.read(folder / 'manifest.json')
+          result = driver.series_registration(plan, manifest, root, folder / 'manifest.json', folder / 'plan.json')
+          out = pathlib.Path('series-preregistration')
+          out.mkdir(exist_ok=False)
+          encoded = json.dumps(result, ensure_ascii=False, sort_keys=True)
+          (out / 'series-registration.json').write_text(encoded + '\n')
+          for name in manifest['files_sha256']:
+              target = out / 'harness' / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(root / name, target)
+          shutil.copyfile(folder / 'manifest.json', out / 'harness-manifest.json')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('registration=' + encoded + '\n')
+              output.write('candidate=' + plan['source']['candidate_commit'] + '\n')
+              output.write('baseline=' + plan['source']['baseline_commit'] + '\n')
+          print(json.dumps({'status':'series_registered_before_matrix', 'plan_sha256':result['plan_sha256'],
+                            'orchestration_commit':result['orchestration_commit'], 'model_inference_performed':False}))
+          PY
+      - name: Preserve the shared preregistration before any block starts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selector-v11-blocked-preregistration-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: series-preregistration/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+  paired-block:
+    name: Complete paired block ${{ matrix.block }}
+    needs: preregistration
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        block: [1, 2, 3, 4, 5, 6]
+    env:
+      SERIES_REGISTRATION_JSON: ${{ needs.preregistration.outputs.registration }}
+      KEUM_TEST_CANDIDATE_ROOT: ${{ github.workspace }}/candidate
+    steps:
+      - name: Record the start of the block job for the evidence reserve
+        run: |
+          python3 - <<'PY'
+          import os, time
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('KEUM_BLOCK_JOB_STARTED_UNIX=' + str(time.time()) + '\n')
+          PY
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.preregistration.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.preregistration.outputs.baseline }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Retain the shared registration and verify the ancillary harness
+        run: |
+          mkdir -p evidence/block-${{ matrix.block }}
+          python - <<'PY'
+          import json, os, pathlib
+          value = json.loads(os.environ['SERIES_REGISTRATION_JSON'])
+          path = pathlib.Path('evidence/block-${{ matrix.block }}/series-registration.json')
+          with path.open('x', encoding='utf-8') as output:
+              output.write(json.dumps(value, ensure_ascii=False, sort_keys=True) + '\n')
+          PY
+          python -m unittest discover -s controller/experiments/selector_v11_blocked -p test_driver.py -v
+      - name: Check both immutable sources and all five original cohorts without inference
+        timeout-minutes: 10
+        run: >-
+          python controller/experiments/selector_v11_blocked/driver.py
+          --baseline baseline --candidate candidate --harness controller
+          --block ${{ matrix.block }} --preflight-only --require-github
+          --out evidence/block-${{ matrix.block }}/source-preflight
+      - name: Start the pinned runtime and install the pinned model without warmup
+        timeout-minutes: 20
+        run: |
+          mkdir -p evidence/block-${{ matrix.block }}/runtime-setup
+          docker version > evidence/block-${{ matrix.block }}/runtime-setup/docker-version.txt
+          docker info > evidence/block-${{ matrix.block }}/runtime-setup/docker-info.txt
+          docker pull ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
+          docker run -d --name keum-selector-v11-block-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:11434/api/version > evidence/block-${{ matrix.block }}/runtime-setup/ollama-version.json
+          docker exec keum-selector-v11-block-ollama ollama pull qwen2.5:3b
+          curl -fsS http://127.0.0.1:11434/api/tags > evidence/block-${{ matrix.block }}/runtime-setup/model-tags.json
+      - name: Execute the complete preregistered paired block once
+        run: |
+          execution_seconds=$(python - <<'PY'
+          import json, os, pathlib, sys, time
+          folder = pathlib.Path('controller/experiments/selector_v11_blocked').resolve()
+          sys.path.insert(0, str(folder))
+          import driver
+          plan = driver.read(folder / 'plan.json')
+          result = driver.make_outer_budget(plan, float(os.environ['KEUM_BLOCK_JOB_STARTED_UNIX']), time.time())
+          with pathlib.Path('evidence/block-${{ matrix.block }}/outer-budget.json').open('x') as out:
+              json.dump(result, out, indent=2)
+              out.write('\n')
+          print(result['driver_timeout_seconds'])
+          PY
+          )
+          timeout --signal=TERM --kill-after=60s "${execution_seconds}s" \
+            python controller/experiments/selector_v11_blocked/driver.py \
+            --baseline baseline --candidate candidate --harness controller \
+            --block ${{ matrix.block }} --execute \
+            --series-registration evidence/block-${{ matrix.block }}/series-registration.json \
+            --outer-budget evidence/block-${{ matrix.block }}/outer-budget.json \
+            --out evidence/block-${{ matrix.block }}/execution
+      - name: Retain diagnostics even after failures or soft timeout
+        if: always()
+        run: |
+          mkdir -p evidence/block-${{ matrix.block }}/final-diagnostics
+          docker inspect keum-selector-v11-block-ollama > evidence/block-${{ matrix.block }}/final-diagnostics/container.json 2>&1 || true
+          docker logs keum-selector-v11-block-ollama > evidence/block-${{ matrix.block }}/final-diagnostics/ollama.log 2>&1 || true
+          python - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('evidence/block-${{ matrix.block }}')
+          files = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted(root.rglob('*')) if p.is_file()}
+          with (root / 'workflow-evidence-manifest.json').open('x') as out:
+              json.dump({'schema':'keum.selector-paired-block-workflow-evidence.v2','files_sha256':files}, out, indent=2)
+              out.write('\n')
+          PY
+      - name: Preserve every observation including failed and missing slots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selector-v11-paired-block-${{ matrix.block }}-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: evidence/block-${{ matrix.block }}/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Stop the disposable runtime
+        if: always()
+        run: docker rm -f keum-selector-v11-block-ollama || true

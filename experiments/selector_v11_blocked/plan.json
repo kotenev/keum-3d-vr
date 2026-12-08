@@ -1,0 +1,469 @@
+{
+  "schema": "keum.selector-paired-block-plan.v2",
+  "experiment_id": "selector-v11-paired-blocks-2026-12-08",
+  "created_at": "2026-12-08T11:33:18.998111+00:00",
+  "original_plan_replaced": false,
+  "equivalent_to_original_same_host_experiment": false,
+  "orchestration_branch": "experiments/selector-v11-blocked-2026-12-08",
+  "original_plan": {
+    "path": "data/selector_v11_experiments_2026-12-08/repeat-plan.json",
+    "canonical_sha256": "ff22d0021277aab6f64e88d0b3dfd12eeedb6533c0226368d2e1cbf0c3b82c55",
+    "file_sha256": "d60f32181f769414fdc98366a466f26fa351372daee9fc5cff7ee214ef37a042"
+  },
+  "source": {
+    "baseline_commit": "9cc4f8b27161720d45e0638bfa0546e776990767",
+    "candidate_commit": "2c006819d2adb93c87b1c84e4ff1c40c4566c1c9",
+    "candidate_tree": "3db73cfa386279a8bec07f582da6627d51cac0be",
+    "selector_freeze_sha256": "2bae15be649083a49bb3ea15e3c485c43479eeb5afe41e2d37391b0abb235383",
+    "selector_implementation_digest_sha256": "d0f47899fc6aaf10a9dd3081f1259e260eef52249906ea4e934109085b0d3b54"
+  },
+  "execution": {
+    "blocks": 6,
+    "attempts_per_block": 10,
+    "max_parallel_blocks": 6,
+    "runner_label": "ubuntu-latest",
+    "job_timeout_minutes": 350,
+    "driver_timeout_minutes": 320,
+    "setup_timeout_minutes": 20,
+    "allowed_workflow_run_attempt": 1,
+    "allowed_workflow_run_number": 1,
+    "same_host_scope": "all_ten_attempts_within_each_block",
+    "cross_block_chronology_required": false,
+    "automatic_retries": 0,
+    "resume_supported": false,
+    "quality_failures": "retain_and_continue",
+    "interruption_or_control_drift": "retain_and_stop_this_block_incomplete",
+    "matrix_fail_fast": false,
+    "evidence_reserve_minutes": 10,
+    "driver_timeout_rule": "min_320_minutes_or_remaining_350_minute_job_minus_10_minute_evidence_reserve"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "schedule": [
+        {
+          "run_id": "r01-holdout-candidate",
+          "repeat": 1,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r01-holdout-baseline",
+          "repeat": 1,
+          "suite": "holdout",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r01-challenge-candidate",
+          "repeat": 1,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r01-challenge-baseline",
+          "repeat": 1,
+          "suite": "challenge",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r01-isolated_2026_12_06-candidate",
+          "repeat": 1,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r01-isolated_2026_12_06-baseline",
+          "repeat": 1,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r01-bilingual_2026_12_04-candidate",
+          "repeat": 1,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r01-bilingual_2026_12_04-baseline",
+          "repeat": 1,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r01-fixture-candidate",
+          "repeat": 1,
+          "suite": "fixture",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r01-fixture-baseline",
+          "repeat": 1,
+          "suite": "fixture",
+          "arm": "baseline"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    },
+    {
+      "block": 2,
+      "schedule": [
+        {
+          "run_id": "r02-bilingual_2026_12_04-candidate",
+          "repeat": 2,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r02-bilingual_2026_12_04-baseline",
+          "repeat": 2,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r02-isolated_2026_12_06-candidate",
+          "repeat": 2,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r02-isolated_2026_12_06-baseline",
+          "repeat": 2,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r02-holdout-candidate",
+          "repeat": 2,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r02-holdout-baseline",
+          "repeat": 2,
+          "suite": "holdout",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r02-fixture-candidate",
+          "repeat": 2,
+          "suite": "fixture",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r02-fixture-baseline",
+          "repeat": 2,
+          "suite": "fixture",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r02-challenge-candidate",
+          "repeat": 2,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r02-challenge-baseline",
+          "repeat": 2,
+          "suite": "challenge",
+          "arm": "baseline"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    },
+    {
+      "block": 3,
+      "schedule": [
+        {
+          "run_id": "r03-fixture-baseline",
+          "repeat": 3,
+          "suite": "fixture",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r03-fixture-candidate",
+          "repeat": 3,
+          "suite": "fixture",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r03-bilingual_2026_12_04-baseline",
+          "repeat": 3,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r03-bilingual_2026_12_04-candidate",
+          "repeat": 3,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r03-challenge-baseline",
+          "repeat": 3,
+          "suite": "challenge",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r03-challenge-candidate",
+          "repeat": 3,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r03-holdout-baseline",
+          "repeat": 3,
+          "suite": "holdout",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r03-holdout-candidate",
+          "repeat": 3,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r03-isolated_2026_12_06-baseline",
+          "repeat": 3,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r03-isolated_2026_12_06-candidate",
+          "repeat": 3,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    },
+    {
+      "block": 4,
+      "schedule": [
+        {
+          "run_id": "r04-fixture-baseline",
+          "repeat": 4,
+          "suite": "fixture",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r04-fixture-candidate",
+          "repeat": 4,
+          "suite": "fixture",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r04-isolated_2026_12_06-baseline",
+          "repeat": 4,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r04-isolated_2026_12_06-candidate",
+          "repeat": 4,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r04-holdout-baseline",
+          "repeat": 4,
+          "suite": "holdout",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r04-holdout-candidate",
+          "repeat": 4,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r04-challenge-baseline",
+          "repeat": 4,
+          "suite": "challenge",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r04-challenge-candidate",
+          "repeat": 4,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r04-bilingual_2026_12_04-baseline",
+          "repeat": 4,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r04-bilingual_2026_12_04-candidate",
+          "repeat": 4,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    },
+    {
+      "block": 5,
+      "schedule": [
+        {
+          "run_id": "r05-challenge-baseline",
+          "repeat": 5,
+          "suite": "challenge",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r05-challenge-candidate",
+          "repeat": 5,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r05-holdout-baseline",
+          "repeat": 5,
+          "suite": "holdout",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r05-holdout-candidate",
+          "repeat": 5,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r05-isolated_2026_12_06-baseline",
+          "repeat": 5,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r05-isolated_2026_12_06-candidate",
+          "repeat": 5,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r05-bilingual_2026_12_04-baseline",
+          "repeat": 5,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r05-bilingual_2026_12_04-candidate",
+          "repeat": 5,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r05-fixture-baseline",
+          "repeat": 5,
+          "suite": "fixture",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r05-fixture-candidate",
+          "repeat": 5,
+          "suite": "fixture",
+          "arm": "candidate"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    },
+    {
+      "block": 6,
+      "schedule": [
+        {
+          "run_id": "r06-challenge-candidate",
+          "repeat": 6,
+          "suite": "challenge",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r06-challenge-baseline",
+          "repeat": 6,
+          "suite": "challenge",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r06-bilingual_2026_12_04-candidate",
+          "repeat": 6,
+          "suite": "bilingual_2026_12_04",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r06-bilingual_2026_12_04-baseline",
+          "repeat": 6,
+          "suite": "bilingual_2026_12_04",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r06-isolated_2026_12_06-candidate",
+          "repeat": 6,
+          "suite": "isolated_2026_12_06",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r06-isolated_2026_12_06-baseline",
+          "repeat": 6,
+          "suite": "isolated_2026_12_06",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r06-fixture-candidate",
+          "repeat": 6,
+          "suite": "fixture",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r06-fixture-baseline",
+          "repeat": 6,
+          "suite": "fixture",
+          "arm": "baseline"
+        },
+        {
+          "run_id": "r06-holdout-candidate",
+          "repeat": 6,
+          "suite": "holdout",
+          "arm": "candidate"
+        },
+        {
+          "run_id": "r06-holdout-baseline",
+          "repeat": 6,
+          "suite": "holdout",
+          "arm": "baseline"
+        }
+      ],
+      "case_observations": 432,
+      "evaluation_budget_seconds": 11520
+    }
+  ],
+  "new_bilingual_holdout_evaluated": false,
+  "independent_human_validation": false,
+  "scientific_validation": false,
+  "design_changes": [
+    "One host is required within a complete paired block; different hosts between blocks are permitted and observed.",
+    "The six complete paired blocks may execute concurrently; cross-block wall-clock order is not constrained."
+  ],
+  "analysis": {
+    "primary": "All 30 within-block suite candidate-minus-baseline raw/pipeline contrasts, with original gates and missingness preserved.",
+    "aggregate": "All 60 attempts and six block totals; raw-on-completed and conservative raw-on-scheduled denominators; mean and range of six complete block deltas, no significance test.",
+    "failed_attempt": "Retain failure and every available byte; score no unobserved successes; never replace or retry.",
+    "incomplete_series": "No complete-series claim when a block or slot is missing; retain observed and missing slots explicitly.",
+    "causal_effect_of_individual_edits": "not_established",
+    "new_holdout": "The 60-case prospective bilingual holdout remains unscored pending independent human review.",
+    "secondary_sensitivity": {
+      "excluded_case_id": "isolated-20261206-040",
+      "metric": "pipeline_exact",
+      "cases_per_arm_per_block": 215,
+      "primary_gold_and_gates_unchanged": true,
+      "acceptance_gates_applied": false,
+      "missing_report_handling": "secondary_contrast_and_complete_series_mean_not_computable",
+      "primary_model_eligible_cases_per_arm_per_block": 215
+    },
+    "missing_primary_reports": "Primary paired deltas and complete-series descriptive means are not computable unless both compared attempts completed with validated reports. Failed slots remain in explicit conservative scheduled denominators; do not turn missing reports into evidence of improvement."
+  }
+}

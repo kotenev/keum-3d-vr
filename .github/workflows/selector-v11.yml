@@ -1,0 +1,43 @@
+name: KEUM selector v11 offline regressions and protocol
+on:
+  pull_request:
+    paths:
+      - 'concept_engine/**'
+      - 'evidence_tools/**'
+      - 'validation/**'
+      - 'data/rag_selection_holdout_v11_2026-12-08.json'
+      - 'data/selector_v11_holdout_2026-12-08/**'
+      - 'data/rag_selection_policy_freeze_2026-12-08-selector-v11.json'
+      - '.github/workflows/selector-v11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression-and-protocol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the v11 checkpoint and original acceptance contracts
+        run: python -m validation.current_rag verify
+      - name: Test seven residuals, adverse controls, and review/repeat guards
+        run: |
+          set -euo pipefail
+          mkdir -p build/selector-v11
+          python -m unittest discover -s concept_engine -p 'test_selector_v11.py' -v 2>&1 | tee build/selector-v11/selector-tests.log
+          python -m unittest evidence_tools.test_selector_policy_replay evidence_tools.test_selector_v11_protocol validation.test_selector_v11_holdout -v 2>&1 | tee build/selector-v11/protocol-tests.log
+      - name: Replay all 216 retained v10 cases under the frozen v11 policy
+        run: >-
+          python -m evidence_tools.selector_policy_replay
+          --out build/selector-v11/policy-replay.json
+          --require-frozen --require-seven-fixes
+      - name: Preserve complete diagnostics including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: selector-v11-offline-regression
+          path: build/selector-v11/
+          retention-days: 30

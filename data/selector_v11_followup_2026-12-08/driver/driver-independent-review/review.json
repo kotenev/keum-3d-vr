@@ -1,0 +1,49 @@
+{
+  "schema": "keum.selector-driver-independent-review.v1",
+  "reviewer": "ai-formal-kernel-check-agent",
+  "review_kind": "independent_read_only_code_review_and_existing_unit_tests",
+  "started_at": "2026-12-08T09:37:50.551400+00:00",
+  "finished_at": "2026-12-08T09:37:50.968761+00:00",
+  "source_bindings_before": {
+    "scripts/selector_v11_repeats.py": "b2cb8739385e9c08f91a8d50bab2871afdb344985f2f7acec0986b7e9c23d669",
+    "scripts/test_selector_v11_repeats.py": "15312c13d6d8d558870e55c935e4c01daa6d098e5ad1053bbe585066f2c943d5",
+    "scripts/README-selector-v11-repeats.md": "0a2adaa44c939de65133f09c7808ee37b4927e0fbe49e733ed8d27d1a1f439bb",
+    "evidence_tools/selector_v11_protocol.py": "5438f7fe4168742e5deb35107e86b60a0ce543a7d269b8e080f64561260a5df2",
+    "knowledge_service/runtime_state.py": "fb21e7e34d3f00b9e12f288422e8286636a62e2f610b6b3e2c3d348df9e5aee0"
+  },
+  "source_bindings_after": {
+    "scripts/selector_v11_repeats.py": "b2cb8739385e9c08f91a8d50bab2871afdb344985f2f7acec0986b7e9c23d669",
+    "scripts/test_selector_v11_repeats.py": "15312c13d6d8d558870e55c935e4c01daa6d098e5ad1053bbe585066f2c943d5",
+    "scripts/README-selector-v11-repeats.md": "0a2adaa44c939de65133f09c7808ee37b4927e0fbe49e733ed8d27d1a1f439bb",
+    "evidence_tools/selector_v11_protocol.py": "5438f7fe4168742e5deb35107e86b60a0ce543a7d269b8e080f64561260a5df2",
+    "knowledge_service/runtime_state.py": "fb21e7e34d3f00b9e12f288422e8286636a62e2f610b6b3e2c3d348df9e5aee0"
+  },
+  "sources_unchanged_during_tests": true,
+  "test_returncode": 0,
+  "test_log_sha256": "f3d816e47d47ebe4ecca83d914e138cc28e5900f8ed745d8b7b7fc0a50757691",
+  "model_inference_performed": false,
+  "original_frozen_implementation_modified": false,
+  "findings": [
+    {
+      "id": "docker_context_precedence",
+      "status": "resolved",
+      "details": "Effective Docker context takes precedence over DOCKER_HOST; subsequent subprocesses pin the accepted local Unix host explicitly.",
+      "primary_source": "https://docs.docker.com/reference/cli/docker/"
+    },
+    {
+      "id": "api_address_family_binding",
+      "status": "resolved",
+      "details": "localhost normalizes to IPv4 and accepted published addresses match the queried loopback address family."
+    },
+    {
+      "id": "supplemental_evidence_bindings",
+      "status": "resolved",
+      "details": "Per-attempt supplemental hashes and separate driver audit cover runtime-after, model metadata, warmup payload/response and exact evaluator command, preserving the original validator."
+    }
+  ],
+  "remaining_scope_limits": [
+    "No actual live-model execution: local Docker preflight is blocked.",
+    "Host/reviewer independence and absence of external unrecorded attempts remain attestations.",
+    "Full policy replay is a separately required check, as stated by the original auditor."
+  ]
+}

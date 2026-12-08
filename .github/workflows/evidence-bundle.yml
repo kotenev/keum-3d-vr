@@ -13,6 +13,8 @@ on:
       - 'data/selector_v8_bundle_audit_2026-12-06.json'
       - 'data/selector_v9_ci_2026-12-07/**'
       - 'data/selector_v9_bundle_audit_2026-12-07.json'
+      - 'data/selector_v10_ci_2026-12-07/**'
+      - 'data/selector_v10_bundle_audit_2026-12-07.json'
       - '.github/workflows/evidence-bundle.yml'
   push:
     branches: [main]
@@ -28,6 +30,8 @@ on:
       - 'data/selector_v8_bundle_audit_2026-12-06.json'
       - 'data/selector_v9_ci_2026-12-07/**'
       - 'data/selector_v9_bundle_audit_2026-12-07.json'
+      - 'data/selector_v10_ci_2026-12-07/**'
+      - 'data/selector_v10_bundle_audit_2026-12-07.json'
       - '.github/workflows/evidence-bundle.yml'
   workflow_dispatch:
 permissions:
@@ -44,6 +48,7 @@ jobs:
           - {version: v7, date: '2026-12-06', quality: failed}
           - {version: v8, date: '2026-12-06', quality: failed}
           - {version: v9, date: '2026-12-07', quality: passed}
+          - {version: v10, date: '2026-12-07', quality: passed}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

@@ -24,8 +24,8 @@ def write(path, value):
 def copy_inputs(root):
     """Copy the reviewable freeze inputs without copying git or creating a real freeze."""
     previous = module.read(module.ROOT / module.PREVIOUS)
-    names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), module.V7_AUDIT.as_posix(), module.V8_AUDIT.as_posix(),
-             previous["challenge_path"], *module.GRAPH_INPUTS}
+    names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), module.V7_AUDIT.as_posix(), module.V8_AUDIT.as_posix(), module.V9_AUDIT.as_posix(),
+             previous["challenge_path"], module.PROSPECTIVE_HOLDOUT.as_posix(), *module.GRAPH_INPUTS}
     for field in ("implementation_files_sha256", "historical_failure_files_sha256", "historical_evaluation_files_sha256"):
         names.update(previous[field])
     for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools", "web_support"):
@@ -36,7 +36,7 @@ def copy_inputs(root):
     for source in module.SUITES.values():
         names.update(source["package"] + "/" + name for name in module.SUITE_FILES)
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / source["archive"]).parent.rglob("*") if path.is_file())
-    for directory in (module.V4_EVALUATION, module.V4_INTEGRATION, module.V7_BUNDLE, module.V8_BUNDLE, module.PREVIOUS_BUNDLE):
+    for directory in (module.V4_EVALUATION, module.V4_INTEGRATION, module.V7_BUNDLE, module.V8_BUNDLE, module.V9_BUNDLE, module.PREVIOUS_BUNDLE, module.V10_RESIDUAL_REVIEW, module.PROSPECTIVE_HOLDOUT_PACKAGE):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*") if path.is_file())
     for name in names:
         target = root / name
@@ -45,20 +45,24 @@ def copy_inputs(root):
 
 
 class HistoricalIdentityTests(unittest.TestCase):
-    def test_published_v9_checkpoint_retains_its_original_v8_predecessor(self):
+    def test_published_v10_checkpoint_retains_its_original_v9_predecessor(self):
         published = module.previous_manifest(module.ROOT)
-        self.assertEqual(published["previous_freeze_manifest"], module.V8_MANIFEST.as_posix())
-        self.assertEqual(published["previous_freeze_manifest_sha256"], module.V8_MANIFEST_SHA256)
+        self.assertEqual(published["previous_freeze_manifest"], module.V9_MANIFEST.as_posix())
+        self.assertEqual(published["previous_freeze_manifest_sha256"], module.V9_MANIFEST_SHA256)
 
     def test_original_v7_is_exactly_the_history_recorded_by_published_v8(self):
         published = module.read(module.ROOT / module.V8_MANIFEST)
         self.assertEqual(module.original_v7_ci_evaluation(module.ROOT), published["previous_ci_evaluation"])
 
     def test_original_v8_is_exactly_the_failure_recorded_by_published_v9(self):
-        published = module.read(module.ROOT / module.PREVIOUS)
+        published = module.read(module.ROOT / module.V9_MANIFEST)
         original = module.original_v8_ci_evaluation(module.ROOT)
         self.assertEqual(original, published["previous_ci_evaluation"])
         self.assertEqual(original["quality_status"], "failed")
+
+    def test_original_v9_is_exactly_the_result_recorded_by_published_v10(self):
+        published = module.read(module.ROOT / module.PREVIOUS)
+        self.assertEqual(module.original_v9_ci_evaluation(module.ROOT), published["previous_ci_evaluation"])
 
     def test_unfinished_predecessor_cannot_be_frozen_as_complete_history(self):
         for field in ("PREVIOUS_BUNDLE_SHA256", "PREVIOUS_AUDIT_SHA256"):
@@ -250,23 +254,53 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             module.freeze(self.root)
         self.assertEqual((self.root / module.MANIFEST).read_bytes(), before)
 
-    def test_v10_binds_complete_v9_without_relabelling_the_observed_outcome(self):
+    def test_published_residual_review_cannot_be_redefined_before_a_new_freeze(self):
+        path = self.root / module.V10_RESIDUAL_REVIEW / "complete-review.md"
+        original = path.read_bytes()
+        for mutation in ("changed", "missing"):
+            try:
+                if mutation == "missing":
+                    path.unlink()
+                else:
+                    path.write_bytes(original + b"relabelled")
+                with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "complete v10 residual review"):
+                    module.historical_bindings(self.root, module.previous_manifest(self.root))
+            finally:
+                path.write_bytes(original)
+
+    def test_prospective_draft_is_frozen_without_claiming_review_or_quality(self):
+        manifest = module.read(self.root / module.MANIFEST)
+        self.assertIn(module.PROSPECTIVE_HOLDOUT.as_posix(), manifest["prospective_holdout_files_sha256"])
+        self.assertEqual(manifest["prospective_holdout_status"], "unrun_draft_pending_independent_gold_review")
+        path = self.root / module.PROSPECTIVE_HOLDOUT
+        original = path.read_bytes()
+        try:
+            path.write_bytes(original + b" ")
+            with self.assertRaisesRegex(ValueError, "Prospective holdout"):
+                module.verify(self.root)
+        finally:
+            path.write_bytes(original)
+
+    def test_v11_binds_complete_v10_without_relabelling_the_observed_outcome(self):
         manifest = module.read(self.root / module.MANIFEST)
         preceding = manifest["previous_ci_evaluation"]
         audit = module.read(self.root / module.PREVIOUS_AUDIT)
         self.assertEqual(preceding["source_commit"], module.PREVIOUS_EVALUATED_COMMIT)
         self.assertNotEqual(preceding["source_commit"], manifest["original_v6_ci_evaluation"]["source_commit"])
         self.assertNotEqual(preceding["source_commit"], manifest["original_v7_ci_evaluation"]["source_commit"])
-        self.assertEqual(module.PREVIOUS_EVALUATED_COMMIT, "f0eee2609c56789bb31114daee69a0426ca10fe1")
+        self.assertEqual(module.PREVIOUS_EVALUATED_COMMIT, "9cc4f8b27161720d45e0638bfa0546e776990767")
         self.assertEqual(preceding["integration"], audit["results"]["integration"])
         self.assertEqual(preceding["quality_status"], audit["model_quality_status"])
         self.assertEqual(len(preceding["workflow_conclusions"]), 10)
         self.assertTrue(preceding["complete_model_report_coverage"])
         self.assertEqual(preceding["quality_status"], "passed")
-        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["pipeline_exact_count"], 53)
+        self.assertEqual(preceding["suites"]["isolated_2026_12_06"]["pipeline_exact_count"], 55)
         self.assertEqual(manifest["original_v8_ci_evaluation"]["quality_status"], "failed")
-        self.assertEqual(manifest["original_v8_ci_evaluation"],
+        self.assertEqual(manifest["original_v9_ci_evaluation"]["suites"]["isolated_2026_12_06"]["pipeline_exact_count"], 53)
+        self.assertEqual(manifest["original_v9_ci_evaluation"],
                          module.read(self.root / module.PREVIOUS)["previous_ci_evaluation"])
+        self.assertIn((module.V10_RESIDUAL_REVIEW / "complete-review.json").as_posix(),
+                      manifest["historical_evaluation_files_sha256"])
         for path in (self.root / module.PREVIOUS_BUNDLE).rglob("*"):
             if path.is_file():
                 self.assertEqual(manifest["historical_evaluation_files_sha256"][path.relative_to(self.root).as_posix()],
@@ -301,6 +335,9 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         self.assert_replay_rejects_relabelled_audit(module.V8_AUDIT, "V8_AUDIT_SHA256", module.original_v8_ci_evaluation)
 
     def test_v9_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
+        self.assert_replay_rejects_relabelled_audit(module.V9_AUDIT, "V9_AUDIT_SHA256", module.original_v9_ci_evaluation)
+
+    def test_v10_replay_cannot_relabel_status_or_omit_a_report_after_rebinding_audit_hash(self):
         self.assert_replay_rejects_relabelled_audit(module.PREVIOUS_AUDIT, "PREVIOUS_AUDIT_SHA256", module.previous_ci_evaluation)
 
     def test_changed_sources_workflows_canonical_inputs_or_archives_fail(self):

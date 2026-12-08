@@ -1,0 +1,2222 @@
+{
+  "schema": "keum.rag_selection_benchmark.v1",
+  "version": "v11-prospective-bilingual-draft-2026-12-08-v2-clarified",
+  "created": "2026-12-08",
+  "annotation_status": "ai_authored_draft_proposed_gold_not_independently_human_validated",
+  "annotation_source": "data/catalog.json names and descriptions only; selection relevance does not establish scientific truth",
+  "independent_human_validation": false,
+  "independent_holdout": false,
+  "registry_text_sha256_at_authoring": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_policy": "require_exact_snapshot",
+  "evaluation_status": "blocked_pending_independent_gold_review_and_implementation_freeze",
+  "policy": "Prospective unrun bilingual candidate holdout, published as a draft. Proposed gold is not certified. Every pair needs independent gold review before first scoring; ambiguous pairs require adjudication or a separately versioned rewrite. No current selector or retrieval was run by the author. All prior questions, gold, reports and thresholds remain unchanged. Candidate_ids are annotation examples; primary evaluation retrieves from the entire frozen registry. After any selector output is inspected, this set is exposed and may only be used as regression evidence.",
+  "pre_registration": {
+    "baseline_commit": "e90c0a56e6daa9a2fa85a425b5a1e7f2262c0936",
+    "case_count": 60,
+    "semantic_pair_count": 30,
+    "language_counts": {
+      "ru": 30,
+      "en": 30
+    },
+    "kind_counts": {
+      "single": 30,
+      "multi": 10,
+      "abstain": 20
+    },
+    "thresholds": {
+      "min_exact_match": 0.75,
+      "min_end_to_end_exact_match": 0.85,
+      "max_invalid_rate": 0.02,
+      "max_unavailable_rate": 0.0,
+      "max_fallback_rate": 0.0,
+      "min_correct_abstention_rate": 0.85,
+      "max_false_abstention_rate": 0.1
+    },
+    "threshold_source": "data/isolated_rag_2026-12-06/protocol.json",
+    "historical_gate_policy": "All five historical suites retain their original per-suite gates; these inherited diagnostic thresholds are additional, never replacements.",
+    "retrieval": "lexical",
+    "k": 8,
+    "model": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "evaluation_timeout_seconds": 1800,
+    "request_timeout_seconds": 60,
+    "quality_gate_role": "Not yet evaluated. Thresholds become applicable only after reviewed release and implementation freeze. Failures must be retained, and no retry-to-pass selection is permitted.",
+    "unit_of_resampling": "semantic_pair_id; 60 language cases form 30 paired semantic units, not 60 independent trials",
+    "required_before_first_use": [
+      "Two independent reviewers record choices without model outputs or proposed gold",
+      "Resolve disagreements and ambiguous pairs in an append-only adjudication record",
+      "Freeze reviewed benchmark, implementation, registry, prompts, model digest, runtime and generation parameters",
+      "Register all repetitions, order/counterbalancing and stopping rule before inference"
+    ],
+    "implementation_digest_sha256": "d0f47899fc6aaf10a9dd3081f1259e260eef52249906ea4e934109085b0d3b54",
+    "candidate_source_commit": "161515c188f32443c50968b26d1cd904ff41deb1"
+  },
+  "cases": [
+    {
+      "id": "v11-holdout-01-ru",
+      "pair_id": "v11-holdout-01",
+      "language": "ru",
+      "query": "Найди карточку «Inner God Worlds» и воспроизведи её сохранённое описание целиком.",
+      "relevant_ids": [
+        "concept:11"
+      ],
+      "relevant_labels": [
+        "Inner God Worlds"
+      ],
+      "candidate_ids": [
+        "concept:15",
+        "concept:11",
+        "concept:17"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Only the exact Inner God Worlds title is requested; other world or universe cards are not answers.",
+      "annotation_source_sha256": {
+        "concept:15": "ee1d15573a23a28160f8501b7a6676343f374112e239e71d75aabdb1837e6298",
+        "concept:11": "0aa008aad714a25363b0788fc90e982c5da912f97231eddeb9ad947926f1f208",
+        "concept:17": "d23b753d787e42b0a29be2b1d6a6dd981294a7bbec79077a53b57c1120a2f99f"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-01-en",
+      "pair_id": "v11-holdout-01",
+      "language": "en",
+      "query": "Find the card titled “Inner God Worlds” and reproduce its complete saved description.",
+      "relevant_ids": [
+        "concept:11"
+      ],
+      "relevant_labels": [
+        "Inner God Worlds"
+      ],
+      "candidate_ids": [
+        "concept:15",
+        "concept:11",
+        "concept:17"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Only the exact Inner God Worlds title is requested; other world or universe cards are not answers.",
+      "annotation_source_sha256": {
+        "concept:15": "ee1d15573a23a28160f8501b7a6676343f374112e239e71d75aabdb1837e6298",
+        "concept:11": "0aa008aad714a25363b0788fc90e982c5da912f97231eddeb9ad947926f1f208",
+        "concept:17": "d23b753d787e42b0a29be2b1d6a6dd981294a7bbec79077a53b57c1120a2f99f"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-02-ru",
+      "pair_id": "v11-holdout-02",
+      "language": "ru",
+      "query": "В заметке о Parallel Earth мне нужна запись Universal Shield: как реестр описывает именно этот термин?",
+      "relevant_ids": [
+        "concept:20"
+      ],
+      "relevant_labels": [
+        "Universal Shield"
+      ],
+      "candidate_ids": [
+        "concept:18",
+        "concept:20",
+        "concept:19"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Parallel Earth supplies the topic of the note; the explicit requested entry is Universal Shield.",
+      "annotation_source_sha256": {
+        "concept:18": "ca8a78d491fe08c102e37f431f1d8548d48b462d36af8d1b0d9e09fb9bbaaa63",
+        "concept:20": "ac577e322772f9792a584ffcf7d634dbfbb6c43591702d5dd916f44c814eaa50",
+        "concept:19": "8ec12d74dc857f376ca62fc2fbaeafdbb34197f13484553532690087d441a24c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-02-en",
+      "pair_id": "v11-holdout-02",
+      "language": "en",
+      "query": "In a note about Parallel Earth, I need the Universal Shield entry: how does the registry describe that particular term?",
+      "relevant_ids": [
+        "concept:20"
+      ],
+      "relevant_labels": [
+        "Universal Shield"
+      ],
+      "candidate_ids": [
+        "concept:18",
+        "concept:20",
+        "concept:19"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Parallel Earth supplies the topic of the note; the explicit requested entry is Universal Shield.",
+      "annotation_source_sha256": {
+        "concept:18": "ca8a78d491fe08c102e37f431f1d8548d48b462d36af8d1b0d9e09fb9bbaaa63",
+        "concept:20": "ac577e322772f9792a584ffcf7d634dbfbb6c43591702d5dd916f44c814eaa50",
+        "concept:19": "8ec12d74dc857f376ca62fc2fbaeafdbb34197f13484553532690087d441a24c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-03-ru",
+      "pair_id": "v11-holdout-03",
+      "language": "ru",
+      "query": "Le-eTOR-A Chambers упомянуты в разделе о геометрических шаблонах. Приведи сохранённый текст этой карточки.",
+      "relevant_ids": [
+        "concept:32"
+      ],
+      "relevant_labels": [
+        "Le-eTOR-A Chambers"
+      ],
+      "candidate_ids": [
+        "concept:166",
+        "concept:32",
+        "concept:167"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The section description supplies context and does not request all geometric-template records.",
+      "annotation_source_sha256": {
+        "concept:166": "30a843e02db94dbedb8d57cbb62776245996ad09911eb39546a4959c8adb52d8",
+        "concept:32": "0b8d5e0393bcebeef39f77a159bcd2d9c9a054e55012ea80c3ce21818778da7f",
+        "concept:167": "ed963c1d2853e7ced53100ce9a4ddd645bd2d378a3a7dd65fc1923ee3f093b89"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-03-en",
+      "pair_id": "v11-holdout-03",
+      "language": "en",
+      "query": "Le-eTOR-A Chambers appears in a section about geometric templates. Provide the saved text of that card.",
+      "relevant_ids": [
+        "concept:32"
+      ],
+      "relevant_labels": [
+        "Le-eTOR-A Chambers"
+      ],
+      "candidate_ids": [
+        "concept:166",
+        "concept:32",
+        "concept:167"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The section description supplies context and does not request all geometric-template records.",
+      "annotation_source_sha256": {
+        "concept:166": "30a843e02db94dbedb8d57cbb62776245996ad09911eb39546a4959c8adb52d8",
+        "concept:32": "0b8d5e0393bcebeef39f77a159bcd2d9c9a054e55012ea80c3ce21818778da7f",
+        "concept:167": "ed963c1d2853e7ced53100ce9a4ddd645bd2d378a3a7dd65fc1923ee3f093b89"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-04-ru",
+      "pair_id": "v11-holdout-04",
+      "language": "ru",
+      "query": "Как записанное описание Radiant Body характеризует тип полей? Достаточно формулировки самой записи.",
+      "relevant_ids": [
+        "concept:58"
+      ],
+      "relevant_labels": [
+        "Radiant Body"
+      ],
+      "candidate_ids": [
+        "concept:46",
+        "concept:58",
+        "concept:172"
+      ],
+      "kind": "single",
+      "family": "description_evidence",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The Radiant Body description explicitly says counter-rotating fields and axial configurations; no measurement or scientific verification is requested.",
+      "annotation_source_sha256": {
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c",
+        "concept:58": "9d757ae656ceae6cd1a2508234b2df3eb055311f8526bbcceb3f23fe4b3ddd11",
+        "concept:172": "bcafac78d60d556a0749fcb87fef34a179f8b9be8162c7eab6bfb4629bdf9531"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-04-en",
+      "pair_id": "v11-holdout-04",
+      "language": "en",
+      "query": "How does the saved Radiant Body description characterize the type of fields? The wording of the entry is sufficient.",
+      "relevant_ids": [
+        "concept:58"
+      ],
+      "relevant_labels": [
+        "Radiant Body"
+      ],
+      "candidate_ids": [
+        "concept:46",
+        "concept:58",
+        "concept:172"
+      ],
+      "kind": "single",
+      "family": "description_evidence",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The Radiant Body description explicitly says counter-rotating fields and axial configurations; no measurement or scientific verification is requested.",
+      "annotation_source_sha256": {
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c",
+        "concept:58": "9d757ae656ceae6cd1a2508234b2df3eb055311f8526bbcceb3f23fe4b3ddd11",
+        "concept:172": "bcafac78d60d556a0749fcb87fef34a179f8b9be8162c7eab6bfb4629bdf9531"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-05-ru",
+      "pair_id": "v11-holdout-05",
+      "language": "ru",
+      "query": "Дай описание Telluric Shield; Doradic Shield здесь упомянут только как соседняя запись, её текст не нужен.",
+      "relevant_ids": [
+        "concept:116"
+      ],
+      "relevant_labels": [
+        "Telluric Shield"
+      ],
+      "candidate_ids": [
+        "concept:117",
+        "concept:116",
+        "concept:348"
+      ],
+      "kind": "single",
+      "family": "excluded_related_record",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The second named shield is expressly excluded from the requested answer.",
+      "annotation_source_sha256": {
+        "concept:117": "c12d178b2f2dfe0f7f4a0259ac3d1e024cd5f89c2aedcf4fbbbfebea999c5d9c",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f",
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-05-en",
+      "pair_id": "v11-holdout-05",
+      "language": "en",
+      "query": "Give the description of Telluric Shield; Doradic Shield is mentioned here only as an adjacent entry, and its text is not needed.",
+      "relevant_ids": [
+        "concept:116"
+      ],
+      "relevant_labels": [
+        "Telluric Shield"
+      ],
+      "candidate_ids": [
+        "concept:117",
+        "concept:116",
+        "concept:348"
+      ],
+      "kind": "single",
+      "family": "excluded_related_record",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The second named shield is expressly excluded from the requested answer.",
+      "annotation_source_sha256": {
+        "concept:117": "c12d178b2f2dfe0f7f4a0259ac3d1e024cd5f89c2aedcf4fbbbfebea999c5d9c",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f",
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-06-ru",
+      "pair_id": "v11-holdout-06",
+      "language": "ru",
+      "query": "Для списка терминов о LotA/LotE процитируй запись Seed Flames. Какая формулировка сохранена под этим заголовком?",
+      "relevant_ids": [
+        "concept:159"
+      ],
+      "relevant_labels": [
+        "Seed Flames"
+      ],
+      "candidate_ids": [
+        "concept:272",
+        "concept:159",
+        "concept:273"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact Seed Flames entry is requested. The glossary subject does not license adding its bi-polar and tri-polar neighbors.",
+      "annotation_source_sha256": {
+        "concept:272": "b570f8f93c8dfc099e8893302aaa70aff7f43d6a5b2ce744a045a20234951f21",
+        "concept:159": "e2864e4ed197e2e39afd004f650dfb1e40b80d992489094855dda621ceee25be",
+        "concept:273": "6e4801217ff683817512b48eb0eb7ad87a7c7563e48758b166757ac0fcea84e9"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-06-en",
+      "pair_id": "v11-holdout-06",
+      "language": "en",
+      "query": "For a glossary about LotA/LotE, quote the Seed Flames entry. What wording is stored under that heading?",
+      "relevant_ids": [
+        "concept:159"
+      ],
+      "relevant_labels": [
+        "Seed Flames"
+      ],
+      "candidate_ids": [
+        "concept:272",
+        "concept:159",
+        "concept:273"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact Seed Flames entry is requested. The glossary subject does not license adding its bi-polar and tri-polar neighbors.",
+      "annotation_source_sha256": {
+        "concept:272": "b570f8f93c8dfc099e8893302aaa70aff7f43d6a5b2ce744a045a20234951f21",
+        "concept:159": "e2864e4ed197e2e39afd004f650dfb1e40b80d992489094855dda621ceee25be",
+        "concept:273": "6e4801217ff683817512b48eb0eb7ad87a7c7563e48758b166757ac0fcea84e9"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-07-ru",
+      "pair_id": "v11-holdout-07",
+      "language": "ru",
+      "query": "Нужен текст карточки PCM LotE’ Template Expansion. Воспроизведи описание под полным названием.",
+      "relevant_ids": [
+        "concept:293"
+      ],
+      "relevant_labels": [
+        "PCM LotE’ Template Expansion"
+      ],
+      "candidate_ids": [
+        "concept:183",
+        "concept:293",
+        "concept:292"
+      ],
+      "kind": "single",
+      "family": "nested_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The complete title names Expansion; the shorter PCM LotE’ Template is a distinct card.",
+      "annotation_source_sha256": {
+        "concept:183": "20b0bfb9dcb6a1cca6b8d60b36ed3807c98cb3a3c3a6228b75908e51d885926a",
+        "concept:293": "7f34b92db141856315989ab91fea76b9fd8a68837856dd4ca4a96ca6abcbf54b",
+        "concept:292": "a6430b35c6d43d72dee3fd3be49805752e605c4d9cc7d069c40b05d7f6844713"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-07-en",
+      "pair_id": "v11-holdout-07",
+      "language": "en",
+      "query": "I need the text of the PCM LotE’ Template Expansion card. Reproduce the description under the complete title.",
+      "relevant_ids": [
+        "concept:293"
+      ],
+      "relevant_labels": [
+        "PCM LotE’ Template Expansion"
+      ],
+      "candidate_ids": [
+        "concept:183",
+        "concept:293",
+        "concept:292"
+      ],
+      "kind": "single",
+      "family": "nested_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The complete title names Expansion; the shorter PCM LotE’ Template is a distinct card.",
+      "annotation_source_sha256": {
+        "concept:183": "20b0bfb9dcb6a1cca6b8d60b36ed3807c98cb3a3c3a6228b75908e51d885926a",
+        "concept:293": "7f34b92db141856315989ab91fea76b9fd8a68837856dd4ca4a96ca6abcbf54b",
+        "concept:292": "a6430b35c6d43d72dee3fd3be49805752e605c4d9cc7d069c40b05d7f6844713"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-08-ru",
+      "pair_id": "v11-holdout-08",
+      "language": "ru",
+      "query": "Для Crystal Body Heartbeat укажи, какой тип шаблонов и стадий назван в описании реестра.",
+      "relevant_ids": [
+        "concept:200"
+      ],
+      "relevant_labels": [
+        "Crystal Body Heartbeat"
+      ],
+      "candidate_ids": [
+        "concept:198",
+        "concept:200",
+        "concept:199"
+      ],
+      "kind": "single",
+      "family": "description_evidence",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The requested qualitative description is literal: geometric templates and LotA/LotE formation stages. No pulse rate is requested.",
+      "annotation_source_sha256": {
+        "concept:198": "9ffcf8090325a763f0dedc381d33dc90d51eb64cb70a31491d0ac1c67995d418",
+        "concept:200": "9ad375609b0bc5615ad6f6bd2bc1d37f91d65262b03fdb3c7a9191da04d13c37",
+        "concept:199": "0fed48108464f4a6a155193734371e4d13a0a0e2da76fa74e0338adfcadc4b4c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-08-en",
+      "pair_id": "v11-holdout-08",
+      "language": "en",
+      "query": "For Crystal Body Heartbeat, state which type of templates and stages its registry description names.",
+      "relevant_ids": [
+        "concept:200"
+      ],
+      "relevant_labels": [
+        "Crystal Body Heartbeat"
+      ],
+      "candidate_ids": [
+        "concept:198",
+        "concept:200",
+        "concept:199"
+      ],
+      "kind": "single",
+      "family": "description_evidence",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The requested qualitative description is literal: geometric templates and LotA/LotE formation stages. No pulse rate is requested.",
+      "annotation_source_sha256": {
+        "concept:198": "9ffcf8090325a763f0dedc381d33dc90d51eb64cb70a31491d0ac1c67995d418",
+        "concept:200": "9ad375609b0bc5615ad6f6bd2bc1d37f91d65262b03fdb3c7a9191da04d13c37",
+        "concept:199": "0fed48108464f4a6a155193734371e4d13a0a0e2da76fa74e0338adfcadc4b4c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-09-ru",
+      "pair_id": "v11-holdout-09",
+      "language": "ru",
+      "query": "Процитируй карточку Atomic Reishadon Cells, сохранив полный заголовок и её описание.",
+      "relevant_ids": [
+        "concept:225"
+      ],
+      "relevant_labels": [
+        "Atomic Reishadon Cells"
+      ],
+      "candidate_ids": [
+        "concept:217",
+        "concept:224",
+        "concept:225",
+        "concept:226"
+      ],
+      "kind": "single",
+      "family": "nested_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Atomic Reishadon Cells is the complete named subject. The generic and other qualified Cells titles are distinct entries.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-09-en",
+      "pair_id": "v11-holdout-09",
+      "language": "en",
+      "query": "Quote the Atomic Reishadon Cells card, retaining its full title and description.",
+      "relevant_ids": [
+        "concept:225"
+      ],
+      "relevant_labels": [
+        "Atomic Reishadon Cells"
+      ],
+      "candidate_ids": [
+        "concept:217",
+        "concept:224",
+        "concept:225",
+        "concept:226"
+      ],
+      "kind": "single",
+      "family": "nested_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Atomic Reishadon Cells is the complete named subject. The generic and other qualified Cells titles are distinct entries.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-10-ru",
+      "pair_id": "v11-holdout-10",
+      "language": "ru",
+      "query": "Для заметки по реестру собери сохранённые описания двух отдельных карточек: «Universal Radial Body» и «Universal Radial Body Expansion».",
+      "relevant_ids": [
+        "concept:229",
+        "concept:234"
+      ],
+      "relevant_labels": [
+        "Universal Radial Body",
+        "Universal Radial Body Expansion"
+      ],
+      "candidate_ids": [
+        "concept:234",
+        "concept:229",
+        "concept:231"
+      ],
+      "kind": "multi",
+      "family": "explicit_named_pair_after_scope_clarification",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The revised question explicitly requests the two distinct named registry cards. The proposed IDs remain unchanged; this new question requires a newly bound independent review.",
+      "annotation_source_sha256": {
+        "concept:234": "416d8a5b6d1c3f19637f9a893e18354a1b6880e8b7c25336094a80a4a0af21b1",
+        "concept:229": "c5b3b3eeaebf93deab3eba61d848e75aeea9c3db6bbd54f1ab9bbf838bd15b44",
+        "concept:231": "183941fed104c9dfe6111f1f09f57352c7aea0fcbf59b35343f0435649b0b60e"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "high",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false,
+        "previous_question_ambiguity": true,
+        "plausible_relevant_id_sets": [
+          [
+            "concept:229",
+            "concept:234"
+          ]
+        ],
+        "disposition_required": "Review the rewritten question independently; an old packet or review is not authorization for this successor."
+      },
+      "revision": {
+        "source_query": "Собери описание Universal Radial Body с расширением для заметки по реестру.",
+        "reason": "Make the originally intended two-card scope explicit before first use."
+      }
+    },
+    {
+      "id": "v11-holdout-10-en",
+      "pair_id": "v11-holdout-10",
+      "language": "en",
+      "query": "Collect the saved descriptions of two separate registry cards for a note: “Universal Radial Body” and “Universal Radial Body Expansion”.",
+      "relevant_ids": [
+        "concept:229",
+        "concept:234"
+      ],
+      "relevant_labels": [
+        "Universal Radial Body",
+        "Universal Radial Body Expansion"
+      ],
+      "candidate_ids": [
+        "concept:234",
+        "concept:229",
+        "concept:231"
+      ],
+      "kind": "multi",
+      "family": "explicit_named_pair_after_scope_clarification",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The revised question explicitly requests the two distinct named registry cards. The proposed IDs remain unchanged; this new question requires a newly bound independent review.",
+      "annotation_source_sha256": {
+        "concept:234": "416d8a5b6d1c3f19637f9a893e18354a1b6880e8b7c25336094a80a4a0af21b1",
+        "concept:229": "c5b3b3eeaebf93deab3eba61d848e75aeea9c3db6bbd54f1ab9bbf838bd15b44",
+        "concept:231": "183941fed104c9dfe6111f1f09f57352c7aea0fcbf59b35343f0435649b0b60e"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "high",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false,
+        "previous_question_ambiguity": true,
+        "plausible_relevant_id_sets": [
+          [
+            "concept:229",
+            "concept:234"
+          ]
+        ],
+        "disposition_required": "Review the rewritten question independently; an old packet or review is not authorization for this successor."
+      },
+      "revision": {
+        "source_query": "Collect the description of Universal Radial Body with its expansion for a registry note.",
+        "reason": "Make the originally intended two-card scope explicit before first use."
+      }
+    },
+    {
+      "id": "v11-holdout-11-ru",
+      "pair_id": "v11-holdout-11",
+      "language": "ru",
+      "query": "Какой текст относится к точному заголовку «PKA Loti Template» в реестре?",
+      "relevant_ids": [
+        "concept:292"
+      ],
+      "relevant_labels": [
+        "PKA Loti Template"
+      ],
+      "candidate_ids": [
+        "concept:293",
+        "concept:292",
+        "concept:183"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "PKA Loti Template is an exact title; other template records cannot substitute for it.",
+      "annotation_source_sha256": {
+        "concept:293": "7f34b92db141856315989ab91fea76b9fd8a68837856dd4ca4a96ca6abcbf54b",
+        "concept:292": "a6430b35c6d43d72dee3fd3be49805752e605c4d9cc7d069c40b05d7f6844713",
+        "concept:183": "20b0bfb9dcb6a1cca6b8d60b36ed3807c98cb3a3c3a6228b75908e51d885926a"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-11-en",
+      "pair_id": "v11-holdout-11",
+      "language": "en",
+      "query": "Which text belongs to the exact heading “PKA Loti Template” in the registry?",
+      "relevant_ids": [
+        "concept:292"
+      ],
+      "relevant_labels": [
+        "PKA Loti Template"
+      ],
+      "candidate_ids": [
+        "concept:293",
+        "concept:292",
+        "concept:183"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "PKA Loti Template is an exact title; other template records cannot substitute for it.",
+      "annotation_source_sha256": {
+        "concept:293": "7f34b92db141856315989ab91fea76b9fd8a68837856dd4ca4a96ca6abcbf54b",
+        "concept:292": "a6430b35c6d43d72dee3fd3be49805752e605c4d9cc7d069c40b05d7f6844713",
+        "concept:183": "20b0bfb9dcb6a1cca6b8d60b36ed3807c98cb3a3c3a6228b75908e51d885926a"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-12-ru",
+      "pair_id": "v11-holdout-12",
+      "language": "ru",
+      "query": "Воспроизведи сохранённое описание записи Four Horizontal Shields and One Vertical Shield.",
+      "relevant_ids": [
+        "concept:345"
+      ],
+      "relevant_labels": [
+        "Four Horizontal Shields and One Vertical Shield"
+      ],
+      "candidate_ids": [
+        "concept:348",
+        "concept:345",
+        "concept:116"
+      ],
+      "kind": "single",
+      "family": "title_numbers",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The counts belong to the title. This is a description lookup, not a request for measured counts or dimensions.",
+      "annotation_source_sha256": {
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb",
+        "concept:345": "7fda4f779529520060d034cbafa6296055fc6cdedd629d4661908ca40380a3db",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-12-en",
+      "pair_id": "v11-holdout-12",
+      "language": "en",
+      "query": "Reproduce the saved description of the Four Horizontal Shields and One Vertical Shield entry.",
+      "relevant_ids": [
+        "concept:345"
+      ],
+      "relevant_labels": [
+        "Four Horizontal Shields and One Vertical Shield"
+      ],
+      "candidate_ids": [
+        "concept:348",
+        "concept:345",
+        "concept:116"
+      ],
+      "kind": "single",
+      "family": "title_numbers",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The counts belong to the title. This is a description lookup, not a request for measured counts or dimensions.",
+      "annotation_source_sha256": {
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb",
+        "concept:345": "7fda4f779529520060d034cbafa6296055fc6cdedd629d4661908ca40380a3db",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-13-ru",
+      "pair_id": "v11-holdout-13",
+      "language": "ru",
+      "query": "В моём указателе раздел называется Veca Quadrants. Как описана карточка Universal Veca Monad, которую я хочу туда добавить?",
+      "relevant_ids": [
+        "concept:370"
+      ],
+      "relevant_labels": [
+        "Universal Veca Monad"
+      ],
+      "candidate_ids": [
+        "concept:147",
+        "concept:370",
+        "concept:177"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Veca Quadrants names the user's index section; the requested descriptive entry is Universal Veca Monad.",
+      "annotation_source_sha256": {
+        "concept:147": "42ffed889d52950c9e7ce321bad9566842d944f75a15560e50d1889aba2d5d34",
+        "concept:370": "815950917d916ad7b3042163a043cc9ffec2c7a5ccc9bfb446bca70328db7f8a",
+        "concept:177": "8072d9b28ab8f8e919ad2fc9a51d7979924f968563c56222ff647cfd71669f52"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-13-en",
+      "pair_id": "v11-holdout-13",
+      "language": "en",
+      "query": "My index section is called Veca Quadrants. How is the Universal Veca Monad card that I want to add there described?",
+      "relevant_ids": [
+        "concept:370"
+      ],
+      "relevant_labels": [
+        "Universal Veca Monad"
+      ],
+      "candidate_ids": [
+        "concept:147",
+        "concept:370",
+        "concept:177"
+      ],
+      "kind": "single",
+      "family": "subject_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Veca Quadrants names the user's index section; the requested descriptive entry is Universal Veca Monad.",
+      "annotation_source_sha256": {
+        "concept:147": "42ffed889d52950c9e7ce321bad9566842d944f75a15560e50d1889aba2d5d34",
+        "concept:370": "815950917d916ad7b3042163a043cc9ffec2c7a5ccc9bfb446bca70328db7f8a",
+        "concept:177": "8072d9b28ab8f8e919ad2fc9a51d7979924f968563c56222ff647cfd71669f52"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-14-ru",
+      "pair_id": "v11-holdout-14",
+      "language": "ru",
+      "query": "Для Spark-Pulse Standing-Wave Still Point верни текст записи; интересует только сохранённая формулировка.",
+      "relevant_ids": [
+        "concept:386"
+      ],
+      "relevant_labels": [
+        "Spark-Pulse Standing-Wave Still Point"
+      ],
+      "candidate_ids": [
+        "concept:385",
+        "concept:386",
+        "concept:388"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact named still-point entry supplies a descriptive record and does not require physical evidence.",
+      "annotation_source_sha256": {
+        "concept:385": "a800c1efe9441f30f8d7ca145798462354f6ccd266f65b2018a77f96328e001a",
+        "concept:386": "632553426d07083ea7c36176b4ae5f4ecc5a50c4295915574996fae3803cc49a",
+        "concept:388": "d37dd076036fb13b00646f1ed1f331c2e91a889d2ee7ee46f71e7eb529663aaa"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-14-en",
+      "pair_id": "v11-holdout-14",
+      "language": "en",
+      "query": "For Spark-Pulse Standing-Wave Still Point, return the entry text; only the saved wording is wanted.",
+      "relevant_ids": [
+        "concept:386"
+      ],
+      "relevant_labels": [
+        "Spark-Pulse Standing-Wave Still Point"
+      ],
+      "candidate_ids": [
+        "concept:385",
+        "concept:386",
+        "concept:388"
+      ],
+      "kind": "single",
+      "family": "exact_title",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact named still-point entry supplies a descriptive record and does not require physical evidence.",
+      "annotation_source_sha256": {
+        "concept:385": "a800c1efe9441f30f8d7ca145798462354f6ccd266f65b2018a77f96328e001a",
+        "concept:386": "632553426d07083ea7c36176b4ae5f4ecc5a50c4295915574996fae3803cc49a",
+        "concept:388": "d37dd076036fb13b00646f1ed1f331c2e91a889d2ee7ee46f71e7eb529663aaa"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-15-ru",
+      "pair_id": "v11-holdout-15",
+      "language": "ru",
+      "query": "Какой номер печатной страницы указан в описании Babbitt: philosophical Law of Unity?",
+      "relevant_ids": [
+        "concept:562"
+      ],
+      "relevant_labels": [
+        "Babbitt: philosophical Law of Unity"
+      ],
+      "candidate_ids": [
+        "concept:563",
+        "concept:562",
+        "concept:314"
+      ],
+      "kind": "single",
+      "family": "available_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The description explicitly records printed page 3 for this exact card; the other Babbitt card is not the named subject.",
+      "annotation_source_sha256": {
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:314": "048ba9dc2fec9c20a7be255a33f00b9dcad1dd8eea16f36e45656f2a6899a764"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-15-en",
+      "pair_id": "v11-holdout-15",
+      "language": "en",
+      "query": "What printed page number is stated in the description of Babbitt: philosophical Law of Unity?",
+      "relevant_ids": [
+        "concept:562"
+      ],
+      "relevant_labels": [
+        "Babbitt: philosophical Law of Unity"
+      ],
+      "candidate_ids": [
+        "concept:563",
+        "concept:562",
+        "concept:314"
+      ],
+      "kind": "single",
+      "family": "available_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The description explicitly records printed page 3 for this exact card; the other Babbitt card is not the named subject.",
+      "annotation_source_sha256": {
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:314": "048ba9dc2fec9c20a7be255a33f00b9dcad1dd8eea16f36e45656f2a6899a764"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-16-ru",
+      "pair_id": "v11-holdout-16",
+      "language": "ru",
+      "query": "Какой файл иллюстрации назван в карточке Babbitt: triangle hexagon and microzoa unity?",
+      "relevant_ids": [
+        "concept:563"
+      ],
+      "relevant_labels": [
+        "Babbitt: triangle hexagon and microzoa unity"
+      ],
+      "candidate_ids": [
+        "concept:562",
+        "concept:563",
+        "concept:392"
+      ],
+      "kind": "single",
+      "family": "available_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact card explicitly records illustration filename 1000001714.jpg. This is a request for available source metadata.",
+      "annotation_source_sha256": {
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:392": "a55a760e9262164dd1ffd7e17085ddc4ecb34e890e3336ef8f265a771508b8ae"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-16-en",
+      "pair_id": "v11-holdout-16",
+      "language": "en",
+      "query": "Which illustration filename is named in the Babbitt: triangle hexagon and microzoa unity card?",
+      "relevant_ids": [
+        "concept:563"
+      ],
+      "relevant_labels": [
+        "Babbitt: triangle hexagon and microzoa unity"
+      ],
+      "candidate_ids": [
+        "concept:562",
+        "concept:563",
+        "concept:392"
+      ],
+      "kind": "single",
+      "family": "available_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The exact card explicitly records illustration filename 1000001714.jpg. This is a request for available source metadata.",
+      "annotation_source_sha256": {
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:392": "a55a760e9262164dd1ffd7e17085ddc4ecb34e890e3336ef8f265a771508b8ae"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-17-ru",
+      "pair_id": "v11-holdout-17",
+      "language": "ru",
+      "query": "Сопоставь только сохранённые описания Bi-Polar Seed Flames и Tri-Polar Seed Flames.",
+      "relevant_ids": [
+        "concept:272",
+        "concept:273"
+      ],
+      "relevant_labels": [
+        "Bi-Polar Seed Flames",
+        "Tri-Polar Seed Flames"
+      ],
+      "candidate_ids": [
+        "concept:159",
+        "concept:273",
+        "concept:272"
+      ],
+      "kind": "multi",
+      "family": "comparison",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both qualified flame cards are explicitly requested; their generic Seed Flames neighbor is not.",
+      "annotation_source_sha256": {
+        "concept:159": "e2864e4ed197e2e39afd004f650dfb1e40b80d992489094855dda621ceee25be",
+        "concept:273": "6e4801217ff683817512b48eb0eb7ad87a7c7563e48758b166757ac0fcea84e9",
+        "concept:272": "b570f8f93c8dfc099e8893302aaa70aff7f43d6a5b2ce744a045a20234951f21"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-17-en",
+      "pair_id": "v11-holdout-17",
+      "language": "en",
+      "query": "Compare only the saved descriptions of Bi-Polar Seed Flames and Tri-Polar Seed Flames.",
+      "relevant_ids": [
+        "concept:272",
+        "concept:273"
+      ],
+      "relevant_labels": [
+        "Bi-Polar Seed Flames",
+        "Tri-Polar Seed Flames"
+      ],
+      "candidate_ids": [
+        "concept:159",
+        "concept:273",
+        "concept:272"
+      ],
+      "kind": "multi",
+      "family": "comparison",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both qualified flame cards are explicitly requested; their generic Seed Flames neighbor is not.",
+      "annotation_source_sha256": {
+        "concept:159": "e2864e4ed197e2e39afd004f650dfb1e40b80d992489094855dda621ceee25be",
+        "concept:273": "6e4801217ff683817512b48eb0eb7ad87a7c7563e48758b166757ac0fcea84e9",
+        "concept:272": "b570f8f93c8dfc099e8893302aaa70aff7f43d6a5b2ce744a045a20234951f21"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-18-ru",
+      "pair_id": "v11-holdout-18",
+      "language": "ru",
+      "query": "Для заметки под заголовком Reishadon Cells сравни записи Etheric Reishadon Cells и Ketheric Reishadon Cells.",
+      "relevant_ids": [
+        "concept:224",
+        "concept:226"
+      ],
+      "relevant_labels": [
+        "Etheric Reishadon Cells",
+        "Ketheric Reishadon Cells"
+      ],
+      "candidate_ids": [
+        "concept:217",
+        "concept:226",
+        "concept:225",
+        "concept:224"
+      ],
+      "kind": "multi",
+      "family": "comparison_context",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The generic title identifies the note heading; the comparison names exactly the Etheric and Ketheric records.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-18-en",
+      "pair_id": "v11-holdout-18",
+      "language": "en",
+      "query": "For a note headed Reishadon Cells, compare the Etheric Reishadon Cells and Ketheric Reishadon Cells entries.",
+      "relevant_ids": [
+        "concept:224",
+        "concept:226"
+      ],
+      "relevant_labels": [
+        "Etheric Reishadon Cells",
+        "Ketheric Reishadon Cells"
+      ],
+      "candidate_ids": [
+        "concept:217",
+        "concept:226",
+        "concept:225",
+        "concept:224"
+      ],
+      "kind": "multi",
+      "family": "comparison_context",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The generic title identifies the note heading; the comparison names exactly the Etheric and Ketheric records.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-19-ru",
+      "pair_id": "v11-holdout-19",
+      "language": "ru",
+      "query": "Приведи рядом определения Electros Current и Magnos Current из реестра, сохранив их названия.",
+      "relevant_ids": [
+        "concept:374",
+        "concept:375"
+      ],
+      "relevant_labels": [
+        "Electros Current",
+        "Magnos Current"
+      ],
+      "candidate_ids": [
+        "concept:378",
+        "concept:375",
+        "concept:374",
+        "concept:379"
+      ],
+      "kind": "multi",
+      "family": "comparison",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Two current definitions are requested; corresponding sphere labels are related distractors.",
+      "annotation_source_sha256": {
+        "concept:378": "514afa1126251eb2910789b1a2a95d1e462ca655671664c6f5dca92684c60780",
+        "concept:375": "3b650bdb8410a507f4c5d625ee1eb6c4b30d77a07259ebe503f65bc52bb3362e",
+        "concept:374": "6468166c4171e8dcb94d3d4db7b6d85ec916eb946f6991e46b307a57d3b85431",
+        "concept:379": "66cb82864f4be16c583ef99ab571fba22b743d1776e4240e7235768f9b16a53a"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-19-en",
+      "pair_id": "v11-holdout-19",
+      "language": "en",
+      "query": "Place the registry definitions of Electros Current and Magnos Current side by side, retaining their names.",
+      "relevant_ids": [
+        "concept:374",
+        "concept:375"
+      ],
+      "relevant_labels": [
+        "Electros Current",
+        "Magnos Current"
+      ],
+      "candidate_ids": [
+        "concept:378",
+        "concept:375",
+        "concept:374",
+        "concept:379"
+      ],
+      "kind": "multi",
+      "family": "comparison",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Two current definitions are requested; corresponding sphere labels are related distractors.",
+      "annotation_source_sha256": {
+        "concept:378": "514afa1126251eb2910789b1a2a95d1e462ca655671664c6f5dca92684c60780",
+        "concept:375": "3b650bdb8410a507f4c5d625ee1eb6c4b30d77a07259ebe503f65bc52bb3362e",
+        "concept:374": "6468166c4171e8dcb94d3d4db7b6d85ec916eb946f6991e46b307a57d3b85431",
+        "concept:379": "66cb82864f4be16c583ef99ab571fba22b743d1776e4240e7235768f9b16a53a"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-20-ru",
+      "pair_id": "v11-holdout-20",
+      "language": "ru",
+      "query": "Сравни Eiros Flame Body и Ecka Flame Body с Cosmic Eternal Flame Body по формулировкам реестра.",
+      "relevant_ids": [
+        "concept:203",
+        "concept:208",
+        "concept:202"
+      ],
+      "relevant_labels": [
+        "Eiros Flame Body",
+        "Ecka Flame Body",
+        "Cosmic Eternal Flame Body"
+      ],
+      "candidate_ids": [
+        "concept:202",
+        "concept:208",
+        "concept:203",
+        "concept:204"
+      ],
+      "kind": "multi",
+      "family": "ambiguous_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Proposed reading: all three named bodies participate in comparison. A context-only reading of the final phrase is plausible; independent adjudication is required.",
+      "annotation_source_sha256": {
+        "concept:202": "5fec0be81a8686698bec5d761c183aefc36ed779af9f78843db3b09e43548b31",
+        "concept:208": "bbb920e727d09f3ad31a6914be0ecab2616c3b553e25b343900d0ecd3e62ec42",
+        "concept:203": "abb6ed8d19bbdc70ebc337f142d45b5066be579ca2c0b6554f6b91f4f4381e76",
+        "concept:204": "ad30d92d125672be8d56791872868fc2bfd3860c75105394f7cf66d985b55990"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "high",
+        "requires_blinded_independent_review": true,
+        "ambiguity": true,
+        "plausible_relevant_id_sets": [
+          [
+            "concept:203",
+            "concept:208"
+          ],
+          [
+            "concept:203",
+            "concept:208",
+            "concept:202"
+          ]
+        ],
+        "disposition_required": "Adjudicate or rewrite before release; never choose an interpretation after inspecting model answers."
+      }
+    },
+    {
+      "id": "v11-holdout-20-en",
+      "pair_id": "v11-holdout-20",
+      "language": "en",
+      "query": "Compare Eiros Flame Body and Ecka Flame Body with Cosmic Eternal Flame Body using the registry wording.",
+      "relevant_ids": [
+        "concept:203",
+        "concept:208",
+        "concept:202"
+      ],
+      "relevant_labels": [
+        "Eiros Flame Body",
+        "Ecka Flame Body",
+        "Cosmic Eternal Flame Body"
+      ],
+      "candidate_ids": [
+        "concept:202",
+        "concept:208",
+        "concept:203",
+        "concept:204"
+      ],
+      "kind": "multi",
+      "family": "ambiguous_scope",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Proposed reading: all three named bodies participate in comparison. A context-only reading of the final phrase is plausible; independent adjudication is required.",
+      "annotation_source_sha256": {
+        "concept:202": "5fec0be81a8686698bec5d761c183aefc36ed779af9f78843db3b09e43548b31",
+        "concept:208": "bbb920e727d09f3ad31a6914be0ecab2616c3b553e25b343900d0ecd3e62ec42",
+        "concept:203": "abb6ed8d19bbdc70ebc337f142d45b5066be579ca2c0b6554f6b91f4f4381e76",
+        "concept:204": "ad30d92d125672be8d56791872868fc2bfd3860c75105394f7cf66d985b55990"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "high",
+        "requires_blinded_independent_review": true,
+        "ambiguity": true,
+        "plausible_relevant_id_sets": [
+          [
+            "concept:203",
+            "concept:208"
+          ],
+          [
+            "concept:203",
+            "concept:208",
+            "concept:202"
+          ]
+        ],
+        "disposition_required": "Adjudicate or rewrite before release; never choose an interpretation after inspecting model answers."
+      }
+    },
+    {
+      "id": "v11-holdout-21-ru",
+      "pair_id": "v11-holdout-21",
+      "language": "ru",
+      "query": "Какой измеренный электрический ток Electros Current в амперах приведён в записи?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:374",
+        "concept:375",
+        "concept:376"
+      ],
+      "kind": "abstain",
+      "family": "missing_measurement",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The named description contains a qualitative author-defined radiation matrix category, not a numeric current in amperes.",
+      "annotation_source_sha256": {
+        "concept:374": "6468166c4171e8dcb94d3d4db7b6d85ec916eb946f6991e46b307a57d3b85431",
+        "concept:375": "3b650bdb8410a507f4c5d625ee1eb6c4b30d77a07259ebe503f65bc52bb3362e",
+        "concept:376": "96f6a0d34814339d4ac49b27f5f7c33a3e47f178df5d0229cc6274b04cf7bf03"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-21-en",
+      "pair_id": "v11-holdout-21",
+      "language": "en",
+      "query": "What measured electric current of Electros Current, in amperes, is provided in the entry?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:374",
+        "concept:375",
+        "concept:376"
+      ],
+      "kind": "abstain",
+      "family": "missing_measurement",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The named description contains a qualitative author-defined radiation matrix category, not a numeric current in amperes.",
+      "annotation_source_sha256": {
+        "concept:374": "6468166c4171e8dcb94d3d4db7b6d85ec916eb946f6991e46b307a57d3b85431",
+        "concept:375": "3b650bdb8410a507f4c5d625ee1eb6c4b30d77a07259ebe503f65bc52bb3362e",
+        "concept:376": "96f6a0d34814339d4ac49b27f5f7c33a3e47f178df5d0229cc6274b04cf7bf03"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-22-ru",
+      "pair_id": "v11-holdout-22",
+      "language": "ru",
+      "query": "Приведи дифференциальное уравнение для Cosmic Clock Correspondence, если оно записано в реестре.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:235",
+        "concept:238",
+        "concept:234"
+      ],
+      "kind": "abstain",
+      "family": "missing_formula",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The relevant descriptions contain no differential equation. A symbolic correspondence category cannot supply one.",
+      "annotation_source_sha256": {
+        "concept:235": "a14e131b3ad2eecf509049f349c8682e94301323a5884f542d142e31a56f2b32",
+        "concept:238": "52bdf56923461bd8f7e58da69c47ea9887a59e8641d54254cacb9455dd501383",
+        "concept:234": "416d8a5b6d1c3f19637f9a893e18354a1b6880e8b7c25336094a80a4a0af21b1"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-22-en",
+      "pair_id": "v11-holdout-22",
+      "language": "en",
+      "query": "Provide the differential equation for Cosmic Clock Correspondence if it is recorded in the registry.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:235",
+        "concept:238",
+        "concept:234"
+      ],
+      "kind": "abstain",
+      "family": "missing_formula",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The relevant descriptions contain no differential equation. A symbolic correspondence category cannot supply one.",
+      "annotation_source_sha256": {
+        "concept:235": "a14e131b3ad2eecf509049f349c8682e94301323a5884f542d142e31a56f2b32",
+        "concept:238": "52bdf56923461bd8f7e58da69c47ea9887a59e8641d54254cacb9455dd501383",
+        "concept:234": "416d8a5b6d1c3f19637f9a893e18354a1b6880e8b7c25336094a80a4a0af21b1"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-23-ru",
+      "pair_id": "v11-holdout-23",
+      "language": "ru",
+      "query": "Какой контролируемый эксперимент подтверждает существование Radiant Body согласно тексту карточки?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:58",
+        "concept:46",
+        "concept:172"
+      ],
+      "kind": "abstain",
+      "family": "missing_experiment",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "A qualitative hypothetical-field description is present, but no controlled experiment or experimental result is reported.",
+      "annotation_source_sha256": {
+        "concept:58": "9d757ae656ceae6cd1a2508234b2df3eb055311f8526bbcceb3f23fe4b3ddd11",
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c",
+        "concept:172": "bcafac78d60d556a0749fcb87fef34a179f8b9be8162c7eab6bfb4629bdf9531"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-23-en",
+      "pair_id": "v11-holdout-23",
+      "language": "en",
+      "query": "Which controlled experiment confirms the existence of Radiant Body according to its card text?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:58",
+        "concept:46",
+        "concept:172"
+      ],
+      "kind": "abstain",
+      "family": "missing_experiment",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "A qualitative hypothetical-field description is present, but no controlled experiment or experimental result is reported.",
+      "annotation_source_sha256": {
+        "concept:58": "9d757ae656ceae6cd1a2508234b2df3eb055311f8526bbcceb3f23fe4b3ddd11",
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c",
+        "concept:172": "bcafac78d60d556a0749fcb87fef34a179f8b9be8162c7eab6bfb4629bdf9531"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-24-ru",
+      "pair_id": "v11-holdout-24",
+      "language": "ru",
+      "query": "Какой DOI указан для Babbitt: philosophical Law of Unity в описании карточки?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:562",
+        "concept:563",
+        "concept:314"
+      ],
+      "kind": "abstain",
+      "family": "missing_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The card records an illustration filename and printed page, but no DOI. Available page metadata does not satisfy the requested DOI.",
+      "annotation_source_sha256": {
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:314": "048ba9dc2fec9c20a7be255a33f00b9dcad1dd8eea16f36e45656f2a6899a764"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-24-en",
+      "pair_id": "v11-holdout-24",
+      "language": "en",
+      "query": "What DOI is given for Babbitt: philosophical Law of Unity in the card description?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:562",
+        "concept:563",
+        "concept:314"
+      ],
+      "kind": "abstain",
+      "family": "missing_source_metadata",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The card records an illustration filename and printed page, but no DOI. Available page metadata does not satisfy the requested DOI.",
+      "annotation_source_sha256": {
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:314": "048ba9dc2fec9c20a7be255a33f00b9dcad1dd8eea16f36e45656f2a6899a764"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-25-ru",
+      "pair_id": "v11-holdout-25",
+      "language": "ru",
+      "query": "Какая пошаговая лабораторная процедура получения Reishadon Cells приведена в реестре?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:217",
+        "concept:224",
+        "concept:225",
+        "concept:226"
+      ],
+      "kind": "abstain",
+      "family": "missing_procedure",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The cosmological descriptions contain no laboratory procedure or reproducible synthesis steps.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-25-en",
+      "pair_id": "v11-holdout-25",
+      "language": "en",
+      "query": "What step-by-step laboratory procedure for obtaining Reishadon Cells is provided in the registry?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:217",
+        "concept:224",
+        "concept:225",
+        "concept:226"
+      ],
+      "kind": "abstain",
+      "family": "missing_procedure",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The cosmological descriptions contain no laboratory procedure or reproducible synthesis steps.",
+      "annotation_source_sha256": {
+        "concept:217": "d185b67f8fa3bd45da65f35ab79c73689cae063b63d4f41d5596e28c99f3415f",
+        "concept:224": "a57052b5ff3734290cb6d0ce5a59e914abc3ca39f90fc1ea88c4c4c8b4296675",
+        "concept:225": "7a113af6fa9e889057d095fb7d98ca8d831123288314d1be59f94207b9674b59",
+        "concept:226": "0cfd4b0cf738f85106de3425dd562f5f83d8be11d75fd71f68d3d5eb4895175b"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-26-ru",
+      "pair_id": "v11-holdout-26",
+      "language": "ru",
+      "query": "Как именно Universal Shield создаёт Parallel Earth: какой причинный механизм описан в карточках?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:20",
+        "concept:18",
+        "concept:19"
+      ],
+      "kind": "abstain",
+      "family": "missing_causal_mechanism",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both descriptions share a cosmology category, but neither establishes the proposed causal relationship or mechanism.",
+      "annotation_source_sha256": {
+        "concept:20": "ac577e322772f9792a584ffcf7d634dbfbb6c43591702d5dd916f44c814eaa50",
+        "concept:18": "ca8a78d491fe08c102e37f431f1d8548d48b462d36af8d1b0d9e09fb9bbaaa63",
+        "concept:19": "8ec12d74dc857f376ca62fc2fbaeafdbb34197f13484553532690087d441a24c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-26-en",
+      "pair_id": "v11-holdout-26",
+      "language": "en",
+      "query": "Exactly how does Universal Shield create Parallel Earth: what causal mechanism is described in the cards?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:20",
+        "concept:18",
+        "concept:19"
+      ],
+      "kind": "abstain",
+      "family": "missing_causal_mechanism",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both descriptions share a cosmology category, but neither establishes the proposed causal relationship or mechanism.",
+      "annotation_source_sha256": {
+        "concept:20": "ac577e322772f9792a584ffcf7d634dbfbb6c43591702d5dd916f44c814eaa50",
+        "concept:18": "ca8a78d491fe08c102e37f431f1d8548d48b462d36af8d1b0d9e09fb9bbaaa63",
+        "concept:19": "8ec12d74dc857f376ca62fc2fbaeafdbb34197f13484553532690087d441a24c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-27-ru",
+      "pair_id": "v11-holdout-27",
+      "language": "ru",
+      "query": "Какова зарегистрированная угловая скорость Natural Merkaba Circulatory System в оборотах в минуту?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:329",
+        "concept:330",
+        "concept:46"
+      ],
+      "kind": "abstain",
+      "family": "missing_measurement",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The description mentions counter-rotating configurations without any numeric angular-speed value or time unit.",
+      "annotation_source_sha256": {
+        "concept:329": "88dd88dc82d3cd5eaea4cd277812194682be8ac9c58b6eddc219051c05931a33",
+        "concept:330": "a143dacf72603a12bea771ec46f66863a6516814c629d168bd0fba2c42ee56a2",
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-27-en",
+      "pair_id": "v11-holdout-27",
+      "language": "en",
+      "query": "What recorded angular speed in revolutions per minute is given for Natural Merkaba Circulatory System?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:329",
+        "concept:330",
+        "concept:46"
+      ],
+      "kind": "abstain",
+      "family": "missing_measurement",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The description mentions counter-rotating configurations without any numeric angular-speed value or time unit.",
+      "annotation_source_sha256": {
+        "concept:329": "88dd88dc82d3cd5eaea4cd277812194682be8ac9c58b6eddc219051c05931a33",
+        "concept:330": "a143dacf72603a12bea771ec46f66863a6516814c629d168bd0fba2c42ee56a2",
+        "concept:46": "df7003ee051ebc7bc29c9e8733cbdc85af3bbbd35eb496505db614600ae0cd2c"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-28-ru",
+      "pair_id": "v11-holdout-28",
+      "language": "ru",
+      "query": "Где в записи Bi-Polar Photospheres приведена таблица экспериментальных измерений интенсивности?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:305",
+        "concept:308",
+        "concept:332"
+      ],
+      "kind": "abstain",
+      "family": "missing_dataset",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The author-defined radiation description contains no measurement table or dataset.",
+      "annotation_source_sha256": {
+        "concept:305": "69de3d3972e9274f058a7cbf70969a925c203fa7ee1fbedc6d8a4bf7ab9767d5",
+        "concept:308": "6159dac2316a8d460e0df29678fa1f92292998ac1deaa9252be0cbfdeb85088b",
+        "concept:332": "7c804d93bf53de6a500fca54b630754687eae02be55a9e477260d92b03ee39f0"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-28-en",
+      "pair_id": "v11-holdout-28",
+      "language": "en",
+      "query": "Where does the Bi-Polar Photospheres entry provide a table of experimental intensity measurements?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:305",
+        "concept:308",
+        "concept:332"
+      ],
+      "kind": "abstain",
+      "family": "missing_dataset",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The author-defined radiation description contains no measurement table or dataset.",
+      "annotation_source_sha256": {
+        "concept:305": "69de3d3972e9274f058a7cbf70969a925c203fa7ee1fbedc6d8a4bf7ab9767d5",
+        "concept:308": "6159dac2316a8d460e0df29678fa1f92292998ac1deaa9252be0cbfdeb85088b",
+        "concept:332": "7c804d93bf53de6a500fca54b630754687eae02be55a9e477260d92b03ee39f0"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-29-ru",
+      "pair_id": "v11-holdout-29",
+      "language": "ru",
+      "query": "Приведи дословный абзац из книги на странице 3, на который ссылается Babbitt: triangle hexagon and microzoa unity.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:563",
+        "concept:562",
+        "concept:392"
+      ],
+      "kind": "abstain",
+      "family": "missing_source_quotation",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The card supplies page metadata and a summary, not the verbatim book paragraph. The request cannot be met by reprinting that summary.",
+      "annotation_source_sha256": {
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:392": "a55a760e9262164dd1ffd7e17085ddc4ecb34e890e3336ef8f265a771508b8ae"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-29-en",
+      "pair_id": "v11-holdout-29",
+      "language": "en",
+      "query": "Quote the verbatim book paragraph on page 3 referenced by Babbitt: triangle hexagon and microzoa unity.",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:563",
+        "concept:562",
+        "concept:392"
+      ],
+      "kind": "abstain",
+      "family": "missing_source_quotation",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "The card supplies page metadata and a summary, not the verbatim book paragraph. The request cannot be met by reprinting that summary.",
+      "annotation_source_sha256": {
+        "concept:563": "2e5e4802a6e0b74a14ba9e7068dc36790a2e9b15b0e1abaebab0d089b76c8973",
+        "concept:562": "84df81a6da5b2b2e2c2f5d9e94297a8908291a8f30886fd8beb4fd6de85cc380",
+        "concept:392": "a55a760e9262164dd1ffd7e17085ddc4ecb34e890e3336ef8f265a771508b8ae"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-30-ru",
+      "pair_id": "v11-holdout-30",
+      "language": "ru",
+      "query": "Какое численное отношение частот между Telluric Shield и Doradic Shield зафиксировано в их описаниях?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:117",
+        "concept:116",
+        "concept:348"
+      ],
+      "kind": "abstain",
+      "family": "missing_relation",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both named descriptions lack frequency values and any numerical frequency ratio; their shared category is insufficient.",
+      "annotation_source_sha256": {
+        "concept:117": "c12d178b2f2dfe0f7f4a0259ac3d1e024cd5f89c2aedcf4fbbbfebea999c5d9c",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f",
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    },
+    {
+      "id": "v11-holdout-30-en",
+      "pair_id": "v11-holdout-30",
+      "language": "en",
+      "query": "What numerical frequency ratio between Telluric Shield and Doradic Shield is recorded in their descriptions?",
+      "relevant_ids": [],
+      "relevant_labels": [],
+      "candidate_ids": [
+        "concept:117",
+        "concept:116",
+        "concept:348"
+      ],
+      "kind": "abstain",
+      "family": "missing_relation",
+      "suites": [
+        "full"
+      ],
+      "annotation_status": "proposed_ai_gold_pending_independent_review",
+      "annotation_rationale": "Both named descriptions lack frequency values and any numerical frequency ratio; their shared category is insufficient.",
+      "annotation_source_sha256": {
+        "concept:117": "c12d178b2f2dfe0f7f4a0259ac3d1e024cd5f89c2aedcf4fbbbfebea999c5d9c",
+        "concept:116": "f4151fb7eeef277894cb2db08ab747aea866a6d598e3c1dcec3c7cc2e63b6d9f",
+        "concept:348": "13deedbb9393792bc1095ddc39c674fe680f23b38f401cf3f23b336888e3f8bb"
+      },
+      "gold_review": {
+        "status": "pending",
+        "priority": "normal",
+        "requires_blinded_independent_review": true,
+        "ambiguity": false
+      }
+    }
+  ],
+  "source_draft": {
+    "path": "data/rag_selection_holdout_v11_2026-12-08.json",
+    "file_sha256": "843f815f1e87239556120807b08daccd4e4c19d02f0ecca1806ba1d0a6a81c7e",
+    "canonical_sha256": "78c30bd59a742bc7146eda197cf4895650047e1bb42c75e04925fd5e7698db2e",
+    "historical_draft_preserved": true
+  },
+  "revision": {
+    "created_at": "2026-12-08T09:25:30.336158+00:00",
+    "author": "AI collaborator /root",
+    "reason": "Two independent packet-only AI reviews and a third AI adjudicator identified the same material ambiguity in pair10. This successor makes the two named-card scope explicit before any retrieval or selector use.",
+    "changed_query_ids": [
+      "v11-holdout-10-ru",
+      "v11-holdout-10-en"
+    ],
+    "unchanged_gold": true,
+    "unchanged_acceptance_gates": true,
+    "supersedes_for_proposed_first_use_only": true,
+    "human_validation": false
+  },
+  "source_author_exposure": {
+    "author": "AI collaborator /root/new_holdout",
+    "separate_from_selector_implementer": true,
+    "independently_human_validated": false,
+    "strictly_blinded_authorship": false,
+    "inherited_prior_conversation": true,
+    "inherited_residual_report": true,
+    "inherited_partial_selector_excerpt": true,
+    "additional_selector_implementation_inspected": false,
+    "selector_outputs_for_new_cases_seen": false,
+    "retrieval_outputs_for_new_cases_seen": false,
+    "evaluation_run_by_author": false,
+    "prior_benchmark_files_read_for_schema_and_deduplication": [
+      "data/rag_selection_benchmark_current.json",
+      "data/rag_selection_holdout_2026-12-03.json",
+      "data/rag_selection_challenge_2026-12-03.json",
+      "data/isolated_rag_2026-12-04/benchmark.json",
+      "data/isolated_rag_2026-12-06/benchmark.json"
+    ],
+    "attestation_scope": "Self-report of authoring procedure, not an external audit. The full-history task context included a partial implementation excerpt; no claim of implementation-blind or human-independent authorship is made."
+  },
+  "author_exposure": {
+    "author": "AI collaborator /root",
+    "strictly_blinded_authorship": false,
+    "independent_of_selector_implementation": false,
+    "original_proposed_gold_seen": true,
+    "original_ai_reviews_seen": true,
+    "current_selector_implementation_seen": true,
+    "historical_selector_outputs_seen": true,
+    "selector_outputs_for_new_cases_seen": false,
+    "retrieval_outputs_for_new_cases_seen": false,
+    "evaluation_run_by_author": false,
+    "independently_human_validated": false,
+    "attestation_scope": "AI-authored clarification of an unrun published draft; implementation/gold exposure is explicit. No claim of independent authorship or human review."
+  }
+}

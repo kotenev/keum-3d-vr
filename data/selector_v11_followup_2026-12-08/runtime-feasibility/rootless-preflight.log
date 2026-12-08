@@ -1,0 +1,15 @@
+[101m[97m[ERROR][49m[39m Missing system requirements. Run the following commands to
+[101m[97m[ERROR][49m[39m install the requirements and run this tool again.
+[101m[97m[ERROR][49m[39m Alternatively iptables checks can be disabled with --skip-iptables .
+
+########## BEGIN ##########
+sudo sh -eux <<EOF
+# Install newuidmap & newgidmap binaries
+apt-get install -y uidmap
+# Install iptables
+apt-get install -y iptables
+# Load ip_tables module
+modprobe ip_tables
+EOF
+########## END ##########
+

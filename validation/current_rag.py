@@ -29,9 +29,11 @@ from selection_policy import CONTEXT_VERSION, POLICY_VERSION
 from validation.frozen_rag_archive import bounded_archive, canonical_path, strict_json
 from validation.rag_regression import write_new
 
-MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-07-selector-v10.json")
-PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v9.json")
-PREVIOUS_SHA256 = "f6376ef914191b414374dce87e5341e7d471eb76ef4b8e98acbd605875e727f2"
+MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11.json")
+PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-07-selector-v10.json")
+PREVIOUS_SHA256 = "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee"
+V9_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v9.json")
+V9_MANIFEST_SHA256 = "f6376ef914191b414374dce87e5341e7d471eb76ef4b8e98acbd605875e727f2"
 V8_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v8.json")
 V8_MANIFEST_SHA256 = "053b5fdcfcefa36fa7da7ef8573467f3b10108d49c036abed997b73c505da4f6"
 V7_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v7.json")
@@ -67,14 +69,24 @@ V8_AUDIT = Path("data/selector_v8_bundle_audit_2026-12-06.json")
 V8_AUDIT_SHA256 = "8c2d56cf94cdef6e71717199b4b3eea876789c693113c0f28faa648f39d3caaf"
 V8_EVALUATED_COMMIT = "fb2082980ea4b4bccb9fab50098f627ae4582d57"
 V8_CHECKOUT_COMMIT = "fafbdbeff99daad8172dd5dbb806eefe3df45afe"
-# v9 met its original quality thresholds but still has eight pipeline errors.
-# Its passing gates and mixed comparison with v8 are retained without rescoring.
-PREVIOUS_BUNDLE = Path("data/selector_v9_ci_2026-12-07")
-PREVIOUS_BUNDLE_SHA256 = "2b581550b309dbecfbe2d9e271134e9d280885cecc8af31f85f23755fd454e4e"
-PREVIOUS_AUDIT = Path("data/selector_v9_bundle_audit_2026-12-07.json")
-PREVIOUS_AUDIT_SHA256 = "9d3b00c56d955c30c13c825080290586add8eb0f5b432f0063b882cf7f44f021"
-PREVIOUS_EVALUATED_COMMIT = "f0eee2609c56789bb31114daee69a0426ca10fe1"
-PREVIOUS_CHECKOUT_COMMIT = "2ede73da893abd6a2102fc99e6df597a81bc876f"
+# Historical passing gates do not imply error-free answers. Retain the v9
+# eight-error and v10 seven-error results under their own original identities.
+V9_BUNDLE = Path("data/selector_v9_ci_2026-12-07")
+V9_BUNDLE_SHA256 = "2b581550b309dbecfbe2d9e271134e9d280885cecc8af31f85f23755fd454e4e"
+V9_AUDIT = Path("data/selector_v9_bundle_audit_2026-12-07.json")
+V9_AUDIT_SHA256 = "9d3b00c56d955c30c13c825080290586add8eb0f5b432f0063b882cf7f44f021"
+V9_EVALUATED_COMMIT = "f0eee2609c56789bb31114daee69a0426ca10fe1"
+V9_CHECKOUT_COMMIT = "2ede73da893abd6a2102fc99e6df597a81bc876f"
+PREVIOUS_BUNDLE = Path("data/selector_v10_ci_2026-12-07")
+PREVIOUS_BUNDLE_SHA256 = "d3d7e9130f0aca77eb61edf055b033eaefda289ea8de5025a7e2f27d637e4f18"
+PREVIOUS_AUDIT = Path("data/selector_v10_bundle_audit_2026-12-07.json")
+PREVIOUS_AUDIT_SHA256 = "b4a89b2fce0f25ad07821a5ef0e6c471db9093320f781d0c38fc7b876ab68c41"
+PREVIOUS_EVALUATED_COMMIT = "9cc4f8b27161720d45e0638bfa0546e776990767"
+PREVIOUS_CHECKOUT_COMMIT = "7904a9f13a3cb067a750032366db69b194a03218"
+V10_RESIDUAL_REVIEW = Path("data/selector_v10_residual_review_2026-12-07")
+V10_RESIDUAL_REVIEW_SHA256 = "2a9cf9924b3f5dbc0194b64191bc86c396f65c4d797a9bea99cc7a385367e057"
+PROSPECTIVE_HOLDOUT = Path("data/rag_selection_holdout_v11_2026-12-08.json")
+PROSPECTIVE_HOLDOUT_PACKAGE = Path("data/selector_v11_holdout_2026-12-08")
 ROLE = "exposed_regression_after_two_isolated_failures"
 SUITE_FILES = ("author-catalog.json", "benchmark.json", "declaration.json", "intake.json",
                "model-metadata.json", "protocol.json", "seal.json")
@@ -120,9 +132,9 @@ def checkout_sha(root):
 def previous_manifest(root):
     require(sha(root / PREVIOUS) == PREVIOUS_SHA256, "The published previous implementation checkpoint changed")
     previous = read(root / PREVIOUS)
-    require(previous["previous_freeze_manifest"] == V8_MANIFEST.as_posix() and
-            previous["previous_freeze_manifest_sha256"] == V8_MANIFEST_SHA256,
-            "The published v9 checkpoint must retain its original v8 predecessor")
+    require(previous["previous_freeze_manifest"] == V9_MANIFEST.as_posix() and
+            previous["previous_freeze_manifest_sha256"] == V9_MANIFEST_SHA256,
+            "The published v10 checkpoint must retain its original v9 predecessor")
     require(sha(canonical_path(root, previous["previous_freeze_manifest"])) ==
             previous["previous_freeze_manifest_sha256"], "An earlier implementation checkpoint changed")
     for field in ("historical_manifest_files_sha256", "canonical_inputs_sha256_at_freeze"):
@@ -493,9 +505,17 @@ def original_v8_ci_evaluation(root):
         evaluated_commit=V8_EVALUATED_COMMIT, checkout_commit=V8_CHECKOUT_COMMIT)
 
 
+def original_v9_ci_evaluation(root):
+    """Retain the passing v9 gates and its eight original pipeline errors."""
+    return _retained_ci_evaluation(root, version="v9", manifest_path=V9_MANIFEST,
+        manifest_sha256=V9_MANIFEST_SHA256, bundle_path=V9_BUNDLE, bundle_sha256=V9_BUNDLE_SHA256,
+        audit_path=V9_AUDIT, audit_sha256=V9_AUDIT_SHA256,
+        evaluated_commit=V9_EVALUATED_COMMIT, checkout_commit=V9_CHECKOUT_COMMIT)
+
+
 def previous_ci_evaluation(root):
-    """Retain the complete observed v9 evaluation without re-scoring it with v10."""
-    return _retained_ci_evaluation(root, version="v9", manifest_path=PREVIOUS,
+    """Retain complete observed v10 results without re-scoring them with v11."""
+    return _retained_ci_evaluation(root, version="v10", manifest_path=PREVIOUS,
         manifest_sha256=PREVIOUS_SHA256, bundle_path=PREVIOUS_BUNDLE, bundle_sha256=PREVIOUS_BUNDLE_SHA256,
         audit_path=PREVIOUS_AUDIT, audit_sha256=PREVIOUS_AUDIT_SHA256,
         evaluated_commit=PREVIOUS_EVALUATED_COMMIT, checkout_commit=PREVIOUS_CHECKOUT_COMMIT)
@@ -516,14 +536,22 @@ def historical_bindings(root, previous):
     original_v6 = original_v6_ci_evaluation(root)
     original_v7 = original_v7_ci_evaluation(root)
     original_v8 = original_v8_ci_evaluation(root)
+    original_v9 = original_v9_ci_evaluation(root)
     preceding = previous_ci_evaluation(root)
-    for directory in (V4_EVALUATION, V4_INTEGRATION, V7_BUNDLE, V8_BUNDLE, PREVIOUS_BUNDLE):
+    # This review was published after the v10 freeze. Anchor its initial
+    # complete inventory before first including it in a v11 checkpoint.
+    residual_inventory = {path.relative_to(root / V10_RESIDUAL_REVIEW).as_posix(): sha(path)
+                          for path in sorted((root / V10_RESIDUAL_REVIEW).rglob("*")) if path.is_file()}
+    require(digest(residual_inventory) == V10_RESIDUAL_REVIEW_SHA256,
+            "The published complete v10 residual review changed")
+    for directory in (V4_EVALUATION, V4_INTEGRATION, V7_BUNDLE, V8_BUNDLE, V9_BUNDLE, PREVIOUS_BUNDLE, V10_RESIDUAL_REVIEW):
         for path in sorted((root / directory).rglob("*")):
             if path.is_file():
                 name = path.relative_to(root).as_posix()
                 evaluations[name] = sha(canonical_path(root, name))
     evaluations[V7_AUDIT.as_posix()] = sha(root / V7_AUDIT)
     evaluations[V8_AUDIT.as_posix()] = sha(root / V8_AUDIT)
+    evaluations[V9_AUDIT.as_posix()] = sha(root / V9_AUDIT)
     evaluations[PREVIOUS_AUDIT.as_posix()] = sha(root / PREVIOUS_AUDIT)
     old_manifests = {path.relative_to(root).as_posix(): sha(path)
                      for path in sorted((root / "data").glob("rag_selection_policy_freeze_*.json"))
@@ -531,7 +559,20 @@ def historical_bindings(root, previous):
     require(PREVIOUS.as_posix() in old_manifests and
             "data/rag_selection_policy_freeze_2026-12-04-attribution.json" in old_manifests,
             "Both prior implementation checkpoints are required")
-    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, original_v7, original_v8, preceding
+    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding
+
+
+def prospective_holdout_bindings(root):
+    """Freeze this unrun draft as a draft; a reviewed release uses new files."""
+    benchmark = read(root / PROSPECTIVE_HOLDOUT)
+    require(benchmark.get("evaluation_status") == "blocked_pending_independent_gold_review_and_implementation_freeze"
+            and benchmark.get("independent_human_validation") is False
+            and benchmark.get("independent_holdout") is False,
+            "The published prospective draft must not be relabelled as reviewed or evaluated")
+    paths = [root / PROSPECTIVE_HOLDOUT]
+    paths.extend(path for path in (root / PROSPECTIVE_HOLDOUT_PACKAGE).rglob("*") if path.is_file())
+    return {path.relative_to(root).as_posix(): sha(canonical_path(root, path.relative_to(root).as_posix()))
+            for path in sorted(paths)}
 
 
 def freeze(root=ROOT):
@@ -543,7 +584,7 @@ def freeze(root=ROOT):
     for contract in contracts.values():
         validate_benchmark(read(root / contract["benchmark"]), graph)
     bindings = implementation_files(root, previous)
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding = historical_bindings(root, previous)
     inherited = {key: value for key, value in previous.items()
                  if key not in {"previous_exposed_evaluation", "previous_integration_evaluation"}}
     manifest = {**inherited, "schema": "keum.rag_implementation_freeze.v1",
@@ -560,12 +601,15 @@ def freeze(root=ROOT):
                 "original_v6_ci_evaluation": original_v6,
                 "original_v7_ci_evaluation": original_v7,
                 "original_v8_ci_evaluation": original_v8,
+                "original_v9_ci_evaluation": original_v9,
                 "previous_ci_evaluation": preceding,
                 "isolated_suite_files_sha256": {name: value for contract in contracts.values() for name, value in contract["files_sha256"].items()},
                 "canonical_inputs_sha256_at_freeze": {name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS},
                 "suites": contracts, "independent_holdout": False, "independent_human_validation": False,
+                "prospective_holdout_files_sha256": prospective_holdout_bindings(root),
+                "prospective_holdout_status": "unrun_draft_pending_independent_gold_review",
                 "implementer_had_read_challenge_cases_at_freeze": True,
-                "change_scope": "Selector v10 extends generic angular-speed unit and grammatical recognition with dimensional and negation checks. The prompt, catalog, model, inference options, benchmark gold, budgets and thresholds are unchanged. Complete v9 live evidence is retained with its passing gates and eight pipeline errors, while v8 and earlier failures remain separately identified. A source-bound metadata review and diagnostic-preserving bibliography workflow are updated independently of selection behavior.",
+                "change_scope": "Selector v11 adds conservative subject, exact-title, topic/page and comparison-scope contracts plus explicit model guidance. Historical catalog, questions, gold, model, inference options, budgets and thresholds remain unchanged. Complete v10 live evidence and its seven pipeline errors remain historical results; policy replay is a separate counterfactual, not new inference. A new bilingual holdout has proposed AI labels and requires independent review before confirmatory use. Blinded gold packets and preregistered controlled-repeat tooling do not assert completed human review or model experiments.",
                 "runtime_identity": runtime_identity(),
                 "validation": {"live_regression_status": "not_run_at_implementation_freeze", "independent_human_validation": False},
                 "independent_evaluation_status": "Both first isolated-author evaluations failed; their original artifacts, gold and gates are preserved. All current uses are exposed regressions."}
@@ -593,7 +637,7 @@ def verify(root=ROOT):
     bindings = implementation_files(root, previous)
     require(bindings == manifest["implementation_files_sha256"] and digest(bindings) == manifest["implementation_digest_sha256"],
             "Current implementation, helper, test or workflow differs from freeze")
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding = historical_bindings(root, previous)
     require(failures == manifest["historical_failure_files_sha256"] and
             evaluations == manifest["historical_evaluation_files_sha256"] and
             checkpoints == manifest["historical_manifest_files_sha256"] and
@@ -602,11 +646,15 @@ def verify(root=ROOT):
             original_v6 == manifest["original_v6_ci_evaluation"] and
             original_v7 == manifest["original_v7_ci_evaluation"] and
             original_v8 == manifest["original_v8_ci_evaluation"] and
+            original_v9 == manifest["original_v9_ci_evaluation"] and
             preceding == manifest["previous_ci_evaluation"] and
             "previous_exposed_evaluation" not in manifest and "previous_integration_evaluation" not in manifest,
             "Historical evidence binding set changed")
     require({name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS} == manifest["canonical_inputs_sha256_at_freeze"],
             "Canonical graph inputs changed")
+    require(manifest.get("prospective_holdout_files_sha256") == prospective_holdout_bindings(root) and
+            manifest.get("prospective_holdout_status") == "unrun_draft_pending_independent_gold_review",
+            "Prospective holdout draft or exposure declaration changed")
     contracts = {name: suite_contract(name, root) for name in SUITES}
     require(contracts == manifest["suites"] and {name: value for contract in contracts.values()
             for name, value in contract["files_sha256"].items()} == manifest["isolated_suite_files_sha256"],

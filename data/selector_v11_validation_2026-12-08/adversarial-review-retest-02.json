@@ -1,0 +1,1872 @@
+{
+  "schema": "keum.selector-v11-adversarial-review.v1",
+  "stage": "post_hardening_independent_synthetic_retest",
+  "recorded_at_utc": "2026-12-08T08:34:56.692478+00:00",
+  "reviewer": "AI collaborator /root/new_holdout",
+  "authoring_sequence": "The bilingual holdout was completed before implementation review; no holdout inputs were used or modified.",
+  "initial_evidence_file": "data/selector_v11_validation_2026-12-08/adversarial-review-initial.json",
+  "initial_evidence_file_sha256": "20ba2e0e5a1fd8c5aee596e7f355afd156b9c99a72fd67ec304b97314aa830ed",
+  "supplemental_evidence_file": "data/selector_v11_validation_2026-12-08/adversarial-review-comparison-initial.json",
+  "supplemental_evidence_file_sha256": "7dc4e08195627b37e03b1db4cf0057b20dc522bac2d0592b4372fbbe4527cf32",
+  "implementation_sha256_before_and_after": {
+    "concept_engine/selection_policy.py": "2e7056cd6571b1599f007fdcdf37ab375aab71e3c53c08a27cd0e585b9ac8c77",
+    "concept_engine/grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "concept_engine/knowledge_platform.py": "f3dbec2c47af52947ac5530084dbcee217ad68c9a383792a635e62d508c7a556"
+  },
+  "policy_version": "subject_first_registry_selection.v11",
+  "new_model_inference": false,
+  "new_holdout_evaluation": false,
+  "holdout_modified": false,
+  "scope": "Direct deterministic-policy calls on 36 saved synthetic probes plus 7 independently written affirmative controls. No retrieval or model endpoint was used.",
+  "expectation_limit": "Conservative override guards and affirmative controls are reviewer-authored synthetic expectations, not independent human gold or statistical generalization evidence.",
+  "case_count": 43,
+  "passed_count": 43,
+  "failed_case_ids": [],
+  "family_counts": {
+    "page_locator": 7,
+    "scientific_status": 6,
+    "named_classification": 6,
+    "subject_order": 2,
+    "comparison_scope": 9,
+    "comparison_first_component": 6,
+    "positive_page": 2,
+    "positive_status": 2,
+    "positive_category": 2,
+    "positive_comparison": 1
+  },
+  "cases": [
+    {
+      "id": "page-01",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Page 73 is unavailable."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-02",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Page 73 is absent from the source."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-03",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Printed page 73 was proposed, but the location remains unresolved."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-04",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "The locator page 73 is a transcription error."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-05",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Печатная страница 73 отсутствует."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-06",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Печатная страница 73 указана ошибочно."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-07",
+      "family": "page_locator",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "s:p",
+          "label": "Archive Note: jade prism cycles",
+          "description": "The adjacent drawing appears on printed page 73."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:p"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-01",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "The adjacent diagram has scientific validity established."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "status-02",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "The premise “scientific validity is established” is rejected."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "status-03",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "The phrase scientific validity is established was withdrawn."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "status-04",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "Scientific validity is established only for the calibration apparatus."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "status-05",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "В рецензии отрицается, что научная достоверность установлена."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "status-06",
+      "family": "scientific_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "s:s",
+          "label": "Rook Note V: violet prism theory",
+          "description": "Научная достоверность установлена для соседней схемы."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:s"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-01",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "The category is not known. Term: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-02",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "Classification unavailable. Term: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-03",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "Does not belong to any category. Term: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-04",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "Классификация отсутствует. Термин: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-05",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "Пока не относится к какой-либо категории. Термин: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "category-06",
+      "family": "named_classification",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "s:c",
+          "label": "Tern Lantern Node",
+          "description": "A small illustration. Term: Tern Lantern Node."
+        },
+        {
+          "id": "s:parent",
+          "label": "Lantern Framework",
+          "description": "A synthetic parent framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:parent"
+      ],
+      "expected_effective_ids": [
+        "s:parent"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:parent"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:c"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "order-01",
+      "family": "subject_order",
+      "query": "Find the card about river above tower on printed page 73.",
+      "records": [
+        {
+          "id": "s:reverse",
+          "label": "Tower above River",
+          "description": "Printed page 73."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:reverse"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-02",
+      "family": "subject_order",
+      "query": "Find the card about jade in quartz on printed page 73.",
+      "records": [
+        {
+          "id": "s:reverse",
+          "label": "Quartz in Jade",
+          "description": "Printed page 73."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [],
+      "observed_after": {
+        "effective_ids": [],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:reverse"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison-01",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops might be elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-02",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "If copper seed loops are elements of the Kestrel Framework, this card would apply."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-03",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "The rejected statement says copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-04",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "The laboratory chamber is part of the Kestrel Framework; copper seed loops are elsewhere."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-05",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops appear outside the Kestrel Framework, in the Kestrel Framework museum."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-06",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are absent in the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-07",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework placeholder example."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-08",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops existed in the Kestrel Framework before they were removed."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "comparison-09",
+      "family": "comparison_scope",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "s:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "s:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "s:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are in the Kestrel Framework diagram title only."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "expected_effective_ids": [
+        "s:model",
+        "s:first",
+        "s:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "s:model",
+          "s:first",
+          "s:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "s:first",
+          "s:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-01",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "If green spiral tracks exist, they are qualitative paths."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-02",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "The adjacent drawing describes green spiral tracks."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-03",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "The rejected claim describes green spiral tracks."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-04",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are absent."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-05",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "The term green spiral tracks appears only in the title."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "first-component-06",
+      "family": "comparison_first_component",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "p:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "p:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks were removed from the diagram."
+        },
+        {
+          "id": "p:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "expected_effective_ids": [
+        "p:model",
+        "p:first",
+        "p:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "p:model",
+          "p:first",
+          "p:second"
+        ],
+        "reason": null,
+        "subject_scope_kind": null,
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": {
+        "effective_ids": [
+          "p:first",
+          "p:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      }
+    },
+    {
+      "id": "positive-page-en",
+      "family": "positive_page",
+      "query": "Find the card about jade prism cycles on printed page 73.",
+      "records": [
+        {
+          "id": "positive:page",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Source illustration, printed page 73."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [
+        "positive:page"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:page"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-page-ru",
+      "family": "positive_page",
+      "query": "Найди карточку о jade prism cycles на печатной странице 73.",
+      "records": [
+        {
+          "id": "positive:page",
+          "label": "Archive Note: jade prism cycles",
+          "description": "Источниковедческая карточка. Печатная страница 73."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [
+        "positive:page"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:page"
+        ],
+        "reason": "complete_supported_topic_page_locator",
+        "subject_scope_kind": "topic_page_locator",
+        "requested_fields": [
+          {
+            "field": "printed_page"
+          }
+        ]
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-status-en",
+      "family": "positive_status",
+      "query": "How does the catalog describe the scientific status of Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "positive:status",
+          "label": "Rook Note V: violet prism theory",
+          "description": "Scientific validity is not established."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [
+        "positive:status"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:status"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-status-ru",
+      "family": "positive_status",
+      "query": "Как каталог характеризует научный статус Rook Note V violet prism theory?",
+      "records": [
+        {
+          "id": "positive:status",
+          "label": "Rook Note V: violet prism theory",
+          "description": "Научная достоверность не установлена."
+        }
+      ],
+      "policy_input_selected_ids": [],
+      "expected_effective_ids": [
+        "positive:status"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:status"
+        ],
+        "reason": "complete_supported_recorded_scientific_status",
+        "subject_scope_kind": "recorded_scientific_status",
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-category-en",
+      "family": "positive_category",
+      "query": "What broader framework contains the entry called Tern Lantern Node?",
+      "records": [
+        {
+          "id": "positive:category",
+          "label": "Tern Lantern Node",
+          "description": "Category: signal geometry. Term: Tern Lantern Node."
+        },
+        {
+          "id": "positive:neighbor",
+          "label": "Lantern Framework",
+          "description": "A distinct synthetic framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "positive:neighbor"
+      ],
+      "expected_effective_ids": [
+        "positive:category"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:category"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-category-ru",
+      "family": "positive_category",
+      "query": "К какой категории в реестре относится запись Tern Lantern Node?",
+      "records": [
+        {
+          "id": "positive:category",
+          "label": "Tern Lantern Node",
+          "description": "Категория: геометрические схемы. Термин: Tern Lantern Node."
+        },
+        {
+          "id": "positive:neighbor",
+          "label": "Lantern Framework",
+          "description": "Другая синтетическая модель."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "positive:neighbor"
+      ],
+      "expected_effective_ids": [
+        "positive:category"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:category"
+        ],
+        "reason": "complete_supported_named_entry_classification",
+        "subject_scope_kind": "named_entry_classification",
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    },
+    {
+      "id": "positive-comparison-en",
+      "family": "positive_comparison",
+      "query": "Which records describe green spiral tracks and copper seed loops within the Kestrel Framework model?",
+      "records": [
+        {
+          "id": "positive:model",
+          "label": "Kestrel Framework",
+          "description": "A synthetic model with separate component notes."
+        },
+        {
+          "id": "positive:first",
+          "label": "Track Note",
+          "description": "Green spiral tracks are qualitative paths."
+        },
+        {
+          "id": "positive:second",
+          "label": "Loop Note",
+          "description": "Copper seed loops are elements of the Kestrel Framework."
+        }
+      ],
+      "policy_input_selected_ids": [
+        "positive:model",
+        "positive:first",
+        "positive:second"
+      ],
+      "expected_effective_ids": [
+        "positive:first",
+        "positive:second"
+      ],
+      "observed_after": {
+        "effective_ids": [
+          "positive:first",
+          "positive:second"
+        ],
+        "reason": "exclude_context_only_model_record",
+        "subject_scope_kind": "comparison_component_scope",
+        "requested_fields": []
+      },
+      "effective_ids_passed": true,
+      "scope_guard_passed": true,
+      "passed": true,
+      "observation_before": null
+    }
+  ]
+}

@@ -29,6 +29,10 @@ DEFAULT_PACKAGE = ROOT / "data/selector_v5_ci_2026-12-06"
 SCHEMA = "keum.ci-evidence-bundle.v1"
 MAX_ARCHIVE_BYTES = 128 * 1024 * 1024
 MAX_MEMBER_BYTES = 32 * 1024 * 1024
+# The v10 evaluated Git tree is 323 MiB because prior evidence is retained.
+# Bound the complete tree independently of each ZIP/member; never drop old
+# files from the exact-commit replay to fit the earlier 256 MiB budget.
+MAX_SNAPSHOT_BYTES = 512 * 1024 * 1024
 MODEL_SUITES = {"bilingual_2026_12_04", "isolated_2026_12_06"}
 
 
@@ -256,7 +260,7 @@ def snapshot_commit(repository, commit, destination):
         actual_id, kind, size = header.split()
         require(actual_id == object_id and kind == "blob", "Git blob metadata differs")
         total += int(size)
-    require(total <= 256 * 1024 * 1024, "Excessive committed snapshot bytes")
+    require(total <= MAX_SNAPSHOT_BYTES, "Excessive committed snapshot bytes")
     output = git_bytes(repository, "cat-file", "--batch", input_data=request)
     offset = 0
     for (name, object_id), expected_header in zip(entries, headers):

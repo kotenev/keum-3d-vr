@@ -26,49 +26,13 @@ jobs:
           sudo apt-get install -y poppler-utils
           command -v pdfinfo
           command -v pdftotext
-      - name: Verify versioned selector and exposed regression inputs
+      - name: Verify immutable selector v10 and explicit atmospheric CI extension
         id: selector-preflight
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python -m validation.current_rag verify
-          python - <<'PY'
-          import hashlib, json, os, subprocess
-          from datetime import datetime, timezone
-          from pathlib import Path
-          manifest_path = Path("data/rag_selection_policy_freeze_2026-12-07-selector-v10.json")
-          manifest = json.loads(manifest_path.read_text())
-          assert manifest["schema"] == "keum.rag_implementation_freeze.v1"
-          expected = manifest["implementation_files_sha256"]
-          actual = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in expected}
-          assert actual == expected, "Current RAG implementation differs from its versioned manifest"
-          digest = hashlib.sha256(json.dumps(actual, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-          assert digest == manifest["implementation_digest_sha256"]
-          challenge_sha = hashlib.sha256(Path(manifest["challenge_path"]).read_bytes()).hexdigest()
-          assert challenge_sha == manifest["challenge_file_sha256_announced_before_implementation"]
-          assert manifest["implementer_had_read_challenge_cases_at_freeze"] is True
-          assert manifest["evaluation_role"] == "exposed_regression_after_two_isolated_failures"
-          previous_path = Path(manifest["previous_freeze_manifest"])
-          assert hashlib.sha256(previous_path.read_bytes()).hexdigest() == manifest["previous_freeze_manifest_sha256"]
-          for name, expected_sha in manifest["historical_failure_files_sha256"].items():
-              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected_sha, "Historical failed-run archive changed"
-          for name, expected_sha in manifest["historical_evaluation_files_sha256"].items():
-              assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected_sha, "Historical evaluation or recorded-response counterfactual changed"
-          record = {"status": "passed", "verified_at": datetime.now(timezone.utc).isoformat(),
-                    "workflow_head_sha": os.environ["SOURCE_HEAD_SHA"],
-                    "checkout_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-                    "implementation_digest_sha256": digest,
-                    "freeze_manifest_file_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
-                    "challenge_file_sha256": challenge_sha,
-                    "evaluation_role": manifest["evaluation_role"],
-                    "implementer_had_read_challenge_cases_at_freeze": True,
-                    "previous_freeze_manifest_sha256": manifest["previous_freeze_manifest_sha256"],
-                    "scope": "current release byte binding before model setup; exposed regression after inspecting original failed suites; not independent human validation"}
-          out = Path("build/rag-evaluation/challenge-preflight.json")
-          out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-          print(json.dumps(record))
-          PY
+          python -m unittest ci_support.test_atmosphere_rag_extension -v
+          python -m ci_support.atmosphere_rag_extension --output build/rag-evaluation/challenge-preflight.json
       - name: Graph and claim unit tests
         id: graph-unit
         run: |
@@ -291,6 +255,8 @@ jobs:
             data/rag_selection_policy_freeze_2026-12-03.json
             data/rag_selection_policy_freeze_2026-12-04.json
             data/rag_selection_policy_freeze_2026-12-07-selector-v10.json
+            data/atmosphere_ci_2026-12-08/rag-workflow-extension.json
+            ci_support/
             /tmp/keum-compose.log
             /tmp/index.json
             /tmp/semantic.json

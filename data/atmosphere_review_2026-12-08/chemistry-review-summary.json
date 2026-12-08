@@ -1,0 +1,66 @@
+{
+  "scope": "Independent chemistry, ionosphere and coupling review; numerical/model implementation checks, not observational validation",
+  "changed_files_sha256": {
+    "labs/concave/advanced/chemistry.py": "2a1bb51281da39274903d9bd8c765b28969fadef3af3d00a259ef2064ed4f862",
+    "labs/concave/advanced/ionosphere.py": "fec4b7bfabc25c9fdf5945f1d27e6f58c05ee78ee8921e9460e42a0380dd1bde",
+    "labs/concave/advanced/test_chemistry.py": "576c0c6e79a554ec80737e52292893193d1c4a58fc3455ceaa91f5b88097ffc1",
+    "labs/concave/advanced/test_ionosphere.py": "97ae7a6a4838c077e2b0e5681f264721a8fb9954cca6ea7cd77035f502eca3b7"
+  },
+  "findings_fixed": [
+    {
+      "id": "CHEM-1",
+      "impact": "A disabled/scaled radiative channel was inconsistent with its returned instantaneous photon emissivity",
+      "reproduction_before": {
+        "A_6300_multiplier": 0,
+        "kinetic_rate_m3_s": 0,
+        "instantaneous_photons_m3_s": 5630,
+        "integrated_photons_m3": 0
+      },
+      "fix": "Compute instantaneous line photons and power from the same evaluated final reaction rates as the kinetic RHS",
+      "regression": "Analytic unimolecular decay at rate multipliers 0, 0.25, 2 with matching populations, instantaneous and integrated photons and energy"
+    },
+    {
+      "id": "CHEM-2",
+      "impact": "Custom photolysis reactions lost integrated event counts when reaction ID differed from forcing-channel photolysis_id",
+      "fix": "Select integrated photolysis events by reaction kind and return them under reaction identifiers",
+      "regression": "Renamed ozone reaction retains analytic parent-loss/event identity"
+    },
+    {
+      "id": "ION-AUDIT-1",
+      "impact": "Ionosphere wrapper discarded layer retry records and labelled every solve BDF even when shared solver accepted Radau fallback",
+      "fix": "Carry actual solver method, layer indices, rejected attempts, retry counts and positivity bound; preserve retries across reference-experiment intervals",
+      "regression": "Controlled first-layer BDF failure followed by actual Radau acceptance with independently indexed second-layer BDF"
+    }
+  ],
+  "verification": {
+    "baseline_tests": 45,
+    "final_tests": 48,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "final_duration_s": 29.397,
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest labs.concave.advanced.test_chemistry labs.concave.advanced.test_ionosphere labs.concave.advanced.test_coupled -v",
+    "test_log": "/workspace/scratch/a1dd69133685/chemistry-review-final.log",
+    "quenching_replay": {
+      "scope": "Chemical replay of fixed archived n/T/J; radiation is not recalculated",
+      "max_atom_or_charge_relative_error": 3.720256674681565e-15,
+      "projection_absolute_m3": 1.5230484600403643e-09,
+      "O1D_layer_6_m3": 3.43218597512823e-13,
+      "rejected_attempts": 0
+    },
+    "diff_check": "passed"
+  },
+  "unchanged": [
+    "Reaction network and coefficients",
+    "Signed polynomial Newton continuation and original positivity threshold",
+    "coupled.py",
+    "Historical validation files",
+    "Generated gallery/docs/manifests"
+  ],
+  "limits": [
+    "Review does not establish completeness of atmospheric chemistry or observational agreement",
+    "BDF and Radau are checked for physical admissibility but are not intrinsically positivity preserving",
+    "Prescribed temperatures do not close thermochemical energy balance",
+    "Ion/electron transport, secondary electrons and complete plasma energetics remain outside the enumerated model"
+  ]
+}

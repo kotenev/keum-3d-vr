@@ -1,4 +1,4 @@
-"""Apply the current policy to all 216 original v10 responses, without inference.
+"""Apply the current policy to a complete preserved release, without inference.
 
 This explicitly counterfactual replay permits changed request hints, unlike an
 exact historical audit. Questions, gold, retrieval, visible text, raw response
@@ -38,14 +38,19 @@ IMMUTABLE_CASE_FIELDS = (
 )
 
 
-def load_sources(root=ROOT):
+def load_sources(root=ROOT, source_release="v10"):
     root = Path(root).resolve()
-    review_path = safe_path(root, REVIEW)
-    require(sha(review_path.read_bytes()) == REVIEW_SHA256, "Original complete review changed")
-    review = read(review_path)
-    source = review["sources"]["v10"]
+    require(source_release in {"v10", "v11"}, "Only explicitly preserved source releases are allowed")
+    if source_release == "v10":
+        review_path = safe_path(root, REVIEW)
+        require(sha(review_path.read_bytes()) == REVIEW_SHA256, "Original complete review changed")
+        review = read(review_path)
+    else:
+        from validation.current_rag import development_parent_v11
+        review = development_parent_v11(root)
+    source = review["sources"][source_release]
     bundle = safe_path(root, source["bundle"]["path"])
-    require(sha(bundle.read_bytes()) == source["bundle"]["sha256"], "Original v10 bundle changed")
+    require(sha(bundle.read_bytes()) == source["bundle"]["sha256"], "Original source bundle changed")
     require(set(source["original_reports"]) == set(BENCHMARKS), "All five original suites required")
     reports, archives = {}, {}
     for suite, spec in source["original_reports"].items():
@@ -107,7 +112,7 @@ def compare_cases(original, replay):
     return comparisons
 
 
-def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
+def replay(root=ROOT, *, require_frozen=False, reports_dir=None, source_release="v10"):
     root = Path(root).resolve()
     require(root == ROOT, "Replay executes this checkout only; use an isolated process for a different root")
     if reports_dir is not None:
@@ -117,7 +122,7 @@ def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
     if require_frozen:
         from validation.current_rag import verify
         freeze = verify(root)
-    review, sources = load_sources(root)
+    review, sources = load_sources(root, source_release)
     graph = build()
     bindings = {name: sha((root / "concept_engine" / name).read_bytes()) for name in IMPLEMENTATION_FILES}
     rows, suites, preflights = [], {}, {}
@@ -151,7 +156,7 @@ def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
                       benchmark_file_sha256=sha(path.read_bytes()), new_model_inference=False,
                       replay_source_report_sha256=digest(original),
                       replay_source_implementation_sha256=original["implementation_sha256"],
-                      replay_scope="counterfactual_v11_policy_on_original_v10_responses_not_new_inference")
+                      replay_scope="counterfactual_current_policy_on_original_" + source_release + "_responses_not_new_inference")
         preflights[suite] = result
         suites[suite] = {
             "benchmark": BENCHMARKS[suite], "benchmark_file_sha256": sha(path.read_bytes()),
@@ -169,8 +174,10 @@ def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
         require(verify(root) == freeze, "Freeze changed during policy replay")
     counts = {key: sum(suite[key] for suite in suites.values()) for key in
               ("case_count", "raw_completed", "raw_exact", "pipeline_exact_before", "pipeline_exact_after")}
-    require((counts["raw_completed"], counts["raw_exact"], counts["pipeline_exact_before"]) == (215, 205, 209),
-            "Historical counts differ from the independently recounted v10 result")
+    expected_counts = ((215, 205, 209) if source_release == "v10" else
+                       (review["raw_completed"], review["raw_exact"], review["pipeline_exact"]))
+    require((counts["raw_completed"], counts["raw_exact"], counts["pipeline_exact_before"]) == expected_counts,
+            "Historical counts differ from the independently recounted source result")
     residual = {(row["suite"], row["id"]) for row in review["remaining_pipeline_errors"]}
     fixes = [row for row in rows if (row["suite"], row["id"]) in residual and row["pipeline_exact_after"]]
     regressions = [row for row in rows if row["pipeline_exact_before"] and not row["pipeline_exact_after"]]
@@ -179,6 +186,10 @@ def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
         reports_dir.mkdir(parents=True, exist_ok=False)
         for suite, report in preflights.items():
             write_new(reports_dir / (suite + ".json"), report)
+    source_review, source_review_sha = REVIEW, REVIEW_SHA256
+    if source_release == "v11":
+        from validation.current_rag import V11_DEVELOPMENT_PARENT, V11_DEVELOPMENT_PARENT_SHA256
+        source_review, source_review_sha = V11_DEVELOPMENT_PARENT.as_posix(), V11_DEVELOPMENT_PARENT_SHA256
     return {
         "schema": "keum.selector-v11-policy-only-replay.v1",
         "status": "reproduced", "policy_version": POLICY_VERSION,
@@ -186,9 +197,10 @@ def replay(root=ROOT, *, require_frozen=False, reports_dir=None):
         "gold_changed": False, "thresholds_changed": False,
         "independent_holdout": False, "independent_human_validation": False,
         "causal_prompt_effect_established": False,
-        "scope": "Counterfactual current policy on all original v10 responses; no future raw-model improvement is established.",
-        "source_review": REVIEW, "source_review_sha256": REVIEW_SHA256,
-        "source_reports": review["sources"]["v10"]["original_reports"],
+        "scope": "Counterfactual current policy on all original " + source_release + " responses; no future raw-model improvement is established.",
+        "source_release": source_release,
+        "source_review": source_review, "source_review_sha256": source_review_sha,
+        "source_reports": review["sources"][source_release]["original_reports"],
         "implementation_sha256": bindings,
         "freeze_manifest_sha256": freeze["manifest_sha256"] if freeze else None,
         "candidate_preflight_reports_sha256": {name: digest(value) for name, value in preflights.items()},
@@ -206,17 +218,23 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--require-frozen", action="store_true")
     parser.add_argument("--require-seven-fixes", action="store_true")
+    parser.add_argument("--source-release", choices=("v10", "v11"), default="v10")
+    parser.add_argument("--require-all-source-errors-fixed", action="store_true")
     parser.add_argument("--reports-dir", type=Path,
                         help="New directory for all five bound no-inference candidate preflights")
     args = parser.parse_args(argv)
     from validation.current_rag import output_location
     output = output_location(args.out, ROOT)
-    result = replay(require_frozen=args.require_frozen, reports_dir=args.reports_dir)
+    result = replay(require_frozen=args.require_frozen, reports_dir=args.reports_dir, source_release=args.source_release)
     write_new(output, result)
     print(json.dumps({key: result[key] for key in ("status", "counts", "residual_fixed_count",
                      "new_pipeline_regressions", "all_original_gates_passed", "new_model_inference")}, indent=2))
-    return int(args.require_seven_fixes and (result["residual_fixed_count"] != 7 or
-               result["new_pipeline_regressions"] or not result["all_original_gates_passed"]))
+    common_failure = result["new_pipeline_regressions"] or not result["all_original_gates_passed"]
+    return int(bool(
+        (args.require_seven_fixes and (result["residual_fixed_count"] != 7 or common_failure)) or
+        (args.require_all_source_errors_fixed and
+         (result["residual_fixed_count"] != result["original_residual_count"] or common_failure))
+    ))
 
 
 if __name__ == "__main__":

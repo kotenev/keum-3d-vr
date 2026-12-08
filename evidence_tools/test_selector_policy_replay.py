@@ -21,6 +21,40 @@ class PolicyReplayTests(unittest.TestCase):
         self.assertEqual(sum(report["case_count"] for report in self.sources.values()), 216)
         self.assertEqual(self.review["totals"]["v10"]["pipeline_exact"], 209)
 
+    def test_fresh_v11_source_is_separate_and_retains_all_raw_responses(self):
+        result = replay(source_release="v11")
+        self.assertEqual(result["source_release"], "v11")
+        self.assertEqual(result["counts"], {"case_count": 216, "raw_completed": 215,
+                         "raw_exact": 209, "pipeline_exact_before": 215, "pipeline_exact_after": 216})
+        self.assertEqual(result["original_residual_count"], 1)
+        self.assertEqual(result["residual_fixed_count"], 1)
+        self.assertEqual(result["new_pipeline_regressions"], 0)
+        self.assertTrue(result["all_original_gates_passed"])
+        self.assertFalse(result["new_model_inference"])
+        self.assertTrue(result["raw_responses_unchanged"])
+
+    def test_unregistered_source_release_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "explicitly preserved"):
+            load_sources(source_release="future")
+
+    def test_all_source_errors_cli_gate_preserves_failure_diagnostics(self):
+        base = {"status": "reproduced", "counts": {}, "residual_fixed_count": 1,
+                "original_residual_count": 1, "new_pipeline_regressions": 0,
+                "all_original_gates_passed": True, "new_model_inference": False}
+        import contextlib
+        import io
+        for change, expected in (({}, 0), ({"residual_fixed_count": 0}, 1),
+                                 ({"new_pipeline_regressions": 1}, 1),
+                                 ({"all_original_gates_passed": False}, 1)):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as temporary, \
+                    patch("evidence_tools.selector_policy_replay.replay", return_value={**base, **change}) as execute, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                output = Path(temporary) / "result.json"
+                self.assertEqual(main(["--out", str(output), "--source-release", "v11",
+                                       "--require-all-source-errors-fixed"]), expected)
+                execute.assert_called_once_with(require_frozen=False, reports_dir=None, source_release="v11")
+                self.assertEqual(json.loads(output.read_text()), {**base, **change})
+
     def test_input_and_raw_drift_are_rejected_but_policy_changes_are_separate(self):
         original = {"cases": [self.sources["bilingual_2026_12_04"]["cases"][0]]}
         for field in IMMUTABLE_CASE_FIELDS:

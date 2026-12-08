@@ -208,7 +208,7 @@ class KnowledgeTests(unittest.TestCase):
         call.assert_called_once()
         payload=json.loads(call.call_args.args[0].data)
         hints=json.loads(payload["messages"][1]["content"])["request_analysis"]
-        self.assertEqual(hints["version"],"compact_subject_and_field_hints.v5")
+        self.assertEqual(hints["version"],"compact_subject_and_field_hints.v5.1")
         self.assertEqual(hints["intent"],"specific_facts")
         self.assertEqual(hints["requested_fields"],[{"field":"formula"}])
         self.assertEqual(hints["missing_literal_fields"],["formula"])

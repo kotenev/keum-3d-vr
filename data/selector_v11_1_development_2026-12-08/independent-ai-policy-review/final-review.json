@@ -1,0 +1,54 @@
+{
+  "schema": "keum.selector-v11-1-independent-policy-review.v1",
+  "reviewed_at": "2026-12-08T12:16:31.325756+00:00",
+  "status": "passed_limited_no_inference_policy_review",
+  "candidate_location": "build/selector-v11-publication/candidate-v11-1",
+  "source_files_sha256": {
+    "concept_engine/selection_policy.py": "f3d37ec69eeed643361abb1bdad41c4d4b395a3299e711165cb498ba400dcb39",
+    "concept_engine/knowledge_graph.py": "08d361d3b0ccf1d21ac59b92c65d863d656b988f04d21a3889f4a119c303682a"
+  },
+  "regression_test_file_sha256": "d250619b13087dec5494cf7c53453b2d7a8042e874bbcdc4ad99be1dd4db77bd",
+  "final_probe_count": 20,
+  "final_probes_passed": 20,
+  "final_probe_receipts": {
+    "probes-03.json": "92f99b1f8f7b63bbecea4ea7a1c443999353510e43cafd22718325518033da62",
+    "qualifiers-02.json": "5728e9f26c49996ed40bf54da82c2cd2156ddd743f0cebeeeead404e30d6ecc7"
+  },
+  "reproduction_scripts": {
+    "probe_enumeration.py": "7634de988bb05b7a8e97c938a8edbdd2b89e5c30def0d6e9e5a78196e1dbcccd",
+    "probe_qualifiers.py": "31adb93db8fcc444e0bdf530e301101595cf997069514eec620ba7866c724382"
+  },
+  "earlier_findings_retained": {
+    "probes-01.json": "29c91ef2b637ec066fa9b31ec8e67b55845c5d53665280e7f1b40b0d6f442cfb",
+    "probes-02.json": "31ace79640d829597832c7d5ffffdf6826c9f703514d96f577386f0928712cd2",
+    "qualifiers-01.json": "8bb32667dda948b2d5c01f5f168c6250a1dd6c71abc8bee11e5b2e6f30c6d070"
+  },
+  "resolved_findings": [
+    "Substring match accepted opposite non-symbolic category",
+    "Category restriction limited to a different entry was discarded",
+    "Future reclassification was mistaken for current membership"
+  ],
+  "resolution": "Whole exact category values for explicit classification; bounded non-predicative enumeration only for descriptive cycle headings; complete unique title aliases and visible current Term bindings remain required",
+  "actual_source_case_id": "isolated-ai-20261204-050",
+  "actual_live_source_report_sha256": "a1c152f7e352d68ac100d08a6095e98b735a8e652eae5585f328731b3cde1f32",
+  "actual_query_on_built_graph_effective_ids": [
+    "concept:68",
+    "concept:69"
+  ],
+  "raw_selection_for_all_probes": [],
+  "raw_selection_provenance": "Explicit synthetic valid abstention, not a new model response",
+  "new_model_inference_performed": false,
+  "new_bilingual_holdout_used": false,
+  "candidate_files_modified_by_reviewer": false,
+  "original_v11_freeze_file_sha256": "2bae15be649083a49bb3ea15e3c485c43479eeb5afe41e2d37391b0abb235383",
+  "original_v11_bound_files_verified_unchanged": 163,
+  "controlled_v11_candidate_commit": "2c006819d2adb93c87b1c84e4ff1c40c4566c1c9",
+  "controlled_v11_candidate_unchanged": true,
+  "independent_human_validation": false,
+  "scientific_validation": false,
+  "limitations": [
+    "A finite policy review does not establish semantic completeness over arbitrary language",
+    "This result does not report fresh model quality of v11.1",
+    "The registered live experiment continues to evaluate the unchanged v11 candidate"
+  ]
+}

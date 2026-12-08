@@ -29,7 +29,11 @@ from selection_policy import CONTEXT_VERSION, POLICY_VERSION
 from validation.frozen_rag_archive import bounded_archive, canonical_path, strict_json
 from validation.rag_regression import write_new
 
-MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11.json")
+MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json")
+V11_DEVELOPMENT_PARENT = Path("data/selector_v11_1_development_2026-12-08/parent-v11.json")
+V11_DEVELOPMENT_PARENT_SHA256 = "ef93b2dbe730911521e20b942df17392b12e0e4ad44e5565b55b519665f0753e"
+V11_FROZEN_PARENT = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11.json")
+V11_FROZEN_PARENT_SHA256 = "2bae15be649083a49bb3ea15e3c485c43479eeb5afe41e2d37391b0abb235383"
 PREVIOUS = Path("data/rag_selection_policy_freeze_2026-12-07-selector-v10.json")
 PREVIOUS_SHA256 = "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee"
 V9_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-06-selector-v9.json")
@@ -521,6 +525,30 @@ def previous_ci_evaluation(root):
         evaluated_commit=PREVIOUS_EVALUATED_COMMIT, checkout_commit=PREVIOUS_CHECKOUT_COMMIT)
 
 
+def development_parent_v11(root):
+    """Bind the observed v11 checkpoint without relabelling older history.
+
+    The v10 reference remains the baseline of the existing immutable protocols.
+    The development parent and its subsequent fresh CI are recorded separately.
+    """
+    require(re.fullmatch(r"[0-9a-f]{64}", V11_DEVELOPMENT_PARENT_SHA256) is not None,
+            "Awaiting complete original v11 CI before freezing its successor")
+    path = canonical_path(root, V11_DEVELOPMENT_PARENT.as_posix())
+    require(sha(path) == V11_DEVELOPMENT_PARENT_SHA256, "Original v11 development-parent declaration changed")
+    parent = read(path)
+    require(parent["schema"] == "keum.selector-v11-development-parent.v1" and
+            parent["source_commit"] == "2c006819d2adb93c87b1c84e4ff1c40c4566c1c9" and
+            parent["source_tree"] == "3db73cfa386279a8bec07f582da6627d51cac0be" and
+            parent["source_audit_status"] == "verified" and parent["case_count"] == 216 and
+            parent["independent_human_validation"] is False and parent["new_holdout_evaluated"] is False,
+            "Original v11 source, completeness or evaluation role changed")
+    require(parent["files_sha256"].get(V11_FROZEN_PARENT.as_posix()) == V11_FROZEN_PARENT_SHA256,
+            "Original v11 implementation checkpoint is missing or changed")
+    for name, expected in parent["files_sha256"].items():
+        require(sha(canonical_path(root, name)) == expected, "Previously observed v11 evidence changed: " + name)
+    return parent
+
+
 def historical_bindings(root, previous):
     failures = dict(previous["historical_failure_files_sha256"])
     evaluations = dict(previous["historical_evaluation_files_sha256"])
@@ -553,13 +581,16 @@ def historical_bindings(root, previous):
     evaluations[V8_AUDIT.as_posix()] = sha(root / V8_AUDIT)
     evaluations[V9_AUDIT.as_posix()] = sha(root / V9_AUDIT)
     evaluations[PREVIOUS_AUDIT.as_posix()] = sha(root / PREVIOUS_AUDIT)
+    development_parent = development_parent_v11(root)
+    evaluations.update(development_parent["files_sha256"])
+    evaluations[V11_DEVELOPMENT_PARENT.as_posix()] = V11_DEVELOPMENT_PARENT_SHA256
     old_manifests = {path.relative_to(root).as_posix(): sha(path)
                      for path in sorted((root / "data").glob("rag_selection_policy_freeze_*.json"))
                      if path.relative_to(root) != MANIFEST}
     require(PREVIOUS.as_posix() in old_manifests and
             "data/rag_selection_policy_freeze_2026-12-04-attribution.json" in old_manifests,
             "Both prior implementation checkpoints are required")
-    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding
+    return failures, evaluations, old_manifests, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding, development_parent
 
 
 def prospective_holdout_bindings(root):
@@ -584,7 +615,7 @@ def freeze(root=ROOT):
     for contract in contracts.values():
         validate_benchmark(read(root / contract["benchmark"]), graph)
     bindings = implementation_files(root, previous)
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding, development_parent = historical_bindings(root, previous)
     inherited = {key: value for key, value in previous.items()
                  if key not in {"previous_exposed_evaluation", "previous_integration_evaluation"}}
     manifest = {**inherited, "schema": "keum.rag_implementation_freeze.v1",
@@ -603,13 +634,16 @@ def freeze(root=ROOT):
                 "original_v8_ci_evaluation": original_v8,
                 "original_v9_ci_evaluation": original_v9,
                 "previous_ci_evaluation": preceding,
+                "previous_ci_evaluation_scope": "retained_v10_reference_for_original_immutable_protocols",
+                "development_parent_v11": development_parent,
+                "development_parent_declaration_sha256": V11_DEVELOPMENT_PARENT_SHA256,
                 "isolated_suite_files_sha256": {name: value for contract in contracts.values() for name, value in contract["files_sha256"].items()},
                 "canonical_inputs_sha256_at_freeze": {name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS},
                 "suites": contracts, "independent_holdout": False, "independent_human_validation": False,
                 "prospective_holdout_files_sha256": prospective_holdout_bindings(root),
                 "prospective_holdout_status": "unrun_draft_pending_independent_gold_review",
                 "implementer_had_read_challenge_cases_at_freeze": True,
-                "change_scope": "Selector v11 adds conservative subject, exact-title, topic/page and comparison-scope contracts plus explicit model guidance. Historical catalog, questions, gold, model, inference options, budgets and thresholds remain unchanged. Complete v10 live evidence and its seven pipeline errors remain historical results; policy replay is a separate counterfactual, not new inference. A new bilingual holdout has proposed AI labels and requires independent review before confirmatory use. Blinded gold packets and preregistered controlled-repeat tooling do not assert completed human review or model experiments.",
+                "change_scope": "Selector v11.1 follows the separately preserved v11 CI false abstention on an explicit two-entry glossary lookup. It requires unique complete title aliases across the registry name scope, both visible records, and each record's own affirmative editorial-category heading. Retrieval order, historical questions, gold, runtime, model, budgets and gates are unchanged. The original v11 checkpoint, fresh CI and registered v10/v11 repeat series retain their own source identities; none are reclassified as v11.1 experiments. The prospective bilingual holdout remains unscored and pending independent human review. Implementer exposure to its proposed questions and AI review is acknowledged before this follow-up change.",
                 "runtime_identity": runtime_identity(),
                 "validation": {"live_regression_status": "not_run_at_implementation_freeze", "independent_human_validation": False},
                 "independent_evaluation_status": "Both first isolated-author evaluations failed; their original artifacts, gold and gates are preserved. All current uses are exposed regressions."}
@@ -637,7 +671,7 @@ def verify(root=ROOT):
     bindings = implementation_files(root, previous)
     require(bindings == manifest["implementation_files_sha256"] and digest(bindings) == manifest["implementation_digest_sha256"],
             "Current implementation, helper, test or workflow differs from freeze")
-    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding = historical_bindings(root, previous)
+    failures, evaluations, checkpoints, original_v4, original_v4_integration, original_v6, original_v7, original_v8, original_v9, preceding, development_parent = historical_bindings(root, previous)
     require(failures == manifest["historical_failure_files_sha256"] and
             evaluations == manifest["historical_evaluation_files_sha256"] and
             checkpoints == manifest["historical_manifest_files_sha256"] and
@@ -648,6 +682,9 @@ def verify(root=ROOT):
             original_v8 == manifest["original_v8_ci_evaluation"] and
             original_v9 == manifest["original_v9_ci_evaluation"] and
             preceding == manifest["previous_ci_evaluation"] and
+            development_parent == manifest.get("development_parent_v11") and
+            manifest.get("development_parent_declaration_sha256") == V11_DEVELOPMENT_PARENT_SHA256 and
+            manifest.get("previous_ci_evaluation_scope") == "retained_v10_reference_for_original_immutable_protocols" and
             "previous_exposed_evaluation" not in manifest and "previous_integration_evaluation" not in manifest,
             "Historical evidence binding set changed")
     require({name: sha(canonical_path(root, name)) for name in GRAPH_INPUTS} == manifest["canonical_inputs_sha256_at_freeze"],

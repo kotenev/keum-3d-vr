@@ -24,10 +24,13 @@ def write(path, value):
 def copy_inputs(root):
     """Copy the reviewable freeze inputs without copying git or creating a real freeze."""
     previous = module.read(module.ROOT / module.PREVIOUS)
+    development_parent = module.development_parent_v11(module.ROOT)
     names = {module.PREVIOUS.as_posix(), module.PREVIOUS_AUDIT.as_posix(), module.V7_AUDIT.as_posix(), module.V8_AUDIT.as_posix(), module.V9_AUDIT.as_posix(),
              previous["challenge_path"], module.PROSPECTIVE_HOLDOUT.as_posix(), *module.GRAPH_INPUTS}
     for field in ("implementation_files_sha256", "historical_failure_files_sha256", "historical_evaluation_files_sha256"):
         names.update(previous[field])
+    names.update(development_parent["files_sha256"])
+    names.add(module.V11_DEVELOPMENT_PARENT.as_posix())
     for directory in ("concept_engine", "knowledge_service", "validation", "evidence_tools", "web_support"):
         names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / directory).rglob("*.py") if path.is_file())
     names.update(path.relative_to(module.ROOT).as_posix() for path in (module.ROOT / ".github/workflows").glob("*") if path.is_file())
@@ -45,6 +48,20 @@ def copy_inputs(root):
 
 
 class HistoricalIdentityTests(unittest.TestCase):
+    def test_v11_development_parent_keeps_its_observed_failure_and_source_identity(self):
+        parent = module.development_parent_v11(module.ROOT)
+        self.assertEqual(parent["source_commit"], "2c006819d2adb93c87b1c84e4ff1c40c4566c1c9")
+        self.assertEqual(parent["case_count"], 216)
+        self.assertGreater(parent["case_count"], parent["pipeline_exact"])
+        self.assertFalse(parent["new_holdout_evaluated"])
+        self.assertEqual(parent["files_sha256"][module.V11_FROZEN_PARENT.as_posix()],
+                         module.V11_FROZEN_PARENT_SHA256)
+
+    def test_unfinished_v11_development_parent_cannot_be_frozen(self):
+        with mock.patch.object(module, "V11_DEVELOPMENT_PARENT_SHA256", "PENDING"), \
+                self.assertRaisesRegex(ValueError, "complete original v11 CI"):
+            module.development_parent_v11(module.ROOT)
+
     def test_published_v10_checkpoint_retains_its_original_v9_predecessor(self):
         published = module.previous_manifest(module.ROOT)
         self.assertEqual(published["previous_freeze_manifest"], module.V9_MANIFEST.as_posix())
@@ -90,6 +107,7 @@ class FrozenCurrentInputsTests(unittest.TestCase):
         self.assertEqual(manifest["evaluation_role"], module.ROLE)
         self.assertFalse(manifest["independent_holdout"])
         self.assertTrue(manifest["implementer_had_read_challenge_cases_at_freeze"])
+        self.assertEqual(manifest["development_parent_v11"], module.development_parent_v11(self.root))
         for path in ("validation/current_rag.py", "validation/test_current_rag.py",
                      "validation/frozen_rag.py", "validation/rag_regression.py",
                      "knowledge_service/evaluation_acceptance.py", ".github/workflows/rag-regression.yml"):
@@ -100,6 +118,19 @@ class FrozenCurrentInputsTests(unittest.TestCase):
             self.assertEqual(contract["thresholds"]["min_end_to_end_exact_match"], 0.85)
             self.assertEqual(contract["thresholds"]["min_correct_abstention_rate"], 0.85)
             self.assertIn(contract["original_archive"], manifest["historical_failure_files_sha256"])
+
+    def test_v11_source_report_and_parent_declaration_cannot_be_substituted(self):
+        parent = module.development_parent_v11(self.root)
+        report = parent["sources"]["v11"]["original_reports"]["bilingual_2026_12_04"]["path"]
+        for name in (report, module.V11_DEVELOPMENT_PARENT.as_posix()):
+            path = self.root / name
+            original = path.read_bytes()
+            try:
+                path.write_bytes(original + b" ")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "v11"):
+                    module.development_parent_v11(self.root)
+            finally:
+                path.write_bytes(original)
 
     def test_version_advance_retains_entire_original_v4_failed_matrix(self):
         manifest = module.read(self.root / module.MANIFEST)

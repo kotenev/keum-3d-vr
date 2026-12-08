@@ -1,6 +1,7 @@
 """Artifact-boundary regressions; synthetic fixtures are never scientific evidence."""
 import copy
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -53,6 +54,29 @@ def components_fixture(*, binding=None):
                         "sampled_mask_xz": [[True, False], [True, True]],
                         "summary": {"n_packets": 4, "unvisited_voxels": 1, "sampled_voxel_fraction": .75,
                                     "median_relative_standard_error_sampled": .25}}}
+
+
+def boundary_fixture(mode="reference_o2"):
+    """Synthetic import contract, not an actual upper-atmosphere calculation."""
+    value = experiment_fixture()
+    enabled = mode != "none"
+    transmission = [math.exp(-1), 1., 1.] if enabled else [1., 1., 1.]
+    value["parameters"]["upper_boundary_screen"] = mode
+    value["upper_boundary"] = {
+        "mode": mode, "enabled": enabled,
+        "diagnostics": {"fixture": "synthetic import contract"} if enabled else None,
+        "final_boundary": {
+            "wavelengths_nm": value["grid"]["wavelengths_nm"].copy(),
+            "boundary_altitude_m": value["grid"]["z_edges_m"][-1],
+            "solar_zenith_deg": 90-value["history"][-1]["solar_elevation_deg"],
+            "optical_depth": [1., 0., 0.], "transmittance": transmission.copy(),
+            "shadowed": False,
+        } if enabled else None,
+    }
+    value["radiation"]["external_direct_screen"] = {
+        "enabled": enabled, "top_boundary_transmittance": transmission.copy(),
+    }
+    return value
 
 
 class ArtifactTests(unittest.TestCase):
@@ -178,6 +202,52 @@ class ArtifactTests(unittest.TestCase):
         rounded = copy.deepcopy(specimen)
         rounded["history"][-1]["solar_elevation_deg"] += 1e-10
         self.assertIs(artifacts.validate_experiment(rounded), rounded)
+
+    def test_legacy_and_explicit_boundary_modes_keep_unchanged_valid_data(self):
+        legacy = experiment_fixture()
+        legacy["parameters"].pop("surface_altitude_m")
+        legacy["parameters"].pop("upper_boundary_screen")
+        for value in (legacy, boundary_fixture("none"), boundary_fixture()):
+            before = copy.deepcopy(value)
+            self.assertIs(artifacts.validate_experiment(value), value)
+            self.assertEqual(value, before)
+
+    def test_disabled_screen_rejects_active_or_nonunit_radiation_evidence(self):
+        original = boundary_fixture("none")
+        changes = (
+            lambda v: v["radiation"]["external_direct_screen"].update(enabled=True),
+            lambda v: v["radiation"]["external_direct_screen"]["top_boundary_transmittance"].__setitem__(0, .5),
+            lambda v: v["radiation"]["external_direct_screen"]["top_boundary_transmittance"].pop(),
+            lambda v: v["upper_boundary"].update(diagnostics={"active": True}),
+            lambda v: v["upper_boundary"].update(final_boundary={"transmittance": [.5, 1, 1]}),
+        )
+        for index, change in enumerate(changes):
+            value = copy.deepcopy(original)
+            change(value)
+            with self.subTest(mutation=index), self.assertRaises(ValueError):
+                artifacts.validate_experiment(value)
+
+    def test_present_boundary_evidence_requires_both_blocks_and_nonempty_diagnostics(self):
+        for mode in ("none", "reference_o2"):
+            original = boundary_fixture(mode)
+            for block in ("upper_boundary", "external_direct_screen"):
+                value = copy.deepcopy(original)
+                (value if block == "upper_boundary" else value["radiation"]).pop(block)
+                with self.subTest(mode=mode, block=block), self.assertRaises(ValueError):
+                    artifacts.validate_experiment(value)
+        value = boundary_fixture()
+        value["upper_boundary"]["diagnostics"] = {}
+        with self.assertRaises(ValueError):
+            artifacts.validate_experiment(value)
+
+    def test_omitted_surface_parameter_still_requires_sea_level_grid(self):
+        value = experiment_fixture()
+        value["parameters"].pop("surface_altitude_m")
+        value["grid"]["z_edges_m"][0] = 213.
+        with self.assertRaisesRegex(ValueError, "surface altitude"):
+            artifacts.validate_experiment(value)
+        value["parameters"]["surface_altitude_m"] = 213.
+        self.assertIs(artifacts.validate_experiment(value), value)
 
 
 if __name__ == "__main__":

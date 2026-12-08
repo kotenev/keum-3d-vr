@@ -20,7 +20,7 @@ from . import chemistry, colour, dynamics, mie, photodata, radiation
 from .settings import Experiment, SCHEMA, json_ready, spectral_weights
 
 ROOT = Path(__file__).resolve().parents[3]
-MODEL_VERSION = "2.0.0"
+MODEL_VERSION = "2.1.0"
 H = 6.62607015e-34
 C = 299792458.0
 KB = 1.380649e-23
@@ -171,7 +171,8 @@ def _element_columns(concentrations, z_edges, mechanism):
     return {element: float(np.dot(np.asarray(values), dz)) for element, values in totals.items()}
 
 
-def _radiation_state(config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism):
+def _radiation_state(config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism,
+                     upper_screen=None):
     optics = build_optics(config, z_edges, wavelengths, temperature, air, concentrations)
     lines = chemistry.emission_from_concentrations(concentrations, temperature, mechanism=mechanism)
     emission, outside = emission_spectrum(lines, wavelengths, len(temperature))
@@ -183,7 +184,9 @@ def _radiation_state(config, z_edges, wavelengths, temperature, air, concentrati
         solar_zenith_deg=90-elevation, phase_function=optics["phase_function"],
         surface_albedo=config.surface_albedo, emission_photons_m3_s_nm=emission,
         n_streams=config.n_streams, direct_geometry=config.direct_geometry,
-        max_layer_optical_depth=.75, max_subdivisions=16)
+        max_layer_optical_depth=.75, max_subdivisions=16,
+        direct_external_transmittance=None if upper_screen is None else
+            lambda heights, zenith, wave: upper_screen.transmittance(heights, zenith, wavelength_index=wave))
     rates, diagnostics = photodata.photolysis_rates(
         wavelengths, temperature, result["actinic_photon_flux_m2_s_nm"],
         temperature_policy=config.temperature_policy, return_diagnostics=True)
@@ -231,6 +234,10 @@ def run_experiment(value=None, *, progress=None):
     mechanism = chemistry.load_mechanism()
     solar_data = photodata.solar_spectrum(wavelengths)
     solar = np.asarray(solar_data["solar_irradiance_W_m2_nm"], float)
+    upper_screen = None
+    if config.upper_boundary_screen == "reference_o2":
+        from .upper_boundary import reference_o2_screen
+        upper_screen = reference_o2_screen(wavelengths, geometry=config.direct_geometry)
     initial_columns = _element_columns(concentrations, z_edges, mechanism)
     diffusion_coeff = np.full(len(z_edges), config.eddy_diffusivity_m2_s)
     transport_diagnostics, chemistry_diagnostics = [], []
@@ -251,7 +258,7 @@ def run_experiment(value=None, *, progress=None):
             concentrations = first["concentrations_m3"]
             transport_diagnostics.append(first["budgets"])
         r, rates, lines, optics, details = _radiation_state(
-            config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism)
+            config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism, upper_screen)
         solved = chemistry.integrate_chemistry(
             concentrations, temperature, rates, dt, mechanism=mechanism,
             temperature_policy=config.temperature_policy, rtol=config.chemistry_rtol)
@@ -275,7 +282,7 @@ def run_experiment(value=None, *, progress=None):
         elevation = config.elevation_at(elapsed)
         notify("radiation", completed, "Пересчёт спектра по текущему составу")
         radiative, rates, lines, optics, details = _radiation_state(
-            config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism)
+            config, z_edges, wavelengths, temperature, air, concentrations, solar, elevation, mechanism, upper_screen)
         history.append(_summary(radiative, lines, concentrations, z_edges, wavelengths, elapsed, elevation))
         last_details = details
         if elapsed >= config.duration_s-1e-12:
@@ -296,7 +303,9 @@ def run_experiment(value=None, *, progress=None):
                                 tone_map=True)
     warnings = [
         "Temperature and background density are prescribed AFGL climatology; the coupled system is an initial-value experiment.",
-        "The solar spectrum is imposed at the 100 km upper boundary; attenuation by the separately modelled thermosphere is not coupled into this column.",
+        ("The solar spectrum is imposed at the 100 km upper boundary without an external screen."
+         if upper_screen is None else
+         "A prescribed 100–500 km reference O2 absorption screen attenuates each direct ray. Other thermospheric absorbers, scattering, emission and dynamic feedback remain outside this coupling."),
         "Radiation and chemistry are coupled at the declared macro time step; refine that step independently of BDF tolerances.",
         "The scalar diffuse solver is a 1D column. Its spherical direct-beam option does not imply 3D diffuse transport.",
         "Rayleigh scattering below 200 nm uses an explicit lambda^-4 continuation, not a resolved resonance spectrum.",
@@ -318,6 +327,9 @@ def run_experiment(value=None, *, progress=None):
                  "wavelengths_nm": wavelengths},
         "background": {"temperature_K": temperature, "pressure_Pa": reference["pressure_Pa"],
                        "number_density_m3": air, "provenance": reference.get("diagnostics")},
+        "upper_boundary": {"mode": config.upper_boundary_screen, "enabled": upper_screen is not None,
+                           "diagnostics": None if upper_screen is None else upper_screen.diagnostics,
+                           "final_boundary": None if upper_screen is None else upper_screen.boundary_report(90-elevation)},
         "initial_concentrations_m3": initial_after_history,
         "concentrations_m3": concentrations, "photolysis_rates_s1": rates,
         "emission_lines": lines, "radiation": radiative, "history": history,

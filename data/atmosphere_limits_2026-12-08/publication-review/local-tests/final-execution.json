@@ -1,0 +1,74 @@
+{
+  "scope": "Local final research diagnostics, documentation and frozen RAG preflight; not live inference",
+  "results": {
+    "research-tools": {
+      "command": [
+        "/workspace/scratch/ea3c768f95fa/keum-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_tools",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-08T20:57:16.272291+00:00",
+      "completed_at_utc": "2026-12-08T20:57:19.456652+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 3.1843563729999005,
+      "log": "data/atmosphere_limits_2026-12-08/publication-review/local-tests/research-tools.log",
+      "sha256": "6e63ef805fa18ffa5b6b1e86c147525865db522ac5308080b3fae86ef1452f47"
+    },
+    "mkdocs-strict": {
+      "command": [
+        "/workspace/scratch/ea3c768f95fa/keum-venv/bin/python",
+        "-m",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "build/publication-site"
+      ],
+      "exit_code": 0,
+      "completed_at_utc": "2026-12-08T20:58:24.596048+00:00",
+      "elapsed_seconds": 4.514011946001119,
+      "log": "data/atmosphere_limits_2026-12-08/publication-review/local-tests/mkdocs-final.log",
+      "sha256": "6f2d2c81feaed05d5fb5081c41c302b7b63e0797805fc357206b241689226410"
+    },
+    "rag-preflight": {
+      "command": [
+        "/workspace/scratch/ea3c768f95fa/keum-venv/bin/python",
+        "-m",
+        "ci_support.atmosphere_rag_extension",
+        "--output",
+        "build/publication-rag-preflight.json"
+      ],
+      "started_at_utc": "2026-12-08T20:57:47.913336+00:00",
+      "completed_at_utc": "2026-12-08T20:57:49.422619+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5093061669995222,
+      "log": "data/atmosphere_limits_2026-12-08/publication-review/local-tests/rag-preflight-final.log",
+      "sha256": "a04aafe0c1e9532a057757249aef3914a5b3057295e1b79773932aac685def7d"
+    }
+  },
+  "preserved_initial_attempt": "initial-final-execution.json",
+  "initial_attempt_explanation": "Operator selected an output outside build/. The unchanged validator rejected it before verifying. Re-run uses its required output directory; no code or contract was changed.",
+  "previous_documentation_build": {
+    "command": [
+      "/workspace/scratch/ea3c768f95fa/keum-venv/bin/python",
+      "-m",
+      "mkdocs",
+      "build",
+      "--strict",
+      "--site-dir",
+      "build/publication-site"
+    ],
+    "started_at_utc": "2026-12-08T20:57:16.273026+00:00",
+    "completed_at_utc": "2026-12-08T20:57:21.312448+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 5.039616580999791,
+    "log": "data/atmosphere_limits_2026-12-08/publication-review/local-tests/mkdocs-strict.log",
+    "sha256": "d458eee40a3733e5f2e0b33dff34990f339f29f250df155422197256e6d73bf9"
+  }
+}

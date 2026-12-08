@@ -1,0 +1,69 @@
+{
+  "schema": "keum.surfrad-par-plan.v1",
+  "source": {
+    "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20173.dat",
+    "sha256": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+    "bytes": 345645,
+    "documentation_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+    "data_kind": "measurement",
+    "authenticity_verified_by_parser": false
+  },
+  "observation_end_utc": "2020-06-21T19:00:00Z",
+  "observation_line_sha256": "971370a3ea429384ef5ecfecfba4c5b898fa308ccd16d007ba0051700e20aab2",
+  "model_parameters": {
+    "case": "clear",
+    "geometry": "exterior",
+    "solar_elevation_deg": 68.6,
+    "end_solar_elevation_deg": null,
+    "duration_s": 0,
+    "coupling_step_s": 60.0,
+    "preillumination_s": 0,
+    "preillumination_elevation_deg": 35.0,
+    "uv_step_nm": 5.0,
+    "visible_step_nm": 10.0,
+    "vertical_refinement": 2,
+    "n_streams": 4,
+    "direct_geometry": "spherical",
+    "upper_boundary_screen": "none",
+    "surface_altitude_m": 213,
+    "surface_albedo": 0.08,
+    "solar_scale": 1.0,
+    "eddy_diffusivity_m2_s": 10.0,
+    "aerosol_optical_depth_550": 0.05,
+    "aerosol_angstrom": 1.3,
+    "aerosol_single_scattering_albedo": 0.94,
+    "aerosol_asymmetry": 0.7,
+    "cloud_liquid_water_g_m3": 0.0,
+    "cloud_base_m": 2000.0,
+    "cloud_thickness_m": 1000.0,
+    "droplet_radius_um": 10.0,
+    "temperature_policy": "clip",
+    "chemistry_rtol": 1e-05,
+    "display_exposure": 1.0
+  },
+  "model_snapshot_utc": "2020-06-21T18:59:30Z",
+  "time_strategy": "midpoint_snapshot_proxy_for_interval_mean",
+  "response": {
+    "kind": "ideal_photon_box",
+    "band_nm": [
+      400,
+      700
+    ],
+    "measured_sensor_response_available": false,
+    "reported_PAR_to_PPFD_factor": 4.6
+  },
+  "uncertainty": {
+    "sample_specific_standard_uncertainty": null,
+    "coverage_factor": null,
+    "reason": "Daily data have QC flags but no sample-specific PAR uncertainty or response curve."
+  },
+  "criteria": {
+    "scientific_acceptance_threshold": null,
+    "purpose": "descriptive_residual_without_fitting",
+    "requires_good_par_qc": true,
+    "requires_exact_source_parameters_time_and_geometry": true
+  },
+  "selection_rationale": "Exact recalculation of the retained first 2020-06-21T19:00:00Z case after source freeze 1f0ab57b9f21cc596705c14055628f3c40561044beded27a5a56fb8056809db2. Original selection, measured minute, parameter values, PPFD formula, response approximation and QC rules are unchanged. The earlier source-bound result and +106.33772175564355 percent residual remain immutable. This separate plan is fixed before a new solve; no fitting or new selection is performed.",
+  "registration_kind": "operator_plan_after_data_acquisition_before_model_execution",
+  "plan_sha256": "95f2493e58e0d4900902f022c8a7b62cd6efbbc3d09b0c400d6b12f421a6de42"
+}

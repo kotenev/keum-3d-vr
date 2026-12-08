@@ -1,0 +1,482 @@
+{
+  "reference": {
+    "package": "PythonicDISORT",
+    "version": "1.9",
+    "doi": "10.21105/joss.06442",
+    "n_streams": 64
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "scope": "Independent scalar plane-parallel flux and layer-mean actinic comparison; no pseudo-spherical, vector or chemistry validation implied",
+  "solar_normal_irradiance_W_m2_nm": 1.0,
+  "wavelength_nm": 550.0,
+  "case_order": "Input optical depths and single scattering albedos top to bottom; result arrays bottom to top",
+  "acceptance": {
+    "finest_max_flux_error_divided_by_incident_horizontal": 0.0005,
+    "finest_max_layer_actinic_relative_error": 0.002
+  },
+  "cases": [
+    {
+      "input": {
+        "name": "pure_absorption",
+        "tau": [
+          1.3
+        ],
+        "omega": [
+          0
+        ],
+        "phase": "isotropic",
+        "mu0": 0.5,
+        "albedo": 0
+      },
+      "reference": {
+        "down_W_m2_nm": [
+          0.03713678910716694,
+          0.5
+        ],
+        "up_W_m2_nm": [
+          0.0,
+          0.0
+        ],
+        "actinic_W_m2_nm": [
+          0.3560486237637177
+        ],
+        "n_streams": 64
+      },
+      "reference_32_to_64_max_actinic_relative_change": 0.0,
+      "refinements": [
+        {
+          "n_streams": 8,
+          "target_sub_layer_tau": 0.5,
+          "down_W_m2_nm": [
+            0.03713678910716696,
+            0.5000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.0
+          ],
+          "actinic_W_m2_nm": [
+            0.3560486237637178
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 2.220446049250313e-16,
+          "max_layer_actinic_relative_error": 3.1181781097458386e-16,
+          "energy_closure_W_m2_nm": 0.0
+        },
+        {
+          "n_streams": 16,
+          "target_sub_layer_tau": 0.1,
+          "down_W_m2_nm": [
+            0.037136789107166945,
+            0.5000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.0
+          ],
+          "actinic_W_m2_nm": [
+            0.3560486237637178
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 2.220446049250313e-16,
+          "max_layer_actinic_relative_error": 3.1181781097458386e-16,
+          "energy_closure_W_m2_nm": 0.0
+        },
+        {
+          "n_streams": 32,
+          "target_sub_layer_tau": 0.01,
+          "down_W_m2_nm": [
+            0.03713678910716696,
+            0.5000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.0
+          ],
+          "actinic_W_m2_nm": [
+            0.35604862376371793
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 2.220446049250313e-16,
+          "max_layer_actinic_relative_error": 6.236356219491677e-16,
+          "energy_closure_W_m2_nm": -2.220446049250313e-16
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": {
+        "name": "isotropic_multiple_scattering",
+        "tau": [
+          1
+        ],
+        "omega": [
+          0.9
+        ],
+        "phase": "isotropic",
+        "mu0": 0.8,
+        "albedo": 0
+      },
+      "reference": {
+        "down_W_m2_nm": [
+          0.42661721875715497,
+          0.8000000000000006
+        ],
+        "up_W_m2_nm": [
+          1.1020634789291206e-16,
+          0.24626652922080966
+        ],
+        "actinic_W_m2_nm": [
+          1.271162520219422
+        ],
+        "n_streams": 64
+      },
+      "reference_32_to_64_max_actinic_relative_change": 2.5764229370575404e-08,
+      "refinements": [
+        {
+          "n_streams": 8,
+          "target_sub_layer_tau": 0.5,
+          "down_W_m2_nm": [
+            0.43417348210622336,
+            0.8
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.23937287393797757
+          ],
+          "actinic_W_m2_nm": [
+            1.26453643955799
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.009445329186335491,
+          "max_layer_actinic_relative_error": 0.005212614874995084,
+          "energy_closure_W_m2_nm": 0.0
+        },
+        {
+          "n_streams": 16,
+          "target_sub_layer_tau": 0.1,
+          "down_W_m2_nm": [
+            0.42695947153124447,
+            0.8
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.2459812199519919
+          ],
+          "actinic_W_m2_nm": [
+            1.2705930851676381
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.00042781596761187757,
+          "max_layer_actinic_relative_error": 0.00044796400360016896,
+          "energy_closure_W_m2_nm": 0.0
+        },
+        {
+          "n_streams": 32,
+          "target_sub_layer_tau": 0.01,
+          "down_W_m2_nm": [
+            0.42662070733545915,
+            0.8
+          ],
+          "up_W_m2_nm": [
+            0.0,
+            0.2462637205247695
+          ],
+          "actinic_W_m2_nm": [
+            1.271155721397717
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 4.360722880222823e-06,
+          "max_layer_actinic_relative_error": 5.348507053216803e-06,
+          "energy_closure_W_m2_nm": -2.220446049250313e-16
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": {
+        "name": "nearly_conservative_rayleigh_reflecting_ground",
+        "tau": [
+          3
+        ],
+        "omega": [
+          0.999
+        ],
+        "phase": "rayleigh",
+        "mu0": 0.35,
+        "albedo": 0.2
+      },
+      "reference": {
+        "down_W_m2_nm": [
+          0.09075054189256895,
+          0.34999999999999964
+        ],
+        "up_W_m2_nm": [
+          0.018150108378513545,
+          0.27532693297130906
+        ],
+        "actinic_W_m2_nm": [
+          0.6908778382118004
+        ],
+        "n_streams": 64
+      },
+      "reference_32_to_64_max_actinic_relative_change": 3.549289726848222e-08,
+      "refinements": [
+        {
+          "n_streams": 8,
+          "target_sub_layer_tau": 0.5,
+          "down_W_m2_nm": [
+            0.09853393023480658,
+            0.35000000000000003
+          ],
+          "up_W_m2_nm": [
+            0.019706786046961317,
+            0.26904100119478813
+          ],
+          "actinic_W_m2_nm": [
+            0.7106182057888321
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.022238252406393228,
+          "max_layer_actinic_relative_error": 0.028572877121266025,
+          "energy_closure_W_m2_nm": 1.6653345369377348e-16
+        },
+        {
+          "n_streams": 16,
+          "target_sub_layer_tau": 0.1,
+          "down_W_m2_nm": [
+            0.09109261440511615,
+            0.35000000000000003
+          ],
+          "up_W_m2_nm": [
+            0.018218522881023224,
+            0.27505064807137153
+          ],
+          "actinic_W_m2_nm": [
+            0.6917534681784845
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.0009773500358491371,
+          "max_layer_actinic_relative_error": 0.001267416492835411,
+          "energy_closure_W_m2_nm": 1.6653345369377348e-16
+        },
+        {
+          "n_streams": 32,
+          "target_sub_layer_tau": 0.01,
+          "down_W_m2_nm": [
+            0.09075397211942857,
+            0.35000000000000003
+          ],
+          "up_W_m2_nm": [
+            0.01815079442388571,
+            0.2753241636580437
+          ],
+          "actinic_W_m2_nm": [
+            0.6908862154710368
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 9.800648170323256e-06,
+          "max_layer_actinic_relative_error": 1.2125528961960679e-05,
+          "energy_closure_W_m2_nm": 3.885780586188048e-16
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": {
+        "name": "layered_rayleigh_reflecting_ground",
+        "tau": [
+          0.2,
+          0.8,
+          2
+        ],
+        "omega": [
+          0.95,
+          0.7,
+          0.999
+        ],
+        "phase": "rayleigh",
+        "mu0": 0.65,
+        "albedo": 0.6
+      },
+      "reference": {
+        "down_W_m2_nm": [
+          0.1870056086316282,
+          0.3092423094489816,
+          0.5891924737551015,
+          0.6500000000000007
+        ],
+        "up_W_m2_nm": [
+          0.11220336517897697,
+          0.2327402068692982,
+          0.2234391362798679,
+          0.26839333506428076
+        ],
+        "actinic_W_m2_nm": [
+          0.8499295634943845,
+          1.2052134787314714,
+          1.5853327460498656
+        ],
+        "n_streams": 64
+      },
+      "reference_32_to_64_max_actinic_relative_change": 4.794462553466401e-07,
+      "refinements": [
+        {
+          "n_streams": 8,
+          "target_sub_layer_tau": 0.5,
+          "down_W_m2_nm": [
+            0.19234747720830728,
+            0.3108771097458639,
+            0.5888921141846406,
+            0.6499999999999999
+          ],
+          "up_W_m2_nm": [
+            0.11540848632498434,
+            0.2322223640683414,
+            0.2209121840280619,
+            0.2662425206040382
+          ],
+          "actinic_W_m2_nm": [
+            0.8578773970998441,
+            1.205521601996067,
+            1.577754923938299
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.008218259348737024,
+          "max_layer_actinic_relative_error": 0.009351167375309328,
+          "energy_closure_W_m2_nm": 0.0
+        },
+        {
+          "n_streams": 16,
+          "target_sub_layer_tau": 0.1,
+          "down_W_m2_nm": [
+            0.18726891869975804,
+            0.3093592378548855,
+            0.5892135204257268,
+            0.6499999999999999
+          ],
+          "up_W_m2_nm": [
+            0.11236135121985483,
+            0.23275098896079102,
+            0.22328887542914816,
+            0.2682316396169897
+          ],
+          "actinic_W_m2_nm": [
+            0.850340707095876,
+            1.2054849837603507,
+            1.5843715386431465
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.0004050924125074214,
+          "max_layer_actinic_relative_error": 0.0006063127183325639,
+          "energy_closure_W_m2_nm": -4.440892098500626e-16
+        },
+        {
+          "n_streams": 32,
+          "target_sub_layer_tau": 0.01,
+          "down_W_m2_nm": [
+            0.18700821892506547,
+            0.309243376371683,
+            0.5891924990739831,
+            0.6499999999999999
+          ],
+          "up_W_m2_nm": [
+            0.11220493135503926,
+            0.2327402223913833,
+            0.22343746122813324,
+            0.26839176202094944
+          ],
+          "actinic_W_m2_nm": [
+            0.8499332051375157,
+            1.2052161827731256,
+            1.5853200133200696
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 4.015836057324174e-06,
+          "max_layer_actinic_relative_error": 8.031581904680916e-06,
+          "energy_closure_W_m2_nm": -1.6653345369377348e-15
+        }
+      ],
+      "passed": true
+    },
+    {
+      "input": {
+        "name": "moderate_forward_hg",
+        "tau": [
+          1.5
+        ],
+        "omega": [
+          0.95
+        ],
+        "phase": "hg",
+        "g": 0.6,
+        "mu0": 0.6,
+        "albedo": 0.1
+      },
+      "reference": {
+        "down_W_m2_nm": [
+          0.34754640759023764,
+          0.6000000000000018
+        ],
+        "up_W_m2_nm": [
+          0.03475464075902389,
+          0.19604101199422397
+        ],
+        "actinic_W_m2_nm": [
+          1.2155629489943065
+        ],
+        "n_streams": 64
+      },
+      "reference_32_to_64_max_actinic_relative_change": 3.311196024282401e-08,
+      "refinements": [
+        {
+          "n_streams": 8,
+          "target_sub_layer_tau": 0.5,
+          "down_W_m2_nm": [
+            0.3520917891429662,
+            0.6000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.03520917891429662,
+            0.19256869548003738
+          ],
+          "actinic_W_m2_nm": [
+            1.2073159238839084
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.007575635921214241,
+          "max_layer_actinic_relative_error": 0.00678453149400552,
+          "energy_closure_W_m2_nm": -1.1102230246251565e-16
+        },
+        {
+          "n_streams": 16,
+          "target_sub_layer_tau": 0.1,
+          "down_W_m2_nm": [
+            0.3477227766601867,
+            0.6000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.03477227766601866,
+            0.19592386887012836
+          ],
+          "actinic_W_m2_nm": [
+            1.215008428476044
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 0.0002939484499150935,
+          "max_layer_actinic_relative_error": 0.00045618412334895295,
+          "energy_closure_W_m2_nm": 3.3306690738754696e-16
+        },
+        {
+          "n_streams": 32,
+          "target_sub_layer_tau": 0.01,
+          "down_W_m2_nm": [
+            0.34754816346970274,
+            0.6000000000000001
+          ],
+          "up_W_m2_nm": [
+            0.03475481634697028,
+            0.19603994207496261
+          ],
+          "actinic_W_m2_nm": [
+            1.2155561440307268
+          ],
+          "max_flux_error_divided_by_incident_horizontal": 2.926465775173378e-06,
+          "max_layer_actinic_relative_error": 5.598199242065572e-06,
+          "energy_closure_W_m2_nm": 4.440892098500626e-16
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -35,7 +35,12 @@ class StudyContractTests(unittest.TestCase):
 
     def test_selected_experiment_parameters_and_original_hash_are_retained(self):
         plan = self.plan()
-        self.assertEqual(plan["parameters"], self.fixture["parameters"])
+        original = self.fixture["parameters"]
+        self.assertEqual(plan["parameters"], Experiment.from_dict(original).to_dict())
+        for key, value in original.items():
+            self.assertEqual(plan["parameters"][key], value)
+        self.assertEqual(plan["parameters"]["upper_boundary_screen"], original.get("upper_boundary_screen", "none"))
+        self.assertEqual(plan["parameters"]["surface_altitude_m"], original.get("surface_altitude_m", 0))
         self.assertEqual(plan["origin"]["input_content_sha256"], study.canonical_sha256(self.fixture))
         self.assertEqual(plan["origin"]["input_source_binding"], self.binding)
         self.assertFalse(plan["observational_validation"])
@@ -168,6 +173,166 @@ class StudyContractTests(unittest.TestCase):
                 report = study.run_study(plan, output, resume=True)
                 self.assertEqual(worker.call_count, 1)
             self.assertEqual(len(report["execution_failure_history_sha256"]), 1)
+
+    def test_serial_failures_survive_retries_and_resume_only_missing_variants(self):
+        with patch.object(study, "source_binding", return_value=self.binding):
+            plan = study.make_plan(self.fixture, variants={"baseline": {},
+                "half": {"coupling_step_s": 10}, "quarter": {"coupling_step_s": 5}})
+        def failing_worker(parameters):
+            if parameters["coupling_step_s"] == 10:
+                raise ArithmeticError("controlled serial failure")
+            return self.worker(parameters)
+        with tempfile.TemporaryDirectory() as temporary, patch.object(study, "source_binding", return_value=self.binding):
+            output = Path(temporary) / "run"
+            snapshots = {}
+            for attempt in (1, 2):
+                with patch.object(study, "_execute_variant", side_effect=failing_worker) as worker:
+                    with self.assertRaisesRegex(ArithmeticError, "controlled serial failure"):
+                        study.run_study(plan, output, workers=1, resume=attempt > 1)
+                    self.assertEqual([call.args[0]["coupling_step_s"] for call in worker.call_args_list],
+                                     [plan["parameters"]["coupling_step_s"], 10] if attempt == 1 else [10])
+                self.assertFalse((output / "quarter.json").exists())
+                self.assertFalse((output / "report.json").exists())
+                failure_path = output / f"attempt-{attempt:03d}-failures.json"
+                record = study._read(failure_path)
+                self.assertEqual(record["failures"], {"half": {
+                    "type": "ArithmeticError", "message": "controlled serial failure", "phase": "execution"}})
+                self.assertEqual(record["retained_successful_variants"], ["baseline"])
+                for name, previous in snapshots.items():
+                    self.assertEqual((output / name).read_bytes(), previous)
+                snapshots.update({path.name: path.read_bytes() for path in output.iterdir()})
+            expected_history = {name: study.canonical_sha256(json.loads(payload))
+                                for name, payload in snapshots.items() if name.startswith("attempt-")}
+            with patch.object(study, "_execute_variant", side_effect=self.worker) as worker:
+                report = study.run_study(plan, output, workers=1, resume=True)
+                self.assertEqual([call.args[0]["coupling_step_s"] for call in worker.call_args_list], [10, 5])
+            self.assertEqual(report["execution_failure_history_sha256"], expected_history)
+            for name, previous in snapshots.items():
+                self.assertEqual((output / name).read_bytes(), previous)
+            with patch.object(study, "_execute_variant") as worker:
+                self.assertEqual(study.run_study(plan, output, resume=True), report)
+                worker.assert_not_called()
+
+    def test_serial_checkpoint_validation_failure_is_recorded_before_resume(self):
+        plan = self.plan()
+        def invalid_worker(parameters):
+            value, elapsed = self.worker(parameters)
+            if parameters["coupling_step_s"] != plan["parameters"]["coupling_step_s"]:
+                value["diagnostics"]["source_unchanged_during_run"] = False
+            return value, elapsed
+        with tempfile.TemporaryDirectory() as temporary, patch.object(study, "source_binding", return_value=self.binding):
+            output = Path(temporary) / "run"
+            with patch.object(study, "_execute_variant", side_effect=invalid_worker):
+                with self.assertRaisesRegex(ValueError, "sources changed"):
+                    study.run_study(plan, output, workers=1)
+            baseline = (output / "baseline.json").read_bytes()
+            self.assertFalse((output / "time_step_half.json").exists())
+            self.assertFalse((output / "report.json").exists())
+            record = study._read(output / "attempt-001-failures.json")
+            self.assertEqual(record["failures"]["time_step_half"]["type"], "ValueError")
+            self.assertEqual(record["failures"]["time_step_half"]["phase"], "checkpoint")
+            self.assertEqual(record["retained_successful_variants"], ["baseline"])
+            with patch.object(study, "_execute_variant", side_effect=self.worker) as worker:
+                report = study.run_study(plan, output, resume=True)
+                self.assertEqual(worker.call_count, 1)
+                self.assertEqual(worker.call_args.args[0]["coupling_step_s"],
+                                 plan["variants"]["time_step_half"]["coupling_step_s"])
+            self.assertEqual((output / "baseline.json").read_bytes(), baseline)
+            self.assertEqual(report["execution_failure_history_sha256"], {
+                "attempt-001-failures.json": study.canonical_sha256(record)})
+
+    def test_parallel_submission_errors_drain_previous_work_and_preserve_missing_variants(self):
+        with patch.object(study, "source_binding", return_value=self.binding):
+            plan = study.make_plan(self.fixture, variants={"baseline": {},
+                "half": {"coupling_step_s": 10}, "quarter": {"coupling_step_s": 5}})
+        parent = self
+        for failure_phase in ("submission", "progress"):
+            class ExecutorFixture:
+                def __init__(self, **kwargs):
+                    pass
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    return False
+                def submit(self, function, parameters):
+                    if parameters["coupling_step_s"] == 10:
+                        raise RuntimeError("controlled submission failure")
+                    future = Future()
+                    future.set_result(parent.worker(parameters))
+                    return future
+            def progress(event):
+                if failure_phase == "progress" and event["variant"] == "half" and event["status"] == "submitted":
+                    raise BrokenPipeError("controlled submission notification failure")
+            with self.subTest(phase=failure_phase), tempfile.TemporaryDirectory() as temporary, patch.object(study, "source_binding", return_value=self.binding):
+                output = Path(temporary) / "run"
+                with patch.object(study, "ProcessPoolExecutor", ExecutorFixture), self.assertRaisesRegex(RuntimeError, "checkpoints and diagnostics"):
+                    study.run_study(plan, output, workers=2, progress=progress)
+                self.assertTrue((output / "baseline.json").exists())
+                self.assertFalse((output / "half.json").exists())
+                self.assertFalse((output / "quarter.json").exists())
+                self.assertFalse((output / "report.json").exists())
+                record = study._read(output / "attempt-001-failures.json")
+                self.assertEqual(record["failures"]["half"]["phase"], failure_phase)
+                self.assertEqual(record["retained_successful_variants"], ["baseline"])
+                with patch.object(study, "_execute_variant", side_effect=self.worker) as worker:
+                    report = study.run_study(plan, output, resume=True)
+                    self.assertEqual([call.args[0]["coupling_step_s"] for call in worker.call_args_list], [10, 5])
+                self.assertEqual(report["execution_failure_history_sha256"], {
+                    "attempt-001-failures.json": study.canonical_sha256(record)})
+
+    def test_failure_notification_cannot_mask_worker_error_or_discard_other_results(self):
+        plan = self.plan()
+        parent = self
+        class ExecutorFixture:
+            def __init__(self, **kwargs):
+                pass
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def submit(self, function, parameters):
+                future = Future()
+                if parameters["coupling_step_s"] == plan["parameters"]["coupling_step_s"]:
+                    future.set_result(parent.worker(parameters))
+                else:
+                    future.set_exception(ArithmeticError("primary calculation failure"))
+                return future
+        def progress(event):
+            if event["status"] == "failed":
+                raise BrokenPipeError("secondary notification failure")
+        with tempfile.TemporaryDirectory() as temporary, patch.object(study, "source_binding", return_value=self.binding):
+            output = Path(temporary) / "run"
+            with patch.object(study, "ProcessPoolExecutor", ExecutorFixture), self.assertRaisesRegex(RuntimeError, "checkpoints and diagnostics"):
+                study.run_study(plan, output, workers=2, progress=progress)
+            self.assertTrue((output / "baseline.json").exists())
+            self.assertFalse((output / "report.json").exists())
+            failure = study._read(output / "attempt-001-failures.json")["failures"]["time_step_half"]
+            self.assertEqual(failure["type"], "ArithmeticError")
+            self.assertEqual(failure["message"], "primary calculation failure")
+            self.assertEqual(failure["notification_error"], {
+                "type": "BrokenPipeError", "message": "secondary notification failure"})
+
+    def test_serial_progress_error_keeps_completed_checkpoint_and_its_failure_history(self):
+        plan = self.plan()
+        def progress(event):
+            if event["status"] == "completed":
+                raise BrokenPipeError("completed checkpoint notification failed")
+        with tempfile.TemporaryDirectory() as temporary, patch.object(study, "source_binding", return_value=self.binding):
+            output = Path(temporary) / "run"
+            with patch.object(study, "_execute_variant", side_effect=self.worker):
+                with self.assertRaisesRegex(BrokenPipeError, "completed checkpoint notification failed"):
+                    study.run_study(plan, output, progress=progress)
+            baseline = (output / "baseline.json").read_bytes()
+            record = study._read(output / "attempt-001-failures.json")
+            self.assertEqual(record["failures"]["baseline"]["phase"], "progress")
+            self.assertEqual(record["retained_successful_variants"], ["baseline"])
+            self.assertFalse((output / "report.json").exists())
+            with patch.object(study, "_execute_variant", side_effect=self.worker) as worker:
+                report = study.run_study(plan, output, resume=True)
+                self.assertEqual(worker.call_count, 1)
+            self.assertEqual((output / "baseline.json").read_bytes(), baseline)
+            self.assertEqual(report["execution_failure_history_sha256"], {
+                "attempt-001-failures.json": study.canonical_sha256(record)})
 
     def test_change_during_calculation_preserves_plan_but_does_not_publish_success(self):
         plan = self.plan()

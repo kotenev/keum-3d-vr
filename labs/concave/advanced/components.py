@@ -116,8 +116,8 @@ def run_components(*, n_packets=2000, seed=7, solar_elevation_deg=30.0,
     of visible crepuscular beams. Cloud movies show three conservative water
     states and direct-beam attenuation; the expensive MC field is at time 0.
     """
-    if isinstance(n_packets, bool) or int(n_packets) != n_packets or not 16 <= n_packets <= 4000:
-        raise ValueError("n_packets must be an integer in [16,4000]")
+    if isinstance(n_packets, bool) or int(n_packets) != n_packets or not 16 <= n_packets <= 100000:
+        raise ValueError("n_packets must be an integer in [16,100000]")
     if isinstance(seed, bool) or int(seed) != seed or not 0 <= seed <= 2**32-1:
         raise ValueError("seed must be an integer in [0,2^32-1]")
     parameters = np.asarray([solar_elevation_deg, wavelength_nm, initial_relative_humidity, droplet_radius_um])

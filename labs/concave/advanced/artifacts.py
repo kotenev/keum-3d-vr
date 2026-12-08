@@ -127,6 +127,7 @@ def validate_experiment(result, *, expected_binding=None, expected_case=None, ex
     wavelengths = _grid(grid.get("wavelengths_nm"), "grid.wavelengths_nm")
     edges = _grid(grid.get("z_edges_m"), "grid.z_edges_m", maximum=1000)
     nz, nw = len(edges) - 1, len(wavelengths)
+    _close(edges[0], parameters["surface_altitude_m"], "grid surface altitude")
     centres = _vector(grid.get("z_centres_m"), nz, "grid.z_centres_m")
     _require(all(a < c < b for a, c, b in zip(edges, centres, edges[1:])), "Layer centres must lie inside their edges")
     radiation = _object(result.get("radiation"), "radiation")
@@ -171,6 +172,35 @@ def validate_experiment(result, *, expected_binding=None, expected_case=None, ex
     _require(math.isclose(history[0]["time_s"], 0, abs_tol=1e-9), "Completed history must start at time zero")
     _require(math.isclose(history[-1]["time_s"], config.duration_s, rel_tol=1e-10, abs_tol=1e-9),
              "Completed history must reach the declared duration")
+    mode = parameters["upper_boundary_screen"]
+    if mode != "none" or "upper_boundary" in result or "external_direct_screen" in radiation:
+        upper = _object(result.get("upper_boundary"), "upper_boundary")
+        _require(upper.get("mode") == mode and upper.get("enabled") is (mode != "none"),
+                 "Upper-boundary diagnostics disagree with parameters")
+        used = _object(radiation.get("external_direct_screen"), "radiation.external_direct_screen")
+        _require(used.get("enabled") is (mode != "none"), "Radiation external screen disagrees with parameters")
+        used_transmission = _vector(used.get("top_boundary_transmittance"), nw,
+                                    "used external transmission", nonnegative=True)
+        _require(all(v <= 1 for v in used_transmission), "Used external transmission exceeds one")
+        if mode != "none":
+            _object(upper.get("diagnostics"), "upper_boundary.diagnostics", nonempty=True)
+            boundary = _object(upper.get("final_boundary"), "upper_boundary.final_boundary")
+            _require(boundary.get("wavelengths_nm") == wavelengths, "External screen wavelength grid differs")
+            _close(boundary.get("boundary_altitude_m"), edges[-1], "external boundary altitude")
+            _close(boundary.get("solar_zenith_deg"), 90-history[-1]["solar_elevation_deg"], "external solar zenith")
+            _vector(boundary.get("optical_depth"), nw, "external optical depth", nonnegative=True)
+            transmission = _vector(boundary.get("transmittance"), nw, "external transmittance", nonnegative=True)
+            _require(all(v <= 1 for v in transmission) and type(boundary.get("shadowed")) is bool,
+                     "External transmission or geometric shadow is invalid")
+            for tau, transmitted in zip(boundary["optical_depth"], transmission):
+                _close(transmitted, 0 if boundary["shadowed"] else math.exp(-tau), "external Beer-Lambert transmission")
+            for observed, expected in zip(used_transmission, transmission):
+                _close(observed, expected, "used external transmission")
+        else:
+            _require(upper.get("diagnostics") is None and upper.get("final_boundary") is None,
+                     "Disabled external screen has active upper-boundary evidence")
+            for observed in used_transmission:
+                _close(observed, 1, "disabled external transmission")
     display = _object(result.get("display"), "display")
     _vector(display.get("srgb"), 3, "display.srgb", nonnegative=True)
     _require(all(v <= 1 for v in display["srgb"]), "display.srgb must be in [0, 1]")

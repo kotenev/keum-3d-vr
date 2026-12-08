@@ -38,9 +38,11 @@ class Experiment:
     preillumination_elevation_deg: float = 35.0
     uv_step_nm: float = 5.0
     visible_step_nm: float = 10.0
-    vertical_refinement: int = 1
+    vertical_refinement: int = 2
     n_streams: int = 4
     direct_geometry: str = "spherical"
+    upper_boundary_screen: str = "none"
+    surface_altitude_m: float = 0.0
     surface_albedo: float = 0.08
     solar_scale: float = 1.0
     eddy_diffusivity_m2_s: float = 10.0
@@ -83,6 +85,8 @@ class Experiment:
             )
         if self.direct_geometry not in {"spherical", "plane_parallel"}:
             raise ValueError("Unknown direct-beam geometry")
+        if self.upper_boundary_screen not in {"none", "reference_o2"}:
+            raise ValueError("upper_boundary_screen must be none or reference_o2")
         if self.temperature_policy not in {"raise", "clip"}:
             raise ValueError("Temperature policy must be raise or clip")
         bounds = {
@@ -93,6 +97,7 @@ class Experiment:
             "preillumination_elevation_deg": (1, 90),
             "uv_step_nm": (0.5, 20),
             "visible_step_nm": (1, 25),
+            "surface_altitude_m": (0, 5000),
             "surface_albedo": (0, 0.98),
             "solar_scale": (0, 3),
             "eddy_diffusivity_m2_s": (0, 1e5),
@@ -116,12 +121,14 @@ class Experiment:
         if end is not None and (isinstance(end, bool) or not isinstance(end, numbers.Real)
                                 or not math.isfinite(end) or not -90 <= end <= 90):
             raise ValueError("end_solar_elevation_deg must be null or a finite angle")
-        for name, allowed in {"vertical_refinement": {1, 2, 3}, "n_streams": {2, 4, 8, 16, 32}}.items():
+        for name, allowed in {"vertical_refinement": set(range(1, 9)), "n_streams": {2, 4, 8, 16, 32}}.items():
             item = getattr(self, name)
             if isinstance(item, bool) or not isinstance(item, numbers.Integral) or item not in allowed:
                 raise ValueError(f"{name} must be one of {sorted(allowed)}")
         if math.ceil((self.duration_s+self.preillumination_s)/self.coupling_step_s) > 160:
             raise ValueError("More than 160 coupled time steps; increase coupling_step_s")
+        if self.cloud_liquid_water_g_m3 and self.cloud_base_m < self.surface_altitude_m:
+            raise ValueError("Cloud base must be at or above the declared surface altitude")
 
     def to_dict(self):
         return asdict(self)
@@ -143,6 +150,7 @@ class Experiment:
         if self.cloud_liquid_water_g_m3:
             coarse = np.unique(np.r_[coarse, self.cloud_base_m,
                                       self.cloud_base_m+self.cloud_thickness_m])
+        coarse = np.r_[self.surface_altitude_m, coarse[coarse > self.surface_altitude_m]]
         refined = np.concatenate([
             np.linspace(a, b, self.vertical_refinement+1)[:-1]
             for a, b in zip(coarse[:-1], coarse[1:])

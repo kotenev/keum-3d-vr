@@ -42,8 +42,12 @@ class Jobs:
     def submit(self, value):
         config = Experiment.from_dict(value)
         z, w = config.grids()
-        steps = 1+int((config.duration_s+config.preillumination_s)/config.coupling_step_s)
-        if (len(z)-1)*len(w)*config.n_streams*steps > 2_000_000:
+        # Each main interval evaluates the reported state and the midpoint
+        # chemistry source; each preillumination interval evaluates one source.
+        # The final reported state is evaluated even for a zero-duration run.
+        radiation_solves = (1 + 2*math.ceil(config.duration_s/config.coupling_step_s)
+                            + math.ceil(config.preillumination_s/config.coupling_step_s))
+        if (len(z)-1)*len(w)*config.n_streams*radiation_solves > 2_000_000:
             raise ValueError("Interactive resource limit: coarsen the grid or reduce duration")
         with self.lock:
             if any(r["status"] in {"queued", "running"} for r in self.records.values()):

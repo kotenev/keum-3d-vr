@@ -1,0 +1,67 @@
+{
+  "schema": "keum.original-artifact-storage.v1",
+  "source_head_sha": "b8234a9a9bb6e467ebdedf3ec10027947ec8ec6e",
+  "scope": "Lossless storage containers for the original PR11 ZIP bytes; no archive contents are modified",
+  "restoration": "For xz, decode the sole XZ stream; for concatenated_parts, concatenate listed parts in order; for zip, copy the sole original ZIP; verify original size, SHA-256 and ZIP CRC before use",
+  "artifacts": [
+    {
+      "name": "atmosphere-browser",
+      "storage_format": "xz",
+      "restored_file_name": "atmosphere-browser.zip",
+      "original_zip": {
+        "bytes": 13101888,
+        "sha256": "17c0c9c83feb3ccb251f7186dea29739f326a8b2f6f127e6160c16660c330194",
+        "artifact_id": 16194803812,
+        "run_id": 48120304066
+      },
+      "containers": [
+        {
+          "path": "atmosphere-browser/artifact.zip.xz",
+          "bytes": 5574852,
+          "sha256": "5accc0dab13ccc12d0409494474a7156c09732059801a7513d991ab1a7543aae"
+        }
+      ]
+    },
+    {
+      "name": "offline",
+      "storage_format": "concatenated_parts",
+      "restored_file_name": "offline.zip",
+      "original_zip": {
+        "bytes": 13783759,
+        "sha256": "0be5a7a0c896f106efd4888dcb94b3df0fc1c6db4483a0e059ddb696d62387f5",
+        "artifact_id": 16193289923,
+        "run_id": 48120304305
+      },
+      "containers": [
+        {
+          "path": "offline/artifact.zip.part-01",
+          "bytes": 8388608,
+          "sha256": "ab2e0823948bd2bf8d44e40bb7a3aae71b698475c6e37eda641000b44df2a1bf"
+        },
+        {
+          "path": "offline/artifact.zip.part-02",
+          "bytes": 5395151,
+          "sha256": "1523148b048c4d4e21987fade7e9ac611bfbd9ee3b52475e0ae856a5d05a62e7"
+        }
+      ]
+    },
+    {
+      "name": "integration",
+      "storage_format": "zip",
+      "restored_file_name": "integration.zip",
+      "original_zip": {
+        "bytes": 1742889,
+        "sha256": "d971d39be8c8da728b5bb13e12c5c2fa8f304be62edec34e91c6146df0915320",
+        "artifact_id": 16196287597,
+        "run_id": 48120304168
+      },
+      "containers": [
+        {
+          "path": "integration/artifact.zip",
+          "bytes": 1742889,
+          "sha256": "d971d39be8c8da728b5bb13e12c5c2fa8f304be62edec34e91c6146df0915320"
+        }
+      ]
+    }
+  ]
+}

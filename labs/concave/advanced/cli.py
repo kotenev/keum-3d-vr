@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import sys
 
-from .settings import Experiment, LABELS, PRESETS, SCHEMA
+from .settings import LABELS, PRESETS
+from .artifacts import validate_components, validate_experiment, validate_gallery, validate_refinement
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -30,6 +31,12 @@ def write_json(path, value, *, force=False):
 
 def _progress(value):
     print(json.dumps({"progress": value}, ensure_ascii=False), flush=True, file=sys.stderr)
+
+
+def _read_checkpoint(path, *, binding, case, parameters):
+    from .server import strict_json
+    return validate_experiment(strict_json(Path(path).read_bytes()), expected_binding=binding,
+                               expected_case=case, expected_parameters=parameters)
 
 
 def main(argv=None):
@@ -75,6 +82,8 @@ def main(argv=None):
         if binding != source_binding():
             raise RuntimeError("Sources changed during component calculation")
         result["source_binding"] = binding
+        result["source_unchanged_during_run"] = True
+        validate_components(result, expected_binding=binding)
         target = write_json(args.output, result, force=args.force)
         print(json.dumps({"status": "completed", "output": str(target)}))
         return 0
@@ -87,6 +96,8 @@ def main(argv=None):
         result = run_experiment(value, progress=_progress)
         if not result["diagnostics"]["source_unchanged_during_run"]:
             raise RuntimeError("Source files changed during calculation; repeat before publishing results")
+        from .coupled import source_binding
+        validate_experiment(result, expected_binding=source_binding(), expected_parameters=value)
         target = write_json(args.output, result, force=args.force)
         print(json.dumps({"status": result["status"], "output": str(target),
                           "summary": result["history"][-1]}, ensure_ascii=False))
@@ -106,16 +117,19 @@ def main(argv=None):
             checkpoint_absolute = checkpoint if checkpoint.is_absolute() else ROOT/checkpoint
             result = None
             if args.resume and checkpoint_absolute.exists():
-                candidate = strict_json(checkpoint_absolute.read_bytes())
-                if (candidate.get("source_binding") == source_binding()
-                        and candidate.get("parameters") == Experiment.from_dict(parameters).to_dict()
-                        and candidate.get("diagnostics", {}).get("source_unchanged_during_run") is True):
-                    result = candidate
+                try:
+                    result = _read_checkpoint(checkpoint_absolute, binding=source_binding(),
+                                              case=case, parameters=parameters)
+                except ValueError as error:
+                    _progress({"phase": "checkpoint", "case": case, "message": "Rejected checkpoint: " + str(error)})
+                else:
                     _progress({"phase": "checkpoint", "case": case, "message": "Reused a matching completed case"})
             if result is None:
                 result = run_experiment(parameters, progress=_progress)
                 if not result["diagnostics"]["source_unchanged_during_run"]:
                     raise RuntimeError("Source changed during a gallery run; repeat the affected experiment")
+                validate_experiment(result, expected_binding=source_binding(), expected_case=case,
+                                    expected_parameters=parameters)
                 write_json(checkpoint, result, force=args.force)
             if not result["diagnostics"]["source_unchanged_during_run"]:
                 raise RuntimeError("Source changed during a gallery run; repeat the affected experiment")
@@ -127,15 +141,14 @@ def main(argv=None):
         from .coupled import source_binding
         if args.components:
             value = strict_json(args.components.read_bytes())
-            if value.get("source_binding") != source_binding():
-                raise ValueError("Component pack does not match the current source binding")
+            validate_components(value, expected_binding=source_binding())
             packet["components"] = value
         packet["validation"] = {"disort": strict_json((ROOT/"labs/concave/advanced/validation/disort-comparison.json").read_bytes())}
         if args.convergence:
             value = strict_json(args.convergence.read_bytes())
-            if value.get("source_binding") != source_binding() or not value.get("source_unchanged_during_study"):
-                raise ValueError("Refinement study does not match current source binding")
+            validate_refinement(value, expected_binding=source_binding())
             packet["validation"]["coupled"] = value
+        validate_gallery(packet, expected_binding=source_binding())
         target = write_json(args.output, packet, force=args.force)
         print(json.dumps({"status": "completed", "cases": list(results), "output": str(target)}))
     return 0

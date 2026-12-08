@@ -6,46 +6,161 @@ const PRESETS = {clear:{},overcast:{cloud_liquid_water_g_m3:.08},sunset:{solar_e
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const vector = (value, n) => Array.isArray(value) && value.length === n && value.every(finite);
 const matrix = (value, n, m) => Array.isArray(value) && value.length === n && value.every(row => vector(row,m));
-
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const required = (condition, message) => {if(!condition)throw new Error(message);};
+const close = (a,b) => finite(a)&&Math.abs(a-b)<=Math.max(1e-12,1e-10*Math.max(Math.abs(a),Math.abs(b)));
+const canonical = value => Array.isArray(value)?'['+value.map(canonical).join(',')+']':object(value)?'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}':JSON.stringify(value);
+const same = (a,b) => canonical(a)===canonical(b);
+const finiteTree = value => {if(typeof value==='number')required(finite(value),'Неконечное число в JSON.');else if(Array.isArray(value))value.forEach(finiteTree);else if(object(value))Object.values(value).forEach(finiteTree);};
+const increasing = (a,min=2,max=3000) => Array.isArray(a)&&a.length>=min&&a.length<=max&&a.every((v,i)=>finite(v)&&(i===0||v>a[i-1]));
+const nonnegativeMatrix = (a,n,m) => matrix(a,n,m)&&a.every(row=>row.every(v=>v>=0));
+const requiredParameters=['case','geometry','solar_elevation_deg','cloud_liquid_water_g_m3','aerosol_optical_depth_550','duration_s','n_streams','coupling_step_s','uv_step_nm','visible_step_nm'];
+const parameterBounds={solar_elevation_deg:[-90,90],duration_s:[0,3600],coupling_step_s:[.25,600],preillumination_s:[0,3600],preillumination_elevation_deg:[1,90],uv_step_nm:[.5,20],visible_step_nm:[1,25],surface_albedo:[0,.98],solar_scale:[0,3],eddy_diffusivity_m2_s:[0,1e5],aerosol_optical_depth_550:[0,3],aerosol_angstrom:[0,3],aerosol_single_scattering_albedo:[0,1],aerosol_asymmetry:[-.8,.95],cloud_liquid_water_g_m3:[0,1],cloud_base_m:[0,18000],cloud_thickness_m:[100,10000],droplet_radius_um:[.1,30],chemistry_rtol:[1e-8,1e-3],display_exposure:[.001,100]};
+function validateParameters(p){
+  required(object(p)&&requiredParameters.every(key=>Object.hasOwn(p,key))&&Object.hasOwn(PRESETS,p.case),'Нет параметров или неизвестный сценарий.');
+  const known=new Set([...Object.keys(parameterBounds),'case','geometry','end_solar_elevation_deg','vertical_refinement','n_streams','direct_geometry','temperature_policy']);
+  required(Object.keys(p).every(key=>known.has(key)),'Неизвестный параметр эксперимента.');
+  for(const [key,[lo,hi]] of Object.entries(parameterBounds))if(Object.hasOwn(p,key))required(finite(p[key])&&p[key]>=lo&&p[key]<=hi,'Некорректный параметр '+key);
+  required(['exterior','inversion'].includes(p.geometry)&&[2,4,8,16,32].includes(p.n_streams),'Некорректная геометрия или угловая сетка.');
+  if(Object.hasOwn(p,'vertical_refinement'))required([1,2,3].includes(p.vertical_refinement),'Некорректное вертикальное уточнение.');
+  if(Object.hasOwn(p,'direct_geometry'))required(['spherical','plane_parallel'].includes(p.direct_geometry),'Неизвестная геометрия прямого луча.');
+  if(Object.hasOwn(p,'temperature_policy'))required(['clip','raise'].includes(p.temperature_policy),'Неизвестный температурный режим.');
+  if(p.end_solar_elevation_deg!==undefined&&p.end_solar_elevation_deg!==null)required(finite(p.end_solar_elevation_deg)&&Math.abs(p.end_solar_elevation_deg)<=90,'Некорректный конечный угол.');
+  required(Math.ceil((p.duration_s+(p.preillumination_s??0))/p.coupling_step_s)<=160,'Слишком много шагов связи.');
+}
+function validateBinding(binding,expected){
+  required(object(binding)&&/^[a-f0-9]{64}$/.test(binding.sha256)&&object(binding.files_sha256)&&Object.keys(binding.files_sha256).length>0,'Нет полной привязки к исходникам.');
+  for(const [path,hash] of Object.entries(binding.files_sha256))required(path.length>0&&!path.startsWith('/')&&!path.split('/').includes('..')&&typeof hash==='string'&&/^[a-f0-9]{64}$/.test(hash),'Некорректный путь или SHA-256 исходника.');
+  if(expected)required(same(binding,expected),'Смешаны результаты с разными привязками к исходникам.');
+}
 export function validateExperiment(value) {
-  if (!value || value.schema !== SCHEMA || value.status !== 'completed') throw new Error('Это не завершённый эксперимент atmosphere.v2.');
-  const w=value.grid?.wavelengths_nm, z=value.grid?.z_edges_m;
-  if (!Array.isArray(w)||!Array.isArray(z)||w.length<2||z.length<2||w.length>3000||z.length>1000) throw new Error('Некорректная сетка.');
-  for (const list of [w,z]) if(!list.every((v,i)=>finite(v)&&(i===0||v>list[i-1]))) throw new Error('Сетка должна быть конечной и возрастающей.');
-  if(!vector(value.grid.z_centres_m,z.length-1)) throw new Error('Некорректные центры слоёв.');
+  required(object(value)&&value.schema===SCHEMA&&value.status==='completed','Это не завершённый эксперимент atmosphere.v2.');
+  finiteTree(value);validateParameters(value.parameters);validateBinding(value.source_binding);
+  const w=value.grid?.wavelengths_nm,z=value.grid?.z_edges_m,n=z?.length-1,m=w?.length;
+  required(increasing(w)&&increasing(z,2,1000),'Сетка должна быть конечной и возрастающей.');
+  required(vector(value.grid.z_centres_m,n)&&value.grid.z_centres_m.every((v,i)=>z[i]<v&&v<z[i+1]),'Некорректные центры слоёв.');
   const r=value.radiation;
-  for(const key of ['direct_down_flux_W_m2_nm','diffuse_down_flux_W_m2_nm']) if(!matrix(r?.[key],z.length,w.length)) throw new Error('Некорректный массив спектрального потока.');
-  for(const name of ['concentrations_m3','initial_concentrations_m3','photolysis_rates_s1']) {
-    if(!value[name]||typeof value[name]!=='object'||Array.isArray(value[name])) throw new Error('Нет химического поля '+name);
-    for(const a of Object.values(value[name])) if(!vector(a,z.length-1)||a.some(v=>v<0)) throw new Error('Неверные концентрации или частоты.');
+  required(object(r),'Нет поля излучения.');
+  for(const key of ['direct_down_flux_W_m2_nm','diffuse_down_flux_W_m2_nm'])required(nonnegativeMatrix(r[key],n+1,m),'Некорректный массив спектрального потока.');
+  for(const key of ['down_flux_W_m2_nm','up_flux_W_m2_nm','diffuse_up_flux_W_m2_nm','direct_up_flux_W_m2_nm'])if(key in r)required(nonnegativeMatrix(r[key],n+1,m),'Некорректный поток на границах.');
+  for(const key of ['actinic_photon_flux_m2_s_nm','direct_actinic_photon_flux_m2_s_nm','absorbed_W_m2_nm','direct_absorbed_W_m2_nm','diffuse_absorbed_W_m2_nm'])if(key in r)required(nonnegativeMatrix(r[key],n,m),'Некорректное поле в слоях.');
+  for(const [key,grid] of [['z_edges_m',z],['wavelengths_nm',w]])if(key in r)required(same(r[key],grid),'Сетки излучения и эксперимента различаются.');
+  for(const name of ['concentrations_m3','initial_concentrations_m3','photolysis_rates_s1']){
+    required(object(value[name])&&Object.keys(value[name]).length>0,'Нет химического поля '+name);
+    for(const a of Object.values(value[name]))required(vector(a,n)&&a.every(v=>v>=0),'Неверные концентрации или частоты.');
   }
-  if(!Array.isArray(value.history)||!value.history.length||value.history.length>1000) throw new Error('Нет истории эксперимента.');
-  if(!value.parameters||typeof value.parameters!=='object'||Array.isArray(value.parameters)||!value.diagnostics||typeof value.diagnostics!=='object'||Array.isArray(value.diagnostics)||!value.source_binding||!/^[a-f0-9]{64}$/.test(value.source_binding.sha256)) throw new Error('Нет параметров или привязки к исходникам.');
-  if(value.diagnostics.source_unchanged_during_run!==true) throw new Error('Исходники менялись во время расчёта. Этот результат нельзя использовать.');
-  if(!r.budget||typeof r.budget!=='object'||!r.convergence||typeof r.convergence!=='object') throw new Error('Нет бюджета или диагностики переноса.');
-  for(const key of ['quadrature_phase_normalization_correction','maximum_sub_layer_optical_depth']) if(!vector(r.convergence[key],w.length)) throw new Error('Некорректная диагностика сетки.');
-  if(!value.diagnostics.relative_element_column_drift||!Object.values(value.diagnostics.relative_element_column_drift).every(finite)) throw new Error('Некорректный баланс атомов.');
-  if(value.warnings&&!Array.isArray(value.warnings))throw new Error('Некорректный список ограничений.');
-  for(const h of value.history){for(const key of ['time_s','solar_elevation_deg','surface_direct_W_m2','surface_diffuse_W_m2','diffuse_balance_relative_error']) if(!finite(h[key])) throw new Error('Некорректная история.');if(!h.emission_lines||typeof h.emission_lines!=='object')throw new Error('Нет истории эмиссии.');for(const line of Object.values(h.emission_lines))if(!line||!finite(line.vertical_R))throw new Error('Некорректная эмиссия.');}
+  required(same(Object.keys(value.initial_concentrations_m3).sort(),Object.keys(value.concentrations_m3).sort()),'Начальный и конечный наборы веществ различаются.');
+  required(Array.isArray(value.history)&&value.history.length>0&&value.history.length<=1000,'Нет истории эксперимента.');
+  const d=value.diagnostics;
+  required(object(d)&&d.source_unchanged_during_run===true,'Исходники менялись во время расчёта или отсутствует диагностика.');
+  required(object(r.budget)&&object(r.convergence),'Нет бюджета или диагностики переноса.');
+  required(r.convergence.n_streams===value.parameters.n_streams,'Угловая диагностика не соответствует параметрам.');
+  for(const key of ['quadrature_phase_normalization_correction','maximum_sub_layer_optical_depth'])required(vector(r.convergence[key],m),'Некорректная диагностика сетки.');
+  required(object(d.relative_element_column_drift)&&Object.keys(d.relative_element_column_drift).length>0&&Object.values(d.relative_element_column_drift).every(finite)&&finite(d.charge_column_change_m2),'Некорректные бюджеты вещества.');
+  required(!('warnings' in value)||(Array.isArray(value.warnings)&&value.warnings.every(v=>typeof v==='string')),'Некорректные предупреждения.');
+  const parameters=value.parameters,duration=parameters.duration_s;
+  const historyClose=(a,b)=>Math.abs(a-b)<=Math.max(1e-9,1e-10*Math.max(Math.abs(a),Math.abs(b)));
+  let previous=-Infinity;
+  for(const h of value.history){
+    required(object(h)&&['time_s','solar_elevation_deg','surface_direct_W_m2','surface_diffuse_W_m2','diffuse_balance_relative_error'].every(k=>finite(h[k])),'Некорректная история расчёта.');
+    required(h.time_s>=0&&h.time_s<=duration,'Время истории вне заявленной длительности.');
+    required(h.time_s>previous,'Время истории должно строго возрастать.');previous=h.time_s;
+    const end=parameters.end_solar_elevation_deg;
+    const elevation=end===null||end===undefined||duration===0?parameters.solar_elevation_deg:parameters.solar_elevation_deg+Math.max(0,Math.min(1,h.time_s/duration))*(end-parameters.solar_elevation_deg);
+    required(historyClose(h.solar_elevation_deg,elevation),'Солнечная высота истории не соответствует заданной траектории.');
+    required(object(h.species_columns_m2)&&Object.keys(h.species_columns_m2).length>0&&Object.values(h.species_columns_m2).every(v=>finite(v)&&v>=0),'Некорректные столбы веществ.');
+    required(object(h.emission_lines)&&Object.values(h.emission_lines).every(v=>object(v)&&finite(v.vertical_R)&&v.vertical_R>=0),'Некорректные линии излучения.');
+  }
+  required(historyClose(value.history[0].time_s,0)&&historyClose(value.history.at(-1).time_s,duration),'Завершённая история должна содержать начало и конец заявленного опыта.');
+  required(vector(value.display?.srgb,3)&&value.display.srgb.every(v=>v>=0&&v<=1),'Некорректное представление цвета.');
   return value;
 }
-
+function validateComponents(c,binding){
+  required(object(c)&&c.schema==='keum.atmosphere-components.v1','Некорректная схема пространственных моделей.');
+  finiteTree(c);validateBinding(c.source_binding,binding);
+  for(const key of ['source_unchanged_during_run','source_unchanged_during_calculation'])if(key in c)required(c[key]===true,'Исходники пространственного опыта менялись.');
+  if('status' in c)required(c.status==='completed','Пространственный расчёт не завершён.');
+  const cloud=c.clouds;
+  required(object(cloud)&&increasing(cloud.x_m,1)&&increasing(cloud.z_m,1)&&cloud.array_order==='[z][x]','Некорректная облачная сетка.');
+  const rows=cloud.z_m.length,cols=cloud.x_m.length;
+  required(rows*cols<=100000&&Array.isArray(cloud.frames)&&cloud.frames.length>0&&cloud.frames.length<=200,'Некорректные облачные кадры.');
+  let previous=-Infinity;
+  for(const f of cloud.frames){required(object(f)&&finite(f.time_s)&&f.time_s>=0&&f.time_s>previous,'Некорректное время облачного кадра.');previous=f.time_s;for(const key of ['water_slice_kg_m3','direct_transmission'])required(nonnegativeMatrix(f[key],rows,cols),'Некорректное облачное поле.');required(f.direct_transmission.every(row=>row.every(v=>v<=1)),'Пропускание облака вне [0,1].');}
+  const ray=c.refraction,n=ray?.distance_m?.length;
+  required(object(ray)&&n>=2&&n<=100000&&['distance_m','height_m','straight_height_m'].every(k=>vector(ray[k],n)),'Некорректная траектория луча.');
+  const ion=c.ionosphere;
+  required(object(ion)&&increasing(ion.z_m)&&vector(ion.concentrations_m3?.e,ion.z_m.length)&&ion.concentrations_m3.e.every(v=>v>=0),'Некорректная ионосфера.');
+  const mc=c.monte_carlo;
+  required(object(mc)&&increasing(mc.x_m,1)&&increasing(mc.z_m,1)&&mc.array_order==='[z][x]','Некорректная сетка Монте-Карло.');
+  const nz=mc.z_m.length,nx=mc.x_m.length;
+  required(nx*nz<=100000,'Слишком большая сетка Монте-Карло.');
+  for(const key of ['actinic_xz_photons_m2_s_nm','standard_error_xz','relative_standard_error_xz'])required(nonnegativeMatrix(mc[key],nz,nx),'Некорректное поле или ошибка Монте-Карло.');
+  const mask=mc.sampled_mask_xz;
+  required(Array.isArray(mask)&&mask.length===nz&&mask.every(row=>Array.isArray(row)&&row.length===nx&&row.every(v=>typeof v==='boolean')),'Некорректная маска посещённых ячеек.');
+  const sampled=[];
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+    const flux=mc.actinic_xz_photons_m2_s_nm[j][i],error=mc.standard_error_xz[j][i],relative=mc.relative_standard_error_xz[j][i];
+    required(mask[j][i]===(flux>0),'Маска не соответствует оценке потока.');
+    if(mask[j][i]){required(close(relative,error/flux),'Относительная ошибка не соответствует стандартной ошибке.');sampled.push(relative);}
+    else required(error===0&&relative===0,'Непосещённая ячейка имеет несовместимые оценки.');
+  }
+  const s=mc.summary;required(object(s)&&Number.isInteger(s.n_packets)&&s.n_packets>0,'Нет числа историй Монте-Карло.');
+  required(s.unvisited_voxels===nx*nz-sampled.length&&close(s.sampled_voxel_fraction,sampled.length/(nx*nz)),'Статистика посещений не соответствует маске.');
+  sampled.sort((a,b)=>a-b);const mid=Math.floor(sampled.length/2),median=sampled.length?(sampled.length%2?sampled[mid]:(sampled[mid-1]+sampled[mid])/2):null;
+  required(median===null?s.median_relative_standard_error_sampled===null:close(s.median_relative_standard_error_sampled,median),'Медианная ошибка не соответствует ячейкам.');
+}
+function validateRefinement(value,binding){
+  required(object(value)&&value.schema==='keum.atmosphere-refinement.v1','Некорректная схема исследования уточнения.');
+  finiteTree(value);validateBinding(value.source_binding,binding);required(value.source_unchanged_during_study===true,'Исходники менялись во время уточнения.');
+  const variants={baseline:{},time_step_half:{coupling_step_s:.5},spectral_step_half:{uv_step_nm:.5,visible_step_nm:.5},angular_double:{n_streams:2},vertical_double:{vertical_refinement:2}};
+  const runs=value.runs,metricNames=['surface_direct_W_m2','surface_diffuse_W_m2','O3_column_m2','O1D_column_m2','red_6300_R'].sort();
+  required(object(runs)&&same(Object.keys(runs).sort(),Object.keys(variants).sort())&&object(runs.baseline),'Нужны базовый опыт и четыре уточнения.');
+  validateParameters(runs.baseline.parameters);const base=runs.baseline.parameters;
+  for(const [name,run] of Object.entries(runs)){
+    required(object(run)&&run.source_unchanged_during_run===true,'Расчёт уточнения прерван изменением исходников.');validateParameters(run.parameters);
+    const expected={...base};for(const [key,factor] of Object.entries(variants[name]))expected[key]=(base[key]??(key==='vertical_refinement'?1:undefined))*factor;
+    required(same(run.parameters,expected),'Метка уточнения не соответствует параметрам.');
+    for(const key of ['wall_seconds','maximum_atom_relative_drift'])required(finite(run[key])&&run[key]>=0,'Некорректная диагностика уточнения.');
+    required(finite(run.diffuse_relative_balance_error),'Некорректный баланс уточнения.');
+    for(const key of ['metrics','relative_change_from_baseline'])required(object(run[key])&&same(Object.keys(run[key]).sort(),metricNames)&&Object.values(run[key]).every(v=>finite(v)&&(key!=='metrics'||v>=0)),'Неполные метрики уточнения.');
+  }
+  for(const run of Object.values(runs))for(const [key,v] of Object.entries(run.metrics)){const b=runs.baseline.metrics[key];required(close(run.relative_change_from_baseline[key],(v-b)/Math.max(Math.abs(v),Math.abs(b),1e-30)),'Изменение от базового опыта не соответствует метрикам.');}
+}
+// Synchronous shape checks are also useful to callers. Installing data always
+// uses validatePacketEvidence below, including cryptographic integrity checks.
 export function validatePacket(value) {
-  if(value?.schema===SCHEMA) return {schema:GALLERY,results:{[value.parameters?.case||'imported']:validateExperiment(value)}};
-  if(!value||value.schema!==GALLERY||!value.results||typeof value.results!=='object'||Array.isArray(value.results)) throw new Error('Ожидается эксперимент или галерея atmosphere.v2.');
-  const entries=Object.entries(value.results);
-  if(!entries.length||entries.length>30) throw new Error('Нужно от 1 до 30 экспериментов.');
-  for(const [,experiment] of entries) validateExperiment(experiment);
-  const c=value.components;
-  if(c){if(typeof c!=='object'||Array.isArray(c))throw new Error('Некорректный блок пространственных моделей.');
-    if(c.refraction){const r=c.refraction,n=r.distance_m?.length;if(!n||!vector(r.distance_m,n)||!vector(r.height_m,n)||!vector(r.straight_height_m,n))throw new Error('Некорректная траектория луча.');}
-    if(c.ionosphere){const r=c.ionosphere,n=r.z_m?.length;if(!n||!vector(r.z_m,n)||!vector(r.concentrations_m3?.e,n))throw new Error('Некорректная ионосфера.');}
-    if(c.clouds){if(!Array.isArray(c.clouds.frames)||!c.clouds.frames.length||c.clouds.frames.length>200)throw new Error('Некорректные облачные кадры.');for(const f of c.clouds.frames){if(!finite(f.time_s))throw new Error('Некорректное время облачного кадра.');for(const key of ['water_slice_kg_m3','direct_transmission']){const a=f[key],n=a?.length,m=a?.[0]?.length;if(!n||!m||n*m>100000||!matrix(a,n,m))throw new Error('Некорректное облачное поле.');}}}
-    if(c.monte_carlo?.actinic_xz_photons_m2_s_nm){const a=c.monte_carlo.actinic_xz_photons_m2_s_nm,n=a.length,m=a[0]?.length;if(!n||!m||n*m>100000||!matrix(a,n,m))throw new Error('Некорректное поле Монте-Карло.');}
-  }
+  if(value?.schema===SCHEMA){validateExperiment(value);return {schema:GALLERY,results:{[value.parameters.case]:value}};}
+  required(object(value)&&value.schema===GALLERY&&object(value.results),'Ожидается эксперимент или галерея atmosphere.v2.');
+  const entries=Object.entries(value.results);required(entries.length>0&&entries.length<=30,'Нужно от 1 до 30 экспериментов.');
+  let binding;
+  for(const [caseName,experiment] of entries){validateExperiment(experiment);required(caseName===experiment.parameters.case,'Ключ галереи не соответствует сценарию.');validateBinding(experiment.source_binding,binding);binding??=experiment.source_binding;}
+  if('components' in value)validateComponents(value.components,binding);
+  if('validation' in value){required(object(value.validation),'Некорректные отчёты проверки.');if('coupled' in value.validation)validateRefinement(value.validation.coupled,binding);if('disort' in value.validation){const d=value.validation.disort;required(object(d)&&d.reference?.package==='PythonicDISORT'&&d.reference.version==='1.9'&&d.reference.n_streams===64,'Неизвестное историческое свидетельство DISORT.');finiteTree(d);}}
   return value;
 }
+async function sha256(text){
+  required(globalThis.crypto?.subtle,'Проверка SHA-256 требует file://, localhost или HTTPS.');
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),v=>v.toString(16).padStart(2,'0')).join('');
+}
+export async function validatePacketEvidence(value){
+  const packet=validatePacket(value),binding=Object.values(packet.results)[0].source_binding;
+  // Match Python json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True).
+  const manifest=canonical(binding.files_sha256).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  required(await sha256(manifest)===binding.sha256,'SHA-256 не соответствует полному списку исходников.');
+  if(packet.validation?.disort)required(await sha256(canonical(packet.validation.disort))==='69858a314f8701eb53649225b65951ea688d644c2afb5d88147dd411e1744553','DISORT не соответствует архивному сравнению PythonicDISORT 1.9.');
+  return packet;
+}
 
+// Display classifications use the stored estimate, RSE and visitation mask.
+// A zero sample in an unvisited cell is never presented as zero uncertainty.
+export function monteCarloCells(mc, mode='flux'){
+  required(['flux','relative_error'].includes(mode),'Неизвестный режим карты.');
+  return mc.actinic_xz_photons_m2_s_nm.map((row,j)=>row.map((flux,i)=>({
+    sampled:mc.sampled_mask_xz[j][i],
+    value:mc.sampled_mask_xz[j][i]?(mode==='relative_error'?100*mc.relative_standard_error_xz[j][i]:flux):null,
+    relativeError:mc.sampled_mask_xz[j][i]?mc.relative_standard_error_xz[j][i]:null,
+  })));
+}
 export function number(value, digits=3) {
   if(!finite(value)) return '—';
   if(value===0) return '0';
@@ -98,7 +213,7 @@ function initialize() {
     const dl=$('resolution-details');dl.replaceChildren();for(const [k,v] of dt)dl.append(make('dt',{},k),make('dd',{},v));
     const w=$('warnings');w.replaceChildren();for(const item of ['Температура и фоновая плотность заданы по AFGL. Начальные условия не означают химического равновесия.','Нейтральная колонка: 120.5–830 нм и 0–100 км. Ионосфера рассчитывается отдельно, без полной энергетики плазмы.','В температурном режиме clip коэффициенты вне проверенного диапазона берутся на его границе. Точные записи сохранены в JSON.','Одномерный диффузный решатель использует сферический прямой луч как объёмный источник. При сумерках это не замкнутый глобальный поток через плоскую колонку.','Сильный пик Ми требует уточнения по углу. Хороший баланс энергии сам по себе не доказывает угловую точность.','Полная химия всех примесей, полос OH(v), гетерогенных реакций и всей погоды не заявлена.',...(current.warnings||[])])w.append(make('li',{},item));
     const report=packet?.validation?.disort;$('validation-table').replaceChildren();
-    if(report){$('validation-context').textContent='Независимый PythonicDISORT: аналитические пределы и многократное рассеяние с уточнением угловой и вертикальной сеток. Полный протокол входит в JSON галереи.';const cases=report.cases||report.results||[];const items=Array.isArray(cases)?cases:Object.values(cases);table('validation-table',['Случай','Результат'],items.map(v=>[v?.input?.name||v?.name||v?.case||'Сравнение',v?.passed===true||v?.status==='passed'?'Пройдено':'См. полный протокол']));}else $('validation-context').textContent='Отдельные отчёты численной проверки находятся в labs/concave/advanced/validation. Для импортированного опыта внешний отчёт может отсутствовать.';
+    if(report){$('validation-context').textContent='Архивное сравнение с PythonicDISORT 1.9: аналитические пределы и многократное рассеяние с уточнением сеток. Идентичность полного отчёта проверена; это не новый запуск DISORT для текущей галереи и не наблюдательная проверка.';const cases=report.cases||report.results||[];const items=Array.isArray(cases)?cases:Object.values(cases);table('validation-table',['Случай','Результат'],items.map(v=>[v?.input?.name||v?.name||v?.case||'Сравнение',v?.passed===true||v?.status==='passed'?'Пройдено':'См. полный протокол']));}else $('validation-context').textContent='Отдельные отчёты численной проверки находятся в labs/concave/advanced/validation. Для импортированного опыта внешний отчёт может отсутствовать.';
   }
   function render(){if(!current)return;const p=current.parameters,h=current.history.at(-1),w=current.grid.wavelengths_nm;
     $('result-title').textContent=LABELS[p.case]||p.case;$('result-context').textContent=`Рассчитано: Солнце ${number(h.solar_elevation_deg)}° · ${number(p.duration_s)} с эволюции${p.preillumination_s?` после ${number(p.preillumination_s)} с освещения`:''} · ${w.length} длин волн · ${current.grid.z_centres_m.length} слоёв.`;
@@ -109,24 +224,49 @@ function initialize() {
     setSelect('species',Object.keys(current.concentrations_m3),'O3');setSelect('photolysis',Object.keys(current.photolysis_rates_s1),'J_O3_O1D');chemistryCharts();renderChecks();$('export-button').disabled=false;$('compute-note').textContent=live?'Можно изменить параметры и выполнить новый расчёт.':'Показан завершённый расчёт. Для новых параметров включите локальный Python-сервер.';
   }
   function selectCase(name){const result=packet?.results[name];if(!result){notice('Для этого сценария ещё нет результата. Запустите расчёт или импортируйте JSON.');if(live){$('case').value=name;setControls({...selectionParameters,case:name,solar_elevation_deg:35,end_solar_elevation_deg:null,cloud_liquid_water_g_m3:0,aerosol_optical_depth_550:.05,preillumination_s:0,...PRESETS[name]});markDirty();}return;}notice('');current=result;setControls(current.parameters);render();}
-  function install(value){packet=validatePacket(value);const keys=Object.keys(packet.results),select=$('case');for(const key of keys)if(![...select.options].some(o=>o.value===key))select.append(make('option',{value:key},packet.labels?.[key]||key));for(const option of select.options)option.disabled=!live&&!keys.includes(option.value);const key=keys.includes(select.value)?select.value:keys[0];select.value=key;selectCase(key);renderComponents();}
-  function renderComponents(){const c=packet?.components;for(const id of ['ionosphere-chart','refraction-chart'])$(id).replaceChildren();for(const id of ['cloud-canvas','mc-canvas']){const el=$(id);el.getContext('2d').clearRect(0,0,el.width,el.height);}for(const id of ['ionosphere-context','moisture-context','mc-context','cloud-context','refraction-context'])$(id).textContent='Этот импорт не содержит отдельного пространственного / ионосферного опыта.';if(frameTimer){clearInterval(frameTimer);frameTimer=null;$('cloud-play').textContent='▶ Проиграть';}if(!c)return;const ion=c.ionosphere;if(ion){const z=ion.z_m.map(v=>v/1000),e=ion.concentrations_m3.e||ion.concentrations_m3.electron||[];chart('ionosphere-chart',[{x:e,y:z,colour:colours.diffuse}],{xLabel:'электроны, м⁻³ · логарифмическая шкала',yLabel:'высота, км',logX:true,height:260});$('ionosphere-context').textContent=`Отдельный опыт EUVAC/MSIS. Максимум ne: ${number(Math.max(...e))} м⁻³. Температуры нейтрального газа, ионов и электронов заданы явно; яркость зависит от границ применимости тушения.`;}
+  async function install(value){const checked=await validatePacketEvidence(value);packet=checked;const keys=Object.keys(packet.results),select=$('case');for(const key of keys)if(![...select.options].some(o=>o.value===key))select.append(make('option',{value:key},packet.labels?.[key]||key));for(const option of select.options)option.disabled=!live&&!keys.includes(option.value);const key=keys.includes(select.value)?select.value:keys[0];select.value=key;selectCase(key);renderComponents();}
+  function renderComponents(){const c=packet?.components;for(const id of ['ionosphere-chart','refraction-chart'])$(id).replaceChildren();for(const id of ['cloud-canvas','mc-canvas']){const el=$(id);el.getContext('2d').clearRect(0,0,el.width,el.height);}for(const id of ['ionosphere-context','moisture-context','mc-context','cloud-context','refraction-context'])$(id).textContent='Этот импорт не содержит отдельного пространственного / ионосферного опыта.';if(frameTimer){clearInterval(frameTimer);frameTimer=null;$('cloud-play').textContent='▶ Проиграть';}$('mc-view').disabled=!c?.monte_carlo;$('mc-statistics').textContent='';$('mc-legend').hidden=!c?.monte_carlo;if(!c)return;const ion=c.ionosphere;if(ion){const z=ion.z_m.map(v=>v/1000),e=ion.concentrations_m3.e||ion.concentrations_m3.electron||[];chart('ionosphere-chart',[{x:e,y:z,colour:colours.diffuse}],{xLabel:'электроны, м⁻³ · логарифмическая шкала',yLabel:'высота, км',logX:true,height:260});$('ionosphere-context').textContent=`Отдельный опыт EUVAC/MSIS. Максимум ne: ${number(Math.max(...e))} м⁻³. Температуры нейтрального газа, ионов и электронов заданы явно; яркость зависит от границ применимости тушения.`;}
     if(c.moisture)$('moisture-context').textContent=c.moisture.description||'Конденсация и испарение рассчитаны с сохранением воды и влажной энтальпии. Численные остатки находятся в JSON.';
     if(c.refraction){const r=c.refraction;chart('refraction-chart',[{x:r.distance_m.map(v=>v/1000),y:r.straight_height_m.map(v=>v/1000),colour:colours.initial,dash:true},{x:r.distance_m.map(v=>v/1000),y:r.height_m.map(v=>v/1000),colour:colours.direct}],{xLabel:'дальность, км',yLabel:'высота, км',height:260});$('refraction-context').textContent=r.description||'Преломлённый луч и прямолинейное сравнение. Это отдельное решение эйконала; оно не подменяет прямые лучи в остальных модулях.';}
-    const mc=c.monte_carlo;if(mc){$('mc-context').textContent=mc.description||`Вычислено ${number(mc.summary?.n_packets,5)} историй фотонов. Медианная стандартная ошибка в заполненных ячейках: ${number(100*mc.summary?.median_relative_standard_error_sampled)}%. Поле усреднено по 4 км в направлении y; рассеяние, поглощение и Стокс рассчитаны в 3D.`;drawMC();}
+    const mc=c.monte_carlo;if(mc){$('mc-context').textContent=mc.description||`Вычислено ${number(mc.summary?.n_packets,5)} историй фотонов. Медианная относительная стандартная ошибка посещённых ячеек: ${finite(mc.summary?.median_relative_standard_error_sampled)?number(100*mc.summary.median_relative_standard_error_sampled)+'%':'не определена'}. Поле усреднено по 4 км в направлении y; рассеяние, поглощение и Стокс рассчитаны в 3D.`;drawMC();}
     if(c.clouds?.frames){$('cloud-frame').max=c.clouds.frames.length-1;$('cloud-context').textContent=c.clouds.description||'Пассивная адвекция облачной воды при заданном ветре. Освещённость получена трассировкой через текущее поле.';drawCloud();}
   }
   function drawCloud(){const c=packet?.components?.clouds;if(!c?.frames?.length)return;const index=Number($('cloud-frame').value),f=c.frames[Math.min(index,c.frames.length-1)],canvas=$('cloud-canvas'),ctx=canvas.getContext('2d');const W=canvas.width,H=canvas.height;ctx.fillStyle='#15333c';ctx.fillRect(0,0,W,H);const fields=[f.water_slice_kg_m3,f.direct_transmission];const names=['ОБЛАЧНАЯ ВОДА','ПРЯМОЕ ОСВЕЩЕНИЕ'];for(let k=0;k<2;k++){const a=fields[k];if(!Array.isArray(a)||!a.length)continue;const rows=a.length,cols=a[0].length;const max=k===1?1:Math.max(...a.flat(),1e-12);const L=25+k*W/2,T=46,CW=W/2-47,CH=H-78;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=Math.max(0,Math.min(1,a[j][i]/max));ctx.fillStyle=k===0?`rgb(${23+v*201},${55+v*177},${64+v*170})`:`rgb(${27+v*214},${53+v*129},${61+v*41})`;ctx.fillRect(L+i*CW/cols,T+(rows-1-j)*CH/rows,CW/cols+.5,CH/rows+.5);}ctx.font='12px system-ui';ctx.fillStyle='#bfd0d4';ctx.fillText(names[k],L,25);ctx.fillStyle='#8faab3';ctx.font='10px system-ui';ctx.fillText('проекция x–z · среднее по y · высота ↑',L,H-13);}$('frame-output').textContent=number(f.time_s)+' с';}
-  function drawMC(){const mc=packet?.components?.monte_carlo,a=mc?.actinic_xz_photons_m2_s_nm;if(!a?.length)return;const canvas=$('mc-canvas'),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,rows=a.length,cols=a[0].length,positive=a.flat().filter(v=>v>0);ctx.fillStyle='#102c36';ctx.fillRect(0,0,W,H);if(!positive.length)return;const lo=Math.log10(Math.min(...positive)),hi=Math.log10(Math.max(...positive)),left=40,top=35,cw=W-65,ch=H-65;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=a[j][i],q=v>0?Math.max(0,Math.min(1,(Math.log10(v)-lo)/Math.max(1e-9,hi-lo))):0;ctx.fillStyle=v>0?`rgb(${36+q*216},${74+q*133},${96-q*22})`:'#132d35';ctx.fillRect(left+i*cw/cols,top+(rows-1-j)*ch/rows,cw/cols+.5,ch/rows+.5);}ctx.font='11px system-ui';ctx.fillStyle='#bdd2d8';ctx.fillText(`Φ: ${number(10**lo)} … ${number(10**hi)} фотонов / (м² · с · нм)`,left,19);ctx.fillText('проекция x–z · среднее по y · направлений не выделено',left,H-11);}
-  async function compute(){if(!live||busy)return;busy=true;$('compute-button').disabled=true;$('progress').hidden=false;notice('');try{const base=selectionParameters,p={...base,case:$('case').value,solar_elevation_deg:Number($('sun-angle').value),cloud_liquid_water_g_m3:Number($('cloud-water').value),aerosol_optical_depth_550:Number($('aerosol').value),duration_s:Number($('duration').value),n_streams:Number($('streams').value),coupling_step_s:Number($('step').value),uv_step_nm:Number($('uv-step').value),visible_step_nm:Number($('visible-step').value),geometry:$('geometry').value};if(p.solar_elevation_deg!==base.solar_elevation_deg)p.end_solar_elevation_deg=null;const response=await fetch('/api/atmosphere/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parameters:p})});const job=await response.json();if(!response.ok)throw new Error(job.error||'Не удалось начать расчёт');let result;for(;;){await new Promise(resolve=>setTimeout(resolve,700));const statusResponse=await fetch('/api/atmosphere/jobs/'+encodeURIComponent(job.id));const status=await statusResponse.json();if(!statusResponse.ok)throw new Error(status.error||'Задание недоступно');$('progress').value=status.progress?.fraction||0;$('compute-note').textContent=status.progress?.message||status.status;if(status.status==='failed')throw new Error(status.error?.message||'Ошибка решателя');if(status.status==='completed'){result=validateExperiment(status.result);break;}}
-      if(!packet)packet={schema:GALLERY,results:{}};packet.results[result.parameters.case]=result;current=result;setControls(result.parameters);render();notice('Расчёт завершён. Бюджеты и привязка к исходникам сохранены в результате.');
+  function drawMC(){
+    const mc=packet?.components?.monte_carlo;if(!mc)return;
+    const mode=$('mc-view').value,cells=monteCarloCells(mc,mode),canvas=$('mc-canvas'),ctx=canvas.getContext('2d');
+    const W=canvas.width,H=canvas.height,rows=cells.length,cols=cells[0].length,left=40,top=35,cw=W-65,ch=H-65;
+    const sampled=cells.flat().filter(c=>c.sampled),values=sampled.map(c=>c.value),isError=mode==='relative_error';
+    const lo=values.length?(isError?0:Math.log10(Math.min(...values))):0,hi=values.length?(isError?100:Math.log10(Math.max(...values))):1;
+    ctx.fillStyle='#102c36';ctx.fillRect(0,0,W,H);canvas.dataset.mode=mode;
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const cell=cells[j][i],x=left+i*cw/cols,y=top+(rows-1-j)*ch/rows,width=cw/cols+.5,height=ch/rows+.5;
+      if(!cell.sampled){
+        ctx.fillStyle='#40535c';ctx.fillRect(x,y,width,height);ctx.save();ctx.beginPath();ctx.rect(x,y,width,height);ctx.clip();ctx.strokeStyle='#a8b8bf';ctx.lineWidth=1;
+        for(let d=-height;d<width;d+=8){ctx.beginPath();ctx.moveTo(x+d,y+height);ctx.lineTo(x+d+height,y);ctx.stroke();}ctx.restore();
+      }else{
+        const q=Math.max(0,Math.min(1,isError?cell.value/100:(Math.log10(cell.value)-lo)/Math.max(1e-9,hi-lo)));
+        ctx.fillStyle=isError?`rgb(${38+q*194},${151-q*80},${145-q*90})`:`rgb(${36+q*216},${74+q*133},${96-q*22})`;ctx.fillRect(x,y,width,height);
+      }
+    }
+    ctx.font='11px system-ui';ctx.fillStyle='#bdd2d8';
+    ctx.fillText(isError?'Относительная стандартная ошибка: 0 … 100%; ≥100% — насыщенный красный':values.length?`Φ: ${number(10**lo)} … ${number(10**hi)} фотонов / (м² · с · нм)`:'Нет посещённых ячеек: оценка освещённости не получена',left,19);
+    ctx.fillText('проекция x–z · среднее по y · штриховка: нет траекторий',left,H-11);
+    $('mc-scale-label').textContent=isError?'Относительная стандартная ошибка, %':'Актинный поток, логарифмическая шкала';
+    $('mc-colour-key').classList.toggle('uncertainty',isError);
+    $('mc-range-label').textContent=isError?`0–100%; максимум среди посещённых ячеек ${values.length?number(Math.max(...values))+'%':'не определён'}`:values.length?`${number(10**lo)}–${number(10**hi)} фотонов / (м² · с · нм)`:'Нет оценки потока';
+    $('mc-statistics').textContent=`Посещено ${sampled.length} из ${rows*cols} ячеек; без траекторий: ${rows*cols-sampled.length}. Историй фотонов: ${number(mc.summary.n_packets,6)}. Медианная относительная стандартная ошибка посещённых ячеек: ${sampled.length?number(100*mc.summary.median_relative_standard_error_sampled)+'%':'не определена'}.`;
+    canvas.setAttribute('aria-label',`${isError?'Карта относительной стандартной ошибки':'Карта актинного потока'}. ${$('mc-statistics').textContent} Непосещённые ячейки показаны штриховкой.`);
+  }
+  async function compute(){if(!live||busy)return;busy=true;$('compute-button').disabled=true;$('progress').hidden=false;notice('');try{const base=selectionParameters,p={...base,case:$('case').value,solar_elevation_deg:Number($('sun-angle').value),cloud_liquid_water_g_m3:Number($('cloud-water').value),aerosol_optical_depth_550:Number($('aerosol').value),duration_s:Number($('duration').value),n_streams:Number($('streams').value),coupling_step_s:Number($('step').value),uv_step_nm:Number($('uv-step').value),visible_step_nm:Number($('visible-step').value),geometry:$('geometry').value};if(p.solar_elevation_deg!==base.solar_elevation_deg)p.end_solar_elevation_deg=null;const response=await fetch('/api/atmosphere/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parameters:p})});const job=await response.json();if(!response.ok)throw new Error(job.error||'Не удалось начать расчёт');let result;for(;;){await new Promise(resolve=>setTimeout(resolve,700));const statusResponse=await fetch('/api/atmosphere/jobs/'+encodeURIComponent(job.id));const status=await statusResponse.json();if(!statusResponse.ok)throw new Error(status.error||'Задание недоступно');$('progress').value=status.progress?.fraction||0;$('compute-note').textContent=status.progress?.message||status.status;if(status.status==='failed')throw new Error(status.error?.message||'Ошибка решателя');if(status.status==='completed'){const checked=await validatePacketEvidence(status.result);result=Object.values(checked.results)[0];break;}}
+      if(!packet||!same(Object.values(packet.results)[0]?.source_binding,result.source_binding)){packet={schema:GALLERY,results:{}};renderComponents();}packet.results[result.parameters.case]=result;current=result;setControls(result.parameters);render();notice('Расчёт завершён. Бюджеты и привязка к исходникам сохранены в результате.');
     }catch(error){notice(error.message,true);}finally{busy=false;$('compute-button').disabled=!live;$('progress').hidden=true;}}
-  $('case').addEventListener('change',()=>selectCase($('case').value));['sun-angle','cloud-water','aerosol','duration','streams','step','uv-step','visible-step','geometry'].forEach(id=>$(id).addEventListener('input',markDirty));$('species').addEventListener('change',chemistryCharts);$('photolysis').addEventListener('change',chemistryCharts);$('compute-button').addEventListener('click',compute);$('cloud-frame').addEventListener('input',drawCloud);
+  $('case').addEventListener('change',()=>selectCase($('case').value));['sun-angle','cloud-water','aerosol','duration','streams','step','uv-step','visible-step','geometry'].forEach(id=>$(id).addEventListener('input',markDirty));$('species').addEventListener('change',chemistryCharts);$('photolysis').addEventListener('change',chemistryCharts);$('compute-button').addEventListener('click',compute);$('cloud-frame').addEventListener('input',drawCloud);$('mc-view').addEventListener('change',drawMC);
   $('cloud-play').addEventListener('click',()=>{if(frameTimer){clearInterval(frameTimer);frameTimer=null;$('cloud-play').textContent='▶ Проиграть';}else{if(!packet?.components?.clouds?.frames)return;$('cloud-play').textContent='Ⅱ Пауза';frameTimer=setInterval(()=>{$('cloud-frame').value=(Number($('cloud-frame').value)+1)%(Number($('cloud-frame').max)+1);drawCloud();},900);}});
   document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>{const yes=b===button;b.classList.toggle('active',yes);b.setAttribute('aria-selected',String(yes));});document.querySelectorAll('.tab-panel').forEach(p=>p.hidden=p.id!=='panel-'+button.dataset.tab);if(button.dataset.tab==='space')drawCloud();}));
-  $('import-button').addEventListener('click',()=>$('import-file').click());$('import-file').addEventListener('change',async()=>{const f=$('import-file').files[0];if(!f)return;try{if(f.size>50_000_000)throw new Error('JSON больше 50 МБ.');install(JSON.parse(await f.text()));notice('Результат импортирован. Происхождение данных указано в разделе «Проверки».');}catch(error){notice(error.message,true);}finally{$('import-file').value='';}});
+  $('import-button').addEventListener('click',()=>$('import-file').click());$('import-file').addEventListener('change',async()=>{const f=$('import-file').files[0];if(!f)return;try{if(f.size>50_000_000)throw new Error('JSON больше 50 МБ.');await install(JSON.parse(await f.text()));notice('Результат импортирован. Происхождение данных указано в разделе «Проверки».');}catch(error){notice(error.message,true);}finally{$('import-file').value='';}});
   $('export-button').addEventListener('click',()=>{if(!current)return;const blob=new Blob([JSON.stringify(current,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=make('a',{href:url,download:'atmosphere-'+current.parameters.case+'.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
-  (async()=>{try{const embedded=JSON.parse($('embedded-atmosphere').textContent);if(!embedded&&(location.protocol==='http:'||location.protocol==='https:')){try{const r=await fetch('/api/atmosphere/capabilities',{signal:AbortSignal.timeout(2500)});if(r.ok){const data=await r.json();live=data.compute_available===true&&data.schema===SCHEMA;}}catch{}}$('engine-status').textContent=live?'Локальный решатель подключён':'Сохранённые расчёты';$('engine-status').classList.toggle('live',live);$('mode-description').textContent=live?'Спектр, химия и перенос пересчитываются на вашем Python-сервере.':'Автономный просмотр настоящих вычислений. Новые параметры требуют Python-сервера.';$('compute-button').disabled=!live;if(embedded)install(embedded);else{const r=await fetch('atmosphere-gallery.json');if(!r.ok)throw new Error('Галерея не найдена. Импортируйте JSON или выполните новый расчёт.');install(await r.json());}}catch(error){notice(error.message,true);$('compute-note').textContent=live?'Задайте параметры и запустите расчёт.':'Откройте автономную сборку HTML или импортируйте рассчитанный JSON.';}document.documentElement.dataset.ready='true';})();
+  (async()=>{try{const embedded=JSON.parse($('embedded-atmosphere').textContent);if(!embedded&&(location.protocol==='http:'||location.protocol==='https:')){try{const r=await fetch('/api/atmosphere/capabilities',{signal:AbortSignal.timeout(2500)});if(r.ok){const data=await r.json();live=data.compute_available===true&&data.schema===SCHEMA;}}catch{}}$('engine-status').textContent=live?'Локальный решатель подключён':'Сохранённые расчёты';$('engine-status').classList.toggle('live',live);$('mode-description').textContent=live?'Спектр, химия и перенос пересчитываются на вашем Python-сервере.':'Автономный просмотр настоящих вычислений. Новые параметры требуют Python-сервера.';$('compute-button').disabled=!live;if(embedded)await install(embedded);else{const r=await fetch('atmosphere-gallery.json');if(!r.ok)throw new Error('Галерея не найдена. Импортируйте JSON или выполните новый расчёт.');await install(await r.json());}}catch(error){notice(error.message,true);$('compute-note').textContent=live?'Задайте параметры и запустите расчёт.':'Откройте автономную сборку HTML или импортируйте рассчитанный JSON.';}document.documentElement.dataset.ready='true';})();
 }
 
 if(typeof document!=='undefined')initialize();

@@ -4,12 +4,14 @@ on:
     branches: [main, 'feat/atmosphere-photochemistry*']
     paths:
       - 'labs/concave/**'
+      - 'research_tools/**'
       - 'demos/atmosphere-*'
       - 'mkdocs/labs/atmosphere.html'
       - '.github/workflows/atmosphere-laboratory-review.yml'
   pull_request:
     paths:
       - 'labs/concave/**'
+      - 'research_tools/**'
       - 'demos/atmosphere-*'
       - 'mkdocs/labs/atmosphere.html'
       - '.github/workflows/atmosphere-laboratory-review.yml'
@@ -36,6 +38,7 @@ jobs:
         run: |
           mkdir -p build/atmosphere-smoke
           python -m unittest discover -s labs/concave/advanced -t . -v > build/atmosphere-smoke/python-tests.log 2>&1
+          python -m unittest discover -s research_tools -t . -v > build/atmosphere-smoke/observation-tests.log 2>&1
           node --test labs/concave/advanced/test_viewer.mjs > build/atmosphere-smoke/node-tests.log 2>&1
           python -m unittest labs.concave.test_physics labs.concave.test_export -v > build/atmosphere-smoke/legacy-concave-tests.log 2>&1
       - name: Exercise standalone file and real local API in Chromium

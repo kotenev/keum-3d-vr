@@ -1,0 +1,60 @@
+{
+  "legacy-export": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "labs.concave.export",
+      "--output",
+      "build/atmosphere-review/concave-lab.html"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.06431723500008957
+  },
+  "node-tests": {
+    "command": [
+      "node",
+      "--test",
+      "labs/concave/advanced/test_viewer.mjs"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.2943058900000324
+  },
+  "legacy-concave-tests": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "labs.concave.test_physics",
+      "labs.concave.test_export",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.3961689130001105
+  },
+  "legacy-web-tests": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "web_support.test_offline",
+      "web_support.test_webxr_graph",
+      "web_support.test_xr_evidence",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 9.21753469199939
+  },
+  "mkdocs": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "mkdocs",
+      "build",
+      "--strict",
+      "--site-dir",
+      "build/atmosphere-review/site"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 5.389271228000325
+  }
+}

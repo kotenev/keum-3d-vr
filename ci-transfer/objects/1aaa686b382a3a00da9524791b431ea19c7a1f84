@@ -1,0 +1,174 @@
+{
+  "schema": "keum.surfrad-component-diagnostics.v1",
+  "status": "computed_descriptive_component_diagnostics",
+  "observational_validation": false,
+  "scientific_gate_passed": null,
+  "scientific_acceptance_threshold": null,
+  "new_physical_solver_runs": 0,
+  "parameters_fitted": [],
+  "source": {
+    "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20173.dat",
+    "sha256": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+    "bytes": 345645,
+    "documentation_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+    "data_kind": "measurement",
+    "authenticity_verified_by_parser": false
+  },
+  "station": {
+    "name": "Bondville",
+    "latitude_deg_north": 40.05,
+    "longitude_deg_east": -88.37,
+    "surface_altitude_m": 213.0,
+    "file_format_version": 1
+  },
+  "sample_identity": {
+    "time": {
+      "start_utc": "2020-06-21T18:59:00Z",
+      "end_utc": "2020-06-21T19:00:00Z",
+      "midpoint_utc": "2020-06-21T18:59:30Z",
+      "averaging_seconds": 60,
+      "sampling": "interval_average"
+    },
+    "source_line": 1143,
+    "source_line_sha256": "971370a3ea429384ef5ecfecfba4c5b898fa308ccd16d007ba0051700e20aab2",
+    "solar_zenith_deg_at_midpoint": 21.4
+  },
+  "model_identity": {
+    "canonical_sha256": "dc3c5b9e1760d67cdb6a4139663fa32dcf98405c741330ba5cab1bcad86692f2",
+    "source_binding_sha256": "1f0ab57b9f21cc596705c14055628f3c40561044beded27a5a56fb8056809db2",
+    "parameters_canonical_sha256": "93d47d328b90d12b89bd74134acc68ab4e3ab17fde85f70918ca1d2c6692457c",
+    "plan_sha256": "95f2493e58e0d4900902f022c8a7b62cd6efbbc3d09b0c400d6b12f421a6de42",
+    "model_snapshot_utc": "2020-06-21T18:59:30Z"
+  },
+  "historical_ppfd_comparison_recomputed": {
+    "units": "umol m-2 s-1",
+    "quantity": "photosynthetic_photon_flux_density",
+    "observed": 997.28,
+    "model": 2057.764831524682,
+    "model_minus_observed": 1060.484831524682,
+    "relative_to_observed": 1.0633772175564355,
+    "reported_PAR_nominal_W_m2": 216.8,
+    "reported_PAR_to_PPFD_factor": 4.6,
+    "model_band_energy_W_m2": 449.4072442909274,
+    "note": "Energy integral is diagnostic only; comparison uses photons, not energy times 4.6."
+  },
+  "model_par_components": {
+    "band_nm": [
+      400,
+      700
+    ],
+    "measurement_plane": "horizontal",
+    "method": "analytic integration of piecewise-linear spectral irradiance; exact photon weighting",
+    "components": {
+      "total_down": {
+        "field": "down_flux_W_m2_nm",
+        "energy_W_m2": 449.4072442909274,
+        "ppfd_umol_m2_s": 2057.764831524682
+      },
+      "direct_down": {
+        "field": "direct_down_flux_W_m2_nm",
+        "energy_W_m2": 397.5581846798807,
+        "ppfd_umol_m2_s": 1835.6740125910126
+      },
+      "diffuse_down": {
+        "field": "diffuse_down_flux_W_m2_nm",
+        "energy_W_m2": 51.849059611046684,
+        "ppfd_umol_m2_s": 222.09081893366917
+      }
+    },
+    "diffuse_photon_fraction": 0.10792818281820524
+  },
+  "observed_broadband_components": {
+    "nominal_band_nm": [
+      280,
+      3000
+    ],
+    "direct_normal_W_m2": 26.0,
+    "direct_horizontal_midpoint_proxy_W_m2": 24.207451212425735,
+    "diffuse_horizontal_W_m2": 463.7,
+    "global_horizontal_W_m2": 486.6,
+    "component_sum_W_m2": 487.9074512124257,
+    "component_sum_minus_global_W_m2": 1.3074512124256898,
+    "diffuse_fraction": 0.9503851577747554,
+    "negative_offsets_preserved": true,
+    "qc": {
+      "dw_solar": 0,
+      "direct_n": 0,
+      "diffuse": 0
+    },
+    "direct_plane_conversion": "mean(DNI) * cos(midpoint zenith); not mean(DNI * cos(zenith))"
+  },
+  "conditional_direct_band_bound": {
+    "status": "computed_nominal_bound",
+    "model_subband_nm": [
+      400,
+      700
+    ],
+    "nominal_observation_band_nm": [
+      280,
+      3000
+    ],
+    "model_subband_direct_horizontal_W_m2": 397.5581846798807,
+    "nominal_observed_full_band_direct_horizontal_proxy_W_m2": 24.207451212425735,
+    "lower_bound_model_full_band_minus_nominal_observation_W_m2": 373.350733467455,
+    "model_subband_to_nominal_observed_full_band_ratio": 16.42296750662512,
+    "nominal_bound_exceeds_zero": true,
+    "model_full_band_integral_computed": false,
+    "unmodelled_spectrum_filled_or_extrapolated": false,
+    "inequality": "integral_280_3000(E_direct) >= integral_400_700(E_direct) for any nonnegative extension",
+    "interpretation": "Conditional diagnostic of the prescribed atmospheric state and nominal direct component; not a measured full-band model residual or statistical rejection.",
+    "assumptions_not_established": [
+      "The snapshot and minute-mean observation represent the same atmospheric state and time.",
+      "The nominal broadband band and direct-beam angular response are sufficiently comparable to the model definition.",
+      "Actual instrument calibration, spectral response and uncertainty are adequate; no sample-specific values are available.",
+      "The uncomputed extension of model irradiance outside 400--700 nm remains nonnegative."
+    ]
+  },
+  "limits": [
+    "The archived clear-atmosphere inputs are prescribed, not independent measurements of clouds or aerosol.",
+    "Model diffuse fraction is a PAR photon fraction; observed diffuse fraction is a broadband energy fraction. Their numerical difference is not a matched-band residual.",
+    "Solar geometry uses the recorded midpoint. Subminute covariance and temporal averaging of model flux are unavailable.",
+    "The bound does not determine whether clouds, aerosol, model physics or other unmatched conditions cause the discrepancy.",
+    "The original PPFD comparison and all archived evidence remain unchanged."
+  ],
+  "inputs": {
+    "manifest_sha256": "a3af16d31f4fcedc26f9b53311f441d878dd165f42bfd9b5dbb74f8777f249fc",
+    "archive_sha256": "b833ce24ccd627eb88c2392537765c7b74cc2aefe7e8876a269da545cf547884",
+    "archive_bytes": 984157,
+    "all_member_bytes_sha256_and_crc_verified": true,
+    "member_count": 20,
+    "members_sha256": {
+      "compare_physics.py": "9ee90b8ef61ebe9afb926b0c9955f5a896b2633744d26cb27f6139ab3e039ba8",
+      "comparison.json": "5f84ed7a7951786cde9a708902ba1846ac4556b212a7261d95a138d6affb165c",
+      "execution-start.json": "23fb11562d6daea1882544b55d3698e5b8f7266af0fa797a441f2f9fa93c4a73",
+      "execution.json": "1023a5f1b3c3d8bcf78716598031096afcf96d7d4bba2b015140e4be4464d0e8",
+      "historical/calculation-manifest.json": "5c9048a2408f87af0716d2b4925189578a1718988764e561d87f293c6af8e083",
+      "historical/comparison.json": "eb484e499900e624bd70917e581b89e9fd883edae401bc2845d97c666b6d7061",
+      "historical/plan.json": "1ef14f47219e9dfa59846bba791e7a437d6d35f1384dcc6f063f3b890c51ed8d",
+      "historical/selection.json": "2d7715439e5ec6ba256b183b97599d765f165aa711085667c46223a1ad02a2bd",
+      "noaa-surfrad/README_SURFRAD.txt": "ed3e5c16f169a9def997877e6037735977f2761c9c3c39d493c8f3127e82f3a6",
+      "noaa-surfrad/bon20173.dat": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+      "package_results.py": "9ec5f629519ebe198159e95a8294946a6ab1924424a44f884de4d806bc6fe880",
+      "parameters.json": "da3684c3bd55a1cb50b6336712b481a8414a9392cfbd900bb56d2e592bccfe99",
+      "physical-equivalence.json": "3ddece4f1ad5e5e2db114f9c19b93237edb623bf16d2c681f16f508c7b5ec086",
+      "plan.json": "e971337b84eb83ac09ef335fa73f486fce2e765a8db0e99d21c0962bbcb2b8df",
+      "recalculation-plan.json": "9052460e05f15358d3b6eb4503188f747b0fcafd91b53af8134ab7a0575dd1bc",
+      "run_snapshot.py": "9c0b514e1805e22380a038e8f9a460ec36e701d29c593189495be5aceae34e3f",
+      "selected-observation.json": "8025070a5e36faef0fb89fbe1ba76fa7236e4c4cca8acf87c9909cf1fb569c7e",
+      "snapshot.json": "236d103b958a98b0e06476b9f611ee8267bd20f6427c0e5ce3e54e3013895e80",
+      "snapshot.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot.stdout.log": "84453d1373bcb656142e094d6847e97a86b16c77df2b81d4df7415732e31b95d"
+    },
+    "manifest_identity_scope": "exact caller-supplied hash; not independent scientific authentication",
+    "observation_container": "noaa-surfrad/bon20173.dat",
+    "raw_observation_sha256": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+    "historical_comparison_exactly_reproduced": true
+  },
+  "analysis_files_sha256": {
+    "research_tools/atmosphere_surfrad_diagnostics.py": "dd734db6c88ebc1f53157be1f9b6795c0c393bee41a0f696717d8dd2663f69d0",
+    "research_tools/atmosphere_surfrad.py": "58d91ee6e8cd3cf6d8d29d9d28f8c3292a7b6e86c2cf22ba1989d84e70d90b17",
+    "research_tools/atmosphere_observations.py": "0ffa0ad180b60ed8d023911c4b5fc628fbfc97324f45381a58805d06732f37fd"
+  },
+  "analysis_file_sha256": "dd734db6c88ebc1f53157be1f9b6795c0c393bee41a0f696717d8dd2663f69d0",
+  "analysis_binding_scope": "postprocessing only; historical numerical source binding is retained"
+}

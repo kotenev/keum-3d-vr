@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>KEUM · Атмосфера: свет и фотохимия</title>
+  <link rel="stylesheet" href="atmosphere-lab.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark">K</span><span>KEUM <small>ЛАБОРАТОРИЯ / 02</small></span></div>
+  <a class="previous" href="concave-lab.html">Геометрия Concave Earth ↗</a>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">ВЫЧИСЛИМЫЕ СВЯЗИ</p><h1>Свет меняет состав.<br>Состав меняет свет.</h1><p class="intro">От солнечного спектра к рассеянию, реакциям и свечению атмосферы. Параметры, результаты и границы расчёта — в одной модели.</p></div>
+    <div class="orbit-card" aria-label="Связанные процессы"><div class="orbit-sun"></div><span class="orbit-label l1">ФОТОНЫ</span><span class="orbit-label l2">РЕАКЦИИ</span><span class="orbit-label l3">ИЗЛУЧЕНИЕ</span><p>σ · Φ · F → J → n → ε</p></div>
+  </section>
+  <div class="mode-bar"><span id="engine-status" class="status-pill">Загрузка результатов…</span><p id="mode-description">Открываем рассчитанные эксперименты.</p><button id="import-button" class="quiet">Открыть JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden><button id="export-button" class="quiet" disabled>Скачать результат</button></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section class="workspace">
+    <aside class="controls">
+      <div class="section-label">01 / УСЛОВИЯ</div><h2>Эксперимент</h2>
+      <label for="case">Сценарий</label><select id="case"><option value="clear">Ясный день</option><option value="overcast">Солнце за облаком</option><option value="sunset">Закат</option><option value="twilight">Сумерки</option><option value="night">Ночь</option><option value="airglow">Свечение после освещения</option><option value="chemistry">Эволюция фотохимии</option></select>
+      <label for="sun-angle">Начальная высота Солнца <output id="sun-output">35°</output></label><input id="sun-angle" type="range" min="-25" max="80" step="1" value="35">
+      <label for="cloud-water">Вода в облаке, г/м³ <output id="cloud-output">0</output></label><input id="cloud-water" type="range" min="0" max="0.3" step="0.01" value="0">
+      <label for="aerosol">Аэрозольная толщина на 550 нм <output id="aerosol-output">0.05</output></label><input id="aerosol" type="range" min="0" max="0.6" step="0.01" value="0.05">
+      <div class="two-fields"><div><label for="duration">Время, с</label><input id="duration" type="number" min="0" max="3600" step="30" value="60"></div><div><label for="streams">Угловых потоков</label><select id="streams"><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select></div></div>
+      <details class="advanced-input"><summary>Сетка и связь процессов</summary><label for="step">Шаг связи, с</label><input id="step" type="number" min="1" max="600" value="60"><label for="uv-step">Шаг спектра УФ, нм</label><input id="uv-step" type="number" min="0.5" max="20" step="0.5" value="10"><label for="visible-step">Шаг видимого спектра, нм</label><input id="visible-step" type="number" min="1" max="25" value="20"><label for="end-angle">Конечная высота Солнца, °</label><input id="end-angle" type="number" min="-90" max="90" step="0.1" placeholder="Постоянный угол"><label for="vertical-refinement">Подслоёв на высотный интервал</label><select id="vertical-refinement"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><label for="surface-altitude">Высота поверхности над морем, м</label><input id="surface-altitude" type="number" min="0" max="5000" step="1" value="0"><label for="upper-screen">Экранирование выше 100 км</label><select id="upper-screen"><option value="none">Не учитывать</option><option value="reference_o2">Опорный профиль O₂</option></select><p class="fine">Опорный профиль добавляет поглощение O₂ на пути каждого солнечного луча через 100–500 км. Он не задаёт фактическую термосферу для вашего места и времени.</p><label for="geometry">Координаты</label><select id="geometry"><option value="exterior">Внешняя атмосфера</option><option value="inversion">Сферическая инверсия</option></select><p class="fine">Инверсия меняет координаты. Физические величины сохраняются; самогравитация полой оболочки не добавляется.</p></details>
+      <button id="compute-button" class="primary" disabled>Рассчитать изменения</button><progress id="progress" max="1" value="0" hidden></progress><p id="compute-note" class="fine">Готовые эксперименты доступны без установки.</p>
+      <details class="local-help"><summary>Как включить свой расчёт</summary><p>Из корня репозитория:</p><pre>python -m pip install -r labs/concave/advanced/requirements.txt
+python -m labs.concave.advanced serve</pre><p>Откройте показанный локальный адрес. Решение выполняет Python; эта автономная страница отображает сохранённые результаты.</p></details>
+    </aside>
+    <article class="results">
+      <div class="result-heading"><div><div class="section-label">02 / РЕЗУЛЬТАТ</div><h2 id="result-title">Спектральный эксперимент</h2></div><div class="colour-swatch" id="colour-swatch" title="Цвет интегрального рассеянного потока; условная экспозиция"><span>CIE 1931</span></div></div>
+      <p class="result-context" id="result-context">Результаты появятся после загрузки JSON или расчёта.</p>
+      <div class="metrics"><div><span>ПРЯМОЙ СВЕТ</span><strong id="metric-direct">—</strong><small>Вт/м² у поверхности</small></div><div><span>РАССЕЯННЫЙ СВЕТ</span><strong id="metric-diffuse">—</strong><small>Вт/м² у поверхности</small></div><div><span>КРАСНАЯ ЛИНИЯ</span><strong id="metric-red">—</strong><small>Рэлей / 630.0304 нм¹</small></div><div><span>БАЛАНС АТОМОВ</span><strong id="metric-atoms">—</strong><small>макс. относительное изменение</small></div></div>
+      <nav class="tabs" aria-label="Разделы результатов"><button class="active" data-tab="spectrum" aria-selected="true">Спектр</button><button data-tab="chemistry" aria-selected="false">Фотохимия</button><button data-tab="space" aria-selected="false">Облака и 3D</button><button data-tab="checks" aria-selected="false">Проверки</button></nav>
+      <section id="panel-spectrum" class="tab-panel">
+        <div class="chart-heading"><h3>Свет, достигающий поверхности</h3><span>Вт / (м² · нм)</span></div><svg id="spectrum-chart" class="chart" viewBox="0 0 760 300" role="img" aria-label="Спектр прямого и рассеянного света"></svg><div class="legend"><span class="legend-direct">Прямой</span><span class="legend-diffuse">Рассеянный</span></div>
+        <p class="explanation" id="physical-explanation">Спектр отделяет прошедшие солнечные фотоны от света, многократно рассеянного атмосферой и облаками.</p>
+        <div class="mini-grid"><div><h3>Почему за облаком светло</h3><p>Капли перенаправляют солнечные фотоны. Часть света выходит вниз после многих рассеяний. Свечение возбуждённых газов рассчитывается отдельным источником.</p></div><div><h3>Почему лучи видны на закате</h3><p>Облачные просветы и тени модулируют освещение. Частицы рассеивают этот свет в сторону наблюдателя; в пространственном модуле можно проследить эти пути.</p></div></div>
+      </section>
+      <section id="panel-chemistry" class="tab-panel" hidden>
+        <div class="chart-heading"><h3>Состав по высоте</h3><select id="species" aria-label="Химический компонент"></select></div><svg id="chemistry-chart" class="chart" viewBox="0 0 760 300" role="img" aria-label="Высотный профиль концентрации"></svg><div class="legend"><span class="legend-initial">Начальное состояние</span><span class="legend-diffuse">После эволюции</span></div>
+        <div class="chart-heading"><h3>Частота фотолиза</h3><select id="photolysis" aria-label="Канал фотолиза"></select></div><svg id="photolysis-chart" class="chart" viewBox="0 0 760 260" role="img" aria-label="Частота фотолиза по высоте"></svg>
+        <div class="chart-heading"><h3>Свечение во времени</h3><span>вертикальная интенсивность, Рэлей¹</span></div><svg id="emission-chart" class="chart" viewBox="0 0 760 260" role="img" aria-label="Эволюция красной и зелёной линий"></svg><div class="legend"><span class="legend-green">557.734 нм</span><span class="legend-red">630.0304 нм</span></div>
+        <div class="science-note"><strong>J = ∫ σ(λ, T) · Φ(λ, T) · F<sub>actinic</sub>(λ) dλ</strong><p>Актинный поток — интеграл по всем направлениям без косинусного множителя. Он управляет 17 каналами фотолиза в нейтральной сети из 22 компонентов и 75 реакций. Столкновения и тушение определяют, какая часть возбуждения превращается в фотоны.</p><p>¹ Здесь Рэлей относится к интегралу эмиссии вдоль вертикали до поглощения на пути к наблюдателю. Это не готовая яркость изображения неба.</p></div>
+        <section class="ionosphere-block"><h3>Ионосфера · 100–500 км</h3><p id="ionosphere-context">Загрузка отдельного расчёта EUV → ионы → рекомбинационное свечение…</p><svg id="ionosphere-chart" class="chart" viewBox="0 0 760 260" role="img" aria-label="Ионосферный профиль электронов"></svg><p class="fine">37 интегральных полос EUVAC, первичная фотоионизация, проверка атомов и заряда. Фоновая термосфера и температуры заданы; перенос фотоэлектронов и самосогласованная энергетика сюда не включены.</p></section>
+      </section>
+      <section id="panel-space" class="tab-panel" hidden>
+        <div class="chart-heading"><h3>Облачная вода: перенос и освещение</h3><button id="cloud-play" class="quiet">▶ Проиграть</button></div><canvas id="cloud-canvas" width="900" height="380" aria-label="Рассчитанные поля облачной воды и прямой освещённости"></canvas><label for="cloud-frame">Шаг адвекции <output id="frame-output">0 с</output></label><input id="cloud-frame" type="range" min="0" max="4" step="1" value="0"><p id="cloud-context" class="fine">Пространственные поля загружаются вместе с галереей.</p>
+        <div class="mini-grid"><div><h3>Вода и тепло</h3><p id="moisture-context">—</p></div><div><h3>Объёмный перенос фотонов</h3><p id="mc-context">—</p></div></div>
+        <div class="chart-heading"><h3>3D Монте-Карло: свет внутри облачной сцены</h3><span id="mc-scale-label">Актинный поток, логарифмическая шкала</span></div>
+        <label class="mc-view-control" for="mc-view">Показать на карте <select id="mc-view" disabled><option value="flux">Актинный поток</option><option value="relative_error">Относительная стандартная ошибка</option></select></label>
+        <canvas id="mc-canvas" width="900" height="340" aria-describedby="mc-statistics mc-uncertainty-note" aria-label="Пространственная статистическая оценка актинного потока"></canvas>
+        <div id="mc-legend" class="mc-legend" hidden><span><i id="mc-colour-key" class="mc-colour-key" aria-hidden="true"></i><span id="mc-range-label"></span></span><span><i class="mc-unsampled-key" aria-hidden="true"></i>Нет зарегистрированных траекторий</span></div>
+        <p id="mc-statistics" class="fine" aria-live="polite"></p>
+        <p id="mc-uncertainty-note" class="fine">Относительная стандартная ошибка — записанная стандартная ошибка оценки, делённая на её среднее; это показатель статистического шума, а не ошибка физической модели. Ячейки без траекторий отмечены штриховкой: нулевая выборочная оценка не доказывает отсутствие света или нулевую неопределённость. Поле суммирует направления; это не фотографическая яркость лучей.</p>
+        <div class="chart-heading"><h3>Преломление в градиенте плотности</h3><span>луч, интегрированный по уравнению эйконала</span></div><svg id="refraction-chart" class="chart" viewBox="0 0 760 260" role="img" aria-label="Траектория преломлённого луча"></svg><p id="refraction-context" class="fine">Геометрия луча проверяется отдельно от прямолинейного Монте-Карло и столбового решателя.</p>
+      </section>
+      <section id="panel-checks" class="tab-panel" hidden>
+        <h3>Бюджеты этого эксперимента</h3><div id="budget-table"></div><h3>Разрешение и происхождение</h3><dl id="resolution-details" class="details-list"></dl>
+        <h3>Независимые численные проверки</h3><p id="validation-context">Проверки появятся с вычисленными данными.</p><div id="validation-table"></div>
+        <details open><summary>Область применимости</summary><ul id="warnings"></ul></details><details><summary>Источники и воспроизведение</summary><ul class="sources"><li><a href="https://github.com/NCAR/tuv-x/tree/2b4367ea88aebf3234f3cdaac741e930f61946ad">NCAR TUV-x: солнечный спектр, сечения и квантовые выходы</a></li><li><a href="https://acp.copernicus.org/articles/4/1461/2004/">IUPAC: оценённая кинетика Ox/HOx/NOx, 2004</a></li><li><a href="https://doi.org/10.1029/94JA00518">EUVAC: солнечное излучение для ионизации</a></li><li><a href="https://doi.org/10.21105/joss.06442">PythonicDISORT: независимое сравнение переноса</a></li><li><a href="https://cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer">CIE 1931: стандартный колориметрический наблюдатель</a></li><li><a href="https://github.com/kotenev/keum-3d-vr/tree/main/labs/concave/advanced">Код, версии исходных данных, лицензии и тесты</a></li></ul></details>
+      </section>
+    </article>
+  </section>
+  <footer><span>KEUM / явные допущения → наблюдаемые следствия → проверка</span><p>Нейтральная сеть, ионосфера и пространственный перенос имеют объявленные границы. Визуализация не подтверждает гипотезу полой Земли.</p></footer>
+</main>
+<script id="embedded-atmosphere" type="application/json">null</script>
+<script type="module" src="atmosphere-lab.mjs"></script>
+</body>
+</html>

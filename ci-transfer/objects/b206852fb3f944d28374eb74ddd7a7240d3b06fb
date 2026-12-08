@@ -1,0 +1,98 @@
+{
+  "schema": "keum.surfrad-clear-condition-selector-plan.v1",
+  "created_at_utc": "2026-12-08T19:52:24.227674+00:00",
+  "registration_kind": "exploratory_rules_fixed_after_first_case_analysis_before_selector_scan",
+  "source": {
+    "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20173.dat",
+    "sha256": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+    "relative_path": "../noaa-surfrad/bon20173.dat"
+  },
+  "documentation": {
+    "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+    "sha256": "ed3e5c16f169a9def997877e6037735977f2761c9c3c39d493c8f3127e82f3a6"
+  },
+  "selection_fields": [
+    "UTC_interval_end",
+    "solar_zenith_deg_at_interval_midpoint",
+    "GHI",
+    "GHI_QC",
+    "DNI",
+    "DNI_QC",
+    "DHI",
+    "DHI_QC"
+  ],
+  "PAR_used_in_selection": false,
+  "candidate_center": {
+    "solar_zenith_deg_min_inclusive": 30.0,
+    "solar_zenith_deg_max_inclusive": 60.0
+  },
+  "window": {
+    "offset_minutes": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "requires_exact_contiguous_minutes": true,
+    "required_record_count": 11
+  },
+  "criteria_every_window_record": {
+    "GHI_DNI_DHI_QC_equals": 0,
+    "GHI_W_m2_strictly_greater_than": 0.0,
+    "diffuse_fraction_max_inclusive": 0.2,
+    "absolute_closure_fraction_GHI_max_inclusive": 0.03
+  },
+  "window_statistic": {
+    "GHI_coefficient_of_variation_max_inclusive": 0.03,
+    "standard_deviation": "population_sqrt_mean_squared_deviation",
+    "denominator": "arithmetic_mean_of_11_GHI_values"
+  },
+  "formulae": {
+    "direct_horizontal_W_m2": "DNI*cos(solar_zenith_deg*pi/180)",
+    "component_total_W_m2": "DHI+direct_horizontal_W_m2",
+    "diffuse_fraction": "DHI/component_total_W_m2",
+    "closure_W_m2": "component_total_W_m2-GHI",
+    "closure_fraction_GHI": "closure_W_m2/GHI"
+  },
+  "ranking": [
+    "ascending_numeric_center_solar_zenith_deg",
+    "ascending_UTC_interval_end"
+  ],
+  "no_eligible_case_action": "record_no_eligible_case_without_relaxation_or_model_run",
+  "after_selection_PAR_check": {
+    "requires_QC_equals": 0,
+    "requires_finite_nonmissing_value": true,
+    "on_failure": "record_selected_case_PAR_QC_failed_without_alternative_selection_or_model_run"
+  },
+  "model_contract": {
+    "parameters_template": "../parameters.json",
+    "only_allowed_parameter_change": "solar_elevation_deg=90-selected_center_solar_zenith_deg",
+    "case": "clear",
+    "geometry": "exterior",
+    "vertical_refinement": 2,
+    "surface_altitude_m": 213,
+    "upper_boundary_screen": "none",
+    "duration_s": 0,
+    "preillumination_s": 0,
+    "maximum_new_model_snapshots_for_selected_case": 1,
+    "parameters_fitted_to_PAR": false,
+    "requires_separate_confirmed_source_freeze_before_execution": true
+  },
+  "scientific_acceptance_threshold": null,
+  "observational_validation": false,
+  "limitations": [
+    "Rules were designed after viewing the first diffuse-dominated case. This is exploratory selection, not an independent or blinded holdout.",
+    "Low observed diffuse fraction and low GHI variability are selection descriptors; they do not prove cloud absence or measured atmospheric composition.",
+    "PAR is checked only after the winning center is fixed and is never used to rank, replace, or tune a case.",
+    "The original 19:00 UTC observation, +106.33772175564355 percent residual, plan and archive are retained unchanged.",
+    "Midpoint spectrum remains a proxy for a one-minute mean; measured sensor response and per-sample calibration uncertainty remain unavailable."
+  ],
+  "selector_plan_sha256": "5a6b6da5107d3537078f089aa2892b786d9a13610fc0018bf0657082f62e633f"
+}

@@ -1,0 +1,25 @@
+name: Restore checked atmosphere Git objects
+on:
+  push:
+    branches: ['ops/atmosphere-byte-transfer-20261208']
+permissions:
+  contents: write
+jobs:
+  publish-exact-reviewed-objects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - name: Verify all bytes, trees and original commits without publication
+        run: python ci-transfer/assemble.py --verify-only
+      - name: Publish only the exact verified feature branch
+        run: python ci-transfer/assemble.py
+      - name: Retain the actual byte-transfer receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: atmosphere-exact-byte-transfer
+          path: build/github-byte-transfer/
+          if-no-files-found: warn

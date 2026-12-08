@@ -1,0 +1,701 @@
+{
+  "schema": "keum.surfrad-observation-context.v1",
+  "analysis_kind": "post-comparison contextual audit with fixed symmetric window; no model run or fitting",
+  "source_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20173.dat",
+  "source_sha256": "40e5168044902068cb15f9ff7ef1263deeee099b63e2ac6e1a66223cf1e4a7ee",
+  "documentation_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+  "documentation_sha256": "ed3e5c16f169a9def997877e6037735977f2761c9c3c39d493c8f3127e82f3a6",
+  "documentation_locations": {
+    "FORTRAN_column_order_lines": [
+      147,
+      159
+    ],
+    "UTC_and_interval_lines": [
+      167,
+      178
+    ],
+    "quantity_definitions_lines": [
+      196,
+      216
+    ],
+    "component_sum_processing_lines": [
+      271,
+      279
+    ],
+    "PAR_conversion_lines": [
+      388,
+      401
+    ]
+  },
+  "column_audit": {
+    "numbering": "one-based whitespace fields, excluding header lines",
+    "fields": {
+      "global_horizontal_W_m2": {
+        "value_column": 9,
+        "qc_column": 10
+      },
+      "upwelling_solar_W_m2": {
+        "value_column": 11,
+        "qc_column": 12
+      },
+      "direct_normal_W_m2": {
+        "value_column": 13,
+        "qc_column": 14
+      },
+      "diffuse_horizontal_W_m2": {
+        "value_column": 15,
+        "qc_column": 16
+      },
+      "par_reported_nominal_W_m2": {
+        "value_column": 31,
+        "qc_column": 32
+      },
+      "net_solar_W_m2": {
+        "value_column": 33,
+        "qc_column": 34
+      }
+    },
+    "solar_zenith_column": 8,
+    "date_time_columns": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "independently_read_raw_row_matches_existing_selected_observation": true,
+    "local_timezone_conversion_applied": false,
+    "PAR_conversion": "PPFD = reported nominal PAR * 4.6"
+  },
+  "window": {
+    "centre_end_utc": "2020-06-21T19:00:00Z",
+    "end_time_offsets_minutes": [
+      -5,
+      5
+    ],
+    "record_count": 11,
+    "measurement_interval_union_start_utc": "2020-06-21T18:54:00Z",
+    "measurement_interval_union_end_utc": "2020-06-21T19:05:00Z",
+    "all_six_channels_all_eleven_records_qc_zero": true
+  },
+  "method": {
+    "direct_horizontal": "DNI * cos(midpoint solar zenith)",
+    "component_sum": "DNI * cos(midpoint solar zenith) + DHI",
+    "closure": "component_sum - measured GHI",
+    "closure_denominator": "measured GHI",
+    "diffuse_fraction_denominator": "component_sum",
+    "time_average_caveat": "The midpoint cosine times minute-mean DNI approximates the mean of their product. This is the documented NOAA component-sum convention; subminute covariance is unavailable.",
+    "noaa_derived_total_caveat": "net_solar + upwelling is a processed redundant check, not an independent extra instrument.",
+    "negative_values_clipped": false
+  },
+  "selected": {
+    "source_line": 1143,
+    "source_line_text": " 2020 173  6 21 19  0 19.000  21.40   486.6 0   101.4 0    26.0 0   463.7 0   392.4 0   300.60 0   300.89 0   462.7 0   299.43 0   299.57 0   110.5 0   216.8 0   386.5 0   -70.3 0   316.2 0    24.4 0    70.3 0 -9999.9 1 -9999.9 1   988.6 0",
+    "source_line_sha256_without_newline": "971370a3ea429384ef5ecfecfba4c5b898fa308ccd16d007ba0051700e20aab2",
+    "time": {
+      "start_utc": "2020-06-21T18:59:00Z",
+      "end_utc": "2020-06-21T19:00:00Z",
+      "midpoint_utc": "2020-06-21T18:59:30Z"
+    },
+    "solar_zenith_deg_at_midpoint": 21.4,
+    "measured": {
+      "global_horizontal_W_m2": 486.6,
+      "upwelling_solar_W_m2": 101.4,
+      "direct_normal_W_m2": 26.0,
+      "diffuse_horizontal_W_m2": 463.7,
+      "par_reported_nominal_W_m2": 216.8,
+      "net_solar_W_m2": 386.5
+    },
+    "qc": {
+      "global_horizontal_W_m2": 0,
+      "upwelling_solar_W_m2": 0,
+      "direct_normal_W_m2": 0,
+      "diffuse_horizontal_W_m2": 0,
+      "par_reported_nominal_W_m2": 0,
+      "net_solar_W_m2": 0
+    },
+    "derived": {
+      "direct_horizontal_W_m2": 24.207451212425735,
+      "component_sum_global_horizontal_W_m2": 487.9074512124257,
+      "component_sum_minus_measured_global_W_m2": 1.3074512124256898,
+      "closure_relative_to_measured_global": 0.0026869116572661115,
+      "diffuse_fraction_of_component_sum": 0.9503851577747554,
+      "beam_fraction_of_component_sum": 0.049614842225244614,
+      "par_ppfd_umol_m2_s": 997.28,
+      "noaa_net_solar_plus_upwelling_W_m2": 487.9,
+      "component_sum_minus_noaa_derived_total_W_m2": 0.007451212425735321
+    }
+  },
+  "records": [
+    {
+      "source_line": 1138,
+      "source_line_text": " 2020 173  6 21 18 55 18.917  20.76   458.8 0    96.5 0    12.3 0   451.3 0   392.4 0   300.56 0   300.78 0   457.2 0   299.42 0   299.55 0   105.5 0   205.5 0   366.4 0   -64.8 0   301.6 0    24.3 0    64.7 0 -9999.9 1 -9999.9 1   988.7 0",
+      "source_line_sha256_without_newline": "9a95b65224db522571cad606d79b7f91d3824a8af13a85cb7c8177b7111bb5a0",
+      "time": {
+        "start_utc": "2020-06-21T18:54:00Z",
+        "end_utc": "2020-06-21T18:55:00Z",
+        "midpoint_utc": "2020-06-21T18:54:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 20.76,
+      "measured": {
+        "global_horizontal_W_m2": 458.8,
+        "upwelling_solar_W_m2": 96.5,
+        "direct_normal_W_m2": 12.3,
+        "diffuse_horizontal_W_m2": 451.3,
+        "par_reported_nominal_W_m2": 205.5,
+        "net_solar_W_m2": 366.4
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 11.50140232790367,
+        "component_sum_global_horizontal_W_m2": 462.8014023279037,
+        "component_sum_minus_measured_global_W_m2": 4.0014023279036905,
+        "closure_relative_to_measured_global": 0.008721452327601766,
+        "diffuse_fraction_of_component_sum": 0.9751482984492887,
+        "beam_fraction_of_component_sum": 0.02485170155071117,
+        "par_ppfd_umol_m2_s": 945.3,
+        "noaa_net_solar_plus_upwelling_W_m2": 462.9,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.09859767209627535
+      }
+    },
+    {
+      "source_line": 1139,
+      "source_line_text": " 2020 173  6 21 18 56 18.933  20.88   471.6 0    98.7 0    20.7 0   455.9 0   392.3 0   300.56 0   300.83 0   458.2 0   299.42 0   299.55 0   107.8 0   210.9 0   376.6 0   -66.0 0   310.6 0    24.3 0    65.7 0 -9999.9 1 -9999.9 1   988.7 0",
+      "source_line_sha256_without_newline": "5ae774122cba09c5eb21b80f34467391626ccb311e744180b3268af989860448",
+      "time": {
+        "start_utc": "2020-06-21T18:55:00Z",
+        "end_utc": "2020-06-21T18:56:00Z",
+        "midpoint_utc": "2020-06-21T18:55:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 20.88,
+      "measured": {
+        "global_horizontal_W_m2": 471.6,
+        "upwelling_solar_W_m2": 98.7,
+        "direct_normal_W_m2": 20.7,
+        "diffuse_horizontal_W_m2": 455.9,
+        "par_reported_nominal_W_m2": 210.9,
+        "net_solar_W_m2": 376.6
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 19.34060910885187,
+        "component_sum_global_horizontal_W_m2": 475.24060910885186,
+        "component_sum_minus_measured_global_W_m2": 3.6406091088518338,
+        "closure_relative_to_measured_global": 0.007719697007743498,
+        "diffuse_fraction_of_component_sum": 0.9593035427988394,
+        "beam_fraction_of_component_sum": 0.040696457201160566,
+        "par_ppfd_umol_m2_s": 970.14,
+        "noaa_net_solar_plus_upwelling_W_m2": 475.3,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.05939089114815488
+      }
+    },
+    {
+      "source_line": 1140,
+      "source_line_text": " 2020 173  6 21 18 57 18.950  21.01   471.5 0    98.7 0    17.5 0   458.2 0   391.0 0   300.56 0   300.79 0   458.6 0   299.42 0   299.54 0   108.0 0   210.6 0   375.9 0   -67.6 0   308.3 0    24.3 0    64.8 0 -9999.9 1 -9999.9 1   988.7 0",
+      "source_line_sha256_without_newline": "25cee7e6c52445cf35093ef012eef7d0624571a8cb16b02d45cf794bd38face5",
+      "time": {
+        "start_utc": "2020-06-21T18:56:00Z",
+        "end_utc": "2020-06-21T18:57:00Z",
+        "midpoint_utc": "2020-06-21T18:56:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.01,
+      "measured": {
+        "global_horizontal_W_m2": 471.5,
+        "upwelling_solar_W_m2": 98.7,
+        "direct_normal_W_m2": 17.5,
+        "diffuse_horizontal_W_m2": 458.2,
+        "par_reported_nominal_W_m2": 210.6,
+        "net_solar_W_m2": 375.9
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 16.336562642255526,
+        "component_sum_global_horizontal_W_m2": 474.5365626422555,
+        "component_sum_minus_measured_global_W_m2": 3.0365626422554897,
+        "closure_relative_to_measured_global": 0.0064402176930127035,
+        "diffuse_fraction_of_component_sum": 0.9655736482110203,
+        "beam_fraction_of_component_sum": 0.03442635178897978,
+        "par_ppfd_umol_m2_s": 968.7599999999999,
+        "noaa_net_solar_plus_upwelling_W_m2": 474.59999999999997,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.06343735774447623
+      }
+    },
+    {
+      "source_line": 1141,
+      "source_line_text": " 2020 173  6 21 18 58 18.967  21.14   467.1 0    97.9 0    12.2 0   459.6 0   392.1 0   300.56 0   300.84 0   459.1 0   299.42 0   299.54 0   107.6 0   208.7 0   373.0 0   -67.0 0   306.1 0    24.3 0    64.8 0 -9999.9 1 -9999.9 1   988.6 0",
+      "source_line_sha256_without_newline": "c68f746129a67b136b4cc423d4e44bc9e5f4413294867020e81850c8ce471093",
+      "time": {
+        "start_utc": "2020-06-21T18:57:00Z",
+        "end_utc": "2020-06-21T18:58:00Z",
+        "midpoint_utc": "2020-06-21T18:57:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.14,
+      "measured": {
+        "global_horizontal_W_m2": 467.1,
+        "upwelling_solar_W_m2": 97.9,
+        "direct_normal_W_m2": 12.2,
+        "diffuse_horizontal_W_m2": 459.6,
+        "par_reported_nominal_W_m2": 208.7,
+        "net_solar_W_m2": 373.0
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 11.378964184143696,
+        "component_sum_global_horizontal_W_m2": 470.9789641841437,
+        "component_sum_minus_measured_global_W_m2": 3.8789641841436833,
+        "closure_relative_to_measured_global": 0.008304354922165882,
+        "diffuse_fraction_of_component_sum": 0.9758397613280776,
+        "beam_fraction_of_component_sum": 0.024160238671922383,
+        "par_ppfd_umol_m2_s": 960.0199999999999,
+        "noaa_net_solar_plus_upwelling_W_m2": 470.9,
+        "component_sum_minus_noaa_derived_total_W_m2": 0.07896418414372874
+      }
+    },
+    {
+      "source_line": 1142,
+      "source_line_text": " 2020 173  6 21 18 59 18.983  21.27   474.5 0    99.0 0    18.7 0   462.1 0   392.2 0   300.58 0   300.90 0   460.8 0   299.42 0   299.55 0   108.9 0   212.2 0   380.6 0   -68.6 0   312.0 0    24.3 0    68.3 0 -9999.9 1 -9999.9 1   988.6 0",
+      "source_line_sha256_without_newline": "10c1d0b6fff8155e72dbf5fead9014d1867c2c74956cb30e131c719529108539",
+      "time": {
+        "start_utc": "2020-06-21T18:58:00Z",
+        "end_utc": "2020-06-21T18:59:00Z",
+        "midpoint_utc": "2020-06-21T18:58:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.27,
+      "measured": {
+        "global_horizontal_W_m2": 474.5,
+        "upwelling_solar_W_m2": 99.0,
+        "direct_normal_W_m2": 18.7,
+        "diffuse_horizontal_W_m2": 462.1,
+        "par_reported_nominal_W_m2": 212.2,
+        "net_solar_W_m2": 380.6
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 17.42618026815223,
+        "component_sum_global_horizontal_W_m2": 479.52618026815225,
+        "component_sum_minus_measured_global_W_m2": 5.026180268152245,
+        "closure_relative_to_measured_global": 0.010592582230036344,
+        "diffuse_fraction_of_component_sum": 0.9636595852630873,
+        "beam_fraction_of_component_sum": 0.03634041473691273,
+        "par_ppfd_umol_m2_s": 976.1199999999999,
+        "noaa_net_solar_plus_upwelling_W_m2": 479.6,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.07381973184777735
+      }
+    },
+    {
+      "source_line": 1143,
+      "source_line_text": " 2020 173  6 21 19  0 19.000  21.40   486.6 0   101.4 0    26.0 0   463.7 0   392.4 0   300.60 0   300.89 0   462.7 0   299.43 0   299.57 0   110.5 0   216.8 0   386.5 0   -70.3 0   316.2 0    24.4 0    70.3 0 -9999.9 1 -9999.9 1   988.6 0",
+      "source_line_sha256_without_newline": "971370a3ea429384ef5ecfecfba4c5b898fa308ccd16d007ba0051700e20aab2",
+      "time": {
+        "start_utc": "2020-06-21T18:59:00Z",
+        "end_utc": "2020-06-21T19:00:00Z",
+        "midpoint_utc": "2020-06-21T18:59:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.4,
+      "measured": {
+        "global_horizontal_W_m2": 486.6,
+        "upwelling_solar_W_m2": 101.4,
+        "direct_normal_W_m2": 26.0,
+        "diffuse_horizontal_W_m2": 463.7,
+        "par_reported_nominal_W_m2": 216.8,
+        "net_solar_W_m2": 386.5
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 24.207451212425735,
+        "component_sum_global_horizontal_W_m2": 487.9074512124257,
+        "component_sum_minus_measured_global_W_m2": 1.3074512124256898,
+        "closure_relative_to_measured_global": 0.0026869116572661115,
+        "diffuse_fraction_of_component_sum": 0.9503851577747554,
+        "beam_fraction_of_component_sum": 0.049614842225244614,
+        "par_ppfd_umol_m2_s": 997.28,
+        "noaa_net_solar_plus_upwelling_W_m2": 487.9,
+        "component_sum_minus_noaa_derived_total_W_m2": 0.007451212425735321
+      }
+    },
+    {
+      "source_line": 1144,
+      "source_line_text": " 2020 173  6 21 19  1 19.017  21.54   464.2 0    97.2 0     8.3 0   461.1 0   393.1 0   300.62 0   300.94 0   461.9 0   299.46 0   299.59 0   107.5 0   207.2 0   371.7 0   -68.8 0   302.9 0    24.5 0    67.7 0 -9999.9 1 -9999.9 1   988.6 0",
+      "source_line_sha256_without_newline": "64569040b24b035aed2c74c1295b9e9ccbdee93d89ec4784994a740a106b7a78",
+      "time": {
+        "start_utc": "2020-06-21T19:00:00Z",
+        "end_utc": "2020-06-21T19:01:00Z",
+        "midpoint_utc": "2020-06-21T19:00:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.54,
+      "measured": {
+        "global_horizontal_W_m2": 464.2,
+        "upwelling_solar_W_m2": 97.2,
+        "direct_normal_W_m2": 8.3,
+        "diffuse_horizontal_W_m2": 461.1,
+        "par_reported_nominal_W_m2": 207.2,
+        "net_solar_W_m2": 371.7
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 7.720340243669815,
+        "component_sum_global_horizontal_W_m2": 468.8203402436698,
+        "component_sum_minus_measured_global_W_m2": 4.62034024366983,
+        "closure_relative_to_measured_global": 0.009953339602907863,
+        "diffuse_fraction_of_component_sum": 0.9835324119263743,
+        "beam_fraction_of_component_sum": 0.016467588073625732,
+        "par_ppfd_umol_m2_s": 953.1199999999999,
+        "noaa_net_solar_plus_upwelling_W_m2": 468.9,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.07965975633015887
+      }
+    },
+    {
+      "source_line": 1145,
+      "source_line_text": " 2020 173  6 21 19  2 19.033  21.67   470.7 0    97.6 0    16.9 0   460.4 0   393.8 0   300.65 0   300.96 0   461.0 0   299.46 0   299.61 0   108.2 0   210.3 0   378.4 0   -67.2 0   311.2 0    24.4 0    68.5 0 -9999.9 1 -9999.9 1   988.5 0",
+      "source_line_sha256_without_newline": "a7d6e8fb7c0273cff882d6e109ce77bac283e69d1f88642ac7fd883626b5def3",
+      "time": {
+        "start_utc": "2020-06-21T19:01:00Z",
+        "end_utc": "2020-06-21T19:02:00Z",
+        "midpoint_utc": "2020-06-21T19:01:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.67,
+      "measured": {
+        "global_horizontal_W_m2": 470.7,
+        "upwelling_solar_W_m2": 97.6,
+        "direct_normal_W_m2": 16.9,
+        "diffuse_horizontal_W_m2": 460.4,
+        "par_reported_nominal_W_m2": 210.3,
+        "net_solar_W_m2": 378.4
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 15.705610128577895,
+        "component_sum_global_horizontal_W_m2": 476.1056101285779,
+        "component_sum_minus_measured_global_W_m2": 5.405610128577905,
+        "closure_relative_to_measured_global": 0.0114841940271466,
+        "diffuse_fraction_of_component_sum": 0.9670123397110645,
+        "beam_fraction_of_component_sum": 0.032987660288935496,
+        "par_ppfd_umol_m2_s": 967.38,
+        "noaa_net_solar_plus_upwelling_W_m2": 476.0,
+        "component_sum_minus_noaa_derived_total_W_m2": 0.10561012857789365
+      }
+    },
+    {
+      "source_line": 1146,
+      "source_line_text": " 2020 173  6 21 19  3 19.050  21.81   477.3 0    99.7 0    17.3 0   464.9 0   392.6 0   300.66 0   300.97 0   460.4 0   299.47 0   299.62 0   109.3 0   212.6 0   381.2 0   -67.9 0   313.3 0    24.4 0    67.9 0 -9999.9 1 -9999.9 1   988.5 0",
+      "source_line_sha256_without_newline": "8cb09f5d06f61954328d6844ef1e7e5557896d2d67a42299b531c2b37b42d206",
+      "time": {
+        "start_utc": "2020-06-21T19:02:00Z",
+        "end_utc": "2020-06-21T19:03:00Z",
+        "midpoint_utc": "2020-06-21T19:02:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.81,
+      "measured": {
+        "global_horizontal_W_m2": 477.3,
+        "upwelling_solar_W_m2": 99.7,
+        "direct_normal_W_m2": 17.3,
+        "diffuse_horizontal_W_m2": 464.9,
+        "par_reported_nominal_W_m2": 212.6,
+        "net_solar_W_m2": 381.2
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 16.06168324507131,
+        "component_sum_global_horizontal_W_m2": 480.9616832450713,
+        "component_sum_minus_measured_global_W_m2": 3.6616832450712877,
+        "closure_relative_to_measured_global": 0.007671659847205714,
+        "diffuse_fraction_of_component_sum": 0.9666050668803752,
+        "beam_fraction_of_component_sum": 0.03339493311962478,
+        "par_ppfd_umol_m2_s": 977.9599999999999,
+        "noaa_net_solar_plus_upwelling_W_m2": 480.9,
+        "component_sum_minus_noaa_derived_total_W_m2": 0.061683245071321835
+      }
+    },
+    {
+      "source_line": 1147,
+      "source_line_text": " 2020 173  6 21 19  4 19.067  21.94   494.0 0   102.6 0    29.1 0   470.1 0   392.5 0   300.70 0   301.02 0   460.0 0   299.49 0   299.62 0   112.4 0   219.9 0   394.5 0   -67.5 0   327.0 0    24.4 0    67.4 0 -9999.9 1 -9999.9 1   988.4 0",
+      "source_line_sha256_without_newline": "a561119c766db9e240b8eedd2bc1ff3b06d8a92ef3870c683a931117bb0c2f18",
+      "time": {
+        "start_utc": "2020-06-21T19:03:00Z",
+        "end_utc": "2020-06-21T19:04:00Z",
+        "midpoint_utc": "2020-06-21T19:03:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 21.94,
+      "measured": {
+        "global_horizontal_W_m2": 494.0,
+        "upwelling_solar_W_m2": 102.6,
+        "direct_normal_W_m2": 29.1,
+        "diffuse_horizontal_W_m2": 470.1,
+        "par_reported_nominal_W_m2": 219.9,
+        "net_solar_W_m2": 394.5
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 26.992450926614307,
+        "component_sum_global_horizontal_W_m2": 497.09245092661433,
+        "component_sum_minus_measured_global_W_m2": 3.092450926614333,
+        "closure_relative_to_measured_global": 0.006260022118652496,
+        "diffuse_fraction_of_component_sum": 0.9456993344471465,
+        "beam_fraction_of_component_sum": 0.05430066555285346,
+        "par_ppfd_umol_m2_s": 1011.54,
+        "noaa_net_solar_plus_upwelling_W_m2": 497.1,
+        "component_sum_minus_noaa_derived_total_W_m2": -0.007549073385689553
+      }
+    },
+    {
+      "source_line": 1148,
+      "source_line_text": " 2020 173  6 21 19  5 19.083  22.08   509.6 0   105.3 0    39.5 0   475.1 0   392.1 0   300.72 0   301.05 0   462.6 0   299.49 0   299.64 0   115.4 0   226.3 0   406.4 0   -70.5 0   335.9 0    24.4 0    69.1 0 -9999.9 1 -9999.9 1   988.4 0",
+      "source_line_sha256_without_newline": "695d78ccadebec0b55f9eab3de2c1f246e568622a7d29b1dbc774e8f0d98e15d",
+      "time": {
+        "start_utc": "2020-06-21T19:04:00Z",
+        "end_utc": "2020-06-21T19:05:00Z",
+        "midpoint_utc": "2020-06-21T19:04:30Z"
+      },
+      "solar_zenith_deg_at_midpoint": 22.08,
+      "measured": {
+        "global_horizontal_W_m2": 509.6,
+        "upwelling_solar_W_m2": 105.3,
+        "direct_normal_W_m2": 39.5,
+        "diffuse_horizontal_W_m2": 475.1,
+        "par_reported_nominal_W_m2": 226.3,
+        "net_solar_W_m2": 406.4
+      },
+      "qc": {
+        "global_horizontal_W_m2": 0,
+        "upwelling_solar_W_m2": 0,
+        "direct_normal_W_m2": 0,
+        "diffuse_horizontal_W_m2": 0,
+        "par_reported_nominal_W_m2": 0,
+        "net_solar_W_m2": 0
+      },
+      "derived": {
+        "direct_horizontal_W_m2": 36.6030661078348,
+        "component_sum_global_horizontal_W_m2": 511.70306610783484,
+        "component_sum_minus_measured_global_W_m2": 2.1030661078348203,
+        "closure_relative_to_measured_global": 0.004126895816002394,
+        "diffuse_fraction_of_component_sum": 0.9284681516836539,
+        "beam_fraction_of_component_sum": 0.07153184831634597,
+        "par_ppfd_umol_m2_s": 1040.98,
+        "noaa_net_solar_plus_upwelling_W_m2": 511.7,
+        "component_sum_minus_noaa_derived_total_W_m2": 0.0030661078348543924
+      }
+    }
+  ],
+  "descriptive_statistics": {
+    "global_horizontal_W_m2": {
+      "minimum": 458.8,
+      "maximum": 509.6,
+      "mean": 476.90000000000003,
+      "population_standard_deviation": 13.955578877932005,
+      "coefficient_of_variation": 0.029263113604386673,
+      "maximum_absolute_adjacent_change": 22.400000000000034,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "upwelling_solar_W_m2": {
+      "minimum": 96.5,
+      "maximum": 105.3,
+      "mean": 99.50909090909092,
+      "population_standard_deviation": 2.502527647819134,
+      "coefficient_of_variation": 0.025148733899150805,
+      "maximum_absolute_adjacent_change": 4.200000000000003,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "direct_normal_W_m2": {
+      "minimum": 8.3,
+      "maximum": 39.5,
+      "mean": 19.863636363636363,
+      "population_standard_deviation": 8.427258017051004,
+      "coefficient_of_variation": 0.42425555234581713,
+      "maximum_absolute_adjacent_change": 17.7,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "diffuse_horizontal_W_m2": {
+      "minimum": 451.3,
+      "maximum": 475.1,
+      "mean": 462.03636363636366,
+      "population_standard_deviation": 6.206927614627322,
+      "coefficient_of_variation": 0.013433850889520805,
+      "maximum_absolute_adjacent_change": 5.2000000000000455,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "par_reported_nominal_W_m2": {
+      "minimum": 205.5,
+      "maximum": 226.3,
+      "mean": 212.8181818181818,
+      "population_standard_deviation": 5.762073203570556,
+      "coefficient_of_variation": 0.027075098350822776,
+      "maximum_absolute_adjacent_change": 9.600000000000023,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "net_solar_W_m2": {
+      "minimum": 366.4,
+      "maximum": 406.4,
+      "mean": 381.0181818181818,
+      "population_standard_deviation": 10.760349621036584,
+      "coefficient_of_variation": 0.02824103975744475,
+      "maximum_absolute_adjacent_change": 14.800000000000011,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "direct_horizontal_W_m2": {
+      "minimum": 7.720340243669815,
+      "maximum": 36.6030661078348,
+      "mean": 18.47948367231826,
+      "population_standard_deviation": 7.796257006597136,
+      "coefficient_of_variation": 0.4218871665919815,
+      "maximum_absolute_adjacent_change": 16.48711096875592,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "component_sum_global_horizontal_W_m2": {
+      "minimum": 462.8014023279037,
+      "maximum": 511.70306610783484,
+      "mean": 480.5158473086819,
+      "population_standard_deviation": 13.238405507266842,
+      "coefficient_of_variation": 0.027550403553626257,
+      "maximum_absolute_adjacent_change": 19.087110968755894,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "component_sum_minus_measured_global_W_m2": {
+      "minimum": 1.3074512124256898,
+      "maximum": 5.405610128577905,
+      "mean": 3.6158473086818916,
+      "population_standard_deviation": 1.1539894163556268,
+      "coefficient_of_variation": 0.3191477177658528,
+      "maximum_absolute_adjacent_change": 3.7187290557265555,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "closure_relative_to_measured_global": {
+      "minimum": 0.0026869116572661115,
+      "maximum": 0.0114841940271466,
+      "mean": 0.00763284793179467,
+      "population_standard_deviation": 0.0025349127512894394,
+      "coefficient_of_variation": 0.3321057584195077,
+      "maximum_absolute_adjacent_change": 0.007905670572770232,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "diffuse_fraction_of_component_sum": {
+      "minimum": 0.9284681516836539,
+      "maximum": 0.9835324119263743,
+      "mean": 0.9619297544066985,
+      "population_standard_deviation": 0.014838937096474797,
+      "coefficient_of_variation": 0.015426216964904257,
+      "maximum_absolute_adjacent_change": 0.0331472541516189,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "beam_fraction_of_component_sum": {
+      "minimum": 0.016467588073625732,
+      "maximum": 0.07153184831634597,
+      "mean": 0.038070245593301515,
+      "population_standard_deviation": 0.014838937096474778,
+      "coefficient_of_variation": 0.38977781375504705,
+      "maximum_absolute_adjacent_change": 0.033147254151618885,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "par_ppfd_umol_m2_s": {
+      "minimum": 945.3,
+      "maximum": 1040.98,
+      "mean": 978.9636363636363,
+      "population_standard_deviation": 26.50553673642456,
+      "coefficient_of_variation": 0.02707509835082278,
+      "maximum_absolute_adjacent_change": 44.16000000000008,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "noaa_net_solar_plus_upwelling_W_m2": {
+      "minimum": 462.9,
+      "maximum": 511.7,
+      "mean": 480.5272727272727,
+      "population_standard_deviation": 13.222920246099607,
+      "coefficient_of_variation": 0.027517522930700308,
+      "maximum_absolute_adjacent_change": 19.0,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    },
+    "component_sum_minus_noaa_derived_total_W_m2": {
+      "minimum": -0.09859767209627535,
+      "maximum": 0.10561012857789365,
+      "mean": -0.011425418590818026,
+      "population_standard_deviation": 0.06670677981203832,
+      "coefficient_of_variation": null,
+      "maximum_absolute_adjacent_change": 0.18526988490805252,
+      "note": "Descriptive variability of the 11 minute means; not instrument uncertainty or a standard error."
+    }
+  },
+  "interpretation": {
+    "supported_radiative_description": "The selected minute and all ten neighbours are strongly diffuse-dominated with low direct-beam contributions.",
+    "observed_temporal_variability": "Minute-mean global, direct and PAR values vary over the fixed window; magnitudes and adjacent changes are reported without a weather-category threshold.",
+    "cloudiness_classification": "undetermined_without_independent_cloud_measurements",
+    "compatible_explanation": "Substantial attenuation and redistribution of the direct beam is compatible with clouds, aerosol or their combination; these radiation channels alone do not identify their separate contributions.",
+    "clear_sky_condition_verified": false,
+    "instrument_failure_identified": false,
+    "interpretation_limit": "Small component closure and QC=0 support consistency of these reported channels, not a sensor-calibration certificate or a retrieved cloud profile."
+  },
+  "model_parameters_changed": false,
+  "new_model_calculations": 0,
+  "original_comparison_replaced": false,
+  "observational_validation": false
+}

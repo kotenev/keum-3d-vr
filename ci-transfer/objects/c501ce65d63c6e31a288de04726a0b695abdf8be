@@ -1,0 +1,1495 @@
+{
+  "schema": "keum.atmosphere-spectral-residual-audit.v1",
+  "status": "completed_diagnostic",
+  "inputs": {
+    "archive_sha256": "fe1de87da376721b026f9266936409177d9c34c73f0e20b13874ca8b1d3dd07d",
+    "archive_bytes": 28111363,
+    "manifest_sha256": "b48de5c6e8af158855a6dc51f79b8bd5553c3320731aab13fde2b4525fd2482d",
+    "checked_members": {
+      "plan.json": {
+        "bytes": 61657,
+        "sha256": "055b54fccb55c01f97a84620242aa933c2f60c51a42719132ba7496062790f4f"
+      },
+      "results/refinement-baseline.json": {
+        "bytes": 1391869,
+        "sha256": "cd91bfe1bea33198f00e8bf8ac0e2dacad874e4a2cf9e5bb39f2e70d17371378"
+      },
+      "records/refinement-baseline.json": {
+        "bytes": 661,
+        "sha256": "8f89a6937a4d9a6e2514bec856e19fdc08f2c68dd87a4f21a3c1d9be9977147f"
+      },
+      "results/refinement-spectral_step_half.json": {
+        "bytes": 1624622,
+        "sha256": "09f73c9a172e68c90f5c60d8d32a5dfdbe31fc844d4b4861ce2e6c834daa6e5d"
+      },
+      "records/refinement-spectral_step_half.json": {
+        "bytes": 682,
+        "sha256": "1ec035c23018f9ff5fc9de1d20973de95e2219b1a6cbe15906b4c759becf25d8"
+      }
+    },
+    "scope": "Whole archive SHA and membership; selected analysis members checked by SHA, CRC and field closure. No archive extraction."
+  },
+  "analysis_dependencies_sha256": {
+    "labs/concave/advanced/artifacts.py": "bbf6e311952eafe4e29affd89877ce93ab8acbec1bcd991dbd48d55bf997e089",
+    "labs/concave/advanced/settings.py": "70ab373b96c87f8b65d85318be876995cc88bcd244691659e97aae92fe21f369",
+    "labs/concave/advanced/photodata.py": "76b3ce8ed8c346be3c680efaa03ead0075a9e078367020506da3d2ce9d0ecf9e",
+    "labs/concave/advanced/data/solar_reference.json": "8f6496f3b011d989d0e6605c1c6ebf1bb9ac072ddaf91c136c7e1956369b00a1",
+    "labs/concave/advanced/data/photochemical_spectra.json": "ef7c9b00301f904c62a893640a2a7bc2350b4a8bc83384722508cbd27a41f410"
+  },
+  "analysis_script_sha256": "014f4455fae0f0e4ef7d1f103cd533cefa74429df61fe5d21e262b651c7c1e35",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "archive_comparison": {
+    "baseline_parameters": {
+      "case": "clear",
+      "geometry": "exterior",
+      "solar_elevation_deg": 35.0,
+      "end_solar_elevation_deg": null,
+      "duration_s": 20,
+      "coupling_step_s": 20,
+      "preillumination_s": 0.0,
+      "preillumination_elevation_deg": 35.0,
+      "uv_step_nm": 20,
+      "visible_step_nm": 25,
+      "vertical_refinement": 1,
+      "n_streams": 2,
+      "direct_geometry": "spherical",
+      "upper_boundary_screen": "none",
+      "surface_altitude_m": 0.0,
+      "surface_albedo": 0.08,
+      "solar_scale": 1.0,
+      "eddy_diffusivity_m2_s": 10,
+      "aerosol_optical_depth_550": 0.05,
+      "aerosol_angstrom": 1.3,
+      "aerosol_single_scattering_albedo": 0.94,
+      "aerosol_asymmetry": 0.7,
+      "cloud_liquid_water_g_m3": 0.0,
+      "cloud_base_m": 2000.0,
+      "cloud_thickness_m": 1000.0,
+      "droplet_radius_um": 10.0,
+      "temperature_policy": "clip",
+      "chemistry_rtol": 1e-05,
+      "display_exposure": 1.0
+    },
+    "refined_parameters": {
+      "case": "clear",
+      "geometry": "exterior",
+      "solar_elevation_deg": 35.0,
+      "end_solar_elevation_deg": null,
+      "duration_s": 20,
+      "coupling_step_s": 20,
+      "preillumination_s": 0.0,
+      "preillumination_elevation_deg": 35.0,
+      "uv_step_nm": 10,
+      "visible_step_nm": 12.5,
+      "vertical_refinement": 1,
+      "n_streams": 2,
+      "direct_geometry": "spherical",
+      "upper_boundary_screen": "none",
+      "surface_altitude_m": 0.0,
+      "surface_albedo": 0.08,
+      "solar_scale": 1.0,
+      "eddy_diffusivity_m2_s": 10,
+      "aerosol_optical_depth_550": 0.05,
+      "aerosol_angstrom": 1.3,
+      "aerosol_single_scattering_albedo": 0.94,
+      "aerosol_asymmetry": 0.7,
+      "cloud_liquid_water_g_m3": 0.0,
+      "cloud_base_m": 2000.0,
+      "cloud_thickness_m": 1000.0,
+      "droplet_radius_um": 10.0,
+      "temperature_policy": "clip",
+      "chemistry_rtol": 1e-05,
+      "display_exposure": 1.0
+    },
+    "source_binding_sha256": "1f0ab57b9f21cc596705c14055628f3c40561044beded27a5a56fb8056809db2",
+    "comparison_rule": "100*(refined-baseline)/max(abs(refined),abs(baseline)); zero if both zero",
+    "metrics": {
+      "surface_direct_W_m2": {
+        "baseline": 318.5093652137628,
+        "refined": 317.5697660038966,
+        "difference": -0.9395992098662305,
+        "symmetric_change_percent": -0.2949989270286079
+      },
+      "surface_diffuse_W_m2": {
+        "baseline": 75.12152134321288,
+        "refined": 74.5535906615937,
+        "difference": -0.567930681619174,
+        "symmetric_change_percent": -0.7560159478459308
+      },
+      "O3_column_m2": {
+        "baseline": 1.0091214474065744e+23,
+        "refined": 1.0089572096255521e+23,
+        "difference": -1.6423778102225666e+19,
+        "symmetric_change_percent": -0.01627532359403767
+      },
+      "O1D_column_m2": {
+        "baseline": 18542989525596.05,
+        "refined": 22009124033724.934,
+        "difference": 3466134508128.883,
+        "symmetric_change_percent": 15.748625446508772
+      },
+      "red_6300_R": {
+        "baseline": 10.439703102910576,
+        "refined": 12.391136830987135,
+        "difference": 1.9514337280765588,
+        "symmetric_change_percent": 15.748625446508758
+      }
+    },
+    "layers": [
+      {
+        "lower_m": 0.0,
+        "upper_m": 500.0,
+        "centre_m": 250.0,
+        "baseline_O1D_column_m2": 13542837.885045348,
+        "refined_O1D_column_m2": 7240560.533922478,
+        "O1D_column_change_m2": -6302277.35112287,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 2.964663285274382e-05,
+            "refined_s1": 1.585844829542464e-05,
+            "refined_to_baseline_ratio": 0.5349156639202258,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -46.50843360797741
+          }
+        }
+      },
+      {
+        "lower_m": 500.0,
+        "upper_m": 1000.0,
+        "centre_m": 750.0,
+        "baseline_O1D_column_m2": 14652923.717613,
+        "refined_O1D_column_m2": 7907979.186885253,
+        "O1D_column_change_m2": -6744944.530727748,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 3.1935964459998205e-05,
+            "refined_s1": 1.7244395482193177e-05,
+            "refined_to_baseline_ratio": 0.5399678943090277,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -46.00321056909723
+          }
+        }
+      },
+      {
+        "lower_m": 1000.0,
+        "upper_m": 2000.0,
+        "centre_m": 1500.0,
+        "baseline_O1D_column_m2": 32355973.538506027,
+        "refined_O1D_column_m2": 17650718.056562424,
+        "O1D_column_change_m2": -14705255.481943604,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 3.488304883069672e-05,
+            "refined_s1": 1.9039334124518233e-05,
+            "refined_to_baseline_ratio": 0.5458047608431468,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -45.419523915685325
+          }
+        }
+      },
+      {
+        "lower_m": 2000.0,
+        "upper_m": 3000.0,
+        "centre_m": 2500.0,
+        "baseline_O1D_column_m2": 37926897.88981993,
+        "refined_O1D_column_m2": 20915311.13340719,
+        "O1D_column_change_m2": -17011586.756412737,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 3.825881499920702e-05,
+            "refined_s1": 2.110966552909986e-05,
+            "refined_to_baseline_ratio": 0.5517595233814061,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -44.82404766185939
+          }
+        }
+      },
+      {
+        "lower_m": 3000.0,
+        "upper_m": 5000.0,
+        "centre_m": 4000.0,
+        "baseline_O1D_column_m2": 97209648.06404771,
+        "refined_O1D_column_m2": 54129222.15493326,
+        "O1D_column_change_m2": -43080425.90911445,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 4.165533635969943e-05,
+            "refined_s1": 2.3207678550195236e-05,
+            "refined_to_baseline_ratio": 0.557135785672064,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -44.2864214327936
+          }
+        }
+      },
+      {
+        "lower_m": 5000.0,
+        "upper_m": 8000.0,
+        "centre_m": 6500.0,
+        "baseline_O1D_column_m2": 294240877.06618154,
+        "refined_O1D_column_m2": 165826386.68675292,
+        "O1D_column_change_m2": -128414490.37942863,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 0.0,
+            "refined_s1": 0.0,
+            "refined_to_baseline_ratio": null,
+            "ratio_unavailable_reason": "zero_baseline",
+            "symmetric_change_percent": 0.0
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 4.495016100603269e-05,
+            "refined_s1": 2.5347107620447496e-05,
+            "refined_to_baseline_ratio": 0.5638935891029556,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -43.61064108970444
+          }
+        }
+      },
+      {
+        "lower_m": 8000.0,
+        "upper_m": 12000.0,
+        "centre_m": 10000.0,
+        "baseline_O1D_column_m2": 1417385947.48799,
+        "refined_O1D_column_m2": 821953608.0272478,
+        "O1D_column_change_m2": -595432339.4607421,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.190436944874e-312,
+            "refined_s1": 2.195215084045e-312,
+            "refined_to_baseline_ratio": 1.002181363486879,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.21766154973081905
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 4.82118339094754e-05,
+            "refined_s1": 2.797482493818011e-05,
+            "refined_to_baseline_ratio": 0.5802480982305472,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -41.97519017694527
+          }
+        }
+      },
+      {
+        "lower_m": 12000.0,
+        "upper_m": 16000.0,
+        "centre_m": 14000.0,
+        "baseline_O1D_column_m2": 5260528078.875335,
+        "refined_O1D_column_m2": 3275731414.2471423,
+        "O1D_column_change_m2": -1984796664.6281924,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 8.907769672908425e-231,
+            "refined_s1": 8.927200780955716e-231,
+            "refined_to_baseline_ratio": 1.002181366241023,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.21766182394757713
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 5.321726795713268e-05,
+            "refined_s1": 3.315814132277149e-05,
+            "refined_to_baseline_ratio": 0.6230710931925494,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -37.69289068074506
+          }
+        }
+      },
+      {
+        "lower_m": 16000.0,
+        "upper_m": 22000.0,
+        "centre_m": 19000.0,
+        "baseline_O1D_column_m2": 27691076724.25333,
+        "refined_O1D_column_m2": 19537749578.596157,
+        "O1D_column_change_m2": -8153327145.657173,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 7.870363860067074e-152,
+            "refined_s1": 7.88753205564685e-152,
+            "refined_to_baseline_ratio": 1.002181372536902,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.21766245079771793
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 6.531360163767367e-05,
+            "refined_s1": 4.610806740465498e-05,
+            "refined_to_baseline_ratio": 0.7059489332779237,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -29.40510667220763
+          }
+        }
+      },
+      {
+        "lower_m": 22000.0,
+        "upper_m": 30000.0,
+        "centre_m": 26000.0,
+        "baseline_O1D_column_m2": 218096184535.8777,
+        "refined_O1D_column_m2": 147562811865.6417,
+        "O1D_column_change_m2": -70533372670.236,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.9031340568905924e-78,
+            "refined_s1": 2.909458304748906e-78,
+            "refined_to_baseline_ratio": 1.0021784208839075,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.21736856816235262
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.00016781833938513485,
+            "refined_s1": 0.00011365349251581188,
+            "refined_to_baseline_ratio": 0.6772411938541634,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -32.27588061458367
+          }
+        }
+      },
+      {
+        "lower_m": 30000.0,
+        "upper_m": 40000.0,
+        "centre_m": 35000.0,
+        "baseline_O1D_column_m2": 1438769272153.3274,
+        "refined_O1D_column_m2": 1364823030718.5725,
+        "O1D_column_change_m2": -73946241434.75488,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 1.0759658688524548e-29,
+            "refined_s1": 1.0781861214384568e-29,
+            "refined_to_baseline_ratio": 1.0020634972263294,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.20592479738469124
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.0006463156940706362,
+            "refined_s1": 0.0006169491284582723,
+            "refined_to_baseline_ratio": 0.9545631246745582,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -4.543687532544179
+          }
+        }
+      },
+      {
+        "lower_m": 40000.0,
+        "upper_m": 50000.0,
+        "centre_m": 45000.0,
+        "baseline_O1D_column_m2": 3467794308826.2983,
+        "refined_O1D_column_m2": 4916511671888.795,
+        "O1D_column_change_m2": 1448717363062.4966,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.5165046356300027e-18,
+            "refined_s1": 2.5191122701096173e-18,
+            "refined_to_baseline_ratio": 1.0010362128655335,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.1035140239899325
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.0023459197860242766,
+            "refined_s1": 0.0033782446781520166,
+            "refined_to_baseline_ratio": 1.4400512320488426,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 30.558026149025043
+          }
+        }
+      },
+      {
+        "lower_m": 50000.0,
+        "upper_m": 60000.0,
+        "centre_m": 55000.0,
+        "baseline_O1D_column_m2": 2405498689620.119,
+        "refined_O1D_column_m2": 3432255912039.676,
+        "O1D_column_change_m2": 1026757222419.5566,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.4766201971284523e-14,
+            "refined_s1": 2.4771406042111286e-14,
+            "refined_to_baseline_ratio": 1.0002101279329303,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.02100837884581859
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.004738114531503329,
+            "refined_s1": 0.007084421916109919,
+            "refined_to_baseline_ratio": 1.4951985370987104,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 33.11924970576789
+          }
+        }
+      },
+      {
+        "lower_m": 60000.0,
+        "upper_m": 70000.0,
+        "centre_m": 65000.0,
+        "baseline_O1D_column_m2": 815317679015.2456,
+        "refined_O1D_column_m2": 1145522735104.187,
+        "O1D_column_change_m2": 330205056088.9414,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 4.861693810447592e-12,
+            "refined_s1": 4.861883423956972e-12,
+            "refined_to_baseline_ratio": 1.0000390015325467,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.003900001148644282
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005207028117315764,
+            "refined_s1": 0.007733873543208359,
+            "refined_to_baseline_ratio": 1.48527593263606,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.67244301028933
+          }
+        }
+      },
+      {
+        "lower_m": 70000.0,
+        "upper_m": 80000.0,
+        "centre_m": 75000.0,
+        "baseline_O1D_column_m2": 361821118891.7244,
+        "refined_O1D_column_m2": 505966546796.1014,
+        "O1D_column_change_m2": 144145427904.37695,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 5.046347973738152e-11,
+            "refined_s1": 5.0464046793072876e-11,
+            "refined_to_baseline_ratio": 1.0000112369518372,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.0011236825569685095
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005239372574129694,
+            "refined_s1": 0.0077703988323437195,
+            "refined_to_baseline_ratio": 1.483078120977959,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.57266856983985
+          }
+        }
+      },
+      {
+        "lower_m": 80000.0,
+        "upper_m": 85000.0,
+        "centre_m": 82500.0,
+        "baseline_O1D_column_m2": 251930844468.17178,
+        "refined_O1D_column_m2": 351314759944.93365,
+        "O1D_column_change_m2": 99383915476.76187,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 1.45287168351804e-10,
+            "refined_s1": 1.4528765024860458e-10,
+            "refined_to_baseline_ratio": 1.00000331685727,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.00033168462685378037
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005244014126199086,
+            "refined_s1": 0.007775366495992591,
+            "refined_to_baseline_ratio": 1.4827127290040798,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.55605213076656
+          }
+        }
+      },
+      {
+        "lower_m": 85000.0,
+        "upper_m": 90000.0,
+        "centre_m": 87500.0,
+        "baseline_O1D_column_m2": 484040192606.3929,
+        "refined_O1D_column_m2": 667894837886.6868,
+        "O1D_column_change_m2": 183854645280.29388,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 8.995088598074288e-10,
+            "refined_s1": 8.995087050083767e-10,
+            "refined_to_baseline_ratio": 0.9999998279071403,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -1.7209285974464545e-05
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005246162302843627,
+            "refined_s1": 0.007778327525383485,
+            "refined_to_baseline_ratio": 1.4826700121662884,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.55410901992093
+          }
+        }
+      },
+      {
+        "lower_m": 90000.0,
+        "upper_m": 95000.0,
+        "centre_m": 92500.0,
+        "baseline_O1D_column_m2": 1025475414643.047,
+        "refined_O1D_column_m2": 1250410860727.275,
+        "O1D_column_change_m2": 224935446084.2279,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 1.660553031988494e-08,
+            "refined_s1": 1.660552407517863e-08,
+            "refined_to_baseline_ratio": 0.9999996239381587,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -3.7606184132585446e-05
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.00524801395564092,
+            "refined_s1": 0.00778071967848836,
+            "refined_to_baseline_ratio": 1.482602703471304,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.5510470432408
+          }
+        }
+      },
+      {
+        "lower_m": 95000.0,
+        "upper_m": 100000.0,
+        "centre_m": 97500.0,
+        "baseline_O1D_column_m2": 8039386900927.068,
+        "refined_O1D_column_m2": 8202951761974.44,
+        "O1D_column_change_m2": 163564861047.37207,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.8871425814219463e-07,
+            "refined_s1": 2.8871422080612073e-07,
+            "refined_to_baseline_ratio": 0.9999998706815724,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -1.293184276486271e-05
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005249351144939723,
+            "refined_s1": 0.007782276617351538,
+            "refined_to_baseline_ratio": 1.4825216302882516,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.54735852956381
+          }
+        }
+      }
+    ],
+    "layer_sum_closure_verified": true,
+    "largest_positive_O1D_layers": [
+      {
+        "lower_m": 40000.0,
+        "upper_m": 50000.0,
+        "centre_m": 45000.0,
+        "baseline_O1D_column_m2": 3467794308826.2983,
+        "refined_O1D_column_m2": 4916511671888.795,
+        "O1D_column_change_m2": 1448717363062.4966,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.5165046356300027e-18,
+            "refined_s1": 2.5191122701096173e-18,
+            "refined_to_baseline_ratio": 1.0010362128655335,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.1035140239899325
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.0023459197860242766,
+            "refined_s1": 0.0033782446781520166,
+            "refined_to_baseline_ratio": 1.4400512320488426,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 30.558026149025043
+          }
+        }
+      },
+      {
+        "lower_m": 50000.0,
+        "upper_m": 60000.0,
+        "centre_m": 55000.0,
+        "baseline_O1D_column_m2": 2405498689620.119,
+        "refined_O1D_column_m2": 3432255912039.676,
+        "O1D_column_change_m2": 1026757222419.5566,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 2.4766201971284523e-14,
+            "refined_s1": 2.4771406042111286e-14,
+            "refined_to_baseline_ratio": 1.0002101279329303,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.02100837884581859
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.004738114531503329,
+            "refined_s1": 0.007084421916109919,
+            "refined_to_baseline_ratio": 1.4951985370987104,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 33.11924970576789
+          }
+        }
+      },
+      {
+        "lower_m": 60000.0,
+        "upper_m": 70000.0,
+        "centre_m": 65000.0,
+        "baseline_O1D_column_m2": 815317679015.2456,
+        "refined_O1D_column_m2": 1145522735104.187,
+        "O1D_column_change_m2": 330205056088.9414,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 4.861693810447592e-12,
+            "refined_s1": 4.861883423956972e-12,
+            "refined_to_baseline_ratio": 1.0000390015325467,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 0.003900001148644282
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.005207028117315764,
+            "refined_s1": 0.007733873543208359,
+            "refined_to_baseline_ratio": 1.48527593263606,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.67244301028933
+          }
+        }
+      },
+      {
+        "lower_m": 90000.0,
+        "upper_m": 95000.0,
+        "centre_m": 92500.0,
+        "baseline_O1D_column_m2": 1025475414643.047,
+        "refined_O1D_column_m2": 1250410860727.275,
+        "O1D_column_change_m2": 224935446084.2279,
+        "final_photolysis": {
+          "J_O2_O_O1D": {
+            "baseline_s1": 1.660553031988494e-08,
+            "refined_s1": 1.660552407517863e-08,
+            "refined_to_baseline_ratio": 0.9999996239381587,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": -3.7606184132585446e-05
+          },
+          "J_O3_O2_O1D": {
+            "baseline_s1": 0.00524801395564092,
+            "refined_s1": 0.00778071967848836,
+            "refined_to_baseline_ratio": 1.482602703471304,
+            "ratio_unavailable_reason": null,
+            "symmetric_change_percent": 32.5510470432408
+          }
+        }
+      }
+    ],
+    "inference_limit": "Final-state rate differences localize the residual; they do not prove a unique causal decomposition of the nonlinear time evolution.",
+    "numerical_calculations_executed": {
+      "coupled_atmosphere_runs": 0,
+      "raw_field_reintegrations": 2
+    }
+  },
+  "incident_source_audit": {
+    "quantity": "J_O3_O2_O1D for unattenuated incident photons; s-1 per O3 molecule",
+    "temperatures_K": [
+      250.0,
+      255.0,
+      265.0,
+      273.0
+    ],
+    "interval_nm": [
+      120.5,
+      400.0
+    ],
+    "band_intervals_nm": [
+      [
+        120.5,
+        181.0
+      ],
+      [
+        181.0,
+        200.0
+      ],
+      [
+        200.0,
+        240.0
+      ],
+      [
+        240.0,
+        280.0
+      ],
+      [
+        280.0,
+        300.0
+      ],
+      [
+        300.0,
+        340.0
+      ],
+      [
+        340.0,
+        400.0
+      ]
+    ],
+    "reference_definition": "Packaged solar energy spectrum linearly interpolated on native solar knots plus explicit piecewise/band boundaries, their adjacent representable values on each side, and an added regular grid rounded to 1e-10 nm; convert E_lambda*lambda/(h*c), multiply packaged sigma_O3(T)*Phi_O1D(T), then trapezoidal integration. One-sided points represent jumps without smearing them over a whole grid cell. No attenuation, cosine or fitted scaling.",
+    "reference_levels": [
+      {
+        "maximum_added_grid_step_nm": 0.1,
+        "point_count": 6755,
+        "J_s1_by_temperature": [
+          0.00743770891634504,
+          0.0074480385417598355,
+          0.007468910764808067,
+          0.007485837666305229
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.78843619362894e-07,
+            2.998441000829318e-06,
+            0.0005127399765190335,
+            0.005324001763424582,
+            0.0014386710413279325,
+            0.00015881885045329817,
+            4.365729323753634e-22
+          ],
+          [
+            4.788436193628941e-07,
+            2.9995397565285037e-06,
+            0.0005120964343571705,
+            0.005326685353293036,
+            0.0014446372823191248,
+            0.0001611410884146168,
+            4.604387331740474e-22
+          ],
+          [
+            4.78843619362894e-07,
+            3.0017372679268757e-06,
+            0.0005108093500334444,
+            0.005332052533029917,
+            0.001456569764301512,
+            0.0001659985365558938,
+            5.081703347714153e-22
+          ],
+          [
+            4.788436193628941e-07,
+            3.0034952770455782e-06,
+            0.000509779682574464,
+            0.00533634627681945,
+            0.0014661157498874224,
+            0.00017011361812749036,
+            5.463556160493097e-22
+          ]
+        ]
+      },
+      {
+        "maximum_added_grid_step_nm": 0.05,
+        "point_count": 9255,
+        "J_s1_by_temperature": [
+          0.007437707958994651,
+          0.0074480378113149295,
+          0.007468910488740138,
+          0.007485837754372815
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.788436973451062e-07,
+            2.998441876829158e-06,
+            0.0005127398286346805,
+            0.005323999460880434,
+            0.0014386727583742904,
+            0.0001588186255310725,
+            4.365729323753634e-22
+          ],
+          [
+            4.788436973451063e-07,
+            2.999540623532327e-06,
+            0.0005120962760005904,
+            0.005326683269258024,
+            0.0014446390122420404,
+            0.00016114086949339232,
+            4.604387331740474e-22
+          ],
+          [
+            4.788436973451063e-07,
+            3.0017381169386728e-06,
+            0.0005108091707324112,
+            0.0053320508860132156,
+            0.0014565715199775342,
+            0.00016599833020268702,
+            5.081703347714153e-22
+          ],
+          [
+            4.788436973451063e-07,
+            3.003496111663751e-06,
+            0.0005097794865178681,
+            0.005336344979417376,
+            0.001466117526165933,
+            0.0001701134224626289,
+            5.463556160493097e-22
+          ]
+        ]
+      },
+      {
+        "maximum_added_grid_step_nm": 0.025,
+        "point_count": 14906,
+        "J_s1_by_temperature": [
+          0.007437710398546079,
+          0.00744804062482047,
+          0.0074689140505572625,
+          0.007485841915328023
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.798505726959293e-07,
+            3.000785666065468e-06,
+            0.0005127400309311563,
+            0.005323996281966478,
+            0.0014386744909750668,
+            0.00015881895843461913,
+            4.365729323753634e-22
+          ],
+          [
+            4.798505726959293e-07,
+            3.0018866554286618e-06,
+            0.0005120964584619165,
+            0.00532668046150734,
+            0.001444640757468182,
+            0.00016114121015490027,
+            4.604387331740474e-22
+          ],
+          [
+            4.798505726959292e-07,
+            3.0040886341550555e-06,
+            0.0005108093135234368,
+            0.005332048820589082,
+            0.0014565732904544158,
+            0.00016599868678346828,
+            5.081703347714153e-22
+          ],
+          [
+            4.798505726959293e-07,
+            3.0058502171361657e-06,
+            0.0005097795975726536,
+            0.005336343507854482,
+            0.0014661193168434051,
+            0.00017011379226764865,
+            5.463556160493097e-22
+          ]
+        ]
+      }
+    ],
+    "reference_refinement_comparisons": [
+      {
+        "total_relative_change_by_temperature": [
+          1.2871576446934312e-07,
+          9.807211682032537e-08,
+          3.6962274369982845e-08,
+          1.1764559723580825e-08
+        ],
+        "maximum_total_relative_change": 1.2871576446934312e-07,
+        "maximum_band_relative_change": 1.4162186984238358e-06
+      },
+      {
+        "total_relative_change_by_temperature": [
+          3.2799763601077974e-07,
+          3.777511002219152e-07,
+          4.768855418764377e-07,
+          5.558433179669699e-07
+        ],
+        "maximum_total_relative_change": 5.558433179669699e-07,
+        "maximum_band_relative_change": 0.002098310199290121
+      }
+    ],
+    "reference_total_relative_tolerance": 1e-05,
+    "reference_total_resolution_check_passed": true,
+    "reference_band_resolution_gate_applied": false,
+    "reference_scope": "Stability of this total integral on these reference grids only; no rigorous bound, physical standard or atmospheric convergence claim.",
+    "temperature_clipping": [],
+    "source_sampling_ladder": [
+      {
+        "uv_step_nm": 20.0,
+        "transport_uv_point_count": 166,
+        "J_s1_by_temperature": [
+          0.005254835442907009,
+          0.005261998031033729,
+          0.005276569194024564,
+          0.005288490809353549
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            3.3514239816545513e-06,
+            0.00048679993950249,
+            0.003543650883241267,
+            0.0010527304519072245,
+            0.0001678321278379783,
+            4.486132655837718e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.3525578561860215e-06,
+            0.00048623998735477494,
+            0.003544237272748184,
+            0.0010573635972831483,
+            0.00017033399935504663,
+            4.731372661300631e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.3548256052489808e-06,
+            0.00048512008305934474,
+            0.003545410051762008,
+            0.0010666298880349953,
+            0.00017558372912658017,
+            5.2218526722264565e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.356639804499343e-06,
+            0.0004842241596230002,
+            0.0035463482749730725,
+            0.0010740429206364682,
+            0.00018004819788012245,
+            5.614236680967119e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          -29.348748992240647,
+          -29.350572907749605,
+          -29.35292656593265,
+          -29.35342651940289
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            11.684883714098415,
+            -5.059111803999006,
+            -33.440019572433286,
+            -26.826362842248454,
+            5.675121844518083,
+            2.7579202271881043
+          ],
+          [
+            -1.924377469183336,
+            11.68169358170803,
+            -5.049140778048256,
+            -33.46255142653632,
+            -26.80785227628215,
+            5.704803377925249,
+            2.7579202271881043
+          ],
+          [
+            -1.9243774691833138,
+            11.675320331970674,
+            -5.029123350726339,
+            -33.507547078867276,
+            -26.77128607086895,
+            5.774167572551225,
+            2.7579202271881043
+          ],
+          [
+            -1.924377469183336,
+            11.670228455275232,
+            -5.0130366282482015,
+            -33.54347841826042,
+            -26.742461660698126,
+            5.839859002639547,
+            2.7579202271881043
+          ]
+        ]
+      },
+      {
+        "uv_step_nm": 10.0,
+        "transport_uv_point_count": 177,
+        "J_s1_by_temperature": [
+          0.007817691537655711,
+          0.007829307922497149,
+          0.007852795936312686,
+          0.007871860960344625
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            3.1107445859563514e-06,
+            0.0005265051161105222,
+            0.005490030558381899,
+            0.0016252320380993335,
+            0.00017234246404159603,
+            4.493145066164189e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.111851330674368e-06,
+            0.0005258798518828336,
+            0.005492834023162575,
+            0.0016320868286801456,
+            0.00017492475100453582,
+            4.7387684137345935e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.1140648201104157e-06,
+            0.000524629323427457,
+            0.005498440952723883,
+            0.0016457964098417642,
+            0.00018034456906308,
+            5.230015108875401e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.1158356116592453e-06,
+            0.0005236289006631563,
+            0.005502926496372934,
+            0.0016567640747710618,
+            0.00018495503648942088,
+            5.623012464988048e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          5.108845582155386,
+          5.119028169719053,
+          5.1397282544278555,
+          5.156655048060643
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            3.664337681106633,
+            2.68461293228226,
+            3.1186024110838373,
+            12.967321537606935,
+            8.515044891535473,
+            2.918544255991673
+          ],
+          [
+            -1.924377469183336,
+            3.6631854519505014,
+            2.6915619495427867,
+            3.1192703008172895,
+            12.975272242801307,
+            8.553703200060259,
+            2.918544255991673
+          ],
+          [
+            -1.9243774691833138,
+            3.6608835273694407,
+            2.7055125147764425,
+            3.1206040629691456,
+            12.990978251998243,
+            8.64216612648554,
+            2.918544255991673
+          ],
+          [
+            -1.924377469183336,
+            3.6590444159878555,
+            2.7167236893055335,
+            3.1216691405502983,
+            13.003358985687473,
+            8.724303905013041,
+            2.918544255991673
+          ]
+        ]
+      },
+      {
+        "uv_step_nm": 5.0,
+        "transport_uv_point_count": 200,
+        "J_s1_by_temperature": [
+          0.007723961664827446,
+          0.007734165644804555,
+          0.007754812849805189,
+          0.007771587947134959
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            3.1240411047555073e-06,
+            0.0005388996157561055,
+            0.0058667425498843875,
+            0.0011524517222032845,
+            0.00016227311944252068,
+            4.48560592632277e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.125159155713792e-06,
+            0.0005382329446834273,
+            0.005869922944776506,
+            0.0011577146203856094,
+            0.00016469935936690194,
+            4.730817137463484e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.127395257630365e-06,
+            0.0005368996025380713,
+            0.005876283734560758,
+            0.0011682404167502553,
+            0.00016979108426208215,
+            5.22123955974491e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.1291841391636207e-06,
+            0.0005358329288217877,
+            0.005881372366388157,
+            0.0011766610538419685,
+            0.00017412179750748825,
+            5.613577497570052e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          3.848647647498127,
+          3.8416146527259443,
+          3.827849635337488,
+          3.8171529006222116
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            4.107438931206575,
+            5.101919734537286,
+            10.194339724772306,
+            -19.89489426324601,
+            2.1749047103362784,
+            2.745855129334185
+          ],
+          [
+            -1.924377469183336,
+            4.106500825479276,
+            5.103820928582836,
+            10.198518330409478,
+            -19.86141783687645,
+            2.2080938877034217,
+            2.745855129334207
+          ],
+          [
+            -1.9243774691833138,
+            4.10462667690199,
+            5.1076376886455055,
+            10.206862920500214,
+            -19.79528772041451,
+            2.2845948676454064,
+            2.745855129334207
+          ],
+          [
+            -1.924377469183336,
+            4.103129335065869,
+            5.1107049739119725,
+            10.21352650427123,
+            -19.743158669012573,
+            2.356073065218367,
+            2.745855129334207
+          ]
+        ]
+      },
+      {
+        "uv_step_nm": 2.5,
+        "transport_uv_point_count": 245,
+        "J_s1_by_temperature": [
+          0.007559281300657738,
+          0.007569501160250036,
+          0.007590169226100784,
+          0.007606949215193335
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            2.951336433896208e-06,
+            0.0005373386982388272,
+            0.005554926121499112,
+            0.001287040650951017,
+            0.00017655387709848708,
+            4.399268808689789e-22
+          ],
+          [
+            4.706164363892216e-07,
+            2.952429365200124e-06,
+            0.0005366616386880964,
+            0.005557843948588739,
+            0.0012924777583995263,
+            0.00017909476877207882,
+            4.639760294217304e-22
+          ],
+          [
+            4.706164363892216e-07,
+            2.954615227807948e-06,
+            0.0005353075195866345,
+            0.005563679602767985,
+            0.0013033519732965364,
+            0.00018440489878541845,
+            5.120743265272333e-22
+          ],
+          [
+            4.706164363892216e-07,
+            2.9563639178942153e-06,
+            0.0005342242243054652,
+            0.0055683481261113894,
+            0.0013120513452141527,
+            0.00018889853920804102,
+            5.505529642116357e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          1.6345205123262652,
+          1.63077165590102,
+          1.623464599039992,
+          1.6178180254826646
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            -1.6478761788440766,
+            4.797493042039003,
+            4.337528189394924,
+            -10.53982961227591,
+            11.166751651484264,
+            0.768244718097133
+          ],
+          [
+            -1.924377469183336,
+            -1.647540227379951,
+            4.796983033228042,
+            4.339728818949751,
+            -10.532929953833658,
+            11.14150663254938,
+            0.7682447180971552
+          ],
+          [
+            -1.9243774691833138,
+            -1.646869063203349,
+            4.7959591602226626,
+            4.344123431212554,
+            -10.519300207000093,
+            11.088167237105662,
+            0.768244718097133
+          ],
+          [
+            -1.924377469183336,
+            -1.6463328398678034,
+            4.795136339156403,
+            4.347632754814668,
+            -10.508556149506642,
+            11.042459691238538,
+            0.768244718097133
+          ]
+        ]
+      },
+      {
+        "uv_step_nm": 1.0,
+        "transport_uv_point_count": 383,
+        "J_s1_by_temperature": [
+          0.007561561177519561,
+          0.007572218534125448,
+          0.007593745453058091,
+          0.007611195186455665
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            3.0217182699920237e-06,
+            0.000500562493853459,
+            0.005432684473301315,
+            0.001451544098897883,
+            0.00017327777676052103,
+            4.365912175581105e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.0228445434555386e-06,
+            0.0004999340692724364,
+            0.005435564574730448,
+            0.0014574916641986377,
+            0.00017573476494408963,
+            4.604580179389872e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.025097090382556e-06,
+            0.0004986772201103912,
+            0.0054413247775886705,
+            0.0014693867948001509,
+            0.00018086094703209638,
+            5.081916187007404e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.0268991279241787e-06,
+            0.0004976717407807542,
+            0.005445932939875263,
+            0.0014789028992813597,
+            0.00018519009095396117,
+            5.4637849931014325e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          1.6651734517344474,
+          1.6672560685444981,
+          1.6713460839934857,
+          1.6745380485656325
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            0.6975707783222651,
+            -2.3749924607178508,
+            2.0414775964999743,
+            0.8945461953727918,
+            9.103962441520586,
+            0.004188345495359513
+          ],
+          [
+            -1.924377469183336,
+            0.6981572068677666,
+            -2.3750191957995437,
+            2.044126994475204,
+            0.8895572594101342,
+            9.056376562619217,
+            0.004188345495359513
+          ],
+          [
+            -1.9243774691833138,
+            0.6993287744124554,
+            -2.3750728680652755,
+            2.049417788104879,
+            0.8797019984993382,
+            8.953239653042978,
+            0.004188345495359513
+          ],
+          [
+            -1.924377469183336,
+            0.7002647925706595,
+            -2.3751160010231254,
+            2.053642758557017,
+            0.8719332929517654,
+            8.862478747515201,
+            0.004188345495381718
+          ]
+        ]
+      },
+      {
+        "uv_step_nm": 0.5,
+        "transport_uv_point_count": 606,
+        "J_s1_by_temperature": [
+          0.007449336723660466,
+          0.007459704178826768,
+          0.007480655781808769,
+          0.00749765009888748
+        ],
+        "band_J_s1_by_temperature": [
+          [
+            4.706164363892216e-07,
+            3.005377258477944e-06,
+            0.0004923796505597481,
+            0.005349479275920456,
+            0.001439405123617181,
+            0.00016459667986822623,
+            4.365729323753634e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.0064973421865415e-06,
+            0.0004917679459423389,
+            0.005352165489312569,
+            0.0014453056459253842,
+            0.00016698798386789973,
+            4.604387331740474e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.0087375096037296e-06,
+            0.0004905445367075201,
+            0.005357537916096827,
+            0.0014571066905417912,
+            0.00017198728451664087,
+            5.081703347714153e-22
+          ],
+          [
+            4.706164363892216e-07,
+            3.0105296435374846e-06,
+            0.0004895658093196644,
+            0.005361835857524229,
+            0.0014665475262349143,
+            0.00017621975972874346,
+            5.463556160493097e-22
+          ]
+        ],
+        "relative_to_numerical_reference_percent": [
+          0.1563159156702243,
+          0.15659895795183676,
+          0.15720801139262885,
+          0.1577402207128875
+        ],
+        "band_relative_to_reference_percent": [
+          [
+            -1.924377469183336,
+            0.1530130080398706,
+            -3.9708973638030387,
+            0.4786440974854589,
+            0.05078512524532286,
+            3.6379293067745566,
+            0.0
+          ],
+          [
+            -1.924377469183336,
+            0.15359296626145102,
+            -3.969664734771716,
+            0.47844108520107564,
+            0.04602448420238936,
+            3.6283541046881362,
+            0.0
+          ],
+          [
+            -1.9243774691833138,
+            0.1547516073866273,
+            -3.9671901587179925,
+            0.47803567381683454,
+            0.036620202421056014,
+            3.6076175355436613,
+            0.0
+          ],
+          [
+            -1.924377469183336,
+            0.1556772980450427,
+            -3.965201500656046,
+            0.477711932004099,
+            0.029206994723396384,
+            3.5893429801905574,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "band_sum_closure_verified": true,
+    "explanation": "All ladder integrals evaluate sigma and quantum yield on the same finest grid. Linear interpolation of a coarsely sampled solar photon flux cannot recover solar structure absent from its samples. Finer post-processing of sigma and yield does not cure that source-information loss.",
+    "candidate_followup": "Evaluate a protected UV transport grid and/or a source-aware solar/emission decomposition in a separately planned coupled experiment. A 0.5 nm source-sampling result is a diagnostic candidate, not an implemented physics fix or an accuracy guarantee.",
+    "numerical_calculations_executed": {
+      "coupled_atmosphere_runs": 0,
+      "radiative_transfer_solves": 0,
+      "chemistry_ode_integrations": 0,
+      "reference_quadrature_levels": 3,
+      "source_sampling_cases": 6,
+      "scalar_quadrature_integrals": 288
+    },
+    "observational_validation": false,
+    "atmospheric_spectral_convergence_established": false
+  },
+  "new_coupled_atmosphere_runs": 0,
+  "new_incident_quadrature_analysis_executed": true,
+  "historical_artifacts_modified": false,
+  "physics_fix_implemented": false,
+  "observational_validation": false,
+  "asymptotic_convergence_established": false,
+  "report_sha256": "fede757023ce47bac21ccb1014111852088cdd2c339bafd080c29071ea10ca5b"
+}

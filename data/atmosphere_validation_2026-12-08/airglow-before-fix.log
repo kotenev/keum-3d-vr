@@ -1,0 +1,21 @@
+{"progress": {"phase": "preillumination", "fraction": 0.0, "message": "Перенос, спектр и химические реакции"}}
+{"progress": {"phase": "preillumination", "fraction": 0.3333333333333333, "message": "Перенос, спектр и химические реакции"}}
+{"progress": {"phase": "radiation", "fraction": 0.6666666666666666, "message": "Пересчёт спектра по текущему составу"}}
+{"progress": {"phase": "chemistry", "fraction": 0.6666666666666666, "message": "Перенос, спектр и химические реакции"}}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/f518bc8b7c53/keum-3d-vr/labs/concave/advanced/__main__.py", line 3, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/f518bc8b7c53/keum-3d-vr/labs/concave/advanced/cli.py", line 116, in main
+    result = run_experiment(parameters, progress=_progress)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f518bc8b7c53/keum-3d-vr/labs/concave/advanced/coupled.py", line 284, in run_experiment
+    advance(dt, config.elevation_at(elapsed+dt/2), "chemistry")
+  File "/workspace/scratch/f518bc8b7c53/keum-3d-vr/labs/concave/advanced/coupled.py", line 255, in advance
+    solved = chemistry.integrate_chemistry(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f518bc8b7c53/keum-3d-vr/labs/concave/advanced/chemistry.py", line 397, in integrate_chemistry
+    raise ChemistryIntegrationError(f"Layer {layer} rejected every stiff integration attempt ({reasons})",
+labs.concave.advanced.chemistry.ChemistryIntegrationError: Layer 6 rejected every stiff integration attempt (BDF attempt 1: negative_state; BDF attempt 2: negative_state; Radau attempt 3: negative_state; Radau attempt 4: negative_state)

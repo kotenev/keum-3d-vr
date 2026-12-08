@@ -1,0 +1,30 @@
+NCAR TUV-x data and adapted photochemical parameterizations
+Copyright (C) 2020–2026 University Corporation for Atmospheric Research
+Licensed under the Apache License, Version 2.0. The complete upstream license
+is retained as NCAR_TUV_LICENSE.txt.
+
+Upstream: https://github.com/NCAR/tuv-x
+Pinned revision: 2b4367ea88aebf3234f3cdaac741e930f61946ad
+Exact upstream file hashes and original literature headers are retained in
+source-provenance.json and photochemical_spectra.json.
+
+Changes in this distribution:
+- Converted selected NetCDF tables to portable JSON; no runtime NetCDF reader.
+- Averaged high-resolution O3 absorption into 0.1/0.25 nm bins; retained source
+  endpoints, temperature axes, and original source descriptions.
+- Converted solar photon flux units and joined historical SUSIM/ATLAS3/Neckel
+  data without fitted renormalization; this is not a current solar spectrum.
+- Converted the AFGL midlatitude-winter profile to SI units and an ascending
+  altitude grid. Corrected its mislabeled ninth column from NO2 to N2O after
+  numerical comparison with independently digitized AFGL Table 1c (MIT-licensed
+  verification table and license retained). Original header, comparisons and
+  source hashes are in source-provenance.json. NO2 and other unprovided initial
+  species are explicitly zero scenario inputs.
+- Adapted the documented O3, H2O2, HNO3, N2O5, N2O and HO2 parameterizations
+  into NumPy; added strict/explicit-clipping domain policies and diagnostics.
+- Added independently cited O2 product branching from Nee & Lee (1997) and
+  DOI 10.1029/2023JD040610. These are not claimed as NCAR upstream code.
+
+The upstream code's Schumann–Runge band solver, full atmospheric state and
+complete photolysis catalog are not reproduced here. The copied data retain
+the underlying laboratory references; no endorsement by NCAR is implied.

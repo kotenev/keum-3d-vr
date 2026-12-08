@@ -406,7 +406,11 @@ def integrate_ionosphere(concentrations_m3, neutral_temperature_K, ion_temperatu
         "O1S": rates["O2p_DR_3"],
     }
     merged["diagnostics"] = {
-        "success": True, "solver": "scipy BDF with analytic Jacobian (shared chemistry engine)",
+        "success": True, "solver": results[0]["diagnostics"]["solver"],
+        "solver_layers": [{**r["diagnostics"]["layers"][0], "layer": i}
+                          for i, r in enumerate(results)],
+        "retry_count": sum(r["diagnostics"]["retry_count"] for r in results),
+        "negative_acceptance_bound_m3": results[0]["diagnostics"]["negative_acceptance_bound_m3"],
         "species_count": len(template["species"]), "reaction_count": len(template["reactions"]),
         "charge_residual_m3": net, "max_relative_charge_error": float(np.max(np.abs(net)/charge_scale)),
         "max_atom_or_charge_budget_relative_error": max(r["diagnostics"]["max_conservation_relative_error"] for r in results),
@@ -480,6 +484,7 @@ def run_reference_ionosphere(*, solar_zenith_deg=30.0, duration_s=600.0,
     integrated_photo = {"J_ION_"+gas: np.zeros(len(t)) for gas in ABSORBERS}
     largest_budget_error = 0.0
     evaluation_count = 0
+    retry_count = 0
     initial_totals = None
     diagnostics_per_step = []
     for step in range(steps):
@@ -498,7 +503,16 @@ def run_reference_ionosphere(*, solar_zenith_deg=30.0, duration_s=600.0,
         error = chemistry["diagnostics"]["max_atom_or_charge_budget_relative_error"]
         largest_budget_error = max(largest_budget_error, error)
         evaluation_count += chemistry["diagnostics"]["nfev"]
-        diagnostics_per_step.append({"time_end_s": (step+1)*interval, "max_relative_atom_charge_error": error})
+        step_retries = chemistry["diagnostics"]["retry_count"]
+        retry_count += step_retries
+        layer_audits = chemistry["diagnostics"]["solver_layers"]
+        diagnostics_per_step.append({
+            "time_end_s": (step+1)*interval, "max_relative_atom_charge_error": error,
+            "retry_count": step_retries,
+            "accepted_methods": sorted({row["accepted_method"] for row in layer_audits
+                                        if row["accepted_method"] is not None}),
+            "retried_layers": [row for row in layer_audits if row["retry_count"]],
+        })
     # This radiation output corresponds to the returned state, not the initial
     # opacity or the beginning of the last chemistry interval.
     radiation = euv_photoionization(profile["z_edges_m"], state, solar_zenith_deg,
@@ -560,6 +574,7 @@ def run_reference_ionosphere(*, solar_zenith_deg=30.0, duration_s=600.0,
         "budgets": budgets, "vertical_photon_budget": radiation["vertical_photon_budget"],
         "diagnostics": {**chemistry["diagnostics"], "chemistry_intervals": steps,
                         "chemistry_interval_s": interval, "total_nfev": evaluation_count,
+                        "total_retry_count": retry_count,
                         "maximum_interval_atom_charge_error": largest_budget_error,
                         "interval_audits": diagnostics_per_step,
                         "line_brightness_assumption": "Optically thin zenith column only; 1 R = 1e10/(4pi) photons m^-2 s^-1 sr^-1; propagation to ground/cloud attenuation excluded",

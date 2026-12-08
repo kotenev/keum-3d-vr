@@ -432,12 +432,24 @@ def integrate_chemistry(concentrations_m3,T_K,photolysis_s1,duration_s,*,mechani
     concentrations={name:nfinal[:,i] for i,name in enumerate(m.species)}
     lines=emission_from_concentrations(concentrations,t,m)
     counts={m.reactions[i]["id"]:integrals[:,j] for j,i in enumerate(tracked)}
+    reaction_index={r["id"]:i for i,r in enumerate(m.reactions)}
     for line in lines:
-        reaction=next(r for r in m.reactions if r["id"]==line["name"])
-        line["integrated_photons_m3"]=counts[line["name"]]*reaction["emission"].get("photons_per_event",1)
-        line["integrated_energy_J_m3"]=line["integrated_photons_m3"]*H_PLANCK*C_LIGHT/(line["wavelength_nm"]*1e-9)
+        index=reaction_index[line["name"]]
+        reaction=m.reactions[index]
+        photons_per_event=reaction["emission"].get("photons_per_event",1)
+        photon_energy=H_PLANCK*C_LIGHT/(line["wavelength_nm"]*1e-9)
+        # Use the same evaluated rate as the kinetic RHS, including the caller's
+        # controlled rate multiplier. Recomputing A*n from the unmodified
+        # mechanism would report light even for a deliberately disabled line.
+        line["photons_m3_s"]=final_rates[:,index]*photons_per_event
+        line["power_W_m3"]=line["photons_m3_s"]*photon_energy
+        line["W_m3"]=line["power_W_m3"]
+        line["integrated_photons_m3"]=counts[line["name"]]*photons_per_event
+        line["integrated_energy_J_m3"]=line["integrated_photons_m3"]*photon_energy
     return {"concentrations_m3":concentrations,"reaction_rates_m3_s":{r["id"]:final_rates[:,i] for i,r in enumerate(m.reactions)},
             "reaction_rates":{r["id"]:final_rates[:,i] for i,r in enumerate(m.reactions)},"emission_lines":lines,
-            "integrated_photolysis_events_m3":{k:v for k,v in counts.items() if k in photo},
+            # Events belong to reaction identifiers; photolysis_id names its
+            # forcing channel and is allowed to differ in a custom mechanism.
+            "integrated_photolysis_events_m3":{r["id"]:counts[r["id"]] for r in m.reactions if r["kind"]=="photolysis"},
             "element_totals_before_m3":{e:before[:,i] for i,e in enumerate(m.element_names)},
             "element_totals_after_m3":{e:after[:,i] for i,e in enumerate(m.element_names)},"diagnostics":d}

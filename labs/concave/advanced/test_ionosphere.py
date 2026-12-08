@@ -2,8 +2,10 @@
 import importlib.util
 import json
 import unittest
+from unittest.mock import patch
 
 import numpy as np
+from scipy.integrate import solve_ivp
 
 from .chemistry import compile_mechanism
 from .ionosphere import (
@@ -138,6 +140,31 @@ class IonChemistryTests(unittest.TestCase):
         self.assertTrue(all(np.all(value >= 0) for value in result["concentrations_m3"].values()))
         self.assertLess(result["diagnostics"]["max_relative_charge_error"], 1e-12)
         self.assertLess(result["diagnostics"]["max_atom_or_charge_budget_relative_error"], 1e-10)
+
+    def test_stiff_fallback_audit_keeps_actual_layer_and_method(self):
+        calls = []
+        def reject_first_layer_bdf(*args, **kwargs):
+            result = solve_ivp(*args, **kwargs)
+            calls.append(kwargs["method"])
+            if len(calls) <= 2:
+                result.success = False
+                result.message = "Controlled BDF failure exercises fallback audit"
+            return result
+        with patch("labs.concave.advanced.chemistry.solve_ivp", side_effect=reject_first_layer_bdf):
+            result = integrate_ionosphere({"O2+": [5e11, 3e11]}, [300, 300], 300, 300, {}, 1)
+        diagnostics = result["diagnostics"]
+        self.assertIn("Radau", diagnostics["solver"])
+        self.assertEqual(diagnostics["retry_count"], 2)
+        self.assertEqual(diagnostics["negative_acceptance_bound_m3"], -.1)
+        layers = diagnostics["solver_layers"]
+        self.assertEqual([row["layer"] for row in layers], [0, 1])
+        self.assertEqual([row["accepted_method"] for row in layers], ["Radau", "BDF"])
+        self.assertEqual([row["retry_count"] for row in layers], [2, 0])
+        self.assertEqual(len(layers[0]["attempts"]), 3)
+        for rejected in layers[0]["attempts"][:-1]:
+            self.assertFalse(rejected["accepted"])
+            self.assertIn("did_not_reach_requested_time", rejected["rejection_reasons"])
+        self.assertLess(diagnostics["max_relative_charge_error"], 1e-12)
 
     def test_bad_charge_and_branch_inputs_rejected(self):
         with self.assertRaisesRegex(ValueError, "electron"):

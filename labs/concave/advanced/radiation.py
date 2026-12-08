@@ -168,11 +168,18 @@ def spherical_direct_transmittance(z_m, z_edges_m, extinction_m_inv, solar_zenit
     edges = np.asarray(z_edges_m, dtype=float)
     beta = np.asarray(extinction_m_inv, dtype=float)
     points = np.atleast_1d(np.asarray(z_m, dtype=float))
-    if edges.ndim != 1 or len(edges) < 2 or np.any(np.diff(edges) <= 0) or beta.shape[0] != len(edges)-1:
+    if (edges.ndim != 1 or len(edges) < 2 or not np.isfinite(edges).all()
+            or np.any(np.diff(edges) <= 0) or beta.ndim < 1
+            or beta.shape[0] != len(edges)-1):
         raise ValueError("Invalid shell grid")
     if np.any(~np.isfinite(beta)) or np.any(beta < 0) or not np.isfinite(earth_radius_m) or earth_radius_m <= 0:
         raise ValueError("Invalid extinction or Earth radius")
-    if not 0 <= solar_zenith_deg <= 180 or np.any(points < edges[0]) or np.any(points > edges[-1]):
+    radii = earth_radius_m + edges
+    if not np.isfinite(radii).all() or radii[0] <= 0:
+        raise ValueError("Shell radii must be finite and positive")
+    if (points.ndim != 1 or not np.isfinite(points).all()
+            or not 0 <= solar_zenith_deg <= 180
+            or np.any(points < edges[0]) or np.any(points > edges[-1])):
         raise ValueError("Position or solar angle outside supported domain")
     mu0 = math.cos(math.radians(solar_zenith_deg))
     ground, top = earth_radius_m+edges[0], earth_radius_m+edges[-1]

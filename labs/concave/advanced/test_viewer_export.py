@@ -8,6 +8,8 @@ import unittest
 
 from .coupled import source_binding
 from .server import strict_json
+from .smoke import _validate_inputs
+from .settings import PRESETS
 from .viewer import ROOT, export_viewer, render_viewer, validate_gallery
 
 
@@ -53,6 +55,37 @@ class ViewerExportTests(unittest.TestCase):
                 strict_json(value)
         with self.assertRaises(ValueError):
             export_viewer("unused.json", ROOT/"demos/overwrite.html")
+
+    def test_browser_preflight_rejects_stale_supplied_html_and_stale_sources(self):
+        packet = fixture()
+        raw, meta = render_viewer(packet)
+        with tempfile.TemporaryDirectory() as directory:
+            standalone = Path(directory)/"viewer.html"
+            standalone.write_bytes(raw)
+            checked, evidence = _validate_inputs(packet, standalone, allow_partial_gallery=True)
+            self.assertEqual(checked, packet)
+            self.assertEqual(evidence["result_sha256"], meta["result_sha256"])
+            standalone.write_bytes(raw+b"\n<!-- Different viewer or gallery -->")
+            with self.assertRaisesRegex(ValueError, "standalone HTML does not match"):
+                _validate_inputs(packet, standalone, allow_partial_gallery=True)
+            standalone.write_bytes(raw)
+            packet["results"]["synthetic"]["source_binding"]["sha256"] = "0"*64
+            with self.assertRaisesRegex(ValueError, "current implementation"):
+                _validate_inputs(packet, standalone, allow_partial_gallery=True)
+
+    def test_browser_full_gallery_preflight_requires_all_scenarios_and_components(self):
+        packet = fixture()
+        with self.assertRaisesRegex(ValueError, "missing:"):
+            _validate_inputs(packet)
+        specimen = packet["results"]["synthetic"]
+        packet["results"] = {key: copy.deepcopy(specimen) for key in PRESETS}
+        for key, value in packet["results"].items():
+            value["parameters"]["case"] = key
+        with self.assertRaisesRegex(ValueError, "computed gallery components"):
+            _validate_inputs(packet)
+        packet["components"] = {"unit_test": "Synthetic packaging fixture only"}
+        checked, _ = _validate_inputs(packet)
+        self.assertEqual(set(checked["results"]), set(PRESETS))
 
 
 if __name__ == "__main__":

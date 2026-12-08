@@ -67,6 +67,25 @@ class RadiationTests(unittest.TestCase):
         tr = spherical_direct_transmittance([0, 500, 1000], [0, 1000], [.001], 0)
         assert_allclose(tr, np.exp(-np.array([1, .5, 0])))
 
+    def test_spherical_invalid_coordinates_cannot_appear_transparent(self):
+        inputs = dict(z_m=[500], z_edges_m=[0, 1000],
+                      extinction_m_inv=[.001], solar_zenith_deg=30)
+        invalid = (
+            dict(z_m=[np.nan]), dict(z_m=[np.inf]), dict(z_m=[[500]]),
+            dict(z_edges_m=[0, np.nan]), dict(z_edges_m=[0, np.inf]),
+            dict(extinction_m_inv=.001), dict(extinction_m_inv=[np.nan]),
+            dict(earth_radius_m=0), dict(earth_radius_m=np.nan),
+            dict(earth_radius_m=1000, z_edges_m=[-1000, 1000]),
+            dict(earth_radius_m=1000, z_edges_m=[-2000, 1000]),
+            dict(solar_zenith_deg=np.nan),
+        )
+        for values in invalid:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                spherical_direct_transmittance(**(inputs | values))
+        # A scalar finite coordinate still uses the analytic vertical result.
+        assert_allclose(spherical_direct_transmittance(500, [0, 1000], [.001], 0),
+                        [np.exp(-.5)])
+
     def test_twilight_occultation_and_volume_source_budget(self):
         r = self.run_column(z_edges_m=[0, 10000, 30000, 100000],
                             scattering_m_inv=1e-6, solar_zenith_deg=95,

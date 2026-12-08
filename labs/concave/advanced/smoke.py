@@ -16,7 +16,30 @@ import tempfile
 import threading
 
 from .coupled import ROOT
-from .server import make_server
+from .server import make_server, strict_json
+from .settings import PRESETS
+
+
+def _validate_inputs(packet, standalone=None, *, allow_partial_gallery=False):
+    """Require both browser entry points to represent the same current inputs.
+
+    A caller-supplied standalone document must not bypass the exporter's source
+    checks or silently exercise an older viewer while the HTTP page uses new code.
+    This preflight does not replace the real browser checks below.
+    """
+    from .viewer import render_viewer, validate_gallery
+
+    packet = validate_gallery(packet)
+    if not allow_partial_gallery:
+        missing = sorted(set(PRESETS) - set(packet["results"]))
+        if missing:
+            raise ValueError("Full smoke requires every saved scenario; missing: " + ", ".join(missing))
+        if not packet.get("components"):
+            raise ValueError("Full smoke requires computed gallery components; use --allow-partial-gallery only for preliminary checks")
+    rendered, metadata = render_viewer(packet)
+    if standalone is not None and Path(standalone).read_bytes() != rendered:
+        raise ValueError("Supplied standalone HTML does not match the current viewer and input gallery")
+    return packet, metadata
 
 
 @contextmanager
@@ -50,7 +73,7 @@ def _ready(page):
     assert page.locator("#export-button").is_enabled()
 
 
-def _checks(page, entry, output, report, *, live, require_components, run_api):
+def _checks(page, entry, output, report, *, live, require_components, run_api, expected_cases):
     output.mkdir(parents=True, exist_ok=True)
     checks = report.setdefault("checks", {})
     page.goto(entry, wait_until="load")
@@ -75,7 +98,7 @@ def _checks(page, entry, output, report, *, live, require_components, run_api):
         item = _download(page, output/f"case-{key}.json")
         assert item["parameters"]["case"] == key
         displayed.append(key)
-    assert displayed
+    assert set(displayed) == set(expected_cases), {"expected": sorted(expected_cases), "displayed": sorted(displayed)}
     report["saved_cases_checked"] = displayed
     checks["saved_scenarios_select_and_export"] = "passed"
     page.locator("#case").select_option(initial["parameters"]["case"])
@@ -162,15 +185,18 @@ def run(gallery, output, standalone=None, browser_path=None, skip_api=False,
               "runs": {}, "external_requests": [], "page_errors": [], "console_errors": [],
               "scope": "Actual Chromium UI, file:// offline document, and optional real local Python API; no empirical atmospheric validation"}
     try:
-        packet = json.loads(gallery.read_text())
+        report["input_gallery_sha256"] = hashlib.sha256(gallery.read_bytes()).hexdigest()
+        packet, preflight = _validate_inputs(strict_json(gallery.read_bytes()), standalone,
+                                             allow_partial_gallery=allow_partial_gallery)
+        report["source_binding_sha256"] = preflight["source_binding_sha256"]
+        report["expected_cases"] = sorted(packet["results"])
+        report["preflight"] = {"current_source_binding": "passed", "matched_standalone": "passed",
+                               "full_gallery_required": not allow_partial_gallery}
         require_components = not allow_partial_gallery
-        if require_components:
-            assert packet.get("components"), "Full smoke requires computed gallery components; use --allow-partial-gallery only for preliminary checks"
         if standalone is None:
             standalone = output/"atmosphere-standalone.html"
             export_viewer(gallery, standalone, force=True)
         standalone = Path(standalone).resolve()
-        report["input_gallery_sha256"] = hashlib.sha256(gallery.read_bytes()).hexdigest()
         report["standalone_sha256"] = hashlib.sha256(standalone.read_bytes()).hexdigest()
         with tempfile.TemporaryDirectory(dir=output) as temp:
             root = Path(temp)
@@ -202,7 +228,8 @@ def run(gallery, output, standalone=None, browser_path=None, skip_api=False,
                         page.on("pageerror", lambda error, label=label: report["page_errors"].append({"run": label, "error": str(error)}))
                         page.on("console", lambda message, label=label: report["console_errors"].append({"run": label, "error": message.text}) if message.type == "error" else None)
                         _checks(page, entry, output/label, current, live=live,
-                                require_components=require_components, run_api=live and not skip_api)
+                                require_components=require_components, run_api=live and not skip_api,
+                                expected_cases=packet["results"])
                         context.close()
         assert not report["external_requests"], report["external_requests"]
         assert not report["page_errors"], report["page_errors"]

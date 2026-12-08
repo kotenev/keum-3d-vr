@@ -71,6 +71,20 @@ class AnalyticKineticsTests(unittest.TestCase):
         np.testing.assert_allclose(r["integrated_photolysis_events_m3"]["J_O3_O2_O"],[n0-remaining],rtol=2e-8)
         self.assertLess(r["diagnostics"]["max_conservation_relative_error"],1e-12)
 
+    def test_custom_photolysis_reaction_id_retains_event_budget(self):
+        raw=load_mechanism()
+        raw["reactions"]=[r for r in raw["reactions"] if r["id"]=="J_O3_O2_O"]
+        raw["reactions"][0]["id"]="ozone_ground_state_branch"
+        n0=1e14;j=.02;duration=37.
+        result=integrate_chemistry({"O3":[n0]},[270],{"J_O3_O2_O":[j]},duration,
+                                  mechanism=raw,rtol=2e-9,atol_m3=1e-5)
+        events=result["integrated_photolysis_events_m3"]
+        self.assertEqual(set(events),{"ozone_ground_state_branch"})
+        np.testing.assert_allclose(events["ozone_ground_state_branch"],
+                                   n0*(-np.expm1(-j*duration)),rtol=2e-8)
+        np.testing.assert_allclose(events["ozone_ground_state_branch"],
+                                   n0-result["concentrations_m3"]["O3"],rtol=1e-12)
+
     def test_second_order_identical_reactants_no_hidden_factor_of_two(self):
         # d[OH]/dt=-2*k*[OH]^2, hence [OH]=n0/(1+2*k*n0*t).
         m=subset(["R_OH_OH"])
@@ -90,6 +104,24 @@ class AnalyticKineticsTests(unittest.TestCase):
         green=next(v for v in r["emission_lines"] if v["name"]=="A_5577")
         np.testing.assert_allclose(green["integrated_photons_m3"],[n0*1.26/a*(1-np.exp(-a*time))],rtol=1e-8)
         np.testing.assert_allclose(green["power_W_m3"],green["photons_m3_s"]*H_PLANCK*C_LIGHT/(557.734e-9))
+
+    def test_radiative_sensitivity_keeps_population_rate_and_photons_consistent(self):
+        mechanism=subset(["A_6300"])
+        n0=1e12;duration=37.;rate=.00563
+        for multiplier in (0.,.25,2.):
+            with self.subTest(multiplier=multiplier):
+                result=integrate_chemistry({"O1D":[n0]},[270],{},duration,
+                                          mechanism=mechanism,rtol=1e-9,
+                                          rate_multipliers={"A_6300":multiplier})
+                remaining=n0*np.exp(-rate*multiplier*duration)
+                emitted=n0*(-np.expm1(-rate*multiplier*duration))
+                line=result["emission_lines"][0]
+                np.testing.assert_allclose(result["concentrations_m3"]["O1D"],remaining,rtol=1e-8)
+                np.testing.assert_allclose(line["photons_m3_s"],rate*multiplier*remaining,rtol=1e-8)
+                np.testing.assert_array_equal(line["photons_m3_s"],result["reaction_rates_m3_s"]["A_6300"])
+                np.testing.assert_allclose(line["integrated_photons_m3"],emitted,rtol=1e-8)
+                np.testing.assert_allclose(line["power_W_m3"],line["photons_m3_s"]*H_PLANCK*C_LIGHT/(630.0304e-9),rtol=1e-12)
+                np.testing.assert_array_equal(line["W_m3"],line["power_W_m3"])
 
     def test_quenching_suppresses_emitted_photons_without_destroying_atoms(self):
         m=subset(["A_5577","A_2972","R_O1S_O2_quench"])

@@ -15,7 +15,7 @@ import re
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INPUTS = (
     "demos/concave-lab.html",
     "demos/concave-lab.css",

@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 from web_support.offline import ROOT, bundle
-from web_support.export_concave_lab import export as export_standalone
+from labs.concave.export import export as export_standalone
 from web_support.smoke_offline import local_server
 
 

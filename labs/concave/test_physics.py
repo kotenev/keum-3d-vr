@@ -12,7 +12,7 @@ import subprocess
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 @unittest.skipUnless(shutil.which("node"), "Node.js is required for the browser numerical kernel")

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from web_support.export_concave_lab import (
+from labs.concave.export import (
     INPUTS, ROOT, SCHEMA, compile_kernel, export,
 )
 

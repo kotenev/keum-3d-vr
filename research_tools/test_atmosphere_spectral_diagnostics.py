@@ -234,16 +234,36 @@ class RealPackagedDataTests(unittest.TestCase):
         self.assertEqual(report["numerical_calculations_executed"]["coupled_atmosphere_runs"], 0)
         self.assertGreater(report["numerical_calculations_executed"]["scalar_quadrature_integrals"], 0)
 
-    def test_real_archived_residual_is_reproduced_and_report_hash_closes(self):
+    def test_real_archived_fields_reproduce_retained_residual_and_report_hash(self):
         root = audit.ROOT/"data/atmosphere_limits_2026-12-08"
-        report = audit.analyze(root/"campaign.zip", root/"campaign-manifest.json")
-        actual = report["archive_comparison"]["metrics"]["O1D_column_m2"]["symmetric_change_percent"]
+        # Reintegrating stored physical fields requires no current physics solve.
+        # Keep whole-ZIP SHA, membership, task/plan/source bindings and raw-field
+        # closure checks. The archived full report retains its original source.
+        results, verification = audit.load_archived_pair(root/"campaign.zip", root/"campaign-manifest.json")
+        comparison = audit.compare_archived_pair(*results)
+        actual = comparison["metrics"]["O1D_column_m2"]["symmetric_change_percent"]
         self.assertAlmostEqual(actual, 15.74862544650877, places=10)
+        self.assertEqual(comparison["numerical_calculations_executed"]["coupled_atmosphere_runs"], 0)
+        self.assertEqual(len(verification["checked_members"]), 5)
+        report = audit.strict_json((root/"residual-audit/spectral-audit.json").read_bytes())
+        self.assertEqual(comparison, report["archive_comparison"])
+        self.assertEqual(report["inputs"], verification)
         self.assertEqual(report["new_coupled_atmosphere_runs"], 0)
-        self.assertTrue(report["new_incident_quadrature_analysis_executed"])
         self.assertFalse(report["physics_fix_implemented"])
         self.assertEqual(report["report_sha256"], audit.canonical_sha256({
             key: value for key, value in report.items() if key != "report_sha256"}))
+
+    def test_historical_source_analysis_refuses_changed_current_dependencies(self):
+        root = audit.ROOT/"data/atmosphere_limits_2026-12-08"
+        results, _ = audit.load_archived_pair(root/"campaign.zip", root/"campaign-manifest.json")
+        changed = [name for name in audit.DEPENDENCIES
+                   if audit.sha256((audit.ROOT/name).read_bytes())
+                   != results[0]["source_binding"]["files_sha256"].get(name)]
+        self.assertTrue(changed, "KEUM 2.2 must not silently relabel archived 2.1 source dependencies")
+        with self.assertRaisesRegex(ValueError, "analysis dependency differs from the archived implementation"):
+            audit.analyze(root/"campaign.zip", root/"campaign-manifest.json")
+        # Current incident quadrature is independently covered in the preceding
+        # test. It is never attached to the historical source binding as a rerun.
 
     def test_cli_preserves_existing_output_and_rejects_missing_inputs(self):
         with tempfile.TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):

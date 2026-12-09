@@ -116,7 +116,7 @@ class AbsorptionScreen:
         edges = _edges(z_edges_m)
         waves = np.asarray(wavelengths_nm, float)
         beta = np.asarray(absorption_m_inv, float)
-        if (waves.ndim != 1 or not waves.size or waves.size > 4096
+        if (waves.ndim != 1 or not waves.size or waves.size > 6000
                 or not np.isfinite(waves).all() or np.any(waves <= 0)
                 or beta.shape != (len(edges)-1, len(waves))
                 or not np.isfinite(beta).all() or np.any(beta < 0)):

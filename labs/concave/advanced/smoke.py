@@ -171,17 +171,34 @@ def _checks(page, entry, output, report, *, live, require_components, run_api, e
     assert restored == saved
     checks["export_import_roundtrip_preserves_complete_experiment"] = "passed"
 
+    # Exercise browser sanitization and validity on real controls, without
+    # fabricating an imported physical result or performing a mocked API call.
+    checked_controls = []
+    for control, value in (("sun-angle", "-89.123456"), ("sun-angle", "89.654321"),
+                           ("cloud-water", "0.789123"), ("aerosol", "2.987654"),
+                           ("duration", "1.75"), ("step", "0.25"),
+                           ("uv-step", "0.6789"), ("visible-step", "1.2345"),
+                           ("surface-altitude", "123.456")):
+        observed = page.locator(f"#{control}").evaluate(
+            "(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));return {value:e.value,valid:e.validity.valid};}", value)
+        assert observed == {"value": value, "valid": True}, {"control": control, **observed}
+        checked_controls.append({"control": control, "value": value})
+    report["fractional_controls_checked"] = checked_controls
+    checks["full_domain_fractional_controls_preserved"] = "passed"
+    page.locator("#case").select_option(initial["parameters"]["case"])
+
     if run_api:
         page.locator("#case").select_option("clear")
         for control, value in (("duration", "0"), ("step", "60"), ("uv-step", "20"), ("visible-step", "25")):
             page.locator(f"#{control}").evaluate("(e,value)=>{e.value=value;e.dispatchEvent(new Event('input',{bubbles:true}));}", value)
         page.locator("#streams").select_option("4")
-        for control, value in (("sun-angle", "35"), ("cloud-water", "0"), ("aerosol", "0.05")):
+        for control, value in (("sun-angle", "35.125"), ("cloud-water", "0"), ("aerosol", "0.05")):
             page.locator(f"#{control}").evaluate("(e,value)=>{e.value=value;e.dispatchEvent(new Event('input',{bubbles:true}));}", value)
         page.locator("#compute-button").click()
         page.wait_for_function("document.getElementById('progress').hidden && !document.getElementById('compute-button').disabled", timeout=180000)
         assert "Расчёт завершён" in page.locator("#notice").inner_text(), page.locator("#notice").inner_text()
         actual = _download(page, output/"live-api-result.json")
+        assert actual["parameters"]["solar_elevation_deg"] == 35.125
         assert actual["parameters"]["duration_s"] == 0
         assert actual["parameters"]["n_streams"] == 4
         assert actual["parameters"]["uv_step_nm"] == 20

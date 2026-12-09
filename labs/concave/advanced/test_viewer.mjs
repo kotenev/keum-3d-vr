@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { number, validateExperiment, validatePacket, validatePacketEvidence, monteCarloCells, solarTrajectory } from '../../../demos/atmosphere-lab.mjs';
+import { number, validateExperiment, validatePacket, validatePacketEvidence, monteCarloCells, solarTrajectory, parametersFromControls } from '../../../demos/atmosphere-lab.mjs';
 
 const files = {'synthetic-schema-fixture': 'a'.repeat(64)};
 const binding = {files_sha256:files,sha256:createHash('sha256').update(JSON.stringify(files)).digest('hex')};
@@ -47,6 +47,21 @@ function boundarySpecimen(mode='reference_o2') {
   value.radiation.external_direct_screen={enabled,top_boundary_transmittance:[...transmission]};
   return value;
 }
+
+test('adaptive imports bind source tolerance, point count and every source-band bound',()=>{
+  const value=specimen(),edges=[120.5,181,200,240,280,300,340,400];
+  value.parameters.spectral_grid_policy='source_adaptive';value.parameters.source_relative_tolerance=.01;
+  value.source_binding.files_sha256['labs/concave/advanced/data/solar_reference.json']='b'.repeat(64);
+  value.diagnostics.solar={source_adaptive_grid:{point_count:3,relative_tolerance:.01,source_file_sha256:'b'.repeat(64),
+    all_source_band_bounds_passed:true,atmospheric_convergence_established:false,one_sided_physics_boundaries:true,
+    bands:edges.slice(1).map((_,i)=>({interval_nm:edges.slice(i,i+2),reference_energy_W_m2:2,error_upper_bound_W_m2:.01,relative_error_upper_bound:.005}))}};
+  assert.equal(validateExperiment(value),value);
+  for(const change of [d=>d.point_count=4,d=>d.relative_tolerance=.02,d=>d.source_file_sha256='0'.repeat(64),
+    d=>d.atmospheric_convergence_established=true,d=>d.bands.pop(),d=>d.bands[0].error_upper_bound_W_m2=.1]){
+    const changed=structuredClone(value);change(changed.diagnostics.solar.source_adaptive_grid);assert.throws(()=>validateExperiment(changed));
+  }
+  delete value.diagnostics.solar;assert.throws(()=>validateExperiment(value));
+});
 
 test('completed experiments and galleries validate without mutating their data', () => {
   const value = specimen(), before = structuredClone(value);
@@ -205,4 +220,64 @@ test('completed histories include both endpoints and the declared solar trajecto
   const rounded=structuredClone(archive.results.sunset);
   rounded.history.at(-1).solar_elevation_deg+=1e-10;
   assert.equal((await validatePacketEvidence(rounded)).results.sunset,rounded);
+});
+
+function controlsFor(parameters) {
+  return {'case':parameters.case,'sun-angle':String(parameters.solar_elevation_deg),
+    'cloud-water':String(parameters.cloud_liquid_water_g_m3),'aerosol':String(parameters.aerosol_optical_depth_550),
+    'duration':String(parameters.duration_s),'streams':String(parameters.n_streams),
+    'step':String(parameters.coupling_step_s),'uv-step':String(parameters.uv_step_nm),
+    'visible-step':String(parameters.visible_step_nm),'geometry':parameters.geometry,
+    'vertical-refinement':String(parameters.vertical_refinement??1),
+    'surface-altitude':String(parameters.surface_altitude_m??0),'upper-screen':parameters.upper_boundary_screen??'none',
+    'end-angle':parameters.end_solar_elevation_deg==null?'':String(parameters.end_solar_elevation_deg),
+    'spectral-grid':parameters.spectral_grid_policy??'legacy',
+    'source-tolerance':String(parameters.source_relative_tolerance??.01)};
+}
+
+test('form roundtrip preserves fractional values across full numerical API bounds', () => {
+  const base={...specimen().parameters,solar_elevation_deg:-89.123456,cloud_liquid_water_g_m3:.789123,
+    aerosol_optical_depth_550:2.987654,duration_s:1.75,coupling_step_s:.25,
+    uv_step_nm:.6789,visible_step_nm:1.2345,surface_altitude_m:123.456,vertical_refinement:8,
+    upper_boundary_screen:'none',end_solar_elevation_deg:89.654321};
+  const before=structuredClone(base);
+  assert.deepEqual(parametersFromControls(base,controlsFor(base)),base);
+  assert.deepEqual(base,before);
+  for(const angle of [-90,90]){
+    const controls=controlsFor(base);controls['sun-angle']=String(angle);
+    assert.equal(parametersFromControls(base,controls).solar_elevation_deg,angle);
+  }
+});
+
+test('form rejects missing numeric controls and nonfinite or outside-domain values before POST', () => {
+  const base=specimen().parameters;
+  for(const [id,value] of [['sun-angle',''],['cloud-water',' '],['aerosol','Infinity'],
+    ['duration','NaN'],['step','0'],['sun-angle','90.1'],['cloud-water','1.1'],
+    ['source-tolerance',''],['source-tolerance','0']]){
+    const controls=controlsFor(base);controls['spectral-grid']='source_adaptive';controls[id]=value;
+    assert.throws(()=>parametersFromControls(base,controls),id);
+  }
+});
+
+test('form records adaptive source settings and keeps the original parameter schema in legacy mode', () => {
+  const base=specimen().parameters,controls=controlsFor(base);
+  controls['spectral-grid']='source_adaptive';controls['source-tolerance']='0.012345';
+  const adaptive=parametersFromControls(base,controls);
+  assert.equal(adaptive.spectral_grid_policy,'source_adaptive');
+  assert.equal(adaptive.source_relative_tolerance,.012345);
+  controls['spectral-grid']='legacy';const legacy=parametersFromControls(adaptive,controls);
+  assert.ok(!Object.hasOwn(legacy,'spectral_grid_policy'));
+  assert.ok(!Object.hasOwn(legacy,'source_relative_tolerance'));
+  controls['spectral-grid']='unsupported';assert.throws(()=>parametersFromControls(base,controls));
+});
+
+test('HTML numerical controls preserve arbitrary finite precision and full API domains', () => {
+  const html=readFileSync(new URL('../../../demos/atmosphere-lab.html',import.meta.url),'utf8');
+  for(const [id,minimum,maximum] of [['sun-angle',-90,90],['cloud-water',0,1],['aerosol',0,3],
+    ['step',.25,600],['duration',0,3600],['uv-step',.5,20],['visible-step',1,25],['surface-altitude',0,5000]]){
+    const input=html.match(new RegExp('<input[^>]*id="'+id+'"[^>]*>'))?.[0];
+    assert.ok(input,id);assert.match(input,/type="number"/);assert.match(input,/step="any"/);
+    assert.equal(Number(input.match(/min="([^"]+)"/)[1]),minimum);
+    assert.equal(Number(input.match(/max="([^"]+)"/)[1]),maximum);
+  }
 });

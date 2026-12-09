@@ -20,7 +20,7 @@ from . import chemistry, colour, dynamics, mie, photodata, radiation
 from .settings import Experiment, SCHEMA, json_ready, spectral_weights
 
 ROOT = Path(__file__).resolve().parents[3]
-MODEL_VERSION = "2.1.0"
+MODEL_VERSION = "2.2.0"
 H = 6.62607015e-34
 C = 299792458.0
 KB = 1.380649e-23
@@ -189,7 +189,8 @@ def _radiation_state(config, z_edges, wavelengths, temperature, air, concentrati
             lambda heights, zenith, wave: upper_screen.transmittance(heights, zenith, wavelength_index=wave))
     rates, diagnostics = photodata.photolysis_rates(
         wavelengths, temperature, result["actinic_photon_flux_m2_s_nm"],
-        temperature_policy=config.temperature_policy, return_diagnostics=True)
+        temperature_policy=config.temperature_policy, return_diagnostics=True,
+        discontinuity_policy="one_sided" if config.spectral_grid_policy == "source_adaptive" else "legacy")
     return result, rates, lines, optics, {"photolysis": diagnostics, "emission_outside_grid": outside}
 
 
@@ -234,6 +235,14 @@ def run_experiment(value=None, *, progress=None):
     mechanism = chemistry.load_mechanism()
     solar_data = photodata.solar_spectrum(wavelengths)
     solar = np.asarray(solar_data["solar_irradiance_W_m2_nm"], float)
+    if config.spectral_grid_policy == "source_adaptive":
+        from dataclasses import replace
+        from .spectral import protected_solar_grid
+        seed = replace(config, spectral_grid_policy="legacy").grids()[1]
+        checked_grid, grid_diagnostics = protected_solar_grid(seed, config.source_relative_tolerance)
+        if not np.array_equal(checked_grid, wavelengths):
+            raise ArithmeticError("Source-adaptive grid evidence disagrees with used transport grid")
+        solar_data["diagnostics"]["source_adaptive_grid"] = grid_diagnostics
     upper_screen = None
     if config.upper_boundary_screen == "reference_o2":
         from .upper_boundary import reference_o2_screen

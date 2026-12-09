@@ -239,7 +239,7 @@ def integrate_photolysis(wavelengths_nm, cross_section_m2, quantum_yield, actini
     return np.trapezoid(arrays[0]*arrays[1]*arrays[2],w,axis=-1)
 
 
-def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temperature_policy="raise", return_diagnostics=False, refine=True):
+def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temperature_policy="raise", return_diagnostics=False, refine=True, discontinuity_policy="legacy"):
     """Compute branch-specific J[s-1], with a quadrature-resolution diagnostic.
 
     Refinement resolves sigma and Phi on a <=0.25 nm integration grid while
@@ -247,6 +247,8 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
     solar lines, clouds or absorption structure absent from the input spectrum.
     """
     w,t = _wave(wavelengths_nm),_temperatures(T_K)
+    if discontinuity_policy not in {"legacy", "one_sided"}:
+        raise ValueError("discontinuity_policy must be legacy or one_sided")
     flux = np.asarray(actinic_photon_flux_m2_s_nm,dtype=float)
     if flux.shape != (len(t),len(w)) or not np.isfinite(flux).all() or (flux<0).any():
         raise ValueError("actinic photon flux must have shape (Nz,Nlambda) and be finite/nonnegative")
@@ -260,6 +262,11 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
         dense = np.arange(w[0],w[-1],.25)
         ly = np.arange(max(w[0],121.3),min(w[-1],122.05),.025)
         boundaries = np.array([130,135,139,145,175.4,177.7,178.6,180.2,183,193,195.06,242.3,260,305,328,340,345.1,350,398,422,585,640])
+        if discontinuity_policy == "one_sided":
+            from .spectral import BREAKPOINTS_NM
+            boundaries = np.unique(np.r_[boundaries, BREAKPOINTS_NM])
+            boundaries = np.r_[np.nextafter(boundaries, -np.inf), boundaries,
+                               np.nextafter(boundaries, np.inf)]
         wf = np.unique(np.r_[w,dense,ly,boundaries[(boundaries>w[0])&(boundaries<w[-1])]])
         sf,_ = cross_sections(wf,t,temperature_policy=temperature_policy,return_diagnostics=True)
         qf,_ = quantum_yields(wf,t,temperature_policy=temperature_policy,return_diagnostics=True)
@@ -267,6 +274,7 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
         result = {k:integrate_photolysis(wf,sf[s],qf[k],ff) for k,s in PHOTOLYSIS_CHANNELS.items()}
     relative = {k:float(np.max(np.abs(coarse[k]-result[k])/np.maximum(result[k],1e-30))) for k in result}
     d["spectral_grid"] = {"input_points":len(w),"max_spacing_nm":float(np.max(np.diff(w))),"refined_quadrature":bool(refine),
+        "discontinuity_policy":discontinuity_policy,
         "coarse_relative_difference_by_channel":relative,"max_coarse_relative_difference":max(relative.values()),
         "meaning":"Quadrature diagnostic for the supplied linearly interpolated flux; not an error estimate for missing spectral structure or radiative transfer",
         "needs_finer_input_spectrum":bool(np.max(np.diff(w[w<=420]))>2) if np.count_nonzero(w<=420)>1 else False}

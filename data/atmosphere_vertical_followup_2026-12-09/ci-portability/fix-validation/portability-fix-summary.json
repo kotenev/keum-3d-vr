@@ -1,0 +1,152 @@
+{
+  "schema": "keum.test-portability-validation.v1",
+  "status": "passed",
+  "test_file": "research_tools/test_atmosphere_spectral_diagnostics.py",
+  "test_sha256": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84",
+  "repair_source_files": [
+    "research_tools/test_atmosphere_spectral_diagnostics.py"
+  ],
+  "scope": "Local verification of the test-only reduction-roundoff repair; not a successful remote CI rerun. Root documentation edits are separate and were not part of this test repair.",
+  "frozen_input_count": 86,
+  "frozen_inputs_manifest": "portability-fix-inputs.json",
+  "frozen_inputs_manifest_sha256": "154abd46642f04220597054d5e47e6f6a4e50c8a07ee2ddffeb86b15d0572eac",
+  "frozen_inputs_unchanged": true,
+  "physics_source_binding_sha256": "52872aee5eab6c060ed158b4b94421138c5c1617f55876e05f18059049b28c15",
+  "physics_matches_executed_plan": true,
+  "git_diff_check": "passed",
+  "runs": [
+    {
+      "mode": "default",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "research_tools.test_atmosphere_spectral_diagnostics",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/0569db686f75/keum-height-fix",
+      "environment_override": {
+        "OPENBLAS_CORETYPE": null
+      },
+      "exit_code": 0,
+      "test_count": 21,
+      "unittest_elapsed_seconds": 1.118,
+      "wall_elapsed_seconds": 1.4600412930003586,
+      "log": "portability-fix-default.log",
+      "log_sha256": "c0fe4409a6f9b94b38ea8a84dae5ee63d626b8167ec037cee6e057585330c981",
+      "test_sha256": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84"
+    },
+    {
+      "mode": "Haswell",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "research_tools.test_atmosphere_spectral_diagnostics",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/0569db686f75/keum-height-fix",
+      "environment_override": {
+        "OPENBLAS_CORETYPE": "Haswell"
+      },
+      "exit_code": 0,
+      "test_count": 21,
+      "unittest_elapsed_seconds": 1.074,
+      "wall_elapsed_seconds": 1.4306905050007117,
+      "log": "portability-fix-Haswell.log",
+      "log_sha256": "60265a744ca115e71fde87f31a0984872c6e76eb07572d39dc1cb31efd1e4a54",
+      "test_sha256": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84"
+    },
+    {
+      "mode": "Nehalem",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "research_tools.test_atmosphere_spectral_diagnostics",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/0569db686f75/keum-height-fix",
+      "environment_override": {
+        "OPENBLAS_CORETYPE": "Nehalem"
+      },
+      "exit_code": 0,
+      "test_count": 21,
+      "unittest_elapsed_seconds": 1.088,
+      "wall_elapsed_seconds": 1.2530781199993726,
+      "log": "portability-fix-Nehalem.log",
+      "log_sha256": "e7dc7bbc989aacd7fcb4d21878fcb755ebf787f29485a2975e1e503dd5d08236",
+      "test_sha256": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84"
+    },
+    {
+      "mode": "default",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_tools",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/0569db686f75/keum-height-fix",
+      "environment_override": {
+        "OPENBLAS_CORETYPE": null
+      },
+      "exit_code": 0,
+      "test_count": 247,
+      "unittest_elapsed_seconds": 18.305,
+      "wall_elapsed_seconds": 18.98057127300035,
+      "log": "portability-fix-research-default.log",
+      "log_sha256": "7943f92e80c59f839ac92b116e69a398021201cae854d25700455bd8d69500cf",
+      "test_sha256": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84"
+    }
+  ],
+  "comparison_contract": {
+    "exact": "All comparison fields outside top-level metrics, including parameters, bindings, layers, tiny photolysis rates, flags and counters; original report/ZIP/input SHA checks unchanged",
+    "roundoff_only": "Five metrics: baseline and refined primitive reductions",
+    "unit_roundoff": "binary64 epsilon / 2",
+    "operation_counts": {
+      "surface_direct_W_m2": "wavelength interval count + 3",
+      "surface_diffuse_W_m2": "wavelength interval count + 3",
+      "O3_column_m2": "layer count + 1",
+      "O1D_column_m2": "layer count + 1",
+      "red_6300_R": "layer count + 2"
+    },
+    "bound": "gamma=k*u/(1-k*u); abs(actual-retained) <= 2*gamma/(1-gamma)*max(abs(actual),abs(retained))",
+    "absolute_tolerance_floor": 0,
+    "derived_fields": "difference and symmetric_change_percent must exactly match their own baseline/refined operands separately in actual and retained reports"
+  },
+  "new_test_groups": 5,
+  "boundary_probes": [
+    "positive 2-3 ULP operand differences including cancelling O3 near3e23",
+    "negative consistent 1e-10 primitive alterations",
+    "negative altered1e-200 and nonzero min-subnormal versuszero",
+    "negative one-ULP derived changes in either or both reports",
+    "negative binding/parameters/gate/counter/tiny J/metric schema changes"
+  ],
+  "runtime_observation": {
+    "file": "portability-fix-runtime-observed.json",
+    "sha256": "c633dc74909f5c7eee19ad666a3b108d0bbb2d3c126f3675bf588f3246cbf6a8",
+    "timing": "Observed after the completed test runs using each recorded interpreter/environment override; no tests rerun for this observation",
+    "python_version": "3.12.16",
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "numpy_openblas_version": "0.3.30",
+    "numpy_openblas_threading_layer": "pthreads",
+    "observed_kernel_by_run": {
+      "default": "SkylakeX",
+      "Haswell": "Haswell",
+      "Nehalem": "Nehalem",
+      "research-default": "SkylakeX"
+    },
+    "recorded_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "earlier_venv_executable": "/workspace/scratch/8a4a10d5804e/keum-v22-venv/bin/python",
+    "earlier_venv_resolves_to_same_executable": true,
+    "earlier_venv_imports_same_numpy_and_scipy_paths_now": true,
+    "ci_binary_equivalence_claimed": false
+  }
+}

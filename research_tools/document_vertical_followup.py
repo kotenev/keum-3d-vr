@@ -148,6 +148,15 @@ def write(directory):
         "Все 13 расчётных checkpoints сохранены; повторная упаковка выполнена с запрещёнными вызовами решателей. "
         "Исходный неуспех CI и прежний HTML сохранены отдельно. "
         "[Проверяемая повторная упаковка](recomputed-gallery/assembly-repair.json) не подменяет первоначальный расчёт.", "",
+        "Следующий CI выявил непереносимое требование побитового равенства повторных интегралов архивных полей. "
+        "В контролируемых процессах OpenBLAS Haswell воспроизвёл показанное в CI изменение интеграла O₃ на один ULP "
+        "(относительно 1,663e−16); структура, метаданные и послойные поля совпали точно. "
+        "Изменена только тестовая проверка пяти положительных интегралов: допустимое округление определяется "
+        "числом операций и точностью binary64, без абсолютного допуска. Разность и процент в каждом отчёте "
+        "должны точно следовать из его собственных исходных интегралов. Хеши архивов, научные критерии и "
+        "производственные алгоритмы не менялись. Полный CI diff был обрезан, а выбранное CI ядро не записано; "
+        "контролируемый опыт устанавливает воспроизводимый механизм и совпадение показанных чисел. "
+        "[Исходный неуспех и доказательства переносимости](ci-portability/README.md) сохранены отдельно.", "",
         "Независимые численные пробы: [полный отчёт](validation/independent/probe-results-final.json). "
         "Совместимость пересчитанной галереи: "
         "[точное сравнение научных значений](validation/legacy-gallery-physical-comparison-final.json). "
@@ -182,7 +191,7 @@ def write(directory):
     article = article.replace("(figures/vertical-conservation.png)", "(../assets/atmosphere-vertical-conservation.png)")
     for path in ("report.json", "verification-reanalysis.json", "plan.json", "receipts/", "results/", "ci-initial/receipt.json",
                  "recomputed-gallery/assembly-repair.json", "validation/independent/probe-results-final.json",
-                 "validation/legacy-gallery-physical-comparison-final.json"):
+                 "validation/legacy-gallery-physical-comparison-final.json", "ci-portability/README.md"):
         kind = "tree" if path.endswith("/") else "blob"
         article = article.replace(f"({path})", f"(https://github.com/kotenev/keum-3d-vr/{kind}/main/data/atmosphere_vertical_followup_2026-12-09/{path})")
     (ROOT / "mkdocs/models/atmosphere-vertical-followup-2026-12-09.md").write_text(article)

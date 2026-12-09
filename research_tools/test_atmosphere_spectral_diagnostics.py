@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 import io
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -95,6 +96,140 @@ def synthetic_archive(directory, *, forged_summary=False, duplicate=False):
                   for name, value in contents.items()}}
     manifest_path.write_bytes(encode(manifest))
     return archive_path, manifest_path
+
+
+def assert_comparison_reproduced(test, actual, retained, results):
+    """Keep exact evidence equality except for the five positive reductions.
+
+    Dot products can change their summation/FMA order between BLAS kernels.
+    For unit roundoff u=eps64/2, a positive reduction with at most k rounded
+    operations per term has relative error gamma_k=k*u/(1-k*u). Comparing
+    two evaluations therefore permits 2*gamma_k/(1-gamma_k) times their
+    larger magnitude. There is no absolute tolerance or cancellation in
+    these primitive reductions. Their subsequent, potentially cancelling
+    difference must instead agree EXACTLY with each report's own operands.
+    """
+    test.assertEqual(len(results), 2)
+    test.assertEqual({key: value for key, value in actual.items() if key != "metrics"},
+                     {key: value for key, value in retained.items() if key != "metrics"})
+    for comparison in (actual, retained):
+        test.assertEqual(set(comparison["metrics"]), set(audit.METRICS))
+        for metric in comparison["metrics"].values():
+            test.assertEqual(set(metric), {"baseline", "refined", "difference", "symmetric_change_percent"})
+            for value in metric.values():
+                test.assertIn(type(value), (int, float))  # Exclude booleans.
+                test.assertTrue(math.isfinite(value))
+
+    unit_roundoff = np.finfo(np.float64).eps / 2
+    for name in audit.METRICS:
+        for side, result in zip(("baseline", "refined"), results):
+            left = actual["metrics"][name][side]
+            right = retained["metrics"][name][side]
+            test.assertGreaterEqual(left, 0.)
+            test.assertGreaterEqual(right, 0.)
+            if name in ("surface_direct_W_m2", "surface_diffuse_W_m2"):
+                # Each of n trapezoid terms: width subtraction, endpoint
+                # addition, product, division; at most n-1 accumulation adds.
+                operations = (len(result["grid"]["wavelengths_nm"]) - 1) + 3
+            else:
+                # n-term dot: width subtraction, product, n-1 adds.
+                operations = (len(result["grid"]["z_edges_m"]) - 1) + 1
+                if name == "red_6300_R":
+                    operations += 1  # Rayleigh conversion after the dot.
+            test.assertGreater(operations, 0)
+            test.assertLess(operations * unit_roundoff, .5)
+            gamma = operations * unit_roundoff / (1 - operations * unit_roundoff)
+            bound = 2 * gamma / (1 - gamma) * max(abs(left), abs(right))
+            test.assertLessEqual(abs(left - right), bound,
+                                 f"{name}.{side} differs beyond binary64 reduction roundoff")
+        for label, comparison in (("actual", actual), ("retained", retained)):
+            metric = comparison["metrics"][name]
+            before, after = metric["baseline"], metric["refined"]
+            difference = after - before
+            scale = max(abs(before), abs(after))
+            percent = 0. if scale == 0 else 100 * (difference / scale)
+            test.assertEqual(metric["difference"], difference, f"{label}.{name}.difference")
+            test.assertEqual(metric["symmetric_change_percent"], percent,
+                             f"{label}.{name}.symmetric_change_percent")
+
+
+class ArchivedComparisonPortabilityTests(unittest.TestCase):
+    def setUp(self):
+        self.results = [synthetic_result(), synthetic_result(True)]
+        for result in self.results:
+            result["concentrations_m3"]["O3"] = [1e20, 2e20]
+            result["initial_concentrations_m3"]["O3"] = [1e20, 2e20]
+            result["history"][-1]["species_columns_m2"]["O3"] = 3e23
+        self.retained = audit.compare_archived_pair(*self.results)
+
+    @staticmethod
+    def rederive(metric):
+        before, after = metric["baseline"], metric["refined"]
+        metric["difference"] = after - before
+        scale = max(abs(before), abs(after))
+        metric["symmetric_change_percent"] = 0. if scale == 0 else 100 * ((after - before) / scale)
+
+    def test_few_ulp_reductions_allow_their_own_exact_cancelling_changes(self):
+        actual = deepcopy(self.retained)
+        for metric in actual["metrics"].values():
+            for side, ulps in (("baseline", 3), ("refined", 2)):
+                for _ in range(ulps):
+                    metric[side] = math.nextafter(metric[side], math.inf)
+            self.rederive(metric)
+        # A few ULP at 3e23 creates a large absolute difference from zero.
+        # It is valid only because the changed difference is derived exactly.
+        self.assertNotEqual(actual["metrics"]["O3_column_m2"]["difference"],
+                            self.retained["metrics"]["O3_column_m2"]["difference"])
+        assert_comparison_reproduced(self, actual, self.retained, self.results)
+
+    def test_changed_primitive_metric_is_rejected_even_with_consistent_derivatives(self):
+        for name in audit.METRICS:
+            for side in ("baseline", "refined"):
+                with self.subTest(metric=name, side=side):
+                    actual = deepcopy(self.retained)
+                    actual["metrics"][name][side] *= 1 + 1e-10
+                    self.rederive(actual["metrics"][name])
+                    with self.assertRaises(AssertionError):
+                        assert_comparison_reproduced(self, actual, self.retained, self.results)
+
+    def test_small_and_zero_primitive_metrics_have_no_absolute_tolerance_floor(self):
+        for before, after, altered in ((1e-200, 2e-200, 2.01e-200), (0., 0., math.ulp(0.))):
+            with self.subTest(before=before):
+                retained = deepcopy(self.retained)
+                metric = retained["metrics"]["red_6300_R"]
+                metric.update(baseline=before, refined=after)
+                self.rederive(metric)
+                actual = deepcopy(retained)
+                actual["metrics"]["red_6300_R"]["refined"] = altered
+                self.rederive(actual["metrics"]["red_6300_R"])
+                with self.assertRaises(AssertionError):
+                    assert_comparison_reproduced(self, actual, retained, self.results)
+
+    def test_derived_fields_must_be_exact_in_each_report_even_if_both_are_forged(self):
+        for field in ("difference", "symmetric_change_percent"):
+            for changed in ((0,), (1,), (0, 1)):
+                with self.subTest(field=field, changed=changed):
+                    pair = [deepcopy(self.retained), deepcopy(self.retained)]
+                    for index in changed:
+                        metric = pair[index]["metrics"]["O1D_column_m2"]
+                        metric[field] = math.nextafter(metric[field], math.inf)
+                    with self.assertRaises(AssertionError):
+                        assert_comparison_reproduced(self, *pair, self.results)
+
+    def test_metadata_layers_tiny_photolysis_and_metric_schema_stay_exact(self):
+        for mutation in (
+            lambda value: value.update(source_binding_sha256="0" * 64),
+            lambda value: value["baseline_parameters"].update(duration_s=1.),
+            lambda value: value.update(layer_sum_closure_verified=False),
+            lambda value: value["numerical_calculations_executed"].update(coupled_atmosphere_runs=1),
+            lambda value: value["layers"][0]["final_photolysis"]["J_O2_O_O1D"].update(baseline_s1=1e-300),
+            lambda value: value["metrics"]["O3_column_m2"].update(unexpected_field=0.),
+            lambda value: value["metrics"].pop("red_6300_R"),
+        ):
+            actual = deepcopy(self.retained)
+            mutation(actual)
+            with self.assertRaises(AssertionError):
+                assert_comparison_reproduced(self, actual, self.retained, self.results)
 
 
 class AnalyticQuadratureTests(unittest.TestCase):
@@ -246,7 +381,7 @@ class RealPackagedDataTests(unittest.TestCase):
         self.assertEqual(comparison["numerical_calculations_executed"]["coupled_atmosphere_runs"], 0)
         self.assertEqual(len(verification["checked_members"]), 5)
         report = audit.strict_json((root/"residual-audit/spectral-audit.json").read_bytes())
-        self.assertEqual(comparison, report["archive_comparison"])
+        assert_comparison_reproduced(self, comparison, report["archive_comparison"], results)
         self.assertEqual(report["inputs"], verification)
         self.assertEqual(report["new_coupled_atmosphere_runs"], 0)
         self.assertFalse(report["physics_fix_implemented"])

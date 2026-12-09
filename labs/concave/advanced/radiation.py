@@ -19,7 +19,7 @@ from typing import Callable
 import numpy as np
 from numpy.polynomial.legendre import leggauss, legvander
 from scipy.linalg import solve
-from scipy.sparse import lil_matrix
+from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
 PLANCK = 6.62607015e-34
@@ -183,15 +183,22 @@ def spherical_direct_transmittance(z_m, z_edges_m, extinction_m_inv, solar_zenit
         raise ValueError("Position or solar angle outside supported domain")
     mu0 = math.cos(math.radians(solar_zenith_deg))
     ground, top = earth_radius_m+edges[0], earth_radius_m+edges[-1]
-    result = np.zeros((len(points),)+beta.shape[1:])
-    for i, z in enumerate(points):
-        radius = earth_radius_m+z
-        b2 = radius*radius*(1-mu0*mu0)
-        if mu0 < 0 and b2 < ground*ground:
-            continue
-        lengths = np.array([_shell_length(radius, mu0, earth_radius_m+a, earth_radius_m+b, top)
-                            for a, b in zip(edges[:-1], edges[1:])])
-        result[i] = np.exp(-np.tensordot(lengths, beta, axes=1))
+    # Vectorized intersections use the same positive-ray interval equations as
+    # _shell_length. Geometry is evaluated once for every point/edge, rather
+    # than in a Python loop over each point and shell at every wavelength.
+    radius = earth_radius_m+points[:, None]
+    impact_squared = radius*radius*(1-mu0*mu0)
+    end = -radius*mu0 + np.sqrt(np.maximum(0., top*top-impact_squared))
+    discriminant = radii[None, :]**2-impact_squared
+    root = np.sqrt(np.maximum(0., discriminant))
+    lower = np.where(discriminant > 0, np.maximum(0., -radius*mu0-root), 0.)
+    upper = np.where(discriminant > 0, np.minimum(end, -radius*mu0+root), 0.)
+    a, b = lower[:, 1:], upper[:, 1:]
+    c, d = lower[:, :-1], upper[:, :-1]
+    lengths = np.maximum(0., b-a)-np.maximum(0., np.minimum(b, d)-np.maximum(a, c))
+    result = np.exp(-np.tensordot(lengths, beta, axes=1))
+    shadow = (mu0 < 0) & (impact_squared[:, 0] < ground*ground)
+    result[shadow] = 0.
     return result
 
 
@@ -211,8 +218,9 @@ def _layer_response(tau, tau_scatter, phase_matrix, source_integral, mu, weights
         f = -np.expm1(-d)/tau
     redistribution = tau_scatter*.5*phase_matrix*weights[None, :]
     local = np.eye(len(mu))-b_over_tau[:, None]*redistribution
-    average_response = solve(local, np.diag(a), assume_a="gen")
-    average_source = solve(local, b_over_tau*source_integral, assume_a="gen")
+    response_and_source = solve(local, np.column_stack((np.diag(a), b_over_tau*source_integral)),
+                                assume_a="gen")
+    average_response, average_source = response_and_source[:, :-1], response_and_source[:, -1]
     out_response = np.diag(transmission)+f[:, None]*(redistribution @ average_response)
     out_source = f*(redistribution @ average_source+source_integral)
     return out_response, out_source, average_response, average_source
@@ -239,21 +247,32 @@ def _solve_wavelength(tau, tau_scatter, direct_mean, direct_ground_horizontal,
         for collection, value in zip((responses, sources, avg_responses, avg_sources), response):
             collection.append(value)
         corrections.append(correction)
-    matrix = lil_matrix((layers*streams, layers*streams))
-    rhs = np.zeros(layers*streams)
-    for i in range(layers):
-        for m in range(streams):
-            row = i*streams+m
-            matrix[row, row] = 1
-            neighbour = i-1 if mu[m] > 0 else i+1
-            if 0 <= neighbour < layers:
-                matrix[row, neighbour*streams:(neighbour+1)*streams] -= responses[neighbour][m]
-                rhs[row] = sources[neighbour][m]
-            elif mu[m] < 0:  # Lambertian lower boundary, including the direct solar beam.
-                reflection = albedo/np.pi
-                matrix[row, i*streams:(i+1)*streams] -= reflection*(flux_weights[down] @ responses[i][down])
-                rhs[row] = reflection*(direct_ground_horizontal+flux_weights[down] @ sources[i][down])
-    incoming = spsolve(matrix.tocsr(), rhs).reshape(layers, streams)
+    # Assemble the identical block-neighbour linear system directly in COO.
+    # Sparse row slicing in a nested Python loop dominated fine-spectrum runs.
+    responses, sources = np.asarray(responses), np.asarray(sources)
+    count = layers*streams
+    row_numbers = np.arange(count).reshape(layers, streams)
+    neighbours = np.arange(layers)[:, None] + np.where(mu[None, :] > 0, -1, 1)
+    internal = (neighbours >= 0) & (neighbours < layers)
+    rows = row_numbers[internal]
+    neighbour = neighbours[internal]
+    ordinates = np.broadcast_to(np.arange(streams), (layers, streams))[internal]
+    matrix_rows = [np.arange(count), np.repeat(rows, streams)]
+    matrix_columns = [np.arange(count), (neighbour[:, None]*streams+np.arange(streams)).ravel()]
+    matrix_values = [np.ones(count), -responses[neighbour, ordinates].ravel()]
+    rhs = np.zeros(count)
+    rhs[rows] = sources[neighbour, ordinates]
+    reflection = albedo/np.pi
+    bottom_rows = row_numbers[-1, up]
+    reflected_response = reflection*(flux_weights[down] @ responses[-1, down])
+    matrix_rows.append(np.repeat(bottom_rows, streams))
+    matrix_columns.append(np.tile(row_numbers[-1], len(up)))
+    matrix_values.append(-np.tile(reflected_response, len(up)))
+    rhs[bottom_rows] = reflection*(direct_ground_horizontal+flux_weights[down] @ sources[-1, down])
+    matrix = coo_matrix((np.concatenate(matrix_values),
+                         (np.concatenate(matrix_rows), np.concatenate(matrix_columns))),
+                        shape=(count, count)).tocsr()
+    incoming = spsolve(matrix, rhs).reshape(layers, streams)
     average = np.array([c @ x+d for c, x, d in zip(avg_responses, incoming, avg_sources)])
     outgoing = np.array([b @ x+s for b, x, s in zip(responses, incoming, sources)])
     # Do not silently clamp a materially negative solution or conceal nonconvergence.

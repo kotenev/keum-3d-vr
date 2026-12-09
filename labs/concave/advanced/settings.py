@@ -38,7 +38,10 @@ class Experiment:
     preillumination_elevation_deg: float = 35.0
     uv_step_nm: float = 5.0
     visible_step_nm: float = 10.0
+    spectral_grid_policy: str = "legacy"
+    source_relative_tolerance: float = 0.01
     vertical_refinement: int = 2
+    vertical_profile_policy: str = "legacy_midpoint"
     n_streams: int = 4
     direct_geometry: str = "spherical"
     upper_boundary_screen: str = "none"
@@ -87,6 +90,11 @@ class Experiment:
             raise ValueError("Unknown direct-beam geometry")
         if self.upper_boundary_screen not in {"none", "reference_o2"}:
             raise ValueError("upper_boundary_screen must be none or reference_o2")
+        if self.spectral_grid_policy not in {"legacy", "source_adaptive"}:
+            raise ValueError("spectral_grid_policy must be legacy or source_adaptive")
+        if (not isinstance(self.vertical_profile_policy, str)
+                or self.vertical_profile_policy not in {"legacy_midpoint", "conservative"}):
+            raise ValueError("vertical_profile_policy must be legacy_midpoint or conservative")
         if self.temperature_policy not in {"raise", "clip"}:
             raise ValueError("Temperature policy must be raise or clip")
         bounds = {
@@ -97,6 +105,7 @@ class Experiment:
             "preillumination_elevation_deg": (1, 90),
             "uv_step_nm": (0.5, 20),
             "visible_step_nm": (1, 25),
+            "source_relative_tolerance": (0.00001, 0.1),
             "surface_altitude_m": (0, 5000),
             "surface_albedo": (0, 0.98),
             "solar_scale": (0, 3),
@@ -131,7 +140,15 @@ class Experiment:
             raise ValueError("Cloud base must be at or above the declared surface altitude")
 
     def to_dict(self):
-        return asdict(self)
+        value = asdict(self)
+        # Historical v2 receipts retain their original complete parameter
+        # dictionaries; new opt-in settings are recorded only when active.
+        if self.spectral_grid_policy == "legacy":
+            value.pop("spectral_grid_policy")
+            value.pop("source_relative_tolerance")
+        if self.vertical_profile_policy == "legacy_midpoint":
+            value.pop("vertical_profile_policy")
+        return value
 
     def grids(self):
         # Preserve UV features and emission-line wavelengths explicitly. The
@@ -145,6 +162,9 @@ class Experiment:
             np.arange(400, 830, self.visible_step_nm),
             [120.5, 121.6, 150, 200, 297.229, 400, 557.734, 630.0304, 636.3776, 639.1733, 830],
         ]))
+        if self.spectral_grid_policy == "source_adaptive":
+            from .spectral import protected_solar_grid
+            wavelength, _ = protected_solar_grid(wavelength, self.source_relative_tolerance)
         coarse = np.array([0, .5, 1, 2, 3, 5, 8, 12, 16, 22, 30, 40,
                            50, 60, 70, 80, 85, 90, 95, 100], float)*1000
         if self.cloud_liquid_water_g_m3:

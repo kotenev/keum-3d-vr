@@ -60,7 +60,7 @@ def _vector(value, size, path, *, nonnegative=False):
     return value
 
 
-def _grid(value, path, *, minimum=2, maximum=3000):
+def _grid(value, path, *, minimum=2, maximum=6000):
     _require(isinstance(value, list) and minimum <= len(value) <= maximum, f"{path} has an invalid size")
     _vector(value, len(value), path)
     _require(all(a < b for a, b in zip(value, value[1:])), f"{path} must be strictly increasing")
@@ -127,6 +127,36 @@ def validate_experiment(result, *, expected_binding=None, expected_case=None, ex
     wavelengths = _grid(grid.get("wavelengths_nm"), "grid.wavelengths_nm")
     edges = _grid(grid.get("z_edges_m"), "grid.z_edges_m", maximum=1000)
     nz, nw = len(edges) - 1, len(wavelengths)
+    adaptive = diagnostics.get("solar", {}).get("source_adaptive_grid")
+    if parameters.get("spectral_grid_policy", "legacy") == "source_adaptive":
+        _object(adaptive, "source_adaptive_grid", nonempty=True)
+        _require(type(adaptive.get("point_count")) is int and adaptive["point_count"] == nw,
+                 "Adaptive source point count differs from the used transport grid")
+        _close(adaptive.get("relative_tolerance"), parameters["source_relative_tolerance"],
+               "adaptive source tolerance")
+        _require(isinstance(adaptive.get("source_file_sha256"), str)
+                 and _SHA.fullmatch(adaptive["source_file_sha256"])
+                 and adaptive.get("source_file_sha256") == result["source_binding"]["files_sha256"].get(
+            "labs/concave/advanced/data/solar_reference.json"), "Adaptive solar source hash differs")
+        _require(adaptive.get("all_source_band_bounds_passed") is True
+                 and adaptive.get("atmospheric_convergence_established") is False
+                 and adaptive.get("one_sided_physics_boundaries") is True,
+                 "Adaptive source evidence cannot certify atmospheric convergence")
+        boundaries = (120.5, 181., 200., 240., 280., 300., 340., 400.)
+        bands = adaptive.get("bands")
+        _require(isinstance(bands, list) and len(bands) == len(boundaries)-1,
+                 "Adaptive source bands are incomplete")
+        for i, band in enumerate(bands):
+            _object(band, "adaptive source band")
+            _require(band.get("interval_nm") == list(boundaries[i:i+2]), "Adaptive source band differs")
+            energy = _number(band.get("reference_energy_W_m2"), "source energy", nonnegative=True)
+            error = _number(band.get("error_upper_bound_W_m2"), "source error", nonnegative=True)
+            relative = _number(band.get("relative_error_upper_bound"), "relative source error", nonnegative=True)
+            _require(error <= parameters["source_relative_tolerance"]*energy
+                     + 64*2.220446049250313e-16*max(energy, 1e-300), "Adaptive source bound was not met")
+            _close(relative, error/energy if energy else 0., "relative source error")
+    else:
+        _require(adaptive is None, "Legacy parameters cannot carry adaptive source evidence")
     _close(edges[0], parameters["surface_altitude_m"], "grid surface altitude")
     centres = _vector(grid.get("z_centres_m"), nz, "grid.z_centres_m")
     _require(all(a < c < b for a, c, b in zip(edges, centres, edges[1:])), "Layer centres must lie inside their edges")

@@ -1,0 +1,922 @@
+{
+  "concentrations_m3": {
+    "CH3": [
+      9.088042348946601
+    ],
+    "CH3O": [
+      13.39312542036434
+    ],
+    "CH3O2": [
+      58415190090.23963
+    ],
+    "CH4": [
+      3.999999870672769e+19
+    ],
+    "CO": [
+      20245412.02893371
+    ],
+    "CO2": [
+      0.0
+    ],
+    "H": [
+      2.5571806500721596e-22
+    ],
+    "H2": [
+      2.75857013911462e-17
+    ],
+    "H2O": [
+      2.5000000000129295e+23
+    ],
+    "H2O2": [
+      19193458.692267258
+    ],
+    "HCHO": [
+      1234836881531.6475
+    ],
+    "HCO": [
+      5.0001494385694646e-05
+    ],
+    "HNO3": [
+      280796751497.5952
+    ],
+    "HO2": [
+      32301881528.88808
+    ],
+    "HO2NO2": [
+      10719641268.598955
+    ],
+    "HONO": [
+      617419937974.7645
+    ],
+    "N2": [
+      1.9e+25
+    ],
+    "N2O": [
+      0.0
+    ],
+    "N2O5": [
+      90740564357012.55
+    ],
+    "NO": [
+      285973408865.783
+    ],
+    "NO2": [
+      1.9641556482952124e+16
+    ],
+    "NO3": [
+      175767478594225.72
+    ],
+    "O": [
+      3.1463944988641043e-07
+    ],
+    "O1D": [
+      2.4148027756774895e-77
+    ],
+    "O1S": [
+      4.719123166859381e-71
+    ],
+    "O2": [
+      5.000000020260883e+24
+    ],
+    "O2star": [
+      1.372233145756791e-40
+    ],
+    "O3": [
+      9.797366774902738e+17
+    ],
+    "OH": [
+      121555795.4812276
+    ]
+  },
+  "diagnostics": {
+    "analytic_sparse_jacobian": true,
+    "atol_m3": 0.01,
+    "collider_policy": "tracked concentrations",
+    "conservation_normalization": "max(initial, final) absolute atom/charge content per layer, floor 1 m-3; never initial net charge",
+    "element_conservation": {
+      "C": {
+        "max_absolute_error_m3": 8192.0,
+        "max_relative_error": 2.0479999999999997e-16
+      },
+      "H": {
+        "max_absolute_error_m3": 872415232.0,
+        "max_relative_error": 1.7442722968615157e-15
+      },
+      "N": {
+        "max_absolute_error_m3": 4294967296.0,
+        "max_relative_error": 1.1302545509840765e-16
+      },
+      "O": {
+        "max_absolute_error_m3": 30064771072.0,
+        "max_relative_error": 2.933147533062578e-15
+      },
+      "charge": {
+        "max_absolute_error_m3": 0.0,
+        "max_relative_error": 0.0
+      }
+    },
+    "internal_trial_policy": "Signed polynomial mass-action continuation and matching Jacobian for Newton trials only; trial rates are not physical fluxes. Negative falloff bath density rejects the attempt.",
+    "layers": [
+      {
+        "accepted_method": "BDF",
+        "attempts": [
+          {
+            "accepted": true,
+            "atol_m3": 0.01,
+            "attempt": 1,
+            "domain_violations": [],
+            "max_conservation_relative_error": 2.988812009152545e-15,
+            "max_step_s": null,
+            "message": "The solver successfully reached the end of the integration interval.",
+            "method": "BDF",
+            "minimum_state": {
+              "kind": "concentration",
+              "name": "O",
+              "numerical_scale_m3": 1000000.0,
+              "time_s": 0.0,
+              "value_m3": 0.0
+            },
+            "nfev": 1317,
+            "njev": 4,
+            "nlu": 101,
+            "reached_time_s": 600.0,
+            "rejection_reasons": [],
+            "rtol": 1e-08,
+            "solver_success": true,
+            "steps": 534
+          }
+        ],
+        "layer": 0,
+        "message": "The solver successfully reached the end of the integration interval.",
+        "minimum_before_projection_m3": 0.0,
+        "nfev": 1317,
+        "njev": 4,
+        "nlu": 101,
+        "retry_count": 0,
+        "steps": 534,
+        "success": true
+      }
+    ],
+    "max_conservation_relative_error": 2.933147533062578e-15,
+    "mechanism": "KEUM neutral + six-reaction methane-to-CO extension (opt-in box)",
+    "negative_acceptance_bound_m3": -0.1,
+    "nfev": 1317,
+    "photolysis_missing_assumed_zero": [
+      "J_H2O2_2OH",
+      "J_H2O_2H_O",
+      "J_H2O_H2_O1D",
+      "J_H2O_H_OH",
+      "J_HNO3_OH_NO2",
+      "J_HO2NO2_HO2_NO2",
+      "J_HO2_OH_O",
+      "J_HONO_OH_NO",
+      "J_N2O5_NO2_NO3",
+      "J_N2O_N2_O1D",
+      "J_NO2_NO_O",
+      "J_NO3_NO2_O",
+      "J_NO3_NO_O2",
+      "J_O2_O_O",
+      "J_O2_O_O1D",
+      "J_O3_O2_O",
+      "J_O3_O2_O1D"
+    ],
+    "physical_scope": "22 neutral species, explicit time-dependent photolysis/thermal chemistry/excited-state populations; not complete atmospheric chemistry",
+    "positivity_check": "All returned integration nodes, including reaction integrals; solver-internal rejected/Newton trial steps are not exposed by solve_ivp.",
+    "projection_absolute_m3": 0.0,
+    "rate_multipliers": {},
+    "rates_without_evaluated_temperature_interval": [
+      "R_Barth_precursor",
+      "R_O_O_ground",
+      "R_Barth_O2_quench",
+      "R_Barth_O1S",
+      "R_Barth_O_quench",
+      "R_Barth_decay",
+      "R_O1S_O2_quench",
+      "R_O1S_O_quench",
+      "R_O1S_N2_quench",
+      "R_O1D_O_quench"
+    ],
+    "reaction_count": 81,
+    "retry_count": 0,
+    "retry_policy": "Restart original interval: requested BDF; BDF at 0.1 tolerances and duration/10 max step; Radau at 0.1 and duration/20; Radau at 0.01 and duration/100. Caller max_step remains an upper bound.",
+    "rtol": 1e-08,
+    "solver": "scipy.solve_ivp BDF with checked BDF/Radau retries",
+    "species_count": 29,
+    "success": true,
+    "temperature_clipping": [],
+    "thermal_energy_balance": "not solved: prescribed T; resolved line energy is reported separately",
+    "unresolved": [
+      "Photoionization, electron energy distribution, ion transport and dissociative recombination require a separate sourced EUV/ion mechanism",
+      "VOC/carbon/halogen/sulfur chemistry and heterogeneous/aqueous reactions are outside this explicit neutral network",
+      "OH(v) Meinel bands and O2 singlet-state infrared/band emission are not spectrally resolved",
+      "Barth precursor branching is empirical and uncertain, not a fully known elementary network",
+      "Gas temperature is prescribed; reaction heating, cooling and a full thermochemical energy balance are not solved",
+      "HNO3+OH and several minor neutral channels are excluded pending an independently validated parameterization",
+      "Some third-body rates are low-pressure limits or N2-only collider evaluations; no unmeasured efficiencies are invented"
+    ]
+  },
+  "element_totals_after_m3": {
+    "C": [
+      4.000000000000001e+19
+    ],
+    "H": [
+      5.001600000009991e+23
+    ],
+    "N": [
+      3.8000000019999997e+25
+    ],
+    "O": [
+      1.025000302000103e+25
+    ],
+    "charge": [
+      0.0
+    ]
+  },
+  "element_totals_before_m3": {
+    "C": [
+      4e+19
+    ],
+    "H": [
+      5.00160000001e+23
+    ],
+    "N": [
+      3.800000002e+25
+    ],
+    "O": [
+      1.0250003020001e+25
+    ],
+    "charge": [
+      0.0
+    ]
+  },
+  "emission_lines": [
+    {
+      "W_m3": [
+        2.1177830573124497e-89
+      ],
+      "integrated_energy_J_m3": [
+        2.239867538956064e-66
+      ],
+      "integrated_photons_m3": [
+        6.288871541483259e-48
+      ],
+      "name": "A_5577",
+      "photons_m3_s": [
+        5.94609519024282e-71
+      ],
+      "power_W_m3": [
+        2.1177830573124497e-89
+      ],
+      "source": "Gronoff2012",
+      "uncertainty": {
+        "relative": 0.25,
+        "status": "source-estimated"
+      },
+      "upper_species": "O1S",
+      "wavelength_nm": 557.734
+    },
+    {
+      "W_m3": [
+        2.378034824594587e-90
+      ],
+      "integrated_energy_J_m3": [
+        2.515122118729202e-67
+      ],
+      "integrated_photons_m3": [
+        3.763340589109825e-49
+      ],
+      "name": "A_2972",
+      "photons_m3_s": [
+        3.5582188678119726e-72
+      ],
+      "power_W_m3": [
+        2.378034824594587e-90
+      ],
+      "source": "Gronoff2012",
+      "uncertainty": {
+        "relative": 0.25,
+        "status": "source-estimated"
+      },
+      "upper_species": "O1S",
+      "wavelength_nm": 297.229
+    },
+    {
+      "W_m3": [
+        4.2865242817988573e-98
+      ],
+      "integrated_energy_J_m3": [
+        4.533630821438639e-75
+      ],
+      "integrated_photons_m3": [
+        1.4379074212386997e-56
+      ],
+      "name": "A_6300",
+      "photons_m3_s": [
+        1.3595339627064265e-79
+      ],
+      "power_W_m3": [
+        4.2865242817988573e-98
+      ],
+      "source": "Gronoff2012",
+      "uncertainty": {
+        "relative": 0.2,
+        "status": "source-estimated"
+      },
+      "upper_species": "O1D",
+      "wavelength_nm": 630.0304
+    },
+    {
+      "W_m3": [
+        1.3718761384166935e-98
+      ],
+      "integrated_energy_J_m3": [
+        1.4509610900214166e-75
+      ],
+      "integrated_photons_m3": [
+        4.6482975251410883e-57
+      ],
+      "name": "A_6364",
+      "photons_m3_s": [
+        4.3949410517330306e-80
+      ],
+      "power_W_m3": [
+        1.3718761384166935e-98
+      ],
+      "source": "Gronoff2012",
+      "uncertainty": {
+        "relative": 0.5,
+        "status": "source-estimated"
+      },
+      "upper_species": "O1D",
+      "wavelength_nm": 636.3776
+    },
+    {
+      "W_m3": [
+        6.454137671012858e-102
+      ],
+      "integrated_energy_J_m3": [
+        6.826201264123651e-79
+      ],
+      "integrated_photons_m3": [
+        2.1964482811106248e-60
+      ],
+      "name": "A_6392",
+      "photons_m3_s": [
+        2.076730387082641e-83
+      ],
+      "power_W_m3": [
+        6.454137671012858e-102
+      ],
+      "source": "Gronoff2012",
+      "uncertainty": {
+        "relative": 0.3,
+        "status": "source-estimated"
+      },
+      "upper_species": "O1D",
+      "wavelength_nm": 639.1733
+    }
+  ],
+  "integrated_photolysis_events_m3": {
+    "J_H2O2_2OH": [
+      0.0
+    ],
+    "J_H2O_2H_O": [
+      0.0
+    ],
+    "J_H2O_H2_O1D": [
+      0.0
+    ],
+    "J_H2O_H_OH": [
+      0.0
+    ],
+    "J_HNO3_OH_NO2": [
+      0.0
+    ],
+    "J_HO2NO2_HO2_NO2": [
+      0.0
+    ],
+    "J_HO2_OH_O": [
+      0.0
+    ],
+    "J_HONO_OH_NO": [
+      0.0
+    ],
+    "J_N2O5_NO2_NO3": [
+      0.0
+    ],
+    "J_N2O_N2_O1D": [
+      0.0
+    ],
+    "J_NO2_NO_O": [
+      0.0
+    ],
+    "J_NO3_NO2_O": [
+      0.0
+    ],
+    "J_NO3_NO_O2": [
+      0.0
+    ],
+    "J_O2_O_O": [
+      0.0
+    ],
+    "J_O2_O_O1D": [
+      0.0
+    ],
+    "J_O3_O2_O": [
+      0.0
+    ],
+    "J_O3_O2_O1D": [
+      0.0
+    ]
+  },
+  "reaction_rates": {
+    "A_2972": [
+      3.5582188678119726e-72
+    ],
+    "A_5577": [
+      5.94609519024282e-71
+    ],
+    "A_6300": [
+      1.3595339627064265e-79
+    ],
+    "A_6364": [
+      4.3949410517330306e-80
+    ],
+    "A_6392": [
+      2.076730387082641e-83
+    ],
+    "C_CH3O2_NO": [
+      128596.85116801693
+    ],
+    "C_CH3O_O2": [
+      128597.13184754977
+    ],
+    "C_CH3_O2_N2": [
+      30978626.566227168
+    ],
+    "C_HCO_O2": [
+      1275.038112001893
+    ],
+    "C_OH_CH4": [
+      30978626.554589327
+    ],
+    "C_OH_HCHO": [
+      1275.0381119378485
+    ],
+    "J_H2O2_2OH": [
+      0.0
+    ],
+    "J_H2O_2H_O": [
+      0.0
+    ],
+    "J_H2O_H2_O1D": [
+      0.0
+    ],
+    "J_H2O_H_OH": [
+      0.0
+    ],
+    "J_HNO3_OH_NO2": [
+      0.0
+    ],
+    "J_HO2NO2_HO2_NO2": [
+      0.0
+    ],
+    "J_HO2_OH_O": [
+      0.0
+    ],
+    "J_HONO_OH_NO": [
+      0.0
+    ],
+    "J_N2O5_NO2_NO3": [
+      0.0
+    ],
+    "J_N2O_N2_O1D": [
+      0.0
+    ],
+    "J_NO2_NO_O": [
+      0.0
+    ],
+    "J_NO3_NO2_O": [
+      0.0
+    ],
+    "J_NO3_NO_O2": [
+      0.0
+    ],
+    "J_O2_O_O": [
+      0.0
+    ],
+    "J_O2_O_O1D": [
+      0.0
+    ],
+    "J_O3_O2_O": [
+      0.0
+    ],
+    "J_O3_O2_O1D": [
+      0.0
+    ],
+    "R_2NO_O2": [
+      0.007989841944631695
+    ],
+    "R_Barth_O1S": [
+      5.181104185161783e-65
+    ],
+    "R_Barth_O2_quench": [
+      3.430582878293304e-34
+    ],
+    "R_Barth_O_quench": [
+      2.072441674064713e-64
+    ],
+    "R_Barth_decay": [
+      2.744466291513582e-42
+    ],
+    "R_Barth_precursor": [
+      3.4305829092102195e-34
+    ],
+    "R_HO2NO2_diss": [
+      783012019.6231496
+    ],
+    "R_HO2_HO2": [
+      2686.392541696497
+    ],
+    "R_HO2_HO2_N2": [
+      1577.801362526745
+    ],
+    "R_HO2_NO": [
+      82289.46939765394
+    ],
+    "R_HO2_NO2_N2": [
+      768922056.0056232
+    ],
+    "R_HO2_O3": [
+      63754477.715998635
+    ],
+    "R_H_HO2_H2": [
+      4.625697798769371e-29
+    ],
+    "R_H_HO2_H2O": [
+      1.9824419137583017e-29
+    ],
+    "R_H_HO2_OH": [
+      5.947325741274905e-28
+    ],
+    "R_H_O2_N2": [
+      1.327723859026568e-15
+    ],
+    "R_H_O3": [
+      7.24498876277869e-21
+    ],
+    "R_N2O5_diss": [
+      3877046868491.9233
+    ],
+    "R_NO2_NO3_N2": [
+      4113591454067.294
+    ],
+    "R_NO2_O3": [
+      677211213095.8545
+    ],
+    "R_NO_NO3": [
+      1308719953.0388553
+    ],
+    "R_NO_O3": [
+      4835219243.189947
+    ],
+    "R_O1D_H2": [
+      7.327543111718524e-110
+    ],
+    "R_O1D_H2O": [
+      1.328141526629488e-69
+    ],
+    "R_O1D_N2": [
+      1.1826213742027645e-68
+    ],
+    "R_O1D_N2O_N2": [
+      0.0
+    ],
+    "R_O1D_N2O_NO": [
+      0.0
+    ],
+    "R_O1D_O2": [
+      4.837768039226515e-69
+    ],
+    "R_O1D_O3_2O": [
+      2.839045017883866e-75
+    ],
+    "R_O1D_O3_2O2": [
+      2.839045017883866e-75
+    ],
+    "R_O1D_O_quench": [
+      1.671542877231353e-100
+    ],
+    "R_O1S_N2_quench": [
+      1.7932668034065648e-68
+    ],
+    "R_O1S_O2_quench": [
+      5.179304218282834e-65
+    ],
+    "R_O1S_O_quench": [
+      1.7817867806002203e-97
+    ],
+    "R_OH_H2": [
+      2.2463941315688424e-29
+    ],
+    "R_OH_H2O2": [
+      0.003955019824188702
+    ],
+    "R_OH_HO2": [
+      436.0996472877933
+    ],
+    "R_OH_HONO": [
+      448.9634398940352
+    ],
+    "R_OH_NO2_N2": [
+      24373378.834189486
+    ],
+    "R_OH_NO_N2": [
+      290.17955846013575
+    ],
+    "R_OH_O3": [
+      8637971.494586943
+    ],
+    "R_OH_OH": [
+      0.021834941888776924
+    ],
+    "R_OH_OH_N2": [
+      0.06752937588472996
+    ],
+    "R_O_H2O2": [
+      1.0288839337073531e-20
+    ],
+    "R_O_HO2": [
+      5.819079648925103e-13
+    ],
+    "R_O_NO2": [
+      6.38757778828569e-08
+    ],
+    "R_O_NO2_N2": [
+      1.0587667515941076e-08
+    ],
+    "R_O_NO_N2": [
+      1.5387069055617818e-13
+    ],
+    "R_O_O2_N2": [
+      0.017032475927568153
+    ],
+    "R_O_O2_O2": [
+      0.004802389848661678
+    ],
+    "R_O_O3": [
+      2.4538195331175563e-09
+    ],
+    "R_O_OH": [
+      1.3277311036117054e-15
+    ],
+    "R_O_O_ground": [
+      1.1092218073113042e-32
+    ]
+  },
+  "reaction_rates_m3_s": {
+    "A_2972": [
+      3.5582188678119726e-72
+    ],
+    "A_5577": [
+      5.94609519024282e-71
+    ],
+    "A_6300": [
+      1.3595339627064265e-79
+    ],
+    "A_6364": [
+      4.3949410517330306e-80
+    ],
+    "A_6392": [
+      2.076730387082641e-83
+    ],
+    "C_CH3O2_NO": [
+      128596.85116801693
+    ],
+    "C_CH3O_O2": [
+      128597.13184754977
+    ],
+    "C_CH3_O2_N2": [
+      30978626.566227168
+    ],
+    "C_HCO_O2": [
+      1275.038112001893
+    ],
+    "C_OH_CH4": [
+      30978626.554589327
+    ],
+    "C_OH_HCHO": [
+      1275.0381119378485
+    ],
+    "J_H2O2_2OH": [
+      0.0
+    ],
+    "J_H2O_2H_O": [
+      0.0
+    ],
+    "J_H2O_H2_O1D": [
+      0.0
+    ],
+    "J_H2O_H_OH": [
+      0.0
+    ],
+    "J_HNO3_OH_NO2": [
+      0.0
+    ],
+    "J_HO2NO2_HO2_NO2": [
+      0.0
+    ],
+    "J_HO2_OH_O": [
+      0.0
+    ],
+    "J_HONO_OH_NO": [
+      0.0
+    ],
+    "J_N2O5_NO2_NO3": [
+      0.0
+    ],
+    "J_N2O_N2_O1D": [
+      0.0
+    ],
+    "J_NO2_NO_O": [
+      0.0
+    ],
+    "J_NO3_NO2_O": [
+      0.0
+    ],
+    "J_NO3_NO_O2": [
+      0.0
+    ],
+    "J_O2_O_O": [
+      0.0
+    ],
+    "J_O2_O_O1D": [
+      0.0
+    ],
+    "J_O3_O2_O": [
+      0.0
+    ],
+    "J_O3_O2_O1D": [
+      0.0
+    ],
+    "R_2NO_O2": [
+      0.007989841944631695
+    ],
+    "R_Barth_O1S": [
+      5.181104185161783e-65
+    ],
+    "R_Barth_O2_quench": [
+      3.430582878293304e-34
+    ],
+    "R_Barth_O_quench": [
+      2.072441674064713e-64
+    ],
+    "R_Barth_decay": [
+      2.744466291513582e-42
+    ],
+    "R_Barth_precursor": [
+      3.4305829092102195e-34
+    ],
+    "R_HO2NO2_diss": [
+      783012019.6231496
+    ],
+    "R_HO2_HO2": [
+      2686.392541696497
+    ],
+    "R_HO2_HO2_N2": [
+      1577.801362526745
+    ],
+    "R_HO2_NO": [
+      82289.46939765394
+    ],
+    "R_HO2_NO2_N2": [
+      768922056.0056232
+    ],
+    "R_HO2_O3": [
+      63754477.715998635
+    ],
+    "R_H_HO2_H2": [
+      4.625697798769371e-29
+    ],
+    "R_H_HO2_H2O": [
+      1.9824419137583017e-29
+    ],
+    "R_H_HO2_OH": [
+      5.947325741274905e-28
+    ],
+    "R_H_O2_N2": [
+      1.327723859026568e-15
+    ],
+    "R_H_O3": [
+      7.24498876277869e-21
+    ],
+    "R_N2O5_diss": [
+      3877046868491.9233
+    ],
+    "R_NO2_NO3_N2": [
+      4113591454067.294
+    ],
+    "R_NO2_O3": [
+      677211213095.8545
+    ],
+    "R_NO_NO3": [
+      1308719953.0388553
+    ],
+    "R_NO_O3": [
+      4835219243.189947
+    ],
+    "R_O1D_H2": [
+      7.327543111718524e-110
+    ],
+    "R_O1D_H2O": [
+      1.328141526629488e-69
+    ],
+    "R_O1D_N2": [
+      1.1826213742027645e-68
+    ],
+    "R_O1D_N2O_N2": [
+      0.0
+    ],
+    "R_O1D_N2O_NO": [
+      0.0
+    ],
+    "R_O1D_O2": [
+      4.837768039226515e-69
+    ],
+    "R_O1D_O3_2O": [
+      2.839045017883866e-75
+    ],
+    "R_O1D_O3_2O2": [
+      2.839045017883866e-75
+    ],
+    "R_O1D_O_quench": [
+      1.671542877231353e-100
+    ],
+    "R_O1S_N2_quench": [
+      1.7932668034065648e-68
+    ],
+    "R_O1S_O2_quench": [
+      5.179304218282834e-65
+    ],
+    "R_O1S_O_quench": [
+      1.7817867806002203e-97
+    ],
+    "R_OH_H2": [
+      2.2463941315688424e-29
+    ],
+    "R_OH_H2O2": [
+      0.003955019824188702
+    ],
+    "R_OH_HO2": [
+      436.0996472877933
+    ],
+    "R_OH_HONO": [
+      448.9634398940352
+    ],
+    "R_OH_NO2_N2": [
+      24373378.834189486
+    ],
+    "R_OH_NO_N2": [
+      290.17955846013575
+    ],
+    "R_OH_O3": [
+      8637971.494586943
+    ],
+    "R_OH_OH": [
+      0.021834941888776924
+    ],
+    "R_OH_OH_N2": [
+      0.06752937588472996
+    ],
+    "R_O_H2O2": [
+      1.0288839337073531e-20
+    ],
+    "R_O_HO2": [
+      5.819079648925103e-13
+    ],
+    "R_O_NO2": [
+      6.38757778828569e-08
+    ],
+    "R_O_NO2_N2": [
+      1.0587667515941076e-08
+    ],
+    "R_O_NO_N2": [
+      1.5387069055617818e-13
+    ],
+    "R_O_O2_N2": [
+      0.017032475927568153
+    ],
+    "R_O_O2_O2": [
+      0.004802389848661678
+    ],
+    "R_O_O3": [
+      2.4538195331175563e-09
+    ],
+    "R_O_OH": [
+      1.3277311036117054e-15
+    ],
+    "R_O_O_ground": [
+      1.1092218073113042e-32
+    ]
+  }
+}

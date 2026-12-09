@@ -1,0 +1,288 @@
+{
+  "task": {
+    "id": "bon-2020-06-25",
+    "filename": "bon20177.dat",
+    "url": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20177.dat",
+    "raw_sha256": "6d5dff5be92f6bd639ee17636d58d34f0e03fee1f2b7fea0dae4b21d805e330f",
+    "end_utc": "2020-06-25T15:58:00Z",
+    "line_sha256": "dfb1b90447a7297228c5c48042f38e6255907adca93f31b40996090da3fa87d8",
+    "parameters": {
+      "case": "clear",
+      "geometry": "exterior",
+      "solar_elevation_deg": 59.96,
+      "end_solar_elevation_deg": null,
+      "duration_s": 0.0,
+      "coupling_step_s": 60.0,
+      "preillumination_s": 0.0,
+      "preillumination_elevation_deg": 35.0,
+      "uv_step_nm": 5.0,
+      "visible_step_nm": 5.0,
+      "vertical_refinement": 2,
+      "n_streams": 4,
+      "direct_geometry": "spherical",
+      "upper_boundary_screen": "reference_o2",
+      "surface_altitude_m": 213.0,
+      "surface_albedo": 0.08,
+      "solar_scale": 1.0,
+      "eddy_diffusivity_m2_s": 10.0,
+      "aerosol_optical_depth_550": 0.05,
+      "aerosol_angstrom": 1.3,
+      "aerosol_single_scattering_albedo": 0.94,
+      "aerosol_asymmetry": 0.7,
+      "cloud_liquid_water_g_m3": 0.0,
+      "cloud_base_m": 2000.0,
+      "cloud_thickness_m": 1000.0,
+      "droplet_radius_um": 10.0,
+      "temperature_policy": "clip",
+      "chemistry_rtol": 1e-05,
+      "display_exposure": 1.0
+    }
+  },
+  "started_at_utc": "2026-12-09T07:27:54.436065+00:00",
+  "model_plan_sha256": "16a2430f38ae12d692e09544e936bb9d3637d733ebcc2b246e8d5621cc73c6ba",
+  "status": "completed",
+  "result_raw_bytes": 4073022,
+  "result_raw_sha256": "1e5c86e586313bd6932d1b238e614667684eb26822cd50cfcece877b86347448",
+  "result_gzip_sha256": "889c00bf4ce161fe2db08bdd1340ac25ec33d586e494be083777f4870e63fed0",
+  "result_path": "results/bon-2020-06-25.json.gz",
+  "comparison_plan": {
+    "schema": "keum.surfrad-par-plan.v1",
+    "source": {
+      "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20177.dat",
+      "sha256": "6d5dff5be92f6bd639ee17636d58d34f0e03fee1f2b7fea0dae4b21d805e330f",
+      "bytes": 345645,
+      "documentation_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+      "data_kind": "measurement",
+      "authenticity_verified_by_parser": false
+    },
+    "observation_end_utc": "2020-06-25T15:58:00Z",
+    "observation_line_sha256": "dfb1b90447a7297228c5c48042f38e6255907adca93f31b40996090da3fa87d8",
+    "model_parameters": {
+      "case": "clear",
+      "geometry": "exterior",
+      "solar_elevation_deg": 59.96,
+      "end_solar_elevation_deg": null,
+      "duration_s": 0.0,
+      "coupling_step_s": 60.0,
+      "preillumination_s": 0.0,
+      "preillumination_elevation_deg": 35.0,
+      "uv_step_nm": 5.0,
+      "visible_step_nm": 5.0,
+      "vertical_refinement": 2,
+      "n_streams": 4,
+      "direct_geometry": "spherical",
+      "upper_boundary_screen": "reference_o2",
+      "surface_altitude_m": 213.0,
+      "surface_albedo": 0.08,
+      "solar_scale": 1.0,
+      "eddy_diffusivity_m2_s": 10.0,
+      "aerosol_optical_depth_550": 0.05,
+      "aerosol_angstrom": 1.3,
+      "aerosol_single_scattering_albedo": 0.94,
+      "aerosol_asymmetry": 0.7,
+      "cloud_liquid_water_g_m3": 0.0,
+      "cloud_base_m": 2000.0,
+      "cloud_thickness_m": 1000.0,
+      "droplet_radius_um": 10.0,
+      "temperature_policy": "clip",
+      "chemistry_rtol": 1e-05,
+      "display_exposure": 1.0
+    },
+    "model_snapshot_utc": "2020-06-25T15:57:30Z",
+    "time_strategy": "midpoint_snapshot_proxy_for_interval_mean",
+    "response": {
+      "kind": "ideal_photon_box",
+      "band_nm": [
+        400,
+        700
+      ],
+      "measured_sensor_response_available": false,
+      "reported_PAR_to_PPFD_factor": 4.6
+    },
+    "uncertainty": {
+      "sample_specific_standard_uncertainty": null,
+      "coverage_factor": null,
+      "reason": "Daily data have QC flags but no sample-specific PAR uncertainty or response curve."
+    },
+    "criteria": {
+      "scientific_acceptance_threshold": null,
+      "purpose": "descriptive_residual_without_fitting",
+      "requires_good_par_qc": true,
+      "requires_exact_source_parameters_time_and_geometry": true
+    },
+    "selection_rationale": "Frozen multi-day pilot 09b3924e77278cc5dc18bd25f63f36ef6d8c78dfeb1c1e50f81a094e52f0c2bb; rank based only on GHI/DNI/DHI/QC/zenith before PAR check; prescribed inputs, no fitting",
+    "registration_kind": "operator_plan_after_data_acquisition_before_model_execution",
+    "plan_sha256": "0b438780fa4e4ad1ee696e087e1c3fce4a393e99e5ad4e45c13650d6aede3a65"
+  },
+  "comparison": {
+    "schema": "keum.surfrad-par-comparison.v1",
+    "status": "computed_descriptive_metrics_with_readiness_gaps",
+    "observational_validation": false,
+    "scientific_gate_passed": null,
+    "threshold": null,
+    "source": {
+      "uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/2020/bon20177.dat",
+      "sha256": "6d5dff5be92f6bd639ee17636d58d34f0e03fee1f2b7fea0dae4b21d805e330f",
+      "bytes": 345645,
+      "documentation_uri": "https://gml.noaa.gov/aftp/data/radiation/surfrad/bon/README_SURFRAD.txt",
+      "data_kind": "measurement",
+      "authenticity_verified_by_parser": false
+    },
+    "station": {
+      "name": "Bondville",
+      "latitude_deg_north": 40.05,
+      "longitude_deg_east": -88.37,
+      "surface_altitude_m": 213.0,
+      "file_format_version": 1
+    },
+    "sample": {
+      "source_line": 961,
+      "source_line_sha256": "dfb1b90447a7297228c5c48042f38e6255907adca93f31b40996090da3fa87d8",
+      "time": {
+        "start_utc": "2020-06-25T15:57:00Z",
+        "end_utc": "2020-06-25T15:58:00Z",
+        "midpoint_utc": "2020-06-25T15:57:30Z",
+        "averaging_seconds": 60,
+        "sampling": "interval_average"
+      },
+      "solar_zenith_deg_at_midpoint": 30.04,
+      "values": {
+        "dw_solar": 895.3,
+        "uw_solar": 162.9,
+        "direct_n": 901.8,
+        "diffuse": 100.5,
+        "dw_ir": 361.5,
+        "dw_casetemp": 302.17,
+        "dw_dometemp": 301.92,
+        "uw_ir": 476.8,
+        "uw_casetemp": 301.59,
+        "uw_dometemp": 301.83,
+        "uvb": 164.7,
+        "par": 383.1,
+        "netsolar": 718.3,
+        "netir": -115.3,
+        "totalnet": 603.0,
+        "temp": 25.9,
+        "rh": 40.9,
+        "windspd": null,
+        "winddir": null,
+        "pressure": 991.4
+      },
+      "qc": {
+        "dw_solar": 0,
+        "uw_solar": 0,
+        "direct_n": 0,
+        "diffuse": 0,
+        "dw_ir": 0,
+        "dw_casetemp": 0,
+        "dw_dometemp": 0,
+        "uw_ir": 0,
+        "uw_casetemp": 0,
+        "uw_dometemp": 0,
+        "uvb": 0,
+        "par": 0,
+        "netsolar": 0,
+        "netir": 0,
+        "totalnet": 0,
+        "temp": 0,
+        "rh": 0,
+        "windspd": 1,
+        "winddir": 1,
+        "pressure": 0
+      }
+    },
+    "plan_sha256": "0b438780fa4e4ad1ee696e087e1c3fce4a393e99e5ad4e45c13650d6aede3a65",
+    "model": {
+      "canonical_sha256": "76f7d81c237bb1d23060043683687051cbf281adcdd1140e1493ddd7f66b5f53",
+      "source_binding_sha256": "fde956c5dc9885509cb7ec94978f7a565cbc7c8de175040d6a6b291a53a6b7df",
+      "parameters": {
+        "case": "clear",
+        "geometry": "exterior",
+        "solar_elevation_deg": 59.96,
+        "end_solar_elevation_deg": null,
+        "duration_s": 0.0,
+        "coupling_step_s": 60.0,
+        "preillumination_s": 0.0,
+        "preillumination_elevation_deg": 35.0,
+        "uv_step_nm": 5.0,
+        "visible_step_nm": 5.0,
+        "vertical_refinement": 2,
+        "n_streams": 4,
+        "direct_geometry": "spherical",
+        "upper_boundary_screen": "reference_o2",
+        "surface_altitude_m": 213.0,
+        "surface_albedo": 0.08,
+        "solar_scale": 1.0,
+        "eddy_diffusivity_m2_s": 10.0,
+        "aerosol_optical_depth_550": 0.05,
+        "aerosol_angstrom": 1.3,
+        "aerosol_single_scattering_albedo": 0.94,
+        "aerosol_asymmetry": 0.7,
+        "cloud_liquid_water_g_m3": 0.0,
+        "cloud_base_m": 2000.0,
+        "cloud_thickness_m": 1000.0,
+        "droplet_radius_um": 10.0,
+        "temperature_policy": "clip",
+        "chemistry_rtol": 1e-05,
+        "display_exposure": 1.0
+      },
+      "snapshot_utc": "2020-06-25T15:57:30Z",
+      "field": "down_flux_W_m2_nm",
+      "band_nm": [
+        400,
+        700
+      ]
+    },
+    "comparison": {
+      "units": "umol m-2 s-1",
+      "quantity": "photosynthetic_photon_flux_density",
+      "observed": 1762.26,
+      "model": 1913.7631925859082,
+      "model_minus_observed": 151.5031925859082,
+      "relative_to_observed": 0.0859709648893513,
+      "reported_PAR_nominal_W_m2": 383.1,
+      "reported_PAR_to_PPFD_factor": 4.6,
+      "model_band_energy_W_m2": 418.21925819490986,
+      "note": "Energy integral is diagnostic only; comparison uses photons, not energy times 4.6."
+    },
+    "readiness_gaps": [
+      {
+        "code": "time_average_approximated",
+        "detail": "A midpoint spectrum proxies the measured interval mean; no modeled time average was supplied."
+      },
+      {
+        "code": "actual_spectral_response_unavailable",
+        "detail": "The calculation uses an ideal 400--700 nm quantum response, not the deployed sensor's measured response."
+      },
+      {
+        "code": "sample_uncertainty_unavailable",
+        "detail": "QC=0 is not a standard uncertainty or evidence of complete calibration metadata."
+      },
+      {
+        "code": "unmeasured_atmospheric_conditions",
+        "detail": "AFGL climatology and prescribed aerosol/cloud fields are not measured site conditions.",
+        "prescribed_inputs": {
+          "aerosol_optical_depth_550": 0.05,
+          "aerosol_angstrom": 1.3,
+          "aerosol_single_scattering_albedo": 0.94,
+          "aerosol_asymmetry": 0.7,
+          "cloud_liquid_water_g_m3": 0.0,
+          "cloud_base_m": 2000.0,
+          "cloud_thickness_m": 1000.0,
+          "droplet_radius_um": 10.0,
+          "surface_albedo": 0.08,
+          "solar_scale": 1.0
+        }
+      },
+      {
+        "code": "one_selected_sample",
+        "detail": "This single calendar-selected minute cannot establish general model validity."
+      }
+    ],
+    "input_selection_independence_verified": false,
+    "fitting_performed": false
+  },
+  "completed_at_utc": "2026-12-09T07:28:03.483586+00:00",
+  "elapsed_s": 9.04753313099991,
+  "record_sha256": "640d905b65dc59bca83e53ff809945ad89916b1a45d621983592a4c2e4675f49"
+}

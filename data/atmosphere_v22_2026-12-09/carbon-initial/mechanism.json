@@ -1,0 +1,2522 @@
+{
+  "carbon_extension": {
+    "full_mechanism_common_temperature_domain_K": [
+      290,
+      300
+    ],
+    "limitations": [
+      "No CH3O2+HO2 or radical self-reaction termination",
+      "No organic nitrate branch of CH3O2+NO",
+      "No HCHO photolysis, CO oxidation or carbon radiative feedback",
+      "No general VOC, sulfur, halogen, aqueous or heterogeneous chemistry",
+      "Prescribed temperature; chemical heat is not evolved"
+    ],
+    "reactions": 6,
+    "sources": [
+      "https://doi.org/10.5194/acp-6-3625-2006",
+      "https://doi.org/10.5194/acp-12-1339-2012"
+    ],
+    "species": [
+      "CH4",
+      "CH3",
+      "CH3O2",
+      "CH3O",
+      "HCHO",
+      "HCO",
+      "CO"
+    ]
+  },
+  "name": "KEUM neutral + six-reaction methane-to-CO extension (opt-in box)",
+  "reactions": [
+    {
+      "collider": "N2",
+      "id": "R_O_O2_N2",
+      "kind": "third_body",
+      "products": {
+        "O3": 1
+      },
+      "rate": {
+        "A_SI": 5.6e-46,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -2.6,
+        "source_A_cm_units": 5.6e-34,
+        "source_order": 3
+      },
+      "reactants": {
+        "O": 1,
+        "O2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.1",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.05
+      },
+      "valid_T_K": [
+        100,
+        300
+      ]
+    },
+    {
+      "collider": "O2",
+      "id": "R_O_O2_O2",
+      "kind": "third_body",
+      "products": {
+        "O3": 1
+      },
+      "rate": {
+        "A_SI": 6e-46,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -2.6,
+        "source_A_cm_units": 6e-34,
+        "source_order": 3
+      },
+      "reactants": {
+        "O": 1,
+        "O2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.1",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.05
+      },
+      "valid_T_K": [
+        100,
+        300
+      ]
+    },
+    {
+      "id": "R_O_O3",
+      "kind": "arrhenius",
+      "products": {
+        "O2": 2
+      },
+      "rate": {
+        "A_SI": 7.999999999999999e-18,
+        "B_K": -2060,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 8e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.2",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.08
+      },
+      "valid_T_K": [
+        200,
+        400
+      ]
+    },
+    {
+      "id": "R_O1D_O2",
+      "kind": "arrhenius",
+      "products": {
+        "O": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 3.1999999999999996e-17,
+        "B_K": 67,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 3.2e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "O1D": 1,
+        "O2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.3",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.05
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "id": "R_O1D_N2",
+      "kind": "arrhenius",
+      "products": {
+        "N2": 1,
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 1.8e-17,
+        "B_K": 107,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.8e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "N2": 1,
+        "O1D": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.36",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        100,
+        350
+      ]
+    },
+    {
+      "id": "R_O1D_O3_2O2",
+      "kind": "arrhenius",
+      "products": {
+        "O2": 2
+      },
+      "rate": {
+        "A_SI": 1.2e-16,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.2e-10,
+        "source_order": 2
+      },
+      "reactants": {
+        "O1D": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.4",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        100,
+        400
+      ]
+    },
+    {
+      "id": "R_O1D_O3_2O",
+      "kind": "arrhenius",
+      "products": {
+        "O": 2,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.2e-16,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.2e-10,
+        "source_order": 2
+      },
+      "reactants": {
+        "O1D": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A1.4",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        100,
+        400
+      ]
+    },
+    {
+      "id": "R_H_HO2_H2",
+      "kind": "arrhenius",
+      "products": {
+        "H2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 5.6e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 5.6e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "H": 1,
+        "HO2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.13a",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.5
+      },
+      "valid_T_K": [
+        245,
+        300
+      ]
+    },
+    {
+      "id": "R_H_HO2_OH",
+      "kind": "arrhenius",
+      "products": {
+        "OH": 2
+      },
+      "rate": {
+        "A_SI": 7.2e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 7.2e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "H": 1,
+        "HO2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.13b",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        245,
+        300
+      ]
+    },
+    {
+      "id": "R_H_HO2_H2O",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 2.4e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.4e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "H": 1,
+        "HO2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.13c",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.5
+      },
+      "valid_T_K": [
+        245,
+        300
+      ]
+    },
+    {
+      "collider": "N2",
+      "id": "R_H_O2_N2",
+      "kind": "third_body",
+      "note": "Evaluated low-pressure limit; no high-pressure extrapolation or O2/H2O collider efficiency supplied",
+      "products": {
+        "HO2": 1
+      },
+      "rate": {
+        "A_SI": 5.4e-44,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -1.8,
+        "source_A_cm_units": 5.4e-32,
+        "source_order": 3
+      },
+      "reactants": {
+        "H": 1,
+        "O2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.14",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        600
+      ]
+    },
+    {
+      "id": "R_H_O3",
+      "kind": "arrhenius",
+      "note": "Total OH production; vibrationally resolved OH Meinel bands not represented",
+      "products": {
+        "O2": 1,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 1.4e-16,
+        "B_K": -470,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.4e-10,
+        "source_order": 2
+      },
+      "reactants": {
+        "H": 1,
+        "O3": 1
+      },
+      "source": "JPL2015",
+      "source_table": "Table1 B4",
+      "uncertainty": {
+        "factor_298K": 1.1,
+        "g_K": 40
+      },
+      "valid_T_K": [
+        196,
+        424
+      ]
+    },
+    {
+      "id": "R_O_OH",
+      "kind": "arrhenius",
+      "products": {
+        "H": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 2.4e-17,
+        "B_K": 110,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.4e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.15",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        150,
+        500
+      ]
+    },
+    {
+      "id": "R_O_HO2",
+      "kind": "arrhenius",
+      "products": {
+        "O2": 1,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 2.6999999999999998e-17,
+        "B_K": 224,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.7e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "HO2": 1,
+        "O": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.16",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.08
+      },
+      "valid_T_K": [
+        220,
+        400
+      ]
+    },
+    {
+      "id": "R_O_H2O2",
+      "kind": "arrhenius",
+      "products": {
+        "HO2": 1,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 1.4e-18,
+        "B_K": -2000,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.4e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "H2O2": 1,
+        "O": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.17",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.3
+      },
+      "valid_T_K": [
+        280,
+        390
+      ]
+    },
+    {
+      "id": "R_O1D_H2",
+      "kind": "arrhenius",
+      "note": "Dominant reactive channel approximation; minor quenching branches excluded",
+      "products": {
+        "H": 1,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 1.0999999999999999e-16,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.1e-10,
+        "source_order": 2
+      },
+      "reactants": {
+        "H2": 1,
+        "O1D": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.18",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "id": "R_O1D_H2O",
+      "kind": "arrhenius",
+      "note": "Dominant 2OH channel approximation; minor H2+O2 and quenching branches excluded",
+      "products": {
+        "OH": 2
+      },
+      "rate": {
+        "A_SI": 2.1999999999999998e-16,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.2e-10,
+        "source_order": 2
+      },
+      "reactants": {
+        "H2O": 1,
+        "O1D": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.19",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "id": "R_OH_H2",
+      "kind": "arrhenius",
+      "products": {
+        "H": 1,
+        "H2O": 1
+      },
+      "rate": {
+        "A_SI": 7.699999999999999e-18,
+        "B_K": -2100,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 7.7e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "H2": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.20",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        450
+      ]
+    },
+    {
+      "id": "R_OH_OH",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 6.2e-20,
+        "B_K": 945,
+        "Tref_K": 298,
+        "n": 2.6,
+        "source_A_cm_units": 6.2e-14,
+        "source_order": 2
+      },
+      "reactants": {
+        "OH": 2
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.21",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.15
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "Fc": 0.5,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 2.6e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.6e-11,
+        "source_order": 2
+      },
+      "id": "R_OH_OH_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 6.9000000000000004e-43,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -0.8,
+        "source_A_cm_units": 6.9e-31,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "H2O2": 1
+      },
+      "reactants": {
+        "OH": 2
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.22",
+      "uncertainty": {
+        "absolute_Fc": 0.05,
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.2,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        200,
+        400
+      ]
+    },
+    {
+      "id": "R_OH_HO2",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 4.8e-17,
+        "B_K": 250,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.8e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "HO2": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.23",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        250,
+        400
+      ]
+    },
+    {
+      "id": "R_OH_H2O2",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "HO2": 1
+      },
+      "rate": {
+        "A_SI": 2.9e-18,
+        "B_K": -160,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.9e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "H2O2": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.24",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        240,
+        460
+      ]
+    },
+    {
+      "id": "R_OH_O3",
+      "kind": "arrhenius",
+      "products": {
+        "HO2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.7e-18,
+        "B_K": -940,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.7e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "O3": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.25",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.15
+      },
+      "valid_T_K": [
+        220,
+        450
+      ]
+    },
+    {
+      "id": "R_HO2_HO2",
+      "kind": "arrhenius",
+      "products": {
+        "H2O2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 2.2e-19,
+        "B_K": 600,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.2e-13,
+        "source_order": 2
+      },
+      "reactants": {
+        "HO2": 2
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.26",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.15
+      },
+      "valid_T_K": [
+        230,
+        420
+      ],
+      "water_enhancement": {
+        "A_m3": 1.4e-27,
+        "B_K": 2200,
+        "source": "IUPAC2004 I.A2.26/27"
+      }
+    },
+    {
+      "collider": "N2",
+      "id": "R_HO2_HO2_N2",
+      "kind": "third_body",
+      "products": {
+        "H2O2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.9e-45,
+        "B_K": 980,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.9e-33,
+        "source_order": 3
+      },
+      "reactants": {
+        "HO2": 2
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.27",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.15
+      },
+      "valid_T_K": [
+        230,
+        420
+      ],
+      "water_enhancement": {
+        "A_m3": 1.4e-27,
+        "B_K": 2200,
+        "source": "IUPAC2004 I.A2.26/27"
+      }
+    },
+    {
+      "id": "R_HO2_O3",
+      "kind": "arrhenius",
+      "products": {
+        "O2": 2,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 2.0299999999999999e-22,
+        "B_K": 693,
+        "Tref_K": 300,
+        "n": 4.57,
+        "source_A_cm_units": 2.03e-16,
+        "source_order": 2
+      },
+      "reactants": {
+        "HO2": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A2.28",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.2
+      },
+      "valid_T_K": [
+        250,
+        340
+      ]
+    },
+    {
+      "Fc": 0.85,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 3e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0.3,
+        "source_A_cm_units": 3e-11,
+        "source_order": 2
+      },
+      "id": "R_O_NO_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 1e-43,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -1.6,
+        "source_A_cm_units": 1e-31,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "NO2": 1
+      },
+      "reactants": {
+        "NO": 1,
+        "O": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.31",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.3,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "R_O_NO2",
+      "kind": "arrhenius",
+      "products": {
+        "NO": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 5.5e-18,
+        "B_K": 188,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 5.5e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "NO2": 1,
+        "O": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.32",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.06
+      },
+      "valid_T_K": [
+        220,
+        420
+      ]
+    },
+    {
+      "Fc": 0.6,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 2.3e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0.24,
+        "source_A_cm_units": 2.3e-11,
+        "source_order": 2
+      },
+      "id": "R_O_NO2_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 1.3e-43,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -1.5,
+        "source_A_cm_units": 1.3e-31,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "NO3": 1
+      },
+      "reactants": {
+        "NO2": 1,
+        "O": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.33",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.3,
+        "delta_log10_kinf_298K": 0.2,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        200,
+        400
+      ]
+    },
+    {
+      "id": "R_O1D_N2O_N2",
+      "kind": "arrhenius",
+      "products": {
+        "N2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 4.4e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.4e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "N2O": 1,
+        "O1D": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.37a",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "id": "R_O1D_N2O_NO",
+      "kind": "arrhenius",
+      "products": {
+        "NO": 2
+      },
+      "rate": {
+        "A_SI": 7.2e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 7.2e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "N2O": 1,
+        "O1D": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.37b",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        350
+      ]
+    },
+    {
+      "id": "R_OH_HONO",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "NO2": 1
+      },
+      "rate": {
+        "A_SI": 2.4999999999999998e-18,
+        "B_K": 260,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.5e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "HONO": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.39",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.15
+      },
+      "valid_T_K": [
+        290,
+        380
+      ]
+    },
+    {
+      "Fc": {
+        "exp_minus_T_over_K": 1420
+      },
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 3.3e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -0.3,
+        "source_A_cm_units": 3.3e-11,
+        "source_order": 2
+      },
+      "id": "R_OH_NO_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 7.399999999999999e-43,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -2.4,
+        "source_A_cm_units": 7.4e-31,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "HONO": 1
+      },
+      "reactants": {
+        "NO": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.42",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.2,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        250,
+        400
+      ]
+    },
+    {
+      "Fc": 0.4,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 4.1e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.1e-11,
+        "source_order": 2
+      },
+      "id": "R_OH_NO2_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 3.3e-42,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -3,
+        "source_A_cm_units": 3.3e-30,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "HNO3": 1
+      },
+      "reactants": {
+        "NO2": 1,
+        "OH": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.43",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.3,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        250,
+        300
+      ]
+    },
+    {
+      "id": "R_HO2_NO",
+      "kind": "arrhenius",
+      "products": {
+        "NO2": 1,
+        "OH": 1
+      },
+      "rate": {
+        "A_SI": 3.6e-18,
+        "B_K": 270,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 3.6e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "HO2": 1,
+        "NO": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.45",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        200,
+        400
+      ]
+    },
+    {
+      "Fc": 0.6,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 4.7e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.7e-12,
+        "source_order": 2
+      },
+      "id": "R_HO2_NO2_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 1.8e-43,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -3.2,
+        "source_A_cm_units": 1.8e-31,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "HO2NO2": 1
+      },
+      "reactants": {
+        "HO2": 1,
+        "NO2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.46",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.2,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        220,
+        360
+      ]
+    },
+    {
+      "Fc": 0.6,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 4800000000000000.0,
+        "B_K": -11170,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4800000000000000.0,
+        "source_order": 1
+      },
+      "id": "R_HO2NO2_diss",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 4.1e-11,
+        "B_K": -10650,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.1e-05,
+        "source_order": 2
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "HO2": 1,
+        "NO2": 1
+      },
+      "reactants": {
+        "HO2NO2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.47",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.3,
+        "delta_log10_kinf_298K": 0.5,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        260,
+        300
+      ]
+    },
+    {
+      "id": "R_2NO_O2",
+      "kind": "arrhenius",
+      "products": {
+        "NO2": 2
+      },
+      "rate": {
+        "A_SI": 3.3e-51,
+        "B_K": 530,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 3.3e-39,
+        "source_order": 3
+      },
+      "reactants": {
+        "NO": 2,
+        "O2": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.53",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        270,
+        600
+      ]
+    },
+    {
+      "id": "R_NO_O3",
+      "kind": "arrhenius",
+      "products": {
+        "NO2": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.4e-18,
+        "B_K": -1310,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.4e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "NO": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.54",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.08
+      },
+      "valid_T_K": [
+        195,
+        308
+      ]
+    },
+    {
+      "id": "R_NO_NO3",
+      "kind": "arrhenius",
+      "products": {
+        "NO2": 2
+      },
+      "rate": {
+        "A_SI": 1.8e-17,
+        "B_K": 110,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.8e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "NO": 1,
+        "NO3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.57",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.1
+      },
+      "valid_T_K": [
+        220,
+        420
+      ]
+    },
+    {
+      "id": "R_NO2_O3",
+      "kind": "arrhenius",
+      "products": {
+        "NO3": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.4e-19,
+        "B_K": -2470,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.4e-13,
+        "source_order": 2
+      },
+      "reactants": {
+        "NO2": 1,
+        "O3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.58",
+      "uncertainty": {
+        "delta_log10_k_298K": 0.06
+      },
+      "valid_T_K": [
+        230,
+        360
+      ]
+    },
+    {
+      "Fc": 0.35,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 1.9e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0.2,
+        "source_A_cm_units": 1.9e-12,
+        "source_order": 2
+      },
+      "id": "R_NO2_NO3_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 3.6e-42,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -4.1,
+        "source_A_cm_units": 3.6e-30,
+        "source_order": 3
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "N2O5": 1
+      },
+      "reactants": {
+        "NO2": 1,
+        "NO3": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.61",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.1,
+        "delta_log10_kinf_298K": 0.2,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "Fc": 0.35,
+      "collider": "N2",
+      "falloff_convention": "IUPAC symmetric broadening; N=0.75-1.27log10(Fc)",
+      "high_rate": {
+        "A_SI": 970000000000000.0,
+        "B_K": -11080,
+        "Tref_K": 300,
+        "n": 0.1,
+        "source_A_cm_units": 970000000000000.0,
+        "source_order": 1
+      },
+      "id": "R_N2O5_diss",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 1.2999999999999999e-09,
+        "B_K": -11000,
+        "Tref_K": 300,
+        "n": -3.5,
+        "source_A_cm_units": 0.0013,
+        "source_order": 2
+      },
+      "note": "N2 third-body efficiency only; other collider efficiencies are not invented",
+      "products": {
+        "NO2": 1,
+        "NO3": 1
+      },
+      "reactants": {
+        "N2O5": 1
+      },
+      "source": "IUPAC2004",
+      "source_table": "I.A3.62",
+      "uncertainty": {
+        "delta_log10_k0_298K": 0.2,
+        "delta_log10_kinf_298K": 0.3,
+        "note": "IUPAC2004 limits at 298K; temperature/exponent and Fc uncertainty require separate sensitivity analysis"
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "collider": "M",
+      "id": "R_Barth_precursor",
+      "kind": "third_body",
+      "note": "Empirical mesospheric parameterization, not a fully determined elementary-state mechanism; source gives no validation T interval",
+      "products": {
+        "O2star": 1
+      },
+      "rate": {
+        "A_SI": 1.41e-46,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -2,
+        "source_A_cm_units": 1.41e-34,
+        "source_order": 3
+      },
+      "reactants": {
+        "O": 2
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 k1, zeta=0.03",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "collider": "M",
+      "id": "R_O_O_ground",
+      "kind": "third_body",
+      "note": "Empirical mesospheric parameterization, not a fully determined elementary-state mechanism; source gives no validation T interval",
+      "products": {
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 4.5589999999999996e-45,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": -2,
+        "source_A_cm_units": 4.559e-33,
+        "source_order": 3
+      },
+      "reactants": {
+        "O": 2
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 k1, zeta=0.03",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_Barth_O2_quench",
+      "kind": "arrhenius",
+      "note": "Unresolved O2(b) cascade collapsed to ground O2; associated photons/heat not assigned a fabricated wavelength",
+      "products": {
+        "O2": 2
+      },
+      "rate": {
+        "A_SI": 4.999999999999999e-19,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 5e-13,
+        "source_order": 2
+      },
+      "reactants": {
+        "O2": 1,
+        "O2star": 1
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 k2",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_Barth_O1S",
+      "kind": "arrhenius",
+      "products": {
+        "O1S": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 1.2000000000000002e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.2000000000000001e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "O2star": 1
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 delta*k3; delta=0.2",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_Barth_O_quench",
+      "kind": "arrhenius",
+      "products": {
+        "O": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 4.800000000000001e-18,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4.8000000000000005e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "O2star": 1
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 (1-delta)*k3",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_Barth_decay",
+      "kind": "arrhenius",
+      "note": "Unresolved radiative band; included in population loss but not in spectrally resolved emitted energy",
+      "products": {
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 0.02,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 0.02,
+        "source_order": 1
+      },
+      "reactants": {
+        "O2star": 1
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 A1",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_O1S_O2_quench",
+      "kind": "arrhenius",
+      "note": "Effective total quenching collapsed to ground O; state branching uncertain",
+      "products": {
+        "O": 1,
+        "O2": 1
+      },
+      "rate": {
+        "A_SI": 3.9999999999999995e-18,
+        "B_K": -865,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 4e-12,
+        "source_order": 2
+      },
+      "reactants": {
+        "O1S": 1,
+        "O2": 1
+      },
+      "source": "Snively2010",
+      "source_table": "Table1 k4",
+      "uncertainty": {
+        "status": "not quantitatively supplied; sensitivity testing required"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_O1S_O_quench",
+      "kind": "arrhenius",
+      "products": {
+        "O": 1,
+        "O1D": 1
+      },
+      "rate": {
+        "A_SI": 1.1999999999999998e-20,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.2e-14,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "O1S": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Table2",
+      "uncertainty": {
+        "relative": 0.5,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_O1S_N2_quench",
+      "kind": "arrhenius",
+      "products": {
+        "N2": 1,
+        "O1D": 1
+      },
+      "rate": {
+        "A_SI": 2e-23,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2e-17,
+        "source_order": 2
+      },
+      "reactants": {
+        "N2": 1,
+        "O1S": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Table2",
+      "uncertainty": {
+        "relative": 0.5,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "R_O1D_O_quench",
+      "kind": "arrhenius",
+      "products": {
+        "O": 2
+      },
+      "rate": {
+        "A_SI": 2.2e-17,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 2.2e-11,
+        "source_order": 2
+      },
+      "reactants": {
+        "O": 1,
+        "O1D": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Table5 / Kalogerakis2009",
+      "uncertainty": {
+        "absolute_cm3_s": 3e-12,
+        "status": "temperature dependence not included"
+      },
+      "valid_T_K": null
+    },
+    {
+      "emission": {
+        "photons_per_event": 1,
+        "wavelength_nm": 557.734
+      },
+      "id": "A_5577",
+      "kind": "radiative",
+      "products": {
+        "O1D": 1
+      },
+      "rate": {
+        "A_SI": 1.26,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 1.26,
+        "source_order": 1
+      },
+      "reactants": {
+        "O1S": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Tables2/5, NIST coefficients",
+      "uncertainty": {
+        "relative": 0.25,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "emission": {
+        "photons_per_event": 1,
+        "wavelength_nm": 297.229
+      },
+      "id": "A_2972",
+      "kind": "radiative",
+      "products": {
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 0.0754,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 0.0754,
+        "source_order": 1
+      },
+      "reactants": {
+        "O1S": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Tables2/5, NIST coefficients",
+      "uncertainty": {
+        "relative": 0.25,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "emission": {
+        "photons_per_event": 1,
+        "wavelength_nm": 630.0304
+      },
+      "id": "A_6300",
+      "kind": "radiative",
+      "products": {
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 0.00563,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 0.00563,
+        "source_order": 1
+      },
+      "reactants": {
+        "O1D": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Tables2/5, NIST coefficients",
+      "uncertainty": {
+        "relative": 0.2,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "emission": {
+        "photons_per_event": 1,
+        "wavelength_nm": 636.3776
+      },
+      "id": "A_6364",
+      "kind": "radiative",
+      "products": {
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 0.00182,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 0.00182,
+        "source_order": 1
+      },
+      "reactants": {
+        "O1D": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Tables2/5, NIST coefficients",
+      "uncertainty": {
+        "relative": 0.5,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "emission": {
+        "photons_per_event": 1,
+        "wavelength_nm": 639.1733
+      },
+      "id": "A_6392",
+      "kind": "radiative",
+      "products": {
+        "O": 1
+      },
+      "rate": {
+        "A_SI": 8.6e-07,
+        "B_K": 0,
+        "Tref_K": 300,
+        "n": 0,
+        "source_A_cm_units": 8.6e-07,
+        "source_order": 1
+      },
+      "reactants": {
+        "O1D": 1
+      },
+      "source": "Gronoff2012",
+      "source_table": "Tables2/5, NIST coefficients",
+      "uncertainty": {
+        "relative": 0.3,
+        "status": "source-estimated"
+      },
+      "valid_T_K": null
+    },
+    {
+      "id": "J_O2_O_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_O2_O_O",
+      "products": {
+        "O": 2
+      },
+      "reactants": {
+        "O2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_O2_O_O1D",
+      "kind": "photolysis",
+      "photolysis_id": "J_O2_O_O1D",
+      "products": {
+        "O": 1,
+        "O1D": 1
+      },
+      "reactants": {
+        "O2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_O3_O2_O1D",
+      "kind": "photolysis",
+      "photolysis_id": "J_O3_O2_O1D",
+      "products": {
+        "O1D": 1,
+        "O2": 1
+      },
+      "reactants": {
+        "O3": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_O3_O2_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_O3_O2_O",
+      "products": {
+        "O": 1,
+        "O2": 1
+      },
+      "reactants": {
+        "O3": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_NO2_NO_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_NO2_NO_O",
+      "products": {
+        "NO": 1,
+        "O": 1
+      },
+      "reactants": {
+        "NO2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_NO3_NO_O2",
+      "kind": "photolysis",
+      "photolysis_id": "J_NO3_NO_O2",
+      "products": {
+        "NO": 1,
+        "O2": 1
+      },
+      "reactants": {
+        "NO3": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_NO3_NO2_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_NO3_NO2_O",
+      "products": {
+        "NO2": 1,
+        "O": 1
+      },
+      "reactants": {
+        "NO3": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_H2O_H_OH",
+      "kind": "photolysis",
+      "photolysis_id": "J_H2O_H_OH",
+      "products": {
+        "H": 1,
+        "OH": 1
+      },
+      "reactants": {
+        "H2O": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_H2O_H2_O1D",
+      "kind": "photolysis",
+      "photolysis_id": "J_H2O_H2_O1D",
+      "products": {
+        "H2": 1,
+        "O1D": 1
+      },
+      "reactants": {
+        "H2O": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_H2O_2H_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_H2O_2H_O",
+      "products": {
+        "H": 2,
+        "O": 1
+      },
+      "reactants": {
+        "H2O": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_H2O2_2OH",
+      "kind": "photolysis",
+      "photolysis_id": "J_H2O2_2OH",
+      "products": {
+        "OH": 2
+      },
+      "reactants": {
+        "H2O2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_HO2_OH_O",
+      "kind": "photolysis",
+      "photolysis_id": "J_HO2_OH_O",
+      "products": {
+        "O": 1,
+        "OH": 1
+      },
+      "reactants": {
+        "HO2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_HONO_OH_NO",
+      "kind": "photolysis",
+      "photolysis_id": "J_HONO_OH_NO",
+      "products": {
+        "NO": 1,
+        "OH": 1
+      },
+      "reactants": {
+        "HONO": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_HNO3_OH_NO2",
+      "kind": "photolysis",
+      "photolysis_id": "J_HNO3_OH_NO2",
+      "products": {
+        "NO2": 1,
+        "OH": 1
+      },
+      "reactants": {
+        "HNO3": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_HO2NO2_HO2_NO2",
+      "kind": "photolysis",
+      "photolysis_id": "J_HO2NO2_HO2_NO2",
+      "products": {
+        "HO2": 1,
+        "NO2": 1
+      },
+      "reactants": {
+        "HO2NO2": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_N2O_N2_O1D",
+      "kind": "photolysis",
+      "photolysis_id": "J_N2O_N2_O1D",
+      "products": {
+        "N2": 1,
+        "O1D": 1
+      },
+      "reactants": {
+        "N2O": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "J_N2O5_NO2_NO3",
+      "kind": "photolysis",
+      "photolysis_id": "J_N2O5_NO2_NO3",
+      "products": {
+        "NO2": 1,
+        "NO3": 1
+      },
+      "reactants": {
+        "N2O5": 1
+      },
+      "source": "NCAR_TUV",
+      "uncertainty": {
+        "status": "cross-section and quantum-yield data dependent; see photodata diagnostics"
+      }
+    },
+    {
+      "id": "C_OH_CH4",
+      "kind": "arrhenius",
+      "products": {
+        "CH3": 1,
+        "H2O": 1
+      },
+      "rate": {
+        "A_SI": 1.8499999999999998e-18,
+        "B_K": -1690.0,
+        "Tref_K": 300.0,
+        "n": 0.0
+      },
+      "reactants": {
+        "CH4": 1,
+        "OH": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_expression": {
+        "A_cm3_molecule_s": 1.85e-12,
+        "B_K": -1690.0
+      },
+      "source_locator": "II.A2.3",
+      "source_units": "cm3 molecule-1 s-1",
+      "uncertainty": {
+        "delta_log10_k_at_298_K": 0.08
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "Fc": 0.27,
+      "collider": "N2",
+      "falloff_scope": "Existing symmetric IUPAC/Troe broadening; N2 collider, Fc fixed to recommended 300 K value. No independent pressure-dependent validation.",
+      "high_rate": {
+        "A_SI": 1.8e-18,
+        "B_K": 0.0,
+        "Tref_K": 300.0,
+        "n": 1.1
+      },
+      "id": "C_CH3_O2_N2",
+      "kind": "falloff",
+      "low_rate": {
+        "A_SI": 1e-42,
+        "B_K": 0.0,
+        "Tref_K": 300.0,
+        "n": -3.3
+      },
+      "power_law_crosscheck": {
+        "locator": "Table 1, CH3+O2+M",
+        "note": "The 2006 detailed high-pressure sheet prints an extra exp before (T/300)^1.1; the summary table and 2012 kinetic mechanism use the power law implemented here.",
+        "source": "https://doi.org/10.5194/acp-12-1339-2012"
+      },
+      "products": {
+        "CH3O2": 1
+      },
+      "reactants": {
+        "CH3": 1,
+        "O2": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A4.86",
+      "uncertainty": {
+        "delta_log10_k0_at_298_K": 0.2,
+        "delta_log10_kinf_at_298_K": 0.3
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_CH3O2_NO",
+      "kind": "arrhenius",
+      "products": {
+        "CH3O": 1,
+        "NO2": 1
+      },
+      "rate": {
+        "A_SI": 2.2999999999999997e-18,
+        "B_K": 360.0,
+        "Tref_K": 300.0,
+        "n": 0.0
+      },
+      "reactants": {
+        "CH3O2": 1,
+        "NO": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_expression": {
+        "A_cm3_molecule_s": 2.3e-12,
+        "B_K": 360.0
+      },
+      "source_locator": "II.A6.120",
+      "source_units": "cm3 molecule-1 s-1",
+      "uncertainty": {
+        "delta_log10_k_at_298_K": 0.05
+      },
+      "valid_T_K": [
+        200,
+        430
+      ]
+    },
+    {
+      "id": "C_CH3O_O2",
+      "kind": "arrhenius",
+      "products": {
+        "HCHO": 1,
+        "HO2": 1
+      },
+      "rate": {
+        "A_SI": 7.2e-20,
+        "B_K": -1080.0,
+        "Tref_K": 300.0,
+        "n": 0.0
+      },
+      "reactants": {
+        "CH3O": 1,
+        "O2": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_expression": {
+        "A_cm3_molecule_s": 7.2e-14,
+        "B_K": -1080.0
+      },
+      "source_locator": "II.A5.100",
+      "source_units": "cm3 molecule-1 s-1",
+      "uncertainty": {
+        "delta_log10_k_at_298_K": 0.2
+      },
+      "valid_T_K": [
+        290,
+        610
+      ]
+    },
+    {
+      "id": "C_OH_HCHO",
+      "kind": "arrhenius",
+      "products": {
+        "H2O": 1,
+        "HCO": 1
+      },
+      "rate": {
+        "A_SI": 5.399999999999999e-18,
+        "B_K": 135.0,
+        "Tref_K": 300.0,
+        "n": 0.0
+      },
+      "reactants": {
+        "HCHO": 1,
+        "OH": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_expression": {
+        "A_cm3_molecule_s": 5.4e-12,
+        "B_K": 135.0
+      },
+      "source_locator": "II.A2.13",
+      "source_units": "cm3 molecule-1 s-1",
+      "uncertainty": {
+        "delta_log10_k_at_298_K": 0.08
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_HCO_O2",
+      "kind": "arrhenius",
+      "products": {
+        "CO": 1,
+        "HO2": 1
+      },
+      "rate": {
+        "A_SI": 5.1e-18,
+        "B_K": 0.0,
+        "Tref_K": 300.0,
+        "n": 0.0
+      },
+      "reactants": {
+        "HCO": 1,
+        "O2": 1
+      },
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_expression": {
+        "A_cm3_molecule_s": 5.1e-12,
+        "B_K": 0.0
+      },
+      "source_locator": "II.A4.95",
+      "source_units": "cm3 molecule-1 s-1",
+      "uncertainty": {
+        "delta_log10_k_at_298_K": 0.15
+      },
+      "valid_T_K": [
+        200,
+        300
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "scope": "22 neutral species, explicit time-dependent photolysis/thermal chemistry/excited-state populations; not complete atmospheric chemistry",
+  "sources": {
+    "Gronoff2012": {
+      "doi": "10.1029/2011JA017308",
+      "table": "Tables2 and5; atomic data, not a validation for Earth's atmosphere",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2011JA017308"
+    },
+    "IUPAC2004": {
+      "doi": "10.5194/acp-4-1461-2004",
+      "url": "https://acp.copernicus.org/articles/4/1461/2004/acp-4-1461-2004.pdf",
+      "version": "2004 evaluation, not latest IUPAC/JPL"
+    },
+    "JPL2015": {
+      "table": "Table1 B4; H+O3 only",
+      "url": "https://jpldataeval.jpl.nasa.gov/pdf/JPL_Publication_15-10.pdf"
+    },
+    "NCAR_TUV": {
+      "provenance_file": "source-provenance.json",
+      "revision": "2b4367ea88aebf3234f3cdaac741e930f61946ad"
+    },
+    "Snively2010": {
+      "doi": "10.1029/2009JA015236",
+      "table": "Table1",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009JA015236"
+    }
+  },
+  "species": {
+    "CH3": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 3
+      }
+    },
+    "CH3O": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 3,
+        "O": 1
+      }
+    },
+    "CH3O2": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 3,
+        "O": 2
+      }
+    },
+    "CH4": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 4
+      }
+    },
+    "CO": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "O": 1
+      }
+    },
+    "CO2": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "O": 2
+      }
+    },
+    "H": {
+      "charge": 0,
+      "elements": {
+        "H": 1
+      }
+    },
+    "H2": {
+      "charge": 0,
+      "elements": {
+        "H": 2
+      }
+    },
+    "H2O": {
+      "charge": 0,
+      "elements": {
+        "H": 2,
+        "O": 1
+      }
+    },
+    "H2O2": {
+      "charge": 0,
+      "elements": {
+        "H": 2,
+        "O": 2
+      }
+    },
+    "HCHO": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 2,
+        "O": 1
+      }
+    },
+    "HCO": {
+      "charge": 0,
+      "elements": {
+        "C": 1,
+        "H": 1,
+        "O": 1
+      }
+    },
+    "HNO3": {
+      "charge": 0,
+      "elements": {
+        "H": 1,
+        "N": 1,
+        "O": 3
+      }
+    },
+    "HO2": {
+      "charge": 0,
+      "elements": {
+        "H": 1,
+        "O": 2
+      }
+    },
+    "HO2NO2": {
+      "charge": 0,
+      "elements": {
+        "H": 1,
+        "N": 1,
+        "O": 4
+      }
+    },
+    "HONO": {
+      "charge": 0,
+      "elements": {
+        "H": 1,
+        "N": 1,
+        "O": 2
+      }
+    },
+    "N2": {
+      "charge": 0,
+      "elements": {
+        "N": 2
+      }
+    },
+    "N2O": {
+      "charge": 0,
+      "elements": {
+        "N": 2,
+        "O": 1
+      }
+    },
+    "N2O5": {
+      "charge": 0,
+      "elements": {
+        "N": 2,
+        "O": 5
+      }
+    },
+    "NO": {
+      "charge": 0,
+      "elements": {
+        "N": 1,
+        "O": 1
+      }
+    },
+    "NO2": {
+      "charge": 0,
+      "elements": {
+        "N": 1,
+        "O": 2
+      }
+    },
+    "NO3": {
+      "charge": 0,
+      "elements": {
+        "N": 1,
+        "O": 3
+      }
+    },
+    "O": {
+      "charge": 0,
+      "elements": {
+        "O": 1
+      }
+    },
+    "O1D": {
+      "charge": 0,
+      "elements": {
+        "O": 1
+      }
+    },
+    "O1S": {
+      "charge": 0,
+      "elements": {
+        "O": 1
+      }
+    },
+    "O2": {
+      "charge": 0,
+      "elements": {
+        "O": 2
+      }
+    },
+    "O2star": {
+      "charge": 0,
+      "elements": {
+        "O": 2
+      }
+    },
+    "O3": {
+      "charge": 0,
+      "elements": {
+        "O": 3
+      }
+    },
+    "OH": {
+      "charge": 0,
+      "elements": {
+        "H": 1,
+        "O": 1
+      }
+    }
+  },
+  "units": "concentrations molecules m-3, time s, T K; A_SI uses m3 rather than cm3; photons are not chemical atoms",
+  "unresolved": [
+    "Photoionization, electron energy distribution, ion transport and dissociative recombination require a separate sourced EUV/ion mechanism",
+    "VOC/carbon/halogen/sulfur chemistry and heterogeneous/aqueous reactions are outside this explicit neutral network",
+    "OH(v) Meinel bands and O2 singlet-state infrared/band emission are not spectrally resolved",
+    "Barth precursor branching is empirical and uncertain, not a fully known elementary network",
+    "Gas temperature is prescribed; reaction heating, cooling and a full thermochemical energy balance are not solved",
+    "HNO3+OH and several minor neutral channels are excluded pending an independently validated parameterization",
+    "Some third-body rates are low-pressure limits or N2-only collider evaluations; no unmeasured efficiencies are invented"
+  ]
+}

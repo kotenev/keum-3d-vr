@@ -80,6 +80,34 @@ def boundary_fixture(mode="reference_o2"):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_adaptive_evidence_requires_its_used_grid_source_and_per_band_bound(self):
+        value = experiment_fixture()
+        value["parameters"].update(spectral_grid_policy="source_adaptive", source_relative_tolerance=.01)
+        edges = (120.5, 181., 200., 240., 280., 300., 340., 400.)
+        solar_hash = value["source_binding"]["files_sha256"]["labs/concave/advanced/data/solar_reference.json"]
+        value["diagnostics"]["solar"] = {"source_adaptive_grid": {
+            "point_count": 3, "relative_tolerance": .01, "source_file_sha256": solar_hash,
+            "all_source_band_bounds_passed": True, "atmospheric_convergence_established": False,
+            "one_sided_physics_boundaries": True,
+            "bands": [{"interval_nm": list(edges[i:i+2]), "reference_energy_W_m2": 2.,
+                       "error_upper_bound_W_m2": .01, "relative_error_upper_bound": .005}
+                      for i in range(len(edges)-1)]}}
+        self.assertIs(artifacts.validate_experiment(value), value)
+        for change in (lambda d: d.update(point_count=4),
+                       lambda d: d.update(relative_tolerance=.02),
+                       lambda d: d.update(source_file_sha256="0"*64),
+                       lambda d: d.update(atmospheric_convergence_established=True),
+                       lambda d: d["bands"].pop(),
+                       lambda d: d["bands"][0].update(error_upper_bound_W_m2=.1)):
+            changed = copy.deepcopy(value)
+            change(changed["diagnostics"]["solar"]["source_adaptive_grid"])
+            with self.assertRaises(ValueError):
+                artifacts.validate_experiment(changed)
+        missing = copy.deepcopy(value)
+        del missing["diagnostics"]["solar"]
+        with self.assertRaises(ValueError):
+            artifacts.validate_experiment(missing)
+
     @classmethod
     def setUpClass(cls):
         cls.archive = json.loads((ROOT / "demos/atmosphere-gallery.json").read_bytes())

@@ -1,0 +1,177 @@
+{
+  "schema": "keum.independent-conservative-projection-review.v1",
+  "reviewed_files_sha256": {
+    "labs/concave/advanced/column_profiles.py": "eb00ed270132985b92d62630fcab26e678c03b11b59670f055487afedb6254d0",
+    "labs/concave/advanced/photodata.py": "f2762e2ddb42fb31ea8d0a751fa0dc9ae05475bbeb41bb62c933e493161c193b",
+    "labs/concave/advanced/settings.py": "56f03cdfd37d316cb7e247a516d43432945041252341bf09b24c8807ee350423",
+    "research_tools/atmosphere_convergence.py": "c5e111b8970f2cf9a18abf5c34a284bc8de51c8e40141e7c35edc377655bc4f9"
+  },
+  "all_passed": true,
+  "probes": [
+    {
+      "name": "constant_very_large_density",
+      "cell_means": [
+        1.0000000000000027e+25,
+        1.0000000000000025e+25,
+        1.0000000000000027e+25
+      ],
+      "reference_cell_means": [
+        1e+25,
+        1e+25,
+        1e+25
+      ],
+      "max_relative_error": 2.5769803776e-15,
+      "passed": true
+    },
+    {
+      "name": "near_constant_density",
+      "cell_means": [
+        1.0000000000000027e+25,
+        1.0000000000004362e+25,
+        1.0000000000009336e+25
+      ],
+      "reference_cell_means": [
+        1.0000000000000003e+25,
+        1.0000000000004377e+25,
+        1.0000000000009377e+25
+      ],
+      "max_relative_error": 4.080218931196174e-15,
+      "passed": true
+    },
+    {
+      "name": "large_contrast_both_directions",
+      "cell_means": [
+        2.171472409516288e-182,
+        1.5510517210831472e+97,
+        4.342944819032614e+197,
+        1.4476482730108551e+97
+      ],
+      "reference_cell_means": [
+        2.1714724095162647e-182,
+        1.5510517210830421e+97,
+        4.342944819032518e+197,
+        1.4476482730108394e+97
+      ],
+      "max_relative_error": 6.776139122953785e-14,
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_multiple_knots_non_aligned_cells",
+      "cell_means": [
+        1.4064324451622728e+20,
+        2.670371468424673e+20,
+        1.984888109730413e+20
+      ],
+      "reference_cell_means": [
+        1.4064324451622728e+20,
+        2.6703714684246724e+20,
+        1.9848881097304143e+20
+      ],
+      "max_relative_error": 6.603495650835557e-16,
+      "passed": true
+    },
+    {
+      "name": "local_coarse_fine_integral_commutation",
+      "results": [
+        {
+          "refinement": 2,
+          "max_relative_error": 4.398575790378003e-16
+        },
+        {
+          "refinement": 4,
+          "max_relative_error": 6.4927315087661835e-16
+        },
+        {
+          "refinement": 8,
+          "max_relative_error": 6.4927315087661835e-16
+        },
+        {
+          "refinement": 13,
+          "max_relative_error": 5.864767720504004e-16
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "analytic_aerosol_partial_columns_and_offset_invariance",
+      "column_integral": 1.0,
+      "max_partial_column_relative_error": 2.037938263467871e-16,
+      "offset_shift_max_relative_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "declared_domain_rejections",
+      "rejected_cases": [
+        "zero_native_value",
+        "negative_native_value",
+        "outside_support",
+        "nonascending_native"
+      ],
+      "passed": true
+    },
+    {
+      "name": "afgl_columns_independent_decimal_reference",
+      "results": [
+        {
+          "refinement": 1,
+          "column_errors": {
+            "air": 0.0,
+            "O3": 3.304715261284868e-16,
+            "O2": 5.835828272631952e-16,
+            "H2O": 3.6205631063848255e-16,
+            "CO2": 1.2031330938223596e-15,
+            "N2O": 6.494260015623982e-16
+          },
+          "mixture_closure_relative": 1.7202001382891516e-16
+        },
+        {
+          "refinement": 2,
+          "column_errors": {
+            "air": 6.505000592758351e-16,
+            "O3": 3.304715261284868e-16,
+            "O2": 1.9452760908773173e-16,
+            "H2O": 3.6205631063848255e-16,
+            "CO2": 1.5640730219690673e-15,
+            "N2O": 6.494260015623982e-16
+          },
+          "mixture_closure_relative": 1.6081299073162416e-16
+        },
+        {
+          "refinement": 4,
+          "column_errors": {
+            "air": 3.2525002963791753e-16,
+            "O3": 4.957072891927303e-16,
+            "O2": 1.9452760908773173e-16,
+            "H2O": 0.0,
+            "CO2": 1.3234464032045955e-15,
+            "N2O": 9.091964021873576e-16
+          },
+          "mixture_closure_relative": 1.7384007841781954e-16
+        },
+        {
+          "refinement": 8,
+          "column_errors": {
+            "air": 3.2525002963791753e-16,
+            "O3": 4.957072891927303e-16,
+            "O2": 5.835828272631952e-16,
+            "H2O": 0.0,
+            "CO2": 1.5640730219690673e-15,
+            "N2O": 9.091964021873576e-16
+          },
+          "mixture_closure_relative": 1.7060444786606236e-16
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "unchanged_gate_counterexamples",
+      "manufactured_p2_pass": true,
+      "nonmonotone_rejected": true,
+      "nonmonotone_reason": "oscillatory_sequence",
+      "large_gci_rejected": true,
+      "large_gci_percent": 69.44444444444444,
+      "passed": true
+    }
+  ],
+  "scope": "Independent profile projection and policy probes; no coupled atmospheric or observational validation claim"
+}

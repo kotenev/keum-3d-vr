@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_CORETYPE=Haswell PYTHONDONTWRITEBYTECODE=1 python -m unittest research_tools.test_atmosphere_spectral_diagnostics -v",
+      "core": "Haswell",
+      "log": "Haswell-portability-tests.log",
+      "log_sha256": "886ae3e36c21bc1724e0b821e02f38a4c8003d92c71f8473472c6b708fff65aa",
+      "seconds": 0.989,
+      "status": "passed",
+      "test_count": 21
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_CORETYPE=Nehalem PYTHONDONTWRITEBYTECODE=1 python -m unittest research_tools.test_atmosphere_spectral_diagnostics -v",
+      "core": "Nehalem",
+      "log": "Nehalem-portability-tests.log",
+      "log_sha256": "3315d4a69eb3cc2fbad74d7ff49484b45f2eb2558fdf7384ac64642f05584e73",
+      "seconds": 1.112,
+      "status": "passed",
+      "test_count": 21
+    }
+  ],
+  "production_sources_changed_by_this_check": false,
+  "schema": "keum.dot-kernel-portability-tests.v1",
+  "scope": "Additional targeted tests after the test-only portability fix; separate from the retained failed CI run and the unchanged controlled reintegration experiment.",
+  "test_source": "research_tools/test_atmosphere_spectral_diagnostics.py",
+  "test_source_sha256_at_log_collection": "25050d1b4a9981a6c8c521ed8d462565f6d79aa553753d4d1ca6455acf20dd84"
+}

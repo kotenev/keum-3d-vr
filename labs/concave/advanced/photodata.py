@@ -239,7 +239,7 @@ def integrate_photolysis(wavelengths_nm, cross_section_m2, quantum_yield, actini
     return np.trapezoid(arrays[0]*arrays[1]*arrays[2],w,axis=-1)
 
 
-def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temperature_policy="raise", return_diagnostics=False, refine=True):
+def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temperature_policy="raise", return_diagnostics=False, refine=True, discontinuity_policy="legacy"):
     """Compute branch-specific J[s-1], with a quadrature-resolution diagnostic.
 
     Refinement resolves sigma and Phi on a <=0.25 nm integration grid while
@@ -247,6 +247,8 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
     solar lines, clouds or absorption structure absent from the input spectrum.
     """
     w,t = _wave(wavelengths_nm),_temperatures(T_K)
+    if discontinuity_policy not in {"legacy", "one_sided"}:
+        raise ValueError("discontinuity_policy must be legacy or one_sided")
     flux = np.asarray(actinic_photon_flux_m2_s_nm,dtype=float)
     if flux.shape != (len(t),len(w)) or not np.isfinite(flux).all() or (flux<0).any():
         raise ValueError("actinic photon flux must have shape (Nz,Nlambda) and be finite/nonnegative")
@@ -260,6 +262,11 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
         dense = np.arange(w[0],w[-1],.25)
         ly = np.arange(max(w[0],121.3),min(w[-1],122.05),.025)
         boundaries = np.array([130,135,139,145,175.4,177.7,178.6,180.2,183,193,195.06,242.3,260,305,328,340,345.1,350,398,422,585,640])
+        if discontinuity_policy == "one_sided":
+            from .spectral import BREAKPOINTS_NM
+            boundaries = np.unique(np.r_[boundaries, BREAKPOINTS_NM])
+            boundaries = np.r_[np.nextafter(boundaries, -np.inf), boundaries,
+                               np.nextafter(boundaries, np.inf)]
         wf = np.unique(np.r_[w,dense,ly,boundaries[(boundaries>w[0])&(boundaries<w[-1])]])
         sf,_ = cross_sections(wf,t,temperature_policy=temperature_policy,return_diagnostics=True)
         qf,_ = quantum_yields(wf,t,temperature_policy=temperature_policy,return_diagnostics=True)
@@ -267,6 +274,7 @@ def photolysis_rates(wavelengths_nm, T_K, actinic_photon_flux_m2_s_nm, *, temper
         result = {k:integrate_photolysis(wf,sf[s],qf[k],ff) for k,s in PHOTOLYSIS_CHANNELS.items()}
     relative = {k:float(np.max(np.abs(coarse[k]-result[k])/np.maximum(result[k],1e-30))) for k in result}
     d["spectral_grid"] = {"input_points":len(w),"max_spacing_nm":float(np.max(np.diff(w))),"refined_quadrature":bool(refine),
+        "discontinuity_policy":discontinuity_policy,
         "coarse_relative_difference_by_channel":relative,"max_coarse_relative_difference":max(relative.values()),
         "meaning":"Quadrature diagnostic for the supplied linearly interpolated flux; not an error estimate for missing spectral structure or radiative transfer",
         "needs_finer_input_spectrum":bool(np.max(np.diff(w[w<=420]))>2) if np.count_nonzero(w<=420)>1 else False}
@@ -294,23 +302,35 @@ def solar_spectrum(wavelengths_nm, *, distance_AU=1., coverage_policy="raise"):
                            "outside_coverage_indices":np.flatnonzero(outside).tolist(),"resampling":"linear point interpolation; narrow solar lines require fine wavelength input"}}
 
 
-def reference_atmosphere(z_edges_m):
+def reference_atmosphere(z_edges_m, *, vertical_profile_policy="legacy_midpoint"):
     """AFGL midlatitude-winter background, layer centers within 0–100 km.
 
     This initializes an evolving experiment; it does not assert equilibrium.
     Temperature is interpolated linearly, positive densities logarithmically.
+    The legacy policy samples every field at the layer centre. The conservative
+    policy integrates the same piecewise log-linear number-density profiles
+    across all native knots in each layer. Temperature and diagnostic pressure
+    remain prescribed centre samples in both policies: no hydrostatic or thermal
+    adjustment, equation-of-state fitting, or new climatology is introduced.
     The remaining inert mixture is represented by N2; argon is not resolved.
     """
     z = np.asarray(z_edges_m,dtype=float)
     if z.ndim!=1 or len(z)<2 or not np.isfinite(z).all() or np.any(np.diff(z)<=0) or z[0]<0 or z[-1]>100000:
         raise ValueError("z_edges_m must ascend within the AFGL 0–100000 m domain")
+    if (not isinstance(vertical_profile_policy, str)
+            or vertical_profile_policy not in {"legacy_midpoint", "conservative"}):
+        raise ValueError("Unknown vertical_profile_policy")
     raw = _read("atmosphere_reference.json")
     centers = (z[:-1]+z[1:])/2
     zz = np.asarray(raw["altitude_m"])
     interp = lambda a: np.exp(np.interp(centers,zz,np.log(np.asarray(a))))
     t = np.interp(centers,zz,raw["T_K"])
-    air = interp(raw["air_number_density_m3"])
-    concentrations = {gas:interp(values) for gas,values in raw["concentrations_m3"].items()}
+    density = interp
+    if vertical_profile_policy == "conservative":
+        from .column_profiles import log_linear_cell_means
+        density = lambda values: log_linear_cell_means(zz, values, z)
+    air = density(raw["air_number_density_m3"])
+    concentrations = {gas:density(values) for gas,values in raw["concentrations_m3"].items()}
     concentrations["N2"] = air-sum(concentrations.values())
     if np.any(concentrations["N2"]<=0):
         raise ValueError("Invalid reference atmosphere mixture")
@@ -318,8 +338,18 @@ def reference_atmosphere(z_edges_m):
     # invented climatological observations. Users can supply other profiles.
     for gas in ["O","O1D","O1S","O2star","H","H2","OH","HO2","H2O2","NO","NO2","NO3","HONO","HNO3","HO2NO2","N2O5","N2O"]:
         concentrations.setdefault(gas,np.zeros_like(t))
-    return {"z_edges_m":z,"z_centers_m":centers,"T_K":t,"pressure_Pa":interp(raw["pressure_Pa"]),
+    result = {"z_edges_m":z,"z_centers_m":centers,"T_K":t,"pressure_Pa":interp(raw["pressure_Pa"]),
             "air_number_density_m3":air,"concentrations_m3":concentrations,
             "diagnostics":{"reference":raw["name"],"interpretation":raw["interpretation"],"initialization":raw["initialization"],
                            "upstream_column_correction":raw.get("upstream_column_correction",{}),
                            "pressure_vs_nkT_relative":float(np.max(np.abs(interp(raw["pressure_Pa"])-air*K_BOLTZMANN*t)/interp(raw["pressure_Pa"])))}}
+    if vertical_profile_policy == "conservative":
+        result["diagnostics"].update({
+            "vertical_profile_policy": vertical_profile_policy,
+            "number_density_representation": "Exact cell averages of the prescribed piecewise log-linear AFGL profiles, split at every native knot",
+            "temperature_representation": "Linear interpolation at cell centres; no cell averaging or thermal adjustment",
+            "pressure_representation": "Log-linear interpolation at cell centres, retained as diagnostic climatology; not reconstructed from cell-mean density",
+            "pressure_vs_nkT_scope": "Compares centre pressure with cell-mean number density times centre temperature; not a pointwise equation-of-state closure test",
+            "column_conservation_scope": "Each initialized species and background number-density column on the specified domain; nonlinear chemistry and absorption coefficients still require refinement",
+        })
+    return result

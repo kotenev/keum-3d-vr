@@ -75,8 +75,12 @@ def build_optics(config, z_edges_m, wavelengths_nm, temperature_K, air_number_de
     molecular = air_number_density_m3[:, None]*rayleigh_cross[None, :]
     # A prescribed aerosol climatology; its measured AOD/Angstrom/SSA/g can be
     # replaced by user inputs. This is not a prediction of aerosol composition.
-    aerosol_shape = np.exp(-z/1200)
-    aerosol_shape /= np.sum(aerosol_shape*dz)
+    if config.vertical_profile_policy == "conservative":
+        from .column_profiles import normalized_exponential_cell_means
+        aerosol_shape = normalized_exponential_cell_means(z_edges_m, 1200.0)
+    else:
+        aerosol_shape = np.exp(-z/1200)
+        aerosol_shape /= np.sum(aerosol_shape*dz)
     aerosol_ext = (aerosol_shape[:, None]*config.aerosol_optical_depth_550
                    *(wavelengths[None, :]/550)**(-config.aerosol_angstrom))
     aerosol_sca = aerosol_ext*config.aerosol_single_scattering_albedo
@@ -126,7 +130,7 @@ def build_optics(config, z_edges_m, wavelengths_nm, temperature_K, air_number_de
             value = value+cloud_sca[layer, wave]*np.interp(mu, grid, samples[wave])
         return value/total
 
-    return {
+    result = {
         "absorption_m_inv": absorption, "scattering_m_inv": scattering,
         "gas_absorption_m_inv": gas_absorption, "phase_function": phase_function,
         "cloud": cloud_meta,
@@ -137,6 +141,14 @@ def build_optics(config, z_edges_m, wavelengths_nm, temperature_K, air_number_de
             "aerosol": "prescribed Angstrom optical-depth law, SSA, HG asymmetry and 1.2 km scale height",
         },
     }
+    if config.vertical_profile_policy == "conservative":
+        result["diagnostics"]["aerosol_vertical_projection"] = {
+            "policy": config.vertical_profile_policy,
+            "scale_height_m": 1200.0,
+            "representation": "Exact cell averages of exp(-z/H), normalized analytically on the specified atmospheric domain",
+            "normalized_column_integral": float(np.dot(aerosol_shape, dz)),
+        }
+    return result
 
 
 def emission_spectrum(lines, wavelengths_nm, n_layers):
@@ -227,7 +239,8 @@ def run_experiment(value=None, *, progress=None):
     started = time.monotonic()
     initial_source_binding = source_binding()
     z_edges, wavelengths = config.grids()
-    reference = photodata.reference_atmosphere(z_edges)
+    reference = photodata.reference_atmosphere(
+        z_edges, vertical_profile_policy=config.vertical_profile_policy)
     temperature = np.asarray(reference["T_K"], float)
     air = np.asarray(reference["air_number_density_m3"], float)
     concentrations = {name: np.asarray(values, float).copy()

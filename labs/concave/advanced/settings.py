@@ -41,6 +41,7 @@ class Experiment:
     spectral_grid_policy: str = "legacy"
     source_relative_tolerance: float = 0.01
     vertical_refinement: int = 2
+    vertical_profile_policy: str = "legacy_midpoint"
     n_streams: int = 4
     direct_geometry: str = "spherical"
     upper_boundary_screen: str = "none"
@@ -91,6 +92,9 @@ class Experiment:
             raise ValueError("upper_boundary_screen must be none or reference_o2")
         if self.spectral_grid_policy not in {"legacy", "source_adaptive"}:
             raise ValueError("spectral_grid_policy must be legacy or source_adaptive")
+        if (not isinstance(self.vertical_profile_policy, str)
+                or self.vertical_profile_policy not in {"legacy_midpoint", "conservative"}):
+            raise ValueError("vertical_profile_policy must be legacy_midpoint or conservative")
         if self.temperature_policy not in {"raise", "clip"}:
             raise ValueError("Temperature policy must be raise or clip")
         bounds = {
@@ -142,6 +146,8 @@ class Experiment:
         if self.spectral_grid_policy == "legacy":
             value.pop("spectral_grid_policy")
             value.pop("source_relative_tolerance")
+        if self.vertical_profile_policy == "legacy_midpoint":
+            value.pop("vertical_profile_policy")
         return value
 
     def grids(self):

@@ -148,6 +148,7 @@ def load_task(directory, plan, name):
     raw = gzip.decompress(blob)
     checks = {
         "task": name, "status": "completed", "plan_sha256": plan["plan_sha256"],
+        "source_binding_sha256": plan["source_binding"]["sha256"],
         "compressed_sha256": sha(blob), "compressed_bytes": len(blob),
         "result_sha256": sha(raw), "result_bytes": len(raw),
     }

@@ -2,6 +2,8 @@
 
 The existing gallery supplies parameters only. Every scenario, refinement and
 component is newly calculated; no result is relabelled with a current hash.
+An explicit assembly-report path enables a separate assembly-only repair from
+complete validated checkpoints and preserves the original publication summary.
 """
 from __future__ import annotations
 import argparse
@@ -33,6 +35,19 @@ def save(path, raw):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('xb') as stream:
         stream.write(raw)
+
+
+def publication_bytes(packet):
+    """Render the same dictionary order that a reader obtains from the JSON file.
+
+    The viewer preserves dictionary order when embedding JSON. Rendering the
+    original insertion-order packet while saving a sorted gallery therefore
+    produces a different HTML file from a subsequent export of that gallery.
+    """
+    gallery = (json.dumps(json_ready(packet), ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False) + "\n").encode()
+    html, metadata = render_viewer(json.loads(gallery))
+    return gallery, html, metadata
 
 
 def validate_task_result(result, task, binding):
@@ -79,9 +94,19 @@ def worker(task, binding):
     return result
 
 
-def run(directory, workers, publish):
+def run(directory, workers, publish, *, assembly_report=None):
+    directory = Path(directory)
+    assembly_report = None if assembly_report is None else Path(assembly_report)
+    original_summary_path = directory/'summary.json'
+    if assembly_report is not None and assembly_report.resolve() == original_summary_path.resolve():
+        raise ValueError('Assembly report must not replace the original publication summary')
     directory.mkdir(parents=True, exist_ok=True)
     plan_path = directory/'plan.json'
+    original_summary_raw = None
+    if assembly_report is not None:
+        if not plan_path.exists() or not original_summary_path.exists():
+            raise ValueError('Assembly-only repair requires an existing plan and original summary')
+        original_summary_raw = original_summary_path.read_bytes()
     if plan_path.exists():
         plan = json.loads(plan_path.read_bytes())
         expected = digest(encoded({k:v for k,v in plan.items() if k != 'plan_sha256'}))
@@ -112,31 +137,38 @@ def run(directory, workers, publish):
         save(plan_path,encoded(plan))
     binding = plan['source_binding']
     results, records, pending = {}, {}, {}
+    checkpoint_hashes = {'plan.json': digest(plan_path.read_bytes())}
     for name, task in plan['tasks'].items():
         record_path, result_path = directory/'records'/f'{name}.json',directory/'results'/f'{name}.json.gz'
         if record_path.exists():
-            record = json.loads(record_path.read_bytes())
+            record_raw = record_path.read_bytes()
+            record = json.loads(record_raw)
             compressed = result_path.read_bytes()
             result = validate_checkpoint(name, task, record, compressed, plan)
             results[name],records[name] = result,record
+            checkpoint_hashes[record_path.relative_to(directory).as_posix()] = digest(record_raw)
+            checkpoint_hashes[result_path.relative_to(directory).as_posix()] = digest(compressed)
         else:
             if result_path.exists():
                 raise ValueError('Unrecorded partial result: '+str(result_path))
             pending[name] = task
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        futures={pool.submit(worker,task,binding):(name,time.monotonic()) for name,task in pending.items()}
-        for future in as_completed(futures):
-            name,started=futures[future]
-            result=future.result()
-            raw=encoded(result);compressed=gzip.compress(raw,mtime=0)
-            save(directory/'results'/f'{name}.json.gz',compressed)
-            record={'task':name,'plan_sha256':plan['plan_sha256'],'result_sha256':digest(raw),
-                    'compressed_sha256':digest(compressed),'result_bytes':len(raw),
-                    'completed_at_utc':datetime.now(timezone.utc).isoformat(),
-                    'submission_to_collection_s':time.monotonic()-started}
-            save(directory/'records'/f'{name}.json',encoded(record))
-            results[name],records[name]=result,record
-            print(json.dumps({'completed':name,'count':len(results),'total':len(plan['tasks'])}),flush=True)
+    if assembly_report is not None and pending:
+        raise ValueError('Assembly-only repair cannot calculate missing tasks: ' + ', '.join(sorted(pending)))
+    if pending:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures={pool.submit(worker,task,binding):(name,time.monotonic()) for name,task in pending.items()}
+            for future in as_completed(futures):
+                name,started=futures[future]
+                result=future.result()
+                raw=encoded(result);compressed=gzip.compress(raw,mtime=0)
+                save(directory/'results'/f'{name}.json.gz',compressed)
+                record={'task':name,'plan_sha256':plan['plan_sha256'],'result_sha256':digest(raw),
+                        'compressed_sha256':digest(compressed),'result_bytes':len(raw),
+                        'completed_at_utc':datetime.now(timezone.utc).isoformat(),
+                        'submission_to_collection_s':time.monotonic()-started}
+                save(directory/'records'/f'{name}.json',encoded(record))
+                results[name],records[name]=result,record
+                print(json.dumps({'completed':name,'count':len(results),'total':len(plan['tasks'])}),flush=True)
     if source_binding()!=binding:
         raise ValueError('Sources changed before publication assembly')
     runs={}
@@ -159,24 +191,51 @@ def run(directory, workers, publish):
             'components':results['components'],'observational_validation':False,
             'validation':{'coupled':refinement,'disort':json.loads(artifacts.DISORT_PATH.read_bytes())}}
     artifacts.validate_gallery(packet,expected_binding=binding)
-    gallery_bytes=(json.dumps(json_ready(packet),ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
-    html, viewer_metadata = render_viewer(packet)
+    gallery_bytes, html, viewer_metadata = publication_bytes(packet)
     summary={'schema':'keum.atmosphere-v22-publication.v1','plan_sha256':plan['plan_sha256'],
              'source_binding_sha256':binding['sha256'],'completed_tasks':len(results),
              'assembly_script_sha256':digest(Path(__file__).read_bytes()),
              'gallery_sha256':digest(gallery_bytes),'standalone_sha256':digest(html),
              'refinement':refinement,'records':records,
              'disort_note':'Gallery embeds the unchanged explicitly historical benchmark; a fresh v2.2 benchmark is retained in validation/disort-final.json.'}
-    target=directory/'summary.json'
+    target=original_summary_path if assembly_report is None else assembly_report
+    if assembly_report is not None:
+        original = json.loads(original_summary_raw)
+        if (original.get('schema') != 'keum.atmosphere-v22-publication.v1'
+                or original.get('plan_sha256') != plan['plan_sha256']
+                or original.get('source_binding_sha256') != binding['sha256']
+                or original.get('records') != records
+                or original.get('completed_tasks') != len(results)):
+            raise ValueError('Original publication summary does not match the validated checkpoints')
+        checkpoint_hashes['summary.json'] = digest(original_summary_raw)
+        for name, expected in checkpoint_hashes.items():
+            if digest((directory/name).read_bytes()) != expected:
+                raise ValueError('Publication evidence changed during assembly-only repair: ' + name)
+        summary.update(
+            schema='keum.atmosphere-v22-reassembly.v1', assembly_only=True,
+            numerical_calculations_executed=0, verified_checkpoint_files_sha256=checkpoint_hashes,
+            original_publication={'summary_sha256':digest(original_summary_raw),
+                'assembly_script_sha256':original['assembly_script_sha256'],
+                'gallery_sha256':original['gallery_sha256'],
+                'standalone_sha256':original['standalone_sha256']},
+            standalone_matches_serialized_gallery=True,
+            reason='Render the standalone from the exact serialized gallery dictionary order; physical checkpoints are unchanged.')
     if target.exists():
-        if target.read_bytes()!=encoded(summary):raise ValueError('Publication summary changed')
+        if target.read_bytes()!=encoded(summary):raise ValueError('Publication assembly report changed')
     else:save(target,encoded(summary))
     if publish:
         # These are generated publication targets. Historical raw data remain
         # in their original archive and in the new compressed checkpoints.
         (ROOT/'demos/atmosphere-gallery.json').write_bytes(gallery_bytes)
         (ROOT/'mkdocs/labs/atmosphere.html').write_bytes(html)
+        # Check the consumer's actual file-reading path, not an in-memory
+        # insertion-order packet. This is the browser preflight contract.
+        loaded = (ROOT/'demos/atmosphere-gallery.json').read_bytes()
+        reproduced, _ = render_viewer(json.loads(loaded))
+        if loaded != gallery_bytes or (ROOT/'mkdocs/labs/atmosphere.html').read_bytes() != reproduced:
+            raise ValueError('Published standalone does not match the loaded gallery')
     print(json.dumps({'completed_tasks':len(results),'published':publish,'source_binding':binding['sha256']}),flush=True)
+    return summary
 
 
 def main():
@@ -184,7 +243,9 @@ def main():
     p.add_argument('--directory',type=Path,required=True)
     p.add_argument('--workers',type=int,choices=(1,2),default=2)
     p.add_argument('--publish',action='store_true')
-    a=p.parse_args();run(a.directory,a.workers,a.publish)
+    p.add_argument('--assembly-report',type=Path,
+                   help='Assembly-only repair from complete checkpoints; save a separate report and preserve summary.json')
+    a=p.parse_args();run(a.directory,a.workers,a.publish,assembly_report=a.assembly_report)
 
 
 if __name__=='__main__':main()

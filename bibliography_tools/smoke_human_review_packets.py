@@ -10,15 +10,85 @@ from . import human_review_packets as human
 from .test_human_review_packets import HumanReviewTest, SNAPSHOT
 
 
+VIEWPORTS = ((320, 844), (390, 844), (1280, 900))
+DETAILS_STATES = ((False, "collapsed"), (True, "expanded"))
+
+
 def _report():
     return {"schema": "keum.human-review-ui-smoke.v1", "status": "failed", "stage": "not_started",
             "completed_checks": [], "page_errors": [], "unexpected_network_requests": [],
+            "layout_checks": [],
             "decision_export_uses_only_synthetic_fixture": True,
             "actual_human_reviews_created": 0, "real_ledger_written": False}
 
 
 def _error(error):
     return {"type": type(error).__name__, "message": str(error)}
+
+
+def check_layouts(page, report, scope):
+    """Retain measured layouts, including failures, without filling review fields."""
+    failures = []
+    for width, height in VIEWPORTS:
+        report["stage"] = f"{scope}_resize_{width}"
+        page.set_viewport_size({"width": width, "height": height})
+        for opened, state in DETAILS_STATES:
+            stage = f"{scope}_layout_{width}_{state}"
+            report["stage"] = stage
+            page.locator("details").evaluate_all(
+                "(elements, opened) => elements.forEach(element => { element.open = opened; })", opened)
+            measured = page.evaluate("""() => {
+                const root = document.documentElement, body = document.body;
+                const limit = root.clientWidth;
+                const offenders = [];
+                let offenderCount = 0;
+                for (const element of body.querySelectorAll('*:not(script):not(style)')) {
+                    const rect = element.getBoundingClientRect();
+                    if (!element.getClientRects().length || (!rect.width && !rect.height)) continue;
+                    const outside = rect.left < -1 || rect.right > limit + 1;
+                    const internal = element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1;
+                    if (!outside && !internal) continue;
+                    offenderCount++;
+                    if (offenders.length === 12) continue;
+                    offenders.push({
+                        element: element.tagName.toLowerCase(), id: element.id.slice(0, 100),
+                        classes: [...element.classList].slice(0, 3).map(value => value.slice(0, 80)),
+                        text_excerpt: (element.innerText || element.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 160),
+                        left: Math.round(rect.left * 100) / 100,
+                        right: Math.round(rect.right * 100) / 100,
+                        width: Math.round(rect.width * 100) / 100,
+                        client_width: element.clientWidth, scroll_width: element.scrollWidth,
+                        outside_viewport: outside, internal_overflow: internal
+                    });
+                }
+                return {
+                    viewport: {inner_width: innerWidth, inner_height: innerHeight},
+                    document: {client_width: root.clientWidth, scroll_width: root.scrollWidth,
+                               body_client_width: body.clientWidth, body_scroll_width: body.scrollWidth},
+                    details: {total: document.querySelectorAll('details').length,
+                              open: document.querySelectorAll('details[open]').length},
+                    offender_count: offenderCount, offenders
+                };
+            }""")
+            measured.update(scope=scope, requested_viewport={"width": width, "height": height}, details_state=state)
+            measured["passed"] = measured["document"]["scroll_width"] <= measured["document"]["client_width"]
+            report["layout_checks"].append(measured)
+            if measured["passed"]:
+                report["completed_checks"].append(stage)
+            else:
+                failures.append((stage, measured))
+    # Finish the matrix before rejecting overflow so a single retained report
+    # identifies whether it affects narrow, wide or expanded-details layouts.
+    if failures:
+        report["stage"] = failures[0][0]
+        summary = "; ".join(
+            f"{item['requested_viewport']['width']}px/{item['details_state']}: "
+            f"scroll={item['document']['scroll_width']}, client={item['document']['client_width']}"
+            for _, item in failures)
+        raise ValueError(f"{scope}_layout_overflows: {summary}")
+    report["stage"] = f"{scope}_restore_interaction_layout"
+    page.locator("details").evaluate_all("elements => elements.forEach(element => { element.open = false; })")
+    page.set_viewport_size({"width": 390, "height": 844})
 
 
 def run(executable=None, packet_dir=None, *, diagnostics=None):
@@ -98,12 +168,7 @@ def run(executable=None, packet_dir=None, *, diagnostics=None):
                 if page.locator(".card").count() != expected:
                     raise ValueError("real_packet_card_count_differs_from_json")
                 report["completed_checks"].append("real_packet_card_count")
-                for width, height in ((390, 844), (1280, 900)):
-                    report["stage"] = f"real_packet_layout_{width}"
-                    page.set_viewport_size({"width": width, "height": height})
-                    if not page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"):
-                        raise ValueError("real_packet_layout_overflows")
-                    report["completed_checks"].append(f"real_packet_layout_{width}")
+                check_layouts(page, report, "real_packet")
                 report["stage"] = "real_packet_blank_identity_and_decisions"
                 if any(page.locator("#" + name).input_value() for name in ("reviewer-id", "reviewer-name", "independence")):
                     raise ValueError("real_packet_reviewer_identity_was_prefilled")
@@ -123,6 +188,8 @@ def run(executable=None, packet_dir=None, *, diagnostics=None):
                                       "rendered_passage_cards": page.locator(".card").count(),
                                       "blank_identity_and_decisions_verified": True, "mobile_width": 390,
                                       "desktop_width": 1280, "search_filter_passed": True,
+                                      "checked_viewport_widths": [width for width, _ in VIEWPORTS],
+                                      "checked_details_states": [state for _, state in DETAILS_STATES],
                                       "decisions_exported": 0, "readonly": True}
                 report["real_packet_readonly_check"] = real_packet_result
                 page.set_viewport_size({"width": 390, "height": 844})
@@ -131,10 +198,7 @@ def run(executable=None, packet_dir=None, *, diagnostics=None):
             if page.locator(".card").count() != 1:
                 raise ValueError("synthetic_review_card_not_rendered")
             report["completed_checks"].append("synthetic_card_count")
-            report["stage"] = "synthetic_layout_390"
-            if not page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"):
-                raise ValueError("mobile_layout_overflows")
-            report["completed_checks"].append("synthetic_layout_390")
+            check_layouts(page, report, "synthetic")
             report["stage"] = "synthetic_empty_attestation"
             page.locator("#export").click()
             if "три явных подтверждения" not in page.locator("#message").inner_text():
@@ -166,11 +230,6 @@ def run(executable=None, packet_dir=None, *, diagnostics=None):
                 raise ValueError("review_search_does_not_filter")
             page.locator("#search").fill("")
             report["completed_checks"].append("synthetic_search")
-            report["stage"] = "synthetic_layout_1280"
-            page.set_viewport_size({"width": 1280, "height": 900})
-            if not page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"):
-                raise ValueError("desktop_layout_overflows")
-            report["completed_checks"].append("synthetic_layout_1280")
             report["stage"] = "browser_errors_and_network"
             if errors or blocked_requests:
                 raise ValueError("review_ui_error_or_unexpected_network_request")
@@ -180,6 +239,8 @@ def run(executable=None, packet_dir=None, *, diagnostics=None):
             report["stage"] = "stop_playwright"
         report.update(real_packet_readonly_check=real_packet_result,
                       mobile_width=390, desktop_width=1280, synthetic_cards_rendered=1,
+                      checked_viewport_widths=[width for width, _ in VIEWPORTS],
+                      checked_details_states=[state for _, state in DETAILS_STATES],
                       synthetic_exported_decisions_validated=len(decisions), empty_attestation_blocked=True,
                       search_filter_passed=True)
     except Exception as error:

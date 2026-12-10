@@ -45,6 +45,14 @@ class BrowserSmokeReportingTests(unittest.TestCase):
         self.assertEqual(report["actual_human_reviews_created"], 0)
         self.assertIs(report["real_ledger_written"], False)
 
+    def layout_measurement(self, client_width, scroll_width=None, *, opened=0, offenders=None):
+        return {"viewport": {"inner_width": client_width, "inner_height": 844},
+                "document": {"client_width": client_width,
+                             "scroll_width": scroll_width if scroll_width is not None else client_width,
+                             "body_client_width": client_width, "body_scroll_width": client_width},
+                "details": {"total": 2, "open": opened},
+                "offender_count": len(offenders or []), "offenders": offenders or []}
+
     def test_missing_playwright_is_a_saved_failure_before_fixture_setup(self):
         original_import = builtins.__import__
 
@@ -94,7 +102,8 @@ class BrowserSmokeReportingTests(unittest.TestCase):
     def test_exception_during_ui_check_retains_only_checks_that_completed(self):
         modules, runtime, _, page = self.browser_stub()
         page.locator.return_value.count.return_value = 1
-        page.evaluate.return_value = True
+        page.evaluate.side_effect = [self.layout_measurement(width, opened=opened)
+                                     for width in (320, 390, 1280) for opened in (0, 2)]
         page.locator.return_value.click.side_effect = RuntimeError("export control failed")
         with mock.patch.dict(sys.modules, modules):
             self.assertEqual(self.invoke("--executable-path", "/mock/system/chromium"), 1)
@@ -103,13 +112,61 @@ class BrowserSmokeReportingTests(unittest.TestCase):
         self.assertEqual(report["status"], "failed")
         self.assertEqual(report["stage"], "synthetic_empty_attestation")
         self.assertEqual(report["failure"], {"type": "RuntimeError", "message": "export control failed"})
-        self.assertEqual(report["completed_checks"], ["synthetic_card_count", "synthetic_layout_390"])
+        self.assertEqual(report["completed_checks"], ["synthetic_card_count", *[
+            f"synthetic_layout_{width}_{state}"
+            for width in (320, 390, 1280) for state in ("collapsed", "expanded")]])
+        self.assertEqual(len(report["layout_checks"]), 6)
+        self.assertTrue(all(check["passed"] for check in report["layout_checks"]))
         self.assertNotIn("synthetic_exported_decisions_validated", report)
         self.assertEqual(report["browser_runtime"], {
             "kind": "explicit_executable", "requested_executable_path": "/mock/system/chromium",
             "executable_path": "/mock/system/chromium", "playwright_reported_executable_path": "/mock/playwright/chromium",
             "browser_version": "999.0.0.0-test-fixture",
             "launch_succeeded": True})
+        self.assert_no_real_review(report)
+
+    def test_overflow_saves_dimensions_and_offenders_for_the_complete_layout_matrix(self):
+        modules, _, _, page = self.browser_stub()
+        page.locator.return_value.count.return_value = 1
+        offender = {"element": "p", "id": "", "classes": ["meta"],
+                    "text_excerpt": "synthetic-long-item-id", "left": 20, "right": 620,
+                    "width": 600, "client_width": 280, "scroll_width": 600,
+                    "outside_viewport": True, "internal_overflow": True}
+        samples = [self.layout_measurement(width, opened=opened)
+                   for width in (320, 390, 1280) for opened in (0, 2)]
+        samples[1] = self.layout_measurement(320, 620, opened=2, offenders=[offender])
+        page.evaluate.side_effect = samples
+        with mock.patch.dict(sys.modules, modules):
+            self.assertEqual(self.invoke(), 1)
+        report = self.saved()
+        self.assertEqual(report["stage"], "synthetic_layout_320_expanded")
+        self.assertEqual(report["failure"], {
+            "type": "ValueError", "message": "synthetic_layout_overflows: 320px/expanded: scroll=620, client=320"})
+        checks = report["layout_checks"]
+        self.assertEqual([(row["requested_viewport"]["width"], row["details_state"]) for row in checks],
+                         [(width, state) for width in (320, 390, 1280) for state in ("collapsed", "expanded")])
+        self.assertEqual(checks[1]["offenders"], [offender])
+        self.assertEqual(checks[1]["details"], {"total": 2, "open": 2})
+        self.assertEqual(checks[1]["document"]["scroll_width"], 620)
+        self.assertFalse(checks[1]["passed"])
+        self.assertNotIn("synthetic_layout_320_expanded", report["completed_checks"])
+        self.assertIn("synthetic_layout_1280_expanded", report["completed_checks"])
+        page.locator.return_value.click.assert_not_called()
+        self.assert_no_real_review(report)
+
+    def test_layout_measurement_error_retains_earlier_measurements_and_original_failure(self):
+        modules, _, _, page = self.browser_stub()
+        page.locator.return_value.count.return_value = 1
+        page.evaluate.side_effect = [self.layout_measurement(320), RuntimeError("layout measurement failed")]
+        with mock.patch.dict(sys.modules, modules):
+            self.assertEqual(self.invoke(), 1)
+        report = self.saved()
+        self.assertEqual(report["stage"], "synthetic_layout_320_expanded")
+        self.assertEqual(report["failure"], {"type": "RuntimeError", "message": "layout measurement failed"})
+        self.assertEqual(report["completed_checks"], ["synthetic_card_count", "synthetic_layout_320_collapsed"])
+        self.assertEqual(len(report["layout_checks"]), 1)
+        self.assertTrue(report["layout_checks"][0]["passed"])
+        page.locator.return_value.click.assert_not_called()
         self.assert_no_real_review(report)
 
     def test_cleanup_error_does_not_replace_the_original_failure(self):

@@ -17,6 +17,10 @@ class SourceReviewReplayTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         shutil.copytree(module.ROOT / "data", self.root / "data")
+        # This suite exercises the published 93-row checkpoint; the current
+        # append-only extension is tested by bibliography_tools.test_replay.
+        historical = module.ROOT / "data/bibliography_remediation_2026-12-10/baseline/predecessor/data/page_attributions.json"
+        (self.root / "data/page_attributions.json").write_bytes(historical.read_bytes())
         self.path = self.root / module.DEFAULT_BUNDLE
         self.bundle = json.loads(self.path.read_bytes())
         self.baseline = json.loads(gzip.decompress((self.root / self.bundle["inputs"]["baseline"]["path"]).read_bytes()))

@@ -1,0 +1,62 @@
+{
+  "schema": "keum.bibliography-local-validation.v1",
+  "recorded_at": "2026-12-10T07:41:57.478769+00:00",
+  "source_commit": "521876f6352503f22e0068b35a3ea98ee92d4189",
+  "source_state": "working_tree_bytes",
+  "test_runs": [
+    {
+      "log": "concept-tests.log",
+      "tests": 708,
+      "seconds": 89.875,
+      "result": "passed"
+    },
+    {
+      "log": "knowledge-tests-configured.log",
+      "tests": 63,
+      "seconds": 0.505,
+      "result": "passed"
+    },
+    {
+      "log": "historical-preflight.log",
+      "tests": 15,
+      "seconds": 3.182,
+      "result": "passed"
+    },
+    {
+      "log": "historical-regression.log",
+      "tests": 64,
+      "seconds": 47.282,
+      "result": "passed"
+    },
+    {
+      "log": "new-tests-final.log",
+      "tests": 59,
+      "seconds": 9.346,
+      "result": "passed"
+    }
+  ],
+  "test_count_policy": "Individual run populations overlap; these numbers are not summed as distinct tests.",
+  "documentation": {
+    "command": "mkdocs build --strict",
+    "status": "passed",
+    "log": "docs-build.log"
+  },
+  "offline_remediation": {
+    "status": "verified",
+    "report": "verification.json"
+  },
+  "initial_local_knowledge_run": {
+    "status": "failed",
+    "errors": 3,
+    "reason": "Required workflow environment PYTHONPATH=concept_engine was absent; configured rerun passed unchanged code.",
+    "original_log": "knowledge-tests.log"
+  },
+  "browser": {
+    "status": "pending_CI",
+    "local_execution": "not_run",
+    "reason": "Chromium binary is unavailable locally; Playwright browser download returned HTTP403. The dedicated workflow requires the actual browser smoke."
+  },
+  "human_reviews_created": 0,
+  "scientific_claims_approved": 0,
+  "model_inference_performed_in_local_validation": false
+}

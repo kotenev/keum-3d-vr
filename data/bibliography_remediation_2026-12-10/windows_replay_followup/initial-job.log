@@ -1,0 +1,299 @@
+﻿2026-12-10T18:28:15.8975641Z Current runner version: '2.338.2'
+2026-12-10T18:28:15.9001989Z ##[group]Runner Image Provisioner
+2026-12-10T18:28:15.9002736Z Hosted Compute Agent
+2026-12-10T18:28:15.9003229Z Version: 20261111.635
+2026-12-10T18:28:15.9003797Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T18:28:15.9004430Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T18:28:15.9005026Z Worker ID: {20dcb077-b9fd-415c-b432-c38e97d2801f}
+2026-12-10T18:28:15.9005649Z Region: westcentralus
+2026-12-10T18:28:15.9006134Z Cloud: Azure
+2026-12-10T18:28:15.9006603Z ##[endgroup]
+2026-12-10T18:28:15.9007810Z ##[group]Operating System
+2026-12-10T18:28:15.9008381Z Microsoft Windows Server 2025
+2026-12-10T18:28:15.9008911Z 10.0.26100
+2026-12-10T18:28:15.9009416Z Datacenter
+2026-12-10T18:28:15.9009875Z ##[endgroup]
+2026-12-10T18:28:15.9010341Z ##[group]Runner Image
+2026-12-10T18:28:15.9010831Z Image: windows-2025-vs2026
+2026-12-10T18:28:15.9011419Z Version: 20261129.326.1
+2026-12-10T18:28:15.9012870Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-10T18:28:15.9014328Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-10T18:28:15.9015162Z ##[endgroup]
+2026-12-10T18:28:15.9016182Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T18:28:15.9017874Z Contents: read
+2026-12-10T18:28:15.9018446Z Metadata: read
+2026-12-10T18:28:15.9018917Z ##[endgroup]
+2026-12-10T18:28:15.9021478Z Secret source: Actions
+2026-12-10T18:28:15.9022261Z Cache mode: write
+2026-12-10T18:28:15.9022909Z Prepare workflow directory
+2026-12-10T18:28:15.9412052Z Prepare all required actions
+2026-12-10T18:28:15.9479225Z Getting action download info
+2026-12-10T18:28:16.2858521Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T18:28:16.4558939Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-10T18:28:16.8549346Z Complete job name: windows-editorial
+2026-12-10T18:28:17.1007409Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-10T18:28:17.1008702Z with:
+2026-12-10T18:28:17.1009062Z   repository: kotenev/keum-3d-vr
+2026-12-10T18:28:17.1013234Z   token: ***
+2026-12-10T18:28:17.1013578Z   ssh-strict: true
+2026-12-10T18:28:17.1013945Z   ssh-user: git
+2026-12-10T18:28:17.1014300Z   persist-credentials: true
+2026-12-10T18:28:17.1014687Z   clean: true
+2026-12-10T18:28:17.1015033Z   sparse-checkout-cone-mode: true
+2026-12-10T18:28:17.1015452Z   fetch-depth: 1
+2026-12-10T18:28:17.1015782Z   fetch-tags: false
+2026-12-10T18:28:17.1016141Z   show-progress: true
+2026-12-10T18:28:17.1016502Z   lfs: false
+2026-12-10T18:28:17.1016814Z   submodules: false
+2026-12-10T18:28:17.1017162Z   set-safe-directory: true
+2026-12-10T18:28:17.1017552Z   allow-unsafe-pr-checkout: false
+2026-12-10T18:28:17.1018202Z env:
+2026-12-10T18:28:17.1018594Z   PYTHONUTF8: 1
+2026-12-10T18:28:17.1018920Z ##[endgroup]
+2026-12-10T18:28:17.2540730Z Syncing repository: kotenev/keum-3d-vr
+2026-12-10T18:28:17.2542428Z ##[group]Getting Git version info
+2026-12-10T18:28:17.2542977Z Working directory is 'D:\a\keum-3d-vr\keum-3d-vr'
+2026-12-10T18:28:17.3256933Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T18:28:18.2274899Z git version 2.56.1.windows.1
+2026-12-10T18:28:18.2327158Z ##[endgroup]
+2026-12-10T18:28:18.2343741Z Temporarily overriding HOME='D:\a\_temp\6e245376-99b5-4240-9daa-28617bc6459a' before making global git config changes
+2026-12-10T18:28:18.2345935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T18:28:18.2352766Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\keum-3d-vr\keum-3d-vr
+2026-12-10T18:28:18.3745931Z Deleting the contents of 'D:\a\keum-3d-vr\keum-3d-vr'
+2026-12-10T18:28:18.3750649Z ##[group]Determining repository object format
+2026-12-10T18:28:18.3754607Z ##[endgroup]
+2026-12-10T18:28:18.3755731Z ##[group]Initializing the repository
+2026-12-10T18:28:18.3761432Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\keum-3d-vr\keum-3d-vr
+2026-12-10T18:28:18.5398235Z Initialized empty Git repository in D:/a/keum-3d-vr/keum-3d-vr/.git/
+2026-12-10T18:28:18.5445242Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/kotenev/keum-3d-vr
+2026-12-10T18:28:18.6541764Z ##[endgroup]
+2026-12-10T18:28:18.6543478Z ##[group]Disabling automatic garbage collection
+2026-12-10T18:28:18.6550601Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-10T18:28:18.6910386Z ##[endgroup]
+2026-12-10T18:28:18.6911825Z ##[group]Setting up auth
+2026-12-10T18:28:18.6912863Z Removing SSH command configuration
+2026-12-10T18:28:18.6919982Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T18:28:18.7275472Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T18:28:22.2672065Z Removing HTTP extra header
+2026-12-10T18:28:22.2685195Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T18:28:22.3042623Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T18:28:22.8355689Z Removing includeIf entries pointing to credentials config files
+2026-12-10T18:28:22.8365214Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T18:28:22.8719248Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-10T18:28:23.4028820Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-10T18:28:23.4393037Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git.path D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:28:23.4747578Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:28:23.5349384Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:28:23.5716338Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:28:23.6088669Z ##[endgroup]
+2026-12-10T18:28:23.6089279Z ##[group]Fetching the repository
+2026-12-10T18:28:23.6099628Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aadda628f338487ccc2318c8f3394b56657572a1:refs/remotes/pull/16/merge
+2026-12-10T18:28:45.4668091Z From https://github.com/kotenev/keum-3d-vr
+2026-12-10T18:28:45.4714263Z  * [new ref]         aadda628f338487ccc2318c8f3394b56657572a1 -> pull/16/merge
+2026-12-10T18:28:45.4716623Z ##[endgroup]
+2026-12-10T18:28:45.4717153Z ##[group]Determining the checkout info
+2026-12-10T18:28:45.4717986Z ##[endgroup]
+2026-12-10T18:28:45.4728143Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-10T18:28:45.5554430Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-10T18:28:45.5914477Z ##[group]Checking out the ref
+2026-12-10T18:28:45.5924156Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/16/merge
+2026-12-10T18:28:46.8304250Z Updating files:  25% (959/3773)
+2026-12-10T18:28:46.8415303Z Updating files:  26% (981/3773)
+2026-12-10T18:28:46.8989130Z Updating files:  27% (1019/3773)
+2026-12-10T18:28:46.9146731Z Updating files:  28% (1057/3773)
+2026-12-10T18:28:46.9607458Z Updating files:  29% (1095/3773)
+2026-12-10T18:28:46.9854806Z Updating files:  30% (1132/3773)
+2026-12-10T18:28:47.0174417Z Updating files:  31% (1170/3773)
+2026-12-10T18:28:47.0456942Z Updating files:  32% (1208/3773)
+2026-12-10T18:28:47.0596289Z Updating files:  33% (1246/3773)
+2026-12-10T18:28:47.0750300Z Updating files:  34% (1283/3773)
+2026-12-10T18:28:47.0860313Z Updating files:  35% (1321/3773)
+2026-12-10T18:28:47.1042906Z Updating files:  36% (1359/3773)
+2026-12-10T18:28:47.1408068Z Updating files:  37% (1397/3773)
+2026-12-10T18:28:47.1540172Z Updating files:  38% (1434/3773)
+2026-12-10T18:28:47.1639795Z Updating files:  39% (1472/3773)
+2026-12-10T18:28:47.2089256Z Updating files:  40% (1510/3773)
+2026-12-10T18:28:47.2249699Z Updating files:  41% (1547/3773)
+2026-12-10T18:28:47.2374779Z Updating files:  42% (1585/3773)
+2026-12-10T18:28:47.2502240Z Updating files:  43% (1623/3773)
+2026-12-10T18:28:47.2633166Z Updating files:  44% (1661/3773)
+2026-12-10T18:28:47.2944599Z Updating files:  45% (1698/3773)
+2026-12-10T18:28:47.3169718Z Updating files:  46% (1736/3773)
+2026-12-10T18:28:47.3356460Z Updating files:  47% (1774/3773)
+2026-12-10T18:28:47.4094381Z Updating files:  48% (1812/3773)
+2026-12-10T18:28:47.4212887Z Updating files:  49% (1849/3773)
+2026-12-10T18:28:47.4353983Z Updating files:  50% (1887/3773)
+2026-12-10T18:28:47.4475385Z Updating files:  51% (1925/3773)
+2026-12-10T18:28:47.4579733Z Updating files:  52% (1962/3773)
+2026-12-10T18:28:47.4696436Z Updating files:  53% (2000/3773)
+2026-12-10T18:28:47.4999745Z Updating files:  54% (2038/3773)
+2026-12-10T18:28:47.5112519Z Updating files:  55% (2076/3773)
+2026-12-10T18:28:47.5459217Z Updating files:  56% (2113/3773)
+2026-12-10T18:28:47.5632624Z Updating files:  57% (2151/3773)
+2026-12-10T18:28:47.5725557Z Updating files:  58% (2189/3773)
+2026-12-10T18:28:47.5991099Z Updating files:  59% (2227/3773)
+2026-12-10T18:28:47.6232472Z Updating files:  60% (2264/3773)
+2026-12-10T18:28:47.6409914Z Updating files:  61% (2302/3773)
+2026-12-10T18:28:47.6784327Z Updating files:  62% (2340/3773)
+2026-12-10T18:28:47.6999463Z Updating files:  62% (2359/3773)
+2026-12-10T18:28:47.7119570Z Updating files:  63% (2377/3773)
+2026-12-10T18:28:47.7252185Z Updating files:  64% (2415/3773)
+2026-12-10T18:28:47.7457334Z Updating files:  65% (2453/3773)
+2026-12-10T18:28:47.7732695Z Updating files:  66% (2491/3773)
+2026-12-10T18:28:47.7900419Z Updating files:  67% (2528/3773)
+2026-12-10T18:28:47.8503483Z Updating files:  68% (2566/3773)
+2026-12-10T18:28:47.8617604Z Updating files:  69% (2604/3773)
+2026-12-10T18:28:47.8728652Z Updating files:  70% (2642/3773)
+2026-12-10T18:28:47.8840403Z Updating files:  71% (2679/3773)
+2026-12-10T18:28:47.9008105Z Updating files:  72% (2717/3773)
+2026-12-10T18:28:47.9248499Z Updating files:  73% (2755/3773)
+2026-12-10T18:28:47.9423440Z Updating files:  74% (2793/3773)
+2026-12-10T18:28:48.0107081Z Updating files:  75% (2830/3773)
+2026-12-10T18:28:48.0212492Z Updating files:  76% (2868/3773)
+2026-12-10T18:28:48.0310295Z Updating files:  77% (2906/3773)
+2026-12-10T18:28:48.0419787Z Updating files:  78% (2943/3773)
+2026-12-10T18:28:48.0572307Z Updating files:  79% (2981/3773)
+2026-12-10T18:28:48.0811311Z Updating files:  80% (3019/3773)
+2026-12-10T18:28:48.0987259Z Updating files:  81% (3057/3773)
+2026-12-10T18:28:48.3553759Z Updating files:  82% (3094/3773)
+2026-12-10T18:28:48.3665736Z Updating files:  83% (3132/3773)
+2026-12-10T18:28:48.3788585Z Updating files:  84% (3170/3773)
+2026-12-10T18:28:48.3932826Z Updating files:  85% (3208/3773)
+2026-12-10T18:28:48.4089629Z Updating files:  86% (3245/3773)
+2026-12-10T18:28:48.4579851Z Updating files:  87% (3283/3773)
+2026-12-10T18:28:48.4668522Z Updating files:  88% (3321/3773)
+2026-12-10T18:28:48.4787713Z Updating files:  89% (3358/3773)
+2026-12-10T18:28:48.4877494Z Updating files:  90% (3396/3773)
+2026-12-10T18:28:48.5024801Z Updating files:  91% (3434/3773)
+2026-12-10T18:28:48.5540253Z Updating files:  92% (3472/3773)
+2026-12-10T18:28:48.5650705Z Updating files:  93% (3509/3773)
+2026-12-10T18:28:48.5774659Z Updating files:  94% (3547/3773)
+2026-12-10T18:28:48.5978953Z Updating files:  95% (3585/3773)
+2026-12-10T18:28:48.6078912Z Updating files:  96% (3623/3773)
+2026-12-10T18:28:48.6176281Z Updating files:  97% (3660/3773)
+2026-12-10T18:28:48.6266960Z Updating files:  98% (3698/3773)
+2026-12-10T18:28:48.6417944Z Updating files:  99% (3736/3773)
+2026-12-10T18:28:48.6418236Z Updating files: 100% (3773/3773)
+2026-12-10T18:28:48.6418475Z Updating files: 100% (3773/3773), done.
+2026-12-10T18:28:48.6551626Z Note: switching to 'refs/remotes/pull/16/merge'.
+2026-12-10T18:28:48.6552394Z 
+2026-12-10T18:28:48.6552605Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T18:28:48.6553051Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T18:28:48.6553451Z state without impacting any branches by switching back to a branch.
+2026-12-10T18:28:48.6553674Z 
+2026-12-10T18:28:48.6553834Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T18:28:48.6554197Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T18:28:48.6554412Z 
+2026-12-10T18:28:48.6554521Z   git switch -c <new-branch-name>
+2026-12-10T18:28:48.6554676Z 
+2026-12-10T18:28:48.6554759Z Or undo this operation with:
+2026-12-10T18:28:48.6554901Z 
+2026-12-10T18:28:48.6554970Z   git switch -
+2026-12-10T18:28:48.6555076Z 
+2026-12-10T18:28:48.6555257Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T18:28:48.6555518Z 
+2026-12-10T18:28:48.6556093Z HEAD is now at aadda62 Merge 652c1d255a6fc31e4b6059380c34eef22648fe36 into 521876f6352503f22e0068b35a3ea98ee92d4189
+2026-12-10T18:28:48.7186941Z ##[endgroup]
+2026-12-10T18:28:48.7584641Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-10T18:28:48.7916198Z aadda628f338487ccc2318c8f3394b56657572a1
+2026-12-10T18:28:48.8399036Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-10T18:28:48.8399444Z with:
+2026-12-10T18:28:48.8399645Z   python-version: 3.12
+2026-12-10T18:28:48.8399860Z   check-latest: false
+2026-12-10T18:28:48.8402194Z   token: ***
+2026-12-10T18:28:48.8402502Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-10T18:28:48.8402843Z   update-environment: true
+2026-12-10T18:28:48.8403054Z   allow-prereleases: false
+2026-12-10T18:28:48.8403252Z   freethreaded: false
+2026-12-10T18:28:48.8403439Z env:
+2026-12-10T18:28:48.8403621Z   PYTHONUTF8: 1
+2026-12-10T18:28:48.8403804Z ##[endgroup]
+2026-12-10T18:28:48.9793285Z ##[group]Installed versions
+2026-12-10T18:28:49.0100072Z Successfully set up CPython (3.12.10)
+2026-12-10T18:28:49.0101001Z ##[endgroup]
+2026-12-10T18:28:49.0406056Z ##[group]Run python -m unittest concept_engine.test_editorial_review concept_engine.test_editorial_workbench -v
+2026-12-10T18:28:49.0406854Z [36;1mpython -m unittest concept_engine.test_editorial_review concept_engine.test_editorial_workbench -v[0m
+2026-12-10T18:28:49.1661892Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-10T18:28:49.1662603Z env:
+2026-12-10T18:28:49.1662785Z   PYTHONUTF8: 1
+2026-12-10T18:28:49.1663041Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:49.1663468Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-10T18:28:49.1663960Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:49.1664634Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:49.1664985Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:49.1665288Z ##[endgroup]
+2026-12-10T18:28:54.6149325Z test_actual_repository_packet_covers_passages_and_pending_claims_without_network (concept_engine.test_editorial_review.EditorialReviewTest.test_actual_repository_packet_covers_passages_and_pending_claims_without_network) ... ok
+2026-12-10T18:28:54.7132681Z test_api_computes_file_hashes_from_required_original_bytes (concept_engine.test_editorial_review.EditorialReviewTest.test_api_computes_file_hashes_from_required_original_bytes) ... ok
+2026-12-10T18:28:54.7410923Z test_append_is_atomic_and_never_promotes_canonical_records (concept_engine.test_editorial_review.EditorialReviewTest.test_append_is_atomic_and_never_promotes_canonical_records) ... ok
+2026-12-10T18:28:54.7538068Z test_cached_input_objects_or_hashes_cannot_replace_current_source_bytes (concept_engine.test_editorial_review.EditorialReviewTest.test_cached_input_objects_or_hashes_cannot_replace_current_source_bytes) ... ok
+2026-12-10T18:28:54.7663086Z test_claim_cannot_borrow_unrelated_evidence_or_duplicate_item_identity (concept_engine.test_editorial_review.EditorialReviewTest.test_claim_cannot_borrow_unrelated_evidence_or_duplicate_item_identity) ... ok
+2026-12-10T18:28:54.8126895Z test_date_window_and_human_independence_attestations_are_explicit (concept_engine.test_editorial_review.EditorialReviewTest.test_date_window_and_human_independence_attestations_are_explicit) ... ok
+2026-12-10T18:28:54.8393778Z test_each_of_the_four_input_files_makes_packet_stale_when_changed (concept_engine.test_editorial_review.EditorialReviewTest.test_each_of_the_four_input_files_makes_packet_stale_when_changed) ... ok
+2026-12-10T18:28:54.8842474Z test_exact_source_url_and_hash_are_required_for_non_deferred_decisions (concept_engine.test_editorial_review.EditorialReviewTest.test_exact_source_url_and_hash_are_required_for_non_deferred_decisions) ... ok
+2026-12-10T18:28:54.9118384Z test_ledger_checks_tampering_chain_and_actual_packet_binding (concept_engine.test_editorial_review.EditorialReviewTest.test_ledger_checks_tampering_chain_and_actual_packet_binding) ... ok
+2026-12-10T18:28:54.9422020Z test_outputs_cannot_alias_input_via_path_hardlink_or_symlink (concept_engine.test_editorial_review.EditorialReviewTest.test_outputs_cannot_alias_input_via_path_hardlink_or_symlink) ... ok
+2026-12-10T18:28:54.9519493Z test_packet_and_template_contain_bound_material_but_no_approvals (concept_engine.test_editorial_review.EditorialReviewTest.test_packet_and_template_contain_bound_material_but_no_approvals) ... ok
+2026-12-10T18:28:54.9740725Z test_refresh_never_overwrites_edited_decision_template (concept_engine.test_editorial_review.EditorialReviewTest.test_refresh_never_overwrites_edited_decision_template) ... ok
+2026-12-10T18:28:55.0301950Z test_supersession_appends_without_rewriting_and_rejects_repeated_decisions (concept_engine.test_editorial_review.EditorialReviewTest.test_supersession_appends_without_rewriting_and_rejects_repeated_decisions) ... ok
+2026-12-10T18:28:55.0535176Z test_unknown_duplicate_ids_wrong_scope_and_changed_row_hash_are_rejected (concept_engine.test_editorial_review.EditorialReviewTest.test_unknown_duplicate_ids_wrong_scope_and_changed_row_hash_are_rejected) ... ok
+2026-12-10T18:28:55.0852213Z test_unpinned_html_hash_remains_explicitly_self_reported (concept_engine.test_editorial_review.EditorialReviewTest.test_unpinned_html_hash_remains_explicitly_self_reported) ... ok
+2026-12-10T18:28:55.1451176Z test_application_requires_two_distinct_explicit_steps_and_exact_bytes (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_application_requires_two_distinct_explicit_steps_and_exact_bytes) ... ok
+2026-12-10T18:28:55.5211944Z test_concurrent_processes_preserve_chain_and_existing_bytes (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_concurrent_processes_preserve_chain_and_existing_bytes) ... ok
+2026-12-10T18:28:55.5680142Z test_diff_keeps_old_decisions_historical_even_for_unchanged_items (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_diff_keeps_old_decisions_historical_even_for_unchanged_items) ... ok
+2026-12-10T18:28:56.5201641Z test_http_is_loopback_same_origin_token_bound_and_has_no_arbitrary_file_routes (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_http_is_loopback_same_origin_token_bound_and_has_no_arbitrary_file_routes) ... ok
+2026-12-10T18:28:56.5804672Z test_io_failure_restores_only_the_uncommitted_suffix (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_io_failure_restores_only_the_uncommitted_suffix) ... ok
+2026-12-10T18:28:57.1086955Z test_postcommit_view_failure_keeps_successful_http_receipt_and_consumes_ticket (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_postcommit_view_failure_keeps_successful_http_receipt_and_consumes_ticket) ... ok
+2026-12-10T18:28:57.1630676Z test_stage_uses_latest_current_events_and_changes_only_annotation (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_stage_uses_latest_current_events_and_changes_only_annotation) ... ok
+2026-12-10T18:28:57.2179824Z test_stale_ticket_or_packet_cannot_append_and_blank_templates_stay_unreviewed (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_stale_ticket_or_packet_cannot_append_and_blank_templates_stay_unreviewed) ... ok
+2026-12-10T18:28:57.2385294Z test_windows_range_is_consistent_and_unsupported_or_failed_lock_stops_append (concept_engine.test_editorial_workbench.EditorialWorkbenchTest.test_windows_range_is_consistent_and_unsupported_or_failed_lock_stops_append) ... ok
+2026-12-10T18:28:57.2386584Z 
+2026-12-10T18:28:57.2386800Z ----------------------------------------------------------------------
+2026-12-10T18:28:57.2387564Z Ran 24 tests in 2.800s
+2026-12-10T18:28:57.2387737Z 
+2026-12-10T18:28:57.2387825Z OK
+2026-12-10T18:28:57.4109913Z ##[group]Run python -m concept_engine.replay_source_review
+2026-12-10T18:28:57.4110375Z [36;1mpython -m concept_engine.replay_source_review[0m
+2026-12-10T18:28:57.4175314Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-10T18:28:57.4175862Z env:
+2026-12-10T18:28:57.4176036Z   PYTHONUTF8: 1
+2026-12-10T18:28:57.4176304Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:57.4176718Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-10T18:28:57.4177112Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:57.4177470Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:57.4177825Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-10T18:28:57.4178123Z ##[endgroup]
+2026-12-10T18:29:01.5191416Z {"status": "replay_failed", "error": "Source-review replay: page_attributions differs from exact reviewed replay", "canonical_files_written": 0}
+2026-12-10T18:29:01.6315831Z ##[error]Process completed with exit code 1.
+2026-12-10T18:29:01.6534955Z Post job cleanup.
+2026-12-10T18:29:01.8069207Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-10T18:29:01.8398052Z git version 2.56.1.windows.1
+2026-12-10T18:29:01.8470278Z Temporarily overriding HOME='D:\a\_temp\38f0d77a-ffb8-495c-a501-6cde4f3a85b8' before making global git config changes
+2026-12-10T18:29:01.8471266Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T18:29:01.8482045Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\keum-3d-vr\keum-3d-vr
+2026-12-10T18:29:01.8847899Z Removing SSH command configuration
+2026-12-10T18:29:01.8859541Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T18:29:01.9241749Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-10T18:29:02.4683312Z Removing HTTP extra header
+2026-12-10T18:29:02.4693345Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T18:29:02.5054506Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-10T18:29:03.0027964Z Removing includeIf entries pointing to credentials config files
+2026-12-10T18:29:03.0038966Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T18:29:03.0346029Z includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git.path
+2026-12-10T18:29:03.0346474Z includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path
+2026-12-10T18:29:03.0346839Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T18:29:03.0347196Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T18:29:03.0393408Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git.path
+2026-12-10T18:29:03.0703812Z D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:29:03.0751673Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git.path D\:\\a\\_temp\\git\-credentials\-2180c765\-282e\-4a66\-aca4\-7e0319fb3949\.config
+2026-12-10T18:29:03.1171155Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path
+2026-12-10T18:29:03.1470071Z D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:29:03.1512789Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-2180c765\-282e\-4a66\-aca4\-7e0319fb3949\.config
+2026-12-10T18:29:03.1866925Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T18:29:03.2174366Z /github/runner_temp/git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:29:03.2217209Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2180c765\-282e\-4a66\-aca4\-7e0319fb3949\.config
+2026-12-10T18:29:03.2583519Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T18:29:03.2913428Z /github/runner_temp/git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config
+2026-12-10T18:29:03.2958952Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2180c765\-282e\-4a66\-aca4\-7e0319fb3949\.config
+2026-12-10T18:29:03.3321963Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-10T18:29:03.8467823Z Removing credentials config 'D:\a\_temp\git-credentials-2180c765-282e-4a66-aca4-7e0319fb3949.config'
+2026-12-10T18:29:03.8669903Z Cleaning up orphan processes

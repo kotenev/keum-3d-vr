@@ -10,11 +10,11 @@
 | Библиографические записи | 613 |
 | Тематические связи «концепция — запись» | 7329 |
 | Записи с editor-reviewed-metadata | 594 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
-| Различные проверенные PDF-страницы | 50 |
-| Различные проверенные HTML-разделы | 2 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 126 |
+| Различные проверенные PDF-страницы | 71 |
+| Различные проверенные HTML-разделы | 11 |
 | Различные проверенные JATS-таблицы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 88 |
+| Пары «концепция — запись» с локализованным отрывком | 118 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
 | Предварительные группы произведений | 610 |
 
@@ -41,8 +41,8 @@
 | analytical-psychology | 1 | 1 | 0 |
 | anthroposophy | 1 | 1 | 0 |
 | astrology-history-and-tests | 17 | 17 | 0 |
-| astronomical-coordinates | 1 | 1 | 0 |
-| astronomy | 2 | 2 | 0 |
+| astronomical-coordinates | 1 | 1 | 1 |
+| astronomy | 2 | 2 | 1 |
 | astronomy-history | 2 | 2 | 0 |
 | authored-model | 1 | 0 | 0 |
 | celestial mechanics | 3 | 3 | 0 |
@@ -68,8 +68,8 @@
 | dynamical systems and celestial mechanics | 1 | 1 | 0 |
 | dynamical-systems | 1 | 1 | 0 |
 | dynamics | 2 | 2 | 0 |
-| electromagnetic-theory | 8 | 8 | 0 |
-| electromagnetism | 3 | 3 | 0 |
+| electromagnetic-theory | 8 | 8 | 1 |
+| electromagnetism | 3 | 3 | 1 |
 | empirical test of astrology | 1 | 1 | 0 |
 | empirical test of therapeutic touch | 1 | 1 | 0 |
 | euclidean-geometry | 1 | 0 | 1 |
@@ -78,7 +78,7 @@
 | fluid dynamics and turbulence | 1 | 1 | 0 |
 | fluid-dynamics | 2 | 2 | 0 |
 | fractals | 1 | 1 | 0 |
-| genetic-code | 1 | 1 | 0 |
+| genetic-code | 1 | 1 | 1 |
 | geometric algebra and celestial mechanics | 1 | 1 | 0 |
 | geometric celestial mechanics | 1 | 1 | 0 |
 | geometry | 2 | 2 | 0 |
@@ -102,7 +102,7 @@
 | history-of-hermeticism-and-kabbalah | 1 | 1 | 0 |
 | history-of-western-esotericism | 2 | 2 | 1 |
 | holographic duality | 1 | 1 | 0 |
-| holographic-principle | 6 | 6 | 0 |
+| holographic-principle | 6 | 6 | 1 |
 | holography | 1 | 1 | 0 |
 | humanistic-psychology | 1 | 1 | 0 |
 | image-processing | 1 | 1 | 0 |
@@ -121,14 +121,14 @@
 | methodology of esotericism studies | 1 | 1 | 0 |
 | modern esotericism | 1 | 1 | 0 |
 | molecular biology and genetic information | 23 | 23 | 0 |
-| molecular-biology | 3 | 1 | 1 |
+| molecular-biology | 3 | 1 | 2 |
 | morphogenesis | 1 | 1 | 0 |
 | mythology | 1 | 1 | 0 |
 | networks | 1 | 1 | 0 |
 | new-age-studies | 15 | 15 | 0 |
 | nonlinear dynamics and symmetry | 1 | 1 | 0 |
 | occultism | 1 | 1 | 0 |
-| optical holography | 3 | 3 | 0 |
+| optical holography | 3 | 3 | 1 |
 | optical holography and phase imaging | 1 | 1 | 0 |
 | optical-holography | 8 | 8 | 0 |
 | orbital mechanics | 1 | 1 | 0 |
@@ -147,7 +147,7 @@
 | plant morphogenesis | 2 | 2 | 1 |
 | polarization-optics | 15 | 15 | 0 |
 | polytopes | 1 | 1 | 0 |
-| projective geometry | 11 | 11 | 0 |
+| projective geometry | 11 | 11 | 1 |
 | projective geometry and computer vision | 1 | 1 | 0 |
 | projective-geometry | 6 | 6 | 0 |
 | psychological models and history of psychology | 18 | 18 | 0 |
@@ -157,14 +157,14 @@
 | quantum phase | 1 | 1 | 0 |
 | quantum theory | 1 | 1 | 0 |
 | radiative-transfer | 17 | 17 | 0 |
-| relativity | 3 | 3 | 0 |
+| relativity | 3 | 3 | 1 |
 | religious studies | 6 | 6 | 0 |
 | religious-experience | 1 | 1 | 0 |
 | religious-studies | 4 | 3 | 0 |
 | religious-symbolism | 10 | 10 | 0 |
 | respiratory physiology and psychophysiology | 14 | 14 | 0 |
 | russell-cosmology | 1 | 1 | 0 |
-| solar-astronomy | 1 | 0 | 0 |
+| solar-astronomy | 1 | 0 | 1 |
 | solid-state-physics | 8 | 8 | 0 |
 | spiral lattice geometry and circle packing | 1 | 1 | 0 |
 | subtle-body history and evidence appraisal | 3 | 3 | 0 |
@@ -177,7 +177,7 @@
 | theosophy-history | 15 | 15 | 0 |
 | topology | 1 | 1 | 0 |
 | transpersonal psychology | 1 | 1 | 0 |
-| vector-graphics | 1 | 0 | 0 |
+| vector-graphics | 1 | 0 | 1 |
 | vortex-dynamics | 32 | 32 | 0 |
 | western-esotericism | 2 | 2 | 0 |
 
@@ -190,13 +190,15 @@
 
 International Astronomical Union (2000). [Источник / библиографическая запись](<https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf#page=2>).
 
-Тип: `scientific-reference`; статус: `editor-reviewed-metadata`; область: `astronomy`. Связей с концепциями: **4**; локализованных отрывков: **0**.
+Тип: `scientific-reference`; статус: `editor-reviewed-metadata`; область: `astronomy`. Связей с концепциями: **4**; локализованных отрывков: **1**.
 
 издатель: International Astronomical Union.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-iau-b13-reference-systems](bibliography-coverage-audit.md#passage-passage-20261210-iau-b13-reference-systems).
 
 <a id="ref-astro-kepler"></a>
 ### ASTRO-KEPLER — Harmonices Mundi
@@ -229,9 +231,11 @@ Jean Meeus (1998). [Источник / библиографическая зап
 
 NOAA Global Monitoring Laboratory (n.d.). [Источник / библиографическая запись](<https://gml.noaa.gov/grad/solcalc/>).
 
-Тип: `scientific-tool`; статус: `verified-landing`; область: `solar-astronomy`. Связей с концепциями: **98**; локализованных отрывков: **0**.
+Тип: `scientific-tool`; статус: `verified-landing`; область: `solar-astronomy`. Связей с концепциями: **98**; локализованных отрывков: **5**.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [passage-20261210-noaa-solar-calculation-limits](bibliography-coverage-audit.md#passage-passage-20261210-noaa-solar-calculation-limits), [passage-20261210-noaa-ecliptic-plane](bibliography-coverage-audit.md#passage-passage-20261210-noaa-ecliptic-plane), [passage-20261210-noaa-declination](bibliography-coverage-audit.md#passage-passage-20261210-noaa-declination), [passage-20261210-noaa-right-ascension](bibliography-coverage-audit.md#passage-passage-20261210-noaa-right-ascension), [passage-20261210-noaa-atmospheric-refraction](bibliography-coverage-audit.md#passage-passage-20261210-noaa-atmospheric-refraction).
 
 <a id="ref-astro-ptolemy"></a>
 ### ASTRO-PTOLEMY — Ptolemy's Almagest
@@ -251,13 +255,15 @@ Claudius Ptolemy (1998). [Источник / библиографическая 
 
 IAU SOFA Board (2023). [Источник / библиографическая запись](<https://www.iausofa.org/2023-10-11c>).
 
-Тип: `scientific-standard`; статус: `editor-reviewed-metadata`; область: `astronomical-coordinates`. Связей с концепциями: **33**; локализованных отрывков: **0**.
+Тип: `scientific-standard`; статус: `editor-reviewed-metadata`; область: `astronomical-coordinates`. Связей с концепциями: **33**; локализованных отрывков: **6**.
 
 издатель: IAU SOFA Center, HM Nautical Almanac Office, UK Hydrographic Office.
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; метод: AI-assisted metadata-only pointer resolution and explicit edition selection; флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-sofa-time-scales](bibliography-coverage-audit.md#passage-passage-20261210-sofa-time-scales), [passage-20261210-sofa-celestial-intermediate-pole](bibliography-coverage-audit.md#passage-passage-20261210-sofa-celestial-intermediate-pole), [passage-20261210-sofa-ecliptic-reference-limit](bibliography-coverage-audit.md#passage-passage-20261210-sofa-ecliptic-reference-limit), [passage-20261210-sofa-julian-date](bibliography-coverage-audit.md#passage-passage-20261210-sofa-julian-date), [passage-20261210-sofa-celestial-terrestrial-matrix](bibliography-coverage-audit.md#passage-passage-20261210-sofa-celestial-terrestrial-matrix), [passage-20261210-sofa-earth-rotation-angle](bibliography-coverage-audit.md#passage-passage-20261210-sofa-earth-rotation-angle).
 
 <a id="ref-babb-plc"></a>
 ### BABB-PLC — The Principles of Light and Color
@@ -312,13 +318,15 @@ National Human Genome Research Institute (n.d.). [Источник / библи�
 
 M. Nirenberg; T. Caskey; R. Marshall; R. Brimacombe; D. Kellogg; B. Doctor; D. Hatfield; J. Levin; F. Rottman; S. Pestka; M. Wilcox; F. Anderson (1966). [Источник / библиографическая запись](<https://doi.org/10.1101/sqb.1966.031.01.008>).
 
-Тип: `scientific-primary`; статус: `editor-reviewed-metadata`; область: `genetic-code`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+Тип: `scientific-primary`; статус: `editor-reviewed-metadata`; область: `genetic-code`. Связей с концепциями: **8**; локализованных отрывков: **2**.
 
 издание: Cold Spring Harbor Symposia on Quantitative Biology; издатель: Cold Spring Harbor Laboratory; том: 31; страницы записи: 11-24; DOI: 10.1101/sqb.1966.031.01.008.
 
 **Границы использования:** Primary molecular-biology research on RNA codons and protein synthesis supplies a scientific comparison for concepts 136–143. It does not discuss or validate KEUM DNA activation codes, silicate matrices, crystal seals or metaphysical strand templates.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic metadata review; дата: 2026-12-03; флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-nirenberg-triplet-assay](bibliography-coverage-audit.md#passage-passage-20261210-nirenberg-triplet-assay), [passage-20261210-nirenberg-template-binding](bibliography-coverage-audit.md#passage-passage-20261210-nirenberg-template-binding).
 
 <a id="ref-bio-prusinkiewicz"></a>
 ### BIO-PRUSINKIEWICZ — The Algorithmic Beauty of Plants
@@ -340,13 +348,15 @@ Przemyslaw Prusinkiewicz; Aristid Lindenmayer (1990). [Источник / биб
 
 James D. Watson and Francis H. C. Crick (1953). [Источник / библиографическая запись](<https://doi.org/10.1038/171737a0>).
 
-Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `molecular-biology`. Связей с концепциями: **8**; локализованных отрывков: **0**.
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `molecular-biology`. Связей с концепциями: **8**; локализованных отрывков: **2**.
 
 DOI: 10.1038/171737a0.
 
 **Границы использования:** Comparative, historical or methodological context only; not evidence of the truth of a KEUM metaphysical claim
 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.nature.com/articles/171737a0>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-watson-crick-base-pairing](bibliography-coverage-audit.md#passage-passage-20261210-watson-crick-base-pairing), [passage-20261210-watson-crick-opposite-chains](bibliography-coverage-audit.md#passage-passage-20261210-watson-crick-opposite-chains).
 
 <a id="ref-cv-canny"></a>
 ### CV-CANNY — A Computational Approach to Edge Detection
@@ -734,13 +744,15 @@ Keith Critchlow (1969). [Источник / библиографическая �
 
 Albert Einstein (1905). [Источник / библиографическая запись](<https://doi.org/10.1002/andp.19053221004>).
 
-Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **106**; локализованных отрывков: **0**.
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `relativity`. Связей с концепциями: **106**; локализованных отрывков: **3**.
 
 DOI: 10.1002/andp.19053221004.
 
 **Границы использования:** Category-level reading candidate; not verified claim-level evidence
 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19053221004>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-einstein-coordinates-time](bibliography-coverage-audit.md#passage-passage-20261210-einstein-coordinates-time), [passage-20261210-einstein-clock-synchronization](bibliography-coverage-audit.md#passage-passage-20261210-einstein-clock-synchronization), [passage-20261210-einstein-relative-simultaneity](bibliography-coverage-audit.md#passage-passage-20261210-einstein-relative-simultaneity).
 
 <a id="ref-exp-eliade-forge"></a>
 ### EXP-ELIADE-FORGE — The Forge and the Crucible: The Origins and Structure of Alchemy
@@ -1249,13 +1261,15 @@ John David Jackson (1998). [Источник / библиографическа�
 
 James Clerk Maxwell (1873). [Источник / библиографическая запись](<https://www.loc.gov/item/03015568/>).
 
-Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **80**; локализованных отрывков: **0**.
+Тип: `physics-classic`; статус: `editor-reviewed-metadata`; область: `electromagnetism`. Связей с концепциями: **80**; локализованных отрывков: **3**.
 
 издатель: Clarendon Press.
 
 **Границы использования:** historical, methodological or comparative reference; not direct verification of KEUM concept
 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-02; [источник метаданных](<https://www.loc.gov/item/03015568/>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-maxwell-vortex-hypothesis-boundary](bibliography-coverage-audit.md#passage-passage-20261210-maxwell-vortex-hypothesis-boundary), [passage-20261210-maxwell-electromagnetic-light-argument](bibliography-coverage-audit.md#passage-passage-20261210-maxwell-electromagnetic-light-argument), [passage-20261210-maxwell-straight-current-field](bibliography-coverage-audit.md#passage-passage-20261210-maxwell-straight-current-field).
 
 <a id="ref-phys-newton"></a>
 ### PHYS-NEWTON — Philosophiæ Naturalis Principia Mathematica
@@ -3693,13 +3707,15 @@ Dan Merkur (1993). [Источник / библиографическая зап
 
 Karl F. Warnick; Peter H. Russer (2014). [Источник / библиографическая запись](<https://doi.org/10.2528/pier14063009>).
 
-Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `electromagnetic-theory`. Связей с концепциями: **1**; локализованных отрывков: **2**.
 
 издание: Progress In Electromagnetics Research; издатель: The Electromagnetics Academy; том: 148; страницы записи: 83-112; DOI: 10.2528/pier14063009.
 
 **Границы использования:** Mathematical formulation of electromagnetic fields for comparison with magnetic field-line and thermo-electric diagrams; does not validate historical vital-ether or KEUM currents. Selection is based on the title and discovery metadata; full text has not been reviewed.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.2528/pier14063009>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-warnick-field-flux-constitutive](bibliography-coverage-audit.md#passage-passage-20261210-warnick-field-flux-constitutive), [passage-20261210-warnick-flux-two-forms](bibliography-coverage-audit.md#passage-passage-20261210-warnick-flux-two-forms).
 
 <a id="ref-rev-doi-552d59915ccd98ec"></a>
 ### REV-DOI-552d59915ccd98ec — Esoteric Theories of Color
@@ -5437,13 +5453,15 @@ V. A. Brumberg (2017). [Источник / библиографическая з
 
 Raphael Bousso (2002). [Источник / библиографическая запись](<https://doi.org/10.1103/revmodphys.74.825>).
 
-Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **0**.
+Тип: `scientific-article`; статус: `editor-reviewed-metadata`; область: `holographic-principle`. Связей с концепциями: **1**; локализованных отрывков: **1**.
 
 издание: Reviews of Modern Physics; издатель: American Physical Society (APS); том: 74; выпуск: 3; страницы записи: 825-874; DOI: 10.1103/revmodphys.74.825.
 
 **Границы использования:** Theoretical-physics holography, distinguishable from optical holography and the esoteric holographic-grid claim; comparative terminology only. Selection is based on the title and discovery metadata; full text has not been reviewed.
 
 **Происхождение проверки:** проверяющий: ChatGPT AI-assisted bibliographic relevance review; дата: 2026-12-03; метод: AI-assisted relevance review of title and bibliographic context; exact DOI metadata checked against Crossref; [источник метаданных](<https://api.crossref.org/works/10.1103/revmodphys.74.825>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-bousso-covariant-bound](bibliography-coverage-audit.md#passage-passage-20261210-bousso-covariant-bound).
 
 <a id="ref-rev-doi-b0999c0fcf807b32"></a>
 ### REV-DOI-b0999c0fcf807b32 — Elements of Merkābāh Mysticism in the Targum Jonathan to the Book of Ezekiel
@@ -7281,7 +7299,7 @@ DOI: 10.1007/BF01234303.
 
 David Hestenes; Renatus Ziegler (1991). [Источник / библиографическая запись](<https://link.springer.com/article/10.1007/BF00046919>).
 
-Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `projective geometry`. Связей с концепциями: **2**; локализованных отрывков: **2**.
 
 DOI: 10.1007/BF00046919.
 
@@ -7289,18 +7307,22 @@ DOI: 10.1007/BF00046919.
 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://link.springer.com/article/10.1007/BF00046919>); флаг полного текста: нет.
 
+**Отдельные проверки отрывков:** [passage-20261210-hestenes-projective-conics](bibliography-coverage-audit.md#passage-passage-20261210-hestenes-projective-conics), [passage-20261210-hestenes-projective-rays](bibliography-coverage-audit.md#passage-passage-20261210-hestenes-projective-rays).
+
 <a id="ref-rev-huang-metasurface"></a>
 ### REV-HUANG-METASURFACE — Three-dimensional optical holography using a plasmonic metasurface
 
 Lingling Huang; Xianzhong Chen; Holger Mühlenbernd; Hao Zhang; Shumei Chen; Benfeng Bai; Qiaofeng Tan; Guofan Jin; Kok-Wai Cheah; Cheng-Wei Qiu; Jensen Li; Thomas Zentgraf; Shuang Zhang (2013). [Источник / библиографическая запись](<https://www.nature.com/articles/ncomms3808>).
 
-Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `optical holography`. Связей с концепциями: **2**; локализованных отрывков: **0**.
+Тип: `peer-reviewed`; статус: `editor-reviewed-metadata`; область: `optical holography`. Связей с концепциями: **2**; локализованных отрывков: **2**.
 
 DOI: 10.1038/ncomms3808.
 
 **Границы использования:** Physical optical holography and Fresnel reconstruction as a comparison and computational method, not support for hypothetical etheric grids.
 
 **Происхождение проверки:** проверяющий: ChatGPT bibliographic review; дата: 2026-12-01; [источник метаданных](<https://www.nature.com/articles/ncomms3808>); флаг полного текста: нет.
+
+**Отдельные проверки отрывков:** [passage-20261210-huang-metasurface-phase](bibliography-coverage-audit.md#passage-passage-20261210-huang-metasurface-phase), [passage-20261210-huang-experimental-conditions](bibliography-coverage-audit.md#passage-passage-20261210-huang-experimental-conditions).
 
 <a id="ref-rev-jantzen-taira-granlund-ol-pitching-plates"></a>
 ### REV-JANTZEN-TAIRA-GRANLUND-OL-PITCHING-PLATES — Vortex dynamics around pitching plates
@@ -8096,9 +8118,11 @@ W3C (n.d.). [Источник / библиографическая запись]
 
 W3C (n.d.). [Источник / библиографическая запись](<https://www.w3.org/TR/SVG2/>).
 
-Тип: `standard`; статус: `verified-landing`; область: `vector-graphics`. Связей с концепциями: **53**; локализованных отрывков: **0**.
+Тип: `standard`; статус: `verified-landing`; область: `vector-graphics`. Связей с концепциями: **53**; локализованных отрывков: **4**.
 
 **Границы использования:** bibliographic/methodological reference; does not automatically support a specific KEUM claim
+
+**Отдельные проверки отрывков:** [passage-20261210-svg-initial-coordinate-system](bibliography-coverage-audit.md#passage-passage-20261210-svg-initial-coordinate-system), [passage-20261210-svg-elliptical-arcs](bibliography-coverage-audit.md#passage-passage-20261210-svg-elliptical-arcs), [passage-20261210-svg-viewbox-mapping](bibliography-coverage-audit.md#passage-passage-20261210-svg-viewbox-mapping), [passage-20261210-svg-bezier-control-points](bibliography-coverage-audit.md#passage-passage-20261210-svg-bezier-control-points).
 
 ## Воспроизводимость
 
@@ -8108,7 +8132,7 @@ W3C (n.d.). [Источник / библиографическая запись]
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
-| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/page_attributions.json` | `6511e2f188b198b4e8d8351796e82a6616dae22111840c48c47869fd6b33a2fc` |
 | `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash

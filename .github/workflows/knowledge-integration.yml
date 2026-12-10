@@ -26,13 +26,14 @@ jobs:
           sudo apt-get install -y poppler-utils
           command -v pdfinfo
           command -v pdftotext
-      - name: Verify immutable selector v10 and explicit atmospheric CI extension
+      - name: Verify immutable selector v10 and explicit bibliography CI extension
         id: selector-preflight
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python -m unittest ci_support.test_atmosphere_rag_extension -v
-          python -m ci_support.atmosphere_rag_extension --output build/rag-evaluation/challenge-preflight.json
+          python -m bibliography_tools.ci_extension --historical-tests integration
+          python -m unittest bibliography_tools.test_ci_extension -v
+          python -m bibliography_tools.ci_extension --output build/rag-evaluation/challenge-preflight.json
       - name: Graph and claim unit tests
         id: graph-unit
         run: |
@@ -40,7 +41,7 @@ jobs:
           python -m unittest discover -s concept_engine -p 'test_*.py' -v
           python -m unittest discover -s knowledge_service -p 'test_*.py' -v
           mkdir -p build/research
-          python -m concept_engine.replay_source_review > build/research/source-review-replay.json
+          python -m bibliography_tools.replay > build/research/source-review-replay.json
           python concept_engine/knowledge_platform.py
           python knowledge_service/extract_claims.py
           python -m knowledge_service.claims --output build/research/claim-opposition-audit.json

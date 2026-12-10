@@ -1,0 +1,35 @@
+{
+  "schema": "keum.metadata-remediation.verification-receipt.v1",
+  "reviewed_at": "2026-12-10",
+  "tests": {
+    "command": "python -m unittest bibliography_tools.test_metadata_remediation -v",
+    "passed": 13,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "separate_process_replay": {
+    "python_hash_seed": "7",
+    "checks": {
+      "after.json.gz": {
+        "byte_identical": true,
+        "sha256": "776198e05885cf3c7d24ac54d28383bd296fb6dbb27abb37f523311818896439",
+        "decompressed_sha256": "617b5abac8be392d86249ea917aab7ae2b4af46b33d5946e5690a1d36e5cb282"
+      },
+      "audit.json": {
+        "byte_identical": true,
+        "sha256": "5dd9059464eb1e7662cf9cdc21c9d1338de66814920595e420ba885e5553804c"
+      }
+    },
+    "exit_code": 0
+  },
+  "queue_validation": {
+    "all_original_findings": 913,
+    "remaining_findings": 734,
+    "all_have_reason_and_next_action": true
+  },
+  "code": {
+    "bibliography_tools/metadata_remediation.py": "44396d03e750d30e2c65a97393a35dd7629ced0a17f4fb89faaf11650260d595",
+    "bibliography_tools/test_metadata_remediation.py": "1de0dd3600267c22d3406f8757c0bdd701e1aa0357f8044de781283974b92038"
+  },
+  "raw_source_mode_note": "Initial publisher HTML verification was performed and recorded separately; final CI replay is pinned extraction, not a new network read."
+}

@@ -1,0 +1,149 @@
+name: KEUM concept engine validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'concept_engine/**'
+      - 'data/**'
+      - 'vector_engine/graph_engine.py'
+      - '.github/workflows/concepts.yml'
+  pull_request:
+    paths:
+      - 'concept_engine/**'
+      - 'data/**'
+      - 'vector_engine/graph_engine.py'
+      - '.github/workflows/concepts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install PDF tools required by source-verification tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          command -v pdfinfo
+          command -v pdftotext
+      - name: Validate scientific and esoteric bibliography
+        run: python3 concept_engine/validate_bibliography.py
+      - name: Reject stale bibliography documentation
+        run: python3 concept_engine/render_bibliography_docs.py --check
+      - name: Generate bibliography provenance audit
+        run: python3 concept_engine/audit_bibliography.py
+      - name: Validate work identity and exact source locators
+        run: |
+          python3 concept_engine/bibliography_dedup.py --fail-on-conflict
+          python3 concept_engine/page_review.py
+          python3 concept_engine/resolve_bibliographic_pointers.py --plan data/bibliography_pointer_canonical_updates_2026-12-03.json --evidence data/bibliography_pointer_evidence_2026-12-03.json --verify-applied --report build/bibliography/pointer-apply-audit.json
+      - name: Replay historical imports, primary readings, JATS tables and DOI alias
+        run: python3 -m concept_engine.replay_source_review > build/bibliography/source-review-replay.json
+      - name: Validate research evidence bindings and bounded calculations
+        run: |
+          mkdir -p build/research
+          python3 concept_engine/research_registry.py > build/research/registry-audit.json
+          python3 -m concept_engine.research_math > build/research/mathematical-checks.json
+          python3 -m concept_engine.research_genetic_code --output build/research/genetic-code-checks.json
+          python3 -m concept_engine.research_graph_dynamics --output build/research/graph-checks.json
+          python3 -m knowledge_service.research > build/research/statement-index.json
+          python3 -m knowledge_service.claims --output build/research/claim-opposition-audit.json
+      - name: Reproduce primary published phyllotaxis tables and retain unresolved source findings
+        run: python3 -m concept_engine.published_phyllotaxis verify --output build/research/published-phyllotaxis-replay.json
+      - name: Prepare review packet with no fabricated decisions
+        run: |
+          python3 -m concept_engine.editorial_review prepare --output-dir build/editorial-review
+          python3 - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+          command = [sys.executable, "-m", "concept_engine.editorial_review", "check",
+                     "--packet", "build/editorial-review/packet.json"]
+          ledger = Path("data/editorial_review_decisions.jsonl")
+          if ledger.exists():
+              command.extend(["--ledger", str(ledger)])
+          result = subprocess.run(command, text=True, capture_output=True, check=True)
+          Path("build/editorial-review/audit.json").write_text(result.stdout)
+          PY
+      - name: Verify blocked real protocol and separate synthetic execution
+        run: |
+          python3 concept_engine/empirical_protocol.py template --out build/empirical/template.json
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          result = subprocess.run([sys.executable, "concept_engine/empirical_protocol.py", "check",
+                                   "--protocol", "data/empirical_protocol_v1.json", "--data-root", "."],
+                                  text=True, capture_output=True)
+          report = json.loads(result.stdout)
+          assert result.returncode == 2, (result.returncode, result.stderr)
+          assert report["status"] == "blocked" and report["blockers"], report
+          assert report["real_observations_generated"] == 0, report
+          Path("build/empirical/readiness.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+          PY
+          python3 concept_engine/empirical_protocol.py synthetic-fixture --out-dir build/empirical/synthetic
+          python3 -m concept_engine.empirical_csv templates --protocol data/empirical_protocol_v1.json --data-root . --mode real --out-dir build/empirical/csv-templates
+      - name: Replay metadata conflict resolutions offline
+        run: >-
+          python3 -m concept_engine.metadata_conflicts
+          --discovery data/bibliography_discovery_v2_15759427326_2026-12-03.json.gz
+          --review-evidence data/metadata_conflict_followup_evidence_2026-12-03.json
+          --review-evidence data/metadata_conflict_additional_evidence_2026-12-04.json
+          --review-evidence data/bibliography_primary_review_2026-12-04/metadata-index-evidence.json
+          --review-evidence data/deferred_followup_2026-12-04/metadata-evidence.json
+          --evidence-mode pinned_metadata_extraction
+          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions data/metadata_conflict_additional_resolutions_2026-12-04.json
+          --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
+          --fail-on-stale-resolutions
+          --output build/bibliography/metadata-conflicts-offline.json
+      - name: Build current evidence queue and reject stale status documentation
+        run: |
+          python3 -m concept_engine.review_backlog queue --metadata-report build/bibliography/metadata-conflicts-offline.json --output build/review-backlog.json
+          python3 -m concept_engine.review_backlog docs --output mkdocs/current-status.md --check
+      - name: Produce offline source reconciliation queue
+        run: python3 concept_engine/reconcile_sources.py --output build/bibliography/reconciliation.json
+      - name: Test all 581 instances
+        run: python3 -m unittest discover -s concept_engine -p 'test_*.py' -v
+      - name: Generate 581-entry provenance ledger
+        run: python3 concept_engine/provenance.py --output build/provenance_581.json
+      - name: Export all 581 SVG, JSON, glTF
+        run: python3 concept_engine/export_all.py --output build/concepts
+      - name: Validate manifest and all exported artifacts
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("build/concepts")
+          data=json.loads((p/"manifest.json").read_text())
+          assert len(data)==581
+          provenance=json.loads(Path('build/provenance_581.json').read_text())
+          assert provenance['concept_count']==581
+          assert len(list(p.glob("keum-*.svg")))==581
+          assert len(list(p.glob("keum-*.json")))==581
+          assert len(list(p.glob("keum-*.gltf")))==581
+          print("validated 581 x 3 exports")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: keum-bibliography-audit
+          path: |
+            data/bibliography_audit.json
+            build/bibliography/reconciliation.json
+            build/bibliography/metadata-conflicts-offline.json
+            build/bibliography/pointer-apply-audit.json
+            build/bibliography/source-review-replay.json
+            build/bibliography/page-review-audit.json
+            build/research/
+            build/editorial-review/
+            build/empirical/
+            build/review-backlog.json
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keum-581-models
+          path: build/concepts/
+          retention-days: 30

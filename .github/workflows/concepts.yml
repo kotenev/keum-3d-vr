@@ -42,7 +42,7 @@ jobs:
           python3 concept_engine/page_review.py
           python3 concept_engine/resolve_bibliographic_pointers.py --plan data/bibliography_pointer_canonical_updates_2026-12-03.json --evidence data/bibliography_pointer_evidence_2026-12-03.json --verify-applied --report build/bibliography/pointer-apply-audit.json
       - name: Replay historical imports, primary readings, JATS tables and DOI alias
-        run: python3 -m concept_engine.replay_source_review > build/bibliography/source-review-replay.json
+        run: python3 -m bibliography_tools.replay > build/bibliography/source-review-replay.json
       - name: Validate research evidence bindings and bounded calculations
         run: |
           mkdir -p build/research
@@ -102,7 +102,7 @@ jobs:
       - name: Build current evidence queue and reject stale status documentation
         run: |
           python3 -m concept_engine.review_backlog queue --metadata-report build/bibliography/metadata-conflicts-offline.json --output build/review-backlog.json
-          python3 -m concept_engine.review_backlog docs --output mkdocs/current-status.md --check
+          python3 -m bibliography_tools.pipeline docs --check
       - name: Produce offline source reconciliation queue
         run: python3 concept_engine/reconcile_sources.py --output build/bibliography/reconciliation.json
       - name: Test all 581 instances

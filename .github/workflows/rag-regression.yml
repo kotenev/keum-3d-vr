@@ -7,6 +7,8 @@ on:
       - 'validation/current_rag.py'
       - 'validation/test_current_rag.py'
       - 'ci_support/**'
+      - 'bibliography_tools/**'
+      - 'data/bibliography_remediation_2026-12-10/**'
       - 'data/atmosphere_ci_2026-12-08/rag-workflow-extension*.json'
       - 'data/rag_selection_policy_freeze_2026-12-07-selector-v10.json'
       - 'data/isolated_rag_2026-12-04/**'
@@ -35,11 +37,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.11'
-      - name: Verify frozen selector v10 with explicit atmospheric CI extension
+      - name: Verify frozen selector v10 with explicit bibliography CI extension
         run: |
-          python -m unittest validation.test_current_rag ci_support.test_atmosphere_rag_extension ci_support.test_atmosphere_rag_runner -v
-          python -m ci_support.atmosphere_rag_extension --output build/current-rag/preflight.json
-          python -m ci_support.atmosphere_rag_runner offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
+          python -m bibliography_tools.ci_extension --historical-tests regression
+          python -m unittest bibliography_tools.test_ci_extension -v
+          python -m bibliography_tools.ci_extension --output build/current-rag/preflight.json
+          python -m bibliography_tools.rag_runner offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
       - name: Start exact runtime and observe its installed model
         run: |
           runtime_image=$(python -c 'from knowledge_service.runtime_state import DEFAULT_OLLAMA_IMAGE; print(DEFAULT_OLLAMA_IMAGE)')
@@ -54,7 +57,7 @@ jobs:
           curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/current-rag/warmup.json
       - name: Evaluate every case with its original strict thresholds
         run: >-
-          python -m ci_support.atmosphere_rag_runner run
+          python -m bibliography_tools.rag_runner run
           --suite ${{ matrix.suite }}
           --output build/current-rag/inference
           --observed-metadata build/current-rag/observed-model-metadata.json
@@ -77,6 +80,8 @@ jobs:
             data/atmosphere_ci_2026-12-08/rag-workflow-extension.json
             data/atmosphere_ci_2026-12-08/rag-workflow-extension-v2.json
             ci_support/
+            bibliography_tools/
+            data/bibliography_remediation_2026-12-10/ci-extension.json
             build/current-rag/
           retention-days: 30
       - name: Stop disposable runtime

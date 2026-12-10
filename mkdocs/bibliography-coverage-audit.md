@@ -10,11 +10,11 @@
 | Библиографические записи | 613 |
 | Тематические связи «концепция — запись» | 7329 |
 | Записи с editor-reviewed-metadata | 594 |
-| Записи атрибуции фрагментов, прошедшие структурную проверку | 93 |
-| Различные проверенные PDF-страницы | 50 |
-| Различные проверенные HTML-разделы | 2 |
+| Записи атрибуции фрагментов, прошедшие структурную проверку | 126 |
+| Различные проверенные PDF-страницы | 71 |
+| Различные проверенные HTML-разделы | 11 |
 | Различные проверенные JATS-таблицы | 2 |
-| Пары «концепция — запись» с локализованным отрывком | 88 |
+| Пары «концепция — запись» с локализованным отрывком | 118 |
 | Концепции с научным подтверждением по отдельному флагу каталога | 0 |
 | Предварительные группы произведений | 610 |
 
@@ -22,11 +22,11 @@
 | --- | ---: |
 | Концепции без ссылок | 0 |
 | Записи без связей с концепциями | 2 |
-| Концепции с найденными отрывками | 83 |
-| Записи с найденными отрывками | 12 |
-| Тематические пары, ещё не имеющие отрывка | 7241 |
+| Концепции с найденными отрывками | 103 |
+| Записи с найденными отрывками | 24 |
+| Тематические пары, ещё не имеющие отрывка | 7211 |
 | Отрывки: проверка человеком | 0 |
-| Отрывки: проверка с участием ИИ | 93 |
+| Отрывки: проверка с участием ИИ | 126 |
 | Отдельные флаги primary_source_verified в каталоге | 0 |
 | Предварительные группы изданий/публикаций | 612 |
 | Полностью проверенное число самостоятельных произведений | не установлено |
@@ -46,18 +46,18 @@
 | Категория | Концепций | Связей | Разных записей | Метаданные проверены | Пар с отрывком | Научных флагов |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Алхимия и символические соответствия | 20 | 379 | 86 | 82 | 3 | 0 |
-| ДНК и коды | 8 | 100 | 27 | 23 | 0 | 0 |
+| ДНК и коды | 8 | 100 | 27 | 23 | 4 | 0 |
 | Дыхание и циклы | 18 | 167 | 27 | 25 | 4 | 0 |
 | Коды и Christos | 9 | 102 | 24 | 22 | 0 | 0 |
-| Космология | 73 | 1632 | 125 | 121 | 6 | 0 |
-| Кристаллическое тело | 87 | 886 | 32 | 26 | 2 | 0 |
-| Матрицы излучения | 41 | 373 | 47 | 43 | 11 | 0 |
-| Меркаба и поля | 50 | 655 | 30 | 26 | 0 | 0 |
+| Космология | 73 | 1632 | 125 | 121 | 7 | 0 |
+| Кристаллическое тело | 87 | 886 | 32 | 26 | 4 | 0 |
+| Матрицы излучения | 41 | 373 | 47 | 43 | 12 | 0 |
+| Меркаба и поля | 50 | 655 | 30 | 26 | 5 | 0 |
 | Пламена и Eukatharista | 25 | 207 | 23 | 22 | 0 | 0 |
-| Планетарные модели | 33 | 438 | 121 | 116 | 5 | 0 |
-| Проекции и голография | 32 | 330 | 60 | 53 | 11 | 0 |
+| Планетарные модели | 33 | 438 | 121 | 116 | 15 | 0 |
+| Проекции и голография | 32 | 330 | 60 | 53 | 15 | 0 |
 | Психологические модели | 11 | 143 | 29 | 28 | 0 | 0 |
-| Сакральная геометрия | 50 | 750 | 126 | 117 | 21 | 0 |
+| Сакральная геометрия | 50 | 750 | 126 | 117 | 24 | 0 |
 | Спирали и вихри | 39 | 346 | 54 | 51 | 10 | 0 |
 | Тела Hova | 13 | 115 | 19 | 16 | 0 | 0 |
 | Энергетическая анатомия | 72 | 706 | 49 | 42 | 15 | 0 |
@@ -189,6 +189,39 @@
 | <a id="passage-page-versluis-2007-3"></a>PAGE-VERSLUIS-2007-3 | [494](references-by-concept.md#concept-494) | [REV-DOI-3f9cf11b5c08ab52] | [печатная с. 3; PDF 11/19; Chapter One: Introduction — Magic and Mysticism](<https://api.pageplace.de/preview/DT0400.9798765175101_A63334660/preview-9798765175101_A63334660.pdf>) | `ai\_assisted\_source\_review` | `historical\_context` |
 | <a id="passage-section-nhgri-dna-double-helix"></a>SECTION-NHGRI-DNA-DOUBLE-HELIX | [88](references-by-concept.md#concept-88) | [BIO-NHGRI] | [HTML: What is the DNA double helix?; First paragraph under the heading](<https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 | <a id="passage-section-nist-fibonacci-definition"></a>SECTION-NIST-FIBONACCI-DEFINITION | [570](references-by-concept.md#concept-570) | [MATH-NIST] | [HTML: 24.15(iv) Fibonacci and Lucas Numbers; Definition paragraph before equation 24.15.11](<https://dlmf.nist.gov/24.15#iv>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-bousso-covariant-bound"></a>passage-20261210-bousso-covariant-bound | [394](references-by-concept.md#concept-394) | [REV-DOI-b054c5091ff5e8df] | [печатная с. 19; PDF 19/52; V. The covariant entropy bound; A. Motivation and background](<https://arxiv.org/pdf/hep-th/0203101v2>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-einstein-clock-synchronization"></a>passage-20261210-einstein-clock-synchronization | [94](references-by-concept.md#concept-94) | [EXP-EINSTEIN-1905] | [печатная с. 3; PDF 3/24; § 1. Definition of Simultaneity (continuation)](<https://www.fourmilab.ch/etexts/einstein/specrel/specrel.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-einstein-coordinates-time"></a>passage-20261210-einstein-coordinates-time | [3](references-by-concept.md#concept-3) | [EXP-EINSTEIN-1905] | [печатная с. 6; PDF 6/24; § 3. Theory of the Transformation of Co-ordinates and Times (continuation)](<https://www.fourmilab.ch/etexts/einstein/specrel/specrel.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-einstein-relative-simultaneity"></a>passage-20261210-einstein-relative-simultaneity | [235](references-by-concept.md#concept-235) | [EXP-EINSTEIN-1905] | [печатная с. 5; PDF 5/24; § 2. On the Relativity of Lengths and Times (conclusion)](<https://www.fourmilab.ch/etexts/einstein/specrel/specrel.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-hestenes-projective-conics"></a>passage-20261210-hestenes-projective-conics | [314](references-by-concept.md#concept-314) | [REV-HESTENES-ZIEGLER] | [печатная с. 19; PDF 19/37; 4.3 Conics (continuation)](<https://davidhestenes.net/geocalc/pdf/PGwithCA.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-hestenes-projective-rays"></a>passage-20261210-hestenes-projective-rays | [459](references-by-concept.md#concept-459) | [REV-HESTENES-ZIEGLER] | [печатная с. 11; PDF 11/37; 3.2 Projective interpretation for blades (continuation)](<https://davidhestenes.net/geocalc/pdf/PGwithCA.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-huang-experimental-conditions"></a>passage-20261210-huang-experimental-conditions | [394](references-by-concept.md#concept-394) | [REV-HUANG-METASURFACE] | [печатная с. 3; PDF 3/8; Characterization of metasurface hologram](<https://www.ece.nus.edu.sg/stfpage/eleqc/holography-metasurface-nc13.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-huang-metasurface-phase"></a>passage-20261210-huang-metasurface-phase | [266](references-by-concept.md#concept-266) | [REV-HUANG-METASURFACE] | [печатная с. 2; PDF 2/8; Results — Design of metasurface hologram](<https://www.ece.nus.edu.sg/stfpage/eleqc/holography-metasurface-nc13.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-iau-b13-reference-systems"></a>passage-20261210-iau-b13-reference-systems | [430](references-by-concept.md#concept-430) | [ASTRO-IAU] | [печатная с. unnumbered; PDF 2/10; Resolution B1.3 — Considering 1; Recommends 1–3](<https://www.iers.org/fileadmin/SharedDocs/Publikationen/EN/IERS/resolutions/IAU/IAU2000_Resolutions_B1-B3.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-maxwell-electromagnetic-light-argument"></a>passage-20261210-maxwell-electromagnetic-light-argument | [60](references-by-concept.md#concept-60) | [PHYS-MAXWELL] | [печатная с. unnumbered; PDF 415/496; Chapter XX — Electromagnetic Theory of Light, article 781](<https://archive.org/download/electricandmagne02maxwrich/electricandmagne02maxwrich.pdf>) | `ai\_assisted\_source\_review` | `historical\_context` |
+| <a id="passage-passage-20261210-maxwell-straight-current-field"></a>passage-20261210-maxwell-straight-current-field | [176](references-by-concept.md#concept-176) | [PHYS-MAXWELL] | [печатная с. 129; PDF 161/496; Part IV, Chapter I — Electromagnetic Force, articles 476–478](<https://archive.org/download/electricandmagne02maxwrich/electricandmagne02maxwrich.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-maxwell-vortex-hypothesis-boundary"></a>passage-20261210-maxwell-vortex-hypothesis-boundary | [54](references-by-concept.md#concept-54) | [PHYS-MAXWELL] | [печатная с. 408; PDF 440/496; Magnetic Action on Light; On the Hypothesis of Molecular Vortices, article 822](<https://archive.org/download/electricandmagne02maxwrich/electricandmagne02maxwrich.pdf>) | `ai\_assisted\_source\_review` | `documents\_author\_claim` |
+| <a id="passage-passage-20261210-nirenberg-template-binding"></a>passage-20261210-nirenberg-template-binding | [139](references-by-concept.md#concept-139) | [BIO-NIRENBERG] | [печатная с. 11; PDF 2/15; Fine structure of the RNA code — Formation of codon-ribosome-AA-sRNA complexes](<https://www.mun.ca/biology/scarr/Nirenberg_et_al_1966_CSHSQB_31%2C11-24.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-nirenberg-triplet-assay"></a>passage-20261210-nirenberg-triplet-assay | [136](references-by-concept.md#concept-136) | [BIO-NIRENBERG] | [печатная с. 12; PDF 3/15; Template activity of oligonucleotides with terminal and internal substitutions](<https://www.mun.ca/biology/scarr/Nirenberg_et_al_1966_CSHSQB_31%2C11-24.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-noaa-atmospheric-refraction"></a>passage-20261210-noaa-atmospheric-refraction | [458](references-by-concept.md#concept-458) | [ASTRO-NOAA] | [HTML: Atmospheric Refraction Effects; Paragraph after the elevation/refraction table: atmospheric variability and approximate solar positions.](<https://gml.noaa.gov/grad/solcalc/calcdetails.html>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-noaa-declination"></a>passage-20261210-noaa-declination | [430](references-by-concept.md#concept-430) | [ASTRO-NOAA] | [HTML: D; The declination entry after Daylight Saving Time; only this entry was attributed.](<https://gml.noaa.gov/grad/solcalc/glossary.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-noaa-ecliptic-plane"></a>passage-20261210-noaa-ecliptic-plane | [97](references-by-concept.md#concept-97) | [ASTRO-NOAA] | [HTML: E; The ecliptic plane entry at the beginning of alphabetic section E.](<https://gml.noaa.gov/grad/solcalc/glossary.html>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-noaa-right-ascension"></a>passage-20261210-noaa-right-ascension | [430](references-by-concept.md#concept-430) | [ASTRO-NOAA] | [HTML: R; The right ascension entry, following refraction.](<https://gml.noaa.gov/grad/solcalc/glossary.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-noaa-solar-calculation-limits"></a>passage-20261210-noaa-solar-calculation-limits | [94](references-by-concept.md#concept-94) | [ASTRO-NOAA] | [HTML: General; Opening paragraph: modeled sunrise/sunset accuracy and atmospheric variability.](<https://gml.noaa.gov/grad/solcalc/calcdetails.html>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-sofa-celestial-intermediate-pole"></a>passage-20261210-sofa-celestial-intermediate-pole | [95](references-by-concept.md#concept-95) | [ASTRO-SOFA] | [печатная с. 9; PDF 15/170; 2.8 Equinox versus CIO (continuation)](<https://www.iausofa.org/s/sofa_pn_c.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-sofa-celestial-terrestrial-matrix"></a>passage-20261210-sofa-celestial-terrestrial-matrix | [315](references-by-concept.md#concept-315) | [ASTRO-SOFA] | [печатная с. 9; PDF 15/170; 2.9 The celestial to terrestrial transformation](<https://www.iausofa.org/s/sofa_pn_c.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-sofa-earth-rotation-angle"></a>passage-20261210-sofa-earth-rotation-angle | [315](references-by-concept.md#concept-315) | [ASTRO-SOFA] | [печатная с. 7; PDF 13/170; 2.3 Evolution of celestial reference systems (continuation), item 3](<https://www.iausofa.org/s/sofa_pn_c.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-sofa-ecliptic-reference-limit"></a>passage-20261210-sofa-ecliptic-reference-limit | [97](references-by-concept.md#concept-97) | [ASTRO-SOFA] | [печатная с. 7; PDF 13/170; 2.3 Evolution of celestial reference systems (continuation), item 2](<https://www.iausofa.org/s/sofa_pn_c.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-sofa-julian-date"></a>passage-20261210-sofa-julian-date | [235](references-by-concept.md#concept-235) | [ASTRO-SOFA] | [печатная с. 5; PDF 9/67; 2.3 Julian date](<https://www.iausofa.org/s/sofa_ts_c.pdf>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-sofa-time-scales"></a>passage-20261210-sofa-time-scales | [94](references-by-concept.md#concept-94) | [ASTRO-SOFA] | [печатная с. 9; PDF 13/67; 3.2 SOFA support for time scales](<https://www.iausofa.org/s/sofa_ts_c.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-svg-bezier-control-points"></a>passage-20261210-svg-bezier-control-points | [466](references-by-concept.md#concept-466) | [TECH-SVG] | [HTML: 9.3.6. The cubic Bézier curve commands; C/c command definition: endpoints and two control points; not the source-code example.](<https://www.w3.org/TR/2018/CR-SVG2-20181004/paths.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-svg-elliptical-arcs"></a>passage-20261210-svg-elliptical-arcs | [28](references-by-concept.md#concept-28) | [TECH-SVG] | [HTML: 9.3.8. The elliptical arc curve commands; Command A/a definition and the later list of endpoint, radii, rotation and flag constraints.](<https://www.w3.org/TR/2018/CR-SVG2-20181004/paths.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-svg-initial-coordinate-system"></a>passage-20261210-svg-initial-coordinate-system | [21](references-by-concept.md#concept-21) | [TECH-SVG] | [HTML: 8.4. The initial coordinate system; Opening normative paragraphs on viewport origin, axes and CSS px units.](<https://www.w3.org/TR/2018/CR-SVG2-20181004/coords.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-svg-viewbox-mapping"></a>passage-20261210-svg-viewbox-mapping | [259](references-by-concept.md#concept-259) | [TECH-SVG] | [HTML: 8.6. The ‘viewBox’ attribute; Definition of the four viewBox numbers and their mapping to viewport bounds.](<https://www.w3.org/TR/2018/CR-SVG2-20181004/coords.html>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-warnick-field-flux-constitutive"></a>passage-20261210-warnick-field-flux-constitutive | [556](references-by-concept.md#concept-556) | [REV-DOI-53ae8c0aee2ed3af] | [печатная с. 92; PDF 10/30; Constitutive relations; 3. Maxwell’s equations in integral form](<https://www.jpier.org/ac_api/download.php?id=14063009>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-warnick-flux-two-forms"></a>passage-20261210-warnick-flux-two-forms | [556](references-by-concept.md#concept-556) | [REV-DOI-53ae8c0aee2ed3af] | [печатная с. 90; PDF 8/30; 2.3 Current Density Two-Form](<https://www.jpier.org/ac_api/download.php?id=14063009>) | `ai\_assisted\_source\_review` | `mathematical\_definition` |
+| <a id="passage-passage-20261210-watson-crick-base-pairing"></a>passage-20261210-watson-crick-base-pairing | [136](references-by-concept.md#concept-136) | [BIO-WATSON-CRICK] | [печатная с. 737; PDF 1/1; A Structure for Deoxyribose Nucleic Acid](<https://www.genome.gov/sites/default/files/media/files/2022-08/nature_article_molecular_structure_of_nucleic_acids_1953.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
+| <a id="passage-passage-20261210-watson-crick-opposite-chains"></a>passage-20261210-watson-crick-opposite-chains | [139](references-by-concept.md#concept-139) | [BIO-WATSON-CRICK] | [печатная с. 737; PDF 1/1; A Structure for Deoxyribose Nucleic Acid](<https://www.genome.gov/sites/default/files/media/files/2022-08/nature_article_molecular_structure_of_nucleic_acids_1953.pdf>) | `ai\_assisted\_source\_review` | `scientific\_comparison` |
 
 Нумерация PDF в этой таблице показана с единицы для чтения; в JSON сохраняется нулевой `pdf_page_index`. HTML-разделы и JATS-таблицы не получают вымышленных номеров страниц.
 
@@ -564,6 +597,138 @@
 
 Граница интерпретации: Проверена атрибуция определения последовательности. Она не устанавливает физическую или финансовую действенность геометрических символов. Проверяющий: ChatGPT source-passage review; 2026-12-03T12:21:18+00:00.
 
+**passage-20261210-bousso-covariant-bound:** Обзор формулирует энтропийную границу S\[L(B)\]≤A(B)/4 для подходящих световых гиперповерхностей и подчёркивает её гипотетический статус.
+
+Граница интерпретации: Единицы и полуклассические предпосылки относятся к гравитационной теории. Это не оптический опыт и не подтверждение кристаллической световой сетки KEUM. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-einstein-clock-synchronization:** Эйнштейн задаёт синхронизацию разнесённых покоящихся часов через световые сигналы и соглашение о равенстве времени прямого и обратного пути.
+
+Граница интерпретации: Операционное определение в инерциальной системе. Статья не описывает D-2, элементальные часы или духовную синхронизацию. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-einstein-coordinates-time:** Преобразование связывает три пространственные координаты и время одного события в равномерно движущихся системах; линейность мотивирована однородностью.
+
+Граница интерпретации: Проверен текст постановки задачи и предпосылки, не полная алгебраическая деривация. Из фрагмента не следует 15-мерная Time Matrix. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-einstein-relative-simultaneity:** Мысленный опыт с движущимся стержнем показывает зависимость одновременности пространственно разделённых событий от системы отсчёта.
+
+Граница интерпретации: Это ограничение физического сопоставления часов. Оно не является обоснованием символических космических циклов. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-hestenes-projective-conics:** Проективно связанные пучки прямых порождают конику; приведены её квадратичное и параметрическое представления.
+
+Граница интерпретации: Невырожденность требует условий на исходные элементы. Коника не обязана быть евклидовой окружностью; космические свойства проекции не выведены. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-hestenes-projective-rays:** Проективная точка представлена одномерным направлением в векторном пространстве; масштаб представителя не меняет точку.
+
+Граница интерпретации: Математический язык лучевой перспективы. Физические лучи, материальный экран и механизм авторской проекции этим не устанавливаются. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-huang-experimental-conditions:** Эксперимент использует золотую наноструктуру, расчётную длину волны 810 нм и оптическую систему регистрации изображения.
+
+Граница интерпретации: Зафиксированы материальные и измерительные условия конкретного опыта. Перенос результата на «кристаллическое тело света» не обоснован этим фрагментом. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-huang-metasurface-phase:** Работа описывает фазовое кодирование наностержнями метаповерхности и реконструкцию трёхмерного изображения в области Френеля.
+
+Граница интерпретации: Оптическая реализация требует изготовленного образца, поляризации и освещения. Она служит сравнением для Holographic Projection Screen, а не проверкой KEUM. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-iau-b13-reference-systems:** Резолюция B1.3 различает барицентрическую BCRS и геоцентрическую GCRS и задаёт их релятивистическую координатную основу.
+
+Граница интерпретации: Контекст выбора системы отсчёта для небесных координат. Эта страница не определяет численные RA/Dec, эклиптику или «истинный»/«ложный» полюс. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-maxwell-electromagnetic-light-argument:** Максвелл предлагает количественно сопоставлять скорость электромагнитных возмущений со скоростью света как основание единой физической интерпретации.
+
+Граница интерпретации: Исторический аргумент сопровождается моделью механической среды. Он не подтверждает Primal Light Field KEUM и не служит современной проверкой эфира. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-maxwell-straight-current-field:** Для бесконечно длинного прямого проводника с током Максвелл описывает круговые линии магнитного поля в перпендикулярных плоскостях.
+
+Граница интерпретации: Рассмотрена конкретная идеализация проводника. Геометрия поля не устанавливает существование Magnetic Merkaba Spin Current. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-maxwell-vortex-hypothesis-boundary:** Максвелл обсуждает молекулярные вихри как гипотезу и различает статическое магнитное действие и распространение оптической волны.
+
+Граница интерпретации: Исторический авторский механизм, а не утверждённая модель магнитного спина или доказательство Magnetic Yin Spiral. Указание на вихри не переносит экспериментальную поддержку на KEUM. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-nirenberg-template-binding:** Тринуклеотидная матрица используется в опыте связывания аминоацил-тРНК с рибосомами; связанные комплексы отделяют фильтрацией.
+
+Граница интерпретации: Это определённая экспериментальная роль РНК-матрицы, не характеристика метафизического Strand Template. Числа таблицы отдельно не переоценивались. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-nirenberg-triplet-assay:** Авторы связывают результаты рибосомного связывания с триплетной последовательностью РНК-кодонов и отдельно обсуждают активность модифицированных коротких олигонуклеотидов.
+
+Граница интерпретации: Рассмотрены конкретные биохимические опыты и ограничения распознавания кодонов. Это не метод активации эзотерических DNA Base Codes. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-noaa-atmospheric-refraction:** NOAA указывает, что атмосферные условия изменяют видимое положение Солнца и ограничивают точность расчёта.
+
+Граница интерпретации: Физический контекст для схемы наблюдатель–Солнце; авторская диаграмма KEUM не становится измерением или проверенной оптической моделью. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-noaa-declination:** Склонение определено как угловое смещение к северу или югу от небесного экватора.
+
+Граница интерпретации: Проверено определение склонения, а не устаревающие сведения о летнем времени в другом абзаце раздела D. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-noaa-ecliptic-plane:** Глоссарий связывает эклиптическую плоскость с орбитой Земли и её представлением на небесной сфере.
+
+Граница интерпретации: Это определение астрономического термина. Оно не подтверждает планетарные энергетические соответствия каталога. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-noaa-right-ascension:** Прямое восхождение описано как угловая координата, отсчитываемая от меридиана точки весеннего равноденствия.
+
+Граница интерпретации: Классическое пояснение координаты; современный CIO и точные преобразования систем отсчёта здесь не задаются. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-noaa-solar-calculation-limits:** NOAA описывает расчёт солнечных событий по алгоритмам Meeus и оговаривает зависимость точности от широты и атмосферы.
+
+Граница интерпретации: Сопоставление с обычным астрономическим расчётом времени; происхождение и физическое действие «D-2 Elemental Clock» этим не установлены. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-celestial-intermediate-pole:** SOFA представляет небесный промежуточный полюс CIP первыми двумя компонентами единичного вектора в GCRS.
+
+Граница интерпретации: Стандартная астрометрическая координатизация полюса; эзотерическая причинность и противопоставление «ложного» полюса не подтверждаются. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-celestial-terrestrial-matrix:** Переход GCRS→ITRS представлен последовательностью поправки рамки, прецессии–нутации, вращения Земли и движения полюса.
+
+Граница интерпретации: Вторая содержательная проверка той же пары, а не новая тематическая связь. Порядок матриц важен; вращение картинки не заменяет астрометрию. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-earth-rotation-angle:** Угол вращения Земли ERA описан как линейная функция UT1, отделённая от вклада прецессии и нутации.
+
+Граница интерпретации: Физический и вычислительный смысл угла вращения Земли; общего космического соответствия произвольных углов из этого не следует. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-ecliptic-reference-limit:** Руководство объясняет отказ от эклиптики как основной плоскости высокоточной астрометрии и неоднозначность её точного задания.
+
+Граница интерпретации: Это ограничивает допустимые точностные утверждения; не отрицает учебного понятия эклиптики и не поддерживает энергетические плоскости. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-julian-date:** Юлианская дата даёт непрерывный счёт суток; модифицированная дата определена сдвигом JD на 2400000.5.
+
+Граница интерпретации: Техническая основа сопоставления календарей и временных отметок. Числовые совпадения сами по себе не доказывают Cosmic Clock Correspondence. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-sofa-time-scales:** SOFA различает атомную TAI, гражданскую UTC, вращательную UT1 и другие астрономические шкалы времени.
+
+Граница интерпретации: Для модели часов требуется явно выбранная шкала; этот перечень не устанавливает существование отдельного «элементального» времени. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-svg-bezier-control-points:** Кубическая кривая Безье в SVG определяется началом, концом и двумя управляющими точками.
+
+Граница интерпретации: Это инструмент построения криволинейных мотивов; конечный участок Безье сам по себе не является точной логарифмической спиралью. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-svg-elliptical-arcs:** Команда A/a описывает эллиптическую дугу через конечную точку, радиусы, поворот и флаги выбора дуги.
+
+Граница интерпретации: Даёт проверяемый способ нарисовать Lotus Arcs. Значение символа и его предполагаемые воздействия стандартом не рассматриваются. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-svg-initial-coordinate-system:** SVG задаёт исходные экранные оси: x направлена вправо, y вниз; начало находится в верхнем левом углу viewport.
+
+Граница интерпретации: Техническая семантика отрисовки узлов и линий Kathara Grid; свойства символического шаблона не выводятся из стандарта. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-svg-viewbox-mapping:** viewBox задаёт прямоугольник пользовательских координат и его отображение в viewport с учётом preserveAspectRatio.
+
+Граница интерпретации: Применимо к двумерной реализации плоскости проекции. Отображение координат не доказывает существование физической «Ti’LE’a» плоскости. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-warnick-field-flux-constitutive:** Источник различает напряжённость H и магнитную индукцию B, связывает их материальным соотношением и записывает непрерывность магнитного потока.
+
+Граница интерпретации: Вторая проверка той же тематической пары уточняет, что геометрический образ поля требует модели среды; отдельной проверкой железных опилок она не является. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-warnick-flux-two-forms:** В изложении через дифференциальные формы магнитный поток представлен 2-формой, интегрируемой по поверхности.
+
+Граница интерпретации: Математический смысл изображения поля можно сравнивать с железными опилками; рисунок не подтверждает жизненный эфир или историческую интерпретацию Бэббита. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-watson-crick-base-pairing:** Предложенная структура связывает специфическое спаривание оснований с определением последовательности комплементарной цепи.
+
+Граница интерпретации: Историческая молекулярная модель с явно указанными предположениями; это не описание эзотерических кодов или активации ДНК. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
+**passage-20261210-watson-crick-opposite-chains:** Авторы предлагают две спиральные цепи с противоположным направлением последовательностей атомов; рисунок обозначен как схематический.
+
+Граница интерпретации: Молекулярный смысл двухцепочечной структуры ограничен этой моделью. «Strand Template» KEUM не отождествлён с экспериментально измеренной ДНК. Проверяющий: ChatGPT AI-assisted source-passage review; 2026-12-10T07:21:29.184889+00:00.
+
 ## Тождество произведений и изданий
 
 | Показатель | Значение |
@@ -602,7 +767,7 @@
 | --- | --- |
 | `data/bibliography_identity_decisions.json` | `5051235d1c53692c478809dcbddce1810b2adcf14d53bdfffe37fa53fd12a6f6` |
 | `data/catalog.json` | `1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b` |
-| `data/page_attributions.json` | `421cdc4f081ab7e3c1bb0d5e13a8c6c9065e1c789528c01032a0c0ea68f3ca1b` |
+| `data/page_attributions.json` | `6511e2f188b198b4e8d8351796e82a6616dae22111840c48c47869fd6b33a2fc` |
 | `data/references.json` | `b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152` |
 
 ```bash

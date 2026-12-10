@@ -5,6 +5,9 @@ all workflow files, so an unrelated new workflow cannot satisfy that old complet
 workspace identity. This companion verifies the frozen research contracts and a
 strictly bounded workflow transformation separately; it never re-freezes v10 or
 reports new model-quality evidence.
+
+Extension v3 preserves the published v1 and v2 manifests and pins the reviewed
+time-height evidence workflow. Both RAG workflow transformations stay unchanged.
 """
 from __future__ import annotations
 
@@ -19,14 +22,19 @@ import subprocess
 from validation import current_rag as frozen
 
 ROOT = Path(__file__).resolve().parents[1]
-EXTENSION = Path("data/atmosphere_ci_2026-12-08/rag-workflow-extension-v2.json")
-PREVIOUS_EXTENSION = Path("data/atmosphere_ci_2026-12-08/rag-workflow-extension.json")
-PREVIOUS_EXTENSION_SHA256 = "bb019d3d60186729e08f4a64fc42be1c484d11aa907f311ade54389f5021041a"
-PREVIOUS_EXTENSION_COMMIT = "b8234a9a9bb6e467ebdedf3ec10027947ec8ec6e"
+EXTENSION = Path("data/atmosphere_ci_2026-12-08/rag-workflow-extension-v3.json")
+PREVIOUS_EXTENSION = Path("data/atmosphere_ci_2026-12-08/rag-workflow-extension-v2.json")
+PREVIOUS_EXTENSION_SHA256 = "84a21ad4d3a83bb5f629a9038ec490bc89334cf5dfc1e1e35b04ad88f05b8b1e"
+PREVIOUS_EXTENSION_COMMIT = "b666ddde801a5cb0dfdd2d050f410618809a327b"
+ORIGINAL_EXTENSION = Path("data/atmosphere_ci_2026-12-08/rag-workflow-extension.json")
+ORIGINAL_EXTENSION_SHA256 = "bb019d3d60186729e08f4a64fc42be1c484d11aa907f311ade54389f5021041a"
+ORIGINAL_EXTENSION_COMMIT = "b8234a9a9bb6e467ebdedf3ec10027947ec8ec6e"
 FROZEN_MANIFEST_SHA256 = "c86bbb90c97acccfec4cf3db0d824319d1f5f7b322ad5ddb0f4d6766e7286eee"
 INTEGRATION = ".github/workflows/knowledge-integration.yml"
 REGRESSION = ".github/workflows/rag-regression.yml"
 ATMOSPHERE = ".github/workflows/atmosphere-laboratory-review.yml"
+ATMOSPHERE_WORKFLOW_SHA256 = "6a507a5846b8bdfbf287deebf4df76f6b6b810a915064d40e24d9292dd76ef4e"
+ATMOSPHERE_WORKFLOW_SOURCE_COMMIT = "38fce966099b85056f5284d4d0396560f5689a04"
 HELPERS = ("ci_support/__init__.py", "ci_support/atmosphere_rag_extension.py",
            "ci_support/test_atmosphere_rag_extension.py", "ci_support/atmosphere_rag_runner.py",
            "ci_support/test_atmosphere_rag_runner.py")
@@ -88,9 +96,10 @@ def extended_regression_workflow(original):
 def verify_byte_scope(root, manifest, previous):
     """Reject every source/inventory change outside the declared CI extension."""
     extension = frozen.read(root / EXTENSION)
-    frozen.require(extension.get("schema") == "keum.rag-workflow-extension.v2" and
-                   extension.get("scope") == "unchanged_selector_v10_with_atmosphere_and_full_regression_ci" and
-                   extension.get("new_model_inference") is False,
+    frozen.require(extension.get("schema") == "keum.rag-workflow-extension.v3" and
+                   extension.get("scope") == "unchanged_selector_v10_with_time_height_evidence_ci" and
+                   extension.get("new_model_inference") is False and
+                   extension.get("model_quality_status") == "not_evaluated",
                    "Invalid extension scope or evidence claim")
     frozen.require(extension.get("frozen_manifest") == frozen.MANIFEST.as_posix() and
                    extension.get("frozen_manifest_sha256") == FROZEN_MANIFEST_SHA256,
@@ -99,8 +108,13 @@ def verify_byte_scope(root, manifest, previous):
                    extension.get("previous_extension_manifest") == PREVIOUS_EXTENSION.as_posix() and
                    extension.get("previous_extension_manifest_sha256") == PREVIOUS_EXTENSION_SHA256 and
                    extension.get("previous_extension_commit") == PREVIOUS_EXTENSION_COMMIT,
+                   "Published atmospheric extension v2 changed or was relabelled")
+    frozen.require(frozen.sha(root / ORIGINAL_EXTENSION) == ORIGINAL_EXTENSION_SHA256 and
+                   extension.get("original_extension_manifest") == ORIGINAL_EXTENSION.as_posix() and
+                   extension.get("original_extension_manifest_sha256") == ORIGINAL_EXTENSION_SHA256 and
+                   extension.get("original_extension_commit") == ORIGINAL_EXTENSION_COMMIT,
                    "Published atmospheric extension v1 changed or was relabelled")
-    previous_extension = frozen.read(root / PREVIOUS_EXTENSION)
+    original_extension = frozen.read(root / ORIGINAL_EXTENSION)
     expected = manifest["implementation_files_sha256"]
     frozen.require(frozen.digest(expected) == manifest["implementation_digest_sha256"],
                    "Frozen inventory digest differs from its manifest")
@@ -110,7 +124,7 @@ def verify_byte_scope(root, manifest, previous):
     frozen.require(all(actual[name] == sha for name, sha in expected.items() if name not in {INTEGRATION, REGRESSION}),
                    "A frozen selector, helper, test or unrelated workflow changed")
 
-    original = previous_extension.get("original_integration_workflow_utf8")
+    original = original_extension.get("original_integration_workflow_utf8")
     frozen.require(isinstance(original, str) and
                    hashlib.sha256(original.encode()).hexdigest() == expected[INTEGRATION],
                    "Archived integration workflow does not match the v10 freeze")
@@ -122,6 +136,11 @@ def verify_byte_scope(root, manifest, previous):
                    "Archived regression workflow does not match the v10 freeze")
     frozen.require((root / REGRESSION).read_bytes() == extended_regression_workflow(original_regression).encode(),
                    "Regression changes exceed the explicit runner/preflight/upload transformation")
+    frozen.require(extension.get("atmosphere_workflow_sha256") == ATMOSPHERE_WORKFLOW_SHA256 and
+                   extension.get("atmosphere_workflow_source_commit") == ATMOSPHERE_WORKFLOW_SOURCE_COMMIT,
+                   "Atmosphere workflow review identity changed")
+    frozen.require(frozen.sha(frozen.canonical_path(root, ATMOSPHERE)) == ATMOSPHERE_WORKFLOW_SHA256,
+                   "Atmosphere workflow differs from reviewed time-height CI")
     names = {ATMOSPHERE, INTEGRATION, REGRESSION, *HELPERS}
     frozen.require(set(extension.get("extension_files_sha256", {})) == names,
                    "Extension file inventory differs from the declared narrow scope")
@@ -133,7 +152,7 @@ def verify_byte_scope(root, manifest, previous):
     workspace_files = dict(actual)
     workspace_files.update({name: frozen.sha(root / name) for name in HELPERS})
     workspace_files.update({path.as_posix(): frozen.sha(root / path)
-                            for path in (frozen.MANIFEST, PREVIOUS_EXTENSION, EXTENSION)})
+                            for path in (frozen.MANIFEST, ORIGINAL_EXTENSION, PREVIOUS_EXTENSION, EXTENSION)})
     return {"status": "verified", "manifest": EXTENSION.as_posix(),
             "manifest_sha256": frozen.sha(root / EXTENSION),
             "extension_digest_sha256": frozen.digest(extension["extension_files_sha256"]),
@@ -143,6 +162,10 @@ def verify_byte_scope(root, manifest, previous):
             "workspace_digest_scope": "Frozen RAG implementation inventory with exact CI transformations, declared helpers and manifests; not unrelated repository assets",
             "previous_extension_manifest_sha256": PREVIOUS_EXTENSION_SHA256,
             "previous_extension_commit": PREVIOUS_EXTENSION_COMMIT,
+            "original_extension_manifest_sha256": ORIGINAL_EXTENSION_SHA256,
+            "original_extension_commit": ORIGINAL_EXTENSION_COMMIT,
+            "atmosphere_workflow_sha256": ATMOSPHERE_WORKFLOW_SHA256,
+            "atmosphere_workflow_source_commit": ATMOSPHERE_WORKFLOW_SOURCE_COMMIT,
             "workflow_additions": [ATMOSPHERE], "workflow_transformations": [INTEGRATION, REGRESSION],
             "frozen_implementation_file_count": len(expected),
             "unchanged_frozen_file_count": len(expected) - 2,
@@ -197,7 +220,7 @@ unchanged. No helper is monkeypatched and no working-tree file is removed.
     graph = frozen.build()
     for contract in contracts.values():
         frozen.validate_benchmark(frozen.read(root / contract["benchmark"]), graph)
-    return {"schema": "keum.rag-atmosphere-preflight.v2", "status": "passed",
+    return {"schema": "keum.rag-atmosphere-preflight.v3", "status": "passed",
             "verified_at": datetime.now(timezone.utc).isoformat(),
             "frozen_research_contracts": {"status": "verified", "manifest": frozen.MANIFEST.as_posix(),
                 "manifest_sha256": FROZEN_MANIFEST_SHA256,
@@ -220,7 +243,7 @@ def main(argv=None):
     result["workflow_head_sha"] = os.environ.get("SOURCE_HEAD_SHA", result["checkout_sha"])
     output.parent.mkdir(parents=True, exist_ok=True)
     # Existing integration artifact patterns already include the preflight directory.
-    # Preserve the exact v2 bytes there without changing its pinned workflow.
+    # Preserve the exact current extension bytes without changing pinned workflows.
     retained_manifest = output.parent / EXTENSION.name
     retained_manifest.write_bytes((ROOT / EXTENSION).read_bytes())
     frozen.require(frozen.sha(retained_manifest) == result["ci_extension"]["manifest_sha256"],

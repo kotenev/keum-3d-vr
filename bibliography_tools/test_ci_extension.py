@@ -65,6 +65,11 @@ class CurrentScopeTests(unittest.TestCase):
         self.reject_mutation("concept_engine/selection_policy.py",
             lambda b: b + b"\n# undeclared selector change\n", "unrelated frozen")
 
+    def test_windows_replay_cannot_revert_to_the_historical_only_canonical_check(self):
+        self.reject_mutation(".github/workflows/offline-atlas.yml",
+            lambda b: b.replace(b"python -m bibliography_tools.replay", b"python -m concept_engine.replay_source_review"),
+            "declared transformation")
+
     def test_unbound_workflow_cannot_escape_inventory(self):
         self.reject_mutation(".github/workflows/unbound.yml", lambda _: b"name: hidden\n", "inventory")
 

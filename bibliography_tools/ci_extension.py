@@ -34,6 +34,7 @@ CHANGED_WORKFLOWS = (
     ".github/workflows/rag-regression.yml",
     ".github/workflows/bibliography-online.yml",
     ".github/workflows/concepts.yml",
+    ".github/workflows/offline-atlas.yml",
 )
 HISTORICAL_TEST = "concept_engine/test_replay_source_review.py"
 TRANSFORMED = (*CHANGED_WORKFLOWS, HISTORICAL_TEST)
@@ -107,6 +108,9 @@ def transform(name, text):
         text = replace_once(text,
             "          python3 -m concept_engine.review_backlog docs --output mkdocs/current-status.md --check\n",
             "          python3 -m bibliography_tools.pipeline docs --check\n")
+    elif name.endswith("offline-atlas.yml"):
+        text = replace_once(text, "        run: python -m concept_engine.replay_source_review\n",
+                            "        run: python -m bibliography_tools.replay\n")
     elif name == HISTORICAL_TEST:
         text = replace_once(text,
             '        shutil.copytree(module.ROOT / "data", self.root / "data")\n',

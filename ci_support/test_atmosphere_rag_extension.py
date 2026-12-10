@@ -18,7 +18,7 @@ class WorkflowExtensionTests(unittest.TestCase):
         cls.root = Path(cls.temporary.name)
         copy_inputs(cls.root)
         for name in (module.frozen.MANIFEST.as_posix(), module.EXTENSION.as_posix(),
-                     module.PREVIOUS_EXTENSION.as_posix(), *module.HELPERS):
+                     module.PREVIOUS_EXTENSION.as_posix(), module.ORIGINAL_EXTENSION.as_posix(), *module.HELPERS):
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(module.ROOT / name, target)
@@ -51,6 +51,13 @@ class WorkflowExtensionTests(unittest.TestCase):
                             report["ci_extension"]["current_workspace_digest_sha256"])
         self.assertFalse(report["new_model_inference"])
         self.assertEqual(report["model_quality_status"], "not_evaluated")
+        self.assertEqual(report["schema"], "keum.rag-atmosphere-preflight.v3")
+        self.assertEqual(report["ci_extension"]["previous_extension_manifest_sha256"],
+                         module.PREVIOUS_EXTENSION_SHA256)
+        self.assertEqual(report["ci_extension"]["original_extension_manifest_sha256"],
+                         module.ORIGINAL_EXTENSION_SHA256)
+        self.assertEqual(report["ci_extension"]["atmosphere_workflow_sha256"],
+                         module.ATMOSPHERE_WORKFLOW_SHA256)
 
     def test_published_freeze_cannot_be_replaced_or_relabelled(self):
         value = module.frozen.read(self.root / module.frozen.MANIFEST)
@@ -70,7 +77,40 @@ class WorkflowExtensionTests(unittest.TestCase):
                 self.changed_file_rejected(name, b"unbound = True\n")
 
     def test_new_atmospheric_workflow_is_independently_byte_bound(self):
-        self.changed_file_rejected(module.ATMOSPHERE, (self.root / module.ATMOSPHERE).read_bytes() + b"\n", "Extension file bytes")
+        self.changed_file_rejected(module.ATMOSPHERE, (self.root / module.ATMOSPHERE).read_bytes() + b"\n",
+                                   "Atmosphere workflow differs")
+
+    def test_atmospheric_gates_cannot_change_even_with_rebound_extension(self):
+        path, manifest_path = self.root / module.ATMOSPHERE, self.root / module.EXTENSION
+        original, original_manifest = path.read_bytes(), manifest_path.read_bytes()
+        changes = (
+            (b"python -m unittest discover -s labs/concave/advanced", b"true # removed numerical tests"),
+            (b"python -m research_tools.independent_time_height_audit", b"true # removed independent audit"),
+            (b"      - name: Build and verify the complete standalone study package\n",
+             b"      - name: Build and verify the complete standalone study package\n        continue-on-error: true\n"),
+        )
+        try:
+            for before, after in changes:
+                changed = original.replace(before, after)
+                self.assertNotEqual(changed, original)
+                path.write_bytes(changed)
+                extension = json.loads(original_manifest)
+                extension["extension_files_sha256"][module.ATMOSPHERE] = module.frozen.sha(path)
+                manifest_path.write_text(json.dumps(extension))
+                with self.subTest(change=before), self.assertRaisesRegex(ValueError, "Atmosphere workflow differs"):
+                    module.verify(self.root)
+        finally:
+            path.write_bytes(original)
+            manifest_path.write_bytes(original_manifest)
+
+    def test_reviewed_atmosphere_workflow_identity_cannot_be_relabelled(self):
+        for field, value in (("atmosphere_workflow_sha256", "0" * 64),
+                             ("atmosphere_workflow_source_commit", "0" * 40)):
+            extension = module.frozen.read(self.root / module.EXTENSION)
+            extension[field] = value
+            with self.subTest(field=field):
+                self.changed_file_rejected(module.EXTENSION, json.dumps(extension).encode(),
+                                           "Atmosphere workflow review identity changed")
 
     def test_missing_bound_source_cannot_pass(self):
         path = self.root / "concept_engine/selection_policy.py"
@@ -106,9 +146,17 @@ class WorkflowExtensionTests(unittest.TestCase):
     def test_previous_extension_manifest_and_commit_are_not_relabelled(self):
         self.changed_file_rejected(module.PREVIOUS_EXTENSION,
                                    (self.root / module.PREVIOUS_EXTENSION).read_bytes() + b"\n",
-                                   "Published atmospheric extension v1")
+                                   "Published atmospheric extension v2")
         value = module.frozen.read(self.root / module.EXTENSION)
         value["previous_extension_commit"] = "0" * 40
+        self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Published atmospheric extension v2")
+
+    def test_original_extension_v1_manifest_and_commit_are_not_relabelled(self):
+        self.changed_file_rejected(module.ORIGINAL_EXTENSION,
+                                   (self.root / module.ORIGINAL_EXTENSION).read_bytes() + b"\n",
+                                   "Published atmospheric extension v1")
+        value = module.frozen.read(self.root / module.EXTENSION)
+        value["original_extension_commit"] = "0" * 40
         self.changed_file_rejected(module.EXTENSION, json.dumps(value).encode(), "Published atmospheric extension v1")
 
     def test_regression_runtime_budget_options_and_failure_handling_cannot_change(self):

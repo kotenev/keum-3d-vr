@@ -1,0 +1,614 @@
+﻿2026-12-10T05:19:52.0835919Z Current runner version: '2.338.2'
+2026-12-10T05:19:52.0855143Z ##[group]Runner Image Provisioner
+2026-12-10T05:19:52.0855707Z Hosted Compute Agent
+2026-12-10T05:19:52.0856141Z Version: 20261111.635
+2026-12-10T05:19:52.0856543Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T05:19:52.0857045Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T05:19:52.0857513Z Worker ID: {e6d3e243-daae-42d6-9673-a19e9d2b61bf}
+2026-12-10T05:19:52.0857951Z Region: southcentralus
+2026-12-10T05:19:52.0858349Z Cloud: Azure
+2026-12-10T05:19:52.0858692Z ##[endgroup]
+2026-12-10T05:19:52.0859660Z ##[group]Operating System
+2026-12-10T05:19:52.0860127Z Ubuntu
+2026-12-10T05:19:52.0860452Z 26.04.1
+2026-12-10T05:19:52.0860800Z LTS
+2026-12-10T05:19:52.0861195Z ##[endgroup]
+2026-12-10T05:19:52.0861556Z ##[group]Runner Image
+2026-12-10T05:19:52.0861995Z Image: ubuntu-26.04
+2026-12-10T05:19:52.0862350Z Version: 20261129.15.1
+2026-12-10T05:19:52.0863153Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T05:19:52.0864067Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T05:19:52.0864718Z ##[endgroup]
+2026-12-10T05:19:52.0865396Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T05:19:52.0866855Z Contents: read
+2026-12-10T05:19:52.0867216Z Metadata: read
+2026-12-10T05:19:52.0867634Z ##[endgroup]
+2026-12-10T05:19:52.0869019Z Secret source: Actions
+2026-12-10T05:19:52.0869772Z Cache mode: write
+2026-12-10T05:19:52.0870429Z Prepare workflow directory
+2026-12-10T05:19:52.1132630Z Prepare all required actions
+2026-12-10T05:19:52.1181335Z Getting action download info
+2026-12-10T05:19:52.4700431Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T05:19:52.5471820Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-10T05:19:52.6750661Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-10T05:19:52.8641861Z Complete job name: integration
+2026-12-10T05:19:52.9286879Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-10T05:19:52.9287436Z with:
+2026-12-10T05:19:52.9287703Z   repository: kotenev/keum-3d-vr
+2026-12-10T05:19:52.9290166Z   token: ***
+2026-12-10T05:19:52.9290414Z   ssh-strict: true
+2026-12-10T05:19:52.9290670Z   ssh-user: git
+2026-12-10T05:19:52.9290929Z   persist-credentials: true
+2026-12-10T05:19:52.9291218Z   clean: true
+2026-12-10T05:19:52.9291485Z   sparse-checkout-cone-mode: true
+2026-12-10T05:19:52.9291788Z   fetch-depth: 1
+2026-12-10T05:19:52.9292040Z   fetch-tags: false
+2026-12-10T05:19:52.9292303Z   show-progress: true
+2026-12-10T05:19:52.9292566Z   lfs: false
+2026-12-10T05:19:52.9292808Z   submodules: false
+2026-12-10T05:19:52.9293072Z   set-safe-directory: true
+2026-12-10T05:19:52.9293370Z   allow-unsafe-pr-checkout: false
+2026-12-10T05:19:52.9293761Z env:
+2026-12-10T05:19:52.9294018Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:19:52.9294349Z   PYTHONPATH: concept_engine
+2026-12-10T05:19:52.9294671Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:19:52.9295092Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:19:52.9295539Z ##[endgroup]
+2026-12-10T05:19:53.1531856Z Syncing repository: kotenev/keum-3d-vr
+2026-12-10T05:19:53.1533422Z ##[group]Getting Git version info
+2026-12-10T05:19:53.1534081Z Working directory is '/home/runner/work/keum-3d-vr/keum-3d-vr'
+2026-12-10T05:19:53.1535015Z [command]/usr/bin/git version
+2026-12-10T05:19:53.1587164Z git version 2.56.1
+2026-12-10T05:19:53.1602240Z ##[endgroup]
+2026-12-10T05:19:53.1614301Z Temporarily overriding HOME='/home/runner/work/_temp/bac86a01-a4b3-4cdc-bbbe-f945c498dceb' before making global git config changes
+2026-12-10T05:19:53.1615840Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T05:19:53.1621592Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keum-3d-vr/keum-3d-vr
+2026-12-10T05:19:53.1947183Z Deleting the contents of '/home/runner/work/keum-3d-vr/keum-3d-vr'
+2026-12-10T05:19:53.1950105Z ##[group]Determining repository object format
+2026-12-10T05:19:53.1951517Z ##[endgroup]
+2026-12-10T05:19:53.1952171Z ##[group]Initializing the repository
+2026-12-10T05:19:53.1956250Z [command]/usr/bin/git init /home/runner/work/keum-3d-vr/keum-3d-vr
+2026-12-10T05:19:53.2260503Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T05:19:53.2261110Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T05:19:53.2261637Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T05:19:53.2262054Z hint: call:
+2026-12-10T05:19:53.2262298Z hint:
+2026-12-10T05:19:53.2262612Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T05:19:53.2263004Z hint:
+2026-12-10T05:19:53.2263343Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T05:19:53.2263874Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T05:19:53.2264293Z hint:
+2026-12-10T05:19:53.2264535Z hint: 	git branch -m <name>
+2026-12-10T05:19:53.2264809Z hint:
+2026-12-10T05:19:53.2265166Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T05:19:53.2376115Z Initialized empty Git repository in /home/runner/work/keum-3d-vr/keum-3d-vr/.git/
+2026-12-10T05:19:53.2386603Z [command]/usr/bin/git remote add origin https://github.com/kotenev/keum-3d-vr
+2026-12-10T05:19:53.2579063Z ##[endgroup]
+2026-12-10T05:19:53.2579721Z ##[group]Disabling automatic garbage collection
+2026-12-10T05:19:53.2582053Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T05:19:53.2613884Z ##[endgroup]
+2026-12-10T05:19:53.2614856Z ##[group]Setting up auth
+2026-12-10T05:19:53.2615178Z Removing SSH command configuration
+2026-12-10T05:19:53.2618395Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:19:53.2647069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:19:53.4843555Z Removing HTTP extra header
+2026-12-10T05:19:53.4848034Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:19:53.4878604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:19:53.5096228Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:19:53.5100814Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:19:53.5127520Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:19:53.5344699Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T05:19:53.5375584Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git.path /home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:19:53.5402606Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:19:53.5470995Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:19:53.5498735Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:19:53.5525129Z ##[endgroup]
+2026-12-10T05:19:53.5525816Z ##[group]Fetching the repository
+2026-12-10T05:19:53.5529471Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1a984269b64cbd10f903ebe1331549168bddfdc6:refs/remotes/pull/15/merge
+2026-12-10T05:20:16.4664528Z From https://github.com/kotenev/keum-3d-vr
+2026-12-10T05:20:16.4665202Z  * [new ref]         1a984269b64cbd10f903ebe1331549168bddfdc6 -> pull/15/merge
+2026-12-10T05:20:16.4675484Z ##[endgroup]
+2026-12-10T05:20:16.4675806Z ##[group]Determining the checkout info
+2026-12-10T05:20:16.4676143Z ##[endgroup]
+2026-12-10T05:20:16.4676339Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T05:20:16.4832207Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T05:20:16.4861215Z ##[group]Checking out the ref
+2026-12-10T05:20:16.4864311Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/15/merge
+2026-12-10T05:20:17.5262111Z Updating files:  74% (2730/3653)
+2026-12-10T05:20:17.5343058Z Updating files:  75% (2740/3653)
+2026-12-10T05:20:17.5368992Z Updating files:  76% (2777/3653)
+2026-12-10T05:20:17.5398611Z Updating files:  77% (2813/3653)
+2026-12-10T05:20:17.5421978Z Updating files:  78% (2850/3653)
+2026-12-10T05:20:17.5541015Z Updating files:  79% (2886/3653)
+2026-12-10T05:20:17.5565460Z Updating files:  80% (2923/3653)
+2026-12-10T05:20:17.5867904Z Updating files:  81% (2959/3653)
+2026-12-10T05:20:17.6028865Z Updating files:  82% (2996/3653)
+2026-12-10T05:20:17.6066156Z Updating files:  83% (3032/3653)
+2026-12-10T05:20:17.6103728Z Updating files:  84% (3069/3653)
+2026-12-10T05:20:17.6136699Z Updating files:  85% (3106/3653)
+2026-12-10T05:20:17.6477242Z Updating files:  86% (3142/3653)
+2026-12-10T05:20:17.6499177Z Updating files:  87% (3179/3653)
+2026-12-10T05:20:17.6517332Z Updating files:  88% (3215/3653)
+2026-12-10T05:20:17.6550396Z Updating files:  89% (3252/3653)
+2026-12-10T05:20:17.6569915Z Updating files:  90% (3288/3653)
+2026-12-10T05:20:17.6627627Z Updating files:  91% (3325/3653)
+2026-12-10T05:20:17.6971583Z Updating files:  92% (3361/3653)
+2026-12-10T05:20:17.7004431Z Updating files:  93% (3398/3653)
+2026-12-10T05:20:17.7038588Z Updating files:  94% (3434/3653)
+2026-12-10T05:20:17.7128472Z Updating files:  95% (3471/3653)
+2026-12-10T05:20:17.7151147Z Updating files:  96% (3507/3653)
+2026-12-10T05:20:17.7172670Z Updating files:  97% (3544/3653)
+2026-12-10T05:20:17.7188199Z Updating files:  98% (3580/3653)
+2026-12-10T05:20:17.7252105Z Updating files:  99% (3617/3653)
+2026-12-10T05:20:17.7252418Z Updating files: 100% (3653/3653)
+2026-12-10T05:20:17.7252712Z Updating files: 100% (3653/3653), done.
+2026-12-10T05:20:17.7280722Z Note: switching to 'refs/remotes/pull/15/merge'.
+2026-12-10T05:20:17.7281105Z 
+2026-12-10T05:20:17.7281743Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T05:20:17.7282252Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T05:20:17.7282578Z state without impacting any branches by switching back to a branch.
+2026-12-10T05:20:17.7282753Z 
+2026-12-10T05:20:17.7282890Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T05:20:17.7283190Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T05:20:17.7283354Z 
+2026-12-10T05:20:17.7283445Z   git switch -c <new-branch-name>
+2026-12-10T05:20:17.7283564Z 
+2026-12-10T05:20:17.7283652Z Or undo this operation with:
+2026-12-10T05:20:17.7283761Z 
+2026-12-10T05:20:17.7283837Z   git switch -
+2026-12-10T05:20:17.7283924Z 
+2026-12-10T05:20:17.7284091Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T05:20:17.7284277Z 
+2026-12-10T05:20:17.7284515Z HEAD is now at 1a98426 Merge 38fce966099b85056f5284d4d0396560f5689a04 into b666ddde801a5cb0dfdd2d050f410618809a327b
+2026-12-10T05:20:17.7457668Z ##[endgroup]
+2026-12-10T05:20:17.7501599Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T05:20:17.7525087Z 1a984269b64cbd10f903ebe1331549168bddfdc6
+2026-12-10T05:20:17.7733021Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-10T05:20:17.7733289Z with:
+2026-12-10T05:20:17.7733444Z   python-version: 3.11
+2026-12-10T05:20:17.7733607Z   check-latest: false
+2026-12-10T05:20:17.7735116Z   token: ***
+2026-12-10T05:20:17.7735337Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-10T05:20:17.7735600Z   update-environment: true
+2026-12-10T05:20:17.7735779Z   allow-prereleases: false
+2026-12-10T05:20:17.7735950Z   freethreaded: false
+2026-12-10T05:20:17.7736104Z env:
+2026-12-10T05:20:17.7736267Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:17.7736468Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:17.7736641Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:17.7736892Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:17.7737174Z ##[endgroup]
+2026-12-10T05:20:17.8490302Z ##[group]Installed versions
+2026-12-10T05:20:17.9191047Z Successfully set up CPython (3.11.18)
+2026-12-10T05:20:17.9191464Z ##[endgroup]
+2026-12-10T05:20:17.9346054Z ##[group]Run sudo apt-get update
+2026-12-10T05:20:17.9346355Z [36;1msudo apt-get update[0m
+2026-12-10T05:20:17.9346575Z [36;1msudo apt-get install -y poppler-utils[0m
+2026-12-10T05:20:17.9346791Z [36;1mcommand -v pdfinfo[0m
+2026-12-10T05:20:17.9346973Z [36;1mcommand -v pdftotext[0m
+2026-12-10T05:20:17.9438108Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:17.9438413Z env:
+2026-12-10T05:20:17.9438678Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:17.9439001Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:17.9439456Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:17.9439841Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:17.9440319Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:17.9440799Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:17.9441222Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:17.9441666Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:17.9442058Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:17.9442449Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:17.9442785Z ##[endgroup]
+2026-12-10T05:20:18.0370926Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T05:20:18.0542500Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-10T05:20:18.0943114Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-10T05:20:18.1070539Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-10T05:20:18.1159657Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-10T05:20:18.1234552Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-10T05:20:18.1360308Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-10T05:20:18.1454244Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [190 kB]
+2026-12-10T05:20:18.1508372Z Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [205 kB]
+2026-12-10T05:20:18.2033868Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [988 kB]
+2026-12-10T05:20:18.2070170Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [219 kB]
+2026-12-10T05:20:18.2088355Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [473 kB]
+2026-12-10T05:20:18.2125562Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [159 kB]
+2026-12-10T05:20:18.2127790Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-10T05:20:18.2135430Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-10T05:20:18.2143365Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+2026-12-10T05:20:18.2334731Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+2026-12-10T05:20:18.2344432Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [828 kB]
+2026-12-10T05:20:18.2382630Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [181 kB]
+2026-12-10T05:20:18.2822236Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [286 kB]
+2026-12-10T05:20:18.2841051Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [102 kB]
+2026-12-10T05:20:18.2860791Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [680 kB]
+2026-12-10T05:20:18.2874186Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [141 kB]
+2026-12-10T05:20:18.2883615Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-10T05:20:18.2886823Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-10T05:20:23.3289625Z Fetched 5778 kB in 0s (13.0 MB/s)
+2026-12-10T05:20:23.7695118Z Reading package lists...
+2026-12-10T05:20:23.7982520Z Reading package lists...
+2026-12-10T05:20:23.9346075Z Building dependency tree...
+2026-12-10T05:20:23.9351454Z Reading state information...
+2026-12-10T05:20:24.0059796Z Solving dependencies...
+2026-12-10T05:20:24.0731499Z The following additional packages will be installed:
+2026-12-10T05:20:24.0737306Z   libgpgmepp7 libpoppler156 poppler-data
+2026-12-10T05:20:24.0744979Z Suggested packages:
+2026-12-10T05:20:24.0745205Z   ghostscript fonts-japanese-mincho | fonts-ipafont-mincho
+2026-12-10T05:20:24.0745510Z   fonts-japanese-gothic | fonts-ipafont-gothic fonts-arphic-ukai
+2026-12-10T05:20:24.0745739Z   fonts-arphic-uming fonts-nanum
+2026-12-10T05:20:24.1096415Z The following NEW packages will be installed:
+2026-12-10T05:20:24.1100185Z   libgpgmepp7 libpoppler156 poppler-data poppler-utils
+2026-12-10T05:20:24.1281083Z 0 upgraded, 4 newly installed, 0 to remove and 146 not upgraded.
+2026-12-10T05:20:24.1281503Z Need to get 3607 kB of archives.
+2026-12-10T05:20:24.1281867Z After this operation, 18.8 MB of additional disk space will be used.
+2026-12-10T05:20:24.1282261Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T05:20:24.1526558Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 poppler-data all 0.4.12-1build1 [2000 kB]
+2026-12-10T05:20:24.1636421Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgpgmepp7 amd64 2.0.0-2 [132 kB]
+2026-12-10T05:20:24.1652681Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpoppler156 amd64 26.01.0-2ubuntu0.3 [1243 kB]
+2026-12-10T05:20:24.2282064Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 poppler-utils amd64 26.01.0-2ubuntu0.3 [231 kB]
+2026-12-10T05:20:24.9781639Z Fetched 3607 kB in 0s (32.0 MB/s)
+2026-12-10T05:20:25.0040527Z Selecting previously unselected package poppler-data.
+2026-12-10T05:20:25.0422716Z (Reading database ... 
+2026-12-10T05:20:25.0422933Z (Reading database ... 5%
+2026-12-10T05:20:25.0423089Z (Reading database ... 10%
+2026-12-10T05:20:25.0423643Z (Reading database ... 15%
+2026-12-10T05:20:25.0423869Z (Reading database ... 20%
+2026-12-10T05:20:25.0424055Z (Reading database ... 25%
+2026-12-10T05:20:25.0424194Z (Reading database ... 30%
+2026-12-10T05:20:25.0424329Z (Reading database ... 35%
+2026-12-10T05:20:25.0424469Z (Reading database ... 40%
+2026-12-10T05:20:25.0424606Z (Reading database ... 45%
+2026-12-10T05:20:25.0424742Z (Reading database ... 50%
+2026-12-10T05:20:25.1774034Z (Reading database ... 55%
+2026-12-10T05:20:25.3571823Z (Reading database ... 60%
+2026-12-10T05:20:25.4204437Z (Reading database ... 65%
+2026-12-10T05:20:25.4924331Z (Reading database ... 70%
+2026-12-10T05:20:25.6681558Z (Reading database ... 75%
+2026-12-10T05:20:26.3821302Z (Reading database ... 80%
+2026-12-10T05:20:26.9046960Z (Reading database ... 85%
+2026-12-10T05:20:27.3852202Z (Reading database ... 90%
+2026-12-10T05:20:27.9519432Z (Reading database ... 95%
+2026-12-10T05:20:27.9519673Z (Reading database ... 100%
+2026-12-10T05:20:27.9519893Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-10T05:20:27.9560271Z Preparing to unpack .../poppler-data_0.4.12-1build1_all.deb ...
+2026-12-10T05:20:27.9577091Z Unpacking poppler-data (0.4.12-1build1) ...
+2026-12-10T05:20:28.0939143Z Selecting previously unselected package libgpgmepp7:amd64.
+2026-12-10T05:20:28.1057170Z Preparing to unpack .../libgpgmepp7_2.0.0-2_amd64v3.deb ...
+2026-12-10T05:20:28.1115609Z Unpacking libgpgmepp7:amd64 (2.0.0-2) ...
+2026-12-10T05:20:28.1416807Z Selecting previously unselected package libpoppler156:amd64.
+2026-12-10T05:20:28.1524895Z Preparing to unpack .../libpoppler156_26.01.0-2ubuntu0.3_amd64v3.deb ...
+2026-12-10T05:20:28.1532130Z Unpacking libpoppler156:amd64 (26.01.0-2ubuntu0.3) ...
+2026-12-10T05:20:28.2013603Z Selecting previously unselected package poppler-utils.
+2026-12-10T05:20:28.2126103Z Preparing to unpack .../poppler-utils_26.01.0-2ubuntu0.3_amd64v3.deb ...
+2026-12-10T05:20:28.2131600Z Unpacking poppler-utils (26.01.0-2ubuntu0.3) ...
+2026-12-10T05:20:28.2765980Z Setting up libgpgmepp7:amd64 (2.0.0-2) ...
+2026-12-10T05:20:28.2786246Z Setting up poppler-data (0.4.12-1build1) ...
+2026-12-10T05:20:28.2841516Z Setting up libpoppler156:amd64 (26.01.0-2ubuntu0.3) ...
+2026-12-10T05:20:28.2858137Z Setting up poppler-utils (26.01.0-2ubuntu0.3) ...
+2026-12-10T05:20:28.2876534Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-10T05:20:30.1793026Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-10T05:20:30.1862317Z Not building database; man-db/auto-update is not 'true'.
+2026-12-10T05:20:30.1871753Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-10T05:20:31.3135898Z 
+2026-12-10T05:20:31.3136496Z Running kernel seems to be up-to-date.
+2026-12-10T05:20:31.3136918Z 
+2026-12-10T05:20:31.3137011Z Restarting services...
+2026-12-10T05:20:31.3210849Z 
+2026-12-10T05:20:31.3211192Z Service restarts being deferred:
+2026-12-10T05:20:31.3213277Z  systemctl restart hosted-compute-agent.service
+2026-12-10T05:20:31.3213543Z 
+2026-12-10T05:20:31.3214100Z No containers need to be restarted.
+2026-12-10T05:20:31.3214328Z 
+2026-12-10T05:20:31.3214526Z No user sessions are running outdated binaries.
+2026-12-10T05:20:31.3214720Z 
+2026-12-10T05:20:31.3214886Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-10T05:20:32.0350066Z /usr/bin/pdfinfo
+2026-12-10T05:20:32.0350339Z /usr/bin/pdftotext
+2026-12-10T05:20:32.0392756Z ##[group]Run python -m unittest ci_support.test_atmosphere_rag_extension -v
+2026-12-10T05:20:32.0393109Z [36;1mpython -m unittest ci_support.test_atmosphere_rag_extension -v[0m
+2026-12-10T05:20:32.0393466Z [36;1mpython -m ci_support.atmosphere_rag_extension --output build/rag-evaluation/challenge-preflight.json[0m
+2026-12-10T05:20:32.0423726Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:32.0423874Z env:
+2026-12-10T05:20:32.0424016Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:32.0424189Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:32.0424332Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:32.0424553Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:32.0424826Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:32.0425076Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:32.0425318Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:32.0425571Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:32.0425930Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:32.0426169Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:32.0426390Z   SOURCE_HEAD_SHA: 38fce966099b85056f5284d4d0396560f5689a04
+2026-12-10T05:20:32.0426571Z ##[endgroup]
+2026-12-10T05:20:33.3458318Z test_explicit_extension_verifies_without_relabelling_the_old_workspace (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_explicit_extension_verifies_without_relabelling_the_old_workspace) ... ERROR
+2026-12-10T05:20:33.3509981Z test_extension_cannot_claim_new_model_inference (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_extension_cannot_claim_new_model_inference) ... ok
+2026-12-10T05:20:33.3661608Z test_integration_threshold_change_is_rejected_even_with_rebound_extension (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_integration_threshold_change_is_rejected_even_with_rebound_extension) ... ok
+2026-12-10T05:20:33.3753051Z test_missing_bound_source_cannot_pass (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_missing_bound_source_cannot_pass) ... ok
+2026-12-10T05:20:33.4323169Z test_model_evaluator_acceptance_guards_and_frozen_verifier_cannot_change (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_model_evaluator_acceptance_guards_and_frozen_verifier_cannot_change) ... ok
+2026-12-10T05:20:33.4471954Z test_new_atmospheric_workflow_is_independently_byte_bound (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_new_atmospheric_workflow_is_independently_byte_bound) ... ok
+2026-12-10T05:20:33.4896583Z test_new_workflow_or_python_helper_cannot_escape_inventory (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_new_workflow_or_python_helper_cannot_escape_inventory) ... ok
+2026-12-10T05:20:33.5083841Z test_original_workflow_snapshot_must_match_historical_hash (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_original_workflow_snapshot_must_match_historical_hash) ... ok
+2026-12-10T05:20:33.5186387Z test_previous_extension_manifest_and_commit_are_not_relabelled (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_previous_extension_manifest_and_commit_are_not_relabelled) ... ok
+2026-12-10T05:20:33.5359550Z test_published_freeze_cannot_be_replaced_or_relabelled (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_published_freeze_cannot_be_replaced_or_relabelled) ... ok
+2026-12-10T05:20:33.5940022Z test_regression_runtime_budget_options_and_failure_handling_cannot_change (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_regression_runtime_budget_options_and_failure_handling_cannot_change) ... ok
+2026-12-10T05:20:33.6390090Z test_suite_gates_gold_and_original_failure_archive_are_immutable (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_suite_gates_gold_and_original_failure_archive_are_immutable) ... ok
+2026-12-10T05:20:33.6824740Z 
+2026-12-10T05:20:33.6825100Z ======================================================================
+2026-12-10T05:20:33.6825967Z ERROR: test_explicit_extension_verifies_without_relabelling_the_old_workspace (ci_support.test_atmosphere_rag_extension.WorkflowExtensionTests.test_explicit_extension_verifies_without_relabelling_the_old_workspace)
+2026-12-10T05:20:33.6826812Z ----------------------------------------------------------------------
+2026-12-10T05:20:33.6827197Z Traceback (most recent call last):
+2026-12-10T05:20:33.6832880Z   File "/home/runner/work/keum-3d-vr/keum-3d-vr/ci_support/test_atmosphere_rag_extension.py", line 43, in test_explicit_extension_verifies_without_relabelling_the_old_workspace
+2026-12-10T05:20:33.6833358Z     report = module.verify(self.root)
+2026-12-10T05:20:33.6833538Z              ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T05:20:33.6833880Z   File "/home/runner/work/keum-3d-vr/keum-3d-vr/ci_support/atmosphere_rag_extension.py", line 178, in verify
+2026-12-10T05:20:33.6834209Z     extension = verify_byte_scope(root, manifest, previous)
+2026-12-10T05:20:33.6834685Z                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T05:20:33.6835020Z   File "/home/runner/work/keum-3d-vr/keum-3d-vr/ci_support/atmosphere_rag_extension.py", line 128, in verify_byte_scope
+2026-12-10T05:20:33.6835438Z     frozen.require({name: frozen.sha(frozen.canonical_path(root, name)) for name in sorted(names)} ==
+2026-12-10T05:20:33.6835827Z   File "/home/runner/work/keum-3d-vr/keum-3d-vr/validation/current_rag.py", line 103, in require
+2026-12-10T05:20:33.6836105Z     raise ValueError(message)
+2026-12-10T05:20:33.6836273Z ValueError: Extension file bytes changed
+2026-12-10T05:20:33.6836392Z 
+2026-12-10T05:20:33.6836487Z ----------------------------------------------------------------------
+2026-12-10T05:20:33.6836688Z Ran 12 tests in 0.527s
+2026-12-10T05:20:33.6836775Z 
+2026-12-10T05:20:33.6836828Z FAILED (errors=1)
+2026-12-10T05:20:33.6994967Z ##[error]Process completed with exit code 1.
+2026-12-10T05:20:33.7058723Z ##[group]Run python - <<'PY'
+2026-12-10T05:20:33.7058984Z [36;1mpython - <<'PY'[0m
+2026-12-10T05:20:33.7059133Z [36;1mimport hashlib, json, os[0m
+2026-12-10T05:20:33.7059458Z [36;1mfrom pathlib import Path[0m
+2026-12-10T05:20:33.7059678Z [36;1mresults = {"preflight_step": os.environ["PREFLIGHT_OUTCOME"],[0m
+2026-12-10T05:20:33.7059929Z [36;1m           "unit_tests_step": os.environ["UNIT_OUTCOME"],[0m
+2026-12-10T05:20:33.7060148Z [36;1m           "rdf_step": os.environ["RDF_OUTCOME"],[0m
+2026-12-10T05:20:33.7060357Z [36;1m           "api_smoke_step": os.environ["API_OUTCOME"],[0m
+2026-12-10T05:20:33.7060576Z [36;1m           "index_smoke_step": os.environ["INDEX_OUTCOME"],[0m
+2026-12-10T05:20:33.7060797Z [36;1m           "model_smoke_step": os.environ["MODEL_OUTCOME"],[0m
+2026-12-10T05:20:33.7061038Z [36;1m           "established_fixture_step": os.environ["FIXTURE_OUTCOME"],[0m
+2026-12-10T05:20:33.7061364Z [36;1m           "holdout_diagnostic_step": os.environ["HOLDOUT_OUTCOME"],[0m
+2026-12-10T05:20:33.7061634Z [36;1m           "challenge_diagnostic_step": os.environ["CHALLENGE_OUTCOME"],[0m
+2026-12-10T05:20:33.7061995Z [36;1m           "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",[0m
+2026-12-10T05:20:33.7062549Z [36;1m           "challenge_role": "Exposed AI-authored regression after quote-grammar correction; original pre-run failure is archived; not a new independent challenge or human validation"}[0m
+2026-12-10T05:20:33.7063112Z [36;1mfor name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json"), ("challenge", "challenge-live.json")):[0m
+2026-12-10T05:20:33.7063447Z [36;1m    path = Path("build/rag-evaluation") / filename[0m
+2026-12-10T05:20:33.7063670Z [36;1m    results[name] = {"status": "not_produced"}[0m
+2026-12-10T05:20:33.7063857Z [36;1m    if path.exists():[0m
+2026-12-10T05:20:33.7064026Z [36;1m        report = json.loads(path.read_text())[0m
+2026-12-10T05:20:33.7064244Z [36;1m        results[name] = {key: report.get(key) for key in ([0m
+2026-12-10T05:20:33.7064517Z [36;1m            "status", "gates_passed", "gate_failures", "registry_drift", "case_count",[0m
+2026-12-10T05:20:33.7064829Z [36;1m            "retrieval", "selection_quality", "end_to_end_quality", "pipeline_policy",[0m
+2026-12-10T05:20:33.7065158Z [36;1m            "benchmark_sha256", "benchmark_file_sha256", "model_identity", "implementation_sha256")}[0m
+2026-12-10T05:20:33.7065450Z [36;1m        provenance = {key: report.get(key) for key in ([0m
+2026-12-10T05:20:33.7065703Z [36;1m            "benchmark_sha256", "benchmark_file_sha256", "registry_text_sha256",[0m
+2026-12-10T05:20:33.7065994Z [36;1m            "model_identity", "implementation_sha256", "mode", "model_execution")}[0m
+2026-12-10T05:20:33.7066332Z [36;1m        provenance["source_complete_report_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()[0m
+2026-12-10T05:20:33.7066665Z [36;1m        raw_view = {"schema": "keum.rag_raw_model_view.v1", **provenance,[0m
+2026-12-10T05:20:33.7067052Z [36;1m                    "selection_quality": report.get("selection_quality"),[0m
+2026-12-10T05:20:33.7067375Z [36;1m                    "scope": "Raw model responses before deterministic policy; replay uses the complete report",[0m
+2026-12-10T05:20:33.7067679Z [36;1m                    "cases": [{key: row.get(key) for key in ([0m
+2026-12-10T05:20:33.7067948Z [36;1m                        "id", "expected_ids", "selected_ids", "selection_status", "selector_response",[0m
+2026-12-10T05:20:33.7068289Z [36;1m                        "selection_scores", "selector_context_sha256", "selector_request_analysis_sha256")}[0m
+2026-12-10T05:20:33.7068576Z [36;1m                        for row in report.get("cases", [])]}[0m
+2026-12-10T05:20:33.7068825Z [36;1m        pipeline_view = {"schema": "keum.rag_pipeline_view.v1", **provenance,[0m
+2026-12-10T05:20:33.7069230Z [36;1m                         "end_to_end_quality": report.get("end_to_end_quality"),[0m
+2026-12-10T05:20:33.7069654Z [36;1m                         "pipeline_policy": report.get("pipeline_policy"),[0m
+2026-12-10T05:20:33.7069981Z [36;1m                         "scope": "System outcome after valid model response and explicit policy; not raw model quality",[0m
+2026-12-10T05:20:33.7070293Z [36;1m                         "cases": [{key: row.get(key) for key in ([0m
+2026-12-10T05:20:33.7070580Z [36;1m                             "id", "expected_ids", "effective_selected_ids", "returned_ids", "answer_status",[0m
+2026-12-10T05:20:33.7070892Z [36;1m                             "fallback_reason", "end_to_end_scores", "selection_policy")}[0m
+2026-12-10T05:20:33.7071143Z [36;1m                             for row in report.get("cases", [])]}[0m
+2026-12-10T05:20:33.7071475Z [36;1m        path.with_name(path.stem + "-raw-model.json").write_text(json.dumps(raw_view, ensure_ascii=False, indent=2) + "\n")[0m
+2026-12-10T05:20:33.7071924Z [36;1m        path.with_name(path.stem + "-pipeline.json").write_text(json.dumps(pipeline_view, ensure_ascii=False, indent=2) + "\n")[0m
+2026-12-10T05:20:33.7072308Z [36;1mout = Path("build/rag-evaluation/workflow-outcomes.json")[0m
+2026-12-10T05:20:33.7072568Z [36;1mout.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-10T05:20:33.7072819Z [36;1mout.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")[0m
+2026-12-10T05:20:33.7073092Z [36;1mwith open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:[0m
+2026-12-10T05:20:33.7073321Z [36;1m    summary.write("## RAG evaluations\n\n")[0m
+2026-12-10T05:20:33.7073597Z [36;1m    summary.write("Established fixture: **" + results["established_fixture_step"] + "**.\n\n")[0m
+2026-12-10T05:20:33.7073973Z [36;1m    summary.write("Exposed former holdout regression: **" + results["holdout_diagnostic_step"] + "**.\n\n")[0m
+2026-12-10T05:20:33.7074371Z [36;1m    summary.write("Exposed former challenge regression: **" + results["challenge_diagnostic_step"] + "**.\n\n")[0m
+2026-12-10T05:20:33.7075285Z [36;1m    summary.write("All labels are AI-authored, not independently human validated. Both former holdout and challenge are exposed regression data; the original failed challenge remains preserved. After upload, a mandatory acceptance gate checks actual step outcomes, raw gates and exact recorded-response replay. A diagnostic failure makes the job fail while retaining its artifacts.\n\n")[0m
+2026-12-10T05:20:33.7076225Z [36;1m    summary.write("| Set | Raw model exact match | End-to-end exact match | Policy corrections |\n| --- | ---: | ---: | ---: |\n")[0m
+2026-12-10T05:20:33.7076571Z [36;1m    for name in ("fixture", "holdout", "challenge"):[0m
+2026-12-10T05:20:33.7076768Z [36;1m        row = results[name][0m
+2026-12-10T05:20:33.7077009Z [36;1m        raw = ((row.get("selection_quality") or {}).get("quality") or {}).get("exact_match")[0m
+2026-12-10T05:20:33.7077306Z [36;1m        effective = (row.get("end_to_end_quality") or {}).get("exact_match")[0m
+2026-12-10T05:20:33.7077602Z [36;1m        corrections = (row.get("pipeline_policy") or {}).get("corrected_cases")[0m
+2026-12-10T05:20:33.7077990Z [36;1m        fmt = lambda value: "not measured" if value is None else str(value)[0m
+2026-12-10T05:20:33.7078307Z [36;1m        summary.write("| " + name + " | " + fmt(raw) + " | " + fmt(effective) + " | " + fmt(corrections) + " |\n")[0m
+2026-12-10T05:20:33.7078712Z [36;1m    summary.write("\nRaw model gates remain unchanged; deterministic corrections do not improve their score.\n\n")[0m
+2026-12-10T05:20:33.7079039Z [36;1m    for name in ("fixture", "holdout", "challenge"):[0m
+2026-12-10T05:20:33.7079390Z [36;1m        for failure in results[name].get("gate_failures") or []:[0m
+2026-12-10T05:20:33.7079632Z [36;1m            summary.write("- " + name + ": " + failure + "\n")[0m
+2026-12-10T05:20:33.7079863Z [36;1mif results["holdout_diagnostic_step"] != "success":[0m
+2026-12-10T05:20:33.7080298Z [36;1m    print("::warning::Exposed holdout regression did not pass; inspect workflow-outcomes.json and holdout-live.json.")[0m
+2026-12-10T05:20:33.7080655Z [36;1mif results["challenge_diagnostic_step"] != "success":[0m
+2026-12-10T05:20:33.7081007Z [36;1m    print("::warning::Exposed challenge regression did not pass; inspect workflow-outcomes.json and challenge-live.json.")[0m
+2026-12-10T05:20:33.7081317Z [36;1mPY[0m
+2026-12-10T05:20:33.7109839Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:33.7109990Z env:
+2026-12-10T05:20:33.7110131Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:33.7110314Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:33.7110465Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:33.7110691Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:33.7110972Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7111223Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:33.7111478Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7111705Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7111934Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7112162Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:33.7112358Z   PREFLIGHT_OUTCOME: failure
+2026-12-10T05:20:33.7112505Z   UNIT_OUTCOME: skipped
+2026-12-10T05:20:33.7112645Z   RDF_OUTCOME: skipped
+2026-12-10T05:20:33.7112789Z   API_OUTCOME: skipped
+2026-12-10T05:20:33.7112923Z   INDEX_OUTCOME: skipped
+2026-12-10T05:20:33.7113062Z   MODEL_OUTCOME: skipped
+2026-12-10T05:20:33.7113201Z   FIXTURE_OUTCOME: skipped
+2026-12-10T05:20:33.7113345Z   HOLDOUT_OUTCOME: skipped
+2026-12-10T05:20:33.7113488Z   CHALLENGE_OUTCOME: skipped
+2026-12-10T05:20:33.7113632Z ##[endgroup]
+2026-12-10T05:20:33.7335547Z ##[warning]Exposed holdout regression did not pass; inspect workflow-outcomes.json and holdout-live.json.
+2026-12-10T05:20:33.7337373Z ##[warning]Exposed challenge regression did not pass; inspect workflow-outcomes.json and challenge-live.json.
+2026-12-10T05:20:33.7388097Z ##[group]Run python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime
+2026-12-10T05:20:33.7388595Z [36;1mpython -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime[0m
+2026-12-10T05:20:33.7388908Z [36;1mpython - <<'PY'[0m
+2026-12-10T05:20:33.7389063Z [36;1mimport json, os[0m
+2026-12-10T05:20:33.7389216Z [36;1mfrom pathlib import Path[0m
+2026-12-10T05:20:33.7389645Z [36;1mr = json.loads(Path('build/rag-evaluation/acceptance.json').read_text())[0m
+2026-12-10T05:20:33.7389931Z [36;1mwith open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:[0m
+2026-12-10T05:20:33.7390396Z [36;1m    summary.write('\n## Strict acceptance\n\nStatus: **' + r['status'] + '**. See `acceptance.json` for independently recounted raw/pipeline metrics and actual execution failures.\n')[0m
+2026-12-10T05:20:33.7390795Z [36;1mPY[0m
+2026-12-10T05:20:33.7414948Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:33.7415247Z env:
+2026-12-10T05:20:33.7415392Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:33.7415570Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:33.7415719Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:33.7415945Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:33.7416226Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7416483Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:33.7416727Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7416953Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7417180Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.7417408Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:33.7417606Z ##[endgroup]
+2026-12-10T05:20:33.8236524Z {"status": "execution_failure", "accepted": false, "execution_failures": ["runtime_evidence: [Errno 2] No such file or directory: 'build/runtime/runtime-container.json'", "preflight_step: failure", "unit_tests_step: skipped", "rdf_step: skipped", "api_smoke_step: skipped", "index_smoke_step: skipped", "model_smoke_step: skipped", "fixture: [Errno 2] No such file or directory: 'build/rag-evaluation/live.json'", "holdout: [Errno 2] No such file or directory: 'build/rag-evaluation/holdout-live.json'", "challenge: [Errno 2] No such file or directory: 'build/rag-evaluation/challenge-live.json'"], "diagnostic_failures": []}
+2026-12-10T05:20:33.8515325Z ##[group]Run docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log
+2026-12-10T05:20:33.8515729Z [36;1mdocker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log[0m
+2026-12-10T05:20:33.8544221Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:33.8544376Z env:
+2026-12-10T05:20:33.8544519Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:33.8544690Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:33.8544853Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:33.8545074Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:33.8545349Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.8545599Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:33.8545845Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.8546072Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.8546336Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:33.8546564Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:33.8546759Z ##[endgroup]
+2026-12-10T05:20:36.3876313Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-10T05:20:36.3876570Z with:
+2026-12-10T05:20:36.3876704Z   name: keum-integration
+2026-12-10T05:20:36.3878092Z   path: build/knowledge/
+build/research/
+build/runtime/
+build/rag-evaluation/
+data/rag_selection_benchmark_current.json
+data/rag_selection_holdout_2026-12-03.json
+data/rag_selection_challenge_2026-12-03.json
+data/rag_selection_policy_freeze_2026-12-03.json
+data/rag_selection_policy_freeze_2026-12-04.json
+data/rag_selection_policy_freeze_2026-12-07-selector-v10.json
+data/atmosphere_ci_2026-12-08/rag-workflow-extension.json
+ci_support/
+/tmp/keum-compose.log
+/tmp/index.json
+/tmp/semantic.json
+/tmp/llm.json
+/tmp/llm-warmup.json
+/tmp/ollama-models.json
+/tmp/ollama-model-info.json
+/tmp/ready.json
+/tmp/index-status.json
+/tmp/neo4j-sync.json
+/tmp/neo4j-audit.json
+/tmp/neo4j-sync-smoke.json
+
+2026-12-10T05:20:36.3879736Z   if-no-files-found: warn
+2026-12-10T05:20:36.3879892Z   compression-level: 6
+2026-12-10T05:20:36.3880061Z   overwrite: false
+2026-12-10T05:20:36.3880204Z   include-hidden-files: false
+2026-12-10T05:20:36.3880351Z   archive: true
+2026-12-10T05:20:36.3880476Z env:
+2026-12-10T05:20:36.3880611Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:36.3880932Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:36.3881082Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:36.3881309Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:36.3881588Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:36.3881840Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:36.3882090Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:36.3882322Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:36.3882553Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:36.3882782Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:36.3882974Z ##[endgroup]
+2026-12-10T05:20:36.5100169Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-10T05:20:36.5104196Z The least common ancestor is /. This will be the root directory of the artifact
+2026-12-10T05:20:36.5104691Z With the provided path, there will be 18 files uploaded
+2026-12-10T05:20:36.5105263Z Artifact name is valid!
+2026-12-10T05:20:36.5105494Z Root directory input is valid!
+2026-12-10T05:20:36.7877367Z Uploading artifact: keum-integration.zip
+2026-12-10T05:20:36.7901480Z Beginning upload of artifact content to blob storage
+2026-12-10T05:20:37.1333294Z Uploaded bytes 123409
+2026-12-10T05:20:37.1810432Z Finished uploading artifact content to blob storage!
+2026-12-10T05:20:37.1811050Z SHA256 digest of uploaded artifact is 503bc141d4500c06915329885a245ee46d7f115fbb8a84f8fdbb99fcd7821878
+2026-12-10T05:20:37.1811599Z Finalizing artifact upload
+2026-12-10T05:20:37.6199817Z Artifact keum-integration successfully finalized. Artifact ID 16369269040
+2026-12-10T05:20:37.6200582Z Artifact keum-integration has been successfully uploaded! Final size is 123409 bytes. Artifact ID is 16369269040
+2026-12-10T05:20:37.6203623Z Artifact download URL: https://github.com/kotenev/keum-3d-vr/actions/runs/48478698827/artifacts/16369269040
+2026-12-10T05:20:37.6326265Z ##[group]Run python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime --strict
+2026-12-10T05:20:37.6326809Z [36;1mpython -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime --strict[0m
+2026-12-10T05:20:37.6356031Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:37.6356184Z env:
+2026-12-10T05:20:37.6356331Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:37.6356513Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:37.6356664Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:37.6356893Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:37.6357184Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.6357437Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:37.6357691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.6357969Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.6358195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.6358426Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:37.6358628Z ##[endgroup]
+2026-12-10T05:20:37.7202428Z {"status": "execution_failure", "accepted": false, "execution_failures": ["runtime_evidence: [Errno 2] No such file or directory: 'build/runtime/runtime-container.json'", "preflight_step: failure", "unit_tests_step: skipped", "rdf_step: skipped", "api_smoke_step: skipped", "index_smoke_step: skipped", "model_smoke_step: skipped", "fixture: [Errno 2] No such file or directory: 'build/rag-evaluation/live.json'", "holdout: [Errno 2] No such file or directory: 'build/rag-evaluation/holdout-live.json'", "challenge: [Errno 2] No such file or directory: 'build/rag-evaluation/challenge-live.json'"], "diagnostic_failures": []}
+2026-12-10T05:20:37.7302182Z ##[error]Process completed with exit code 1.
+2026-12-10T05:20:37.7329074Z ##[group]Run docker compose -f compose.knowledge.yml down -v
+2026-12-10T05:20:37.7329544Z [36;1mdocker compose -f compose.knowledge.yml down -v[0m
+2026-12-10T05:20:37.7358335Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:20:37.7358492Z env:
+2026-12-10T05:20:37.7358636Z   NEO4J_PASSWORD: ci-local-test-password
+2026-12-10T05:20:37.7358821Z   PYTHONPATH: concept_engine
+2026-12-10T05:20:37.7358977Z   KEUM_LLM_MODEL: qwen2.5:3b
+2026-12-10T05:20:37.7359211Z   KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+2026-12-10T05:20:37.7359658Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.7359921Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-10T05:20:37.7360173Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.7360403Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.7360634Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-10T05:20:37.7360914Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-10T05:20:37.7361117Z ##[endgroup]
+2026-12-10T05:20:37.8160928Z Post job cleanup.
+2026-12-10T05:20:37.8745937Z [command]/usr/bin/git version
+2026-12-10T05:20:37.8782154Z git version 2.56.1
+2026-12-10T05:20:37.8807401Z Temporarily overriding HOME='/home/runner/work/_temp/bb3b1f6c-3b69-41da-8577-f9a4196667c5' before making global git config changes
+2026-12-10T05:20:37.8807941Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T05:20:37.8811720Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keum-3d-vr/keum-3d-vr
+2026-12-10T05:20:37.8843884Z Removing SSH command configuration
+2026-12-10T05:20:37.8848603Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:20:37.8881320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:20:37.9156982Z Removing HTTP extra header
+2026-12-10T05:20:37.9162524Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:20:37.9203064Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:20:37.9472062Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:20:37.9477996Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:20:37.9503082Z includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git.path
+2026-12-10T05:20:37.9503599Z includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path
+2026-12-10T05:20:37.9504299Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T05:20:37.9504592Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T05:20:37.9510252Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git.path
+2026-12-10T05:20:37.9531046Z /home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:20:37.9538736Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3d9f0e9d\-469c\-451a\-a9b4\-b814d7a62039\.config
+2026-12-10T05:20:37.9576962Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path
+2026-12-10T05:20:37.9597882Z /home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:20:37.9605363Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keum-3d-vr/keum-3d-vr/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3d9f0e9d\-469c\-451a\-a9b4\-b814d7a62039\.config
+2026-12-10T05:20:37.9633828Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T05:20:37.9654419Z /github/runner_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:20:37.9660597Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3d9f0e9d\-469c\-451a\-a9b4\-b814d7a62039\.config
+2026-12-10T05:20:37.9690192Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T05:20:37.9710548Z /github/runner_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config
+2026-12-10T05:20:37.9715755Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3d9f0e9d\-469c\-451a\-a9b4\-b814d7a62039\.config
+2026-12-10T05:20:37.9746840Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:20:37.9977747Z Removing credentials config '/home/runner/work/_temp/git-credentials-3d9f0e9d-469c-451a-a9b4-b814d7a62039.config'
+2026-12-10T05:20:38.0108826Z Cleaning up orphan processes

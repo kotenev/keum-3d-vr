@@ -122,15 +122,19 @@ jobs:
         run: |
           mkdir -p build/research-continuation/reviews/composition
           cp data/completion_2026-12-10/current-scope.json data/completion_2026-12-10/research-scope-2026-12-11.json build/research-continuation/reviews/composition/
-          python -m completion_tools.research_scope_transition verify > build/research-continuation/reviews/composition/transition.json
-          python -m completion_tools.portability_scope_transition verify > build/research-continuation/reviews/composition/portability-transition.json
-          python -m unittest completion_tools.test_research_scope_transition completion_tools.test_portability_scope_transition -v > build/research-continuation/reviews/composition/transition-tests.log 2>&1
+          python -m completion_tools.failure_followup_transition verify > build/research-continuation/reviews/composition/failure-followup-transition.json
+          python -m unittest completion_tools.test_research_scope_transition completion_tools.test_portability_scope_transition completion_tools.test_failure_followup_transition -v > build/research-continuation/reviews/composition/transition-tests.log 2>&1
       - name: Check source-reading and image-review inventory contracts
         run: |
           mkdir -p build/research-continuation/reviews
           python -m unittest bibliography_tools.test_source_review_plan reconstruction.test_review_corpus research_tools.test_selector_literal_relations research_tools.test_selector_referent_matching research_tools.test_keum_v22_selector -v 2>&1 | tee build/research-continuation/reviews/unit-tests.log
       - name: Reproduce the explicit external review inventory
         run: python -m research_tools.external_review_audit verify > build/research-continuation/reviews/external-review.json 2> build/research-continuation/reviews/external-review.stderr.log
+      - name: Verify the additive primary-passage readings and exact failed metadata replay
+        run: |
+          python -m unittest bibliography_tools.test_passage_followup bibliography_tools.test_live_metadata_revisions -v > build/research-continuation/reviews/bibliography-followup-tests.log 2>&1
+          python -m bibliography_tools.passage_followup verify > build/research-continuation/reviews/primary-passages.json
+          python -m bibliography_tools.live_metadata_revisions --output build/research-continuation/reviews/live-metadata-revisions.json
       - name: Replay both the retained unsuccessful policy and the corrected optional adapter
         run: |
           python -m research_tools.selector_relation_replay verify --directory data/selector_relation_candidate_2026-12-11/final > build/research-continuation/reviews/strict-candidate.json 2> build/research-continuation/reviews/strict-candidate.stderr.log
@@ -142,3 +146,74 @@ jobs:
           name: research-continuation-reviews
           path: build/research-continuation/reviews/
           retention-days: 30
+
+  followup-ozone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r labs/concave/advanced/requirements.txt
+      - name: Test unequal-grid orders and rejection of altered evidence
+        run: |
+          mkdir -p build/research-followup/ozone
+          python -m unittest research_tools.test_atmosphere_knot_aligned -v > build/research-followup/ozone/unit-tests.log 2>&1
+      - name: Verify the preregistered eight-run campaign
+        run: >-
+          python -m research_tools.atmosphere_knot_aligned verify
+          --directory data/research_followup_2026-12-11/ozone-knot-aligned
+          > build/research-followup/ozone/campaign.json
+          2> build/research-followup/ozone/campaign.stderr.log
+      - name: Independently recompute the original column criterion
+        run: >-
+          python -S -m research_tools.independent_ozone_knot_audit
+          --directory data/research_followup_2026-12-11/ozone-knot-aligned
+          --output data/research_followup_2026-12-11/ozone-knot-aligned/independent-audit.json --check
+          > build/research-followup/ozone/independent-audit.json
+          2> build/research-followup/ozone/independent-audit.stderr.log
+      - name: Verify the separately declared change metric and publication figure
+        run: |
+          python -m research_tools.ozone_knot_change_diagnostic verify --output data/research_followup_2026-12-11/ozone-change-diagnostic > build/research-followup/ozone/change-diagnostic.json 2> build/research-followup/ozone/change-diagnostic.stderr.log
+          python -m research_tools.plot_ozone_knots --output data/research_followup_2026-12-11/ozone-figure --verify > build/research-followup/ozone/figure.json 2> build/research-followup/ozone/figure.stderr.log
+      - name: Retain diagnostics including unresolved scientific criteria
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-followup-ozone
+          path: build/research-followup/ozone/
+          retention-days: 90
+
+  followup-selector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Test explicit constraints and preserved selector contracts
+        run: |
+          mkdir -p build/research-followup/selector
+          PYTHONPATH=concept_engine python -m unittest research_tools.test_selector_independent_challenge research_tools.test_selector_literal_fields research_tools.test_selector_explicit_constraints -v > build/research-followup/selector/unit-tests.log 2>&1
+      - name: Replay the retained v3 development repair
+        run: |
+          python scripts/selector_independent_retest.py --output build/research-followup/selector/v3-retest.json --registration build/research-followup/selector/v3-registration.json --require-all
+          python scripts/selector_literal_fields_replay.py --directory build/research-followup/selector/v3-retained-replay
+      - name: Reproduce the generic explicit-constraint development adapter
+        run: python scripts/selector_explicit_constraints_replay.py --directory build/research-followup/selector/v4-development > build/research-followup/selector/v4-replay.json
+      - name: Verify the sealed second-author challenge bytes
+        run: python data/research_followup_2026-12-11/selector-second-challenge/evaluate.py --verify-seal > build/research-followup/selector/second-challenge-seal.json
+      - name: Reproduce disclosed V4 counterexamples without asserting contract success
+        run: >-
+          python data/research_followup_2026-12-11/reviews/selector-v4-boundaries/probe.py verify
+          > build/research-followup/selector/v4-boundaries.json
+      - name: Retain selector diagnostics and independent negative results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-followup-selector
+          path: build/research-followup/selector/
+          retention-days: 90

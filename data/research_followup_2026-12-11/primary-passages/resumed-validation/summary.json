@@ -1,0 +1,50 @@
+{
+  "schema": "keum.primary-passage-resumed-validation.v1",
+  "recorded_at": "2026-12-11T18:16:58.071048+00:00",
+  "source_sha256": {
+    "bibliography_tools/passage_followup.py": "14d481c6c1a5e065c42bc516c73eb9e7125f4ba4c0f6c1bcada13b44bebd3066",
+    "bibliography_tools/test_passage_followup.py": "064c01983c8909291604aaa2037d6a9f1cd701ff7712cf0b1b7795f48e737335",
+    "bibliography_tools/live_metadata_revisions.py": "8efc1ce2cade1464ee5dde763a3b2868dd8bf64cbb6d0a6de44b4570d7417711",
+    "bibliography_tools/test_live_metadata_revisions.py": "920e64738109244b9047760716c6869d15f9e303bd75746f75ff5643e8b5f666",
+    "bibliography_tools/pipeline.py": "36dc55c37c375a5a9c64716169d5c8ac62a68f479a26fea1a9f2b06b124c057b",
+    "bibliography_tools/test_pipeline.py": "714cdc4e7c32fa2d4003b9ea50287ee388a9df3202d04d5cea9b580c40bb4030",
+    "concept_engine/check_page_sources.py": "208746c1cf8c26f320846be3cee45459c503a9e9b5cbf82fe811dc16a7d9676d",
+    "concept_engine/page_review.py": "4d3d10deb97bd07e65d5953ba6ee840a45a921efc32d74166bfa123f762adeeb"
+  },
+  "targeted_tests": {
+    "command": "python -m unittest bibliography_tools.test_passage_followup bibliography_tools.test_live_metadata_revisions bibliography_tools.test_pipeline -v",
+    "tests": 23,
+    "seconds": 91.275,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "log_sha256": "29953d94e92a17f18b4886a34bd26ae071dbb75c3275c2f2133a021e6d61de61"
+  },
+  "offline_verify": {
+    "command": "python -m bibliography_tools.passage_followup verify",
+    "exit_code": 0,
+    "output_sha256": "e699cddb0756a312ee7cd7e9fb0159ffe4d74d3afc81d878951d00585e8cb909",
+    "source_anchors_reproduced": 8,
+    "new_network_requests": 0
+  },
+  "latest_addressed_network_retry": {
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4339594/fullTextXML",
+    "report": "fresh-network-retry-landrein-02.json",
+    "report_sha256": "d117123825dde70d927c843aa3552668e81af957adbc80549a17aa042dd3d178",
+    "refresh": true,
+    "timeout_seconds": 30,
+    "checked_reviews": 1,
+    "matched_count": 0,
+    "blocked_count": 1,
+    "error": "source_timeout",
+    "cached_success_substituted": false
+  },
+  "preserved_full_fresh_network_attempt": {
+    "report": "fresh-network-attempt-01.json",
+    "report_sha256": "1f74645a17c6e033c50074d4f2caad9864a89a9d7eea8084bc99dcd431dc22d9",
+    "checked_reviews": 8,
+    "matched_count": 7,
+    "blocked_count": 1
+  },
+  "scope": "Offline reproduction of pinned saved evidence and strict regression tests succeeded. Fresh access to the Landrein XML remains unconfirmed. This does not change the canonical attribution ledger, approve scientific claims or add human reviews."
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "keum.clean-checkout-ozone-verification.v1",
+  "status": "verified",
+  "expected_commit": "e834ee5413c31dda032d7729e6898d3c2685e1b1",
+  "head_before": "e834ee5413c31dda032d7729e6898d3c2685e1b1",
+  "head_after": "e834ee5413c31dda032d7729e6898d3c2685e1b1",
+  "git_status_before": "",
+  "git_status_after": "",
+  "solver_executed": false,
+  "source_or_data_written": false,
+  "completed_at_utc": "2026-12-11T19:15:20.410718+00:00",
+  "checks": [
+    {
+      "check": "campaign",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_knot_aligned",
+        "verify",
+        "--directory",
+        "data/research_followup_2026-12-11/ozone-knot-aligned"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T19:14:00.384012+00:00",
+      "elapsed_seconds": 27.89764164600001,
+      "log": "build/clean-verification-ozone/01-campaign.log",
+      "log_sha256": "cef8506adb54ba8a13751cc25d021f2bf37c3615a215f4abc96c4e4a20db0906"
+    },
+    {
+      "check": "independent",
+      "command": [
+        "python",
+        "-S",
+        "-m",
+        "research_tools.independent_ozone_knot_audit",
+        "--directory",
+        "data/research_followup_2026-12-11/ozone-knot-aligned",
+        "--output",
+        "data/research_followup_2026-12-11/ozone-knot-aligned/independent-audit.json",
+        "--check"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T19:14:28.282030+00:00",
+      "elapsed_seconds": 25.641977423999833,
+      "log": "build/clean-verification-ozone/02-independent.log",
+      "log_sha256": "afcfb1108323188d4404ea0a70f21375d3e2e07a824c954938087ae8b5e494f6"
+    },
+    {
+      "check": "change",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.ozone_knot_change_diagnostic",
+        "verify",
+        "--output",
+        "data/research_followup_2026-12-11/ozone-change-diagnostic"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T19:14:53.924246+00:00",
+      "elapsed_seconds": 26.42795630899991,
+      "log": "build/clean-verification-ozone/03-change.log",
+      "log_sha256": "6b6ab54f63aadf27831880bb8e46cd7070679d027aa48a95c034096b6897738b"
+    },
+    {
+      "check": "figure",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.plot_ozone_knots",
+        "--output",
+        "data/research_followup_2026-12-11/ozone-figure",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-12-11T19:15:20.352502+00:00",
+      "elapsed_seconds": 0.03955174699967756,
+      "log": "build/clean-verification-ozone/04-figure.log",
+      "log_sha256": "30b1bb0abc3e1068494293d68b690b0c1f4a205f2185b213e1b59254d8dc8912"
+    }
+  ]
+}

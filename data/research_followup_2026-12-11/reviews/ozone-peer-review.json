@@ -1,0 +1,58 @@
+{
+  "schema": "keum.ozone-auditor-peer-review.v1",
+  "reviewer_kind": "AI_assisted_separate_review",
+  "independent_human_review": false,
+  "production_solver_calls": 0,
+  "reviewed_modules": [
+    "research_tools/atmosphere_knot_aligned.py",
+    "research_tools/independent_ozone_knot_audit.py",
+    "research_tools/ozone_knot_change_diagnostic.py",
+    "research_tools/plot_ozone_knots.py"
+  ],
+  "findings": [
+    {
+      "id": "negative-triplet-prefix",
+      "kind": "false_verification_failure",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "examples": [
+        [
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          104,
+          101,
+          100.5,
+          100
+        ]
+      ],
+      "reason": "The previous independent auditor required an empty triplet list when the production estimator honestly retained failed or partial triplets."
+    },
+    {
+      "id": "scientific-scope-flags",
+      "kind": "standalone_auditor_scope_gap",
+      "reason": "Rehashed report flags/status/reason could strengthen scientific claims without rejection by the standalone scalar check. The preceding full campaign.verify still rejected such changes."
+    }
+  ],
+  "resolution_plan": "Retain v1/v2 audit sources and seals; add an explicit v3 auditor revision with independent negative-triplet and scientific-scope guards. Re-evaluate the revision separately.",
+  "confirmed": [
+    "unequal-grid formula agrees with independent Decimal direct-power equation",
+    "h=1/r is consistent with repeated subdivision of a common base grid",
+    "all eight calculation tasks are preregistered",
+    "supplementary signed ozone change does not replace the total-column criterion",
+    "original scientific thresholds remain fixed",
+    "green reproducibility CI does not imply a positive scientific criterion"
+  ],
+  "scope_limits": [
+    "diagnostic knot probe was reproduced locally and hash-bound; not every probe value is recomputed by CI",
+    "no observational validation, full multidimensional convergence, rigorous physical error bound or human approval"
+  ],
+  "v3_reviewed_in_this_record": false
+}

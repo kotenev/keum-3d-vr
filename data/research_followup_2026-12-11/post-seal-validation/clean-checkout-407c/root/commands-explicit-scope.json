@@ -1,0 +1,69 @@
+[
+  {
+    "name": "history-main",
+    "command": [
+      "python",
+      "-m",
+      "completion_tools.scope",
+      "history",
+      "--scope",
+      "main",
+      "--tests",
+      "none",
+      "--output",
+      "build/clean-verification-root/history-main.json"
+    ],
+    "exit_code": 0,
+    "seconds": 5.776
+  },
+  {
+    "name": "history-selector",
+    "command": [
+      "python",
+      "-m",
+      "completion_tools.scope",
+      "history",
+      "--scope",
+      "selector",
+      "--tests",
+      "none",
+      "--output",
+      "build/clean-verification-root/history-selector.json"
+    ],
+    "exit_code": 0,
+    "seconds": 2.913
+  },
+  {
+    "name": "passages",
+    "command": [
+      "python",
+      "-m",
+      "bibliography_tools.passage_followup",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 0.428
+  },
+  {
+    "name": "metadata-revisions",
+    "command": [
+      "python",
+      "-m",
+      "bibliography_tools.live_metadata_revisions",
+      "--output",
+      "build/clean-verification-root/metadata-revisions.json"
+    ],
+    "exit_code": 0,
+    "seconds": 14.188
+  },
+  {
+    "name": "docs",
+    "command": [
+      "mkdocs",
+      "build",
+      "--strict"
+    ],
+    "exit_code": 0,
+    "seconds": 7.365
+  }
+]

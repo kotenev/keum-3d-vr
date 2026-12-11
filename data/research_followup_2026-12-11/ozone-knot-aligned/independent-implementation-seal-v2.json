@@ -1,0 +1,20 @@
+{
+  "schema": "keum.ozone-knot-independent-implementation-seal.v2",
+  "created_at_utc": "2026-12-11T15:40:57.827422+00:00",
+  "plan_file_sha256": "475761d1fd2d6bb19f0dddc190337cc67a446db225de2de6aaec4bbe42f1d4e7",
+  "previous_seal_sha256": "361397da5ccc9cb6ede3ff5b13dd4ffce385d919793270e4ad651c469442dee6",
+  "receipts_present": [
+    "r1_height.json"
+  ],
+  "sources_sha256": {
+    "research_tools/independent_ozone_knot_audit.py": "f420694416b4f43f4cb1944e53431fe3a2e26abe31376d7bb5ba955242797c3c",
+    "research_tools/diagnose_ozone_knots.py": "b7841d7b6dc5cc99bbdb25f8a9662e28523ab941f5834985ee9e4344f4c96167",
+    "research_tools/test_atmosphere_knot_aligned.py": "181b080675eff3ba74a60d7bc4023242bbbe587a963221b4016cc94214671dee"
+  },
+  "tests": "15 cases passed, including rehashed scalar/control-report mutations with unchanged scientific gate flags",
+  "reason": "Parent code review found numeric report fields were not independently bound when gate booleans matched. Revision adds self-hash, every total-O3 scalar, actual rounded inputs, controls and versioned source-seal verification. Scientific policy and solver are unchanged.",
+  "report_integral_roundoff_allowance_ulps": 64,
+  "report_transcendental_relative_allowance": 1e-10,
+  "report_near_zero_order_spread_absolute_allowance": 2e-10,
+  "allowance_scope": "Reproduction of algebraically equivalent binary64 versus Decimal calculations only; no tolerance is added to scientific acceptance decisions."
+}

@@ -31,7 +31,7 @@ class LiveDiagnosticsTests(unittest.TestCase):
                 self.assertEqual(json.loads((output / "metadata-after.json").read_bytes()), after)
                 self.assertEqual(json.loads((output / "metadata-remediation-audit.json").read_bytes()), audit)
                 self.assertFalse((output / "status.json").exists())
-                self.assertEqual(replay.call_args.kwargs, {"reject_stale": False})
+                self.assertEqual(replay.call_args.kwargs, {"reject_stale": False, "live_revisions": True})
 
     def test_input_alias_cannot_be_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:

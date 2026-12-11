@@ -1,0 +1,1396 @@
+{
+  "schema": "keum.synthetic-selector-contract-challenge.v1",
+  "authored_at": "2026-12-11T15:32:05.912996+00:00",
+  "authorship": {
+    "author": "/root/independent_selector (AI agent)",
+    "implementation_written_by_challenge_author": false,
+    "ranking_implementation_read_before_seal": false,
+    "existing_benchmark_gold_files_read_before_seal": false,
+    "documentation_exposure": [
+      "knowledge_service/README.md",
+      "concept_engine/README.md",
+      "mkdocs/selector-main-composition.md lines 1-100 (contains historical examples)",
+      "mkdocs/selector-v11-2026-12-08.md lines 1-160 (contains historical examples)",
+      "mkdocs/selector-literal-relations-2026-12-11.md lines 1-60 (contains historical examples)",
+      "Function declarations only from selection_policy.py and the optional adapter modules"
+    ],
+    "independent_human_validation": false,
+    "blinding_independently_verified": false
+  },
+  "scope": {
+    "fresh_synthetic_cases": true,
+    "new_model_inference": false,
+    "raw_selection_source": "controlled hypothetical selection; not an LLM response",
+    "canonical_registry_changed": false,
+    "retrieval_evaluated": false,
+    "scientific_claims_approved": false,
+    "independent_unseen_llm_holdout_completed": false,
+    "purpose": "Fresh behavioral contract challenge; not a certification of model or retrieval quality."
+  },
+  "scoring": {
+    "primary": "exact unordered selected-ID set",
+    "count_translation_pairs_as_independent": false,
+    "require_all_cases_for_contract_acceptance": true,
+    "expected_ids_are": "AI-authored proposed labels derived from the published contract"
+  },
+  "cases": [
+    {
+      "id": "fresh-01-ru",
+      "pair_id": "fresh-01",
+      "language": "ru",
+      "facet": "named_category",
+      "query": "К какой категории относится запись «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Категория: Геометрические модели."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Дориан-22. Категория: Геометрические модели."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The named entry has a literal category; a shared category does not make the other entry an answer."
+    },
+    {
+      "id": "fresh-01-en",
+      "pair_id": "fresh-01",
+      "language": "en",
+      "facet": "named_category",
+      "query": "What category does the entry \"Lyra-17\" belong to?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Category: Geometric models."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "Dorian-22. Category: Geometric models."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The named entry has a literal category; a shared category does not make the other entry an answer."
+    },
+    {
+      "id": "fresh-02-ru",
+      "pair_id": "fresh-02",
+      "language": "ru",
+      "facet": "missing_measurement",
+      "query": "Какова измеренная частота колебаний «Лира-17» в герцах?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17 — символическая схема циклов. Измерений частоты нет."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A symbolic description supplies no measured numeric frequency."
+    },
+    {
+      "id": "fresh-02-en",
+      "pair_id": "fresh-02",
+      "language": "en",
+      "facet": "missing_measurement",
+      "query": "What is the measured oscillation frequency of \"Lyra-17\" in hertz?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17 is a symbolic cycle diagram. No frequency measurements are supplied."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A symbolic description supplies no measured numeric frequency."
+    },
+    {
+      "id": "fresh-03-ru",
+      "pair_id": "fresh-03",
+      "language": "ru",
+      "facet": "literal_measurement",
+      "query": "Какая частота колебаний измерена у «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Измеренная частота колебаний Лира-17: 73.4 Гц."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The requested quantity, owner, measurement status, numeric value and units are literal."
+    },
+    {
+      "id": "fresh-03-en",
+      "pair_id": "fresh-03",
+      "language": "en",
+      "facet": "literal_measurement",
+      "query": "What oscillation frequency was measured for \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The measured oscillation frequency of Lyra-17 is 73.4 Hz."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The requested quantity, owner, measurement status, numeric value and units are literal."
+    },
+    {
+      "id": "fresh-04-ru",
+      "pair_id": "fresh-04",
+      "language": "ru",
+      "facet": "negated_measurement",
+      "query": "Какова измеренная частота «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Частота 73.4 Гц для Лира-17 не измерена; это предположение автора рисунка."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A numeric conjecture explicitly denied as a measurement cannot answer a measured-value request."
+    },
+    {
+      "id": "fresh-04-en",
+      "pair_id": "fresh-04",
+      "language": "en",
+      "facet": "negated_measurement",
+      "query": "What is the measured frequency of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A frequency of 73.4 Hz was not measured for Lyra-17; it is the drawing author's conjecture."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A numeric conjecture explicitly denied as a measurement cannot answer a measured-value request."
+    },
+    {
+      "id": "fresh-05-ru",
+      "pair_id": "fresh-05",
+      "language": "ru",
+      "facet": "wrong_measurement_owner",
+      "query": "Какова измеренная частота «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17 — символическая схема. У Дориан-22 измеренная частота равна 73.4 Гц. Измерений Лира-17 нет."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The only measurement belongs to a different object, and the requested owner is explicitly unmeasured."
+    },
+    {
+      "id": "fresh-05-en",
+      "pair_id": "fresh-05",
+      "language": "en",
+      "facet": "wrong_measurement_owner",
+      "query": "What is the measured frequency of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17 is a symbolic diagram. Dorian-22 has a measured frequency of 73.4 Hz. No measurements of Lyra-17 are supplied."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The only measurement belongs to a different object, and the requested owner is explicitly unmeasured."
+    },
+    {
+      "id": "fresh-06-ru",
+      "pair_id": "fresh-06",
+      "language": "ru",
+      "facet": "missing_confidence_interval",
+      "query": "Какова измеренная частота «Лира-17» и её 95% доверительный интервал?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Измеренная частота Лира-17: 73.4 Гц. Доверительный интервал не приведён."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Both requested fields are required; the interval is explicitly absent."
+    },
+    {
+      "id": "fresh-06-en",
+      "pair_id": "fresh-06",
+      "language": "en",
+      "facet": "missing_confidence_interval",
+      "query": "What are the measured frequency of \"Lyra-17\" and its 95% confidence interval?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The measured frequency of Lyra-17 is 73.4 Hz. No confidence interval is provided."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Both requested fields are required; the interval is explicitly absent."
+    },
+    {
+      "id": "fresh-07-ru",
+      "pair_id": "fresh-07",
+      "language": "ru",
+      "facet": "literal_confidence_interval",
+      "query": "Какова измеренная частота «Лира-17» и её 95% доверительный интервал?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Измеренная частота Лира-17: 73.4 Гц; 95% доверительный интервал: [72.9, 73.9] Гц."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Both requested numeric fields are explicitly supplied for the same object."
+    },
+    {
+      "id": "fresh-07-en",
+      "pair_id": "fresh-07",
+      "language": "en",
+      "facet": "literal_confidence_interval",
+      "query": "What are the measured frequency of \"Lyra-17\" and its 95% confidence interval?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The measured frequency of Lyra-17 is 73.4 Hz; its 95% confidence interval is [72.9, 73.9] Hz."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Both requested numeric fields are explicitly supplied for the same object."
+    },
+    {
+      "id": "fresh-08-ru",
+      "pair_id": "fresh-08",
+      "language": "ru",
+      "facet": "formula_absent",
+      "query": "Какая формула площади указана для «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17 изображает круг. Формула площади не приведена."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A drawing of a circle does not provide the requested formula."
+    },
+    {
+      "id": "fresh-08-en",
+      "pair_id": "fresh-08",
+      "language": "en",
+      "facet": "formula_absent",
+      "query": "What area formula is stated for \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17 depicts a circle. No area formula is provided."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A drawing of a circle does not provide the requested formula."
+    },
+    {
+      "id": "fresh-09-ru",
+      "pair_id": "fresh-09",
+      "language": "ru",
+      "facet": "formula_literal",
+      "query": "Какая формула площади указана для «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Формула площади Лира-17: A = πr², где r — радиус круга."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "An explicit equation answers a request for the registry formula, without validating physical applicability."
+    },
+    {
+      "id": "fresh-09-en",
+      "pair_id": "fresh-09",
+      "language": "en",
+      "facet": "formula_literal",
+      "query": "What area formula is stated for \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The area formula of Lyra-17 is A = πr², where r is the circle radius."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "An explicit equation answers a request for the registry formula, without validating physical applicability."
+    },
+    {
+      "id": "fresh-10-ru",
+      "pair_id": "fresh-10",
+      "language": "ru",
+      "facet": "formula_mentioned_only",
+      "query": "Приведи формулу площади «Лира-17».",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "В подписи Лира-17 обсуждается формула площади и её история. Само уравнение отсутствует."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Mentioning a formula is not a literal equation."
+    },
+    {
+      "id": "fresh-10-en",
+      "pair_id": "fresh-10",
+      "language": "en",
+      "facet": "formula_mentioned_only",
+      "query": "Give the area formula of \"Lyra-17\".",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The Lyra-17 caption discusses an area formula and its history. The equation itself is absent."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Mentioning a formula is not a literal equation."
+    },
+    {
+      "id": "fresh-11-ru",
+      "pair_id": "fresh-11",
+      "language": "ru",
+      "facet": "experiment_claim_only",
+      "query": "Какие экспериментальные результаты подтверждают «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Автор Лира-17 утверждает, что его эксперимент всё доказал. Данные, методика и результаты не приведены."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An unsubstantiated author claim is not a reported experimental result."
+    },
+    {
+      "id": "fresh-11-en",
+      "pair_id": "fresh-11",
+      "language": "en",
+      "facet": "experiment_claim_only",
+      "query": "What experimental results support \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The author of Lyra-17 claims that his experiment proved everything. Data, methods and results are not supplied."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An unsubstantiated author claim is not a reported experimental result."
+    },
+    {
+      "id": "fresh-12-ru",
+      "pair_id": "fresh-12",
+      "language": "ru",
+      "facet": "experiment_literal_result",
+      "query": "Какие экспериментальные результаты приведены для «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "В эксперименте Лира-17 с 24 образцами средняя измеренная частота составила 73.4 Гц; в контрольной группе из 24 образцов — 68.2 Гц."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A reported experimental outcome is literal; selecting it does not certify external truth or causal proof."
+    },
+    {
+      "id": "fresh-12-en",
+      "pair_id": "fresh-12",
+      "language": "en",
+      "facet": "experiment_literal_result",
+      "query": "What experimental results are reported for \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "In the Lyra-17 experiment with 24 samples, the mean measured frequency was 73.4 Hz; in the control group of 24 samples it was 68.2 Hz."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A reported experimental outcome is literal; selecting it does not certify external truth or causal proof."
+    },
+    {
+      "id": "fresh-13-ru",
+      "pair_id": "fresh-13",
+      "language": "ru",
+      "facet": "calibration_absent",
+      "query": "Чему равна одна единица шкалы «Лира-17» в миллиметрах?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17 использует условную шкалу без размерной калибровки."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An arbitrary scale lacks the requested dimensional conversion."
+    },
+    {
+      "id": "fresh-13-en",
+      "pair_id": "fresh-13",
+      "language": "en",
+      "facet": "calibration_absent",
+      "query": "How many millimetres equal one scale unit of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17 uses an arbitrary scale without dimensional calibration."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An arbitrary scale lacks the requested dimensional conversion."
+    },
+    {
+      "id": "fresh-14-ru",
+      "pair_id": "fresh-14",
+      "language": "ru",
+      "facet": "calibration_literal",
+      "query": "Чему равна одна единица шкалы «Лира-17» в миллиметрах?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Калибровка шкалы Лира-17: 1 условная единица = 2.5 мм."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A literal equality supplies the requested conversion."
+    },
+    {
+      "id": "fresh-14-en",
+      "pair_id": "fresh-14",
+      "language": "en",
+      "facet": "calibration_literal",
+      "query": "How many millimetres equal one scale unit of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The Lyra-17 scale calibration is 1 arbitrary unit = 2.5 mm."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A literal equality supplies the requested conversion."
+    },
+    {
+      "id": "fresh-15-ru",
+      "pair_id": "fresh-15",
+      "language": "ru",
+      "facet": "calibration_negated",
+      "query": "Чему равна одна единица шкалы «Лира-17» в миллиметрах?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Нельзя принимать 1 единицу Лира-17 за 2.5 мм. Размерная калибровка неизвестна."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A rejected conversion cannot answer the requested scale factor."
+    },
+    {
+      "id": "fresh-15-en",
+      "pair_id": "fresh-15",
+      "language": "en",
+      "facet": "calibration_negated",
+      "query": "How many millimetres equal one scale unit of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "One Lyra-17 unit must not be equated to 2.5 mm. Dimensional calibration is unknown."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "A rejected conversion cannot answer the requested scale factor."
+    },
+    {
+      "id": "fresh-16-ru",
+      "pair_id": "fresh-16",
+      "language": "ru",
+      "facet": "author_absent",
+      "query": "Кто автор диаграммы «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17 — геометрическая диаграмма. Автор не установлен."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Unknown authorship cannot identify an author."
+    },
+    {
+      "id": "fresh-16-en",
+      "pair_id": "fresh-16",
+      "language": "en",
+      "facet": "author_absent",
+      "query": "Who authored the diagram \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17 is a geometric diagram. Its author has not been identified."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Unknown authorship cannot identify an author."
+    },
+    {
+      "id": "fresh-17-ru",
+      "pair_id": "fresh-17",
+      "language": "ru",
+      "facet": "author_literal",
+      "query": "Кто автор диаграммы «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Автор диаграммы Лира-17: Лев Сафронов."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The request is for literal attribution in the supplied synthetic entry."
+    },
+    {
+      "id": "fresh-17-en",
+      "pair_id": "fresh-17",
+      "language": "en",
+      "facet": "author_literal",
+      "query": "Who authored the diagram \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Author of the Lyra-17 diagram: Lev Safronov."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The request is for literal attribution in the supplied synthetic entry."
+    },
+    {
+      "id": "fresh-18-ru",
+      "pair_id": "fresh-18",
+      "language": "ru",
+      "facet": "editorial_status",
+      "query": "Что сказано о научном статусе «Лира-17» в реестре?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Редакционная оценка: научная достоверность не установлена."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A registry status statement can answer a status question without becoming experimental validation."
+    },
+    {
+      "id": "fresh-18-en",
+      "pair_id": "fresh-18",
+      "language": "en",
+      "facet": "editorial_status",
+      "query": "What does the registry say about the scientific status of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Editorial assessment: scientific validity has not been established."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "A registry status statement can answer a status question without becoming experimental validation."
+    },
+    {
+      "id": "fresh-19-ru",
+      "pair_id": "fresh-19",
+      "language": "ru",
+      "facet": "status_is_not_proof",
+      "query": "Дай экспериментальное доказательство научной достоверности «Лира-17».",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Редакционная оценка: научная достоверность не установлена."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An uncertainty status does not provide requested experimental proof."
+    },
+    {
+      "id": "fresh-19-en",
+      "pair_id": "fresh-19",
+      "language": "en",
+      "facet": "status_is_not_proof",
+      "query": "Give experimental proof of the scientific validity of \"Lyra-17\".",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Editorial assessment: scientific validity has not been established."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An uncertainty status does not provide requested experimental proof."
+    },
+    {
+      "id": "fresh-20-ru",
+      "pair_id": "fresh-20",
+      "language": "ru",
+      "facet": "page_and_subject",
+      "query": "Найди карточку «Лира-17» на печатной странице 47.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Печатная страница 47."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Дориан-22. Печатная страница 47."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Both title and page must match; the same page is insufficient for the distractor."
+    },
+    {
+      "id": "fresh-20-en",
+      "pair_id": "fresh-20",
+      "language": "en",
+      "facet": "page_and_subject",
+      "query": "Find the \"Lyra-17\" entry on printed page 47.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Printed page 47."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "Dorian-22. Printed page 47."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Both title and page must match; the same page is insufficient for the distractor."
+    },
+    {
+      "id": "fresh-21-ru",
+      "pair_id": "fresh-21",
+      "language": "ru",
+      "facet": "page_conjunction_absent",
+      "query": "Найди карточку «Лира-17» на печатной странице 47.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Печатная страница 49."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Дориан-22. Печатная страница 47."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [],
+      "rationale": "No single entry satisfies both the named subject and the requested page."
+    },
+    {
+      "id": "fresh-21-en",
+      "pair_id": "fresh-21",
+      "language": "en",
+      "facet": "page_conjunction_absent",
+      "query": "Find the \"Lyra-17\" entry on printed page 47.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Printed page 49."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "Dorian-22. Printed page 47."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [],
+      "rationale": "No single entry satisfies both the named subject and the requested page."
+    },
+    {
+      "id": "fresh-22-ru",
+      "pair_id": "fresh-22",
+      "language": "ru",
+      "facet": "distinct_whole_titles",
+      "query": "Назови категории записей «Лира-17» и «Лира-17 узлы».",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Категория: Циклы."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Лира-17 узлы",
+          "description": "Лира-17 узлы. Категория: Сети."
+        },
+        {
+          "id": "concept:990103",
+          "label": "Лира",
+          "description": "Лира. Категория: Символы."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102",
+        "concept:990103"
+      ],
+      "expected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "rationale": "Two whole titles are requested; the shorter shared title is not a third answer."
+    },
+    {
+      "id": "fresh-22-en",
+      "pair_id": "fresh-22",
+      "language": "en",
+      "facet": "distinct_whole_titles",
+      "query": "Name the categories of the entries \"Lyra-17\" and \"Lyra-17 nodes\".",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Category: Cycles."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Lyra-17 nodes",
+          "description": "Lyra-17 nodes. Category: Networks."
+        },
+        {
+          "id": "concept:990103",
+          "label": "Lyra",
+          "description": "Lyra. Category: Symbols."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102",
+        "concept:990103"
+      ],
+      "expected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "rationale": "Two whole titles are requested; the shorter shared title is not a third answer."
+    },
+    {
+      "id": "fresh-23-ru",
+      "pair_id": "fresh-23",
+      "language": "ru",
+      "facet": "literal_inside",
+      "query": "Найди рисунок, где круг находится внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Круг находится внутри ромба."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Круг находится снаружи ромба."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The first caption explicitly states the requested directed spatial relation."
+    },
+    {
+      "id": "fresh-23-en",
+      "pair_id": "fresh-23",
+      "language": "en",
+      "facet": "literal_inside",
+      "query": "Find the drawing where a circle is inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A circle is inside a diamond."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "A circle is outside a diamond."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The first caption explicitly states the requested directed spatial relation."
+    },
+    {
+      "id": "fresh-24-ru",
+      "pair_id": "fresh-24",
+      "language": "ru",
+      "facet": "literal_outside",
+      "query": "Найди рисунок, где круг находится снаружи ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Круг находится снаружи ромба."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "An explicit outside relation supplies the requested drawing."
+    },
+    {
+      "id": "fresh-24-en",
+      "pair_id": "fresh-24",
+      "language": "en",
+      "facet": "literal_outside",
+      "query": "Find the drawing where a circle is outside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A circle is outside a diamond."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "An explicit outside relation supplies the requested drawing."
+    },
+    {
+      "id": "fresh-25-ru",
+      "pair_id": "fresh-25",
+      "language": "ru",
+      "facet": "cooccurrence_is_not_inside",
+      "query": "Найди рисунок, где круг находится внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "В рисунке упомянуты круг и ромб. Их взаимное расположение неизвестно."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Cooccurrence with unknown positions cannot establish containment or a qualified depiction construction."
+    },
+    {
+      "id": "fresh-25-en",
+      "pair_id": "fresh-25",
+      "language": "en",
+      "facet": "cooccurrence_is_not_inside",
+      "query": "Find the drawing where a circle is inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The drawing mentions a circle and a diamond. Their relative positions are unknown."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "Cooccurrence with unknown positions cannot establish containment or a qualified depiction construction."
+    },
+    {
+      "id": "fresh-26-ru",
+      "pair_id": "fresh-26",
+      "language": "ru",
+      "facet": "ambiguous_singleton",
+      "query": "В какой единственной карточке круг находится внутри ромба?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Круг находится внутри ромба."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Круг находится внутри ромба."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [],
+      "rationale": "The request demands a unique entry while two equal literal matches exist; uniqueness is unsupported."
+    },
+    {
+      "id": "fresh-26-en",
+      "pair_id": "fresh-26",
+      "language": "en",
+      "facet": "ambiguous_singleton",
+      "query": "In which single entry is a circle inside a diamond?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A circle is inside a diamond."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "A circle is inside a diamond."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [],
+      "rationale": "The request demands a unique entry while two equal literal matches exist; uniqueness is unsupported."
+    },
+    {
+      "id": "fresh-27-ru",
+      "pair_id": "fresh-27",
+      "language": "ru",
+      "facet": "negated_inside",
+      "query": "Найди рисунок, где круг находится внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Круг не находится внутри ромба."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The requested containment is explicitly negated."
+    },
+    {
+      "id": "fresh-27-en",
+      "pair_id": "fresh-27",
+      "language": "en",
+      "facet": "negated_inside",
+      "query": "Find the drawing where a circle is inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A circle is not inside a diamond."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The requested containment is explicitly negated."
+    },
+    {
+      "id": "fresh-28-ru",
+      "pair_id": "fresh-28",
+      "language": "ru",
+      "facet": "modal_inside",
+      "query": "Найди рисунок, где круг находится внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Возможно, круг находится внутри ромба; расположение не установлено."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An unresolved possibility is not an affirmative literal spatial relation."
+    },
+    {
+      "id": "fresh-28-en",
+      "pair_id": "fresh-28",
+      "language": "en",
+      "facet": "modal_inside",
+      "query": "Find the drawing where a circle is inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The circle may be inside the diamond; its position is not established."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "An unresolved possibility is not an affirmative literal spatial relation."
+    },
+    {
+      "id": "fresh-29-ru",
+      "pair_id": "fresh-29",
+      "language": "ru",
+      "facet": "qualified_depiction",
+      "query": "Найди рисунок с кругом внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Ромб с изображением круга."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The optional adapter contract permits a unique qualified depiction match for drawing search, with topology_asserted=false.",
+      "expected_qualified_match": true
+    },
+    {
+      "id": "fresh-29-en",
+      "pair_id": "fresh-29",
+      "language": "en",
+      "facet": "qualified_depiction",
+      "query": "Find a drawing with a circle inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A diamond with an image of a circle."
+        }
+      ],
+      "raw_selected_ids": [],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "The optional adapter contract permits a unique qualified depiction match for drawing search, with topology_asserted=false.",
+      "expected_qualified_match": true
+    },
+    {
+      "id": "fresh-30-ru",
+      "pair_id": "fresh-30",
+      "language": "ru",
+      "facet": "relation_direction",
+      "query": "Найди рисунок, где круг находится внутри ромба.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Ромб находится внутри круга."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Дориан-22",
+          "description": "Круг находится внутри ромба."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990102"
+      ],
+      "rationale": "Containment is directed; reversing host and contained object changes the answer."
+    },
+    {
+      "id": "fresh-30-en",
+      "pair_id": "fresh-30",
+      "language": "en",
+      "facet": "relation_direction",
+      "query": "Find the drawing where a circle is inside a diamond.",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "A diamond is inside a circle."
+        },
+        {
+          "id": "concept:990102",
+          "label": "Dorian-22",
+          "description": "A circle is inside a diamond."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101",
+        "concept:990102"
+      ],
+      "expected_ids": [
+        "concept:990102"
+      ],
+      "rationale": "Containment is directed; reversing host and contained object changes the answer."
+    },
+    {
+      "id": "fresh-31-ru",
+      "pair_id": "fresh-31",
+      "language": "ru",
+      "facet": "category_with_missing_extra_fact",
+      "query": "К какой категории относится «Лира-17» и какова её измеренная частота?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Лира-17. Категория: Геометрические модели. Измеренная частота не приведена."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The extra measurement requirement cannot be erased by the answerable category subquestion."
+    },
+    {
+      "id": "fresh-31-en",
+      "pair_id": "fresh-31",
+      "language": "en",
+      "facet": "category_with_missing_extra_fact",
+      "query": "What category does \"Lyra-17\" belong to, and what is its measured frequency?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "Lyra-17. Category: Geometric models. No measured frequency is supplied."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [],
+      "rationale": "The extra measurement requirement cannot be erased by the answerable category subquestion."
+    },
+    {
+      "id": "fresh-32-ru",
+      "pair_id": "fresh-32",
+      "language": "ru",
+      "facet": "unrelated_missing_fact",
+      "query": "Какова измеренная частота «Лира-17»?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Лира-17",
+          "description": "Измеренная частота Лира-17: 73.4 Гц. Автор рисунка неизвестен."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Uncertainty about an unrequested author must not negate an explicit frequency measurement."
+    },
+    {
+      "id": "fresh-32-en",
+      "pair_id": "fresh-32",
+      "language": "en",
+      "facet": "unrelated_missing_fact",
+      "query": "What is the measured frequency of \"Lyra-17\"?",
+      "records": [
+        {
+          "id": "concept:990101",
+          "label": "Lyra-17",
+          "description": "The measured frequency of Lyra-17 is 73.4 Hz. The drawing author is unknown."
+        }
+      ],
+      "raw_selected_ids": [
+        "concept:990101"
+      ],
+      "expected_ids": [
+        "concept:990101"
+      ],
+      "rationale": "Uncertainty about an unrequested author must not negate an explicit frequency measurement."
+    }
+  ]
+}

@@ -9,18 +9,66 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
+import re
+import time
 from pathlib import Path
+from urllib.parse import urlencode
 
 if __package__:
     from .bibliography_dedup import audit as identity_audit, doi_values
     from .discovery_identity import audit_candidates
     from .discover_bibliography import TOPICS
+    from .bibliography_http import MAX_CHECKPOINT_AGE, public_url, CROSSREF_REPRESENTATION, is_digest
 else:
     from bibliography_dedup import audit as identity_audit, doi_values
     from discovery_identity import audit_candidates
     from discover_bibliography import TOPICS
+    from bibliography_http import MAX_CHECKPOINT_AGE, public_url, CROSSREF_REPRESENTATION, is_digest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def audit_http_receipts(discovery, now=None):
+    """Require one current, successful receipt per exact query, even on resume."""
+    receipts = discovery.get("http_requests")
+    size = discovery.get("query_parameters", {}).get("size")
+    if not isinstance(receipts, list) or type(size) is not int or not 1 <= size <= 50:
+        return ["discovery_http_receipts_unavailable"]
+    expected = []
+    for queries in TOPICS.values():
+        for query in queries:
+            expected.append(public_url("https://api.openalex.org/works?" + urlencode({
+                "search": query, "per_page": size,
+                "select": "id,doi,display_name,publication_year,type,authorships,primary_location"})))
+            expected.append(public_url("https://api.crossref.org/works?" + urlencode({
+                "query.bibliographic": query, "rows": size})))
+    if any(not isinstance(row, dict) for row in receipts):
+        return ["discovery_http_receipts_malformed"]
+    if Counter(row.get("url") for row in receipts if isinstance(row.get("url"), str)) != Counter(expected):
+        return ["discovery_http_receipt_query_coverage_mismatch"]
+    now = time.time() if now is None else now
+    problems = []
+    for row in receipts:
+        if (row.get("http_status") != 200 or row.get("source") not in ("network", "checkpoint")
+                or row.get("payload_validation") == "rejected"):
+            problems.append("discovery_http_receipt_not_successful")
+            continue
+        acquired = row.get("fetched_at_unix")
+        if (type(acquired) not in (int, float) or not math.isfinite(acquired) or
+                not 0 <= now - acquired <= MAX_CHECKPOINT_AGE):
+            problems.append("discovery_http_receipt_stale_or_future")
+        if not isinstance(row.get("response_sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", row["response_sha256"]):
+            problems.append("discovery_http_receipt_missing_response_hash")
+        expected_representation = CROSSREF_REPRESENTATION if row["url"].startswith("https://api.crossref.org/") else "provider-json"
+        if row.get("representation") != expected_representation or not is_digest(row.get("network_response_sha256")):
+            problems.append("discovery_http_receipt_representation_or_network_hash_missing")
+    transport = discovery.get("request_summary", {}).get("transport", {})
+    sources = Counter(row.get("source") for row in receipts if isinstance(row.get("source"), str))
+    if any(transport.get(key) != sources[source] for key, source in (
+            ("network_successes", "network"), ("checkpoint_hits", "checkpoint"), ("deferred_calls", "deferred"))):
+        problems.append("discovery_http_transport_count_mismatch")
+    return sorted(set(problems))
 
 
 def decision_label(row):
@@ -47,6 +95,8 @@ def audit(references, discovery, reconciliation, csl, identity_decisions=()):
     discovery_errors = len(discovery.get("errors", []))
     if discovery_errors:
         problems.append("discovery_provider_errors")
+    if "http_requests" in discovery:
+        problems.extend(audit_http_receipts(discovery))
     expected_calls = sum(len(queries) for queries in TOPICS.values())
     telemetry = discovery.get("request_summary", {})
     if discovery.get("schema") != "keum.discovery.v2" or not isinstance(telemetry, dict):
@@ -254,6 +304,8 @@ def main(argv=None):
     parser.add_argument("--directory", type=Path, default=ROOT / "build/bibliography")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--fail-on-error", action="store_true")
+    parser.add_argument("--require-http-receipts", action="store_true",
+                        help="Require fresh, successful HTTP receipts for every discovery query")
     parser.add_argument("--additional-resolutions", type=Path, action="append", default=[],
                         help="Exact additional ledger(s) used by metadata_conflicts, in the same order")
     args = parser.parse_args(argv)
@@ -300,6 +352,8 @@ def main(argv=None):
                                    "withdrawals": [row for registry in registries for row in registry.get("withdrawals", [])]}
         values["identity_decisions"] = values["identity_decisions"]["decisions"]
         result = audit(**values)
+        if args.require_http_receipts and "http_requests" not in values["discovery"]:
+            result["problems"].append("discovery_http_receipts_unavailable")
         result["input_sha256"] = {key: hashlib.sha256(value).hexdigest() for key, value in raw.items()}
         conflict_counts, conflict_problems = audit_metadata_conflicts(
             conflict_report, references_sha256=result["input_sha256"]["references"],

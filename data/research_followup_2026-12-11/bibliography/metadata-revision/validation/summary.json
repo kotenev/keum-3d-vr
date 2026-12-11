@@ -1,0 +1,42 @@
+{
+  "schema": "keum.bibliography.live-revision-validation.v1",
+  "source_sha256": {
+    "bibliography_tools/live_metadata_revisions.py": "8efc1ce2cade1464ee5dde763a3b2868dd8bf64cbb6d0a6de44b4570d7417711",
+    "bibliography_tools/test_live_metadata_revisions.py": "920e64738109244b9047760716c6869d15f9e303bd75746f75ff5643e8b5f666",
+    "bibliography_tools/pipeline.py": "36dc55c37c375a5a9c64716169d5c8ac62a68f479a26fea1a9f2b06b124c057b",
+    "bibliography_tools/test_pipeline.py": "714cdc4e7c32fa2d4003b9ea50287ee388a9df3202d04d5cea9b580c40bb4030"
+  },
+  "targeted": {
+    "command": "python -m unittest bibliography_tools.test_live_metadata_revisions bibliography_tools.test_pipeline -v",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "seconds": 78.393
+  },
+  "raw_unscoped_suite": {
+    "command": "python -m unittest discover -s bibliography_tools -p 'test_*.py' -v",
+    "tests": 119,
+    "passed": 109,
+    "failures": 9,
+    "errors": 1,
+    "exit_code": 1,
+    "seconds": 107.349,
+    "all_failing_tests": "test_ci_extension.CurrentScopeTests",
+    "reason": "Historical selector-v10 manifest must be reconstructed through completion_tools.scope bibliography-tests; direct current-tree execution rejects historical-snapshot drift. No revision, pipeline, primary metadata or identity tests failed.",
+    "required_gate": "python -m completion_tools.scope bibliography-tests --output build/bibliography-remediation/scoped-tests.json",
+    "required_gate_status": "performed_separately_by_integration"
+  },
+  "archived_replay": {
+    "exit_code": 0,
+    "status": "verified_archived_replay",
+    "new_network_requests": 0
+  },
+  "full_pipeline_replay": {
+    "exit_code": 0,
+    "status": "verified_current_editorial_scope",
+    "new_network_requests": 0,
+    "input_run_id": 48818009145
+  },
+  "scope": "Validation of source code and exact retained CI responses; not a new successful online workflow."
+}

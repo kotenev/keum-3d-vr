@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - bibliography/expanded-research-v2
+      - fix/research-failures-2026-12-11
   schedule:
     - cron: '20 5 * * 1'
 permissions:
@@ -22,7 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install PDF extraction tools
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+        run: |
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
       - name: Validate canonical bibliography
         id: canonical
         run: |
@@ -40,10 +45,26 @@ jobs:
         run: python3 concept_engine/export_bibliography.py
       - name: Query Crossref and Open Library
         run: python3 concept_engine/reconcile_sources.py --online --timeout 12 --pause 0.5 --output build/bibliography/reconciliation-online.json
+      - name: Restore recent successful provider responses
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/bibliography/http-checkpoint
+          key: bibliography-http-v2-${{ hashFiles('concept_engine/bibliography_http.py', 'concept_engine/discover_bibliography.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            bibliography-http-v2-${{ hashFiles('concept_engine/bibliography_http.py', 'concept_engine/discover_bibliography.py') }}-
       - name: Discover new literature
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python3 concept_engine/discover_bibliography.py --online --size 50
+        run: >-
+          python3 concept_engine/discover_bibliography.py --online --size 50
+          --checkpoint-directory build/bibliography/http-checkpoint
+          --checkpoint-max-age 21600 --max-seconds 1800
+      - name: Preserve successful responses even when the provider remains unavailable
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: build/bibliography/http-checkpoint
+          key: bibliography-http-v2-${{ hashFiles('concept_engine/bibliography_http.py', 'concept_engine/discover_bibliography.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Audit metadata contradictions and replay reviewed resolutions
         run: >-
           python3 -m concept_engine.metadata_conflicts
@@ -65,7 +86,7 @@ jobs:
       - name: Recount artifacts and reject API failures or incomplete exports
         if: always()
         run: >-
-          python3 concept_engine/audit_online_bibliography.py --fail-on-error
+          python3 concept_engine/audit_online_bibliography.py --fail-on-error --require-http-receipts
           --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
           --additional-resolutions data/bibliography_drift_2026-12-07/active-resolutions.json
           --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json

@@ -12,11 +12,13 @@ from collections import Counter, defaultdict
 from urllib.parse import urlencode, unquote
 if __package__:
     from .reconcile_sources import get_json
+    from .bibliography_http import JsonSession, MAX_CHECKPOINT_AGE, CROSSREF_FIELDS
     from .discovery_identity import (audit_candidates, candidate_identity_key,
                                     metadata_conflicts, normalized, record_dois,
                                     stable_candidate_id)
 else:
     from reconcile_sources import get_json
+    from bibliography_http import JsonSession, MAX_CHECKPOINT_AGE, CROSSREF_FIELDS
     from discovery_identity import (audit_candidates, candidate_identity_key,
                                    metadata_conflicts, normalized, record_dois,
                                    stable_candidate_id)
@@ -56,63 +58,69 @@ def keys(row):
     return ([("doi", doi)] if doi else []) + ([("title-year", title, year)] if title else [])
 
 
-def _provider_error(provider, data):
+def _provider_error(provider, data, transport=None):
     """Keep useful error classes/status codes without leaking query/API keys."""
+    if transport is not None:
+        transport.reject_last_response()
     raw = str(data.get("_error", "")) if isinstance(data, dict) else ""
     match = re.search(r"HTTP Error (\d{3})", raw, re.I)
-    status = int(match.group(1)) if match else None
+    detail = data.get("_http", {}) if isinstance(data, dict) else {}
+    status = detail.get("http_status") or (int(match.group(1)) if match else None)
     kind = ("http_error" if status else "timeout" if "timed out" in raw.lower()
             or "timeout" in raw.lower() else "network_error" if raw else "invalid_response")
-    return {"provider": provider, "error": provider + " lookup failed",
+    result = {"provider": provider, "error": provider + " lookup failed",
             "error_type": kind, "http_status": status,
             "retryable": status in (408, 429, 500, 502, 503, 504) if status else kind in ("timeout", "network_error")}
+    for field in ("reason", "retry_after_seconds", "reset_after_seconds", "stop_reason", "network_attempts"):
+        if field in detail:
+            result[field] = detail[field]
+    if "retryable" in detail:
+        result["retryable"] = detail["retryable"]
+    return result
 
 
-def openalex_rows(query, size):
+def openalex_rows(query, size, transport=None):
     params = {"search": query, "per_page": size, "select": "id,doi,display_name,publication_year,type,authorships,primary_location"}
     if os.getenv("OPENALEX_API_KEY"):
         params["api_key"] = os.environ["OPENALEX_API_KEY"]
-    data = get_json("https://api.openalex.org/works?" + urlencode(params))
+    data = (transport.get_json if transport else get_json)("https://api.openalex.org/works?" + urlencode(params))
     if not isinstance(data, dict) or "_error" in data or not isinstance(data.get("results"), list):
-        return [], _provider_error("openalex", data)
+        return [], _provider_error("openalex", data, transport)
     rows = []
     for w in data.get("results", []):
         if not isinstance(w, dict):
-            return [], _provider_error("openalex", {})
+            return [], _provider_error("openalex", {}, transport)
         try:
             authors = "; ".join(a.get("author",{}).get("display_name","") or ""
                                 for a in (w.get("authorships") or []))
         except (TypeError, AttributeError):
-            return [], _provider_error("openalex", {})
+            return [], _provider_error("openalex", {}, transport)
         rows.append({"title":w.get("display_name"),"year":w.get("publication_year"),
                      "doi":w.get("doi"),"url":w.get("doi") or w.get("id"),"type":w.get("type"),
                      "author":authors,"provider":"openalex", "provider_id":w.get("id"),
                      "provider_metadata":copy.deepcopy(w)})
     return rows, None
 
-def crossref_rows(query, size):
-    data = get_json("https://api.crossref.org/works?" + urlencode({"query.bibliographic":query,"rows":size}))
+def crossref_rows(query, size, transport=None):
+    data = (transport.get_json if transport else get_json)("https://api.crossref.org/works?" + urlencode({"query.bibliographic":query,"rows":size}))
     if (not isinstance(data, dict) or "_error" in data or
             not isinstance(data.get("message"), dict) or
             not isinstance(data["message"].get("items"), list)):
-        return [], _provider_error("crossref", data)
+        return [], _provider_error("crossref", data, transport)
     rows=[]
     for w in data.get("message",{}).get("items",[]):
         if not isinstance(w, dict):
-            return [], _provider_error("crossref", {})
+            return [], _provider_error("crossref", {}, transport)
         try:
             year=(w.get("issued",{}).get("date-parts") or [[None]])[0][0]
             authors = "; ".join(" ".join(filter(None,[a.get("given"),a.get("family"),a.get("name")]))
                                 for a in (w.get("author") or []))
             titles = w.get("title") or [""]
             if not isinstance(titles, list) or not isinstance(titles[0], str):
-                return [], _provider_error("crossref", {})
+                return [], _provider_error("crossref", {}, transport)
         except (TypeError, AttributeError, IndexError):
-            return [], _provider_error("crossref", {})
-        fields = ("DOI", "URL", "title", "subtitle", "author", "editor", "issued",
-                  "published", "published-print", "published-online", "publisher",
-                  "type", "container-title", "ISBN", "ISSN", "volume", "issue",
-                  "page", "article-number", "language", "link", "license")
+            return [], _provider_error("crossref", {}, transport)
+        fields = CROSSREF_FIELDS
         rows.append({"title":titles[0],"year":year,"doi":w.get("DOI"),"url":w.get("URL"),
                      "type":w.get("type"),"author":authors,"provider":"crossref",
                      "provider_id":w.get("DOI"),
@@ -216,7 +224,7 @@ def rank_concept_queue(catalog, candidates, limit=50):
     return queues
 
 
-def discover(catalog, refs, online=False, size=20, pause=0.5):
+def discover(catalog, refs, online=False, size=20, pause=0.5, transport=None):
     # Collect first, then aggregate deterministically. Provider, query or result
     # order cannot change IDs, discard stronger metadata, or fuse different DOI.
     groups = defaultdict(dict)
@@ -232,7 +240,7 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
         for query in sorted(queries):
             if not online: continue
             for name, provider in (("openalex",openalex_rows),("crossref",crossref_rows)):
-                rows,error=provider(query,size)
+                rows,error=provider(query,size,transport) if transport is not None else provider(query,size)
                 calls[name] += 1
                 if error:
                     # Third-party wrapper errors are deliberately not echoed.
@@ -271,7 +279,7 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
     already_known.sort(key=lambda r:r["id"])
     counts = audit_candidates(found, refs)
     queue = counts.pop("identity_review_queue")
-    return {"schema":"keum.discovery.v2","mode":"online" if online else "offline",
+    report = {"schema":"keum.discovery.v2","mode":"online" if online else "offline",
             "candidate_count":len(found),"errors":errors,"candidates":found,
             "counts":counts,"identity_review_queue":queue,
             "already_indexed_observations":already_known,
@@ -281,6 +289,13 @@ def discover(catalog, refs, online=False, size=20, pause=0.5):
             "identity_policy":"Stable identifiers group search observations; independent works require editorial review. Snapshot binding is still mandatory.",
             "concept_queue":rank_concept_queue(catalog, found),
             "routing_policy":"Global title/name lexical ranking; no evidence or import approval; top 50 per concept"}
+    if transport is not None:
+        report["query_parameters"] = {"size": size}
+        report["completed_at_unix"] = time.time()
+        report["http_requests"] = transport.receipts
+        report["request_summary"]["transport"] = transport.summary()
+        report["request_summary"]["provider_calls_definition"] = "logical queries; network attempts and checkpoint hits are reported separately"
+    return report
 
 def main():
     p=argparse.ArgumentParser()
@@ -290,8 +305,18 @@ def main():
     p.add_argument("--audit-discovery",type=Path,help="Recount an existing v1/v2 snapshot offline; do not re-identify or import candidates")
     p.add_argument("--rerank-discovery",type=Path,help="Rebuild review queues from a historical snapshot without altering it")
     p.add_argument("--size",type=int,default=20,choices=range(1,51))
+    p.add_argument("--checkpoint-directory", type=Path,
+                   help="Resume exact successful HTTP responses acquired at most six hours ago")
+    p.add_argument("--checkpoint-max-age", type=float, default=MAX_CHECKPOINT_AGE)
+    p.add_argument("--max-seconds", type=float, default=1800,
+                   help="Network budget; unfinished requests remain explicit errors")
+    p.add_argument("--pause", type=float, default=0.5)
     p.add_argument("--output",type=Path,default=ROOT/"build/bibliography/discovery.json")
     a=p.parse_args()
+    if not 0 < a.checkpoint_max_age <= MAX_CHECKPOINT_AGE or a.max_seconds <= 0 or a.pause < 0:
+        p.error("checkpoint age must be 0..21600 seconds, budget positive, and pause non-negative")
+    if a.checkpoint_directory and not a.online:
+        p.error("HTTP checkpoints are available only with --online")
     c=json.loads((ROOT/"data/catalog.json").read_text(encoding="utf-8"))
     r=json.loads((ROOT/"data/references.json").read_text(encoding="utf-8"))["records"]
     if a.rerank_discovery:
@@ -315,10 +340,12 @@ def main():
         report={"schema":"keum.discovery.identity-audit.v1","mode":"offline-audit",
                 "source":str(a.audit_discovery), **audit_candidates(snapshot["candidates"],r)}
     else:
-        report=discover(c,r,a.online,a.size)
+        transport = JsonSession(a.checkpoint_directory, max_age=a.checkpoint_max_age,
+                                max_seconds=a.max_seconds) if a.checkpoint_directory else None
+        report=discover(c,r,a.online,a.size,a.pause,transport)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k not in ("candidates","concept_queue","identity_review_queue","already_indexed_observations")},ensure_ascii=False))
+    print(json.dumps({k:v for k,v in report.items() if k not in ("candidates","concept_queue","identity_review_queue","already_indexed_observations","http_requests")},ensure_ascii=False))
     return 2 if a.fail_on_provider_error and report.get("errors") else 0
 
 if __name__=="__main__": sys.exit(main())

@@ -1,0 +1,55 @@
+{
+  "schema": "keum.bibliography.live-metadata-revisions.v1",
+  "reviewed_at": "2026-12-11T17:01:07.361214+00:00",
+  "reviewer": "ChatGPT — explicit review of two changed provider assertions, 2026-12-11",
+  "reviewer_kind": "ai_assisted_metadata_review",
+  "rationale": "Two explicit re-reviews of changed provider assertions after a successful 96-request online audit; keep old ledgers and failed evidence unchanged. No general relaxation of field identity checks.",
+  "predecessor_ledger": {
+    "path": "data/bibliography_remediation_2026-12-10/metadata/remediation-ledger.json",
+    "sha256": "806488303bde27aa4d8ca829d6be23fc6f1e0cc0794a926be38ecbefcac927a3"
+  },
+  "active_registry": {
+    "path": "data/research_followup_2026-12-11/bibliography/metadata-revision/active-resolutions.json",
+    "sha256": "ccda4a231dbe1e5fe7634882d74c5b61d5e92c799018ab1ca65684a83a5e2316"
+  },
+  "live_ledger": {
+    "path": "data/research_followup_2026-12-11/bibliography/metadata-revision/remediation-ledger.json",
+    "sha256": "38f64ddb27c8e9b055a84be9737e74ba47aa61c14099ca6943dc45e9bc9650e3"
+  },
+  "failed_input": {
+    "path": "data/research_followup_2026-12-11/bibliography/github-run-48818009145/metadata-conflicts.json.gz",
+    "sha256": "fe5d1d1a5859827f32610f78044ab18963884083a01f3d129fae55de3ec73ecb",
+    "decompressed": true
+  },
+  "failed_after": {
+    "path": "data/research_followup_2026-12-11/bibliography/github-run-48818009145/remediation-metadata-after.json.gz",
+    "sha256": "949da53885f5a2b06c5582f8d25ed9858138dac89b28677c8ad6cd0e6cfd8991",
+    "decompressed": true
+  },
+  "archive_receipt": {
+    "path": "data/research_followup_2026-12-11/bibliography/github-run-48818009145/receipt.json",
+    "sha256": "09a35758cd58d9ec69da7b891e1c9f199309765c3ca28daa9c015034f89a7da4"
+  },
+  "revisions": [
+    {
+      "conflict_id": "metadata-conflict-6abda06aea07e6d6a260b709d6d9d97c2f312e91f2e7f93744d6cf2f022fc61f",
+      "old_decision_sha256": "e8ada89763fbad307b5752f70d68fbe8b26d868bd2eddaa7b35e3d3077cffe2b",
+      "new_decision_sha256": "bf0b3147a0e13a5394ccbfe8f249544d4adfef61a7c58d46341c9e083f24913e",
+      "input_finding_sha256": "8935c50e9e63d725d6f737c590f91beecf7691ff38c2b9610ca62ca9658b2e49",
+      "failed_finding_sha256": "e751609c7f244dc4587f61b378023e99c34ee1467c0867b0086d936617a348e2",
+      "rationale": "The retained 11 December provider input changes the OSF DOI OpenAlex identifier from W4416169260 to W4415768322. This was not accepted automatically. Re-review confirms the same two exact DOI identities, title, contributor display variants and 2025 preprint context. The already retained DataCite deposit for 10.5281/zenodo.17883100 explicitly asserts IsNewVersionOf 10.31234/osf.io/ctjfh_v2. Replay that exact deposited relation and its hashes; preserve both OpenAlex identifiers, both DOI manifestations, all names, and the original failed decision. No author identity, canonical DOI, or independent-work merge is inferred. No new raw DataCite response is claimed."
+    },
+    {
+      "conflict_id": "metadata-conflict-92e7f9aa0f218c96a9eaacc41c90709650de5088665885c1bb971b80d5a6316e",
+      "old_decision_sha256": "1e490aad728855ef49845f5ac56b757c2ecb9952ceacbeebd3ebb17d21b3e86f",
+      "new_decision_sha256": "842fefd6e58dfa1a35a8f21d65bec5309da15d3b63ea75d27661d0b7c38cceec",
+      "input_finding_sha256": "643357b3ea1fe11d89ee86f15ea7c199c5e87065f301386bd751e8ad01642536",
+      "failed_finding_sha256": "da760851f53f42c9395615a727dc8a0cc80b1d1ec6eda6aaff85e86621522c6d",
+      "rationale": "The retained 11 December input adds Crossref issued, published-print, published and display-year assertions for 2013 to the already reviewed canonical 2013 and OpenAlex 2012 display values. Re-review of the exact publisher page https://journals.biologists.com/dev/article/140/2/249/76640/Phyllotaxis (web retrieval turn620810710view0, title and DOI with Development 140(2), pages 249–253, issue date 15 January 2013) confirms the same selected issue citation year 2013. Keep the unqualified OpenAlex 2012 value and all Crossref date roles. Do not infer a 2012 online publication date or overwrite earlier observations. Existing pinned publisher extraction remains the machine-verifiable evidence; the web lookup is not represented as a raw HTML capture."
+    }
+  ],
+  "human_reviews_added": 0,
+  "canonical_records_changed": 0,
+  "scientific_claims_approved": 0,
+  "doi_merges": 0
+}

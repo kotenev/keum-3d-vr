@@ -68,11 +68,16 @@ def verify_baseline(root=ROOT):
             "members_verified": len(receipt["files"]), "new_source_requests": 0}
 
 
-def metadata_replay(root=ROOT, report=None, *, reject_stale=True):
+def metadata_replay(root=ROOT, report=None, *, reject_stale=True, live_revisions=False):
     from . import metadata_remediation
     root = Path(root).resolve()
     before = report if report is not None else read(root / BASELINE / "metadata-conflicts.json.gz")
-    after, audit = metadata_remediation.apply_remediation(before, root=root)
+    if live_revisions:
+        require(report is not None, "live revisions require an explicit current report")
+        from . import live_metadata_revisions
+        after, audit = live_metadata_revisions.apply(before, root=root)
+    else:
+        after, audit = metadata_remediation.apply_remediation(before, root=root)
     old_ids = [r["conflict_id"] for r in before["findings"]]
     new_ids = [r["conflict_id"] for r in after["findings"]]
     require(old_ids == new_ids and len(set(new_ids)) == len(new_ids), "remediation removed, reordered or duplicated findings")
@@ -207,7 +212,7 @@ def online(metadata_path, discovery_path, output_dir, root=ROOT):
     require(not protected.intersection((target / name).resolve() for name in
             ("metadata-after.json", "metadata-remediation-audit.json", "status.json", "README.md")),
             "live output would overwrite an input")
-    after, audit = metadata_replay(root, report, reject_stale=False)
+    after, audit = metadata_replay(root, report, reject_stale=False, live_revisions=True)
     target.mkdir(parents=True, exist_ok=False)
     for name, value in (("metadata-after.json", after), ("metadata-remediation-audit.json", audit)):
         (target / name).write_bytes(replay.canonical_bytes(value))

@@ -96,13 +96,14 @@ python -m research_tools.large_evidence restore \
   --output data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
   research_tools.test_atmosphere_transport_benchmarks -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research_tools.atmosphere_transport_benchmarks verify \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research_tools.independent_transport_audit verify \
   --directory data/atmosphere_transport_benchmarks_2026-12-11/extended
 python -m research_tools.plot_transport_benchmarks \
   --directory data/atmosphere_transport_benchmarks_2026-12-11
 ```
 
-Новый расчёт выполняется командой `run --directory НОВЫЙ_ПУСТОЙ_КАТАЛОГ`.
+Новый расчёт выполняет исходный модуль `research_tools.atmosphere_transport_benchmarks`
+с командой `run --directory НОВЫЙ_ПУСТОЙ_КАТАЛОГ`.
 Существующие поля не перезаписываются. Проверка повторно читает все поля,
 сверяет manifest, исходники и план, восстанавливает эталоны и показатели.
 Она не вызывает `diffuse_column` или `advect_periodic`; это дополнительно
@@ -111,3 +112,9 @@ python -m research_tools.plot_transport_benchmarks \
 Восемь новых модульных тестов прошли. Проверяются точные средние, независимый
 спектральный алгоритм, сохранение массы на разных границах, знак трёхмерного
 переноса, недопустимые поля и запрет неполного либо перезаписываемого архива.
+
+### Переносимость проверки между процессорами
+
+Приведённая команда использует отдельный проверяющий модуль для сохранённых полей. Исходная побитовая проверка сохранена в прежнем модуле; она может сообщать различия последних разрядов при смене процессорного ядра BLAS. Хеши архивов, исходников, плана и отчёта проверяются точно; для повторно вычисляемых арифметических величин используется отдельно обоснованная граница округления. Исходные критерии и статусы физических ограничений сохраняются.
+
+[Причина, исходный сбой CI и материалы проверки](https://github.com/kotenev/keum-3d-vr/tree/main/data/research_continuation_2026-12-11/ci-portability). Предыдущие журналы `verification.json` относятся к исходной локальной проверке.

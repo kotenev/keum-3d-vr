@@ -1,0 +1,205 @@
+{
+  "schema": "keum.transport-backend-comparison.v1",
+  "openblas_coretype": "default",
+  "runtime": "[{'numpy_version': '2.3.5',\n  'python': '3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]',\n  'uname': uname_result(system='Linux', node='fb7f2a6da886', release='6.18.64', version='#1 SMP Fri Nov 20 00:21:14 UTC 2026', machine='x86_64')},\n {'simd_extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'],\n                      'found': ['SSSE3',\n                                'SSE41',\n                                'POPCNT',\n                                'SSE42',\n                                'AVX',\n                                'F16C',\n                                'FMA3',\n                                'AVX2',\n                                'AVX512F',\n                                'AVX512CD',\n                                'AVX512_SKX',\n                                'AVX512_CLX',\n                                'AVX512_CNL',\n                                'AVX512_ICL'],\n                      'not_found': ['AVX512_KNL', 'AVX512_KNM', 'AVX512_SPR']}},\n {'ignore_floating_point_errors_in_matmul': False},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'}]\n",
+  "new_production_solver_calls": 0,
+  "frozen_file_sha256": {
+    "plan.json": "f1660aa8bf7f177d0151cf9c0b6ace6d6301729a0e6e0528c2c94b0d8574fb94",
+    "report.json": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40",
+    "manifest.json": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25"
+  },
+  "differences": [],
+  "recomputed_report": {
+    "schema": "keum.atmosphere-transport-benchmarks.v1",
+    "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+    "cases": {
+      "stratified_n16": {
+        "minimum_concentration": 9424101490463.273,
+        "continuum_relative_rms": 0.0021351851862761854,
+        "relative_budget_residual": 7.689294775579852e-15,
+        "maximum_step_relative_budget_residual": 3.3747071697771936e-16
+      },
+      "stratified_n32": {
+        "minimum_concentration": 8802450277346.557,
+        "continuum_relative_rms": 0.0005624300801116458,
+        "relative_budget_residual": -9.806087421351786e-15,
+        "maximum_step_relative_budget_residual": 4.0921200993003877e-16
+      },
+      "stratified_n64": {
+        "minimum_concentration": 8501977754769.6,
+        "continuum_relative_rms": 0.00014222293983999035,
+        "relative_budget_residual": -4.024332150342916e-15,
+        "maximum_step_relative_budget_residual": 4.3964560689092376e-16
+      },
+      "stratified_n128": {
+        "minimum_concentration": 8354359989721.196,
+        "continuum_relative_rms": 3.565469446446291e-05,
+        "relative_budget_residual": 1.3058760705338444e-13,
+        "maximum_step_relative_budget_residual": 5.073193414190718e-16
+      },
+      "heterogeneous_dt_4": {
+        "minimum_concentration": 21618679972.24483,
+        "semidiscrete_time_relative_rms": 0.0009620517432488344,
+        "discrete_reference_relative_rms": 4.995680950191215e-16,
+        "relative_budget_residual": 4.08636596350456e-15,
+        "maximum_step_relative_budget_residual": 1.6856558726524608e-15
+      },
+      "heterogeneous_dt_8": {
+        "minimum_concentration": 21640690931.2416,
+        "semidiscrete_time_relative_rms": 0.0004669574327613077,
+        "discrete_reference_relative_rms": 4.973623333075823e-16,
+        "relative_budget_residual": 4.4236284134675075e-15,
+        "maximum_step_relative_budget_residual": 7.709599105153365e-16
+      },
+      "heterogeneous_dt_16": {
+        "minimum_concentration": 21653160678.148766,
+        "semidiscrete_time_relative_rms": 0.00022989591786071504,
+        "discrete_reference_relative_rms": 5.921714858189439e-16,
+        "relative_budget_residual": 5.113839938973076e-15,
+        "maximum_step_relative_budget_residual": 9.090941328800554e-16
+      },
+      "heterogeneous_dt_32": {
+        "minimum_concentration": 21659824779.502472,
+        "semidiscrete_time_relative_rms": 0.00011411372246437536,
+        "discrete_reference_relative_rms": 4.519743724970642e-16,
+        "relative_budget_residual": 2.7490811328375203e-15,
+        "maximum_step_relative_budget_residual": 4.446793720561868e-16
+      },
+      "advection_n16": {
+        "minimum_concentration": 0.8035327420425947,
+        "continuum_relative_rms": 0.3090766273737538,
+        "discrete_reference_relative_rms": 1.8401666521849237e-16,
+        "relative_budget_residual": 1.1102230246251568e-16,
+        "substeps": 8
+      },
+      "advection_n32": {
+        "minimum_concentration": 0.7554317276206115,
+        "continuum_relative_rms": 0.18961035725876155,
+        "discrete_reference_relative_rms": 1.8322995543113362e-16,
+        "relative_budget_residual": 0.0,
+        "substeps": 16
+      },
+      "advection_n64": {
+        "minimum_concentration": 0.7283152901768059,
+        "continuum_relative_rms": 0.1042031778236452,
+        "discrete_reference_relative_rms": 2.279890808473927e-16,
+        "relative_budget_residual": 0.0,
+        "substeps": 32
+      },
+      "advection_n128": {
+        "minimum_concentration": 0.7142560903971787,
+        "continuum_relative_rms": 0.05446047045948062,
+        "discrete_reference_relative_rms": 2.7511917337836637e-16,
+        "relative_budget_residual": 0.0,
+        "substeps": 64
+      },
+      "advection_n256": {
+        "minimum_concentration": 0.7071503647954044,
+        "continuum_relative_rms": 0.027814949072523923,
+        "discrete_reference_relative_rms": 6.429875158780429e-16,
+        "relative_budget_residual": 0.0,
+        "substeps": 128
+      },
+      "heterogeneous_steady": {
+        "minimum_concentration": 20879145238.824596,
+        "discrete_reference_relative_rms": 7.451298031658205e-17,
+        "steady_flux_relative_error": 2.7076119124558318e-12,
+        "relative_budget_residual": 2.0680879920775003e-15,
+        "maximum_step_relative_budget_residual": 1.9372351680607334e-15
+      },
+      "heterogeneous_flux": {
+        "minimum_concentration": 118779744848.40984,
+        "prescribed_boundary_change_relative_error": 0.0,
+        "relative_budget_residual": 2.4843203185897785e-16,
+        "maximum_step_relative_budget_residual": 2.490656409033131e-16
+      },
+      "heterogeneous_closed": {
+        "minimum_concentration": 9999999999.950924,
+        "discrete_reference_relative_rms": 4.908785588433784e-12,
+        "relative_budget_residual": -4.9088852618197916e-12,
+        "maximum_step_relative_budget_residual": 4.9088852618197916e-12
+      }
+    },
+    "error_series": {
+      "stratified_diffusion_joint_h_dt_path": [
+        0.0021351851862761854,
+        0.0005624300801116458,
+        0.00014222293983999035,
+        3.565469446446291e-05
+      ],
+      "heterogeneous_diffusion_time": [
+        0.0009620517432488344,
+        0.0004669574327613077,
+        0.00022989591786071504,
+        0.00011411372246437536
+      ],
+      "three_dimensional_advection": [
+        0.3090766273737538,
+        0.18961035725876155,
+        0.1042031778236452,
+        0.05446047045948062,
+        0.027814949072523923
+      ]
+    },
+    "observed_orders": {
+      "stratified_diffusion_joint_h_dt_path": [
+        1.9246155409554748,
+        1.9835195721396273,
+        1.9959902368403102
+      ],
+      "heterogeneous_diffusion_time": [
+        1.0428234486734271,
+        1.022310192588828,
+        1.0105085593224734
+      ],
+      "three_dimensional_advection": [
+        0.704926788517008,
+        0.8636384967121479,
+        0.9361179249770245,
+        0.9693489811210741
+      ]
+    },
+    "checks": {
+      "finite_positive_fields": true,
+      "mass_budgets": true,
+      "independent_discrete_references": true,
+      "stratified_diffusion_order": true,
+      "stratified_diffusion_accuracy": true,
+      "heterogeneous_diffusion_time_order": true,
+      "three_dimensional_advection_resolved_four_grid_order": true,
+      "three_dimensional_advection_accuracy": true,
+      "steady_flux": true,
+      "prescribed_flux_budget": true
+    },
+    "component_verification_passed": true,
+    "number_of_component_experiments": 16,
+    "coarse_advection_order_check": {
+      "grid_pair": [
+        [
+          16,
+          8,
+          4
+        ],
+        [
+          32,
+          16,
+          8
+        ]
+      ],
+      "observed_order": 0.704926788517008,
+      "passed": false,
+      "excluded_from_resolved_four_grid_window": true,
+      "reason": "Initial 16-128 campaign failed the coarse order check; retained without changing thresholds. New n256 run extends the resolved window to 32/64/128/256, with 8/16/32/64 cells on the shortest dimension."
+    },
+    "full_atmosphere_convergence_established": false,
+    "observational_validation": false,
+    "external_radiative_transport_validation": false,
+    "limitations": [
+      "Stratified PDE convergence follows dt=T/N^2; its second-order path includes first-order time error of size O(h^2), not isolated spatial error.",
+      "The eigensystem reference checks the same documented finite-volume operator with an independent algorithm; it does not validate continuum discretization by itself.",
+      "Advection uses prescribed constant velocity and a periodic Cartesian box; its Fourier benchmark is scalar, not radiative transfer.",
+      "No full coupled photochemistry, physical concave-Earth geometry, MYSTIC/vector radiative transport or observations are validated."
+    ],
+    "report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632"
+  }
+}

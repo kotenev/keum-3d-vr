@@ -1,0 +1,101 @@
+{
+  "schema": "keum.transport-portability-provenance.v1",
+  "auditor_source_sha256": "1d565ca316e4aa39e6f4563046a1f5b6024c1878ecd20b198b4f0f6ce953e3b8",
+  "test_source_sha256": "189cfea748b3b5b97471f686b7b304868399ee1ce042a11e997903e4141e04de",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "cwd": "repository root",
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": null
+      },
+      "started_utc": "2026-12-11T12:42:56.184917+00:00",
+      "finished_utc": "2026-12-11T12:42:59.931071+00:00",
+      "duration_seconds": 3.7461604370000714,
+      "exit_code": 0,
+      "stdout": "data/research_continuation_2026-12-11/ci-portability/transport/verify-default.json",
+      "stderr": "data/research_continuation_2026-12-11/ci-portability/transport/verify-default.stderr.log",
+      "stdout_sha256": "ceeaefd040812d93f68da2ebcea514143a7f37d016240aa5eb0974f48f29b0f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_passed": true,
+      "numeric_difference_count": 0
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "cwd": "repository root",
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": "Haswell"
+      },
+      "started_utc": "2026-12-11T12:42:56.185248+00:00",
+      "finished_utc": "2026-12-11T12:43:00.059280+00:00",
+      "duration_seconds": 3.8740486970000347,
+      "exit_code": 0,
+      "stdout": "data/research_continuation_2026-12-11/ci-portability/transport/verify-haswell.json",
+      "stderr": "data/research_continuation_2026-12-11/ci-portability/transport/verify-haswell.stderr.log",
+      "stdout_sha256": "034d4f8eb6a165e6c0911ffe4abcd790f5a75d6abd8884730f35d8c594eecd07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_passed": true,
+      "numeric_difference_count": 18
+    }
+  ],
+  "frozen_files_before": {
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/plan.json": "f1660aa8bf7f177d0151cf9c0b6ace6d6301729a0e6e0528c2c94b0d8574fb94",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/manifest.json": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/report.json": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40"
+  },
+  "frozen_files_after": {
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/plan.json": "f1660aa8bf7f177d0151cf9c0b6ace6d6301729a0e6e0528c2c94b0d8574fb94",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/manifest.json": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/report.json": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40"
+  },
+  "frozen_files_unchanged": true,
+  "new_production_solver_calls": 0,
+  "unit_test_evidence": {
+    "command": [
+      "env",
+      "OPENBLAS_NUM_THREADS=1",
+      "OMP_NUM_THREADS=1",
+      "python",
+      "-m",
+      "unittest",
+      "research_tools.test_independent_transport_audit",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests": 13,
+    "duration_seconds": 4.374,
+    "log": "data/research_continuation_2026-12-11/ci-portability/transport/tests.log",
+    "log_sha256": "e3b2dde2136e9163ee0039797116d48c5f59c9f1bbb3a34b5aa2a5dce716206d"
+  },
+  "frozen_source_pins": {
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83"
+  },
+  "frozen_source_current": {
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83"
+  }
+}

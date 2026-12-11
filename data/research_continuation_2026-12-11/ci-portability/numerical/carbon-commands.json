@@ -1,0 +1,60 @@
+{
+  "status": "ready-for-root-freeze",
+  "command": [
+    "python",
+    "-m",
+    "research_tools.independent_carbon_chamber_audit",
+    "verify",
+    "--directory",
+    "data/atmosphere_carbon_chamber_2026-12-11/campaign"
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "coretype_runs": [
+    "unset/default",
+    "Haswell"
+  ],
+  "independent_decisions_and_enclosures_identical": true,
+  "source_files_sha256": {
+    "research_tools/independent_carbon_chamber_audit.py": "962fb2ced38e9d36a73bc8e340a957440829434a278e6f464e67db13f8e59421",
+    "research_tools/test_independent_carbon_chamber_audit.py": "7f68546cf07da0f957958a8d367e0b30b2d724301fc62287f3a11be0a84a77d2"
+  },
+  "validation_runs": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "research_tools.test_independent_carbon_chamber_audit",
+        "-v"
+      ],
+      "passed_tests": 14,
+      "elapsed_seconds": 5.249,
+      "note": "Complete initial suite before adding the symlink-root regression."
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "research_tools.test_independent_carbon_chamber_audit.IndependentCarbonAuditTests.test_symlinked_archive_root_is_rejected_before_path_resolution",
+        "-v"
+      ],
+      "passed_tests": 1,
+      "elapsed_seconds": 0.003,
+      "note": "Added root-symlink guard regression. Both CLI replays above were repeated after that source change."
+    }
+  ],
+  "tests_currently_defined": 15,
+  "physical_solver_calls": 0,
+  "archive_mutated": false,
+  "original_negative_flags": {
+    "full_atmosphere_photochemistry_complete": false,
+    "convergence_established": false,
+    "observational_validation": false
+  },
+  "archived_report_sha256": "7dc89223188921aee6bc6a35d6dd1d572200c6fb7e6b529cba8af656c1ba3a08",
+  "archived_manifest_file_sha256": "4c7dc4a4f4d93c36fd509ca06dff2999d6d6c90dcaed23f4fe637286698092af"
+}

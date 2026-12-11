@@ -141,7 +141,7 @@ HCHO-фотолизов `n_HCHO × J` не превышает число пог�
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest \
   research_tools.test_atmosphere_carbon_chamber -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research_tools.atmosphere_carbon_chamber verify \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research_tools.independent_carbon_chamber_audit verify \
   --directory data/atmosphere_carbon_chamber_2026-12-11/campaign
 python -m research_tools.plot_carbon_chamber \
   --directory data/atmosphere_carbon_chamber_2026-12-11
@@ -150,6 +150,13 @@ python -m research_tools.plot_carbon_chamber \
 Семь новых модульных тестов прошли. Архив перепроверен с запрещёнными
 вызовами химического, радиационного и диффузионного решателей;
 `verification.json` подтверждает `new_production_solver_calls=0`.
-Новый расчёт: `run --directory НОВЫЙ_ПУСТОЙ_КАТАЛОГ`. Проверка не
+Новый расчёт выполняет исходный модуль `research_tools.atmosphere_carbon_chamber`
+с командой `run --directory НОВЫЙ_ПУСТОЙ_КАТАЛОГ`. Проверка не
 перезаписывает исходные поля. SHA-256 содержимого отчёта без поля собственной
 подписи: `7dc89223188921aee6bc6a35d6dd1d572200c6fb7e6b529cba8af656c1ba3a08`.
+
+### Переносимость проверки между процессорами
+
+Приведённая команда использует отдельный проверяющий модуль для сохранённых полей. Исходная побитовая проверка сохранена в прежнем модуле; она может сообщать различия последних разрядов при смене процессорного ядра BLAS. Хеши архивов, исходников, плана и отчёта проверяются точно; для повторно вычисляемых арифметических величин используется отдельно обоснованная граница округления. Исходные критерии и статусы физических ограничений сохраняются.
+
+[Причина, исходный сбой CI и материалы проверки](https://github.com/kotenev/keum-3d-vr/tree/main/data/research_continuation_2026-12-11/ci-portability). Предыдущие журналы `verification.json` относятся к исходной локальной проверке.

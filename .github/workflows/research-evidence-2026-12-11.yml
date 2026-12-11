@@ -28,19 +28,19 @@ jobs:
           python-version: '3.12'
       - name: Install pinned numerical dependencies
         run: python -m pip install -r labs/concave/advanced/requirements.txt
-      - name: Check analytical controls and evidence integrity
-        run: |
-          mkdir -p build/research-continuation/components
-          python -m unittest research_tools.test_atmosphere_carbon_chamber research_tools.test_atmosphere_transport_benchmarks research_tools.test_atmosphere_ozonesonde research_tools.test_atmosphere_ozonesonde_coordinates research_tools.test_large_evidence -v 2>&1 | tee build/research-continuation/components/unit-tests.log
       - name: Restore the complete conservative-advection field
         run: >-
           python -m research_tools.large_evidence restore
           --manifest data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json
           --output data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz
+      - name: Check analytical controls and evidence integrity
+        run: |
+          mkdir -p build/research-continuation/components
+          python -m unittest research_tools.test_atmosphere_carbon_chamber research_tools.test_independent_carbon_chamber_audit research_tools.test_atmosphere_transport_benchmarks research_tools.test_independent_transport_audit research_tools.test_atmosphere_ozonesonde research_tools.test_atmosphere_ozonesonde_coordinates research_tools.test_large_evidence -v 2>&1 | tee build/research-continuation/components/unit-tests.log
       - name: Recompute all component and observation diagnostics from saved fields
         run: |
-          python -m research_tools.atmosphere_carbon_chamber verify --directory data/atmosphere_carbon_chamber_2026-12-11/campaign > build/research-continuation/components/carbon.json 2> build/research-continuation/components/carbon.stderr.log
-          python -m research_tools.atmosphere_transport_benchmarks verify --directory data/atmosphere_transport_benchmarks_2026-12-11/extended > build/research-continuation/components/transport.json 2> build/research-continuation/components/transport.stderr.log
+          python -m research_tools.independent_carbon_chamber_audit verify --directory data/atmosphere_carbon_chamber_2026-12-11/campaign > build/research-continuation/components/carbon-portability.json 2> build/research-continuation/components/carbon-portability.stderr.log
+          python -m research_tools.independent_transport_audit verify --directory data/atmosphere_transport_benchmarks_2026-12-11/extended > build/research-continuation/components/transport-portability.json 2> build/research-continuation/components/transport-portability.stderr.log
           python -m research_tools.atmosphere_ozonesonde verify --directory data/atmosphere_ozonesonde_2026-12-11 > build/research-continuation/components/observations.json 2> build/research-continuation/components/observations.stderr.log
           python -m research_tools.atmosphere_ozonesonde_report audit --directory data/atmosphere_ozonesonde_2026-12-11 > build/research-continuation/components/native-coordinate-headers.json 2> build/research-continuation/components/native-coordinate-headers.stderr.log
           python -m research_tools.atmosphere_ozonesonde_coordinates verify --directory data/atmosphere_ozonesonde_coordinate_v2_2026-12-11 > build/research-continuation/components/coordinate-operator.json 2> build/research-continuation/components/coordinate-operator.stderr.log
@@ -123,7 +123,8 @@ jobs:
           mkdir -p build/research-continuation/reviews/composition
           cp data/completion_2026-12-10/current-scope.json data/completion_2026-12-10/research-scope-2026-12-11.json build/research-continuation/reviews/composition/
           python -m completion_tools.research_scope_transition verify > build/research-continuation/reviews/composition/transition.json
-          python -m unittest completion_tools.test_research_scope_transition -v > build/research-continuation/reviews/composition/transition-tests.log 2>&1
+          python -m completion_tools.portability_scope_transition verify > build/research-continuation/reviews/composition/portability-transition.json
+          python -m unittest completion_tools.test_research_scope_transition completion_tools.test_portability_scope_transition -v > build/research-continuation/reviews/composition/transition-tests.log 2>&1
       - name: Check source-reading and image-review inventory contracts
         run: |
           mkdir -p build/research-continuation/reviews

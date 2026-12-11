@@ -1,0 +1,50 @@
+name: Materialize reviewed bibliography archive
+on:
+  push:
+    branches: [transfer/research-archive-2026-12-11]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the exact existing artifact and create its verified Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os
+          from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          api = 'https://api.github.com/repos/kotenev/keum-3d-vr'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+                  return None
+          opener = build_opener(NoRedirect())
+          request = Request(api + '/actions/artifacts/16551676275/zip', headers=headers)
+          try:
+              with opener.open(request, timeout=60) as response:
+                  payload = response.read(20000000)
+          except HTTPError as exc:
+              if exc.code not in (301, 302, 303, 307, 308):
+                  raise
+              location = exc.headers['Location']
+              assert urlsplit(location).scheme == 'https'
+              # The signed artifact URL is fetched without the GitHub token.
+              with urlopen(location, timeout=90) as response:
+                  payload = response.read(20000000)
+          assert len(payload) == 18251017
+          assert hashlib.sha256(payload).hexdigest() == 'e356993a8895d1a02853181e60134588706536fd710d268e7aa999ea42bd43af'
+          expected = '6e79ddfa5afc7606819284b5262b78db8e3da5e7'
+          assert hashlib.sha1(b'blob ' + str(len(payload)).encode() + b'\0' + payload).hexdigest() == expected
+          body = json.dumps({'encoding': 'base64', 'content': base64.b64encode(payload).decode('ascii')}).encode()
+          request = Request(api + '/git/blobs', data=body, headers={**headers, 'Content-Type': 'application/json'}, method='POST')
+          with opener.open(request, timeout=120) as response:
+              created = json.load(response)
+          assert created['sha'] == expected
+          print(json.dumps({'status': 'verified', 'artifact_id': 16551676275, 'bytes': len(payload), 'git_blob_sha': expected}))
+          PY

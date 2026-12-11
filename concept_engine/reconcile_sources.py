@@ -15,6 +15,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+if __package__:
+    from .bibliography_http import get_json
+else:
+    from bibliography_http import get_json
 
 ROOT = Path(__file__).resolve().parents[1]
 USER_AGENT = "KEUM-Bibliography-Audit/1.0 (research; github.com/kotenev/keum-3d-vr)"
@@ -25,18 +29,6 @@ def norm(s):
 
 def similarity(a, b):
     return round(difflib.SequenceMatcher(None, norm(a), norm(b)).ratio(), 4)
-
-def get_json(url, timeout=18, retries=2):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    for attempt in range(retries + 1):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as res:
-                return json.load(res)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError) as e:
-            if attempt == retries or isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404):
-                return {"_error": str(e)}
-            time.sleep(1.5 * (attempt + 1))
-    return {"_error": "unknown"}
 
 def year_from_crossref(msg):
     for key in ("published", "issued", "created"):

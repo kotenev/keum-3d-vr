@@ -1,0 +1,842 @@
+{
+  "schema": "keum.selector-visual-motif-residual-assessment.v1",
+  "review_role": "AI-assisted technical review exposed to supplied residual and expected labels; not blinded or independently human validated",
+  "source_commit": "5a5f6669fe5ba3d8bc3863e3b6b0cf1716715359",
+  "source_tree": "a8a466297a249f16a8ab294445ce05328e5c1175",
+  "source_catalog_sha256": "1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b",
+  "source_benchmark_sha256": "85916a78553e790a3fe7f896d6613b868785b230ba6464218bba58d8e6e02103",
+  "production_policy_modified": false,
+  "original_gold_modified": false,
+  "benchmark_case": {
+    "id": "isolated-20261206-002",
+    "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+    "language": "ru",
+    "kind": "single",
+    "candidate_ids": [
+      "concept:476",
+      "concept:465",
+      "concept:492",
+      "concept:472"
+    ],
+    "relevant_ids": [
+      "concept:465"
+    ],
+    "annotation_source_sha256": {
+      "concept:476": "cdb6c5a16baf48f3e91f43ec4c330a552ed46aec859c50b063a45b54f317c340",
+      "concept:465": "d1036f9a07633300b3af50b1713ebbfa758861c230f9998da7310908266b1269",
+      "concept:492": "d8a386bbf05ad3fbbae8c8df18fe8a9e306aec7aab8615dc4f97eff3c9a533ba",
+      "concept:472": "bcd5c9f7bde68db4a9b4f139d0731f4361b0c1bd03962181149c2001229d672b"
+    },
+    "relevant_labels": [
+      "Central Triangle and Eye Symbol"
+    ],
+    "annotation_rationale": "The target describes a central triangle containing an eye. The other candidates concern a body–cosmos analogy, hands, or an AUM heading."
+  },
+  "visible_cards_in_retrieval_order": [
+    {
+      "id": 465,
+      "name": "Central Triangle and Eye Symbol",
+      "description": "Центральный треугольник с изображением глаза.",
+      "source": "66279.jpg",
+      "formal_type": "iconography",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 421,
+      "name": "Thirty-Three Degree Symbol",
+      "description": "Знак 33 degrees в нижней части композиции; значение требует контекстной сверки.",
+      "source": "66261.jpg",
+      "formal_type": "iconography",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 472,
+      "name": "AUM Symbolism",
+      "description": "AUM как символический заголовок композиции.",
+      "source": "66282.jpg",
+      "formal_type": "historical-symbolism",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 415,
+      "name": "Macrocosm–Microcosm Correspondence",
+      "description": "Сопоставление макрокосма и микрокосма через вложенные окружность, треугольник и квадрат.",
+      "source": "66261.jpg",
+      "formal_type": "symbolic-correspondence",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 448,
+      "name": "Seed Flame Charge Polarity",
+      "description": "Подписи tri-polar и bi-polar seed flames с условными знаками заряда.",
+      "source": "66270.jpg",
+      "formal_type": "source-claim",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 458,
+      "name": "Eye–Sun Projection Diagram",
+      "description": "Схема глаза, направленных лучей и солнечного диска; физическая трактовка не задана.",
+      "source": "66276.jpg",
+      "formal_type": "visual-metaphor",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 491,
+      "name": "Vertical Axis and Layer Coupling",
+      "description": "Центральная вертикальная ось и связи между ярусами.",
+      "source": "66288.jpg",
+      "formal_type": "geometry",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    },
+    {
+      "id": 416,
+      "name": "Circle–Triangle–Square Construction",
+      "description": "Вложенная конструкция окружности, треугольника и квадрата; допускает точное евклидово описание.",
+      "source": "66261.jpg",
+      "formal_type": "geometry",
+      "source_status": "visual transcription or explicitly identified diagram feature; independent validation pending"
+    }
+  ],
+  "original_six_block_observations": [
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:465\"]}"
+      },
+      "selected_ids": [
+        "concept:465"
+      ],
+      "effective_selected_ids": [
+        "concept:465"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:465"
+        ],
+        "effective_ids": [
+          "concept:465"
+        ]
+      },
+      "block": 1,
+      "run_id": "r01-isolated_2026_12_06-candidate",
+      "original_report_sha256": "b31e2ef947944c2dbcd8d05705e09fffcf74854b8950ab1e6a2b1548ea4dd2ab"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "selected_ids": [
+        "concept:416"
+      ],
+      "effective_selected_ids": [
+        "concept:416"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "block": 2,
+      "run_id": "r02-isolated_2026_12_06-candidate",
+      "original_report_sha256": "11a3089999ddb1c7c3870b2c92ccf5929e9b73e72f52e16125bd27456e34646a"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "selected_ids": [
+        "concept:416"
+      ],
+      "effective_selected_ids": [
+        "concept:416"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "block": 3,
+      "run_id": "r03-isolated_2026_12_06-candidate",
+      "original_report_sha256": "f743a7b08818e35850cc8826632d6fc2133dba0ccc5af7a63a17558d50958d94"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "selected_ids": [
+        "concept:416"
+      ],
+      "effective_selected_ids": [
+        "concept:416"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "block": 4,
+      "run_id": "r04-isolated_2026_12_06-candidate",
+      "original_report_sha256": "dcd9b19b495e7bea09435a4281c8af42165feefb5975c23a1cada16b900167a0"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "selected_ids": [
+        "concept:416"
+      ],
+      "effective_selected_ids": [
+        "concept:416"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "block": 5,
+      "run_id": "r05-isolated_2026_12_06-candidate",
+      "original_report_sha256": "17007f5ec35e5386b6457ba27e940b5b848cc2b25cd1f4cf6bac480e35d49050"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "selector_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:465\"]}"
+      },
+      "selected_ids": [
+        "concept:465"
+      ],
+      "effective_selected_ids": [
+        "concept:465"
+      ],
+      "context_complete": true,
+      "retrieval_recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:465"
+        ],
+        "effective_ids": [
+          "concept:465"
+        ]
+      },
+      "block": 6,
+      "run_id": "r06-isolated_2026_12_06-candidate",
+      "original_report_sha256": "23e2a157ed490ccd0bf9fef6a78e5cfcf29375ac36fbf8039f412b8c16d6311d"
+    }
+  ],
+  "catalog_card_count": 581,
+  "lexical_catalog_scan": {
+    "rule": "case-insensitive Russian stems глаз and треуголь in the same card name plus description",
+    "matching_ids": [
+      "concept:465"
+    ],
+    "is_semantic_entailment": false
+  },
+  "findings": [
+    "The expected card is visible at rank 1 in every block; retrieval is not the observed failure.",
+    "Raw responses select concept:465 in blocks 1 and 6; blocks 2 to 5 select concept:416, which contains no eye in its own name or description.",
+    "concept:465 uniquely combines the central triangle and eye among the eight visible cards; the simple Russian-stem scan also finds no second such card in the 581-card catalog.",
+    "The original policy sees no exact named record, requested fact field, or subject scope; the unsupported partial motif therefore passes unchanged.",
+    "The target description says a central triangle with a depiction of an eye. It does not literally specify inside. The benchmark annotation interprets this as containing an eye, but this review does not upgrade that interpretation into independent source validation.",
+    "Four failed occurrences concern one exposed semantic question. They cannot establish generalization for a new visual-language rule."
+  ],
+  "recommendation": {
+    "status": "prospective_general_guard_warranted_for_design_and_adversarial_validation; no production promotion justified by this single residual alone",
+    "safe_scope": "Explicit conjunctions of visual components and explicit spatial relations in the same visible record, with affirmative and negated requirements represented separately.",
+    "automatic_replacement_conditions": [
+      "The query parser establishes an unambiguous supported lookup scope without case IDs, catalog IDs, full benchmark strings, target ranks, or gold input.",
+      "One visible record independently supports every required component and relation in its own affirmative text; separate records cannot supply separate components.",
+      "Negation, disjunction, multiple matching records, omitted target, relation reversal, unknown modifiers and conflicting clauses prevent deterministic replacement.",
+      "A matching title alone cannot substantiate a missing relation; with is not silently equated with inside.",
+      "Only valid original model responses may receive a separately logged pipeline correction; raw IDs, responses, metrics, and original thresholds remain untouched.",
+      "Failure to establish complete support should abstain or defer correction; an abstention remains an error under this unchanged positive gold."
+    ],
+    "prospective_validation_requirements": [
+      "Adversarial RU and EN descriptions and paraphrases using several unrelated motif families, including cases with no eye or triangle.",
+      "Eye inside triangle versus outside, above, beside, and triangle inside eye; central versus peripheral; explicit negation and disjunction.",
+      "Eye and triangle in different records, cooccurrence without the requested relation, and one plausible title with a contradicting description.",
+      "Two equally supported records, no matching visible record, and correct record removed from the retrieved window.",
+      "Correct raw outputs and previously correct abstentions must remain correct; transport failures and invalid model output must not become successes.",
+      "Replay every retained raw report before a versioned promotion; add an independently reviewed, unexposed evaluation for any claim beyond exposed regression."
+    ],
+    "not_implemented_or_tested_here": true
+  }
+}

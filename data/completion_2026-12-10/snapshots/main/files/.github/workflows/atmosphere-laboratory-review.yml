@@ -1,0 +1,179 @@
+name: Atmosphere laboratory numerical and browser evidence
+on:
+  push:
+    branches: [main, 'feat/atmosphere-photochemistry*', 'feat/atmosphere-time-height*']
+    paths:
+      - 'labs/concave/**'
+      - 'research_tools/**'
+      - 'data/atmosphere_time_height_2026-12-09/**'
+      - 'data/atmosphere_vertical_followup_2026-12-09/**'
+      - 'demos/atmosphere-*'
+      - 'mkdocs/labs/atmosphere.html'
+      - 'mkdocs/models/atmosphere-time-height-2026-12-09.md'
+      - '.github/workflows/atmosphere-laboratory-review.yml'
+  pull_request:
+    paths:
+      - 'labs/concave/**'
+      - 'research_tools/**'
+      - 'data/atmosphere_time_height_2026-12-09/**'
+      - 'data/atmosphere_vertical_followup_2026-12-09/**'
+      - 'demos/atmosphere-*'
+      - 'mkdocs/labs/atmosphere.html'
+      - 'mkdocs/models/atmosphere-time-height-2026-12-09.md'
+      - '.github/workflows/atmosphere-laboratory-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atmosphere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install declared numerical and browser dependencies
+        run: |
+          python -m pip install -r labs/concave/advanced/requirements.txt playwright==1.62.0 nrlmsise00==0.1.2
+          python -m playwright install --with-deps chromium
+      - name: Verify numerical and import boundaries
+        run: |
+          mkdir -p build/atmosphere-smoke
+          python -m unittest discover -s labs/concave/advanced -t . -v > build/atmosphere-smoke/python-tests.log 2>&1
+          python -m unittest discover -s research_tools -t . -v > build/atmosphere-smoke/observation-tests.log 2>&1
+          node --test labs/concave/advanced/test_viewer.mjs > build/atmosphere-smoke/node-tests.log 2>&1
+          python -m unittest labs.concave.test_physics labs.concave.test_export -v > build/atmosphere-smoke/legacy-concave-tests.log 2>&1
+      - name: Verify retained time and height calculations without new solver calls
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from unittest.mock import patch
+          from research_tools.atmosphere_time_height import verify
+          with patch('labs.concave.advanced.coupled.run_experiment', side_effect=AssertionError('Archived verification must not run a solver')):
+              report = verify(Path('data/atmosphere_time_height_2026-12-09'))
+          Path('build/atmosphere-smoke/time-height-verification.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report))
+          PY
+          python -m research_tools.independent_time_height_audit --directory data/atmosphere_time_height_2026-12-09 --output build/atmosphere-smoke/independent-time-height-audit.json
+      - name: Verify published figures and tables against their receipt
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research_tools.document_time_height import read_report, sha
+
+          directory = Path('data/atmosphere_time_height_2026-12-09')
+          report_path = directory / 'report.json'
+          report, raw = read_report(report_path)
+          receipt = json.loads((directory / 'figures/document-receipt.json').read_text())
+          expected = {str(directory / 'figures' / name) for name in (
+              'time-height-ozone.png', 'time-height-ozone.svg',
+              'time-height-cell-budgets.png', 'time-height-cell-budgets.svg',
+              'time-height-points.csv', 'time-height-convergence.csv',
+              'time-height-temporal-interaction.csv', 'time-height-cell-budgets.csv')}
+          expected.add('mkdocs/models/atmosphere-time-height-2026-12-09.md')
+          binding = {
+              'schema': 'keum.atmosphere-time-height-documentation.v1',
+              'report_sha256': report['report_sha256'],
+              'input_report_bytes_sha256': sha(raw),
+              'plan_sha256': report['plan_sha256'],
+              'generator_sha256': sha(Path('research_tools/document_time_height.py').read_bytes()),
+              'input_report_path': str(report_path),
+              'new_solver_calls': 0, 'scientific_analysis_recomputed': False,
+              'synthetic_fixture': False,
+          }
+          if any(receipt.get(key) != value for key, value in binding.items()):
+              raise ValueError('Documentation receipt does not match the retained report and generator')
+          if set(receipt.get('output_sha256', {})) != expected:
+              raise ValueError('Documentation output inventory differs')
+          for name, digest in receipt['output_sha256'].items():
+              path = Path(name)
+              if path.is_symlink() or not path.is_file() or sha(path.read_bytes()) != digest:
+                  raise ValueError('Documentation output bytes differ: ' + name)
+          result = {'status': 'verified', **binding, 'verified_output_files': len(expected)}
+          Path('build/atmosphere-smoke/time-height-documentation-verification.json').write_text(
+              json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result))
+          PY
+      - name: Build and verify the complete standalone study package
+        run: |
+          python -m research_tools.package_time_height --directory data/atmosphere_time_height_2026-12-09 --output build/time-height-delivery
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path, PurePosixPath
+          import stat
+          import zipfile
+
+          delivery = Path('build/time-height-delivery')
+          destination = Path('build/time-height-offline')
+          receipt = json.loads((delivery / 'package-manifest.json').read_text())
+          if (receipt.get('schema') != 'keum.time-height-package-receipt.v1'
+                  or receipt.get('manifest_member') != 'PACKAGE_MANIFEST.json'
+                  or receipt.get('archive', {}).get('path') != 'KEUM_time_height_12_points.zip'):
+              raise ValueError('Unexpected standalone package receipt')
+          archive_path = delivery / receipt['archive']['path']
+          with archive_path.open('rb') as stream:
+              archive_sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if (archive_path.stat().st_size != receipt['archive']['bytes']
+                  or archive_sha != receipt['archive']['sha256']):
+              raise ValueError('Standalone archive bytes differ')
+          if destination.exists():
+              raise FileExistsError('Offline verification requires a fresh extraction directory')
+          with zipfile.ZipFile(archive_path) as archive:
+              manifest_raw = archive.read('PACKAGE_MANIFEST.json')
+              if hashlib.sha256(manifest_raw).hexdigest() != receipt['manifest_sha256']:
+                  raise ValueError('Standalone manifest bytes differ')
+              manifest = json.loads(manifest_raw)
+              if manifest.get('schema') != 'keum.time-height-package.v1':
+                  raise ValueError('Unexpected standalone manifest schema')
+              expected = manifest['files']
+              members = archive.infolist()
+              names = [item.filename for item in members]
+              if (len(names) != len(set(names))
+                      or set(names) != set(expected) | {'PACKAGE_MANIFEST.json'}
+                      or receipt['file_count'] != len(expected)):
+                  raise ValueError('Standalone archive inventory differs')
+              for item in members:
+                  path = PurePosixPath(item.filename)
+                  if (path.is_absolute() or path.as_posix() != item.filename
+                          or '..' in path.parts or '\\' in item.filename or item.is_dir()
+                          or stat.S_ISLNK(item.external_attr >> 16)):
+                      raise ValueError('Unsafe archive member: ' + item.filename)
+              destination.mkdir(parents=True)
+              for item in members:
+                  raw = archive.read(item)
+                  if item.filename != 'PACKAGE_MANIFEST.json':
+                      record = expected[item.filename]
+                      if (len(raw) != record['bytes']
+                              or hashlib.sha256(raw).hexdigest() != record['sha256']):
+                          raise ValueError('Standalone member bytes differ: ' + item.filename)
+                  target = destination / item.filename
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with target.open('xb') as stream:
+                      stream.write(raw)
+          print(json.dumps({'status': 'extracted_and_verified', 'files': len(expected),
+                            'archive_sha256': archive_sha, 'new_solver_calls': 0}))
+          PY
+          python -I -S build/time-height-offline/research_tools/independent_time_height_audit.py --directory build/time-height-offline/data/atmosphere_time_height_2026-12-09 --output build/time-height-delivery/offline-audit.json
+      - name: Save complete standalone study evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: atmosphere-time-height-complete-evidence
+          path: build/time-height-delivery/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Exercise standalone file and real local API in Chromium
+        run: python -m labs.concave.advanced.smoke --gallery demos/atmosphere-gallery.json --standalone mkdocs/labs/atmosphere.html --output build/atmosphere-smoke
+      - name: Save actual browser evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: atmosphere-laboratory-browser-evidence
+          path: build/atmosphere-smoke/
+          if-no-files-found: error

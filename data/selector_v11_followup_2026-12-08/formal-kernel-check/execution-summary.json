@@ -1,0 +1,125 @@
+{
+  "schema": "keum.supplementary-formal-execution.v1",
+  "started_at": "2026-12-08T09:22:06.047471+00:00",
+  "finished_at": "2026-12-08T09:25:43.636704+00:00",
+  "status": "completed",
+  "error": null,
+  "source_files_unchanged": true,
+  "events": [
+    {
+      "step": "source-tests",
+      "arguments": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "validation.test_formal_proofs",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:22:06.047513+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:22:06.312563+00:00"
+    },
+    {
+      "step": "source-preflight",
+      "arguments": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "validation.formal_proofs",
+        "--source-only",
+        "--output",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-kernel-check/preflight.json"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:22:06.312701+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:22:06.426998+00:00"
+    },
+    {
+      "step": "download",
+      "arguments": [
+        "curl",
+        "--fail",
+        "--location",
+        "--retry",
+        "3",
+        "--max-time",
+        "300",
+        "https://github.com/leanprover/lean4/releases/download/v4.28.0/lean-4.28.0-linux.tar.zst",
+        "--output",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime/lean-4.28.0-linux.tar.zst"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:22:06.427211+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:22:26.513050+00:00"
+    },
+    {
+      "step": "extract",
+      "arguments": [
+        "tar",
+        "--zstd",
+        "-xf",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime/lean-4.28.0-linux.tar.zst",
+        "-C",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:22:26.867592+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:22:32.101944+00:00"
+    },
+    {
+      "step": "observed-version",
+      "arguments": [
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime/lean-4.28.0-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:22:32.106165+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:22:32.172873+00:00"
+    },
+    {
+      "step": "mathlib-cache",
+      "arguments": [
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime/lean-4.28.0-linux/bin/lake",
+        "exe",
+        "cache",
+        "get",
+        "Mathlib.NumberTheory.Real.GoldenRatio",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Combinatorics.SimpleGraph.LapMatrix",
+        "Mathlib.Tactic"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr/formalization",
+      "started_at": "2026-12-08T09:22:32.173163+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:24:49.185895+00:00"
+    },
+    {
+      "step": "kernel",
+      "arguments": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "validation.formal_proofs",
+        "--lake",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-runtime/lean-4.28.0-linux/bin/lake",
+        "--output",
+        "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/formal-kernel-check/report.json"
+      ],
+      "cwd": "/workspace/scratch/1938810f7b42/keum-3d-vr",
+      "started_at": "2026-12-08T09:24:49.187253+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-08T09:25:43.631339+00:00"
+    }
+  ],
+  "runtime_directory": "build/selector-v11-max/formal-runtime",
+  "canonical_records_changed": false,
+  "empirical_validation": false,
+  "kernel_checked": true,
+  "verification_report_sha256": "c23f19fa8ce17ca8c304025d5897ffc18c7d0c9bbf3826f65f634a166eebebb0"
+}

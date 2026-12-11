@@ -11,8 +11,8 @@ import re
 import unicodedata
 
 
-POLICY_VERSION = "subject_first_registry_selection.v10"
-SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v4"
+POLICY_VERSION = "subject_first_registry_selection.v11.1"
+SELECTOR_HINTS_VERSION = "compact_subject_and_field_hints.v5.1"
 CONTEXT_VERSION = "eight_records_1200_characters.v2"
 MAX_VISIBLE_RECORDS = 8
 MAX_DESCRIPTION_CHARACTERS = 1200
@@ -1040,6 +1040,424 @@ def requested_fact_support(rows, names, conversion=False, query=""):
             "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation"}
 
 
+# A bounded bilingual subject vocabulary, separate from approximate retrieval.
+# Every substantive query token must match: no fuzzy score, transliteration,
+# stemming or winning-by-rank establishes a selection contract. Unknown words
+# remain literal words. These surface forms apply to any records and IDs.
+_SUBJECT_FORMS = (
+    ("spectral", "спектральный", "спектральная", "спектральной", "спектральную", "спектральном"),
+    ("chemistry", "химия", "химии", "химию"),
+    ("line", "lines", "линия", "линии", "линий", "линиям", "линиях"),
+    ("fraunhofer", "фраунгофер", "фраунгофера"),
+    ("propagation", "распространение", "распространения", "распространении"),
+    ("reflection", "отражение", "отражения", "отражении"),
+    ("wave", "waves", "волна", "волны", "волн", "волне", "волнах"),
+    ("liquid", "liquids", "жидкость", "жидкости", "жидкостей"),
+    ("magnetic", "магнитный", "магнитного", "магнитная", "магнитной", "магнитные", "магнитных"),
+    ("color", "colors", "colour", "colours", "цвет", "цвета", "цветов", "цветные", "цветных"),
+    ("emission", "emissions", "излучение", "излучения", "излучений"),
+    ("body", "bodies", "тело", "тела", "телу", "телом"),
+    ("cosmos", "космос", "космоса"),
+    ("analogy", "analogies", "аналогия", "аналогии", "аналогию"),
+    ("seed", "seeds", "семя", "семена", "семени", "семенных"),
+    ("atom", "atoms", "атом", "атомы", "атомов", "атома"),
+    ("manifestation", "манифестация", "манифестации", "манифестацию", "проявление", "проявления"),
+    ("demanifestation", "деманифестация", "деманифестации", "деманифестацию"),
+    ("symbolic", "символический", "символическая", "символические", "символических", "символической"),
+    ("cycle", "cycles", "цикл", "циклы", "циклов", "цикла"),
+    ("inhalation", "вдох", "вдоха", "вдохов"),
+    ("exhalation", "выдох", "выдоха", "выдохов"),
+    ("transition", "transitions", "переход", "переходы", "переходов"),
+)
+_SUBJECT_ALIASES = {form: group[0] for group in _SUBJECT_FORMS for form in group}
+_SUBJECT_JOINERS = set("a an the and of on in with и в во на о об по с со".split())
+
+
+def _subject_terms(text):
+    text = re.sub(r"(?<=\w)['’]s\b", "", text, flags=re.I)
+    return {_SUBJECT_ALIASES.get(word, word) for word in words(text)
+            if word not in _SUBJECT_JOINERS}
+
+
+def _subject_phrase(text):
+    """Ordered title anchors; relational words cannot become a bag of words.
+
+    Two explicitly documented RU/EN noun-phrase equivalences bridge word
+    order in the bounded vocabulary. Other word order is preserved, including
+    in/above/below/within. No arbitrary permutation or fuzzy match is allowed.
+    """
+    text = re.sub(r"(?<=\w)['’]s\b", "", text, flags=re.I)
+    # This explicitly documented compound is one term, distinct from
+    # Manifestation. Never discard its negative prefix as a joiner.
+    text = re.sub(r"\bde[\s\-‐‑–—]+manifestation\b", "demanifestation", text, flags=re.I)
+    tokens = [_SUBJECT_ALIASES.get(word, word) for word in words(text)
+              if word not in {"a", "an", "the", "and", "of", "on", "и", "о", "об", "по"}]
+    phrase = " ".join(tokens)
+    phrase = re.sub(r"\bwave (?:в|во) liquid\b", "liquid wave", phrase)
+    phrase = re.sub(r"\bline fraunhofer\b", "fraunhofer line", phrase)
+    return phrase.split()
+
+
+def _subject_title_matches(subject, label):
+    wanted, title = _subject_phrase(subject), _subject_phrase(label)
+    # Historical is an editorial prefix in legacy titles, never a reason to
+    # drop the modifier when the user explicitly requests it.
+    title = [word for word in title if word not in {"historical"} - set(wanted)]
+    return bool(wanted) and any(title[start:start + len(wanted)] == wanted
+                               for start in range(len(title) - len(wanted) + 1))
+
+
+def _literal_category(row):
+    """The source entry must actually contain an editorial category clause."""
+    description = row["description"].strip()
+    marker = re.search(r"\b(?:term|термин)\s*:\s*(.+?)\s*[.]?$", description, re.I)
+    if marker and words(marker.group(1)) == words(row["label"]):
+        category = description[:marker.start()].strip()
+        # A Term marker binds the entry name, but cannot turn arbitrary text
+        # into classification. Require an affirmative class/type noun phrase
+        # or an explicit editorial category predicate, with no unresolved or
+        # negated assignment. These rules quote metadata, not graph edges.
+        negative = re.search(
+            r"\b(?:unknown|unrecorded|unspecified|unavailable|absent|missing|not|no|without|"
+            r"if|might|could|rejected|withdrawn)\b"
+            r"|\b(?:не|нет|без|если|отсутств\w*|недоступ\w*|неизвестн\w*|неустановлен\w*)\b", category, re.I)
+        category_form = re.fullmatch(
+            r"(?:(?:editorial )?(?:category|classification|type)\s*:\s*\w[^.!?;]*"
+            r"|classified as \w[^.!?;]*"
+            r"|(?:a |an )?(?:symbolic |author defined |proposed |historical )?"
+            r"(?:model|framework|stages|levels|matrices|geometry|currents|patterns|schemes|cycles)\b[^.!?;]*"
+            r"|(?:редакционная )?(?:категория|классификация|тип|класс)\s*:\s*\w[^.!?;]*"
+            r"|(?:модель|схема)\b[^.!?;]*"
+            r"|(?:авторск\w*|символическ\w*|предполагаем\w*)\s+(?:\w+\s+){0,4}"
+            r"(?:стадии|уровни|матрицы|модель|модели|токи|геометрия|схемы|структуры|циклы)\b[^.!?;]*)[.]?",
+            category, re.I)
+        if category_form and not negative and not _EXAMPLE_OR_OTHER_SCOPE.search(category):
+            return category
+    return None
+
+
+def _entry_classification_request(names):
+    # Full sentences and exact entry names are required. A separate parent
+    # record, a graph edge, causation or another requested value is not a
+    # request for the named member's own editorial category.
+    if len(names["records"]) != 1:
+        return False
+    text = " ".join(names["masked_words"])
+    patterns = (
+        r"what (?:broader |broad )?(?:author defined |recorded |stored )?"
+        r"(?:framework|category|group) (?:contains|includes) the entry (?:called|titled|named) <entity>",
+        r"(?:in the (?:catalog|catalogue|registry) )?what (?:broad |broader )?"
+        r"(?:\w+ )?(?:subject|category|framework) does the <entity> entry belong to",
+        r"what (?:sort|kind|type) of (?:\w+ ){1,4}does the (?:catalog|catalogue|registry) "
+        r"associate with the entry (?:called|titled|named) <entity>",
+        r"(?:к какой|какая) (?:категории|категория|группе|группа) "
+        r"(?:в (?:каталоге|реестре) )?(?:относится|отнесена|содержит) (?:запись|карточка) <entity>",
+        r"к какому (?:разделу|типу|классу) (?:в (?:каталоге|реестре) )?"
+        r"(?:относится|отнесена) (?:запись|карточка) <entity>",
+    )
+    return any(re.fullmatch(pattern, text) for pattern in patterns)
+
+
+def _page_locator(query):
+    text = " ".join(words(query))
+    patterns = (
+        r"(?:где находится|найди|найдите|ищу|покажи|покажите) "
+        r"(?:источниковедческую |источниковедческая )?(?:карточку|карточка|запись) "
+        r"(?:о|об|по) (?P<subject>.+?) (?:привязанная к |привязанную к |на |к )?"
+        r"(?:печатной )?странице (?P<page>\d+)(?: какая запись соответствует)?",
+        r"(?:find|show|locate|where is) (?:the |a )?(?:source |registry |catalog )?"
+        r"(?:card|record|entry) (?:about|on|for) (?P<subject>.+?) "
+        r"(?:on|at|bound to) (?:printed |source )?page (?P<page>\d+)",
+    )
+    for pattern in patterns:
+        match = re.fullmatch(pattern, text)
+        if match and len(_subject_terms(match["subject"])) >= 2:
+            return {"subject": match["subject"], "page": match["page"]}
+    return None
+
+
+def _scientific_status_locator(query):
+    text = " ".join(words(re.sub(r"(?<=\w)['’]s\b", "", query, flags=re.I)))
+    patterns = (
+        r"how does the (?:catalog|catalogue|registry) (?:qualify|describe|record) "
+        r"the scientific (?:status|validity) of (?P<subject>.+)",
+        r"как (?:каталог|реестр) (?:характеризует|описывает) научный статус (?P<subject>.+)",
+    )
+    for pattern in patterns:
+        match = re.fullmatch(pattern, text)
+        if match and len(_subject_terms(match["subject"])) >= 2:
+            return match["subject"]
+    return None
+
+
+def _status_statements(row):
+    # A necessary keyword cue is insufficient to complete a refusal. Only a
+    # whole direct status assertion qualifies; reported/rejected/hypothetical
+    # quotations, another device and restricting suffixes do not match.
+    pattern = (r"(?:scientific\s+(?:validity|support)\s+(?:is\s+)?(?:not\s+)?(?:established|verified)"
+               r"|scientific\s+status\s*:\s*(?:historical|symbolic|unverified|verified)(?:\s+(?:claim|assertion|scheme))?"
+               r"|научная\s+достоверность\s+(?:не\s+)?(?:установлена|подтверждена))[.]?")
+    return [sentence.strip() for sentence in re.split(r"(?<=[.!?;])\s+|\n+", row["description"])
+            if re.fullmatch(pattern, sentence.strip().rstrip(";"), re.I)]
+
+
+def _page_locator_statements(row, page):
+    # New positive completion requires a direct source-local page assertion,
+    # stronger than the old necessary-only _field_statements cue. Unknown
+    # suffixes, other-object prefixes, modal/denied/erroneous mentions fail.
+    pattern = (r"(?:(?:(?:(?:the|a) )?source (?:card|record|illustration),\s*)?"
+               r"(?:the )?(?:printed |source )?page(?: number)?\s*(?:(?:is|was)\s*)?[:№=]?\s*"
+               + re.escape(page) + r"|"
+               r"(?:источниковедческая (?:карточка|запись) по иллюстрации "
+               r"[-\w]+\.(?:png|jpe?g|gif|webp|svg|tiff?),\s*)?"
+               r"(?:печатная |исходная )?страница\s*[:№=]?\s*" + re.escape(page) + r")[.]?")
+    return [statement for statement in _field_statements(row, {"field": "printed_page"})
+            if re.fullmatch(pattern, statement.strip().rstrip(";"), re.I)]
+
+
+def _direct_model_membership(clause, subject, label):
+    """A complete affirmative membership clause, not mere co-occurrence."""
+    model = r"[\W_]+".join(re.escape(word) for word in words(label))
+    patterns = (
+        r"(?:a |an |the )?(.+?) (?:are |is )?(?:elements? of|part of|in|within|inside) "
+        r"(?:the )?" + model + r"(?: model)?[.]?",
+        r"(.+?) (?:как |являются |является )?(?:элементы|элементами|части|частью) модели " + model + r"[.]?",
+        r"(.+?) (?:находится |находятся )?в модели " + model + r"[.]?",
+    )
+    for pattern in patterns:
+        match = re.fullmatch(pattern, clause.strip().rstrip(";"), re.I)
+        if match and _subject_phrase(match[1]) == _subject_phrase(subject):
+            return True
+    return False
+
+
+def _direct_component_description(clause, subject):
+    """Affirmative description of this component, not a quoted mention."""
+    if re.search(
+            r"\b(?:if|might|could|may|would|perhaps|possibly|absent|unavailable|missing|"
+            r"rejected|withdrawn|removed|adjacent|neighbou?ring|only|denied|claimed|not|no|without)\b"
+            r"|\b(?:если|может|возможно|отсутств\w*|недоступ\w*|отвергнут\w*|соседн\w*|"
+            r"удален\w*|удалён\w*|только|не|нет|без)\b", clause, re.I):
+        return False
+    predicate = re.fullmatch(r"(?:a |an |the )?(.+?) (?:is|are) ([^.!?;]+)[.]?",
+                             clause.strip(), re.I)
+    if predicate and _subject_phrase(predicate[1]) == _subject_phrase(subject):
+        return True
+    # Legacy cards can be short noun phrases rather than full sentences.
+    # Allow explicit presentation modifiers; never discard unknown words or
+    # invert arbitrary relational subjects. Analogy has one documented noun
+    # phrase alternation, e.g. body-cosmos analogy / analogy of body and cosmos.
+    wanted, actual = _subject_phrase(subject), _subject_phrase(clause)
+    modifiers = {"symbolic", "qualitative", "illustration", "diagram", "символическая", "символический",
+                 "символическое", "схема", "иллюстрация", "изображение"} - set(wanted)
+    actual = [word for word in actual if word not in modifiers]
+    def analogy_order(tokens):
+        if tokens and tokens[-1] == "analogy":
+            tokens = [tokens[-1]] + tokens[:-1]
+        if tokens and tokens[0] == "analogy":
+            tokens = [word for word in tokens if word != "between"]
+        return tokens
+    return analogy_order(actual) == analogy_order(wanted)
+
+
+def _comparison_scope(query, rows, names):
+    # The final model qualifier scopes the final conjunct. This contract only
+    # prunes a context-only model record after the model has selected a unique,
+    # fully supported record for every requested component. It does not infer
+    # that the first component belongs to that model or create relationships.
+    if names["ambiguous"] or len(names["records"]) != 1:
+        return None
+    scope = names["records"][0]
+    label = r"[\W_]+".join(re.escape(word) for word in words(scope["label"]))
+    match = re.fullmatch(
+        r"(?:for a comparison of [\w\s–—-]+,\s*)?which records describe (.+?) "
+        r"within (?:the )?" + label + r" model[?.]?",
+        query.strip(), re.I)
+    if not match:
+        match = re.fullmatch(
+            r"(?:для сравнения [\w\s–—-]+,\s*)?какие (?:записи|карточки) описывают (.+?) "
+            r"в (?:рамках )?модели " + label + r"[?.]?", query.strip(), re.I)
+    if not match:
+        return None
+    parts = re.split(r"\s+(?:and|и)\s+", match[1], flags=re.I)
+    if len(parts) != 2 or any(len(_subject_terms(part)) < 2 for part in parts):
+        return None
+    required, matches = [], []
+    for index, part in enumerate(parts):
+        terms = _subject_terms(part)
+        if index == len(parts) - 1:
+            terms |= _subject_terms(scope["label"])
+        supported = []
+        for row in rows:
+            clauses = [clause for clause in re.split(r"(?<=[.!?;])\s+|\n+", row["description"])
+                       if not _EXAMPLE_OR_OTHER_SCOPE.search(clause)
+                       and not re.search(r"\b(?:not|no|never|without|не|нет|без)\b", clause, re.I)]
+            # A label alone cannot establish the requested component.
+            if any(terms.issubset(_subject_terms(clause)) and
+                   (_direct_component_description(clause, part) if index != len(parts) - 1 else
+                    _direct_model_membership(clause, part, scope["label"]))
+                   for clause in clauses):
+                supported.append(row["id"])
+        if len(supported) != 1:
+            return None
+        required.extend(supported)
+        matches.append({"subject": part, "matching_ids": supported,
+                        "model_scope_required": index == len(parts) - 1})
+    if scope["id"] in required:
+        return None
+    return {"kind": "comparison_component_scope", "required_ids": list(dict.fromkeys(required)),
+            "context_only_ids": [scope["id"]], "component_matches": matches,
+            "qualifier_scope": "final_conjunct_only_no_inferred_membership_for_other_components"}
+
+
+def _glossary_entry_query(query):
+    """Parse an entire narrow enumeration request, preserving every qualifier."""
+    if re.search(r"[;:!?]|[.](?=\s*\S)", query.rstrip(" ?.!")):
+        return None
+    text = " ".join(words(query))
+    patterns = (
+        r"(?:какие|назови|назовите|укажи|укажите) две (?:словарные|реестровые) "
+        r"(?:позиции|записи|статьи|карточки) отдельно (?:называют|определяют|именуют) "
+        r"(.+?) и (.+?) в разделе (.+)",
+        r"which two (?:glossary|dictionary|registry) (?:entries|records) "
+        r"(?:separately|individually) (?:name|define) (.+?) and (.+?) "
+        r"in (?:the )?(.+?) (?:section|category)",
+        r"which two (?:glossary|dictionary|registry) (?:entries|records) "
+        r"(?:separately|individually) (?:name|define) (.+?) and (.+?) "
+        r"in (?:the )?section (?:on|of) (.+)",
+    )
+    match = next((found for pattern in patterns if (found := re.fullmatch(pattern, text))), None)
+    if not match:
+        return None
+    subjects, category = match.groups()[:2], match.group(3)
+    if any(words(part)[-1] in {"and", "or", "of", "for", "in", "и", "или", "в", "для", "с"}
+           for part in (*subjects, category)):
+        return None
+    wanted = [_subject_phrase(subject) for subject in subjects]
+    if any(not phrase for phrase in wanted) or wanted[0] == wanted[1]:
+        return None
+    return subjects, category, wanted
+
+
+def glossary_name_scope(query, concepts):
+    """Scan all registry labels for this narrow request without changing rank.
+
+    This is name-scope metadata, not an answer: category and visible-text
+    support are checked independently by the selection policy. Duplicate
+    translated names outside the model window remain visible to the policy.
+    """
+    parsed = _glossary_entry_query(query)
+    if not parsed:
+        return None
+    wanted = parsed[2]
+    return {"matching": "bounded_complete_title_aliases.v1",
+            "scope": "complete_registry_name_scan_for_requested_titles",
+            "records": [{"id": node["id"], "label": node["label"]} for node in concepts
+                        if _subject_phrase(node["label"]) in wanted]}
+
+
+def _glossary_category_head_matches(requested, recorded):
+    # Strip only explicit editorial syntax. Prefixes and preceding modifiers
+    # remain meaningful: non-symbolic cycles are not symbolic cycles.
+    head, explicit = re.subn(r"^(?:(?:editorial|редакционная)\s+)?"
+                            r"(?:category|classification|type|категория|классификация|тип|класс)\s*:\s*",
+                            "", recorded.strip(), flags=re.I)
+    head, classified = re.subn(r"^classified as\s+", "", head, flags=re.I)
+    wanted, category = _subject_phrase(requested), _subject_phrase(head)
+    if not wanted or category[:len(wanted)] != wanted:
+        return False
+    tail = category[len(wanted):]
+    if not tail:
+        return True
+    # An explicit Category value must match in full. For a descriptive cycle
+    # heading, permit only this bounded non-predicative noun enumeration.
+    # Unknown restrictions, future assignments or relations never disappear
+    # merely because the beginning resembles the requested heading.
+    return (not explicit and not classified and wanted[-1] == "cycle"
+            and all(word in {"manifestation", "inhalation", "exhalation", "transition"} for word in tail))
+
+
+def _separate_glossary_entries(query, rows, name_scope):
+    """Resolve two unique whole entry titles within recorded category text."""
+    parsed = _glossary_entry_query(query)
+    if (not parsed or not isinstance(name_scope, dict)
+            or name_scope.get("matching") != "bounded_complete_title_aliases.v1"
+            or name_scope.get("scope") != "complete_registry_name_scan_for_requested_titles"):
+        return None
+    subjects, category, wanted = parsed
+    concepts = name_scope.get("records")
+    if not isinstance(concepts, list) or any(not isinstance(node, dict) or not isinstance(node.get("id"), str)
+            or not isinstance(node.get("label"), str) for node in concepts):
+        return None
+    by_id = {row["id"]: row for row in rows}
+    required, support = [], []
+    for subject, phrase in zip(subjects, wanted):
+        matches = [node for node in concepts if _subject_phrase(node["label"]) == phrase]
+        if len(matches) != 1 or matches[0]["id"] not in by_id:
+            return None
+        row = by_id[matches[0]["id"]]
+        if _subject_phrase(row["label"]) != phrase:
+            return None
+        recorded_category = _literal_category(row)
+        if not recorded_category or not _glossary_category_head_matches(category, recorded_category):
+            return None
+        required.append(row["id"])
+        support.append({"concept_id": row["id"], "requested_title": subject,
+                        "matched_title": row["label"], "recorded_category": recorded_category})
+    if len(set(required)) != 2:
+        return None
+    return {"kind": "separate_glossary_entries", "required_ids": required,
+            "requested_category": category, "literal_matches": support,
+            "complete_raw_abstention": True,
+            "scope": "two_separately_named_registry_entries_not_a_physical_relation"}
+
+
+def _subject_scope_contract(query, rows, names, fields, glossary_scope):
+    enumeration = _separate_glossary_entries(query, rows, glossary_scope) if not fields else None
+    if enumeration:
+        return enumeration
+    """Explicit, inspectable scope contracts; source text remains unchanged."""
+    by_id = {row["id"]: row for row in rows}
+    if not fields and not names["ambiguous"] and _entry_classification_request(names):
+        target = by_id.get(names["records"][0]["id"])
+        category = _literal_category(target) if target else None
+        if category:
+            return {"kind": "named_entry_classification", "required_ids": [target["id"]],
+                    "recorded_category": category, "complete_raw_abstention": False}
+    locator = _page_locator(query)
+    status_subject = _scientific_status_locator(query)
+    if locator and any(field["field"] != "printed_page" for field in fields):
+        locator = None
+    if status_subject and fields:
+        status_subject = None
+    if locator or status_subject:
+        subject = locator["subject"] if locator else status_subject
+        terms = _subject_terms(subject)
+        matches = []
+        named_ids = {row["id"] for row in names["records"]}
+        for row in rows:
+            # A longer title with all the topic words cannot replace an exact
+            # named entry (including one absent from the visible window).
+            if named_ids and row["id"] not in named_ids:
+                continue
+            if not _subject_title_matches(subject, row["label"]):
+                continue
+            statements = (_page_locator_statements(row, locator["page"]) if locator
+                          else _status_statements(row))
+            if statements:
+                matches.append({"concept_id": row["id"], "literal_support": statements})
+        # Ambiguous locators do not choose an arbitrary winner. No threshold
+        # or retrieval rank is used; a single complete match is necessary.
+        if len(matches) == 1:
+            return {"kind": "topic_page_locator" if locator else "recorded_scientific_status",
+                    "subject": subject, "subject_terms": sorted(terms),
+                    "subject_phrase": _subject_phrase(subject),
+                    "required_ids": [matches[0]["concept_id"]], "literal_matches": matches,
+                    "requested_page": locator["page"] if locator else None,
+                    "complete_raw_abstention": True}
+    return _comparison_scope(query, rows, names) if not fields else None
+
+
 def selection_contract(context):
     rows = visible_records(context)
     # Retrieval may supply the complete registry name scope, including names
@@ -1112,6 +1530,10 @@ def selection_contract(context):
                                         "verification": "registry_text_only_not_independent_measurement"})
                 else:
                     calibration_missing.append({"concept_id": cid, "quantity_family": family})
+    fact_support = requested_fact_support(rows, names, conversion=convert, query=context.get("query", ""))
+    subject_scope = (_subject_scope_contract(context.get("query", ""), rows, names,
+                                           fact_support["requested_fields"], context.get("glossary_name_scope"))
+                     if intent == "other" and not names["ambiguous"] else None)
     return {"version": POLICY_VERSION, "intent": intent,
             "named_records": names["records"], "ambiguous_names": names["ambiguous"],
             "required_named_ids": named_ids,
@@ -1120,7 +1542,7 @@ def selection_contract(context):
             "calibration_scope": "all_explicitly_named_records" if named_ids else "candidate_checks_not_all_required",
             "calibration_evidence": calibration, "missing_calibration": calibration_missing,
             "attribution_limitations": attribution_evidence, "missing_attribution_limitations": missing_attribution,
-            **requested_fact_support(rows, names, conversion=convert, query=context.get("query", "")),
+            **fact_support, "subject_scope": subject_scope,
             "scope": "registry_text_selection_not_scientific_validation"}
 
 
@@ -1150,6 +1572,13 @@ def selector_request_hints(context):
         hints["named_context_incomplete"] = True
     if contract["descriptive_goal"] == "recorded_assertion_lookup":
         hints["answer_scope"] = "locate_recorded_assertion_not_establish_its_truth"
+    if contract["subject_scope"]:
+        subject_scope = contract["subject_scope"]
+        hints["selection_scope"] = subject_scope["kind"]
+        if subject_scope["kind"] == "comparison_component_scope":
+            hints["qualifier_scope"] = subject_scope["qualifier_scope"]
+        elif subject_scope["kind"] == "recorded_scientific_status":
+            hints["answer_scope"] = "quote_recorded_scientific_status_not_establish_scientific_truth"
     if fields:
         hints["requested_fields"] = fields
         # A nearby record's page or measurement does not supply a named
@@ -1200,6 +1629,18 @@ def apply_selection_contract(context, selected_ids):
             effective = list(contract["required_named_ids"])
             if set(effective) != set(selected_ids):
                 reason = "complete_exact_named_registry_scope"
+    subject_scope = contract.get("subject_scope")
+    if subject_scope and not reason:
+        required = subject_scope["required_ids"]
+        if subject_scope["kind"] == "comparison_component_scope":
+            if set(required).issubset(selected_ids):
+                effective = [cid for cid in effective if cid not in subject_scope["context_only_ids"]]
+                if set(effective) != set(selected_ids):
+                    reason = "exclude_context_only_model_record"
+        elif selected_ids or subject_scope["complete_raw_abstention"]:
+            effective = list(required)
+            if set(effective) != set(selected_ids):
+                reason = "complete_supported_" + subject_scope["kind"]
     if effective and contract["requested_fields"]:
         supported = {field for row in contract["record_field_support"] if row["concept_id"] in effective
                      for field in row["literal_field_cues"]}

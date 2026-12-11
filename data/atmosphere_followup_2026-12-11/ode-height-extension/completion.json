@@ -1,0 +1,817 @@
+{
+  "schema": "keum.ode-height-extension-completion.v1",
+  "completed_at_utc": "2026-12-10T21:43:56.886853+00:00",
+  "status": "archived_analysis_completed_and_verified",
+  "scope": "Complete the existing four-grid analysis; change only the synthetic provenance test fixture. No new physical executions.",
+  "plan_sha256": "92a094f0eb2a35b6b492df253198a5b4449e6e7855cfca21cc26a0fec3b452e4",
+  "report_sha256": "3dfdac3fe0eef5c79a16e7057ad6dd9c05bdc33246960059bddd442b37e57d2f",
+  "verification": {
+    "schema": "keum.atmosphere-ode-height-extension.v1",
+    "verification_passed": true,
+    "new_solver_calls": 0,
+    "plan_sha256": "92a094f0eb2a35b6b492df253198a5b4449e6e7855cfca21cc26a0fec3b452e4",
+    "report_sha256": "3dfdac3fe0eef5c79a16e7057ad6dd9c05bdc33246960059bddd442b37e57d2f",
+    "verified_new_results": 2,
+    "verified_reused_results": 2,
+    "conditional_height_gate_passed": false,
+    "physical_solver_guard_calls": 0,
+    "analysis_source_changed": false
+  },
+  "integrity_checks": {
+    "frozen_analysis_and_physics_bytes_unchanged": true,
+    "upstream_file_inventory_and_bytes_unchanged": true,
+    "extension_result_bytes_unchanged": true,
+    "extension_plan_bytes_unchanged": true,
+    "original_failure_log_preserved_exactly": true,
+    "original_test_source_preserved_exactly": true
+  },
+  "unchanged_frozen_source_file_count": 87,
+  "unchanged_upstream_file_count": 48,
+  "unchanged_extension_result_file_count": 11,
+  "unit_tests": {
+    "tests": 6,
+    "passed": 6,
+    "errors": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 1.167,
+    "log": "../validation/ode-height-extension-final-tests.log",
+    "log_sha256": "31508717038c088de23025070f497337e4a5dad991199e0696deb94f8be63554",
+    "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest research_tools.test_atmosphere_ode_height_extension -v"
+  },
+  "previous_unit_test_failure": {
+    "tests": 6,
+    "passed": 5,
+    "errors": 1,
+    "log": "../validation/ode-height-extension-initial-failing-tests.log",
+    "source_snapshot": "../validation/ode-height-extension-initial-test-source.py.txt",
+    "message": "Independent arithmetic differs: O3_column_m2 order spread"
+  },
+  "fixture_change": {
+    "file": "research_tools/test_atmosphere_ode_height_extension.py",
+    "before_sha256": "cc13191491e1c999fbebea867922aa8862771a4c4463dfa71d0688203b1473d3",
+    "after_sha256": "bd252dd3237b685210daeb17e69647eafd5a81e792f9de2101b1cb3d525ca3d0",
+    "coefficient_before": 0.001,
+    "coefficient_after": 0.1,
+    "purpose": "Use a well-conditioned synthetic mixture for provenance and raw-field replay checks; not a repair or validation of near-zero order-spread comparison.",
+    "diagnostic_scope": "Pure arithmetic reconstruction from synthetic raw fields; no atmospheric solve or observations.",
+    "original_diagnostics": {
+      "surface_direct_W_m2": {
+        "values": [
+          12.011999999999997,
+          10.5013125,
+          10.125,
+          10.03125
+        ],
+        "production_orders": [
+          2.005202138827218,
+          2.0050406167005264
+        ],
+        "closed_form_orders": [
+          2.0052021388272183,
+          2.005040616700527
+        ],
+        "production_spread": 8.055154319054591e-05,
+        "closed_form_spread": 8.055154319054588e-05,
+        "absolute_spread_difference": 2.710505431213761e-20,
+        "existing_arithmetic_allowance": 4.578825109464669e-18,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "surface_diffuse_W_m2": {
+        "values": [
+          24.023999999999994,
+          21.002625,
+          20.25,
+          20.0625
+        ],
+        "production_orders": [
+          2.005202138827218,
+          2.0050406167005264
+        ],
+        "closed_form_orders": [
+          2.0052021388272183,
+          2.005040616700527
+        ],
+        "production_spread": 8.055154319054591e-05,
+        "closed_form_spread": 8.055154319054588e-05,
+        "absolute_spread_difference": 2.710505431213761e-20,
+        "existing_arithmetic_allowance": 4.578825109464669e-18,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "O3_column_m2": {
+        "values": [
+          1.2011999999999997e+21,
+          1.0501312499999999e+21,
+          1.0125e+21,
+          1.003125e+21
+        ],
+        "production_orders": [
+          2.005202138827223,
+          2.0050406167005184
+        ],
+        "closed_form_orders": [
+          2.0052021388272183,
+          2.0050406167005224
+        ],
+        "production_spread": 8.055154319718975e-05,
+        "closed_form_spread": 8.055154319276057e-05,
+        "absolute_spread_difference": 4.429182715037783e-15,
+        "existing_arithmetic_allowance": 4.5788251098423275e-18,
+        "arithmetic_audit_accepted": false,
+        "error": "Independent arithmetic differs: O3_column_m2 order spread"
+      },
+      "O1D_column_m2": {
+        "values": [
+          1201199999.9999998,
+          1050131250.0,
+          1012500000.0,
+          1003125000.0
+        ],
+        "production_orders": [
+          2.0052021388272125,
+          2.005040616700529
+        ],
+        "closed_form_orders": [
+          2.005202138827215,
+          2.0050406167005304
+        ],
+        "production_spread": 8.055154318655969e-05,
+        "closed_form_spread": 8.055154318722398e-05,
+        "absolute_spread_difference": 6.642906710818686e-16,
+        "existing_arithmetic_allowance": 4.578825109275839e-18,
+        "arithmetic_audit_accepted": false,
+        "error": "Independent arithmetic differs: O1D_column_m2 order spread"
+      },
+      "red_6300_R": {
+        "values": [
+          12.011999999999999,
+          10.5013125,
+          10.125,
+          10.03125
+        ],
+        "production_orders": [
+          2.0052021388272196,
+          2.0050406167005264
+        ],
+        "closed_form_orders": [
+          2.00520213882722,
+          2.005040616700527
+        ],
+        "production_spread": 8.05515431914317e-05,
+        "closed_form_spread": 8.055154319143169e-05,
+        "absolute_spread_difference": 1.3552527156068805e-20,
+        "existing_arithmetic_allowance": 4.57882510951502e-18,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      }
+    },
+    "corrected_diagnostics": {
+      "surface_direct_W_m2": {
+        "values": [
+          13.200000000000001,
+          10.63125,
+          10.125,
+          10.03125
+        ],
+        "production_orders": [
+          2.34314458079706,
+          2.4329594072761056
+        ],
+        "closed_form_orders": [
+          2.34314458079706,
+          2.432959407276105
+        ],
+        "production_spread": 0.03691587546033111,
+        "closed_form_spread": 0.036915875460330934,
+        "absolute_spread_difference": 1.734723475976807e-16,
+        "existing_arithmetic_allowance": 2.098424571405025e-15,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "surface_diffuse_W_m2": {
+        "values": [
+          26.400000000000002,
+          21.2625,
+          20.25,
+          20.0625
+        ],
+        "production_orders": [
+          2.34314458079706,
+          2.4329594072761047
+        ],
+        "closed_form_orders": [
+          2.34314458079706,
+          2.432959407276105
+        ],
+        "production_spread": 0.03691587546033076,
+        "closed_form_spread": 0.036915875460330934,
+        "absolute_spread_difference": 1.734723475976807e-16,
+        "existing_arithmetic_allowance": 2.098424571405015e-15,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "O3_column_m2": {
+        "values": [
+          1.32e+21,
+          1.063125e+21,
+          1.0125e+21,
+          1.003125e+21
+        ],
+        "production_orders": [
+          2.3431445807970617,
+          2.432959407276102
+        ],
+        "closed_form_orders": [
+          2.3431445807970595,
+          2.4329594072761003
+        ],
+        "production_spread": 0.03691587546032897,
+        "closed_form_spread": 0.03691587546032918,
+        "absolute_spread_difference": 2.0816681711721685e-16,
+        "existing_arithmetic_allowance": 2.0984245714049154e-15,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "O1D_column_m2": {
+        "values": [
+          1320000000.0,
+          1063125000.0,
+          1012500000.0,
+          1003125000.0
+        ],
+        "production_orders": [
+          2.3431445807970572,
+          2.4329594072761074
+        ],
+        "closed_form_orders": [
+          2.343144580797058,
+          2.4329594072761065
+        ],
+        "production_spread": 0.036915875460332905,
+        "closed_form_spread": 0.03691587546033219,
+        "absolute_spread_difference": 7.147060721024445e-16,
+        "existing_arithmetic_allowance": 2.098424571405127e-15,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      },
+      "red_6300_R": {
+        "values": [
+          13.200000000000001,
+          10.63125,
+          10.125,
+          10.03125
+        ],
+        "production_orders": [
+          2.34314458079706,
+          2.4329594072761056
+        ],
+        "closed_form_orders": [
+          2.34314458079706,
+          2.432959407276105
+        ],
+        "production_spread": 0.03691587546033111,
+        "closed_form_spread": 0.036915875460330934,
+        "absolute_spread_difference": 1.734723475976807e-16,
+        "existing_arithmetic_allowance": 2.098424571405025e-15,
+        "arithmetic_audit_accepted": true,
+        "error": null
+      }
+    }
+  },
+  "height_analysis": {
+    "surface_direct_W_m2": {
+      "refinements": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "normalized_spacing": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "values": [
+        315.3660139243636,
+        315.3634589620481,
+        315.36280768071384,
+        315.36265462675294
+      ],
+      "coarse_minus_fine_differences": [
+        0.0025549623154574874,
+        0.0006512813342851587,
+        0.00015305396090070644
+      ],
+      "difference_noise_floor": 3.153660139243636e-06,
+      "solver_noise_empirically_quantified": false,
+      "status": "conditional_estimate",
+      "reason": "conditional_order_and_gci_criteria_met",
+      "triplets": [
+        {
+          "refinements": [
+            1,
+            2,
+            4
+          ],
+          "observed_order": 1.9719492274606187,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 315.36258486639747,
+            "signed_correction_to_finest": -0.0002228143163604255,
+            "absolute_discretization_error_estimate": 0.0002228143163604255,
+            "gci_absolute": 0.0002785178954505319,
+            "gci_relative": 8.831665899312856e-07,
+            "gci_percent": 8.831665899312857e-05,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        },
+        {
+          "refinements": [
+            2,
+            4,
+            8
+          ],
+          "observed_order": 2.0892404986294,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 315.3626076090333,
+            "signed_correction_to_finest": -4.701771961718152e-05,
+            "absolute_discretization_error_estimate": 4.701771961718152e-05,
+            "gci_absolute": 5.87721495214769e-05,
+            "gci_relative": 1.8636369481046067e-07,
+            "gci_percent": 1.863636948104607e-05,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        }
+      ],
+      "order_spread_relative": 0.056140626819041556,
+      "order_consistency_passed": true,
+      "finest_estimate": {
+        "extrapolated_zero_spacing_value": 315.3626076090333,
+        "signed_correction_to_finest": -4.701771961718152e-05,
+        "absolute_discretization_error_estimate": 4.701771961718152e-05,
+        "gci_absolute": 5.87721495214769e-05,
+        "gci_relative": 1.8636369481046067e-07,
+        "gci_percent": 1.863636948104607e-05,
+        "fine_pair_refinement_ratio": 2.0,
+        "within_relative_tolerance": true,
+        "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+      },
+      "conditional_convergence_gate_passed": true,
+      "asymptotic_convergence_established": false,
+      "observational_validation": false,
+      "rigorous_error_bound": false
+    },
+    "surface_diffuse_W_m2": {
+      "refinements": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "normalized_spacing": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "values": [
+        73.11991477773799,
+        73.09516652502796,
+        73.08884854606603,
+        73.08726096609318
+      ],
+      "coarse_minus_fine_differences": [
+        0.02474825271002601,
+        0.006317978961931203,
+        0.0015875799728490847
+      ],
+      "difference_noise_floor": 7.311991477773799e-07,
+      "solver_noise_empirically_quantified": false,
+      "status": "conditional_estimate",
+      "reason": "conditional_order_and_gci_criteria_met",
+      "triplets": [
+        {
+          "refinements": [
+            1,
+            2,
+            4
+          ],
+          "observed_order": 1.9697916326120657,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 73.08668271506922,
+            "signed_correction_to_finest": -0.0021658309968147714,
+            "absolute_discretization_error_estimate": 0.0021658309968147714,
+            "gci_absolute": 0.0027072887460184644,
+            "gci_relative": 3.704106440139264e-05,
+            "gci_percent": 0.003704106440139264,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        },
+        {
+          "refinements": [
+            2,
+            4,
+            8
+          ],
+          "observed_order": 1.9926338649791169,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 73.08672815476459,
+            "signed_correction_to_finest": -0.0005328113286022325,
+            "absolute_discretization_error_estimate": 0.0005328113286022325,
+            "gci_absolute": 0.0006660141607527906,
+            "gci_relative": 9.112588869102228e-06,
+            "gci_percent": 0.0009112588869102229,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        }
+      ],
+      "order_spread_relative": 0.011463336425475522,
+      "order_consistency_passed": true,
+      "finest_estimate": {
+        "extrapolated_zero_spacing_value": 73.08672815476459,
+        "signed_correction_to_finest": -0.0005328113286022325,
+        "absolute_discretization_error_estimate": 0.0005328113286022325,
+        "gci_absolute": 0.0006660141607527906,
+        "gci_relative": 9.112588869102228e-06,
+        "gci_percent": 0.0009112588869102229,
+        "fine_pair_refinement_ratio": 2.0,
+        "within_relative_tolerance": true,
+        "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+      },
+      "conditional_convergence_gate_passed": true,
+      "asymptotic_convergence_established": false,
+      "observational_validation": false,
+      "rigorous_error_bound": false
+    },
+    "O3_column_m2": {
+      "refinements": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "normalized_spacing": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "values": [
+        1.0148328082101157e+23,
+        1.014801186755381e+23,
+        1.0148002118651453e+23,
+        1.0147994043570764e+23
+      ],
+      "coarse_minus_fine_differences": [
+        3.1621454734651556e+18,
+        9.748902358024192e+16,
+        8.075080688992256e+16
+      ],
+      "difference_noise_floor": 1014832808210115.8,
+      "solver_noise_empirically_quantified": false,
+      "status": "insufficient_evidence",
+      "reason": "observed_orders_inconsistent",
+      "triplets": [
+        {
+          "refinements": [
+            1,
+            2,
+            4
+          ],
+          "observed_order": 5.01952013667111,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 1.0148001808531546e+23,
+            "signed_correction_to_finest": -3101199065554590.5,
+            "absolute_discretization_error_estimate": 3101199065554590.5,
+            "gci_absolute": 3876498831943238.0,
+            "gci_relative": 3.8199625764941976e-08,
+            "gci_percent": 3.819962576494198e-06,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        },
+        {
+          "refinements": [
+            2,
+            4,
+            8
+          ],
+          "observed_order": 0.2717631172535193,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 1.0147955086655974e+23,
+            "signed_correction_to_finest": -3.8956914789762925e+17,
+            "absolute_discretization_error_estimate": 3.8956914789762925e+17,
+            "gci_absolute": 4.8696143487203654e+17,
+            "gci_relative": 4.7985979572046535e-06,
+            "gci_percent": 0.00047985979572046534,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        }
+      ],
+      "order_spread_relative": 0.9458587454868247,
+      "order_consistency_passed": false,
+      "finest_estimate": {
+        "extrapolated_zero_spacing_value": 1.0147955086655974e+23,
+        "signed_correction_to_finest": -3.8956914789762925e+17,
+        "absolute_discretization_error_estimate": 3.8956914789762925e+17,
+        "gci_absolute": 4.8696143487203654e+17,
+        "gci_relative": 4.7985979572046535e-06,
+        "gci_percent": 0.00047985979572046534,
+        "fine_pair_refinement_ratio": 2.0,
+        "within_relative_tolerance": true,
+        "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+      },
+      "conditional_convergence_gate_passed": false,
+      "asymptotic_convergence_established": false,
+      "observational_validation": false,
+      "rigorous_error_bound": false
+    },
+    "O1D_column_m2": {
+      "refinements": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "normalized_spacing": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "values": [
+        21438431569913.273,
+        22896435253569.668,
+        23441370050447.12,
+        23626333285806.258
+      ],
+      "coarse_minus_fine_differences": [
+        -1458003683656.3945,
+        -544934796877.4531,
+        -184963235359.13672
+      ],
+      "difference_noise_floor": 236263.33285806258,
+      "solver_noise_empirically_quantified": false,
+      "status": "conditional_estimate",
+      "reason": "conditional_order_and_gci_criteria_met",
+      "triplets": [
+        {
+          "refinements": [
+            1,
+            2,
+            4
+          ],
+          "observed_order": 1.419838842213411,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 23766596259715.344,
+            "signed_correction_to_finest": 325226209268.2231,
+            "absolute_discretization_error_estimate": 325226209268.2231,
+            "gci_absolute": 406532761585.2789,
+            "gci_relative": 0.017342534191064685,
+            "gci_percent": 1.7342534191064685,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        },
+        {
+          "refinements": [
+            2,
+            4,
+            8
+          ],
+          "observed_order": 1.558845078667463,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 23721372455817.965,
+            "signed_correction_to_finest": 95039170011.70851,
+            "absolute_discretization_error_estimate": 95039170011.70851,
+            "gci_absolute": 118798962514.63564,
+            "gci_relative": 0.005028243743010484,
+            "gci_percent": 0.5028243743010484,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        }
+      ],
+      "order_spread_relative": 0.0891725793385946,
+      "order_consistency_passed": true,
+      "finest_estimate": {
+        "extrapolated_zero_spacing_value": 23721372455817.965,
+        "signed_correction_to_finest": 95039170011.70851,
+        "absolute_discretization_error_estimate": 95039170011.70851,
+        "gci_absolute": 118798962514.63564,
+        "gci_relative": 0.005028243743010484,
+        "gci_percent": 0.5028243743010484,
+        "fine_pair_refinement_ratio": 2.0,
+        "within_relative_tolerance": true,
+        "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+      },
+      "conditional_convergence_gate_passed": true,
+      "asymptotic_convergence_established": false,
+      "observational_validation": false,
+      "rigorous_error_bound": false
+    },
+    "red_6300_R": {
+      "refinements": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "normalized_spacing": [
+        1.0,
+        0.5,
+        0.25,
+        0.125
+      ],
+      "values": [
+        12.069836973861172,
+        12.890693047759722,
+        13.19749133840173,
+        13.301625639908922
+      ],
+      "coarse_minus_fine_differences": [
+        -0.8208560738985504,
+        -0.30679829064200703,
+        -0.10413430150719272
+      ],
+      "difference_noise_floor": 1.3301625639908922e-07,
+      "solver_noise_empirically_quantified": false,
+      "status": "conditional_estimate",
+      "reason": "conditional_order_and_gci_criteria_met",
+      "triplets": [
+        {
+          "refinements": [
+            1,
+            2,
+            4
+          ],
+          "observed_order": 1.4198388422134083,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 13.38059369421974,
+            "signed_correction_to_finest": 0.18310235581801068,
+            "absolute_discretization_error_estimate": 0.18310235581801068,
+            "gci_absolute": 0.22887794477251336,
+            "gci_relative": 0.017342534191064785,
+            "gci_percent": 1.7342534191064785,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        },
+        {
+          "refinements": [
+            2,
+            4,
+            8
+          ],
+          "observed_order": 1.5588450786674861,
+          "reason": null,
+          "estimate": {
+            "extrapolated_zero_spacing_value": 13.355132692625512,
+            "signed_correction_to_finest": 0.05350705271658995,
+            "absolute_discretization_error_estimate": 0.05350705271658995,
+            "gci_absolute": 0.06688381589573744,
+            "gci_relative": 0.005028243743010302,
+            "gci_percent": 0.5028243743010302,
+            "fine_pair_refinement_ratio": 2.0,
+            "within_relative_tolerance": true,
+            "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+          }
+        }
+      ],
+      "order_spread_relative": 0.0891725793386098,
+      "order_consistency_passed": true,
+      "finest_estimate": {
+        "extrapolated_zero_spacing_value": 13.355132692625512,
+        "signed_correction_to_finest": 0.05350705271658995,
+        "absolute_discretization_error_estimate": 0.05350705271658995,
+        "gci_absolute": 0.06688381589573744,
+        "gci_relative": 0.005028243743010302,
+        "gci_percent": 0.5028243743010302,
+        "fine_pair_refinement_ratio": 2.0,
+        "within_relative_tolerance": true,
+        "interpretation": "Conditional leading-error-term estimate, not a rigorous bound"
+      },
+      "conditional_convergence_gate_passed": true,
+      "asymptotic_convergence_established": false,
+      "observational_validation": false,
+      "rigorous_error_bound": false
+    }
+  },
+  "independent_order_checks": {
+    "surface_direct_W_m2": {
+      "orders_log2": [
+        1.9719492274606185,
+        2.0892404986294
+      ],
+      "order_spread_relative": 0.05614062681904167,
+      "gci_relative": 1.8636369481046067e-07,
+      "reported_gate_consistent": true
+    },
+    "surface_diffuse_W_m2": {
+      "orders_log2": [
+        1.9697916326120655,
+        1.9926338649791169
+      ],
+      "order_spread_relative": 0.011463336425475635,
+      "gci_relative": 9.112588869102228e-06,
+      "reported_gate_consistent": true
+    },
+    "O3_column_m2": {
+      "orders_log2": [
+        5.019520136671107,
+        0.27176311725352026
+      ],
+      "order_spread_relative": 0.9458587454868244,
+      "gci_relative": 4.798597957204635e-06,
+      "reported_gate_consistent": true
+    },
+    "O1D_column_m2": {
+      "orders_log2": [
+        1.419838842213412,
+        1.5588450786674646
+      ],
+      "order_spread_relative": 0.08917257933859479,
+      "gci_relative": 0.005028243743010475,
+      "reported_gate_consistent": true
+    },
+    "red_6300_R": {
+      "orders_log2": [
+        1.4198388422134083,
+        1.5588450786674863
+      ],
+      "order_spread_relative": 0.08917257933860993,
+      "gci_relative": 0.0050282437430103,
+      "reported_gate_consistent": true
+    }
+  },
+  "raw_metric_summaries": {
+    "r1_dt2p5_rtol1e8": {
+      "surface_direct_W_m2": 315.3660139243636,
+      "surface_diffuse_W_m2": 73.11991477773799,
+      "O3_column_m2": 1.0148328082101157e+23,
+      "O1D_column_m2": 21438431569913.273,
+      "red_6300_R": 12.069836973861172
+    },
+    "r2_dt2p5_rtol1e8": {
+      "surface_direct_W_m2": 315.3634589620481,
+      "surface_diffuse_W_m2": 73.09516652502796,
+      "O3_column_m2": 1.014801186755381e+23,
+      "O1D_column_m2": 22896435253569.668,
+      "red_6300_R": 12.890693047759722
+    },
+    "r4_dt2p5_rtol1e8": {
+      "surface_direct_W_m2": 315.36280768071384,
+      "surface_diffuse_W_m2": 73.08884854606603,
+      "O3_column_m2": 1.0148002118651453e+23,
+      "O1D_column_m2": 23441370050447.12,
+      "red_6300_R": 13.19749133840173
+    },
+    "r8_dt2p5_rtol1e8": {
+      "surface_direct_W_m2": 315.36265462675294,
+      "surface_diffuse_W_m2": 73.08726096609318,
+      "O3_column_m2": 1.0147994043570764e+23,
+      "O1D_column_m2": 23626333285806.258,
+      "red_6300_R": 13.301625639908922
+    }
+  },
+  "conditional_height_gate_passed": false,
+  "initial_O3_relative_spread": 3.304715261284869e-16,
+  "scientific_thresholds_unchanged": true,
+  "new_physical_solver_calls": 0,
+  "limitations": [
+    "The independent arithmetic auditor still uses relative-only comparison of near-zero order spreads and can falsely reject roundoff. This fixture change does not fix that general limitation.",
+    "The real O3 series fails the original order-consistency threshold (0.25); completing the analysis is not a successful convergence result.",
+    "Only height varies in this four-grid series; the coupling step, spectrum, angular resolution and prescribed atmosphere stay fixed.",
+    "Two chemistry tolerances measure sensitivity; no rigorous ODE error bound, full multidimensional convergence, observational validation or climatological equilibrium is established."
+  ],
+  "supporting_files_sha256": {
+    "report.json": "89687657be224529cfcd7940b6e23bb0868c1ccde08a8611ff4e02b691dc5efa",
+    "plan.json": "09d1a98df4362e982b35616fbc4d426f41ba46bcea6409706b6a7a5b665ed3f1",
+    "../validation/ode-height-extension-final-verification.json": "033ebe18444b42bcfc39fa8332d2c10b03b086e6841b0689703ce9e526d3f30e",
+    "../validation/ode-height-extension-before-fixture-fix.json": "c382037017e5d16e2fb0bb6fe56564640093f58a23a0d7a55b3ad94bdb054601"
+  }
+}

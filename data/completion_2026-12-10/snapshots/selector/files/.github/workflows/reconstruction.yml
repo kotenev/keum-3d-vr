@@ -1,0 +1,92 @@
+name: KEUM image reconstruction QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reconstruction/**'
+      - 'data/catalog.json'
+      - '.github/workflows/reconstruction.yml'
+  pull_request:
+    paths:
+      - 'reconstruction/**'
+      - 'data/catalog.json'
+      - '.github/workflows/reconstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r reconstruction/requirements.txt
+      - name: Install explicit English OCR engine for candidate extraction tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+      - run: python3 -m unittest discover -s reconstruction -p 'test_*.py' -v
+      - name: Install Chromium for the local workbench smoke test
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise workbench file binding and draft-only review in Chromium
+        run: python3 reconstruction/smoke_workbench.py --output build/ui-smoke
+      - name: Exercise calibration, independent validation points and OCR integrity
+        run: python3 reconstruction/smoke_alignment.py --output build/alignment-ocr-smoke
+      - run: python3 reconstruction/babbitt_vector.py --output build/babbitt_svg
+      - name: Test Fibonacci geometry and SVG generator
+        run: |
+          python3 -m unittest discover -s reconstruction -p 'test_fibonacci_vector.py' -v
+          python3 reconstruction/fibonacci_vector.py --output build/fibonacci_svg
+      - name: Validate current concept traceability index
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          catalog=json.loads(Path('data/catalog.json').read_text())
+          data=json.loads(Path('reconstruction/results/concept_image_links_581.json').read_text())
+          assert data['concept_count']==len(catalog)
+          assert len(data['records'])==len(catalog)
+          assert {r['concept_id'] for r in data['records']}=={r['id'] for r in catalog}
+          assert data['verified_links']==0
+          PY
+      - name: Check all 59 image slots and 10 original hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          data=json.loads(Path('reconstruction/results/corpus_59.json').read_text())
+          assert data['file_slots']==59
+          assert data['unique_sha256']==58
+          assert data['added']==10
+          for x in data['records']:
+              if x['image_id']>=50:
+                  p=Path(x['repository_path'])
+                  assert p.is_file(),p
+                  assert hashlib.sha256(p.read_bytes()).hexdigest()==x['sha256'],p
+          print('10 new originals verified against SHA-256')
+          PY
+      - name: Check published QA manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('reconstruction/results/manifest.json')
+          data=json.loads(p.read_text())
+          assert data['count']==49
+          assert data['verified_count']==0
+          assert len({x['sha256'] for x in data['records']})==48  # original slot 48 duplicates slot 2
+          print('49 source slots, 48 unique digests and QA records verified')
+          PY
+      - name: Preserve workbench smoke report and screenshot
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keum-workbench-smoke
+          path: |
+            build/ui-smoke/
+            build/alignment-ocr-smoke/
+          retention-days: 30

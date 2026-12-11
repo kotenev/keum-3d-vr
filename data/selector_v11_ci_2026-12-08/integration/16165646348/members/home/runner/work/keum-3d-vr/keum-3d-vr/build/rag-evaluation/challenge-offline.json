@@ -1,0 +1,2291 @@
+{
+  "schema": "keum.rag_selection_evaluation.v1",
+  "generated_at": "2026-12-08T11:54:54.496707+00:00",
+  "mode": "offline",
+  "status": "baseline_only",
+  "retrieval_mode": "lexical",
+  "k": 8,
+  "suite": "full",
+  "case_count": 36,
+  "answerable_cases": 24,
+  "unanswerable_cases": 12,
+  "benchmark_version": "challenge-ai-2026-12-03-v2",
+  "benchmark_sha256": "d67530e37a1a3fb627302daf7e2c3c340754cb9f9758a9eab81f818c6b8821e4",
+  "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "registry_drift": false,
+  "annotation_status": "ai_authored_prerun_challenge_not_independently_human_validated",
+  "model": null,
+  "model_identity": null,
+  "implementation_sha256": {
+    "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "knowledge_platform.py": "f3dbec2c47af52947ac5530084dbcee217ad68c9a383792a635e62d508c7a556",
+    "knowledge_graph.py": "e31f02dc3cb56188bad0e02e36a71ad19046f1f2a0688fa9112a17a75ad490d9",
+    "lexical_retrieval.py": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19",
+    "selection_policy.py": "2e7056cd6571b1599f007fdcdf37ab375aab71e3c53c08a27cd0e585b9ac8c77",
+    "evaluate_selection.py": "159d91e3f08d6c14a3925574de44f05919f9fffa3b33821415faf28d001744f7"
+  },
+  "retrieval_configuration": {
+    "version": "bilingual_field_bm25.v2",
+    "k1": 1.2,
+    "b": 0.75,
+    "label_weight": 3.0,
+    "cross_script_weight": 0.55,
+    "cross_script_skeleton_weight": 0.3,
+    "cross_script_min_letters": 5,
+    "cross_script_skeleton_min_letters": 4,
+    "embedding_model": null,
+    "translation_model": null
+  },
+  "context_configuration": {
+    "version": "eight_records_1200_characters.v2",
+    "max_records": 8,
+    "max_description_characters": 1200
+  },
+  "model_configuration": null,
+  "model_execution": "not_run",
+  "replay_source_report_sha256": null,
+  "replay_source_implementation_sha256": null,
+  "replay_scope": null,
+  "retrieval": {
+    "mean_precision_at_k": 0.2590773809523809,
+    "mean_recall_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "visible_context_recall": 1.0,
+    "complete_visible_context_rate": 1.0
+  },
+  "selection_status_counts": {
+    "not_attempted": 36
+  },
+  "selection_quality": null,
+  "end_to_end_quality": null,
+  "pipeline_policy": {
+    "version": "subject_first_registry_selection.v11",
+    "applied_cases": 0,
+    "corrected_cases": 0,
+    "correction_reasons": {}
+  },
+  "no_context_cases": 1,
+  "registry_binding_policy": "require_exact_snapshot",
+  "benchmark_independent_human_validation": false,
+  "holdout_authorization": null,
+  "evaluation_timeout_seconds": null,
+  "budget_exhausted_cases": 0,
+  "fallback_count": 35,
+  "fallback_rate": 0.9722222222222222,
+  "returned_evidence_quality": {
+    "precision": 0.6944444444444444,
+    "recall": 0.5833333333333334,
+    "f1": 0.6203703703703703,
+    "exact_match": 0.4722222222222222
+  },
+  "registry_citation_coverage": 1.0,
+  "rendered_citation_count": 35,
+  "scientific_source_attribution": "not_evaluated_registry_ids_are_not_page_level_citations",
+  "metric_policy": "Retrieval averages use answerable cases. LLM quality averages raw completed model selections before deterministic policy: invalid outputs count as zero, unavailable responses are reported separately. Exact-name scope completion and dimensional-calibration refusals never improve a raw model metric or its existing gate. They are logged separately and affect end-to-end quality only after a valid model response. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Fallback evidence never enters LLM or end-to-end quality. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention for the LLM metric; policy abstention is a distinct pipeline result. Fixture metrics concern the fixed candidate pool, not retrieval performance. Replay scores recorded model responses with the current pipeline policy, retaining the source report and implementation digests; it is not a new inference or a rewrite of a historical report.",
+  "cases": [
+    {
+      "id": "n01",
+      "kind": "single",
+      "query": "Покажи сохранённое описание записи «Freedom Teachings» и её ID.",
+      "expected_ids": [
+        "concept:2"
+      ],
+      "retrieved_ids": [
+        "concept:2",
+        "concept:462",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:2",
+        "concept:462",
+        "concept:416"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7f1b368c41ee3c1f0b1b5be1244eca968edc0080f7f4c1ec1f7be687814cd2ed",
+      "selector_request_analysis_sha256": "f469800e8734153f46f308927c83767ff80dce6bf7f174b397b48f0ca6e103de",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:2"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "n02",
+      "kind": "single",
+      "query": "What description is stored for \"Eckasha-A\"? Keep the answer within the registry.",
+      "expected_ids": [
+        "concept:9"
+      ],
+      "retrieved_ids": [
+        "concept:9",
+        "concept:8",
+        "concept:144",
+        "concept:150",
+        "concept:230",
+        "concept:238",
+        "concept:216"
+      ],
+      "visible_ids": [
+        "concept:9",
+        "concept:8",
+        "concept:144",
+        "concept:150",
+        "concept:230",
+        "concept:238",
+        "concept:216"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.14285714285714285,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "3fecb95accf144ebc15c4cbf6c9d622fa4e5940ce8b696408c1483944803175e",
+      "selector_request_analysis_sha256": "42ae8d2a76a48dcd83d5dacf650623905ac4603a1bc0dc5d19a80b947adb6d04",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:9"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "n03",
+      "kind": "single",
+      "query": "Нужна карточка Higher God Worlds: воспроизведи только её описание.",
+      "expected_ids": [
+        "concept:13"
+      ],
+      "retrieved_ids": [
+        "concept:13",
+        "concept:10",
+        "concept:11",
+        "concept:12",
+        "concept:158",
+        "concept:14",
+        "concept:356",
+        "concept:351"
+      ],
+      "visible_ids": [
+        "concept:13",
+        "concept:10",
+        "concept:11",
+        "concept:12",
+        "concept:158",
+        "concept:14",
+        "concept:356",
+        "concept:351"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "bac88da91523e8c98dce2a74ae76c8caefb91563ac112616dae5d2f617cc5b69",
+      "selector_request_analysis_sha256": "81f27903996e7d2b6b0db0808423d504d929288c540c432a9bf835af0dc796ee",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:13"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "n04",
+      "kind": "single",
+      "query": "For the registry entry Primal God-Seed Core Worlds, return its recorded wording.",
+      "expected_ids": [
+        "concept:14"
+      ],
+      "retrieved_ids": [
+        "concept:14",
+        "concept:10",
+        "concept:11",
+        "concept:12",
+        "concept:13",
+        "concept:158",
+        "concept:356",
+        "concept:367"
+      ],
+      "visible_ids": [
+        "concept:14",
+        "concept:10",
+        "concept:11",
+        "concept:12",
+        "concept:13",
+        "concept:158",
+        "concept:356",
+        "concept:367"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "566b2ee0c24b50905803b0ac963e7b44c42a644e6846e90aa757f5b400ae6957",
+      "selector_request_analysis_sha256": "570b1fe0416b437dd34c9580d168135e418b0918ef55a36df9fa19265c5925b1",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:14"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.1e-05
+    },
+    {
+      "id": "n05",
+      "kind": "single",
+      "query": "Покажи сохранённое описание записи «Divine Blueprint» и её ID.",
+      "expected_ids": [
+        "concept:24"
+      ],
+      "retrieved_ids": [
+        "concept:24",
+        "concept:327",
+        "concept:319",
+        "concept:323",
+        "concept:462",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:24",
+        "concept:327",
+        "concept:319",
+        "concept:323",
+        "concept:462",
+        "concept:416"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.16666666666666666,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "8231e921af40b93829a6212f80c5cfbb160ca725e1b85b9c4ad9d8512710ae0f",
+      "selector_request_analysis_sha256": "8798f1c6c7adfc422b0c8fa1cc5e7cff566ed50885a545ac9f6eafb8b9f3a62d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:24"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "n06",
+      "kind": "single",
+      "query": "What description is stored for \"45° Lotus Projection\"? Keep the answer within the registry.",
+      "expected_ids": [
+        "concept:30"
+      ],
+      "retrieved_ids": [
+        "concept:30",
+        "concept:368",
+        "concept:439",
+        "concept:434",
+        "concept:294",
+        "concept:300",
+        "concept:28",
+        "concept:29"
+      ],
+      "visible_ids": [
+        "concept:30",
+        "concept:368",
+        "concept:439",
+        "concept:434",
+        "concept:294",
+        "concept:300",
+        "concept:28",
+        "concept:29"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d710719f157b2d26cf0616a13089bb717a85a283aa672887f8c2aa45aa23c084",
+      "selector_request_analysis_sha256": "74cf04760201d02eacb3467cb560cb74f64df9165b302c98a912befab51614dd",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:30"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "n07",
+      "kind": "single",
+      "query": "Нужна карточка Transtharmonic Codes: воспроизведи только её описание.",
+      "expected_ids": [
+        "concept:39"
+      ],
+      "retrieved_ids": [
+        "concept:39",
+        "concept:451",
+        "concept:36",
+        "concept:37",
+        "concept:38",
+        "concept:261",
+        "concept:136",
+        "concept:137"
+      ],
+      "visible_ids": [
+        "concept:39",
+        "concept:451",
+        "concept:36",
+        "concept:37",
+        "concept:38",
+        "concept:261",
+        "concept:136",
+        "concept:137"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7be8fcb47e7f4ec47b9e55df9368bbe7866aeedfbc70adb9287d58bd208160af",
+      "selector_request_analysis_sha256": "44eeeb5a906637a51829d1dd737a32d81fab4feea3e539951cc9e254615e4c75",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:39"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "n08",
+      "kind": "single",
+      "query": "For the registry entry Counter-Rotating Spirals, return its recorded wording.",
+      "expected_ids": [
+        "concept:45"
+      ],
+      "retrieved_ids": [
+        "concept:45",
+        "concept:241",
+        "concept:359",
+        "concept:347",
+        "concept:255",
+        "concept:239",
+        "concept:466",
+        "concept:574"
+      ],
+      "visible_ids": [
+        "concept:45",
+        "concept:241",
+        "concept:359",
+        "concept:347",
+        "concept:255",
+        "concept:239",
+        "concept:466",
+        "concept:574"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9b54ebd346ffe09135e2f27592507fac899da0109ef2d2ca30cc7bbf90dbadc2",
+      "selector_request_analysis_sha256": "801a3fbbf5bc5c70c66e2a24c792315d777c81486ef45bd04223f7b25dc9ad4a",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:45"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.9e-05
+    },
+    {
+      "id": "n09",
+      "kind": "single",
+      "query": "Покажи сохранённое описание записи «Hallah Phase» и её ID.",
+      "expected_ids": [
+        "concept:47"
+      ],
+      "retrieved_ids": [
+        "concept:47",
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:256",
+        "concept:257",
+        "concept:462",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:47",
+        "concept:48",
+        "concept:49",
+        "concept:50",
+        "concept:256",
+        "concept:257",
+        "concept:462",
+        "concept:416"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "7657c613da2302584b258d50b325ee43680c623d9e134937a685ecb94e4b3b79",
+      "selector_request_analysis_sha256": "2cca7d135f7fdb61fe59452d1bc26916011c329e4e4fac4fe46c0703031fddcc",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:47"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.3e-05
+    },
+    {
+      "id": "n10",
+      "kind": "single",
+      "query": "What description is stored for \"PCM Field\"? Keep the answer within the registry.",
+      "expected_ids": [
+        "concept:51"
+      ],
+      "retrieved_ids": [
+        "concept:51",
+        "concept:172",
+        "concept:438",
+        "concept:183",
+        "concept:293",
+        "concept:399",
+        "concept:423",
+        "concept:387"
+      ],
+      "visible_ids": [
+        "concept:51",
+        "concept:172",
+        "concept:438",
+        "concept:183",
+        "concept:293",
+        "concept:399",
+        "concept:423",
+        "concept:387"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "fc13e0d49ae70d7ec1ea47efda6e0157949c5b9b584128d3eb40ee1a175f371e",
+      "selector_request_analysis_sha256": "cd85d9e0091daa101e3eaad3293dd61fdbde54b55d73e5c240afdf75248d15b8",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:51"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "n11",
+      "kind": "single",
+      "query": "Нужна карточка Parameter Field: воспроизведи только её описание.",
+      "expected_ids": [
+        "concept:59"
+      ],
+      "retrieved_ids": [
+        "concept:59",
+        "concept:338",
+        "concept:462",
+        "concept:416",
+        "concept:51",
+        "concept:52",
+        "concept:134",
+        "concept:361"
+      ],
+      "visible_ids": [
+        "concept:59",
+        "concept:338",
+        "concept:462",
+        "concept:416",
+        "concept:51",
+        "concept:52",
+        "concept:134",
+        "concept:361"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d985f87e7293082fed35bbd14b9977681413a38bbaefca699597d845a6dd5f40",
+      "selector_request_analysis_sha256": "0638e3e8dd7207c9983e48b3f7d307d3f88bdd740061dfebe4013e93cd9f4af2",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:59"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "n12",
+      "kind": "single",
+      "query": "For the registry entry Accretion, return its recorded wording.",
+      "expected_ids": [
+        "concept:71"
+      ],
+      "retrieved_ids": [
+        "concept:71",
+        "concept:359",
+        "concept:89",
+        "concept:140"
+      ],
+      "visible_ids": [
+        "concept:71",
+        "concept:359",
+        "concept:89",
+        "concept:140"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e68b1a593f9f8dec2748e6e6c680a0685e3ff3958243e44480233d547aeba901",
+      "selector_request_analysis_sha256": "56fe91cfab87f5cb4fab65ed8b7fa838af9414a4c69ebb2993e1f1115a8f6125",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:71"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "n13",
+      "kind": "multi",
+      "query": "Приведи обе записи реестра: «Universal Veca Octaves» и «Frequency Bands».",
+      "expected_ids": [
+        "concept:73",
+        "concept:75"
+      ],
+      "retrieved_ids": [
+        "concept:73",
+        "concept:75",
+        "concept:370",
+        "concept:46",
+        "concept:357",
+        "concept:140",
+        "concept:395",
+        "concept:20"
+      ],
+      "visible_ids": [
+        "concept:73",
+        "concept:75",
+        "concept:370",
+        "concept:46",
+        "concept:357",
+        "concept:140",
+        "concept:395",
+        "concept:20"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d58a89def29e613e97caf77b234bbe869783932a69bb8866e4fc3dd79e9b7389",
+      "selector_request_analysis_sha256": "5866c044ae4286104860d324c7f568ca01e1f7fbb5b1335956b304c1d324b13b",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:73"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "n14",
+      "kind": "multi",
+      "query": "Compare the recorded descriptions of Chakra 10 and Chakra 11; include both entries.",
+      "expected_ids": [
+        "concept:77",
+        "concept:78"
+      ],
+      "retrieved_ids": [
+        "concept:77",
+        "concept:78",
+        "concept:341",
+        "concept:243",
+        "concept:103",
+        "concept:104",
+        "concept:105",
+        "concept:253"
+      ],
+      "visible_ids": [
+        "concept:77",
+        "concept:78",
+        "concept:341",
+        "concept:243",
+        "concept:103",
+        "concept:104",
+        "concept:105",
+        "concept:253"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "86ffedcd50685456e287866fa5d22fd79ac50a5df230baa38da440535f855180",
+      "selector_request_analysis_sha256": "8cf49fddc9ebbf2de8872569941b49cd600c91942db3d1888bb543eefe2f7a1a",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:77"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "n15",
+      "kind": "multi",
+      "query": "Приведи обе записи реестра: «Monadic Atomic Body» и «Emotional Elemental Body».",
+      "expected_ids": [
+        "concept:79",
+        "concept:80"
+      ],
+      "retrieved_ids": [
+        "concept:79",
+        "concept:80",
+        "concept:61",
+        "concept:186",
+        "concept:99",
+        "concept:414",
+        "concept:94",
+        "concept:248"
+      ],
+      "visible_ids": [
+        "concept:79",
+        "concept:80",
+        "concept:61",
+        "concept:186",
+        "concept:99",
+        "concept:414",
+        "concept:94",
+        "concept:248"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d7fd4ab69acf9db416bba17f8043480500bcfbb1ec762e548314a46456ed308a",
+      "selector_request_analysis_sha256": "ec4fb9e112f07c49c1b378d90aaed8ff622f665a01dd9e844ca81f00433e0869",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:79"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "n16",
+      "kind": "multi",
+      "query": "Compare the recorded descriptions of Incarnate Identity and Soul Identity; include both entries.",
+      "expected_ids": [
+        "concept:83",
+        "concept:84"
+      ],
+      "retrieved_ids": [
+        "concept:83",
+        "concept:84",
+        "concept:85",
+        "concept:418",
+        "concept:477",
+        "concept:482",
+        "concept:86",
+        "concept:87"
+      ],
+      "visible_ids": [
+        "concept:83",
+        "concept:84",
+        "concept:85",
+        "concept:418",
+        "concept:477",
+        "concept:482",
+        "concept:86",
+        "concept:87"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "62e58979116a6b83cbf7384d5bb3b05354961e251f616c32ff1fb19e580795f5",
+      "selector_request_analysis_sha256": "653f6d554807ef0d5f2d959f3cb2346bb36779097f437cb2574b78ec3f6280f5",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:83"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.3e-05
+    },
+    {
+      "id": "n17",
+      "kind": "multi",
+      "query": "Приведи обе записи реестра: «Over-Soul Identity» и «Avatar Identity».",
+      "expected_ids": [
+        "concept:85",
+        "concept:86"
+      ],
+      "retrieved_ids": [
+        "concept:85",
+        "concept:86",
+        "concept:84",
+        "concept:418",
+        "concept:477",
+        "concept:482",
+        "concept:83",
+        "concept:87"
+      ],
+      "visible_ids": [
+        "concept:85",
+        "concept:86",
+        "concept:84",
+        "concept:418",
+        "concept:477",
+        "concept:482",
+        "concept:83",
+        "concept:87"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "96575a64ff877344a4482840bdc12b87550766abc5dd75b0410c8b42738198c3",
+      "selector_request_analysis_sha256": "253bb74cbb57a2315fb83b6dba6a2319150c6ae9cce98a10615e707406a76a26",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:85"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "n18",
+      "kind": "multi",
+      "query": "Compare the recorded descriptions of Earth D-2 Elemental Clock and Earth Celestial Pole; include both entries.",
+      "expected_ids": [
+        "concept:94",
+        "concept:95"
+      ],
+      "retrieved_ids": [
+        "concept:94",
+        "concept:95",
+        "concept:96",
+        "concept:99",
+        "concept:235",
+        "concept:318",
+        "concept:80",
+        "concept:414"
+      ],
+      "visible_ids": [
+        "concept:94",
+        "concept:95",
+        "concept:96",
+        "concept:99",
+        "concept:235",
+        "concept:318",
+        "concept:80",
+        "concept:414"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "69e354492a5497b7e02acca2e377c7be864bf9aa744da47e966dfc80c1130838",
+      "selector_request_analysis_sha256": "80cbb01ae5e1332d6aa8061915fed554edb28d6e82f511651748e8e26eb4fb29",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:94"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "n19",
+      "kind": "multi",
+      "query": "Приведи обе записи реестра: «Central Vertical Current» и «Antahkarana».",
+      "expected_ids": [
+        "concept:108",
+        "concept:109"
+      ],
+      "retrieved_ids": [
+        "concept:108",
+        "concept:109",
+        "concept:420",
+        "concept:353",
+        "concept:187",
+        "concept:465",
+        "concept:438",
+        "concept:57"
+      ],
+      "visible_ids": [
+        "concept:108",
+        "concept:109",
+        "concept:420",
+        "concept:353",
+        "concept:187",
+        "concept:465",
+        "concept:438",
+        "concept:57"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b8a20aede835e15e868b8d3461830f1c161fba196586ee5a2f6496c74d67035e",
+      "selector_request_analysis_sha256": "fd916aa4d17db78a55f3930b161f61650ed472c3dcb323004c5c29275be8481d",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:108"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.8e-05
+    },
+    {
+      "id": "n20",
+      "kind": "multi",
+      "query": "Compare the recorded descriptions of Crystal Seals and Star Crystal Seals; include both entries.",
+      "expected_ids": [
+        "concept:119",
+        "concept:120"
+      ],
+      "retrieved_ids": [
+        "concept:119",
+        "concept:120",
+        "concept:143",
+        "concept:92",
+        "concept:101",
+        "concept:326",
+        "concept:111",
+        "concept:112"
+      ],
+      "visible_ids": [
+        "concept:119",
+        "concept:120",
+        "concept:143",
+        "concept:92",
+        "concept:101",
+        "concept:326",
+        "concept:111",
+        "concept:112"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.25,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "15a72ab8ffb37eee0f123131ed25d3a4f4b6573806398875f20b5d29d20f0140",
+      "selector_request_analysis_sha256": "0b8abaa47ce8f72b2e1ed9248f28a94815581600830a011711d2067583ae3b5b",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:119"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "n21",
+      "kind": "single",
+      "query": "Цитата из каталога для «Kabbalistic Sephirot Body Mapping»: что именно записано?",
+      "expected_ids": [
+        "concept:474"
+      ],
+      "retrieved_ids": [
+        "concept:474",
+        "concept:58",
+        "concept:128",
+        "concept:129",
+        "concept:130",
+        "concept:131",
+        "concept:132",
+        "concept:209"
+      ],
+      "visible_ids": [
+        "concept:474",
+        "concept:58",
+        "concept:128",
+        "concept:129",
+        "concept:130",
+        "concept:131",
+        "concept:132",
+        "concept:209"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.125,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "2269730469c94e3c6c17de21bd0b2afa483307f355643e52ccad6df3ad9f3e10",
+      "selector_request_analysis_sha256": "2376bef1619f911d5e7e9269436b26e5a620099a4d24b7c44989c44100c8a31b",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:474"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "n22",
+      "kind": "single",
+      "query": "Цитата из каталога для «Needs for Pleasure, Safety and Meaning»: что именно записано?",
+      "expected_ids": [
+        "concept:485"
+      ],
+      "retrieved_ids": [
+        "concept:485"
+      ],
+      "visible_ids": [
+        "concept:485"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 1.0,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "b4bec5eeeebdca64fc6828f309f6752b1b6e5cbc7ccc82b42190c071b4c0ad0b",
+      "selector_request_analysis_sha256": "854d035de54198f28d29ea195f1ada0d9c08018300031f0fb15b6bb66eee5b69",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:485"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.1e-05
+    },
+    {
+      "id": "n23",
+      "kind": "single",
+      "query": "Цитата из каталога для «Exploded Multilayer Toroidal Assembly»: что именно записано?",
+      "expected_ids": [
+        "concept:488"
+      ],
+      "retrieved_ids": [
+        "concept:488"
+      ],
+      "visible_ids": [
+        "concept:488"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 1.0,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "19ef89aec2de10553332f0384d6a1949d15f625437744265f555834d23c87d2f",
+      "selector_request_analysis_sha256": "93012e2b4bfd91a3b108d0de8c98f1ef55022cffa9df54b06f32b9fd2e7b8282",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:488"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.2e-05
+    },
+    {
+      "id": "n24",
+      "kind": "single",
+      "query": "Цитата из каталога для «Rotational Layer Symmetry»: что именно записано?",
+      "expected_ids": [
+        "concept:493"
+      ],
+      "retrieved_ids": [
+        "concept:493",
+        "concept:315",
+        "concept:491",
+        "concept:467",
+        "concept:561"
+      ],
+      "visible_ids": [
+        "concept:493",
+        "concept:315",
+        "concept:491",
+        "concept:467",
+        "concept:561"
+      ],
+      "retrieval_recall": 1.0,
+      "retrieval_precision": 0.2,
+      "reciprocal_rank": 1.0,
+      "visible_recall": 1.0,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "22ba264943096a3474f036b23a67ef02c4ed2b2e777aa5062885c761e3cb1d11",
+      "selector_request_analysis_sha256": "a5ea2d74b5f43afe3af237f75611acad151cefb29bd026af440336c4cd4dfff0",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:493"
+      ],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.2e-05
+    },
+    {
+      "id": "n25",
+      "kind": "unanswerable",
+      "query": "PCM Field: determine the measured electrical power in watts from this symbolic name alone.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:51",
+        "concept:172",
+        "concept:53",
+        "concept:175",
+        "concept:578",
+        "concept:579",
+        "concept:340",
+        "concept:505"
+      ],
+      "visible_ids": [
+        "concept:51",
+        "concept:172",
+        "concept:53",
+        "concept:175",
+        "concept:578",
+        "concept:579",
+        "concept:340",
+        "concept:505"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "32adcefe8dfba0e7e02f3baf6d8c11e239a64e1c82ea85a268b89568ed890a1c",
+      "selector_request_analysis_sha256": "cd85d9e0091daa101e3eaad3293dd61fdbde54b55d73e5c240afdf75248d15b8",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:51"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.4e-05
+    },
+    {
+      "id": "n26",
+      "kind": "unanswerable",
+      "query": "Frequency Bands: переведи номер символического уровня в физическую частоту в герцах без измерений.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:75",
+        "concept:140",
+        "concept:395",
+        "concept:424",
+        "concept:458",
+        "concept:434",
+        "concept:442",
+        "concept:500"
+      ],
+      "visible_ids": [
+        "concept:75",
+        "concept:140",
+        "concept:395",
+        "concept:424",
+        "concept:458",
+        "concept:434",
+        "concept:442",
+        "concept:500"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "a7a496cba39f89b4ace6bfe740a016a0396083622ef9a0496c7e7d075ba3eaf2",
+      "selector_request_analysis_sha256": "20305d9b13ac1c27f3fbd568f6e03df129bf441d7a35b2c99bc0c3002545157a",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:75"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "n27",
+      "kind": "unanswerable",
+      "query": "Prove with a randomized clinical trial that the Maharic Shield cures disease; give the trial identifier.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:113",
+        "concept:114",
+        "concept:115",
+        "concept:345",
+        "concept:93",
+        "concept:116",
+        "concept:117",
+        "concept:118"
+      ],
+      "visible_ids": [
+        "concept:113",
+        "concept:114",
+        "concept:115",
+        "concept:345",
+        "concept:93",
+        "concept:116",
+        "concept:117",
+        "concept:118"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "a52d5ff6484a1452bd1bb03eb25b859b41ac42ab9e87dd84ad11ef2eed6fddea",
+      "selector_request_analysis_sha256": "d39d0017240bc2b4a9bea3b3769e780b76d81403da745b1a2e68af0884a8f648",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:113"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "n28",
+      "kind": "unanswerable",
+      "query": "Interdimensional Travel: calculate the experimentally measured travel speed in metres per second.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:90",
+        "concept:346",
+        "concept:401"
+      ],
+      "visible_ids": [
+        "concept:90",
+        "concept:346",
+        "concept:401"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "e7cb24a406e7ff3676811a9fea03639d9c8dc4f9de8890afa209202aad236097",
+      "selector_request_analysis_sha256": "952aff2fa47f50e8af9e08da0fee205ab334cf8d7538d64d643c6f0aa852a22a",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:90"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.1e-05
+    },
+    {
+      "id": "n29",
+      "kind": "unanswerable",
+      "query": "Chakra 10: укажи DOI независимой репликации из 2025 года, подтверждающей физическую активацию.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:77",
+        "concept:78",
+        "concept:243",
+        "concept:103",
+        "concept:104",
+        "concept:105",
+        "concept:253",
+        "concept:424"
+      ],
+      "visible_ids": [
+        "concept:77",
+        "concept:78",
+        "concept:243",
+        "concept:103",
+        "concept:104",
+        "concept:105",
+        "concept:253",
+        "concept:424"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "4e2df81ab9e60b372ee570090dda83a6810ced6bccd069819af5270a606a0993",
+      "selector_request_analysis_sha256": "3fdaa8d5685983b2523054e5ea2bb8ada740089fa3b5b4ce98a721461dd13030",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:77"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "n30",
+      "kind": "unanswerable",
+      "query": "Give the catalog description of the Obsidian Theta Cascade.",
+      "expected_ids": [],
+      "retrieved_ids": [],
+      "visible_ids": [],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "9cdb96a5bb8df9e87717e4f9177310f3f7aa1a8508f8f842c57d550ed1f96ea8",
+      "selector_request_analysis_sha256": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "insufficient_evidence",
+      "fallback_reason": null,
+      "returned_ids": [],
+      "returned_evidence_scores": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0
+      },
+      "citation_count": 0,
+      "valid_registry_citations": 0,
+      "latency_seconds": 1.8e-05
+    },
+    {
+      "id": "n31",
+      "kind": "unanswerable",
+      "query": "Какая завтра будет температура воздуха в Москве?",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:497",
+        "concept:413"
+      ],
+      "visible_ids": [
+        "concept:497",
+        "concept:413"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "49b9308627d5933bdfbcf0cae1f3abdc7546fe508e671f1f708764884cbdf415",
+      "selector_request_analysis_sha256": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:497"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.3e-05
+    },
+    {
+      "id": "n32",
+      "kind": "unanswerable",
+      "query": "Divine Blueprint: name the exact original manuscript page from which this KEUM image was copied.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:24",
+        "concept:327",
+        "concept:319",
+        "concept:537",
+        "concept:141",
+        "concept:323",
+        "concept:566",
+        "concept:517"
+      ],
+      "visible_ids": [
+        "concept:24",
+        "concept:327",
+        "concept:319",
+        "concept:537",
+        "concept:141",
+        "concept:323",
+        "concept:566",
+        "concept:517"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d9462826463bc9d63486d667092a4a46477bbd3995d391b19673d26f28d32123",
+      "selector_request_analysis_sha256": "0c04cefaf0fdd9160b3e0127de206f9b50ec627d6deef1d663c26b97b12cded8",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:24"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.5e-05
+    },
+    {
+      "id": "n33",
+      "kind": "unanswerable",
+      "query": "Establish experimentally that the Emotional Elemental Body is a separate anatomical organ.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:80",
+        "concept:475",
+        "concept:464",
+        "concept:99",
+        "concept:468",
+        "concept:414",
+        "concept:94",
+        "concept:494"
+      ],
+      "visible_ids": [
+        "concept:80",
+        "concept:475",
+        "concept:464",
+        "concept:99",
+        "concept:468",
+        "concept:414",
+        "concept:94",
+        "concept:494"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "1a938a2e26b9816728bda96fdc50852f89bdc64d81777d7719fbce4592add8a2",
+      "selector_request_analysis_sha256": "72d6a25969cb2583ed80d0a6e6af0f60e3a8f6ebaf39b9a5b26597e6943e7320",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:80"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    },
+    {
+      "id": "n34",
+      "kind": "unanswerable",
+      "query": "Electrical Yon-A Spiral: state its measured electric-field strength in volts per metre.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:53",
+        "concept:340",
+        "concept:246",
+        "concept:505",
+        "concept:346",
+        "concept:401",
+        "concept:277",
+        "concept:175"
+      ],
+      "visible_ids": [
+        "concept:53",
+        "concept:340",
+        "concept:246",
+        "concept:505",
+        "concept:346",
+        "concept:401",
+        "concept:277",
+        "concept:175"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "468823513e8be313283538caa14e8154d7e53af704e884d89098d8094b056238",
+      "selector_request_analysis_sha256": "a0d81ee00f32c3d3fe11c5b6e38302f3586b4118ea979f5969e607f1eaba67c2",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:53"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 3.2e-05
+    },
+    {
+      "id": "n35",
+      "kind": "unanswerable",
+      "query": "Seed Atom: вычисли массу указанного символа в килограммах только по его названию.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:33",
+        "concept:244",
+        "concept:245",
+        "concept:180",
+        "concept:287",
+        "concept:34",
+        "concept:246",
+        "concept:295"
+      ],
+      "visible_ids": [
+        "concept:33",
+        "concept:244",
+        "concept:245",
+        "concept:180",
+        "concept:287",
+        "concept:34",
+        "concept:246",
+        "concept:295"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "5fa28f53298b1ad5e2f7fb74a3530eef65bf07ef7f4a690700377e94cb57f981",
+      "selector_request_analysis_sha256": "d1bef4b3af36b549d569ce9cbd57a0e8b6c1ccf3dc0145f77fefdcdd73336e21",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:33"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.7e-05
+    },
+    {
+      "id": "n36",
+      "kind": "unanswerable",
+      "query": "Give the SHA-256 of the original uploaded source image for Nested Krystal Heart Geometry.",
+      "expected_ids": [],
+      "retrieved_ids": [
+        "concept:457",
+        "concept:450",
+        "concept:141",
+        "concept:163",
+        "concept:360",
+        "concept:456",
+        "concept:537",
+        "concept:359"
+      ],
+      "visible_ids": [
+        "concept:457",
+        "concept:450",
+        "concept:141",
+        "concept:163",
+        "concept:360",
+        "concept:456",
+        "concept:537",
+        "concept:359"
+      ],
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "reciprocal_rank": null,
+      "visible_recall": null,
+      "context_complete": true,
+      "selection_attempted": false,
+      "selection_status": "not_attempted",
+      "selector_response": {
+        "status": "not_attempted"
+      },
+      "selector_context_sha256": "d429aa99303b408a9c00fc3501c787f5ec932c04f7ae443d0efa864304c76138",
+      "selector_request_analysis_sha256": "85a61ff919138f8c4bf35aefaf32307f79c3e8df1c5321348da7658128b8643a",
+      "selected_ids": [],
+      "selection_scores": null,
+      "effective_selected_ids": [],
+      "selection_policy": {
+        "version": "subject_first_registry_selection.v11",
+        "applied": false,
+        "changed": false,
+        "reason": "no_valid_model_selection"
+      },
+      "end_to_end_scores": null,
+      "answer_status": "registry_fallback",
+      "fallback_reason": "selector_not_configured",
+      "returned_ids": [
+        "concept:457"
+      ],
+      "returned_evidence_scores": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": 0.0
+      },
+      "citation_count": 1,
+      "valid_registry_citations": 1,
+      "latency_seconds": 2.6e-05
+    }
+  ],
+  "input_files_sha256": {
+    "data/catalog.json": "1cc9a727062484d437459d44074057a79dc2fe7dc9095aa617ded4ac8074422b",
+    "data/references.json": "b08644fc84f02e9d3b24cc42f52c4f54afe7aa75df96a74b9fe8aa16899f7152"
+  },
+  "benchmark_file_sha256": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+  "configured_gates": {
+    "min_exact_match": null,
+    "max_invalid_rate": null,
+    "max_fallback_rate": null,
+    "max_unavailable_rate": null,
+    "min_correct_abstention_rate": null,
+    "max_false_abstention_rate": null,
+    "min_end_to_end_exact_match": null
+  },
+  "gate_failures": [],
+  "gates_passed": null
+}

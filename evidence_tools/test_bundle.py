@@ -236,6 +236,17 @@ class BundleTests(unittest.TestCase):
         self.assertEqual((snapshot / "source.txt").read_text(), "immutable source\n")
         self.assertFalse((snapshot / "sitecustomize.py").exists())
 
+    def test_snapshot_budget_is_checked_before_writing_any_blob(self):
+        size = len(b"immutable source\n")
+        destination = self.root / "oversize"
+        with patch("evidence_tools.bundle.MAX_SNAPSHOT_BYTES", size - 1), \
+             self.assertRaisesRegex(ValueError, "Excessive committed snapshot bytes"):
+            snapshot_commit(self.repository, self.head, destination)
+        self.assertEqual(list(destination.iterdir()), [])
+        with patch("evidence_tools.bundle.MAX_SNAPSHOT_BYTES", size):
+            accepted = snapshot_commit(self.repository, self.head, self.root / "within-budget")
+        self.assertEqual((accepted / "source.txt").read_bytes(), b"immutable source\n")
+
     def test_local_export_ignore_and_committed_export_subst_are_not_applied(self):
         (self.repository / ".gitattributes").write_text("source.txt export-subst\n")
         (self.repository / "source.txt").write_text("literal $Format:%H$\n")

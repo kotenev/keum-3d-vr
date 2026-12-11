@@ -1,0 +1,106 @@
+{
+  "schema": "keum.current-exposed-rag-run.v1",
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "suite": "bilingual_2026_12_04",
+  "started_at": "2026-12-08T12:33:18.642774+00:00",
+  "finished_at": "2026-12-08T12:48:01.092514+00:00",
+  "checkout_sha": "20d574ad55a09a22a7f99b0a12295d762c70af05",
+  "manifest": "data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json",
+  "manifest_sha256": "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e",
+  "implementation_digest_sha256": "8399128e276c2125e071ec323d1aae2a2439e0433b3539ea52fca5e6fd1e9c5f",
+  "original_archive_sha256": "9e3f2e79f9e7e28c3edb3d88abe96c5ba05aa84d83172652f87244e4efa516b6",
+  "original_quality_status": "failed",
+  "process_exit_code": 0,
+  "status": "passed",
+  "audit_error": null,
+  "recorded_response_audit": {
+    "status": "evaluated",
+    "gates_passed": true,
+    "gate_failures": [],
+    "case_count": 60,
+    "raw_exact_count": 59,
+    "raw_completed_count": 60,
+    "pipeline_exact_count": 60,
+    "false_abstention_rate": 0.0,
+    "correct_abstention_rate": 1.0,
+    "invalid_output_count": 0,
+    "unavailable_count": 0,
+    "fallback_count": 0,
+    "configured_gates": {
+      "min_exact_match": 0.75,
+      "min_end_to_end_exact_match": 0.85,
+      "max_invalid_rate": 0.02,
+      "max_unavailable_rate": 0.0,
+      "max_fallback_rate": 0.0,
+      "min_correct_abstention_rate": 0.85,
+      "max_false_abstention_rate": 0.1
+    },
+    "recorded_response_replay": "exact_current_implementation_no_new_inference"
+  },
+  "model_identity": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "metadata_sha256": "9ee932f1ba1e755f8e5175c758d775693b2c6e945bfa3dd081b9922e77f2ae99"
+  },
+  "runtime_evidence": {
+    "audit": {
+      "schema": "keum.ollama-runtime-audit.v1",
+      "current": true,
+      "status": "running_pinned_runtime",
+      "expected_image": "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+      "observed_image": "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+      "container_image_id": "sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+      "inspected_image_id": "sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+      "repo_digests": [
+        "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535"
+      ],
+      "version": "0.40.20",
+      "checks": {
+        "immutable_expected_image": true,
+        "single_container_and_image": true,
+        "container_running": true,
+        "launch_reference_matches": true,
+        "container_image_matches_inspected_image": true,
+        "repository_digest_matches": true,
+        "version_observed": true
+      },
+      "source_metadata_sha256": {
+        "container": "05faf303c4fcaadd5e5084429b14ff545e9ca6743c7f0bc146025b43f4479d3f",
+        "image": "2b870b123682bec88fd228bffa0f39781cf1121f1d91aa07f5bf80704c0fa5e6",
+        "version": "1bf054cfc3998de40a06f187d9cb14e745af629ca514d10f2806f5db8cdaca96"
+      },
+      "scope": "Observed Docker container, image manifest identity and API version; not model quality or independent scientific validation"
+    },
+    "files_sha256": {
+      "runtime-container.json": "c394658632fc590956048f0594e099dffdcd1f7ae28dc17d92040eab1244cf98",
+      "runtime-image.json": "4140f4b2e0efa9f1d5c734e29fa618a98d473ad1232bef1e41c5ccfd077454a1",
+      "ollama-version.json": "1bf054cfc3998de40a06f187d9cb14e745af629ca514d10f2806f5db8cdaca96",
+      "runtime-audit.json": "eea375cdfb98e74917eca6cc07e35502df9bc7904936496767d605a09c1ab041"
+    }
+  },
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "configured_gates": {
+    "min_exact_match": 0.75,
+    "min_end_to_end_exact_match": 0.85,
+    "max_invalid_rate": 0.02,
+    "max_unavailable_rate": 0.0,
+    "max_fallback_rate": 0.0,
+    "min_correct_abstention_rate": 0.85,
+    "max_false_abstention_rate": 0.1
+  },
+  "new_model_inference": true,
+  "model_execution_evidence_status": "captured_response_replay_verified",
+  "source_attribution_quality": "not_evaluated",
+  "audited_report_sha256": "b5c07d7a45a91a99913982e1dc79825d2baaa906d29d86b4ba6fc36b684dbd02",
+  "files_sha256": {
+    "evaluation.log": "5b198c22c8e6b09729db9f389c382abeadb5c1b3ad27f90381291a894d67d791",
+    "live.json": "b5c07d7a45a91a99913982e1dc79825d2baaa906d29d86b4ba6fc36b684dbd02",
+    "live.md": "252ed8e30b37fd1fa4eb9b73ab9da251ef9bce079094c264a48577c1fd15a33a",
+    "observed-model-metadata.json": "3ba66be0195be94e09411c4cb7029893bcd1b32b96da0d551fc38ce52236bae1",
+    "runtime/ollama-version.json": "1bf054cfc3998de40a06f187d9cb14e745af629ca514d10f2806f5db8cdaca96",
+    "runtime/runtime-audit.json": "eea375cdfb98e74917eca6cc07e35502df9bc7904936496767d605a09c1ab041",
+    "runtime/runtime-container.json": "c394658632fc590956048f0594e099dffdcd1f7ae28dc17d92040eab1244cf98",
+    "runtime/runtime-image.json": "4140f4b2e0efa9f1d5c734e29fa618a98d473ad1232bef1e41c5ccfd077454a1"
+  }
+}

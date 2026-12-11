@@ -26,14 +26,14 @@ jobs:
           sudo apt-get install -y poppler-utils
           command -v pdfinfo
           command -v pdftotext
-      - name: Verify immutable selector v10 and explicit bibliography CI extension
+      - name: Verify composed selector v11.1 and both preserved source checkpoints
         id: selector-preflight
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          python -m bibliography_tools.ci_extension --historical-tests integration
-          python -m unittest bibliography_tools.test_ci_extension -v
-          python -m bibliography_tools.ci_extension --output build/rag-evaluation/challenge-preflight.json
+          python -m completion_tools.scope history --scope main --tests integration --output build/completion/historical-main.json
+          python -m unittest completion_tools.test_scope completion_tools.test_runner -v
+          python -m completion_tools.scope verify --output build/rag-evaluation/challenge-preflight.json
       - name: Graph and claim unit tests
         id: graph-unit
         run: |
@@ -247,6 +247,9 @@ jobs:
           name: keum-integration
           path: |
             build/knowledge/
+            build/completion/
+            data/completion_2026-12-10/current-scope.json
+            data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json
             build/research/
             build/runtime/
             build/rag-evaluation/

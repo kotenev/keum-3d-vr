@@ -1,0 +1,88 @@
+{
+  "schema": "keum.selector-v11-runtime-feasibility.v1",
+  "observed_at": "2026-12-08T09:20:17.490438+00:00",
+  "status": "blocked_local_runtime_prerequisites",
+  "plan_sha256": "ff22d0021277aab6f64e88d0b3dfd12eeedb6533c0226368d2e1cbf0c3b82c55",
+  "candidate_code_changed": false,
+  "historical_data_changed": false,
+  "docker_client_tools_downloaded": true,
+  "docker_daemon_started": false,
+  "runtime_image_pulled": false,
+  "model_weights_downloaded": false,
+  "model_inference_performed": false,
+  "warmup_performed": false,
+  "scheduled_attempts": 60,
+  "attempts_started": 0,
+  "exact_runtime_image": "ollama/ollama@sha256:41533952898761147bfd18506b99c9a0481121ac9a2d9c006c9c53a8e9153535",
+  "expected_model_identity": {
+    "name": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "expected_ollama_version_observed_in_historical_evidence": "0.40.20",
+  "blockers": [
+    "Official dockerd-rootless-setuptool.sh check exited 1: missing newuidmap/newgidmap, iptables and ip_tables module.",
+    "No host sudo; existing processes have NoNewPrivs=1 and no host capabilities. No security setting was changed.",
+    "gh CLI has no authenticated GitHub host; available GitHub connector tools have no workflow dispatch operation."
+  ],
+  "network_and_resource_findings": [
+    "Single-self-UID user/mount/network namespace creation succeeds; it does not supply the multiple-UID rootless Docker prerequisites.",
+    "Official Docker static download, Docker public registry and pinned Ollama manifest are reachable.",
+    "9 CPU, about 9.7 GiB RAM and approximately 17 GiB free disk at initial check.",
+    "Pinned amd64 Ollama OCI manifest has 3,471,049,429 compressed layer bytes; runtime/model layers were not downloaded."
+  ],
+  "historical_latency_sources": [
+    {
+      "source": "data/selector_v10_ci_2026-12-07/rag/16094106793/members/build/current-rag/inference/live.json",
+      "case_count": 60,
+      "summed_case_latency_seconds": 572.291158
+    },
+    {
+      "source": "data/selector_v10_ci_2026-12-07/rag/16093876698/members/build/current-rag/inference/live.json",
+      "case_count": 60,
+      "summed_case_latency_seconds": 546.325771
+    },
+    {
+      "source": "data/selector_v10_ci_2026-12-07/integration/16094912375/members/home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/live.json",
+      "case_count": 32,
+      "summed_case_latency_seconds": 250.663266
+    },
+    {
+      "source": "data/selector_v10_ci_2026-12-07/integration/16094912375/members/home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/holdout-live.json",
+      "case_count": 28,
+      "summed_case_latency_seconds": 322.986426
+    },
+    {
+      "source": "data/selector_v10_ci_2026-12-07/integration/16094912375/members/home/runner/work/keum-3d-vr/keum-3d-vr/build/rag-evaluation/challenge-live.json",
+      "case_count": 36,
+      "summed_case_latency_seconds": 361.455018
+    }
+  ],
+  "runtime_estimates": {
+    "basis": "sum of retained v10 case latencies, not measurement on this host",
+    "estimated_sixty_attempt_hours_at_original_speed": 6.845738796666667,
+    "sum_registered_evaluation_budgets_hours": 19.2,
+    "excludes": [
+      "setup",
+      "model download",
+      "warmups",
+      "audit overhead"
+    ],
+    "github_hosted_job_limit_hours": 6,
+    "github_self_hosted_job_limit_days": 5,
+    "same_host_required_by_current_plan": true
+  },
+  "recommended_execution_path": "Use an already authorized Docker-capable persistent runner for the complete sequential 60-attempt plan. Do not silently spread this plan across hosted matrix jobs because its auditor requires one host fingerprint and complete global order. A changed design needs a new preregistration while preserving this original plan.",
+  "missing_runner_requirements": [
+    "Isolate baseline/candidate source snapshots and verify each implementation hash against the registered plan.",
+    "Capture actual per-attempt runtime Docker inspect/API evidence and pinned model metadata.",
+    "Perform one identical unscored warmup before each scheduled attempt; keep case order, budgets, generation settings and original gates.",
+    "Execute all 60 slots in exact order with no retries/replacements/best-of; preserve failed attempts and partial diagnostics.",
+    "Write exclusive per-attempt artifacts with timestamps and SHA256; incrementally retain ledger and same-host fingerprint.",
+    "Run frozen validate-attempts after completion and separate exact-source policy audit; no causal claims for individual edits."
+  ],
+  "sources": {
+    "docker_rootless_prerequisites": "https://docs.docker.com/engine/security/rootless/",
+    "rootlesskit_no_new_privs_discussion": "https://github.com/rootless-containers/rootlesskit/issues/551",
+    "github_actions_limits": "https://docs.github.com/en/actions/reference/limits"
+  }
+}

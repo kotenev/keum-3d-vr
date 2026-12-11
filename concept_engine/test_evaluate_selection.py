@@ -1,11 +1,13 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from evaluate_selection import (check_gates, digest, evaluate, load_benchmark, markdown_report,
-                                model_identity, registry_text, score_ids)
+from evaluate_selection import (QUALITY_GATES, authorize_benchmark_evaluation, check_gates, digest, evaluate,
+                                governed_evaluation_controls, load_benchmark, markdown_report,
+                                model_identity, new_evaluation_output, registry_text, score_ids)
 from knowledge_graph import ROOT, build
 from knowledge_platform import LLMUnavailable
 
@@ -33,6 +35,95 @@ class SelectionEvaluationTests(unittest.TestCase):
         self.assertIsNone(report["selection_quality"])
         self.assertEqual(report["cases"][0]["returned_evidence_scores"]["exact_match"], 1)
         self.assertIsNone(report["cases"][0]["selection_scores"])
+
+    def test_proposed_holdout_cannot_reach_retrieval_or_inference(self):
+        benchmark = self.benchmark()
+        benchmark.update(version="v11-prospective-bilingual-synthetic", annotation_status="proposed_draft",
+                         evaluation_status="blocked_pending_independent_review")
+        for status in (benchmark["evaluation_status"], "reviewed_frozen_for_first_use", ""):
+            benchmark["evaluation_status"] = status
+            for mode in ("offline", "live", "replay"):
+                with self.subTest(status=status, mode=mode), patch("evaluate_selection.retrieve") as retrieval, \
+                     patch("evaluate_selection.select_evidence") as selector, self.assertRaisesRegex(ValueError, "blocked"):
+                    evaluate(self.graph, benchmark, mode=mode)
+                retrieval.assert_not_called()
+                selector.assert_not_called()
+
+    def test_reviewed_successor_needs_bound_preflight_and_current_freeze(self):
+        benchmark = self.benchmark()
+        benchmark.update(version="v11-prospective-bilingual-reviewed-synthetic",
+                         evaluation_status="reviewed_frozen_for_first_use",
+                         annotation_status="independently_human_reviewed_registry_relevance",
+                         independent_human_validation=True, gold_review_result_sha256="a" * 64,
+                         pre_registration={"implementation_digest_sha256": "b" * 64})
+        for case in benchmark["cases"]:
+            case["gold_review"] = {"status": "reviewed", "requires_blinded_independent_review": True}
+        authorization = {"status": "eligible_for_first_scoring_by_attestation",
+                         "benchmark_sha256": digest(benchmark), "review_result_sha256": "a" * 64,
+                         "implementation_digest_sha256": "b" * 64}
+        with self.assertRaisesRegex(ValueError, "authorization"):
+            authorize_benchmark_evaluation(benchmark)
+        with patch("validation.current_rag.verify", return_value={"implementation_digest_sha256": "changed"}), \
+             self.assertRaisesRegex(ValueError, "current frozen implementation"):
+            authorize_benchmark_evaluation(benchmark, authorization)
+        with patch("validation.current_rag.verify", return_value={"implementation_digest_sha256": "b" * 64}):
+            authorize_benchmark_evaluation(benchmark, authorization)
+        authorization["benchmark_sha256"] = "different"
+        with self.assertRaisesRegex(ValueError, "authorization"):
+            authorize_benchmark_evaluation(benchmark, authorization)
+
+    def test_governed_scoring_rejects_subset_retrieval_and_budget_overrides(self):
+        benchmark = self.benchmark()
+        benchmark["pre_registration"] = {"case_count": 2, "retrieval": "lexical", "k": 8,
+            "evaluation_timeout_seconds": 1800, "request_timeout_seconds": 60,
+            "thresholds": {name: 0.5 for name in QUALITY_GATES}}
+        valid = dict(mode="offline", retrieval="lexical", k=8, suite="full", limit=None,
+                     timeout=1800, request_timeout=60)
+        for field, value in (("limit", 1), ("suite", "subset"), ("retrieval", "fixture"),
+                             ("k", 1), ("timeout", None), ("request_timeout", 120)):
+            with self.subTest(field=field), patch("evaluate_selection.authorize_benchmark_evaluation", return_value=True), \
+                 patch("evaluate_selection.retrieve") as retrieval, self.assertRaisesRegex(ValueError, "complete preregistered"):
+                evaluate(self.graph, benchmark, **{**valid, field: value})
+            retrieval.assert_not_called()
+        governed_evaluation_controls(benchmark, **valid, metadata=None)
+        benchmark["cases"][0]["suites"] = ["excluded"]
+        with self.assertRaisesRegex(ValueError, "complete preregistered"):
+            governed_evaluation_controls(benchmark, **valid, metadata=None)
+        benchmark["cases"][0]["suites"] = ["full"]
+        benchmark["pre_registration"]["thresholds"].pop("min_exact_match")
+        with self.assertRaisesRegex(ValueError, "quality gates"):
+            governed_evaluation_controls(benchmark, **valid, metadata=None)
+
+    def test_governed_live_uses_original_format_model_and_real_selector_path(self):
+        benchmark = self.benchmark()
+        benchmark["pre_registration"] = {"case_count": 2, "retrieval": "lexical", "k": 8,
+            "evaluation_timeout_seconds": 1800, "request_timeout_seconds": 60,
+            "thresholds": {name: 0.5 for name in QUALITY_GATES}, "model": "synthetic", "model_digest": "d" * 64}
+        valid = dict(mode="live", retrieval="lexical", k=8, suite="full", limit=None,
+                     timeout=1800, request_timeout=60)
+        metadata = {"models": [{"name": "synthetic", "digest": "d" * 64}]}
+        with patch.dict(os.environ, {"KEUM_LLM_MODEL": "synthetic", "KEUM_LLM_RETRIES": "0",
+                                     "KEUM_LLM_RESPONSE_FORMAT": "json_object"}):
+            with self.assertRaisesRegex(ValueError, "JSON schema"):
+                governed_evaluation_controls(benchmark, **valid, metadata=metadata)
+        with patch("evaluate_selection.authorize_benchmark_evaluation", return_value=True), \
+             patch("evaluate_selection.governed_evaluation_controls"), \
+             patch("evaluate_selection.retrieve") as retrieval, self.assertRaisesRegex(ValueError, "custom selector"):
+            evaluate(self.graph, benchmark, **valid, selector=lambda _: '{"concept_ids":[]}')
+        retrieval.assert_not_called()
+
+    def test_new_reports_cannot_overwrite_json_markdown_or_historical_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "run.json"
+            self.assertEqual(new_evaluation_output(output), output)
+            for existing in (output, output.with_suffix(".md")):
+                existing.write_text("retained result")
+                with self.assertRaisesRegex(ValueError, "Preserve existing evaluation"):
+                    new_evaluation_output(output)
+                self.assertEqual(existing.read_text(), "retained result")
+                existing.unlink()
+        with self.assertRaisesRegex(ValueError, "preserving frozen inputs"):
+            new_evaluation_output(ROOT / "data/selector_v10_ci_2026-12-07/new-result.json")
 
     def test_valid_selection_and_abstention_score_perfectly(self):
         responses = {"positive": '{"concept_ids":["concept:2"]}', "negative": '{"concept_ids":[]}'}

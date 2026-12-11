@@ -1,0 +1,40 @@
+{
+  "schema": "keum.carbon-followup-source-correction.v1",
+  "source_url": "https://acp.copernicus.org/articles/25/3481/2025/index.html",
+  "source_doi": "10.5194/acp-25-3481-2025",
+  "source_locator": "Section3.1, Table2 and discussion of collisional efficiencies of N2 and O2",
+  "interpretation": "The 2006 pure-N2 pressure expression is applied to an N2-equivalent dry-air density, using the published N2/O2 equal-efficiency approximation. No coefficient was fitted to the box or observations.",
+  "before": "N2-only collider: omitted O2 stabilization in the new dry-air box",
+  "after": "Generic M with the explicitly prescribed total dry-air density; retained effective H+CO2 products under excess O2",
+  "archived_runs_preserved": true,
+  "archived_code_executed": false,
+  "retained_atmospheric_solver_changed": false,
+  "new_carbon_box_collider_model_changed": true,
+  "carbon_parameter_points_per_stage": 4,
+  "physical_box_executions_all_stages": 16,
+  "stages": {
+    "carbon-initial": {
+      "plan_sha256": "6a60b76647bfff5a157b154a806d175ec0c30aeae1cecd5f8af8aff751b77081",
+      "driver_sha256": "d4bc0133463eae4236ccc4b4b82e033b3582a0d60a32c4142ef6f105886e5afe"
+    },
+    "carbon-n2-only": {
+      "plan_sha256": "3afba8e05e2be8598bb5f7259f3a294aaeb7e690d942e533cba505adef9801d0",
+      "driver_sha256": "42b4372b7ae19095217a93ba160bf781bd41ec61d9be230cbe5907ed13e18a2b"
+    },
+    "carbon-before-real-input-guard": {
+      "plan_sha256": "e5ee705953c9b08c8c795c3062ae5c58d22e1710eadaafa26fe5aba0f3af4f1a",
+      "driver_sha256": "e96ffc11678d769d883c82502604ae0a6ec3d3e85a7bb19ab8918d268846bc08"
+    },
+    "carbon": {
+      "plan_sha256": "75c4f58f4114b0e0f2c8463da94d8ad6d3abe12c13174d8cacf7095b8a1599fd",
+      "driver_sha256": "5c599f229201db953b29635893c6eaa66b238bd0af7bfe8992e7fab3ea6db239"
+    }
+  },
+  "co2_comparison_light_half_step_m3": {
+    "N2_only": 195419065588513.94,
+    "N2_equivalent_air": 211544309926244.34
+  },
+  "scientific_acceptance_threshold_changed": false,
+  "independent_experiments_claimed": 0,
+  "final_input_guard_history": "carbon-real-input-guard-history.json"
+}

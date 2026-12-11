@@ -1,0 +1,40 @@
+{
+  "schema": "keum.frozen-rag-protocol.v1",
+  "prepared_at": "2026-12-06T15:41:44.758892+00:00",
+  "baseline_commit": "552de37a0c26fb2d666c5a82ea12a2b01dc13461",
+  "implementation_manifest": "data/rag_selection_policy_freeze_2026-12-06-retrieval.json",
+  "implementation_manifest_sha256": "85b7471c7b0bbb5eafa75ef2ef3760962931427a9c8e9522ff0d97ac45b551a1",
+  "harness_sha256": "677d273ff56dd7215a2928c1f358af7f72019a6bf8a765e9157c12676babbd75",
+  "harness_dependencies_sha256": {
+    "validation/rag_regression.py": "dada3ac2b7fdef54838cf91a72d6d8c8fbd5d8bda8b4c671e2d11942e30c2206"
+  },
+  "author_packet_sha256": "90cfac202e85752d286cf90a1265632f9dfce2ba13c7149af10dd2c4812369fc",
+  "case_count": 60,
+  "language_counts": {
+    "ru": 30,
+    "en": 30
+  },
+  "kind_counts": {
+    "single": 32,
+    "multi": 8,
+    "abstain": 20
+  },
+  "minimum_distinct_positive_targets": 48,
+  "retrieval": "lexical",
+  "k": 8,
+  "thresholds": {
+    "min_exact_match": 0.75,
+    "min_end_to_end_exact_match": 0.85,
+    "max_invalid_rate": 0.02,
+    "max_unavailable_rate": 0.0,
+    "max_fallback_rate": 0.0,
+    "min_correct_abstention_rate": 0.85,
+    "max_false_abstention_rate": 0.1
+  },
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "evaluation_timeout_seconds": 1800,
+  "request_timeout_seconds": 60,
+  "independent_human_validation": false,
+  "isolation": "A separately started AI author sees only this protocol and author packet; operator attestation."
+}

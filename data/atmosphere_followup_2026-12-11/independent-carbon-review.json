@@ -1,0 +1,36 @@
+{
+  "schema": "keum.targeted-carbon-source-review.v1",
+  "review_method": "independent_ai_agent_read_only_source_review",
+  "independent_human_review": false,
+  "reviewed_code_sha256": "5c599f229201db953b29635893c6eaa66b238bd0af7bfe8992e7fab3ea6db239",
+  "reviewed_table_sha256": "03a2642aa02b95e73e9223185011b19078f09c8f56c16aabcbef343c97945b59",
+  "review_scope": [
+    "CO+OH coefficient SI conversion and one multiplication by prescribed M",
+    "C/H/O balance of newly added channels",
+    "CH3O2 self-reaction event rate and factor-two species loss",
+    "HCHO bin-mean cross sections, units, quantum-yield temperature/pressure and band edges"
+  ],
+  "targeted_review_blocking_findings": [],
+  "findings": [
+    "1.44e-13 cm3 molecule-1 s-1 becomes 1.44e-19 m3 molecule-1 s-1; 4.2e19 cm-3 becomes 4.2e25 m-3, so the pressure increment coefficient has m6 molecule-2 s-1 units.",
+    "The existing kinetics engine multiplies the third-body coefficient by the prescribed M once. Equal N2/O2 stabilization in dry air is explicitly supported by the 2025 paper section3.1.",
+    "The evaluated 2006 recommendation defines CH3O2 loss as 2k[CH3O2]^2. The event rate kR^2 with stoichiometric coefficient -2 is correct without an extra factorial.",
+    "Both implemented self-reaction channels match the preferred recommendation; its page3916 reports no convincing third-channel contribution.",
+    "HCHO 1nm bin means convert from 1e-21 cm2 to 1e-25 m2. The retained yields apply at 298K and1bar, the integration is explicitly limited to240-360nm and both end half-bins are handled."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://acp.copernicus.org/articles/6/3625/2006/acp-6-3625-2006.pdf",
+      "locators": [
+        "II.A2.12",
+        "II.A6.139 pp.3914-3916",
+        "II.A8.197 pp.3996-3997"
+      ]
+    },
+    {
+      "url": "https://acp.copernicus.org/articles/25/3481/2025/",
+      "locator": "Section3.1 discussion after Table2"
+    }
+  ],
+  "scope_limitations": "Targeted code/source inspection by another AI agent; not independent measurements, whole-mechanism validation, statistical calibration or a human scientific approval."
+}

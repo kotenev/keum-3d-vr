@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "checks": {
+    "five_original_reports_verified": true,
+    "tampered_pipeline_rejected": true,
+    "wrong_source_arm_rejected": true,
+    "failed_attempt_never_promoted": true,
+    "primary_216_and_secondary_215_preserved": true
+  },
+  "auditor_script_sha256": "76962a7bc24561bc8f2cc26d4cd418ecbc41c9d221b331d31d2273edaf1ad81e",
+  "negative_errors": {
+    "negative-tampered-pipeline": "Replay case mismatch: isolated-ai-20261204-001/effective_selected_ids",
+    "negative-v10-report-as-v11-source": "Exact-source implementation differs",
+    "negative-failed-attempt-with-valid-old-report": "Deliberate self-test: a valid historical report cannot promote a failed attempt"
+  },
+  "historical_counts": {
+    "totals": {
+      "baseline": {
+        "planned_attempts": 5,
+        "source_verified_attempts": 5,
+        "source_replay_complete": true,
+        "primary_planned_cases": 216,
+        "primary_observed_cases": 216,
+        "primary_pipeline_exact_observed": 209,
+        "primary_pipeline_exact_rate": 0.9675925925925926,
+        "primary_raw_completed_observed": 215,
+        "primary_raw_exact_observed": 205,
+        "all_original_gates_passed": true,
+        "secondary_excluding_ambiguous_040": {
+          "planned_cases": 215,
+          "observed_cases": 215,
+          "pipeline_exact_observed": 209,
+          "pipeline_exact": 209,
+          "pipeline_exact_rate": 0.9720930232558139,
+          "acceptance_gates_applied": false
+        }
+      },
+      "candidate": {
+        "planned_attempts": 0,
+        "source_verified_attempts": 0,
+        "source_replay_complete": false,
+        "primary_planned_cases": 0,
+        "primary_observed_cases": 0,
+        "primary_pipeline_exact_observed": 0,
+        "primary_pipeline_exact_rate": null,
+        "primary_raw_completed_observed": 0,
+        "primary_raw_exact_observed": 0,
+        "all_original_gates_passed": false,
+        "secondary_excluding_ambiguous_040": {
+          "planned_cases": 0,
+          "observed_cases": 0,
+          "pipeline_exact_observed": 0,
+          "pipeline_exact": null,
+          "pipeline_exact_rate": null,
+          "acceptance_gates_applied": false
+        }
+      }
+    },
+    "blocks": []
+  }
+}

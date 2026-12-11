@@ -1,0 +1,69 @@
+{
+  "schema": "keum.selector-repeat-driver-registration.v1",
+  "registered_at": "2026-12-08T09:38:00.096834+00:00",
+  "plan_sha256": "ff22d0021277aab6f64e88d0b3dfd12eeedb6533c0226368d2e1cbf0c3b82c55",
+  "plan_file_sha256": "d60f32181f769414fdc98366a466f26fa351372daee9fc5cff7ee214ef37a042",
+  "driver_files_sha256": {
+    "scripts/selector_v11_repeats.py": "b2cb8739385e9c08f91a8d50bab2871afdb344985f2f7acec0986b7e9c23d669",
+    "scripts/test_selector_v11_repeats.py": "15312c13d6d8d558870e55c935e4c01daa6d098e5ad1053bbe585066f2c943d5",
+    "scripts/README-selector-v11-repeats.md": "0a2adaa44c939de65133f09c7808ee37b4927e0fbe49e733ed8d27d1a1f439bb",
+    "evidence_tools/selector_v11_protocol.py": "5438f7fe4168742e5deb35107e86b60a0ce543a7d269b8e080f64561260a5df2"
+  },
+  "selector_freeze_sha256": "2bae15be649083a49bb3ea15e3c485c43479eeb5afe41e2d37391b0abb235383",
+  "candidate_implementation_digest_sha256": "d0f47899fc6aaf10a9dd3081f1259e260eef52249906ea4e934109085b0d3b54",
+  "selector_freeze_replaced": false,
+  "baseline_revision": "9cc4f8b27161720d45e0638bfa0546e776990767",
+  "candidate_frozen_checkpoint": "161515c188f32443c50968b26d1cd904ff41deb1",
+  "observed_checkout_refs": {
+    "baseline": "9cc4f8b27161720d45e0638bfa0546e776990767",
+    "candidate": "161515c188f32443c50968b26d1cd904ff41deb1"
+  },
+  "source_directories": {
+    "baseline": "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/baseline-v10",
+    "candidate": "/workspace/scratch/1938810f7b42/keum-3d-vr"
+  },
+  "original_output_directory": "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/driver-preflight-03",
+  "candidate_binding": "Actual frozen file bytes; no remote or published commit is required",
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "executable_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "version": "Python 3.12.16"
+  },
+  "endpoint": "http://127.0.0.1:11434",
+  "docker": "docker",
+  "container": "keum-selector-v11-ollama",
+  "warmup": {
+    "path": "/api/generate",
+    "payload": {
+      "model": "qwen2.5:3b",
+      "prompt": "Ready",
+      "stream": false,
+      "keep_alive": "40m",
+      "options": {
+        "num_predict": 4,
+        "temperature": 0
+      }
+    },
+    "timeout_seconds": 180,
+    "count_per_attempt": 1,
+    "scored": false,
+    "retries": 0
+  },
+  "environment_controls": {
+    "KEUM_LLM_RETRIES": "0",
+    "KEUM_LLM_RESPONSE_FORMAT": "json_schema",
+    "KEUM_LLM_TIMEOUT": "60",
+    "KEUM_LLM_MAX_TOKENS": "96",
+    "inherited_KEUM_LLM_variables": "removed_before_explicit_controls"
+  },
+  "execution_controls": {
+    "schedule": "original_exact_order",
+    "same_host": true,
+    "automatic_retries": 0,
+    "resume": "not_supported",
+    "quality_failures": "retain_and_continue",
+    "interruption": "retain_and_stop_incomplete"
+  },
+  "independent_human_validation": false,
+  "model_seed_control": "not_supported_by_existing_evaluator_do_not_claim_seeded_inference"
+}

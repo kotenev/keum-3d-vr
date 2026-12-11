@@ -1,0 +1,52 @@
+name: KEUM first isolated RAG evidence replay
+on:
+  pull_request:
+    paths:
+      - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'validation/frozen_rag_archive.py'
+      - 'validation/test_frozen_rag_archive.py'
+      - '.github/workflows/frozen-rag-next.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preserved-first-result:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 552de37a0c26fb2d666c5a82ea12a2b01dc13461
+          path: build/first-isolated-baseline
+      - name: Verify sealed first-run bytes and replay with the exact original implementation
+        run: |
+          python -m unittest validation.test_frozen_rag_archive -v
+          python -m validation.frozen_rag_archive verify \
+            --package data/isolated_rag_first_run_2026-12-06 \
+            --baseline build/first-isolated-baseline \
+            --output build/first-isolated-replay/report.json
+      - name: Keep the original quality failure visible and separate from integrity
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path('build/first-isolated-replay/report.json').read_text())
+          assert result['status'] == 'original_evidence_verified'
+          assert result['original_result']['original_gate_status'] == 'failed', 'Historical failure must not be rewritten'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Original isolated quality result: FAILED\n\n')
+              summary.write('Integrity and recorded-response replay passed. This is not a new inference or a quality pass.\n\n')
+              summary.write('Current quality is evaluated separately by both **KEUM current exposed RAG regressions** jobs, with the original cases and thresholds.\n')
+          PY
+      - name: Preserve the original outcome and replay evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: first-isolated-rag-evidence-replay
+          path: build/first-isolated-replay/
+          retention-days: 30

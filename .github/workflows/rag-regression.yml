@@ -8,6 +8,9 @@ on:
       - 'validation/test_current_rag.py'
       - 'ci_support/**'
       - 'bibliography_tools/**'
+      - 'completion_tools/**'
+      - 'data/completion_2026-12-10/**'
+      - 'data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json'
       - 'data/bibliography_remediation_2026-12-10/**'
       - 'data/atmosphere_ci_2026-12-08/rag-workflow-extension*.json'
       - 'data/rag_selection_policy_freeze_2026-12-07-selector-v10.json'
@@ -37,12 +40,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.11'
-      - name: Verify frozen selector v10 with explicit bibliography CI extension
+      - name: Verify composed v11.1 and preserve original source-specific checks
         run: |
-          python -m bibliography_tools.ci_extension --historical-tests regression
-          python -m unittest bibliography_tools.test_ci_extension -v
-          python -m bibliography_tools.ci_extension --output build/current-rag/preflight.json
-          python -m bibliography_tools.rag_runner offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
+          python -m completion_tools.scope history --scope main --tests regression --output build/current-rag/historical-main.json
+          python -m unittest completion_tools.test_scope completion_tools.test_runner -v
+          python -m completion_tools.scope verify --output build/current-rag/preflight.json
+          python -m completion_tools.rag_runner offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
       - name: Start exact runtime and observe its installed model
         run: |
           runtime_image=$(python -c 'from knowledge_service.runtime_state import DEFAULT_OLLAMA_IMAGE; print(DEFAULT_OLLAMA_IMAGE)')
@@ -57,7 +60,7 @@ jobs:
           curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/current-rag/warmup.json
       - name: Evaluate every case with its original strict thresholds
         run: >-
-          python -m bibliography_tools.rag_runner run
+          python -m completion_tools.rag_runner run
           --suite ${{ matrix.suite }}
           --output build/current-rag/inference
           --observed-metadata build/current-rag/observed-model-metadata.json
@@ -81,6 +84,9 @@ jobs:
             data/atmosphere_ci_2026-12-08/rag-workflow-extension-v2.json
             ci_support/
             bibliography_tools/
+            completion_tools/
+            data/completion_2026-12-10/current-scope.json
+            data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json
             data/bibliography_remediation_2026-12-10/ci-extension.json
             build/current-rag/
           retention-days: 30

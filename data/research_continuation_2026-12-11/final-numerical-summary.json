@@ -1,0 +1,95 @@
+{
+  "schema": "keum.research-continuation-numerical-summary.v1",
+  "scope": "Seven-task 20-second exterior column campaign; diagnostic replay, not an observational validation or mathematical proof",
+  "canonical_reports_sha256": {
+    "data/ozone_resolved_2026-12-11/report.json": "21d2e26390d423d6f5969ad6758ea6580401303f3dabe6fdfdcbd8ce2afc2558",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/report.json": "716c993a8c4807f423e372798e3b8bf18c057db3834ce5350020d61adcab4c74",
+    "data/ozone_continuous_profile_2026-12-11/report.json": "2ddc546e12363a0214e03f7d7e182796c54c881b91b07dcb4123629f4af48067",
+    "data/ozone_resolved_2026-12-11/independent-recovery-audit.json": "69f4cafb60568fe272e4598f8146425f596c9856c52dc3c36046a507b2596233"
+  },
+  "completed_tasks": 7,
+  "reused_grid_runs": 2,
+  "all_required_recovery_tasks_verified": true,
+  "backend_equivalence_passed": true,
+  "column": {
+    "values_m2": [
+      1.0148002118651453e+23,
+      1.0147994043570764e+23,
+      1.0147992904018412e+23,
+      1.014799240164588e+23
+    ],
+    "observed_orders": [
+      2.8250094719605467,
+      1.181637714634384
+    ],
+    "relative_order_spread": 0.5817225654063625,
+    "conditional_convergence_gate_passed": false,
+    "reason": "observed_orders_inconsistent",
+    "finest_conditional_GCI_relative": 4.878874400252057e-08
+  },
+  "fixed76": {
+    "observed_orders": [
+      1.9622705444500077,
+      1.995628839729194
+    ],
+    "relative_order_spread": 0.01671568110015534,
+    "relative_L1": [
+      4.932828896796199e-06,
+      1.265883697181391e-06,
+      3.174312558624664e-07
+    ],
+    "height_gate_passed": true,
+    "combined_scalar_fixed76_and_controls_passed": false
+  },
+  "continuous_profile": {
+    "observed_orders": [
+      1.0071629412375602,
+      0.987356343979777
+    ],
+    "relative_order_spread": 0.01966573276956129,
+    "relative_L1": [
+      0.0434706918172626,
+      0.021627700397723295,
+      0.010909038898906468
+    ],
+    "height_gate_passed": true,
+    "profile_and_controls_passed": true,
+    "combined_scalar_and_profile_passed": false,
+    "initial_orders": [
+      1.007113569008533,
+      0.9871733398604687
+    ],
+    "initial_relative_L1": [
+      0.04344943047169509,
+      0.021617859745001564,
+      0.010905457978076686
+    ]
+  },
+  "sensitivity_controls": {
+    "time-control": {
+      "scalar_relative_change": 0.00310147668512563,
+      "scalar_control_passed": true,
+      "full_profile_difference_relative_change": 1.5477345037458268e-06,
+      "full_profile_control_passed": true,
+      "per_grid_full_shifts_relative_to_column": {
+        "16": 3.800021072280198e-07,
+        "32": 3.8220625874641354e-07
+      },
+      "per_grid_full_shifts_have_acceptance_threshold": false
+    },
+    "ode-control": {
+      "scalar_relative_change": 3.6668770690449878e-06,
+      "scalar_control_passed": true,
+      "full_profile_difference_relative_change": 4.0347453933446145e-10,
+      "full_profile_control_passed": true,
+      "per_grid_full_shifts_relative_to_column": {
+        "16": 1.062657804823656e-11,
+        "32": 1.1435841761116017e-11
+      },
+      "per_grid_full_shifts_have_acceptance_threshold": false
+    }
+  },
+  "observational_validation": false,
+  "full_multidimensional_convergence_established": false,
+  "rigorous_error_bound": false
+}

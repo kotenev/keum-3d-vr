@@ -1,0 +1,106 @@
+{
+  "schema": "keum.fresh-checkout-verification.v1",
+  "snapshot": {
+    "commit": "293646887ef8ddfb65b465448d497b973599678a",
+    "tree": "606f133ae1bd9eba022b998a06e927a1aeb094b1",
+    "scope": "Local data verification snapshot before final documentation and verification logs",
+    "source_root": "/workspace/scratch/1556cbf09140/keum-3d-vr",
+    "verification_checkout": "/workspace/scratch/c037aa8ddd6f/keum-publication-check",
+    "expected_missing_payload_locations": 12
+  },
+  "initial_missing_payload_locations": 12,
+  "checks": [
+    {
+      "name": "storage-restoration",
+      "args": [
+        "-S",
+        "-m",
+        "research_tools.ozone_evidence_storage",
+        "restore",
+        "--directory",
+        "data/ozone_resolved_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T12:10:59.496628+00:00",
+      "seconds": 12.993548130998533,
+      "returncode": 0,
+      "stdout_sha256": "5524be0e01663e6e642892110d47e71e23132559a6952f3dc5d1352ad4405bdb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fixed-grid-verification",
+      "args": [
+        "-S",
+        "-m",
+        "research_tools.independent_ozone_refinement_audit",
+        "verify",
+        "--directory",
+        "data/ozone_resolved_fixed_grid_audit_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T12:11:12.490842+00:00",
+      "seconds": 21.891120533000503,
+      "returncode": 0,
+      "stdout_sha256": "0c1f83cc602eb1623d56e8d179adb1736505fa1e9145dbbcef91b908249e7d2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "continuous-profile-verification",
+      "args": [
+        "-S",
+        "-m",
+        "research_tools.independent_ozone_continuous_profile",
+        "verify",
+        "--directory",
+        "data/ozone_continuous_profile_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T12:11:34.386655+00:00",
+      "seconds": 20.491505075999157,
+      "returncode": 0,
+      "stdout_sha256": "6edc33c9614951f21b73c4e31af7fe6e01d75b3fb40425c07ae2d3bae0d1b159",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "recovery-verification",
+      "args": [
+        "-S",
+        "-m",
+        "research_tools.independent_ozone_recovery_audit",
+        "--directory",
+        "data/ozone_resolved_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T12:11:54.880265+00:00",
+      "seconds": 4.383061378999628,
+      "returncode": 0,
+      "stdout_sha256": "5a9ff111b5cfb34e24f2c5c64cbfcb19989b1685b3170f2d88afd6fc56fa4a4a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "figure-verification",
+      "args": [
+        "-m",
+        "research_tools.plot_ozone_continuation",
+        "verify",
+        "--directory",
+        "data/ozone_continuous_profile_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T12:11:59.267228+00:00",
+      "seconds": 0.11158023499956471,
+      "returncode": 0,
+      "stdout_sha256": "56f7bbc4505a368aa2b7c3ab4976c2b6b6a01f2f104eb52d7099dc24d14a25e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_checks_passed": true,
+  "tail_assertions": {
+    "restored_locations_equal_initial_missing_locations": true,
+    "canonical_asset_equals_figure": true,
+    "tracked_tree_unchanged": true
+  },
+  "completed_at_utc": "2026-12-11T12:12:54.668871+00:00",
+  "scientific_bindings_sha256": {
+    "data/ozone_resolved_2026-12-11/plan.json": "5fd18ffd666d725be31f351aae711ff8803dbb89fa076fcd162bb79803d68ec3",
+    "data/ozone_resolved_2026-12-11/storage/payload-index.json": "27021a134c97ca219d3ce97b9ea19342e8a7babe03e572591ac046c89c973d01",
+    "data/ozone_resolved_2026-12-11/report.json": "21d2e26390d423d6f5969ad6758ea6580401303f3dabe6fdfdcbd8ce2afc2558",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/report.json": "716c993a8c4807f423e372798e3b8bf18c057db3834ce5350020d61adcab4c74",
+    "data/ozone_continuous_profile_2026-12-11/report.json": "2ddc546e12363a0214e03f7d7e182796c54c881b91b07dcb4123629f4af48067"
+  }
+}

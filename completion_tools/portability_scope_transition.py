@@ -42,7 +42,7 @@ IMMUTABLE_FILES_SHA256 = {
     ARCHIVED_WORKFLOW: OLD_WORKFLOW_SHA256,
     PROVENANCE_MANIFEST: "8164116b710f5f80616e1b6e58a67daa5789fef3a5fac07990a5702cc57d73ee",
 }
-NEW_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-11-portability.json"
+NEW_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-11-portability-v2.json"
 SCHEMA = "keum.portability-scope-transition.v1"
 
 

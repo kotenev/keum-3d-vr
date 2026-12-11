@@ -1,7 +1,7 @@
 """Finite-campaign arithmetic portability audit, without production solver calls.
 
 Archived bytes, plan, source hashes and semantic flags stay exact. Only the
-documented 1-D mass reductions and nine-cell spectral diagnostics may differ.
+documented 1-D mass reductions and certified reference diagnostics may differ.
 Bounds depend on actual operands, operation counts and eigenpair residuals;
 they are not fitted to a platform discrepancy or a physical acceptance limit.
 This is an arithmetic portability envelope, not a strict physical-error bound.
@@ -25,7 +25,7 @@ import numpy as np
 from . import atmosphere_transport_benchmarks as frozen
 from .independent_time_height_audit import strict_json, safe_path
 
-SCHEMA = "keum.independent-transport-arithmetic-audit.v1"
+SCHEMA = "keum.independent-transport-arithmetic-audit.v2"
 UNIT_ROUNDOFF = Fraction(1, 2**53)
 # Exact floating reference inputs, independent of the BLAS reduction kernel.
 # This deliberately rejects unreviewed exp/sin/sqrt/assembly input changes.
@@ -34,6 +34,14 @@ PLAN_SHA256 = "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927"
 PUBLISHED_COMMIT = "1fea9a935df171101ee9fafe16de4fb27b245c97"
 MANIFEST_FILE_SHA256 = "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25"
 REPORT_FILE_SHA256 = "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40"
+# Geometry, exponential arguments, invariant trigonometric values and scalar
+# coefficients; exponential outputs are checked independently, not pinned.
+STRATIFIED_INPUTS_SHA256 = {
+    16:"7a4f7257f1055b0f50985cd1326065e5188be1fd8cf66bc709f10ddcadb70461",
+    32:"381d020a5e581e1dce7406972d5d1627c3864d150eedece3fa4b137c24434123",
+    64:"7cea0542a1664cf456f9c23359819bd8e0d4a039fdac195c91f128d41b6f3e60",
+    128:"9fb12ab1adc8cc8eaeca02475e9e9bc2fc20f92101059433b7f77bef30ea3279",
+}
 
 
 def require(condition, message):
@@ -173,12 +181,169 @@ def maximum(intervals):
     return Interval(max(x.lo for x in intervals), max(x.hi for x in intervals))
 
 
-def budget_interval(initial, final, widths, changes):
-    before, after = dot_interval(initial, widths), dot_interval(final, widths)
+def sum_interval_terms(values):
+    values = [as_interval(v) for v in values]
+    require(bool(values), "Empty interval reduction")
+    scale = sum((max(abs(v.lo),abs(v.hi)) for v in values),Fraction())
+    radius = gamma(len(values))*scale
+    return Interval(sum((v.lo for v in values),Fraction())-radius,
+                    sum((v.hi for v in values),Fraction())+radius)
+
+
+def interval_dot(left, right):
+    require(len(left)==len(right) and len(left)>0, "Interval dot-product shape differs")
+    return sum_interval_terms([(as_interval(a)*Interval(b)).rounded()
+                               for a,b in zip(left,right)])
+
+
+def budget_interval(initial, final, widths, changes, initial_enclosures=None):
+    before = (dot_interval(initial,widths) if initial_enclosures is None else
+              interval_dot(initial_enclosures,widths))
+    after = dot_interval(final,widths)
     change = sum_interval(changes)
     numerator = ((after-before).rounded()-change).rounded()
     denominator = maximum([before.absolute(), after.absolute(), Interval(1)])
     return (numerator/denominator).rounded()
+
+
+def faithful_exp(argument, observed):
+    """Check this finite-input exp against its exact binary64 rounding bracket.
+
+    This is a checked local contract, not an assumption that every NumPy/libm
+    implementation is correctly rounded. Either binary64 neighbour of true
+    exp(argument) is permitted; a value beyond those neighbours is rejected.
+    """
+    argument = rational(argument)
+    ideal = Interval(1) if argument==0 else unary(Interval(argument),"exp")
+    lower, upper = float(ideal.lo), float(ideal.hi)
+    if rational(lower)>ideal.lo:
+        lower = math.nextafter(lower,-math.inf)
+    if rational(upper)<ideal.hi:
+        upper = math.nextafter(upper,math.inf)
+    require(lower==upper or math.nextafter(lower,math.inf)==upper,
+            "Decimal exponential enclosure does not resolve adjacent binary64 values")
+    bound = Interval(lower,upper)
+    require(bound.contains(observed),
+            f"Exponential violates checked faithful-rounding contract: argument={float(argument)!r}, "
+            f"observed={observed!r}, bracket=({lower!r}, {upper!r})")
+    return bound
+
+
+def stratified_reference_inputs(cells):
+    require(type(cells) is int and cells in (16,32,64,128), "Unknown stratified reference size")
+    p = frozen.DIFFUSION
+    length, height = p["length_m"],p["density_scale_height_m"]
+    s = np.linspace(0,1,cells+1)
+    edges = length*(s+p["grid_stretch"]*np.sin(2*np.pi*s)/(2*np.pi))
+    a,k = 1/(2*height),np.pi/length
+    rate = p["diffusivity_m2_s"]*(k*k+a*a)
+    inputs = {"cells":cells,"edges":edges.tolist(),"widths":np.diff(edges).tolist(),
+              "a":a,"k":k,"primitive_denominator":a*a+k*k,
+              "background_scale":p["surface_background_m3"]*height,
+              "baseline":p["baseline_mixing_ratio"],
+              "normalization":p["surface_background_m3"]*p["amplitude_mixing_ratio"],
+              "decay_argument":float(-rate*p["duration_s"])}
+    # Keep the exact left/right slices of the frozen recipe. A vector function
+    # may use a different kernel for an array tail than for its full blocks.
+    for name,z in (("left",edges[:-1]),("right",edges[1:])):
+        inputs[name] = {"density_arguments":(-z/height).tolist(),
+                        "primitive_arguments":(-a*z).tolist(),
+                        "sine":np.sin(k*z).tolist(),"cosine":np.cos(k*z).tolist()}
+    return inputs
+
+
+def stratified_envelope(cells):
+    """Propagate faithful exp brackets before the cancelling subtractions.
+
+    The fixed binary64 geometry, exp arguments, sine/cosine values and scalar
+    coefficients define this finite reference contract. Every arithmetic
+    operation after exp is enclosed in the order used by the frozen recipe.
+    The same construction covers initial concentrations and final references.
+    """
+    inputs = stratified_reference_inputs(cells)
+    digest = reference_input_digest(inputs)
+    require(digest==STRATIFIED_INPUTS_SHA256[cells],
+            "Unreviewed stratified reference-input drift")
+    a,k = inputs["a"],inputs["k"]
+    denominator = inputs["primitive_denominator"]
+    widths = np.asarray(inputs["widths"])
+    density,primitive,density_bounds,primitive_bounds = {},{},{},{}
+    for side in ("left","right"):
+        entry = inputs[side]
+        density[side] = np.exp(np.asarray(entry["density_arguments"]))
+        attenuation = np.exp(np.asarray(entry["primitive_arguments"]))
+        density_bounds[side] = [faithful_exp(arg,value) for arg,value in
+                               zip(entry["density_arguments"],density[side])]
+        attenuation_bounds = [faithful_exp(arg,value) for arg,value in
+                              zip(entry["primitive_arguments"],attenuation)]
+        sine,cosine = np.asarray(entry["sine"]),np.asarray(entry["cosine"])
+        primitive[side] = attenuation*(-a*sine-k*cosine)/denominator
+        primitive_bounds[side] = []
+        for exp_bound,s,c in zip(attenuation_bounds,sine,cosine):
+            first = (Interval(-a)*Interval(s)).rounded()
+            second = (Interval(k)*Interval(c)).rounded()
+            oscillation = (first-second).rounded()
+            product = (exp_bound*oscillation).rounded()
+            primitive_bounds[side].append((product/Interval(denominator)).rounded())
+    background = inputs["background_scale"]*(density["left"]-density["right"])/widths
+    perturbation = (primitive["right"]-primitive["left"])/widths
+    background_bounds,perturbation_bounds = [],[]
+    for i,width in enumerate(widths):
+        difference = (density_bounds["left"][i]-density_bounds["right"][i]).rounded()
+        scaled = (Interval(inputs["background_scale"])*difference).rounded()
+        background_bounds.append((scaled/Interval(width)).rounded())
+        difference = (primitive_bounds["right"][i]-primitive_bounds["left"][i]).rounded()
+        perturbation_bounds.append((difference/Interval(width)).rounded())
+    values,bounds = [],[]
+    for argument in (0.,inputs["decay_argument"]):
+        decay = np.exp(argument)
+        decay_bound = faithful_exp(argument,decay)
+        values.append(inputs["baseline"]*background+inputs["normalization"]*decay*perturbation)
+        state = []
+        amplitude = (Interval(inputs["normalization"])*decay_bound).rounded()
+        for base,perturb in zip(background_bounds,perturbation_bounds):
+            baseline = (Interval(inputs["baseline"])*base).rounded()
+            transient = (amplitude*perturb).rounded()
+            state.append((baseline+transient).rounded())
+        bounds.append(state)
+    initial,expected = values
+    initial_bounds,expected_bounds = bounds
+    require(np.array_equal(initial,frozen.stratified_reference(cells,0.)[2]) and
+            np.array_equal(expected,frozen.stratified_reference(cells,frozen.DIFFUSION["duration_s"])[2]),
+            "Certified stratified execution differs from frozen recipe")
+    for state,enclosures in zip(values,bounds):
+        require(all(bound.contains(value) for bound,value in zip(enclosures,state)),
+                "Stratified reference outside its forward-operation enclosure")
+    def radius(state,enclosures):
+        return max(max(abs(bound.lo-rational(value)),abs(bound.hi-rational(value)))
+                   for bound,value in zip(enclosures,state))
+    diagnostics = {"reference_inputs_sha256":digest,"cells":cells,
+                   "checked_exponential_values":4*cells+2,
+                   "elementary_contract":"observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+                   "initial_maximum_enclosure_radius":float(radius(initial,initial_bounds)),
+                   "final_maximum_enclosure_radius":float(radius(expected,expected_bounds)),
+                   "initial_reference_uncertainty_propagated_to_budget":True,
+                   "normalization":inputs["normalization"]}
+    return initial,expected,initial_bounds,expected_bounds,diagnostics
+
+
+def normalized_rms_interval(actual, expected_enclosures, weights, normalization):
+    """The frozen weighted RMS recipe, with reference and reduction uncertainty."""
+    require(len(actual)==len(expected_enclosures)==len(weights) and len(weights)>0 and
+            all(rational(w)>0 for w in weights) and rational(normalization)>0,
+            "Normalized RMS identity differs")
+    terms = []
+    for value,reference,weight in zip(actual,expected_enclosures,weights):
+        difference = (Interval(value)-reference).rounded()
+        magnitude = difference.absolute()
+        square = Interval(magnitude.lo*magnitude.lo,magnitude.hi*magnitude.hi).rounded()
+        terms.append((square*Interval(weight)).rounded())
+    numerator = sum_interval_terms(terms)
+    numerator = Interval(max(Fraction(),numerator.lo),numerator.hi)
+    denominator = sum_interval(weights)
+    average = (numerator/denominator).rounded()
+    average = Interval(max(Fraction(),average.lo),average.hi)
+    return (unary(average,"sqrt").rounded()/Interval(normalization)).rounded()
 
 
 def frobenius_upper(values):
@@ -348,7 +513,8 @@ def bounded_decision(interval, lower=None, upper=None):
 
 def compare_tree(archived, current, envelopes, path="$", differences=None):
     differences = [] if differences is None else differences
-    require(type(archived) is type(current), "Report type differs at "+path)
+    require(type(archived) is type(current), "Report type differs at "+path+
+            f": archived={archived!r}, recomputed={current!r}")
     if isinstance(archived,dict):
         require(archived.keys()==current.keys(), "Report keys differ at "+path)
         for key in archived:
@@ -362,12 +528,14 @@ def compare_tree(archived, current, envelopes, path="$", differences=None):
     elif path in envelopes:
         bound = envelopes[path]
         require(type(archived) is float and bound.contains(archived) and bound.contains(current),
-                "Derived value outside operation envelope at "+path)
+                "Derived value outside operation envelope at "+path+
+                f": archived={archived!r}, recomputed={current!r}, enclosure={bound.json()}")
         if archived!=current:
             differences.append({"path":path,"archived":archived,"recomputed":current,
                                 "absolute_difference":abs(archived-current),"envelope":bound.json()})
     else:
-        require(archived==current, "Unexplained report difference at "+path)
+        require(archived==current, "Unexplained report difference at "+path+
+                f": archived={archived!r}, recomputed={current!r}")
     return differences
 
 
@@ -453,31 +621,41 @@ def verify(directory):
     with patch.object(frozen.dynamics,"diffuse_column",side_effect=AssertionError("production solver forbidden")), \
          patch.object(frozen.dynamics,"advect_periodic",side_effect=AssertionError("production solver forbidden")):
         current=frozen.summarize(plan,records)
-        envelopes,spectral={},{ }
+        envelopes,spectral,stratified={},{},{}
         for name,task in frozen.tasks().items():
             if task["kind"]=="advection":
                 continue
+            result=records[name]
+            initial_enclosures=None
             if task["kind"]=="stratified_continuum":
                 edges,_,initial,_=frozen.stratified_reference(task["cells"],0.)
+                certified_initial,expected,initial_enclosures,reference_enclosures,diagnostics=stratified_envelope(task["cells"])
+                require(np.array_equal(initial,certified_initial),"Stratified budget reference differs")
+                stratified[name]=diagnostics
+                envelopes["$.cases."+name+".continuum_relative_rms"]=normalized_rms_interval(
+                    result["final"],reference_enclosures,np.diff(edges),diagnostics["normalization"])
             else:
                 ref=frozen.spectral_reference(.4)
                 edges,initial=ref["edges"],ref["initial"]
                 if task["kind"]=="steady":initial=ref["steady"]
                 if task["kind"]=="closed":initial=ref["background"]*1e-6
-            result=records[name]
-            envelopes["$.cases."+name+".relative_budget_residual"]=budget_interval(initial,result["final"],np.diff(edges),result["boundary_changes_m2"])
+            envelopes["$.cases."+name+".relative_budget_residual"]=budget_interval(
+                initial,result["final"],np.diff(edges),result["boundary_changes_m2"],initial_enclosures)
             if task["kind"]=="heterogeneous_spectral":
                 for key,steps in (("semidiscrete_time_relative_rms",None),("discrete_reference_relative_rms",task["steps"])):
                     expected,delta,diagnostics=spectral_envelope(steps)
                     spectral[str(steps)]=diagnostics
                     envelopes["$.cases."+name+"."+key]=rms_interval(result["final"],expected,np.diff(edges),delta)
-        sequence=[]
-        for i,n in enumerate((4,8,16,32)):
-            bound=envelopes[f"$.cases.heterogeneous_dt_{n}.semidiscrete_time_relative_rms"]
-            envelopes[f"$.error_series.heterogeneous_diffusion_time[{i}]"]=bound
-            sequence.append(bound)
-        for i,(a,b) in enumerate(zip(sequence,sequence[1:])):
-            envelopes[f"$.observed_orders.heterogeneous_diffusion_time[{i}]"]=log2_interval((a/b).rounded()).rounded(2)
+        for series,prefix,sizes,metric in (
+            ("heterogeneous_diffusion_time","heterogeneous_dt_",(4,8,16,32),"semidiscrete_time_relative_rms"),
+            ("stratified_diffusion_joint_h_dt_path","stratified_n",(16,32,64,128),"continuum_relative_rms")):
+            sequence=[]
+            for i,n in enumerate(sizes):
+                bound=envelopes[f"$.cases.{prefix}{n}.{metric}"]
+                envelopes[f"$.error_series.{series}[{i}]"]=bound
+                sequence.append(bound)
+            for i,(a,b) in enumerate(zip(sequence,sequence[1:])):
+                envelopes[f"$.observed_orders.{series}[{i}]"]=log2_interval((a/b).rounded()).rounded(2)
     check_linkages(archived)
     check_linkages(current)
     differences=compare_tree(archived,current,envelopes)
@@ -494,10 +672,13 @@ def verify(directory):
                                 "report_file_sha256":REPORT_FILE_SHA256},
             "auditor_source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "arithmetic_policy":{"unit_roundoff":"2^-53","dot_operation_count":"2*n",
-                "exact_categories":"all advection, stratified RMS, minima, step budgets, identities, strings and flags",
+                "exact_categories":"all advection, minima, step budgets, identities, strings and flags",
+                "stratified_reference":"sealed geometry/trigonometry/arguments; checked faithful exp; forward-operation intervals before cancellation",
+                "unsupported_dispatch":"FMA3-disabled advection drift is rejected",
                 "unknown_drift":"reject","threshold_straddles":"reject",
                 "scope":"arithmetic portability only; not a strict physical-error bound"},
-            "reference_diagnostics":spectral,"allowed_numeric_paths":sorted(envelopes),
+            "reference_diagnostics":spectral,"stratified_reference_diagnostics":stratified,
+            "allowed_numeric_paths":sorted(envelopes),
             "numeric_differences":differences,"numeric_difference_count":len(differences),
             "all_original_criteria_recomputed":True,"archive_overwritten":False}
 

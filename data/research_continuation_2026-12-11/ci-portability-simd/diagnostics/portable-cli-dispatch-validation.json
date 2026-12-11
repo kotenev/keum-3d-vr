@@ -1,0 +1,202 @@
+{
+  "schema": "keum.transport-dispatch-cli-validation.v1",
+  "read_only": true,
+  "new_physical_solver_calls": 0,
+  "sources_before": {
+    "research_tools/independent_transport_audit.py": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+    "research_tools/test_independent_transport_audit.py": "1a79528c74a14499fa72a424fa8adc9ce7cff2ed530c1e38131766d0f25d96d2"
+  },
+  "sources_after": {
+    "research_tools/independent_transport_audit.py": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+    "research_tools/test_independent_transport_audit.py": "1a79528c74a14499fa72a424fa8adc9ce7cff2ed530c1e38131766d0f25d96d2"
+  },
+  "sources_stable_during_replay": true,
+  "archive_manifest_file_sha256": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+  "archive_manifest_unchanged": true,
+  "outcomes": [
+    {
+      "name": "portable-no-avx512",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "cwd": "/workspace/scratch/1556cbf09140/keum-3d-vr",
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": null,
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "returncode": 0,
+      "expected_success": true,
+      "outcome_matches_expectation": true,
+      "stdout_file": "portable-no-avx512.stdout.json",
+      "stderr_file": "portable-no-avx512.stderr.log",
+      "verification_passed": true,
+      "production_solver_calls": 0,
+      "component_verification_passed": true,
+      "numeric_difference_count": 6,
+      "interval_field_count": 37,
+      "archived_report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632",
+      "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+      "auditor_source_sha256": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+      "stratified_reference_diagnostics": {
+        "stratified_n16": {
+          "reference_inputs_sha256": "7a4f7257f1055b0f50985cd1326065e5188be1fd8cf66bc709f10ddcadb70461",
+          "cells": 16,
+          "checked_exponential_values": 66,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.1816986834889547,
+          "final_maximum_enclosure_radius": 0.18512716056957002,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n32": {
+          "reference_inputs_sha256": "381d020a5e581e1dce7406972d5d1627c3864d150eedece3fa4b137c24434123",
+          "cells": 32,
+          "checked_exponential_values": 130,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.3465223506626485,
+          "final_maximum_enclosure_radius": 0.34183241645226814,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n64": {
+          "reference_inputs_sha256": "7cea0542a1664cf456f9c23359819bd8e0d4a039fdac195c91f128d41b6f3e60",
+          "cells": 64,
+          "checked_exponential_values": 258,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.738086313363735,
+          "final_maximum_enclosure_radius": 0.7166599713349328,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n128": {
+          "reference_inputs_sha256": "9fb12ab1adc8cc8eaeca02475e9e9bc2fc20f92101059433b7f77bef30ea3279",
+          "cells": 128,
+          "checked_exponential_values": 514,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 1.3750523187965258,
+          "final_maximum_enclosure_radius": 1.3482785166388624,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        }
+      },
+      "negative_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "coarse_order_passed": false
+    },
+    {
+      "name": "portable-no-avx512-haswell",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "cwd": "/workspace/scratch/1556cbf09140/keum-3d-vr",
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": "Haswell",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "returncode": 0,
+      "expected_success": true,
+      "outcome_matches_expectation": true,
+      "stdout_file": "portable-no-avx512-haswell.stdout.json",
+      "stderr_file": "portable-no-avx512-haswell.stderr.log",
+      "verification_passed": true,
+      "production_solver_calls": 0,
+      "component_verification_passed": true,
+      "numeric_difference_count": 24,
+      "interval_field_count": 37,
+      "archived_report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632",
+      "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+      "auditor_source_sha256": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+      "stratified_reference_diagnostics": {
+        "stratified_n16": {
+          "reference_inputs_sha256": "7a4f7257f1055b0f50985cd1326065e5188be1fd8cf66bc709f10ddcadb70461",
+          "cells": 16,
+          "checked_exponential_values": 66,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.1816986834889547,
+          "final_maximum_enclosure_radius": 0.18512716056957002,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n32": {
+          "reference_inputs_sha256": "381d020a5e581e1dce7406972d5d1627c3864d150eedece3fa4b137c24434123",
+          "cells": 32,
+          "checked_exponential_values": 130,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.3465223506626485,
+          "final_maximum_enclosure_radius": 0.34183241645226814,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n64": {
+          "reference_inputs_sha256": "7cea0542a1664cf456f9c23359819bd8e0d4a039fdac195c91f128d41b6f3e60",
+          "cells": 64,
+          "checked_exponential_values": 258,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 0.738086313363735,
+          "final_maximum_enclosure_radius": 0.7166599713349328,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        },
+        "stratified_n128": {
+          "reference_inputs_sha256": "9fb12ab1adc8cc8eaeca02475e9e9bc2fc20f92101059433b7f77bef30ea3279",
+          "cells": 128,
+          "checked_exponential_values": 514,
+          "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+          "initial_maximum_enclosure_radius": 1.3750523187965258,
+          "final_maximum_enclosure_radius": 1.3482785166388624,
+          "initial_reference_uncertainty_propagated_to_budget": true,
+          "normalization": 10000000000000.0
+        }
+      },
+      "negative_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "coarse_order_passed": false
+    },
+    {
+      "name": "portable-fma3-off-expected-refusal",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "cwd": "/workspace/scratch/1556cbf09140/keum-3d-vr",
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": null,
+        "NPY_DISABLE_CPU_FEATURES": "FMA3"
+      },
+      "returncode": 1,
+      "expected_success": false,
+      "outcome_matches_expectation": true,
+      "stdout_file": "portable-fma3-off-expected-refusal.stdout.json",
+      "stderr_file": "portable-fma3-off-expected-refusal.stderr.log",
+      "failure_tail": [
+        "ValueError: Unexplained report difference at $.cases.advection_n128.continuum_relative_rms: archived=0.05446047045948062, recomputed=0.05446047045948061"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "keum.transport-simd-binding-review.v1",
+  "reviewed_at_utc": "2026-12-11T13:14:29.961740+00:00",
+  "reviewer": "run_recovery",
+  "review_kind": "independent source inspection plus actual CLI dispatch observations",
+  "verdict": "passed within declared finite campaign and checked dispatch contract",
+  "blockers": [],
+  "reviewed_source_sha256": {
+    "research_tools/independent_transport_audit.py": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+    "research_tools/test_independent_transport_audit.py": "1a79528c74a14499fa72a424fa8adc9ce7cff2ed530c1e38131766d0f25d96d2"
+  },
+  "runtime_observed": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "scope": "Frozen 16-case transport campaign; stratified sizes 16/32/64/128; unchanged production code, archived fields, plans, criteria and original negative scientific conclusions.",
+  "observed_supported_combinations": {
+    "default": {
+      "numeric_difference_count": 0,
+      "interval_field_count": 37,
+      "production_solver_calls": 0,
+      "evidence": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-default.json"
+    },
+    "haswell": {
+      "numeric_difference_count": 18,
+      "interval_field_count": 37,
+      "production_solver_calls": 0,
+      "evidence": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-haswell.json"
+    },
+    "no_avx512": {
+      "numeric_difference_count": 6,
+      "interval_field_count": 37,
+      "production_solver_calls": 0,
+      "evidence": "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-no-avx512.stdout.json"
+    },
+    "no_avx512_haswell": {
+      "numeric_difference_count": 24,
+      "interval_field_count": 37,
+      "production_solver_calls": 0,
+      "evidence": "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-no-avx512-haswell.stdout.json"
+    }
+  },
+  "binding_guarantees_observed": [
+    "Archive manifest and report remain exact published SHA anchors; inventory bytes, source SHA, plan digest, tasks and physical constants are checked before reference computation.",
+    "Per-size stratified digest binds geometry, positive cell widths, scalar coefficients, explicit 1e13 normalization, decay argument and exact left/right exp arguments and sine/cosine values.",
+    "Slice lengths match the original recipe, preserving vector block and tail input identity; separate initial and final reconstructed references must equal the frozen helper outputs bitwise.",
+    "Current exp values are locally checked against adjacent binary64 neighbours of an outward Decimal enclosure; no universal libm accuracy assumption or measured-difference fitted tolerance is used.",
+    "Reference uncertainty enters the initial mass budget as well as final normalized RMS, copied error series and observed-order arithmetic.",
+    "All advection quantities remain exact; unknown float/type/string/flag changes remain errors, while original criterion intervals reject touching or crossing thresholds.",
+    "Across the four observed supported combinations all stratified digests and 1e13 normalizations agree, all original criterion flags agree, all three physical validation flags and historical coarse-advection pass flag remain false."
+  ],
+  "expected_unsupported_combination": {
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": null,
+      "NPY_DISABLE_CPU_FEATURES": "FMA3"
+    },
+    "returncode": 1,
+    "failure_tail": [
+      "ValueError: Unexplained report difference at $.cases.advection_n128.continuum_relative_rms: archived=0.05446047045948062, recomputed=0.05446047045948061"
+    ],
+    "interpretation": "FMA3-off changes advection diagnostics outside this finite supported contract and is deliberately rejected."
+  },
+  "limitations": [
+    "This is evidence of arithmetic portability for the frozen campaign and observed NumPy/BLAS dispatch combinations, not acceptance of every CPU, numerical library or reference-input change.",
+    "Geometry, trigonometric values and non-stratified unsupported drift are exact bindings; platforms that change them fail closed.",
+    "Faithful-rounding is checked at each current exp input; the historical library internal states were not archived, and acceptance of its immutable diagnostics is by the same independently constructed operation enclosure.",
+    "No physical atmospheric accuracy, full atmosphere convergence, external radiative validation or observational validation is inferred from this review.",
+    "The author unit log and temporary restoration test source were inspected; this reviewer did not repeat broad test discovery or the author unit suite."
+  ],
+  "new_physical_solver_calls": 0,
+  "archive_modified": false,
+  "production_source_modified": false,
+  "criteria_modified": false,
+  "evidence_files_sha256": {
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-cli-dispatch-validation.json": "cf6190497a2f4e52cfe5e4f588d8b4886bbbeadbba44b9a9c55b3c5b35208f22",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/summary.json": "b37dcd92b52e35a6a382b6ec9dc7bb362677bde1b94fde89ff4a28f18d091949",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/comparisons.json": "f2b86cf3dc6b5c96fa3906c0f1f121dbd651c2c504ac9704b5557ca327eb6da5",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/binary-reference-hashes.json": "d260c16550920e479a4d50151435695fb8863dd5445482706e6417b90657b127",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/primitive-comparison.json": "ba20e9bb8d40977d08c7961a5fef0d9668a0880c65752113055bead286c2b4da",
+    "data/research_continuation_2026-12-11/ci-portability-simd/transport/verification-commands.json": "14ae662de8b8ea7ce5950638ac41a9df7ea09dfced4b6f3784116e1bc8cfff27",
+    "data/research_continuation_2026-12-11/ci-portability-simd/transport/unit-tests.log": "1b15049a58e7962deb9525c65c52d389d797953c456608d85fd21c33b1d723d3",
+    "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-default.json": "bc4bd3998e294c782ec268f619e95940b0a1f301ea5da1c80487f7e8d7759051",
+    "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-haswell.json": "6913ab6dc934cc08e0ab3576b993af30b3f7e985fb8fca07381733406e0d2b9d",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-no-avx512.stdout.json": "7acb5195f4d680b422ec2761099e215f2b76a113ec999739626a576ce6a2e450",
+    "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-no-avx512-haswell.stdout.json": "4943c61e1b96b2ee5f583a94378648df9f04a8262b2d9a992799335caa9591a8"
+  }
+}

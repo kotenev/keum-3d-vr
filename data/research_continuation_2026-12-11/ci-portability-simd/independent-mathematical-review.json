@@ -1,0 +1,120 @@
+{
+  "schema": "keum.assistant-portability-revision-review.v1",
+  "reviewed_at_utc": "2026-12-11T13:15:01.398687+00:00",
+  "reviewer_kind": "assistant",
+  "assistant_review": true,
+  "independent_human_validation": false,
+  "human_approval_asserted": false,
+  "review_result": "approved_for_declared_finite_campaign_arithmetic_contract",
+  "reviewed_sources_sha256": {
+    "completion_tools/portability_revision_transition.py": "df0b775576ca32cfb4013eb79b435b0c6a985700de2acf5ff1b89169e9f50a74",
+    "completion_tools/portability_scope_transition.py": "0ce872a57d0f58e16e68e56514ad816ecd8111696fb2352a87f13b2c6b22bff0",
+    "completion_tools/scope.py": "5580d317909395078b5557727508bc62fb59dc1648bb5afa6fa72ebc4ed869b7",
+    "completion_tools/test_portability_scope_transition.py": "2296e9f5329a0f872c5cbfb79c95369563f9c90a89057b48cde6dbc0e8966969",
+    "research_tools/independent_transport_audit.py": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+    "research_tools/test_independent_transport_audit.py": "1a79528c74a14499fa72a424fa8adc9ce7cff2ed530c1e38131766d0f25d96d2"
+  },
+  "scope_invariants": {
+    "previous_commit": "3b69160e8bf91a0bc5d428de41aee2ce6289d9cd",
+    "previous_scope": "data/completion_2026-12-10/research-scope-2026-12-11-portability.json",
+    "previous_scope_sha256": "67da7d6296ca8c858b4fc4a55a15bdac8d925bbbdc86991f0265870cc80f8420",
+    "previous_source_count": 444,
+    "current_source_count": 445,
+    "protected_previous_source_count": 439,
+    "unchanged_previous_source_count": 439,
+    "current_source_digest_sha256": "e9359d043b462a5c0f3268fb7f39537695b5fa239323e720975a92f8fb1d47b1",
+    "inherited_input_count": 1783,
+    "allowed_replacements": [
+      "completion_tools/portability_scope_transition.py",
+      "completion_tools/scope.py",
+      "completion_tools/test_portability_scope_transition.py",
+      "research_tools/independent_transport_audit.py",
+      "research_tools/test_independent_transport_audit.py"
+    ],
+    "allowed_additions": [
+      "completion_tools/portability_revision_transition.py"
+    ],
+    "workflows_changed": false,
+    "original_scientific_sources_changed": false
+  },
+  "total_original_input_bindings": 1791,
+  "previous_manifest_bytes_retained": true,
+  "previous_replaced_source_bytes_retained": true,
+  "freeze_performed_by_this_reviewer": false,
+  "findings": [
+    "Published manifest, report and plan anchors remain exact; resealing an altered report does not authorize new evidence.",
+    "Stratified geometry, widths, exponential arguments, trigonometric values and scalar coefficients are pinned before exponential evaluation.",
+    "Each observed exponential is checked against adjacent binary64 neighbours resolved by an outward 80-digit Decimal exponential; exp(0)=1 is exact. The allowance is not calibrated to the observed RMS difference.",
+    "Intervals follow the frozen multiply, subtract, divide and addition sequence before cancellation in density and primitive differences.",
+    "Initial-reference uncertainty reaches the before-column and mass-budget enclosure, in addition to the final-reference RMS enclosure.",
+    "Weighted RMS, copied error series and observed log-ratio orders retain interval propagation and tight saved-report linkages.",
+    "Scientific thresholds, strict semantic flags and historical coarse-advection failure are unchanged; threshold touching or crossing is rejected.",
+    "No historical eigensolver residual is invented. Spectral certificates concern the current independently checked reference and the pinned published archive.",
+    "The complete-campaign unit fixture restores its deliberately absent large payload into TemporaryDirectory, checks its digest, and preserves repository evidence.",
+    "Unsupported FMA3-disabled advection variation remains an exact-category rejection rather than being silently tolerated."
+  ],
+  "test_evidence": {
+    "scope_tests": {
+      "tests": 55,
+      "result": "passed",
+      "executed_by_this_reviewer": true,
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "completion_tools.test_scope",
+        "completion_tools.test_research_scope_transition",
+        "completion_tools.test_portability_scope_transition",
+        "-v"
+      ],
+      "execution_log_sha256": "7dfd00236a3e67b58783a8a49700b64e542549b610d088543efdbe5c28f68def"
+    },
+    "transport_tests": {
+      "tests": 17,
+      "result": "passed",
+      "executed_by_this_reviewer": false,
+      "test_code_reviewed": true,
+      "evidence_path": "data/research_continuation_2026-12-11/ci-portability-simd/transport/unit-tests.log",
+      "evidence_sha256": "1b15049a58e7962deb9525c65c52d389d797953c456608d85fd21c33b1d723d3"
+    },
+    "runtime_matrix": {
+      "evidence_path": "data/research_continuation_2026-12-11/ci-portability-simd/diagnostics/portable-cli-dispatch-validation.json",
+      "evidence_sha256": "cf6190497a2f4e52cfe5e4f588d8b4886bbbeadbba44b9a9c55b3c5b35208f22",
+      "executed_by_this_reviewer": false,
+      "evidence_read_by_this_reviewer": true,
+      "outcomes": [
+        {
+          "name": "portable-no-avx512",
+          "returncode": 0,
+          "expected_success": true,
+          "outcome_matches_expectation": true,
+          "numeric_difference_count": 6,
+          "interval_field_count": 37
+        },
+        {
+          "name": "portable-no-avx512-haswell",
+          "returncode": 0,
+          "expected_success": true,
+          "outcome_matches_expectation": true,
+          "numeric_difference_count": 24,
+          "interval_field_count": 37
+        },
+        {
+          "name": "portable-fma3-off-expected-refusal",
+          "returncode": 1,
+          "expected_success": false,
+          "outcome_matches_expectation": true,
+          "numeric_difference_count": null,
+          "interval_field_count": null
+        }
+      ]
+    }
+  },
+  "mathematical_review_code_changes": 0,
+  "physical_solver_calls_by_this_reviewer": 0,
+  "limitations": [
+    "Assistant review is not independent human validation.",
+    "This is a finite-campaign arithmetic portability contract, not a rigorous physical-error bound or a guarantee for every platform.",
+    "Supported changes are verified AVX512 on/off and BLAS reduction variation; FMA3-disabled advection remains unsupported."
+  ]
+}

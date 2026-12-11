@@ -1,0 +1,1299 @@
+{
+  "schema": "keum.transport-numpy-dispatch-summary.v1",
+  "diagnostic_only": true,
+  "archive_modified": false,
+  "source_modified": false,
+  "production_solver_calls": 0,
+  "array_binary_encoding": "little-endian IEEE754 binary64, shape/order preserved in corresponding per-variant JSON",
+  "all_differing_numeric_report_paths": [
+    "$.cases.advection_n128.continuum_relative_rms",
+    "$.cases.advection_n128.discrete_reference_relative_rms",
+    "$.cases.advection_n256.discrete_reference_relative_rms",
+    "$.cases.advection_n32.continuum_relative_rms",
+    "$.cases.advection_n32.discrete_reference_relative_rms",
+    "$.cases.advection_n64.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_16.relative_budget_residual",
+    "$.cases.heterogeneous_dt_16.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_32.relative_budget_residual",
+    "$.cases.heterogeneous_dt_32.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_4.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_4.relative_budget_residual",
+    "$.cases.heterogeneous_dt_4.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_8.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_flux.relative_budget_residual",
+    "$.cases.heterogeneous_steady.relative_budget_residual",
+    "$.cases.stratified_n128.continuum_relative_rms",
+    "$.cases.stratified_n64.continuum_relative_rms",
+    "$.cases.stratified_n64.relative_budget_residual",
+    "$.coarse_advection_order_check.observed_order",
+    "$.error_series.heterogeneous_diffusion_time[0]",
+    "$.error_series.heterogeneous_diffusion_time[1]",
+    "$.error_series.heterogeneous_diffusion_time[2]",
+    "$.error_series.heterogeneous_diffusion_time[3]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[2]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[3]",
+    "$.error_series.three_dimensional_advection[1]",
+    "$.error_series.three_dimensional_advection[3]",
+    "$.observed_orders.heterogeneous_diffusion_time[0]",
+    "$.observed_orders.heterogeneous_diffusion_time[1]",
+    "$.observed_orders.heterogeneous_diffusion_time[2]",
+    "$.observed_orders.stratified_diffusion_joint_h_dt_path[1]",
+    "$.observed_orders.stratified_diffusion_joint_h_dt_path[2]",
+    "$.observed_orders.three_dimensional_advection[0]",
+    "$.observed_orders.three_dimensional_advection[1]",
+    "$.observed_orders.three_dimensional_advection[2]",
+    "$.observed_orders.three_dimensional_advection[3]"
+  ],
+  "normalization_all_variants": 10000000000000.0,
+  "frozen_source_sha256": {
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83",
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd"
+  },
+  "archive_manifest_file_sha256": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+  "variants": [
+    {
+      "name": "default-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": null
+      },
+      "report_numeric_difference_count": 0,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.00014222293983999035,
+        "stratified_n128": 3.565469446446291e-05
+      },
+      "component_difference_groups": {},
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "default-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": null
+      },
+      "report_numeric_difference_count": 18,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.00014222293983999035,
+        "stratified_n128": 3.565469446446291e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "report_numeric_difference_count": 6,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "report_numeric_difference_count": 24,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512_avx2-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX2"
+      },
+      "report_numeric_difference_count": 19,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512_avx2-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX2"
+      },
+      "report_numeric_difference_count": 37,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512_avx2_fma3-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX2,FMA3"
+      },
+      "report_numeric_difference_count": 19,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_avx512_avx2_fma3-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX2,FMA3"
+      },
+      "report_numeric_difference_count": 37,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "baseline_only-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "SSSE3,SSE41,POPCNT,SSE42,AVX,F16C,FMA3,AVX2,AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "report_numeric_difference_count": 19,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "baseline_only-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "SSSE3,SSE41,POPCNT,SSE42,AVX,F16C,FMA3,AVX2,AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+      },
+      "report_numeric_difference_count": 37,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.0001422229398399988,
+        "stratified_n128": 3.565469446454175e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.background": {
+          "count": 8,
+          "maximum_absolute_difference": 204800.0,
+          "maximum_ulps_at_larger_magnitude": 50.0
+        },
+        "$.stratified_n64.initial": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 26.0
+        },
+        "$.stratified_n64.expected": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 27.0
+        },
+        "$.stratified_n64.primitive_at_edges": {
+          "count": 2,
+          "maximum_absolute_difference": 6.938893903907228e-18,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n64.difference": {
+          "count": 10,
+          "maximum_absolute_difference": 0.203125,
+          "maximum_ulps_at_larger_magnitude": 3538944.0
+        },
+        "$.stratified_n64.squared": {
+          "count": 10,
+          "maximum_absolute_difference": 151399488.0,
+          "maximum_ulps_at_larger_magnitude": 9462468.0
+        },
+        "$.stratified_n64.weighted_squared": {
+          "count": 10,
+          "maximum_absolute_difference": 1677476.75,
+          "maximum_ulps_at_larger_magnitude": 6709907.0
+        },
+        "$.stratified_n64.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 240640.0,
+          "maximum_ulps_at_larger_magnitude": 940.0
+        },
+        "$.stratified_n64.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 8.440017700195312e-05,
+          "maximum_ulps_at_larger_magnitude": 354.0
+        },
+        "$.stratified_n64.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 8.456776945386935e-18,
+          "maximum_ulps_at_larger_magnitude": 312.0
+        },
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        },
+        "$.stratified_n128.background": {
+          "count": 12,
+          "maximum_absolute_difference": 442368.0,
+          "maximum_ulps_at_larger_magnitude": 99.0
+        },
+        "$.stratified_n128.initial": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.expected": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 106.0
+        },
+        "$.stratified_n128.primitive_at_edges": {
+          "count": 5,
+          "maximum_absolute_difference": 2.7755575615628914e-17,
+          "maximum_ulps_at_larger_magnitude": 2.0
+        },
+        "$.stratified_n128.difference": {
+          "count": 18,
+          "maximum_absolute_difference": 0.453125,
+          "maximum_ulps_at_larger_magnitude": 27787264.0
+        },
+        "$.stratified_n128.squared": {
+          "count": 18,
+          "maximum_absolute_difference": 860551424.0,
+          "maximum_ulps_at_larger_magnitude": 75426198.0
+        },
+        "$.stratified_n128.weighted_squared": {
+          "count": 18,
+          "maximum_absolute_difference": 8690770.0,
+          "maximum_ulps_at_larger_magnitude": 53620198.0
+        },
+        "$.stratified_n128.weighted_square_sum": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.weighted_average": {
+          "count": 1,
+          "maximum_absolute_difference": 562192.0,
+          "maximum_ulps_at_larger_magnitude": 35137.0
+        },
+        "$.stratified_n128.numerator": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0007883906364440918,
+          "maximum_ulps_at_larger_magnitude": 13227.0
+        },
+        "$.stratified_n128.continuum_relative_rms": {
+          "count": 1,
+          "maximum_absolute_difference": 7.883505046685224e-17,
+          "maximum_ulps_at_larger_magnitude": 11634.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_fma3-blas-default",
+      "environment": {
+        "OPENBLAS_CORETYPE": null,
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "FMA3"
+      },
+      "report_numeric_difference_count": 13,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.00014222293983999035,
+        "stratified_n128": 3.565469446446291e-05
+      },
+      "component_difference_groups": {},
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    },
+    {
+      "name": "no_fma3-haswell",
+      "environment": {
+        "OPENBLAS_CORETYPE": "Haswell",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "NPY_DISABLE_CPU_FEATURES": "FMA3"
+      },
+      "report_numeric_difference_count": 31,
+      "stratified_rms": {
+        "stratified_n16": 0.0021351851862761854,
+        "stratified_n32": 0.0005624300801116458,
+        "stratified_n64": 0.00014222293983999035,
+        "stratified_n128": 3.565469446446291e-05
+      },
+      "component_difference_groups": {
+        "$.stratified_n64.budget_after": {
+          "count": 1,
+          "maximum_absolute_difference": 0.0078125,
+          "maximum_ulps_at_larger_magnitude": 1.0
+        }
+      },
+      "checks_unchanged": true,
+      "coarse_order_passed": false,
+      "negative_scientific_flags": {
+        "full_atmosphere_convergence_established": false,
+        "observational_validation": false,
+        "external_radiative_transport_validation": false
+      },
+      "archive_hashes_unchanged": true,
+      "source_hashes_unchanged": true,
+      "production_solver_calls": 0
+    }
+  ]
+}

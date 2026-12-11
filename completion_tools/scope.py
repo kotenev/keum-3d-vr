@@ -16,10 +16,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-from completion_tools import snapshots, workflows
+from completion_tools import portability_revision_transition, portability_scope_transition, research_scope_transition, snapshots, workflows
 
 ROOT = snapshots.ROOT
-EXTENSION = snapshots.PACKAGE / "current-scope.json"
+# Keep the published 390-, 438- and 444-source compositions exact.
+# Each portability revision receives a separate append-only composition freeze.
+EXTENSION = snapshots.PACKAGE / "research-scope-2026-12-11-portability-v2.json"
 SELECTOR_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json")
 SELECTOR_MANIFEST_SHA = "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e"
 MAIN_FIXTURE = "concept_engine/test_replay_source_review.py"
@@ -113,6 +115,16 @@ def original_input_files(root=ROOT):
         files[name] = main_rows[name]["sha256"]
     for source in snapshots.PINNED:
         files[snapshots.inventory_path(source).as_posix()] = snapshots.INVENTORY_SHA256[source]
+    # Bind the published PR17 and both previous PR18 compositions in addition
+    # to the older exact snapshots. Their source and evidence bytes stay exact.
+    # This check lives with the input contract so byte-scope unit fixtures that
+    # explicitly replace original_input_files keep their synthetic scope.
+    current_sources = source_files(root)
+    for transition in (research_scope_transition, portability_scope_transition, portability_revision_transition):
+        transition_inputs = transition.original_input_bindings(root, current_sources)
+        for name, expected in transition_inputs.items():
+            require(name not in files or files[name] == expected, "conflicting prior composition binding")
+            files[name] = expected
     return dict(sorted(files.items()))
 
 

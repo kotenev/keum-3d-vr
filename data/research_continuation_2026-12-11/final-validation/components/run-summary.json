@@ -1,0 +1,161 @@
+{
+  "schema": "keum.research-continuation-components-local-verification.v1",
+  "workflow_sha256": "3d179253f0978d1cf645dd8558b7119bd6ded6be09ab068bd7bac6b457157816",
+  "checks": [
+    {
+      "name": "storage-restoration",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.large_evidence",
+        "restore",
+        "--manifest",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json",
+        "--output",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz"
+      ],
+      "started_at_utc": "2026-12-11T11:13:04.445977+00:00",
+      "elapsed_seconds": 0.26734656899952824,
+      "exit_code": 0,
+      "gate_scope": "byte-integrity",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/storage-restoration.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/storage-restoration.stderr.log",
+      "stdout_sha256": "6912cbd128f989dc0c5f03ba259d1152196509b4dfdce6e3063aa0567bd28c5e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "carbon",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_carbon_chamber",
+        "verify",
+        "--directory",
+        "data/atmosphere_carbon_chamber_2026-12-11/campaign"
+      ],
+      "started_at_utc": "2026-12-11T11:13:04.714035+00:00",
+      "elapsed_seconds": 0.7455436549998922,
+      "exit_code": 0,
+      "gate_scope": "saved-field-reproduction-and-component-engineering-checks",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/carbon.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/carbon.stderr.log",
+      "stdout_sha256": "56c30e38427aa4c1e174d65d026b249ae8ae0f8dbc78bede6c80ea7a1ffbf67d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "transport",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_transport_benchmarks",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "started_at_utc": "2026-12-11T11:13:05.460293+00:00",
+      "elapsed_seconds": 3.090206330000001,
+      "exit_code": 0,
+      "gate_scope": "saved-field-reproduction-and-component-engineering-checks",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/transport.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/transport.stderr.log",
+      "stdout_sha256": "6e4a07b5a67abd6166fd768b9f83234526e3de094541a092c6bf1f8ddcce2483",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observations",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T11:13:08.551129+00:00",
+      "elapsed_seconds": 1.9940503309999258,
+      "exit_code": 0,
+      "gate_scope": "saved-observation-diagnostic-reproduction",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/observations.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/observations.stderr.log",
+      "stdout_sha256": "73d6854739b2a1fa3ac0432128eac01e5b69e6030eec2004a2a0b3dc2bbeaba4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-coordinate-headers",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde_report",
+        "audit",
+        "--directory",
+        "data/atmosphere_ozonesonde_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T11:13:10.546097+00:00",
+      "elapsed_seconds": 0.05259842200030107,
+      "exit_code": 0,
+      "gate_scope": "source-header-and-operator-provenance",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/native-coordinate-headers.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/native-coordinate-headers.stderr.log",
+      "stdout_sha256": "060641e68d22e98f777b3944ffcd807e2363b3451ceaac976a3d33ac87e387d3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "coordinate-operator",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde_coordinates",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_coordinate_v2_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T11:13:10.599532+00:00",
+      "elapsed_seconds": 2.882785633999447,
+      "exit_code": 0,
+      "gate_scope": "saved-coordinate-diagnostic-reproduction",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/coordinate-operator.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/coordinate-operator.stderr.log",
+      "stdout_sha256": "d2980fa1102a214dea28bcaf2b9874bf1ff5cc264340913325271d129a6a9e09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "coordinate-figures",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.plot_ozonesonde_coordinates",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_coordinate_v2_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T11:13:13.483522+00:00",
+      "elapsed_seconds": 0.1461413580000226,
+      "exit_code": 0,
+      "gate_scope": "figure-integrity",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/coordinate-figures.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/coordinate-figures.stderr.log",
+      "stdout_sha256": "2de3c64021dfcb63145f34331710b5107d50b4803b6fb4f2757d3c11ecec1a12",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "published-coordinate-figure",
+      "command": [
+        "cmp",
+        "data/atmosphere_ozonesonde_coordinate_v2_2026-12-11/figures/ozone-coordinate-operator.png",
+        "mkdocs/assets/ozone-coordinate-operator.png"
+      ],
+      "started_at_utc": "2026-12-11T11:13:13.630720+00:00",
+      "elapsed_seconds": 0.003692909999699623,
+      "exit_code": 0,
+      "gate_scope": "publication-copy-byte-equality",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/components/published-coordinate-figure.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/components/published-coordinate-figure.stderr.log",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_commands_passed": true,
+  "new_physical_solver_calls": 0,
+  "unit_tests_repeated": false,
+  "observational_validation_implied": false
+}

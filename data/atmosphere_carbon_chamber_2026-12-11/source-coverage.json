@@ -1,0 +1,165 @@
+{
+  "HCHO_cross_section_air_nm": [
+    240.0,
+    360.0
+  ],
+  "HCHO_photochemical_T_K": 298.0,
+  "HCHO_photochemical_pressure_Pa": 100000.0,
+  "carbon_reactions": [
+    {
+      "id": "C_OH_CH4",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2.3",
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_CH3_O2_N2",
+      "kind": "falloff",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A4.86",
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_CH3O2_NO",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A6.120",
+      "valid_T_K": [
+        200,
+        430
+      ]
+    },
+    {
+      "id": "C_CH3O_O2",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A5.100",
+      "valid_T_K": [
+        290,
+        610
+      ]
+    },
+    {
+      "id": "C_OH_HCHO",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2.13",
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_HCO_O2",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A4.95",
+      "valid_T_K": [
+        200,
+        300
+      ]
+    },
+    {
+      "id": "C_OH_CO_ZERO_PRESSURE",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2.12, pp.3693-3694",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "C_OH_CO_AIR_INCREMENT",
+      "kind": "third_body",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2.12, pp.3693-3694",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "C_CH3O2_HO2_PEROXIDE",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2a.53, p.3770",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "C_CH3O2_HO2_FORMALDEHYDE",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A2a.53, p.3770",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "C_CH3O2_SELF_METHANOL",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A6.139, pp.3914-3916",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "C_CH3O2_SELF_RADICALS",
+      "kind": "arrhenius",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A6.139, pp.3914-3916",
+      "valid_T_K": [
+        298.0,
+        298.0
+      ]
+    },
+    {
+      "id": "J_HCHO_H_HCO",
+      "kind": "photolysis",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A8.197, pp.3994-3998",
+      "valid_T_K": null
+    },
+    {
+      "id": "J_HCHO_H2_CO",
+      "kind": "photolysis",
+      "source": "https://doi.org/10.5194/acp-6-3625-2006",
+      "source_locator": "II.A8.197, pp.3994-3998",
+      "valid_T_K": null
+    }
+  ],
+  "full_atmosphere_photochemistry_complete": false,
+  "independent_human_review": false,
+  "outside_chamber_blockers": [
+    "Pressure-dependent and temperature-dependent HCHO quantum yields over a declared atmospheric domain",
+    "Temperature-dependent rate implementation with reviewed validity domains for every added carbon reaction",
+    "Oxidation and photolysis of terminal CH3OH and CH3OOH reservoirs",
+    "General VOC and organic-nitrate branches; sulfur, halogen, aqueous and heterogeneous chemistry",
+    "Hydrostatic/thermal/dynamical coupling and independent atmospheric observations"
+  ],
+  "review_method": "ai_assisted_source_review",
+  "schema": "keum.carbon-chamber-source-coverage.v1",
+  "wavelength_conversion": {
+    "equation": "(n-1)*1e8=8060.51+2480990/(132.274-sigma^2)+17455.7/(39.32957-sigma^2); sigma=1000/lambda_vac_nm",
+    "independent_implementation_reference": "https://data.nublado.org/doxygen/c17.03/lines__service_8cpp_source.html",
+    "purpose": "Convert standard-air wavelength labels only; not model local refractive paths",
+    "source": "https://pml.nist.gov/PhysRefData/ASD/Html/lineshelp.html#AirWavelength",
+    "supported_vacuum_nm": [
+      185,
+      1700
+    ]
+  }
+}

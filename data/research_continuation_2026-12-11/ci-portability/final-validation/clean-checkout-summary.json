@@ -1,0 +1,139 @@
+{
+  "schema": "keum.clean-portability-verification.v1",
+  "snapshot": {
+    "commit": "ed1135d4088d8446c1e1403c8633c911a3db3f23",
+    "tree": "516c39a6facefc98265a49c22b0867b62a9c6083",
+    "parent": "1fea9a935df171101ee9fafe16de4fb27b245c97",
+    "created_at_utc": "2026-12-11T12:45:26.702249+00:00"
+  },
+  "commands": [
+    {
+      "name": "restore-transport",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.large_evidence",
+        "restore",
+        "--manifest",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json",
+        "--output",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 0.17458969600011187
+    },
+    {
+      "name": "new-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "completion_tools.test_portability_scope_transition",
+        "research_tools.test_independent_carbon_chamber_audit",
+        "research_tools.test_independent_transport_audit",
+        "-v"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 9.61530943300022
+    },
+    {
+      "name": "carbon-haswell",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.independent_carbon_chamber_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_carbon_chamber_2026-12-11/campaign"
+      ],
+      "extra_environment": {
+        "OPENBLAS_CORETYPE": "Haswell"
+      },
+      "exit_code": 0,
+      "duration_seconds": 0.7528279550006118
+    },
+    {
+      "name": "transport-haswell",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "extra_environment": {
+        "OPENBLAS_CORETYPE": "Haswell"
+      },
+      "exit_code": 0,
+      "duration_seconds": 3.214564142999734
+    },
+    {
+      "name": "scope-transition",
+      "command": [
+        "python",
+        "-m",
+        "completion_tools.portability_scope_transition",
+        "verify"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 1.3996434889995726
+    },
+    {
+      "name": "earlier-scope-transition",
+      "command": [
+        "python",
+        "-m",
+        "completion_tools.research_scope_transition",
+        "verify"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 1.3229316159995506
+    },
+    {
+      "name": "composed-scope",
+      "command": [
+        "python",
+        "-m",
+        "completion_tools.scope",
+        "verify",
+        "--output",
+        "build/research-continuation/c037-portability-scope-verify.json"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 8.960606986998755
+    },
+    {
+      "name": "docs-build",
+      "command": [
+        "/workspace/scratch/974751ae6a06/docs-venv/bin/python",
+        "-m",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/workspace/scratch/c037aa8ddd6f/site-portability-check"
+      ],
+      "extra_environment": {},
+      "exit_code": 0,
+      "duration_seconds": 5.024950979001005
+    }
+  ],
+  "all_checks_passed": true,
+  "tracked_tree_unchanged": true,
+  "completed_at_utc": "2026-12-11T12:46:38.124201+00:00",
+  "source_freeze_file_sha256": "67da7d6296ca8c858b4fc4a55a15bdac8d925bbbdc86991f0265870cc80f8420",
+  "new_source_test_count": 42,
+  "physical_solver_calls": 0,
+  "test_count_source": "Observed unittest summary in new-tests.stderr.log, cross-checked with unittest discovery on the frozen modules",
+  "test_module_counts": {
+    "completion_tools.test_portability_scope_transition": 14,
+    "research_tools.test_independent_carbon_chamber_audit": 15,
+    "research_tools.test_independent_transport_audit": 13
+  }
+}

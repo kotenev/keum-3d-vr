@@ -1,0 +1,38 @@
+{
+  "schema": "keum.ozone-continuous-profile-plan.v1",
+  "created_at_utc": "2026-12-11T09:56:58.300561+00:00",
+  "registration": "Prospective supplementary diagnostic before any r16/r32 result receipt; existing scalar and fixed76 gates are unchanged.",
+  "campaign_path": "data/ozone_resolved_2026-12-11",
+  "campaign_plan_file_sha256": "5fd18ffd666d725be31f351aae711ff8803dbb89fa076fcd162bb79803d68ec3",
+  "campaign_plan_sha256": "c6fc9671afe0baba1dc1dce614035e7f42411c2e7bab8de01fcae2ddf5d8e82a",
+  "receipts_present_at_registration": [
+    "r1_backend-equivalence.json"
+  ],
+  "height_refinements": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "definition": {
+    "representation": "Stored finite-volume number-density means interpreted as piecewise-constant functions of altitude on the same closed domain.",
+    "integration": "Integral of absolute density difference over the UNION of cell edges; Decimal.from_float with 80-digit arithmetic; no coarsening or signed spatial cancellation.",
+    "L1": "sum_j abs(n_coarse(z_j)-n_fine(z_j))*interval_width_j, m^-2",
+    "normalization": "Full finer O3 column for adjacent-pair relative L1.",
+    "observed_orders": "log2(L1_pair_i/L1_pair_i+1)",
+    "minimum_observed_order": 0.0,
+    "order_spread_relative_tolerance": 0.25,
+    "relative_difference_noise_floor": 1e-08,
+    "control_contamination_limit_fraction": 0.1,
+    "control_diagnostic": "Integral absolute difference of controlled and nominal spatial-difference fields on the union of all four grids, divided by nominal finest-pair continuous L1.",
+    "per_grid_control_diagnostic": "Integral absolute controlled-minus-nominal density shift for each fine grid, normalized separately by nominal full O3 column and nominal finest-pair L1; descriptive, no extra pass threshold.",
+    "threshold_source": "Unchanged registered scalar/fixed76 campaign tolerances; no new relaxed criterion.",
+    "conditional_only": true,
+    "replaces_scalar_or_fixed76_gate": false,
+    "mathematical_convergence_proof": false,
+    "continuous_reconstruction": "Piecewise-constant representations may exhibit first-order L1 convergence even where conserved cell means converge with a higher order."
+  },
+  "observational_validation": false,
+  "rigorous_error_bound": false,
+  "full_multidimensional_convergence_established": false
+}

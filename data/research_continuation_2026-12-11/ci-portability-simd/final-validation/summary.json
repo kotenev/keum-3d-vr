@@ -1,0 +1,214 @@
+{
+  "schema": "keum.simd-clean-checkout-validation.v1",
+  "started_utc": "2026-12-11T13:14:51.307999+00:00",
+  "status": "passed",
+  "checkout_commit": "9f04eccd292c9212ba85e10e73cc3fa7a0cd1d3a",
+  "checkout_tree": "73ae1eff726bf88f5d3786828d43ce675de7066d",
+  "source_freeze_sha256": "e77dd3a237d10969e0ccc269bb25ca8c87687d04e74a501aba71a1178325b71b",
+  "source_count": 445,
+  "input_count": 1791,
+  "initial_tracked_changes": "",
+  "payload_absent_before_discovery": true,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_CORETYPE": null,
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL"
+  },
+  "steps": [
+    {
+      "name": "research-discovery-without-restored-payload",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research_tools",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T13:14:51.537852+00:00",
+      "environment_overrides": {},
+      "log": "research-discovery-without-restored-payload.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:33.427045+00:00",
+      "duration_seconds": 41.88878799000122,
+      "log_sha256": "6502c457aa03383fa49a31bfed2f7f3fa18694aedd26fb6a4fba3b6b47aa8baf",
+      "tests_run": 499,
+      "counts_extracted_from_unittest_output": true
+    },
+    {
+      "name": "composition-transition-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "completion_tools.test_research_scope_transition",
+        "completion_tools.test_portability_scope_transition",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T13:15:33.430311+00:00",
+      "environment_overrides": {},
+      "log": "composition-transition-tests.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:34.969245+00:00",
+      "duration_seconds": 1.538902849999431,
+      "log_sha256": "99c18d0edf5409af084f464c9cbfbec0865ed5224ff0f995fe73bcba559630ce",
+      "tests_run": 39,
+      "counts_extracted_from_unittest_output": true
+    },
+    {
+      "name": "restore-transport",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.large_evidence",
+        "restore",
+        "--manifest",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json",
+        "--output",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz"
+      ],
+      "started_utc": "2026-12-11T13:15:34.971618+00:00",
+      "environment_overrides": {},
+      "log": "restore-transport.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:35.106466+00:00",
+      "duration_seconds": 0.13470843899995089,
+      "log_sha256": "920cc1642e99db5dea689bf478e395cbb2e76b162fb40c342c54f5d453555792"
+    },
+    {
+      "name": "transport-no-avx512",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "started_utc": "2026-12-11T13:15:35.106912+00:00",
+      "environment_overrides": {},
+      "log": "transport-no-avx512.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:38.725871+00:00",
+      "duration_seconds": 3.618964119999873,
+      "log_sha256": "7acb5195f4d680b422ec2761099e215f2b76a113ec999739626a576ce6a2e450"
+    },
+    {
+      "name": "transport-no-avx512-haswell",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "started_utc": "2026-12-11T13:15:38.726722+00:00",
+      "environment_overrides": {
+        "OPENBLAS_CORETYPE": "Haswell"
+      },
+      "log": "transport-no-avx512-haswell.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:42.142169+00:00",
+      "duration_seconds": 3.415440156000841,
+      "log_sha256": "4943c61e1b96b2ee5f583a94378648df9f04a8262b2d9a992799335caa9591a8"
+    },
+    {
+      "name": "research_scope_transition",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "completion_tools.research_scope_transition",
+        "verify"
+      ],
+      "started_utc": "2026-12-11T13:15:42.147627+00:00",
+      "environment_overrides": {},
+      "log": "research_scope_transition.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:43.591600+00:00",
+      "duration_seconds": 1.4439698189999035,
+      "log_sha256": "480cca60170ae22e8932085190fb2c2f5d03a7f3204ad89c826677ad461c6bb4"
+    },
+    {
+      "name": "portability_scope_transition",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "completion_tools.portability_scope_transition",
+        "verify"
+      ],
+      "started_utc": "2026-12-11T13:15:43.596874+00:00",
+      "environment_overrides": {},
+      "log": "portability_scope_transition.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:44.969079+00:00",
+      "duration_seconds": 1.3722011249992647,
+      "log_sha256": "86a10abca15f3b1d04bab40325c8abd0c3798b7d434d3ed8c54419cb0624f2ba"
+    },
+    {
+      "name": "portability_revision_transition",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "completion_tools.portability_revision_transition",
+        "verify"
+      ],
+      "started_utc": "2026-12-11T13:15:44.969822+00:00",
+      "environment_overrides": {},
+      "log": "portability_revision_transition.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:46.409574+00:00",
+      "duration_seconds": 1.4397530590013048,
+      "log_sha256": "f4422e14f82121b2e06d077592a3b57e2754a22021929140c56656327cf25ebe"
+    },
+    {
+      "name": "composed-scope",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "completion_tools.scope",
+        "verify",
+        "--output",
+        "build/research-continuation/simd-final-scope.json"
+      ],
+      "started_utc": "2026-12-11T13:15:46.411317+00:00",
+      "environment_overrides": {},
+      "log": "composed-scope.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:15:55.551117+00:00",
+      "duration_seconds": 9.13977731200066,
+      "log_sha256": "42bc11f1649a62182e1e510e2fd2bce2e8552f289daa6cfb15c4536c1a6cfb53"
+    },
+    {
+      "name": "strict-mkdocs",
+      "command": [
+        "/workspace/scratch/974751ae6a06/docs-venv/bin/python",
+        "-m",
+        "mkdocs",
+        "build",
+        "--strict",
+        "--site-dir",
+        "/workspace/scratch/c037aa8ddd6f/site-simd-check"
+      ],
+      "started_utc": "2026-12-11T13:15:55.552131+00:00",
+      "environment_overrides": {},
+      "log": "strict-mkdocs.log",
+      "returncode": 0,
+      "finished_utc": "2026-12-11T13:16:01.200217+00:00",
+      "duration_seconds": 5.648090623999451,
+      "log_sha256": "40c9d951d505c2722a04e7a7386e2162897aaf9e050d0570b6b0f40f8f1675dd"
+    }
+  ],
+  "scope": "Repeat actual research_tools discovery with missing raw payload and no AVX512, then explicit archive restoration, portability verification, composition verification and strict documentation build. Unit tests can invoke small numerical fixtures; no seven-task ozone campaign is rerun.",
+  "independent_human_validation": false,
+  "payload_still_absent_after_discovery": true,
+  "final_tracked_changes": "",
+  "finished_utc": "2026-12-11T13:16:01.210161+00:00",
+  "source_freeze_unchanged": true,
+  "tracked_tree_unchanged": true,
+  "restored_payload_sha256": "8ee1b13eb4035eda095b39c4d64dab36dc9e30e40ef170d4f3973c85031846c0"
+}

@@ -1,0 +1,103 @@
+{
+  "cases": {
+    "dark": {
+      "coupling_step_s": 5.0,
+      "illumination_scale": 0.0
+    },
+    "spectral_half": {
+      "coupling_step_s": 2.5,
+      "spectral_max_segment_nm": 1.0
+    },
+    "time_dt10p0": {
+      "coupling_step_s": 10.0
+    },
+    "time_dt20p0": {
+      "coupling_step_s": 20.0
+    },
+    "time_dt2p5": {
+      "coupling_step_s": 2.5
+    },
+    "time_dt5p0": {
+      "coupling_step_s": 5.0
+    },
+    "vertical_eight": {
+      "cells": 8,
+      "coupling_step_s": 2.5
+    }
+  },
+  "common_parameters": {
+    "cells": 4,
+    "chemistry_rtol": 1e-08,
+    "coupling_step_s": 5.0,
+    "duration_s": 60.0,
+    "eddy_diffusivity_m2_s": 10.0,
+    "height_m": 100.0,
+    "illumination_scale": 1.0,
+    "n_streams": 4,
+    "pressure_Pa": 100000.0,
+    "solar_zenith_deg": 30.0,
+    "spectral_max_segment_nm": 2.0,
+    "surface_albedo": 0.1,
+    "temperature_K": 298.0
+  },
+  "created_at_utc": "2026-12-11T09:26:38.216400+00:00",
+  "criteria": {
+    "maximum_HCHO_photolysis_absorption_overshoot": 1e-12,
+    "maximum_element_column_relative_drift": 1e-08,
+    "maximum_radiation_closure_relative_residual": 1e-08,
+    "maximum_transport_relative_budget_residual": 1e-10
+  },
+  "initial_trace_concentrations_m3": {
+    "CH4": 4e+19,
+    "CO": 1e+20,
+    "H2O": 1e+20,
+    "HCHO": 2e+20,
+    "HO2": 10000000000000.0,
+    "NO": 1e+16,
+    "NO2": 2e+16,
+    "O3": 1e+18,
+    "OH": 1000000000000.0
+  },
+  "limitations": [
+    "Exactly 298 K and 1 bar; a synthetic prescribed chamber. AFGL atmospheric profiles and hydrostatic/dynamical energy balance are not used.",
+    "Pinned neutral spectra retain explicit endpoint-temperature approximations; every affected dataset is recorded. Carbon/HCHO sources never extrapolate.",
+    "HCHO absorption/yields only 240\u2013360 nm in standard-air coordinates; conversion does not supply missing outside-band data.",
+    "CH3OH and CH3OOH remain terminal reservoirs; nitrate, general VOC, sulfur, halogen, aqueous and heterogeneous chemistry remain absent.",
+    "Scalar plane-parallel Rayleigh scattering and prescribed albedo; no polarized/vector 3D transfer or MYSTIC benchmark.",
+    "Frozen-radiation macro stepping requires refinement; four time levels plus single height/spectral controls are reported without claiming joint convergence.",
+    "Synthetic initial composition and lamp spectrum are not observations and do not support a physical concave-Earth interpretation."
+  ],
+  "mechanism_sha256": "54371d69624f6b2df292d4a729c296b64e76e43ab3cc3bf6e9cf71b9ef9f51a5",
+  "plan_sha256": "aadfc26f1d9249cd125590a7cc09b03e5e9e6c379f0e8376b3110fe1f6105722",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "schema": "keum.carbon-chamber-coupling.v1",
+  "source_files_sha256": {
+    "labs/concave/advanced/chemistry.py": "2a1bb51281da39274903d9bd8c765b28969fadef3af3d00a259ef2064ed4f862",
+    "labs/concave/advanced/data/atmosphere_reference.json": "0ad898220026754c23f53b826d8ef8f3fec39591f4eb768495cebd88bb2ffa37",
+    "labs/concave/advanced/data/colour-cie-1931-metadata.json": "03abcaecf4e63d77045ef57c4514b52c8bb1a46dd18e1f93a50044a0f4f481c8",
+    "labs/concave/advanced/data/ionosphere_euvac37.json": "def92848605ffd1fc68586ada6b30c2dfe10f30ca372f074eb271ec38674bff1",
+    "labs/concave/advanced/data/ionosphere_reference.json": "055d38c3f1151fc0c915ec200e46c5848d912b58a9a82ad04c18baddc6b8e1c5",
+    "labs/concave/advanced/data/mechanism_neutral.json": "c7cc033429a8e89c189335b7a2b7cc1961dfc1cd1b138bac9718727f3a18ecbf",
+    "labs/concave/advanced/data/photochemical_spectra.json": "ef7c9b00301f904c62a893640a2a7bc2350b4a8bc83384722508cbd27a41f410",
+    "labs/concave/advanced/data/solar_reference.json": "8f6496f3b011d989d0e6605c1c6ebf1bb9ac072ddaf91c136c7e1956369b00a1",
+    "labs/concave/advanced/data/source-provenance.json": "0c5316c91fd1590c64ab8c04db20e1b01b3c5614efce1b3552d02460382e0497",
+    "labs/concave/advanced/data/water-hale-provenance.json": "b4e39fe3d84e048da9fc6918207ba44b9e3aafe47480181f02763518df31541a",
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "labs/concave/advanced/photodata.py": "e6d0cd356cd51faf23b27ce4b95c53b011be1730b696f69ffaa99e91afde6bf9",
+    "labs/concave/advanced/radiation.py": "33e6513ea93b1ce2cfbcd4926e576184951fa29a1b80c96e884aec0175f0ae71",
+    "labs/concave/advanced/spectral.py": "59afef2d68c5884a9f200b9bc5a8fba50529edfe7a7108fad2c4add20ba10f5d",
+    "research_tools/atmosphere_batched_radiation.py": "81bef893631a56659df697136e78e6dcd45ccfb052704cd0ca57dededa0ff989",
+    "research_tools/atmosphere_carbon_chamber.py": "53b55c27b23eabeba82b05e9f34716da769769c96cbb7951e1ce82af61ed3d51",
+    "research_tools/atmosphere_carbon_followup.py": "5c599f229201db953b29635893c6eaa66b238bd0af7bfe8992e7fab3ea6db239",
+    "research_tools/atmosphere_v22_carbon.py": "34e630c0280cb36b5d2f8f0eccde6b07678d96adc5d88e72eaaaf0d3d660ca69",
+    "research_tools/data/hcho_atkinson_2006.json": "03a2642aa02b95e73e9223185011b19078f09c8f56c16aabcbef343c97945b59"
+  },
+  "wavelength_sources": [
+    "https://pml.nist.gov/PhysRefData/ASD/Html/lineshelp.html#AirWavelength",
+    "https://data.nublado.org/doxygen/c17.03/lines__service_8cpp_source.html"
+  ]
+}

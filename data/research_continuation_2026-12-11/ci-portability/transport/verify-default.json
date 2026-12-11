@@ -1,0 +1,151 @@
+{
+  "schema": "keum.independent-transport-arithmetic-audit.v1",
+  "verification_passed": true,
+  "new_production_solver_calls": 0,
+  "component_verification_passed": true,
+  "checks": {
+    "finite_positive_fields": true,
+    "mass_budgets": true,
+    "independent_discrete_references": true,
+    "stratified_diffusion_order": true,
+    "stratified_diffusion_accuracy": true,
+    "heterogeneous_diffusion_time_order": true,
+    "three_dimensional_advection_resolved_four_grid_order": true,
+    "three_dimensional_advection_accuracy": true,
+    "steady_flux": true,
+    "prescribed_flux_budget": true
+  },
+  "coarse_advection_order_check": {
+    "excluded_from_resolved_four_grid_window": true,
+    "grid_pair": [
+      [
+        16,
+        8,
+        4
+      ],
+      [
+        32,
+        16,
+        8
+      ]
+    ],
+    "observed_order": 0.704926788517008,
+    "passed": false,
+    "reason": "Initial 16-128 campaign failed the coarse order check; retained without changing thresholds. New n256 run extends the resolved window to 32/64/128/256, with 8/16/32/64 cells on the shortest dimension."
+  },
+  "full_atmosphere_convergence_established": false,
+  "observational_validation": false,
+  "external_radiative_transport_validation": false,
+  "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+  "archived_report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632",
+  "recomputed_report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632",
+  "stored_report_file_sha256": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40",
+  "published_anchor": {
+    "commit": "1fea9a935df171101ee9fafe16de4fb27b245c97",
+    "manifest_file_sha256": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "report_file_sha256": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40"
+  },
+  "auditor_source_sha256": "1d565ca316e4aa39e6f4563046a1f5b6024c1878ecd20b198b4f0f6ce953e3b8",
+  "arithmetic_policy": {
+    "unit_roundoff": "2^-53",
+    "dot_operation_count": "2*n",
+    "exact_categories": "all advection, stratified RMS, minima, step budgets, identities, strings and flags",
+    "unknown_drift": "reject",
+    "threshold_straddles": "reject",
+    "scope": "arithmetic portability only; not a strict physical-error bound"
+  },
+  "reference_diagnostics": {
+    "None": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.436327512239182,
+      "maximum_amplification_error_from_ideal": 1.5079019941659164e-17,
+      "steps": null,
+      "contractivity_certified": true
+    },
+    "4": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.43653440108211655,
+      "maximum_amplification_error_from_ideal": 3.151561842803084e-17,
+      "steps": 4,
+      "contractivity_certified": true
+    },
+    "8": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.4364257272795259,
+      "maximum_amplification_error_from_ideal": 7.394784452967046e-17,
+      "steps": 8,
+      "contractivity_certified": true
+    },
+    "16": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.43636728220621984,
+      "maximum_amplification_error_from_ideal": 1.580800924819587e-17,
+      "steps": 16,
+      "contractivity_certified": true
+    },
+    "32": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.4363512772338138,
+      "maximum_amplification_error_from_ideal": 4.4112110752317404e-17,
+      "steps": 32,
+      "contractivity_certified": true
+    }
+  },
+  "allowed_numeric_paths": [
+    "$.cases.heterogeneous_closed.relative_budget_residual",
+    "$.cases.heterogeneous_dt_16.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_16.relative_budget_residual",
+    "$.cases.heterogeneous_dt_16.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_32.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_32.relative_budget_residual",
+    "$.cases.heterogeneous_dt_32.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_4.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_4.relative_budget_residual",
+    "$.cases.heterogeneous_dt_4.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_8.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_8.relative_budget_residual",
+    "$.cases.heterogeneous_dt_8.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_flux.relative_budget_residual",
+    "$.cases.heterogeneous_steady.relative_budget_residual",
+    "$.cases.stratified_n128.relative_budget_residual",
+    "$.cases.stratified_n16.relative_budget_residual",
+    "$.cases.stratified_n32.relative_budget_residual",
+    "$.cases.stratified_n64.relative_budget_residual",
+    "$.error_series.heterogeneous_diffusion_time[0]",
+    "$.error_series.heterogeneous_diffusion_time[1]",
+    "$.error_series.heterogeneous_diffusion_time[2]",
+    "$.error_series.heterogeneous_diffusion_time[3]",
+    "$.observed_orders.heterogeneous_diffusion_time[0]",
+    "$.observed_orders.heterogeneous_diffusion_time[1]",
+    "$.observed_orders.heterogeneous_diffusion_time[2]"
+  ],
+  "numeric_differences": [],
+  "numeric_difference_count": 0,
+  "all_original_criteria_recomputed": true,
+  "archive_overwritten": false
+}

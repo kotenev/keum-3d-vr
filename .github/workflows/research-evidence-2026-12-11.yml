@@ -1,0 +1,144 @@
+name: KEUM ozone and research continuation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  atmosphere-components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical dependencies
+        run: python -m pip install -r labs/concave/advanced/requirements.txt
+      - name: Restore the complete conservative-advection field
+        run: >-
+          python -m research_tools.large_evidence restore
+          --manifest data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json
+          --output data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz
+      - name: Check analytical controls and evidence integrity
+        run: |
+          mkdir -p build/research-continuation/components
+          python -m unittest research_tools.test_atmosphere_carbon_chamber research_tools.test_independent_carbon_chamber_audit research_tools.test_atmosphere_transport_benchmarks research_tools.test_independent_transport_audit research_tools.test_atmosphere_ozonesonde research_tools.test_atmosphere_ozonesonde_coordinates research_tools.test_large_evidence -v 2>&1 | tee build/research-continuation/components/unit-tests.log
+      - name: Recompute all component and observation diagnostics from saved fields
+        run: |
+          python -m research_tools.independent_carbon_chamber_audit verify --directory data/atmosphere_carbon_chamber_2026-12-11/campaign > build/research-continuation/components/carbon-portability.json 2> build/research-continuation/components/carbon-portability.stderr.log
+          python -m research_tools.independent_transport_audit verify --directory data/atmosphere_transport_benchmarks_2026-12-11/extended > build/research-continuation/components/transport-portability.json 2> build/research-continuation/components/transport-portability.stderr.log
+          python -m research_tools.atmosphere_ozonesonde verify --directory data/atmosphere_ozonesonde_2026-12-11 > build/research-continuation/components/observations.json 2> build/research-continuation/components/observations.stderr.log
+          python -m research_tools.atmosphere_ozonesonde_report audit --directory data/atmosphere_ozonesonde_2026-12-11 > build/research-continuation/components/native-coordinate-headers.json 2> build/research-continuation/components/native-coordinate-headers.stderr.log
+          python -m research_tools.atmosphere_ozonesonde_coordinates verify --directory data/atmosphere_ozonesonde_coordinate_v2_2026-12-11 > build/research-continuation/components/coordinate-operator.json 2> build/research-continuation/components/coordinate-operator.stderr.log
+          python -m research_tools.plot_ozonesonde_coordinates verify --directory data/atmosphere_ozonesonde_coordinate_v2_2026-12-11 > build/research-continuation/components/coordinate-figures.json 2> build/research-continuation/components/coordinate-figures.stderr.log
+          cmp data/atmosphere_ozonesonde_coordinate_v2_2026-12-11/figures/ozone-coordinate-operator.png mkdocs/assets/ozone-coordinate-operator.png
+      - name: Retain every component check including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-continuation-components
+          path: build/research-continuation/components/
+          retention-days: 30
+
+  ozone-refinement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical dependencies for analytical tests
+        run: python -m pip install -r labs/concave/advanced/requirements.txt
+      - name: Check backend equivalence and recovery failure handling
+        run: |
+          mkdir -p build/research-continuation/ozone
+          python -m unittest research_tools.test_atmosphere_batched_radiation research_tools.test_atmosphere_grouped_radiation research_tools.test_atmosphere_ozone_refinement research_tools.test_independent_ozone_refinement_audit research_tools.test_atmosphere_ozone_recovery research_tools.test_atmosphere_ozone_recovery_analysis research_tools.test_independent_ozone_continuous_profile research_tools.test_ozone_evidence_storage -v 2>&1 | tee build/research-continuation/ozone/unit-tests.log
+      - name: Restore exact result archives and successful attempt payloads
+        run: >-
+          python -S -m research_tools.ozone_evidence_storage restore
+          --directory data/ozone_resolved_2026-12-11
+          > build/research-continuation/ozone/storage-restoration.json
+          2> build/research-continuation/ozone/storage-restoration.stderr.log
+      - name: Verify the independent rational-arithmetic oracle and original seals
+        run: >-
+          PYTHONDONTWRITEBYTECODE=1 python
+          data/ozone_continuous_profile_2026-12-11/validation/operator-review/review_operators.py verify
+          > build/research-continuation/ozone/operator-review.json
+          2> build/research-continuation/ozone/operator-review.stderr.log
+      - name: Independently recompute the fixed-grid diagnostics without the solver
+        run: >-
+          python -S -m research_tools.independent_ozone_refinement_audit verify
+          --directory data/ozone_resolved_fixed_grid_audit_2026-12-11
+          > build/research-continuation/ozone/independent-audit.json
+          2> build/research-continuation/ozone/independent-audit.stderr.log
+      - name: Recompute continuous profiles on every union-cell interval
+        run: >-
+          python -S -m research_tools.independent_ozone_continuous_profile verify
+          --directory data/ozone_continuous_profile_2026-12-11
+          > build/research-continuation/ozone/continuous-profile-audit.json
+          2> build/research-continuation/ozone/continuous-profile.stderr.log
+      - name: Verify recovered attempts and exact compressed and uncompressed bytes
+        run: >-
+          python -S -m research_tools.independent_ozone_recovery_audit
+          --directory data/ozone_resolved_2026-12-11
+          --output build/research-continuation/ozone/recovery-audit.json
+          2> build/research-continuation/ozone/recovery-audit.stderr.log
+      - name: Check tables, figures and their publication copy
+        run: |
+          python -m research_tools.plot_ozone_continuation verify --directory data/ozone_continuous_profile_2026-12-11 > build/research-continuation/ozone/figures.json 2> build/research-continuation/ozone/figures.stderr.log
+          cmp data/ozone_continuous_profile_2026-12-11/figures/ozone-continuation.png mkdocs/assets/ozone-continuation.png
+      - name: Retain every ozone check including negative scientific gates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-continuation-ozone
+          path: build/research-continuation/ozone/
+          retention-days: 30
+
+  review-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Retain the exact previous and extended source compositions
+        run: |
+          mkdir -p build/research-continuation/reviews/composition
+          cp data/completion_2026-12-10/current-scope.json data/completion_2026-12-10/research-scope-2026-12-11.json build/research-continuation/reviews/composition/
+          python -m completion_tools.research_scope_transition verify > build/research-continuation/reviews/composition/transition.json
+          python -m completion_tools.portability_scope_transition verify > build/research-continuation/reviews/composition/portability-transition.json
+          python -m unittest completion_tools.test_research_scope_transition completion_tools.test_portability_scope_transition -v > build/research-continuation/reviews/composition/transition-tests.log 2>&1
+      - name: Check source-reading and image-review inventory contracts
+        run: |
+          mkdir -p build/research-continuation/reviews
+          python -m unittest bibliography_tools.test_source_review_plan reconstruction.test_review_corpus research_tools.test_selector_literal_relations research_tools.test_selector_referent_matching research_tools.test_keum_v22_selector -v 2>&1 | tee build/research-continuation/reviews/unit-tests.log
+      - name: Reproduce the explicit external review inventory
+        run: python -m research_tools.external_review_audit verify > build/research-continuation/reviews/external-review.json 2> build/research-continuation/reviews/external-review.stderr.log
+      - name: Replay both the retained unsuccessful policy and the corrected optional adapter
+        run: |
+          python -m research_tools.selector_relation_replay verify --directory data/selector_relation_candidate_2026-12-11/final > build/research-continuation/reviews/strict-candidate.json 2> build/research-continuation/reviews/strict-candidate.stderr.log
+          python -m research_tools.selector_referent_replay verify --directory data/selector_relation_candidate_2026-12-11/referent-v2 > build/research-continuation/reviews/referent-adapter.json 2> build/research-continuation/reviews/referent-adapter.stderr.log
+      - name: Retain review diagnostics without inventing human approvals
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: research-continuation-reviews
+          path: build/research-continuation/reviews/
+          retention-days: 30

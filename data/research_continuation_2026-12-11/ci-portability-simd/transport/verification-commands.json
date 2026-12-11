@@ -1,0 +1,135 @@
+{
+  "schema": "keum.transport-simd-portability-provenance.v1",
+  "auditor_source_sha256": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+  "test_source_sha256": "1a79528c74a14499fa72a424fa8adc9ce7cff2ed530c1e38131766d0f25d96d2",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "runs": [
+    {
+      "label": "default",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": null,
+        "NPY_DISABLE_CPU_FEATURES": null
+      },
+      "started_utc": "2026-12-11T13:12:40.516737+00:00",
+      "finished_utc": "2026-12-11T13:12:44.450937+00:00",
+      "duration_seconds": 3.9342042730004323,
+      "exit_code": 0,
+      "stdout": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-default.json",
+      "stdout_sha256": "bc4bd3998e294c782ec268f619e95940b0a1f301ea5da1c80487f7e8d7759051",
+      "stderr": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-default.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_passed": true,
+      "numeric_difference_count": 0
+    },
+    {
+      "label": "haswell",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "research_tools.independent_transport_audit",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": "Haswell",
+        "NPY_DISABLE_CPU_FEATURES": null
+      },
+      "started_utc": "2026-12-11T13:12:40.516992+00:00",
+      "finished_utc": "2026-12-11T13:12:45.032639+00:00",
+      "duration_seconds": 4.515692918999775,
+      "exit_code": 0,
+      "stdout": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-haswell.json",
+      "stdout_sha256": "6913ab6dc934cc08e0ab3576b993af30b3f7e985fb8fca07381733406e0d2b9d",
+      "stderr": "data/research_continuation_2026-12-11/ci-portability-simd/transport/verify-haswell.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_passed": true,
+      "numeric_difference_count": 18
+    },
+    {
+      "label": "tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "research_tools.test_independent_transport_audit",
+        "-v"
+      ],
+      "environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_CORETYPE": null,
+        "NPY_DISABLE_CPU_FEATURES": null
+      },
+      "started_utc": "2026-12-11T13:12:40.517434+00:00",
+      "finished_utc": "2026-12-11T13:12:46.018661+00:00",
+      "duration_seconds": 5.501243846998477,
+      "exit_code": 0,
+      "stdout": "data/research_continuation_2026-12-11/ci-portability-simd/transport/unit-tests.log",
+      "stdout_sha256": "1b15049a58e7962deb9525c65c52d389d797953c456608d85fd21c33b1d723d3",
+      "tests_run": 17
+    }
+  ],
+  "frozen_files_before": {
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/manifest.json": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n128.json.gz": "398f92aaa466db3a6c8c0363694228268022124c648df543c344bf4d3d8e8ae2",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n16.json.gz": "74b8ede8fef3954eff60bc2ded1c64c3131239691e9f034e37d313b3aa24d387",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz": "8ee1b13eb4035eda095b39c4d64dab36dc9e30e40ef170d4f3973c85031846c0",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n32.json.gz": "84278cae19f0802b2aacb736cfecac3ae5fd3f9922db99b979a7b449203bce8c",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n64.json.gz": "db82c97440021d13b2f5a737f8e71fd6aabc6dfb040f846e0fc2b5ba4fd1a77e",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_closed.json.gz": "eee16dc7e626933c00ce814b974a5f5c7e2522b0171c9fd3110249162e503a2b",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_16.json.gz": "f2a673f6175d4a6e524f913371d3f50a70fb9b887f14879d83c6d70f89df1b13",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_32.json.gz": "9877bb6bfcaaa6f9f3cb17472ed34eb55c20a5781805be5ee2a0d08e7d09bd9c",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_4.json.gz": "86f85093627f946ff48ebcd793dca423077f470bfa6c36ca137843d9ce1d82c0",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_8.json.gz": "4ad30156291242d32f4fafc8c14347606c9c2a0b2782b45de7fac40cfff4096e",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_flux.json.gz": "d79f180d4ced9e7dc73d11c5f2f02c3edb50df283f7f85ad72e3ec00d197b2db",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_steady.json.gz": "e457d643d3036c2b0474c3360397a8f35f29a420babec96be2cf5deae86ab7b9",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/plan.json": "f1660aa8bf7f177d0151cf9c0b6ace6d6301729a0e6e0528c2c94b0d8574fb94",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/report.json": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n128.json.gz": "726e837469c89dbf9117ef17a5a3b03520879dc61450663c88584d7c1eaac065",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n16.json.gz": "1732f0da0a98c6bfaaeecd04a4d8fc550c818de2a3df351f255399e271031b60",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n32.json.gz": "8016f58d9e36f7e9a461e785b102f334ca91ab4eb676360dab1b8ab2feca67e1",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n64.json.gz": "37e16fd764dcab78e6bf42e674b9f34933fd308bbeda5ed63251f3b02b4a396c"
+  },
+  "frozen_files_after": {
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/manifest.json": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n128.json.gz": "398f92aaa466db3a6c8c0363694228268022124c648df543c344bf4d3d8e8ae2",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n16.json.gz": "74b8ede8fef3954eff60bc2ded1c64c3131239691e9f034e37d313b3aa24d387",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz": "8ee1b13eb4035eda095b39c4d64dab36dc9e30e40ef170d4f3973c85031846c0",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n32.json.gz": "84278cae19f0802b2aacb736cfecac3ae5fd3f9922db99b979a7b449203bce8c",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n64.json.gz": "db82c97440021d13b2f5a737f8e71fd6aabc6dfb040f846e0fc2b5ba4fd1a77e",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_closed.json.gz": "eee16dc7e626933c00ce814b974a5f5c7e2522b0171c9fd3110249162e503a2b",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_16.json.gz": "f2a673f6175d4a6e524f913371d3f50a70fb9b887f14879d83c6d70f89df1b13",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_32.json.gz": "9877bb6bfcaaa6f9f3cb17472ed34eb55c20a5781805be5ee2a0d08e7d09bd9c",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_4.json.gz": "86f85093627f946ff48ebcd793dca423077f470bfa6c36ca137843d9ce1d82c0",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_dt_8.json.gz": "4ad30156291242d32f4fafc8c14347606c9c2a0b2782b45de7fac40cfff4096e",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_flux.json.gz": "d79f180d4ced9e7dc73d11c5f2f02c3edb50df283f7f85ad72e3ec00d197b2db",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/heterogeneous_steady.json.gz": "e457d643d3036c2b0474c3360397a8f35f29a420babec96be2cf5deae86ab7b9",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/plan.json": "f1660aa8bf7f177d0151cf9c0b6ace6d6301729a0e6e0528c2c94b0d8574fb94",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/report.json": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n128.json.gz": "726e837469c89dbf9117ef17a5a3b03520879dc61450663c88584d7c1eaac065",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n16.json.gz": "1732f0da0a98c6bfaaeecd04a4d8fc550c818de2a3df351f255399e271031b60",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n32.json.gz": "8016f58d9e36f7e9a461e785b102f334ca91ab4eb676360dab1b8ab2feca67e1",
+    "data/atmosphere_transport_benchmarks_2026-12-11/extended/stratified_n64.json.gz": "37e16fd764dcab78e6bf42e674b9f34933fd308bbeda5ed63251f3b02b4a396c"
+  },
+  "frozen_files_unchanged": true,
+  "new_production_solver_calls": 0
+}

@@ -1,0 +1,86 @@
+{
+  "cohorts": {
+    "main_retained_96_case_run": {
+      "baseline_exact": 96,
+      "candidate_exact": 96,
+      "cases": 96,
+      "explicit_relation_matches": 0,
+      "improvements": 0,
+      "qualified_depiction_matches": 0,
+      "raw_evaluated": 95,
+      "raw_exact": 93,
+      "regressions": 0
+    },
+    "pr17_retained_fresh_run": {
+      "baseline_exact": 215,
+      "candidate_exact": 216,
+      "cases": 216,
+      "explicit_relation_matches": 0,
+      "improvements": 1,
+      "qualified_depiction_matches": 1,
+      "raw_evaluated": 215,
+      "raw_exact": 209,
+      "regressions": 0
+    },
+    "six_paired_blocks": {
+      "baseline_exact": 1292,
+      "candidate_exact": 1296,
+      "cases": 1296,
+      "explicit_relation_matches": 0,
+      "improvements": 4,
+      "qualified_depiction_matches": 6,
+      "raw_evaluated": 1290,
+      "raw_exact": 1260,
+      "regressions": 0
+    },
+    "v11_1_single_run": {
+      "baseline_exact": 216,
+      "candidate_exact": 216,
+      "cases": 216,
+      "explicit_relation_matches": 0,
+      "improvements": 0,
+      "qualified_depiction_matches": 1,
+      "raw_evaluated": 215,
+      "raw_exact": 210,
+      "regressions": 0
+    }
+  },
+  "entry_point": "research_tools.selector_referent_matching.answer(context, selector)",
+  "evidence_report": "data/selector_relation_candidate_2026-12-11/referent-v2/report.json",
+  "evidence_report_sha256": "f9cc772d40ef9e998942da0014606b7adef039802031a203f8f56aeced2246ff",
+  "frozen_production_modules_changed": false,
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "new_model_inference": false,
+  "production_migration_requirements": [
+    "Use a separate versioned composition; do not rewrite historical freeze or existing source pins.",
+    "Record adapter plus transitive frozen source hashes.",
+    "Preserve qualified_registry_match wording in API and UI.",
+    "Run the frozen gates and versioned candidate regression checks on the composed checkout.",
+    "Report any new inference separately from retained-response replay."
+  ],
+  "production_policy_promoted": false,
+  "required_rendering_contract": {
+    "do_not_render_depiction_as_containment": true,
+    "keep_original_model_selection": "selected_concept_ids",
+    "qualified_status": "qualified_registry_match",
+    "show_extract_and_qualification": "answer",
+    "spatial_assertion_flag": "selection_policy.topology_asserted"
+  },
+  "schema": "keum.selector-referent-integration-proposal.v1",
+  "scope": "Record identification improved on exposed archives; no new containment assertion, source transcription, scientific validation or production promotion.",
+  "source_sha256": {
+    "concept_engine/grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "concept_engine/selection_policy.py": "f3d37ec69eeed643361abb1bdad41c4d4b395a3299e711165cb498ba400dcb39",
+    "research_tools/keum_v22_selector.py": "204d209c0c9acf39c8a6fb033f28e4a3490f386cbbdb0e8e593440d15c9eec87",
+    "research_tools/selector_literal_relations.py": "3b3896ce0e7a57dbe9e7a9b0afb628d05a9ee51dfa732dfd76d90cc5c338e832",
+    "research_tools/selector_referent_matching.py": "61f127d1a1d4ca5b1a996868fa12d3d4f39282081287640490fcd42e9d026244",
+    "research_tools/selector_referent_replay.py": "eec55739da19644cb0d907c2ff25d82626132f121495ba8c2875687ec3b85968",
+    "research_tools/test_selector_referent_matching.py": "77e72a7447812278ed4f776025eecfe46aed0fca5daf7a96dc68277436cca5f9"
+  },
+  "status": "reviewable_opt_in_adapter",
+  "synthetic_contrasts": {
+    "cases": 62,
+    "passed": 62
+  }
+}

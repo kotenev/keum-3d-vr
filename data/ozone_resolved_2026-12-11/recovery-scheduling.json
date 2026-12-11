@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-11T09:59:51.845795+00:00",
+  "reason": "Execute the six unchanged registered tasks concurrently in separate processes to avoid serial fine-grid delays.",
+  "existing_queues": [
+    [
+      "r16_height",
+      "r16_time-control",
+      "r16_ode-control"
+    ],
+    [
+      "r32_height",
+      "r32_time-control",
+      "r32_ode-control"
+    ]
+  ],
+  "additional_single_task_workers": [
+    "r16_time-control",
+    "r16_ode-control",
+    "r32_time-control",
+    "r32_ode-control"
+  ],
+  "locking": "The unchanged exclusive task lock prevents a queue from duplicating an already running single-task worker. A queue may exit with lock contention after completing its height task; that is an orchestration outcome, not a failed physical result. All process logs and per-task outcomes are retained.",
+  "acceptance": "All seven plan receipts, including the original pilot, must verify independently. No missing or failed physical task is accepted.",
+  "numerical_parameters_changed": false,
+  "sources_changed": false
+}

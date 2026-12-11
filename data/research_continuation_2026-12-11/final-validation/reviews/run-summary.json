@@ -1,0 +1,87 @@
+{
+  "schema": "keum.research-continuation-reviews-local-verification.v1",
+  "workflow_sha256": "3d179253f0978d1cf645dd8558b7119bd6ded6be09ab068bd7bac6b457157816",
+  "checks": [
+    {
+      "name": "scope-transition",
+      "command": [
+        "python",
+        "-m",
+        "completion_tools.research_scope_transition",
+        "verify"
+      ],
+      "started_at_utc": "2026-12-11T11:13:04.436411+00:00",
+      "elapsed_seconds": 2.769803533999948,
+      "exit_code": 0,
+      "gate_scope": "source-composition-reproduction",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/reviews/scope-transition.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/reviews/scope-transition.stderr.log",
+      "stdout_sha256": "6e5bc9219a8e8c512594e6908873730bd16d81a3673df3187f4be13e0a805e99",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "external-review",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.external_review_audit",
+        "verify"
+      ],
+      "started_at_utc": "2026-12-11T11:13:07.207714+00:00",
+      "elapsed_seconds": 0.3608396189993073,
+      "exit_code": 0,
+      "gate_scope": "review-inventory-reproduction-with-unresolved-human-gates",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/reviews/external-review.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/reviews/external-review.stderr.log",
+      "stdout_sha256": "9a3b08a366032f0d84992cb1f5138e7573f90134ba1c2a52870aea3eaea3dc2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-candidate",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.selector_relation_replay",
+        "verify",
+        "--directory",
+        "data/selector_relation_candidate_2026-12-11/final"
+      ],
+      "started_at_utc": "2026-12-11T11:13:07.569614+00:00",
+      "elapsed_seconds": 19.7147325549995,
+      "exit_code": 0,
+      "gate_scope": "retained-unsuccessful-policy-replay",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/reviews/strict-candidate.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/reviews/strict-candidate.stderr.log",
+      "stdout_sha256": "ff2608d8cbd780b1fc8d4a2b13fd2794d534b0b25ec01e092abccdcbc4ba6ebd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "referent-adapter",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.selector_referent_replay",
+        "verify",
+        "--directory",
+        "data/selector_relation_candidate_2026-12-11/referent-v2"
+      ],
+      "started_at_utc": "2026-12-11T11:13:27.286155+00:00",
+      "elapsed_seconds": 20.517400753000402,
+      "exit_code": 0,
+      "gate_scope": "optional-adapter-replay",
+      "stdout": "data/research_continuation_2026-12-11/final-validation/reviews/referent-adapter.stdout.log",
+      "stderr": "data/research_continuation_2026-12-11/final-validation/reviews/referent-adapter.stderr.log",
+      "stdout_sha256": "8a0b0e5e2657e83b3f1cb33c665e041b69b14b18f1ea5091baa5256d3e942fb7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_commands_passed": true,
+  "new_physical_solver_calls": 0,
+  "unit_tests_repeated": false,
+  "human_approval_implied": false,
+  "scientific_validation_implied": false,
+  "composition_snapshots_sha256": {
+    "current-scope.json": "df6ceea5df8582d53960678b03d08cc1dd321813867b80123bd42389b2f93b40",
+    "research-scope-2026-12-11.json": "92fb6e47b48ca0aa1d8843fb7efe0784d5efe27cae1e7c4044d7f814c8b7f109"
+  }
+}

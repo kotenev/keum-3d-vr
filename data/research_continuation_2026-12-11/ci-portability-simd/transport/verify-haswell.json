@@ -1,0 +1,387 @@
+{
+  "schema": "keum.independent-transport-arithmetic-audit.v2",
+  "verification_passed": true,
+  "new_production_solver_calls": 0,
+  "component_verification_passed": true,
+  "checks": {
+    "finite_positive_fields": true,
+    "mass_budgets": true,
+    "independent_discrete_references": true,
+    "stratified_diffusion_order": true,
+    "stratified_diffusion_accuracy": true,
+    "heterogeneous_diffusion_time_order": true,
+    "three_dimensional_advection_resolved_four_grid_order": true,
+    "three_dimensional_advection_accuracy": true,
+    "steady_flux": true,
+    "prescribed_flux_budget": true
+  },
+  "coarse_advection_order_check": {
+    "excluded_from_resolved_four_grid_window": true,
+    "grid_pair": [
+      [
+        16,
+        8,
+        4
+      ],
+      [
+        32,
+        16,
+        8
+      ]
+    ],
+    "observed_order": 0.704926788517008,
+    "passed": false,
+    "reason": "Initial 16-128 campaign failed the coarse order check; retained without changing thresholds. New n256 run extends the resolved window to 32/64/128/256, with 8/16/32/64 cells on the shortest dimension."
+  },
+  "full_atmosphere_convergence_established": false,
+  "observational_validation": false,
+  "external_radiative_transport_validation": false,
+  "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+  "archived_report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632",
+  "recomputed_report_sha256": "3bea0161cbd96ee09836212a24888969660692cc23f5839d53ae9acccdf04d90",
+  "stored_report_file_sha256": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40",
+  "published_anchor": {
+    "commit": "1fea9a935df171101ee9fafe16de4fb27b245c97",
+    "manifest_file_sha256": "eef09e42427b810e316f98f2e398516cda9156cc458e328d8110619aaa609a25",
+    "report_file_sha256": "4e969afc7b8eb316074bdf842b24adfe1ae2fce58af90f8427e960af98c67f40"
+  },
+  "auditor_source_sha256": "19a578feeb0c70c6c8a474097f89e8ca79f2a1f4a9411f55919dfa62ffc97916",
+  "arithmetic_policy": {
+    "unit_roundoff": "2^-53",
+    "dot_operation_count": "2*n",
+    "exact_categories": "all advection, minima, step budgets, identities, strings and flags",
+    "stratified_reference": "sealed geometry/trigonometry/arguments; checked faithful exp; forward-operation intervals before cancellation",
+    "unsupported_dispatch": "FMA3-disabled advection drift is rejected",
+    "unknown_drift": "reject",
+    "threshold_straddles": "reject",
+    "scope": "arithmetic portability only; not a strict physical-error bound"
+  },
+  "reference_diagnostics": {
+    "None": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.436327512239182,
+      "maximum_amplification_error_from_ideal": 1.5079019941659164e-17,
+      "steps": null,
+      "contractivity_certified": true
+    },
+    "4": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.43653440108211655,
+      "maximum_amplification_error_from_ideal": 3.151561842803084e-17,
+      "steps": 4,
+      "contractivity_certified": true
+    },
+    "8": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.4364257272795259,
+      "maximum_amplification_error_from_ideal": 7.394784452967046e-17,
+      "steps": 8,
+      "contractivity_certified": true
+    },
+    "16": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.43636728220621984,
+      "maximum_amplification_error_from_ideal": 1.580800924819587e-17,
+      "steps": 16,
+      "contractivity_certified": true
+    },
+    "32": {
+      "reference_inputs_sha256": "89bfdcc01397fe8a89075a6bcb06994aeb8ba43e9ac88cd7e623e8759ea59758",
+      "exact_negative_ldlt_min_pivot": 3.724833826790944,
+      "lower_triangle_used": true,
+      "eigen_residual_frobenius_upper": 1.0243201887506124e-13,
+      "orthogonality_residual_frobenius_upper": 1.856371795424498e-15,
+      "state_representation_error_upper": 6.97521662320314e-12,
+      "maximum_concentration_enclosure_radius": 0.4363512772338138,
+      "maximum_amplification_error_from_ideal": 4.4112110752317404e-17,
+      "steps": 32,
+      "contractivity_certified": true
+    }
+  },
+  "stratified_reference_diagnostics": {
+    "stratified_n16": {
+      "reference_inputs_sha256": "7a4f7257f1055b0f50985cd1326065e5188be1fd8cf66bc709f10ddcadb70461",
+      "cells": 16,
+      "checked_exponential_values": 66,
+      "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+      "initial_maximum_enclosure_radius": 0.1816986834889547,
+      "final_maximum_enclosure_radius": 0.18512716056957002,
+      "initial_reference_uncertainty_propagated_to_budget": true,
+      "normalization": 10000000000000.0
+    },
+    "stratified_n32": {
+      "reference_inputs_sha256": "381d020a5e581e1dce7406972d5d1627c3864d150eedece3fa4b137c24434123",
+      "cells": 32,
+      "checked_exponential_values": 130,
+      "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+      "initial_maximum_enclosure_radius": 0.3465223506626485,
+      "final_maximum_enclosure_radius": 0.34183241645226814,
+      "initial_reference_uncertainty_propagated_to_budget": true,
+      "normalization": 10000000000000.0
+    },
+    "stratified_n64": {
+      "reference_inputs_sha256": "7cea0542a1664cf456f9c23359819bd8e0d4a039fdac195c91f128d41b6f3e60",
+      "cells": 64,
+      "checked_exponential_values": 258,
+      "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+      "initial_maximum_enclosure_radius": 0.738086313363735,
+      "final_maximum_enclosure_radius": 0.7166599713349328,
+      "initial_reference_uncertainty_propagated_to_budget": true,
+      "normalization": 10000000000000.0
+    },
+    "stratified_n128": {
+      "reference_inputs_sha256": "9fb12ab1adc8cc8eaeca02475e9e9bc2fc20f92101059433b7f77bef30ea3279",
+      "cells": 128,
+      "checked_exponential_values": 514,
+      "elementary_contract": "observed exp must lie between the adjacent binary64 neighbours of Decimal-enclosed true exp",
+      "initial_maximum_enclosure_radius": 1.3750523187965258,
+      "final_maximum_enclosure_radius": 1.3482785166388624,
+      "initial_reference_uncertainty_propagated_to_budget": true,
+      "normalization": 10000000000000.0
+    }
+  },
+  "allowed_numeric_paths": [
+    "$.cases.heterogeneous_closed.relative_budget_residual",
+    "$.cases.heterogeneous_dt_16.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_16.relative_budget_residual",
+    "$.cases.heterogeneous_dt_16.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_32.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_32.relative_budget_residual",
+    "$.cases.heterogeneous_dt_32.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_4.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_4.relative_budget_residual",
+    "$.cases.heterogeneous_dt_4.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_dt_8.discrete_reference_relative_rms",
+    "$.cases.heterogeneous_dt_8.relative_budget_residual",
+    "$.cases.heterogeneous_dt_8.semidiscrete_time_relative_rms",
+    "$.cases.heterogeneous_flux.relative_budget_residual",
+    "$.cases.heterogeneous_steady.relative_budget_residual",
+    "$.cases.stratified_n128.continuum_relative_rms",
+    "$.cases.stratified_n128.relative_budget_residual",
+    "$.cases.stratified_n16.continuum_relative_rms",
+    "$.cases.stratified_n16.relative_budget_residual",
+    "$.cases.stratified_n32.continuum_relative_rms",
+    "$.cases.stratified_n32.relative_budget_residual",
+    "$.cases.stratified_n64.continuum_relative_rms",
+    "$.cases.stratified_n64.relative_budget_residual",
+    "$.error_series.heterogeneous_diffusion_time[0]",
+    "$.error_series.heterogeneous_diffusion_time[1]",
+    "$.error_series.heterogeneous_diffusion_time[2]",
+    "$.error_series.heterogeneous_diffusion_time[3]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[0]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[1]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[2]",
+    "$.error_series.stratified_diffusion_joint_h_dt_path[3]",
+    "$.observed_orders.heterogeneous_diffusion_time[0]",
+    "$.observed_orders.heterogeneous_diffusion_time[1]",
+    "$.observed_orders.heterogeneous_diffusion_time[2]",
+    "$.observed_orders.stratified_diffusion_joint_h_dt_path[0]",
+    "$.observed_orders.stratified_diffusion_joint_h_dt_path[1]",
+    "$.observed_orders.stratified_diffusion_joint_h_dt_path[2]"
+  ],
+  "numeric_differences": [
+    {
+      "path": "$.cases.heterogeneous_dt_16.relative_budget_residual",
+      "archived": 5.113839938973076e-15,
+      "recomputed": 4.9883469343357e-15,
+      "absolute_difference": 1.2549300463737627e-16,
+      "envelope": {
+        "lower": 1.0238266315723946e-15,
+        "upper": 9.01013306692564e-15
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_16.semidiscrete_time_relative_rms",
+      "archived": 0.00022989591786071504,
+      "recomputed": 0.0002298959178607073,
+      "absolute_difference": 7.752045533271357e-18,
+      "envelope": {
+        "lower": 0.00022989591785619145,
+        "upper": 0.0002298959178652231
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_32.relative_budget_residual",
+      "archived": 2.7490811328375203e-15,
+      "recomputed": 2.623588128200144e-15,
+      "absolute_difference": 1.2549300463737627e-16,
+      "envelope": {
+        "lower": -1.5088295999667321e-15,
+        "upper": 6.594880749156563e-15
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_32.semidiscrete_time_relative_rms",
+      "archived": 0.00011411372246437536,
+      "recomputed": 0.00011411372246436748,
+      "absolute_difference": 7.887570804832045e-18,
+      "envelope": {
+        "lower": 0.00011411372245985287,
+        "upper": 0.0001141137224688821
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_4.discrete_reference_relative_rms",
+      "archived": 4.995680950191215e-16,
+      "recomputed": 4.995681109863578e-16,
+      "absolute_difference": 1.596723635547193e-23,
+      "envelope": {
+        "lower": -5.568266362988446e-31,
+        "upper": 5.015448463490886e-15
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_4.relative_budget_residual",
+      "archived": 4.08636596350456e-15,
+      "recomputed": 4.211858968141936e-15,
+      "absolute_difference": 1.2549300463737627e-16,
+      "envelope": {
+        "lower": 7.462159296802623e-17,
+        "upper": 7.97661541058496e-15
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_4.semidiscrete_time_relative_rms",
+      "archived": 0.0009620517432488344,
+      "recomputed": 0.0009620517432488275,
+      "absolute_difference": 6.938893903907228e-18,
+      "envelope": {
+        "lower": 0.0009620517432443039,
+        "upper": 0.0009620517432533509
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_dt_8.semidiscrete_time_relative_rms",
+      "archived": 0.0004669574327613077,
+      "recomputed": 0.0004669574327613002,
+      "absolute_difference": 7.48099499014998e-18,
+      "envelope": {
+        "lower": 0.00046695743275678185,
+        "upper": 0.00046695743276581846
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_flux.relative_budget_residual",
+      "archived": 2.4843203185897785e-16,
+      "recomputed": 3.7264804778846667e-16,
+      "absolute_difference": 1.2421601592948882e-16,
+      "envelope": {
+        "lower": -3.786783623332676e-15,
+        "upper": 4.177448963794052e-15
+      }
+    },
+    {
+      "path": "$.cases.heterogeneous_steady.relative_budget_residual",
+      "archived": 2.0680879920775003e-15,
+      "recomputed": 1.9372351680607334e-15,
+      "absolute_difference": 1.3085282401676695e-16,
+      "envelope": {
+        "lower": -2.0384677027171413e-15,
+        "upper": 5.955138074584023e-15
+      }
+    },
+    {
+      "path": "$.cases.stratified_n64.relative_budget_residual",
+      "archived": -4.024332150342916e-15,
+      "recomputed": -4.218422020442348e-15,
+      "absolute_difference": 1.9408987009943196e-16,
+      "envelope": {
+        "lower": -3.558710624805636e-14,
+        "upper": 2.7278337928116916e-14
+      }
+    },
+    {
+      "path": "$.error_series.heterogeneous_diffusion_time[0]",
+      "archived": 0.0009620517432488344,
+      "recomputed": 0.0009620517432488275,
+      "absolute_difference": 6.938893903907228e-18,
+      "envelope": {
+        "lower": 0.0009620517432443039,
+        "upper": 0.0009620517432533509
+      }
+    },
+    {
+      "path": "$.error_series.heterogeneous_diffusion_time[1]",
+      "archived": 0.0004669574327613077,
+      "recomputed": 0.0004669574327613002,
+      "absolute_difference": 7.48099499014998e-18,
+      "envelope": {
+        "lower": 0.00046695743275678185,
+        "upper": 0.00046695743276581846
+      }
+    },
+    {
+      "path": "$.error_series.heterogeneous_diffusion_time[2]",
+      "archived": 0.00022989591786071504,
+      "recomputed": 0.0002298959178607073,
+      "absolute_difference": 7.752045533271357e-18,
+      "envelope": {
+        "lower": 0.00022989591785619145,
+        "upper": 0.0002298959178652231
+      }
+    },
+    {
+      "path": "$.error_series.heterogeneous_diffusion_time[3]",
+      "archived": 0.00011411372246437536,
+      "recomputed": 0.00011411372246436748,
+      "absolute_difference": 7.887570804832045e-18,
+      "envelope": {
+        "lower": 0.00011411372245985287,
+        "upper": 0.0001141137224688821
+      }
+    },
+    {
+      "path": "$.observed_orders.heterogeneous_diffusion_time[0]",
+      "archived": 1.0428234486734271,
+      "recomputed": 1.04282344867344,
+      "absolute_difference": 1.2878587085651816e-14,
+      "envelope": {
+        "lower": 1.0428234486526964,
+        "upper": 1.0428234486941832
+      }
+    },
+    {
+      "path": "$.observed_orders.heterogeneous_diffusion_time[1]",
+      "archived": 1.022310192588828,
+      "recomputed": 1.0223101925888538,
+      "absolute_difference": 2.5757174171303632e-14,
+      "envelope": {
+        "lower": 1.022310192546555,
+        "upper": 1.0223101926311522
+      }
+    },
+    {
+      "path": "$.observed_orders.heterogeneous_diffusion_time[2]",
+      "archived": 1.0105085593224734,
+      "recomputed": 1.0105085593225243,
+      "absolute_difference": 5.084821452783217e-14,
+      "envelope": {
+        "lower": 1.0105085592371086,
+        "upper": 1.0105085594079397
+      }
+    }
+  ],
+  "numeric_difference_count": 18,
+  "all_original_criteria_recomputed": true,
+  "archive_overwritten": false
+}

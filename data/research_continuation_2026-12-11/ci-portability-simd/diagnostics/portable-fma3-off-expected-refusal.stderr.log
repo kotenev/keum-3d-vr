@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 697, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 691, in main
+    result=verify(args.directory)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 661, in verify
+    differences=compare_tree(archived,current,envelopes)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 523, in compare_tree
+    compare_tree(archived[key],current[key],envelopes,path+"."+key,differences)
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 523, in compare_tree
+    compare_tree(archived[key],current[key],envelopes,path+"."+key,differences)
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 523, in compare_tree
+    compare_tree(archived[key],current[key],envelopes,path+"."+key,differences)
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 537, in compare_tree
+    require(archived==current, "Unexplained report difference at "+path+
+  File "/workspace/scratch/1556cbf09140/keum-3d-vr/research_tools/independent_transport_audit.py", line 49, in require
+    raise ValueError(message)
+ValueError: Unexplained report difference at $.cases.advection_n128.continuum_relative_rms: archived=0.05446047045948062, recomputed=0.05446047045948061

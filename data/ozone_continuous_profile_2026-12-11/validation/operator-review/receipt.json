@@ -1,0 +1,112 @@
+{
+  "schema": "keum.ozone-operator-review.v1",
+  "reviewed_at_utc": "2026-12-11T10:21:20.989627+00:00",
+  "scope": "Separate implementation and local provenance review, not external scientific certification",
+  "input_files_sha256": {
+    "data/ozone_continuous_profile_2026-12-11/plan.json": "103c0c20f800a9e1ba556f726b8a43ab6e6a4d58dbdb9823e68695e765954130",
+    "data/ozone_continuous_profile_2026-12-11/implementation.json": "5c41f2f2946f734d5f32a1b05377187a7d40f58bbc2a6f588fa9a876d8122073",
+    "research_tools/independent_ozone_continuous_profile.py": "d4f04c535f92b80ada7ce279c28a995c9e59c679de96206ac62b5062ea2488d9",
+    "data/ozone_continuous_profile_2026-12-11/executed-sources/research_tools/independent_ozone_continuous_profile.py": "d4f04c535f92b80ada7ce279c28a995c9e59c679de96206ac62b5062ea2488d9",
+    "research_tools/independent_ozone_refinement_audit.py": "c4cd0264e01e51d511585745177413eb036f1a5fec14cdf880ee1a9878280682",
+    "data/ozone_continuous_profile_2026-12-11/executed-sources/research_tools/independent_ozone_refinement_audit.py": "c4cd0264e01e51d511585745177413eb036f1a5fec14cdf880ee1a9878280682",
+    "research_tools/independent_ozone_backend_audit.py": "209224f3caf44115e6f80c8e0ecb3c3d44ba6b9c015f02d5bb73a8ba643c84bd",
+    "data/ozone_continuous_profile_2026-12-11/executed-sources/research_tools/independent_ozone_backend_audit.py": "209224f3caf44115e6f80c8e0ecb3c3d44ba6b9c015f02d5bb73a8ba643c84bd",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/plan.json": "c9d5eec2fadaa1fb56f37ad7cd8a8b1c7488edfdbe3f3d274eaf1d28b8abf98e",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/implementation.json": "3614d0faf81493c6de0b6e7c9e16150178a572a19804bd7bed743fe815f300b6",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/executed-sources/research_tools/independent_ozone_refinement_audit.py": "c4cd0264e01e51d511585745177413eb036f1a5fec14cdf880ee1a9878280682",
+    "data/ozone_resolved_fixed_grid_audit_2026-12-11/executed-sources/research_tools/independent_ozone_backend_audit.py": "209224f3caf44115e6f80c8e0ecb3c3d44ba6b9c015f02d5bb73a8ba643c84bd",
+    "data/ozone_resolved_2026-12-11/plan.json": "5fd18ffd666d725be31f351aae711ff8803dbb89fa076fcd162bb79803d68ec3",
+    "data/ozone_fixed_grid_audit_2026-12-11/plan.json": "9c79d8bd6a59587f3ec15a0898241f32c0394cdfde7a745c60c77aae8bfb3578",
+    "data/ozone_resolved_2026-12-11/attempts/r16_height/20261211T095235.377721Z-720b2f6d17ad4132b179ead5e20c1445/metadata.json": "a116766728b15f4728f5cd5936341d16e8e574469c0d82684acabcc73d1e6086",
+    "data/ozone_resolved_2026-12-11/attempts/r32_height/20261211T095235.344385Z-5a3685d3a23d4619af3c4dbe64bd1023/metadata.json": "f6ec1c34df211ab4590bd9f77e39dea41582d9ede67cf24f34a1b8cd611bdaff",
+    "data/ozone_resolved_2026-12-11/receipts/r16_height.json": "a4f04b6621407c768768186968664f71243651265b66c4d3eef2b7b8b36f2a8b",
+    "research_tools/test_independent_ozone_continuous_profile.py": "35ea243d247fbadf0da379287e62326e2aa50c0a8455b11f645d5987cf4639ec",
+    "research_tools/test_independent_ozone_refinement_audit.py": "344e76ffdcda171dd4b8732a60411b5d27df71880c5d0c13625b31932942ecbe",
+    "data/ozone_continuous_profile_2026-12-11/validation/operator-review/review_operators.py": "ac72f882040fdd8a2708b46d2c494c0b616d77cc03606380a330a9304c839816",
+    "data/ozone_continuous_profile_2026-12-11/validation/operator-review/fraction_oracle.py": "e324500624425fa09d0261975e56c07b00c45ad38e904a787fc4c20f11d4d9df",
+    "data/ozone_continuous_profile_2026-12-11/validation/operator-review/test_plot_table.py": "06f3853ec7ad25312307e9d19aa55fac1bee3d1762150f26a5788b8834381768",
+    "research_tools/plot_ozone_continuation.py": "b628865802128f88140c600e956992f816d7881c4a1bf31c08effda867d05dec"
+  },
+  "results": {
+    "fraction_oracle": {
+      "deterministic_cases": 250,
+      "union_L1_and_signed_integral_match_independent_Fraction_midpoint_oracle": true,
+      "fixed_projection_norm_does_not_exceed_union_norm": true,
+      "difference_of_differences_bounds_change_in_difference_norm": true,
+      "files_written": false
+    },
+    "operator_tests": {
+      "count": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_ids": [
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_absolute_norm_detects_within_coarse_cell_cancellation",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_common_temporal_shift_cancels_in_interaction_but_not_full_shift",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_decimal_preserves_small_resolved_difference_against_large_background",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_exact_overlap_on_non_nested_grids",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_identical_profiles_do_not_identify_a_convergence_order",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_invalid_profiles_are_rejected",
+        "research_tools.test_independent_ozone_continuous_profile.ContinuousProfileTests.test_piecewise_constant_linear_function_has_first_order_L1",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_exact_rectangular_overlap_integrals",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_grouped_backend_requires_both_exact_source_bindings",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_invalid_profiles_and_domain_changes_rejected",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_noise_and_oscillation_do_not_establish_scalar_order",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_same_partition_recovers_analytical_second_order",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_scalar_exact_limit_and_gci",
+        "research_tools.test_independent_ozone_refinement_audit.IndependentOzoneAuditTests.test_within_common_cell_cancellation_cannot_pass"
+      ]
+    },
+    "plot_table_tests": {
+      "count": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "test_ids": [
+        "test_plot_table.PlotTableTests.test_misaligned_pairs_and_nonfinite_values_are_rejected",
+        "test_plot_table.PlotTableTests.test_new_full_shift_acceptance_threshold_is_rejected",
+        "test_plot_table.PlotTableTests.test_shared_control_shift_survives_zero_interaction",
+        "test_plot_table.PlotTableTests.test_unidentified_orders_are_preserved_without_nan"
+      ]
+    },
+    "timing": {
+      "time_zone": "UTC",
+      "evidence_is_local_not_externally_authenticated": true,
+      "known_r16_start_utc": "2026-12-11T09:52:35.379785+00:00",
+      "known_r32_start_utc": "2026-12-11T09:52:35.346035+00:00",
+      "known_first_fine_result_receipt": "receipts/r16_height.json",
+      "known_first_fine_receipt_completed_at_utc": "2026-12-11T10:03:11.981586+00:00",
+      "earlier_fixed76_definition_and_common_grid_preserved": true,
+      "policies": {
+        "continuous": {
+          "created_at_utc": "2026-12-11T09:56:58.300561+00:00",
+          "implementation_sealed_at_utc": "2026-12-11T09:58:23.417933+00:00",
+          "policy_before_known_fine_result_receipt": true,
+          "implementation_before_known_fine_result_receipt": true,
+          "policy_before_known_fine_run_start": false,
+          "implementation_before_known_fine_run_start": false
+        },
+        "fixed76": {
+          "created_at_utc": "2026-12-11T09:35:07.947056+00:00",
+          "implementation_sealed_at_utc": "2026-12-11T09:35:34.449894+00:00",
+          "policy_before_known_fine_result_receipt": true,
+          "implementation_before_known_fine_result_receipt": true,
+          "policy_before_known_fine_run_start": true,
+          "implementation_before_known_fine_run_start": true
+        }
+      },
+      "interpretation": "Fixed76 was recorded before the retained fine-grid starts. Continuous L1 was recorded while r16/r32 were already running, before the first retained fine result receipt. Coarse results were known. These local hashes/timestamps do not establish independent blinding, external preregistration, or absence of intermediate inspection."
+    },
+    "new_solver_calls": 0,
+    "observational_validation": false,
+    "network_opener_blocked_during_evaluation": true
+  },
+  "output_files_sha256": {
+    "fraction-oracle.json": "7cfad0b695037494a04830e0e3b45774910f3d5f3766619fb3ffefa9957bec19",
+    "operator-tests.txt": "600d2a778737ed4dcf3fda1291aeb65af8c7880fc6149c58625c4cfda890f28e",
+    "plot-table-tests.txt": "46f2c99660ff7b4e088ccac0a7d9cda3af374ac61f4a490cd2a11dcf48b4b112",
+    "timing-review.json": "eac5ec0fbe9ab6fdb74a4e9cde71484aa5dd08fcb04c1371ed8b5147c5ec5f26"
+  },
+  "sealed_code_and_plans_unchanged": true,
+  "physical_jobs_started_by_review": 0
+}

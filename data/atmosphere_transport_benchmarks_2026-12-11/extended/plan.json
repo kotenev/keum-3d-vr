@@ -1,0 +1,196 @@
+{
+  "advection_constants": {
+    "duration_s": 0.25,
+    "lengths_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_courant": 0.5,
+    "mean": 1.0,
+    "modes": [
+      {
+        "amplitude": 0.1,
+        "phase_rad": 0.0,
+        "wave_numbers": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "amplitude": 0.1,
+        "phase_rad": 1.5707963267948966,
+        "wave_numbers": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "amplitude": 0.1,
+        "phase_rad": 0.2,
+        "wave_numbers": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "velocity_m_s": [
+      1.0,
+      -0.5,
+      0.25
+    ]
+  },
+  "advection_extension": {
+    "all_levels_retained": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "design_change_reason": "The first campaign with only four cells in z had a 0.705 coarse observed order. Extend the identical problem with n256; keep the coarse failure visible, without loosening the 0.75 minimum order.",
+    "initial_failed_campaign": "data/atmosphere_transport_benchmarks_2026-12-11/exploratory",
+    "resolved_four_grid_window": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "thresholds_unchanged": true
+  },
+  "created_at_utc": "2026-12-11T09:18:31.267128+00:00",
+  "criteria": {
+    "advection_continuum_finest_relative_rms_max": 0.06,
+    "advection_continuum_order_max": 1.25,
+    "advection_continuum_order_min": 0.75,
+    "column_budget_relative_residual_max": 2e-11,
+    "diffusion_continuum_finest_relative_rms_max": 0.0001,
+    "diffusion_continuum_joint_path_order_max": 2.2,
+    "diffusion_continuum_joint_path_order_min": 1.8,
+    "diffusion_semidiscrete_time_order_max": 1.2,
+    "diffusion_semidiscrete_time_order_min": 0.8,
+    "discrete_reference_relative_rms_max": 2e-10
+  },
+  "criterion_scope": "Declared component engineering checks; no atmospheric scientific acceptance criterion is changed.",
+  "diffusion_constants": {
+    "amplitude_mixing_ratio": 1e-07,
+    "baseline_mixing_ratio": 1e-06,
+    "density_scale_height_m": 0.4,
+    "diffusivity_m2_s": 0.1,
+    "duration_s": 0.1,
+    "grid_stretch": 0.3,
+    "length_m": 1.0,
+    "surface_background_m3": 1e+20
+  },
+  "limitations": [
+    "Stratified PDE convergence follows dt=T/N^2; its second-order path includes first-order time error of size O(h^2), not isolated spatial error.",
+    "The eigensystem reference checks the same documented finite-volume operator with an independent algorithm; it does not validate continuum discretization by itself.",
+    "Advection uses prescribed constant velocity and a periodic Cartesian box; its Fourier benchmark is scalar, not radiative transfer.",
+    "No full coupled photochemistry, physical concave-Earth geometry, MYSTIC/vector radiative transport or observations are validated."
+  ],
+  "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+  "references": [
+    "https://pages.nist.gov/fipy/en/stable/numerical/discret.html",
+    "https://www.clawpack.org/gallery/_static/apps/fvmbook/chap6/wavepacket/README.html"
+  ],
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "schema": "keum.atmosphere-transport-benchmarks.v1",
+  "source_files_sha256": {
+    "labs/concave/advanced/dynamics.py": "3f20f26bfc265a9136a6474e00a69faf39ab74acc8693476e976201b24d97fcd",
+    "research_tools/atmosphere_transport_benchmarks.py": "ac6fa9287b29cf1272b8998335cb9f0d481068225dfbdf671eec3ae521f45f83"
+  },
+  "tasks": {
+    "advection_n128": {
+      "kind": "advection",
+      "shape": [
+        128,
+        64,
+        32
+      ]
+    },
+    "advection_n16": {
+      "kind": "advection",
+      "shape": [
+        16,
+        8,
+        4
+      ]
+    },
+    "advection_n256": {
+      "kind": "advection",
+      "shape": [
+        256,
+        128,
+        64
+      ]
+    },
+    "advection_n32": {
+      "kind": "advection",
+      "shape": [
+        32,
+        16,
+        8
+      ]
+    },
+    "advection_n64": {
+      "kind": "advection",
+      "shape": [
+        64,
+        32,
+        16
+      ]
+    },
+    "heterogeneous_closed": {
+      "kind": "closed"
+    },
+    "heterogeneous_dt_16": {
+      "kind": "heterogeneous_spectral",
+      "steps": 16
+    },
+    "heterogeneous_dt_32": {
+      "kind": "heterogeneous_spectral",
+      "steps": 32
+    },
+    "heterogeneous_dt_4": {
+      "kind": "heterogeneous_spectral",
+      "steps": 4
+    },
+    "heterogeneous_dt_8": {
+      "kind": "heterogeneous_spectral",
+      "steps": 8
+    },
+    "heterogeneous_flux": {
+      "kind": "flux"
+    },
+    "heterogeneous_steady": {
+      "kind": "steady"
+    },
+    "stratified_n128": {
+      "cells": 128,
+      "kind": "stratified_continuum",
+      "steps": 16384
+    },
+    "stratified_n16": {
+      "cells": 16,
+      "kind": "stratified_continuum",
+      "steps": 256
+    },
+    "stratified_n32": {
+      "cells": 32,
+      "kind": "stratified_continuum",
+      "steps": 1024
+    },
+    "stratified_n64": {
+      "cells": 64,
+      "kind": "stratified_continuum",
+      "steps": 4096
+    }
+  }
+}

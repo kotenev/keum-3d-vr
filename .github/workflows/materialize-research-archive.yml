@@ -1,78 +1,166 @@
-name: Preserve exact reviewed research commits
+name: Diagnose declared source access
+
 on:
   push:
-    branches: [transfer/research-archive-2026-12-11]
-permissions:
-  contents: write
+    branches:
+      - transfer/research-archive-2026-12-11
+    paths:
+      - .github/workflows/materialize-research-archive.yml
+
+permissions: {}
+
 jobs:
-  preserve-exact-commits:
+  source-access:
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'kotenev/keum-3d-vr' &&
+      github.ref == 'refs/heads/transfer/research-archive-2026-12-11'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 6
     steps:
-      - name: Recreate and verify only the three reviewed commit objects
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch each declared source once and report transport diagnostics
+        shell: bash
         run: |
-          python - <<'PY'
-          import datetime, hashlib, json, os, re
-          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import re
+          import ssl
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit, urlunsplit
 
-          repository = 'kotenev/keum-3d-vr'
-          base = '4ad37c4a14ba2058318814f457070ff275093cb4'
-          expected_head = '677b42a32a7fc2d414eba67e219a8dec7b1d3207'
-          api = 'https://api.github.com/repos/' + repository
-          assert os.environ['GITHUB_REPOSITORY'] == repository
-          assert os.environ['GITHUB_REF'] == 'refs/heads/transfer/research-archive-2026-12-11'
-          assert os.environ['GITHUB_EVENT_NAME'] == 'push'
-          commits = json.loads('[{"sha":"e834ee5413c31dda032d7729e6898d3c2685e1b1","payload":{"tree":"37c3c15ed7b13a2352d5c69d1383628e218c2ee1","parents":["4ad37c4a14ba2058318814f457070ff275093cb4"],"message":"Complete eight-run ozone campaign and preserve reviewed failure evidence\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:11:38+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:11:38+03:00"}}},{"sha":"d4f5cdbf92504511c0870f4ddb8da3a4c6bd594c","payload":{"tree":"8fd29f7ccef909ce8f0848026291f45b6c815a11","parents":["e834ee5413c31dda032d7729e6898d3c2685e1b1"],"message":"Retain final prepublication composition and documentation checks\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:13:30+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:13:30+03:00"}}},{"sha":"677b42a32a7fc2d414eba67e219a8dec7b1d3207","payload":{"tree":"0178b2ae0d71c310e865806706d9898da50b6022","parents":["d4f5cdbf92504511c0870f4ddb8da3a4c6bd594c"],"message":"Record clean checkout reproduction of ozone, selector and bibliography evidence\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:16:18+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:16:18+03:00"}}}]')
+          URLS = (
+              "https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf",
+              "https://algorithmicbotany.org/papers/abop/abop.pdf",
+              "https://algorithmicbotany.org/papers/GoldenAngle2026.pdf",
+          )
+          HEADERS = {
+              "User-Agent": "KEUM-Source-Reproducibility/1.0 (github.com/kotenev/keum-3d-vr)",
+              "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.1",
+          }
+          TIMEOUT_SECONDS = 60
+          MAX_SOURCE_BYTES = 64 * 1024 * 1024
 
-          class NoRedirect(HTTPRedirectHandler):
-              def redirect_request(self, req, fp, code, msg, hdrs, newurl):
-                  return None
+          def utc_now():
+              return datetime.now(timezone.utc).isoformat()
 
-          opener = build_opener(NoRedirect())
-          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
-                     'Accept': 'application/vnd.github+json',
-                     'X-GitHub-Api-Version': '2022-11-28',
-                     'Content-Type': 'application/json'}
+          def require_https(url):
+              parts = urlsplit(url)
+              if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+                  raise ValueError("invalid_source_url")
+              return url
 
-          def request(path, payload=None):
-              assert path.startswith('/git/')
-              data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode('utf-8')
-              req = Request(api + path, data=data, headers=headers,
-                            method='GET' if payload is None else 'POST')
-              with opener.open(req, timeout=90) as response:
-                  return json.load(response)
+          def public_url(url):
+              """Keep diagnostic location, excluding credentials, query and fragment."""
+              try:
+                  parts = urlsplit(url)
+                  host = parts.hostname or ""
+                  if parts.port is not None:
+                      host += ":" + str(parts.port)
+                  return urlunsplit((parts.scheme, host, parts.path, "", ""))
+              except ValueError:
+                  return "<invalid-url>"
 
-          # Validate the complete local chain before creating any objects.
-          parent = base
-          for entry in commits:
-              payload = entry['payload']
-              assert re.fullmatch('[0-9a-f]{40}', entry['sha'])
-              assert re.fullmatch('[0-9a-f]{40}', payload['tree'])
-              assert payload['parents'] == [parent]
-              lines = ['tree ' + payload['tree'], 'parent ' + parent]
-              for role in ['author', 'committer']:
-                  identity = payload[role]
-                  date = datetime.datetime.fromisoformat(identity['date'])
-                  assert date.tzinfo is not None
-                  lines.append(f"{role} {identity['name']} <{identity['email']}> {int(date.timestamp())} {date.strftime('%z')}")
-              raw = ('\n'.join(lines) + '\n\n' + payload['message']).encode('utf-8')
-              calculated = hashlib.sha1(b'commit ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-              assert calculated == entry['sha'], (calculated, entry['sha'])
-              parent = entry['sha']
-          assert parent == expected_head
-          assert request('/git/commits/' + base)['sha'] == base
+          def safe_exception_text(value):
+              # These requests have no credentials. Strip any credentials/query
+              # introduced by a remote redirect before printing exception text.
+              return re.sub(r"https?://[^\s\"'<>]+", lambda match: public_url(match.group()), str(value))
 
-          for entry in commits:
-              created = request('/git/commits', entry['payload'])
-              assert created['sha'] == entry['sha'], {'expected': entry['sha'], 'actual': created['sha']}
-              readback = request('/git/commits/' + entry['sha'])
-              assert readback['tree']['sha'] == entry['payload']['tree']
-              assert [p['sha'] for p in readback['parents']] == entry['payload']['parents']
-              print(json.dumps({'status': 'verified', 'commit': entry['sha'],
-                                'tree': entry['payload']['tree'],
-                                'parents': entry['payload']['parents']}))
-          print(json.dumps({'status': 'all_exact_commit_objects_verified',
-                            'head': expected_head, 'branch_refs_changed': False}))
+          def error_record(error):
+              reason = getattr(error, "reason", None)
+              return {
+                  "exception_type": type(error).__module__ + "." + type(error).__qualname__,
+                  "exception_str": safe_exception_text(str(error)),
+                  "reason_type": None if reason is None else type(reason).__module__ + "." + type(reason).__qualname__,
+                  "reason_str": None if reason is None else safe_exception_text(str(reason)),
+                  "reason_repr": None if reason is None else safe_exception_text(repr(reason)),
+                  "http_status": getattr(error, "code", None),
+              }
+
+          class HttpsRedirects(urllib.request.HTTPRedirectHandler):
+              def __init__(self):
+                  super().__init__()
+                  self.receipts = []
+
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  require_https(newurl)
+                  self.receipts.append({
+                      "http_status": code,
+                      "from_url": public_url(req.full_url),
+                      "to_url": public_url(newurl),
+                  })
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          print(json.dumps({
+              "schema": "keum.source-access-diagnostic.v1",
+              "started_at_utc": utc_now(),
+              "source_count": len(URLS),
+              "attempts_per_source": 1,
+              "timeout_seconds": TIMEOUT_SECONDS,
+              "max_source_bytes": MAX_SOURCE_BYTES,
+              "python_version": sys.version.split()[0],
+              "openssl_version": ssl.OPENSSL_VERSION,
+              "request_headers": HEADERS,
+              "purpose": "Transport diagnostics only; no source-locator acceptance or CI gate replacement.",
+          }, sort_keys=True), flush=True)
+
+          failures = 0
+          for url in URLS:
+              started = time.monotonic()
+              redirects = HttpsRedirects()
+              record = {"url": url, "attempt": 1, "started_at_utc": utc_now()}
+              try:
+                  context = ssl.create_default_context()
+                  opener = urllib.request.build_opener(
+                      redirects, urllib.request.HTTPSHandler(context=context)
+                  )
+                  request = urllib.request.Request(require_https(url), headers=HEADERS, method="GET")
+                  with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
+                      require_https(response.geturl())
+                      record.update({
+                          "http_status": response.status,
+                          "final_url": public_url(response.geturl()),
+                          "content_type": response.headers.get("Content-Type"),
+                      })
+                      raw = response.read(MAX_SOURCE_BYTES + 1)
+                  if len(raw) > MAX_SOURCE_BYTES:
+                      raise ValueError("source_exceeds_size_limit")
+                  if not raw:
+                      raise ValueError("source_empty")
+                  record.update({
+                      "outcome": "downloaded",
+                      "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest(),
+                      "looks_like_pdf": raw.lstrip().startswith(b"%PDF-"),
+                  })
+                  del raw
+              except Exception as error:
+                  failures += 1
+                  observed_status = record.get("http_status")
+                  record.update(error_record(error))
+                  if record["http_status"] is None:
+                      record["http_status"] = observed_status
+                  record["outcome"] = "failed"
+                  if isinstance(error, urllib.error.HTTPError):
+                      record["retry_after"] = error.headers.get("Retry-After") if error.headers else None
+                      error.close()
+              record.update({
+                  "redirects": redirects.receipts,
+                  "elapsed_seconds": round(time.monotonic() - started, 3),
+                  "finished_at_utc": utc_now(),
+              })
+              print(json.dumps(record, sort_keys=True), flush=True)
+
+          print(json.dumps({
+              "schema": "keum.source-access-diagnostic-summary.v1",
+              "sources_attempted": len(URLS),
+              "sources_downloaded": len(URLS) - failures,
+              "sources_failed": failures,
+              "finished_at_utc": utc_now(),
+          }, sort_keys=True), flush=True)
+          sys.exit(1 if failures else 0)
           PY

@@ -16,10 +16,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-from completion_tools import snapshots, workflows
+from completion_tools import research_scope_transition, snapshots, workflows
 
 ROOT = snapshots.ROOT
-EXTENSION = snapshots.PACKAGE / "current-scope.json"
+# Append a new immutable composition freeze; the published current-scope.json
+# and its original verifier are retained under the ozone campaign provenance.
+EXTENSION = snapshots.PACKAGE / "research-scope-2026-12-11.json"
 SELECTOR_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json")
 SELECTOR_MANIFEST_SHA = "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e"
 MAIN_FIXTURE = "concept_engine/test_replay_source_review.py"
@@ -113,6 +115,13 @@ def original_input_files(root=ROOT):
         files[name] = main_rows[name]["sha256"]
     for source in snapshots.PINNED:
         files[snapshots.inventory_path(source).as_posix()] = snapshots.INVENTORY_SHA256[source]
+    # Bind the published PR17 composition as well as the older exact snapshots.
+    # This check lives with the input contract so byte-scope unit fixtures that
+    # explicitly replace original_input_files keep their synthetic scope.
+    transition_inputs = research_scope_transition.original_input_bindings(root, source_files(root))
+    for name, expected in transition_inputs.items():
+        require(name not in files or files[name] == expected, "conflicting prior composition binding")
+        files[name] = expected
     return dict(sorted(files.items()))
 
 

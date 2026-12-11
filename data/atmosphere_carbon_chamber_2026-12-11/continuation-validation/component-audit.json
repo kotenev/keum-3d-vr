@@ -1,0 +1,187 @@
+{
+  "schema": "keum.atmosphere-component-continuation-audit.v1",
+  "created_at_utc": "2026-12-11T09:52:09.859235+00:00",
+  "scope": "Continuation audit of completed carbon chamber, transport benchmark and NOAA pilot; no campaign rerun and no new observation acquisition",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "commands": {
+    "unit_tests": "python3 -m unittest research_tools.test_atmosphere_carbon_chamber research_tools.test_atmosphere_transport_benchmarks research_tools.test_atmosphere_ozonesonde -v",
+    "carbon_verification": "python3 -m research_tools.atmosphere_carbon_chamber verify --directory data/atmosphere_carbon_chamber_2026-12-11/campaign",
+    "restore_split_transport_for_fresh_checkout": "python3 -m research_tools.large_evidence restore --manifest data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json --output data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz",
+    "transport_verification": "python3 -m research_tools.atmosphere_transport_benchmarks verify --directory data/atmosphere_transport_benchmarks_2026-12-11/extended",
+    "ozonesonde_verification": "python3 -m research_tools.atmosphere_ozonesonde verify --directory data/atmosphere_ozonesonde_2026-12-11",
+    "native_metadata_audit": "python3 -m research_tools.atmosphere_ozonesonde_report audit --directory data/atmosphere_ozonesonde_2026-12-11"
+  },
+  "unit_tests": {
+    "total": 27,
+    "carbon": 7,
+    "transport": 8,
+    "ozonesonde": 12,
+    "exit_code": 0,
+    "log": "data/atmosphere_carbon_chamber_2026-12-11/continuation-validation/related-components-tests.log",
+    "log_sha256": "5ebd8599bc00a94dc8ca7c2e4f1459bb8b7b117c0cb64a221fcc7098bc0a6c95",
+    "note": "Unit tests include small controlled solver examples; the seven-case chamber and sixteen-case transport campaigns were not rerun."
+  },
+  "component_receipts": {
+    "carbon": {
+      "path": "data/atmosphere_carbon_chamber_2026-12-11/continuation-validation/verification.json",
+      "sha256": "bb7f9a76360ccd826bdeaa47720c25021ac6726db608da5afaa934e54fb489af",
+      "output": {
+        "schema": "keum.carbon-chamber-coupling.v1",
+        "verification_passed": true,
+        "new_production_solver_calls": 0,
+        "coupling_checks_passed": true,
+        "report_sha256": "7dc89223188921aee6bc6a35d6dd1d572200c6fb7e6b529cba8af656c1ba3a08"
+      }
+    },
+    "transport": {
+      "path": "data/atmosphere_transport_benchmarks_2026-12-11/continuation-validation/verification.json",
+      "sha256": "88d48fb5e9cde2734a695756dd0763d3149e6734e8ea4be8029aca586a15c018",
+      "output": {
+        "schema": "keum.atmosphere-transport-benchmarks.v1",
+        "verification_passed": true,
+        "new_production_solver_calls": 0,
+        "component_verification_passed": true,
+        "plan_sha256": "465b8b898342ba15b354286db70008bfddcd0543721a09a508b702a46463c927",
+        "report_sha256": "1de9cd8ad5ee8e5740781dfffd96c9da5c27e298b84715e8f70c50170154a632"
+      }
+    },
+    "ozonesonde": {
+      "path": "data/atmosphere_ozonesonde_2026-12-11/continuation-validation/verification.json",
+      "sha256": "caf58503180dee78a737f3e54272b8d818dc322d89a9db691f33b92c3000e6c0",
+      "output": {
+        "schema": "keum.ozonesonde-benchmark.v1",
+        "verification_passed": true,
+        "compared_profiles": 4,
+        "observational_validation": false,
+        "new_solver_calls": 0,
+        "new_network_requests": 0,
+        "report_sha256": "74cc482eb765051f3faf6ccb3cbd2721d12d0a84c00e7bac328a943a4cbc87d6"
+      }
+    }
+  },
+  "docs_sha256": {
+    "mkdocs/models/atmosphere-carbon-chamber-2026-12-11.md": "8965001b4761d3d689d38feef3dea39f63ed5e7dfdd7b4f8aa220880a47269be",
+    "mkdocs/models/atmosphere-transport-benchmarks-2026-12-11.md": "79a2867c04d4570feca9b5384fca62031ad3dc16220ab8faec8a6e8b73f855d7",
+    "mkdocs/models/atmosphere-ozone-observations-2026-12-11.md": "77b12189692d1827314c1b6ceef5e57b35edbb768701cd3be9aeb10143d6c08d"
+  },
+  "documentation_edit": {
+    "path": "mkdocs/models/atmosphere-ozone-observations-2026-12-11.md",
+    "prior_sha256": "b4388cdf9d93895b140eb3f1deb6d365938e8613e0cecdff538e75d3d6570f52",
+    "prior_digest_referenced_in_data_research_tools_workflows_or_mkdocs_config": false,
+    "change": "Use a byte-identical local MkDocs asset instead of an unpublished raw main URL; no plot rerender or numeric change."
+  },
+  "carbon_summary": {
+    "species": 31,
+    "reactions": 89,
+    "photolysis_channels": 19,
+    "cases": 7,
+    "coupling_checks": {
+      "HCHO_absorption_feedback_changes_during_illumination": true,
+      "all_19_photolysis_channels_bound": true,
+      "carbon_rates_never_temperature_clipped": true,
+      "maximum_HCHO_photolysis_absorption_overshoot": true,
+      "maximum_element_column_relative_drift": true,
+      "maximum_radiation_closure_relative_residual": true,
+      "maximum_transport_relative_budget_residual": true
+    },
+    "maximum_budget_residuals": {
+      "maximum_HCHO_photolysis_absorption_overshoot": 0.0,
+      "maximum_element_column_relative_drift": 1.467470727878386e-14,
+      "maximum_radiation_closure_relative_residual": 2.3597395473389727e-17,
+      "maximum_transport_relative_budget_residual": 4.3834836251285194e-16
+    },
+    "finest_time_change_relative": {
+      "CH3OH": 0.002069798046163791,
+      "CH3OOH": 0.00031363312473433637,
+      "CH4": 2.9007415765778135e-11,
+      "CO": 1.7292853245817102e-07,
+      "HCHO": 8.800633345997292e-08,
+      "O3": 3.819948776673658e-07
+    },
+    "height_control_changes_relative": {
+      "CH3OH": 0.04344777286929155,
+      "CH3OOH": 0.00514865034799881,
+      "CH4": -4.744576125098485e-10,
+      "CO": -2.75729829599514e-07,
+      "HCHO": 1.3263732778592415e-07,
+      "O3": 2.971749176445877e-07
+    },
+    "convergence_established": false,
+    "full_atmosphere_photochemistry_complete": false
+  },
+  "transport_summary": {
+    "experiments": 16,
+    "observed_orders": {
+      "heterogeneous_diffusion_time": [
+        1.0428234486734271,
+        1.022310192588828,
+        1.0105085593224734
+      ],
+      "stratified_diffusion_joint_h_dt_path": [
+        1.9246155409554748,
+        1.9835195721396273,
+        1.9959902368403102
+      ],
+      "three_dimensional_advection": [
+        0.704926788517008,
+        0.8636384967121479,
+        0.9361179249770245,
+        0.9693489811210741
+      ]
+    },
+    "finest_reference_errors": {
+      "heterogeneous_diffusion_time": 0.00011411372246437536,
+      "stratified_diffusion_joint_h_dt_path": 3.565469446446291e-05,
+      "three_dimensional_advection": 0.027814949072523923
+    },
+    "maximum_relative_column_budget_residual": 4.9088852618197916e-12,
+    "coarse_advection_order_check": {
+      "excluded_from_resolved_four_grid_window": true,
+      "grid_pair": [
+        [
+          16,
+          8,
+          4
+        ],
+        [
+          32,
+          16,
+          8
+        ]
+      ],
+      "observed_order": 0.704926788517008,
+      "passed": false,
+      "reason": "Initial 16-128 campaign failed the coarse order check; retained without changing thresholds. New n256 run extends the resolved window to 32/64/128/256, with 8/16/32/64 cells on the shortest dimension."
+    },
+    "component_verification_passed": true,
+    "external_radiative_transport_validation": false,
+    "full_atmosphere_convergence_established": false
+  },
+  "ozonesonde_summary": {
+    "profiles": 4,
+    "usable_bins": 1122,
+    "native_altitude_source": "Radiosonde Geopot Altitude",
+    "comparison_operator": "Reported-altitude proxy; no geometric/geopotential coordinate conversion or matched meteorology",
+    "normalized_column_biases": [
+      -0.01731761736501072,
+      0.08619000768860584,
+      0.34500813337699704,
+      0.6790156412741548
+    ],
+    "normalized_profile_L1_differences": [
+      0.2501580036976137,
+      0.2737359353771345,
+      0.5163726484737943,
+      0.8111772510840832
+    ],
+    "observational_validation": false
+  }
+}

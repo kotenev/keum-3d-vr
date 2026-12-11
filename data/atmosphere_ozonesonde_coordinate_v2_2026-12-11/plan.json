@@ -1,0 +1,62 @@
+{
+  "assumptions": {
+    "absolute_sensitivity": "A secondary absolute-standard conversion deliberately omits launch re-anchoring to expose sensitivity to that convention. It is not an alternative validated datum or a confidence interval.",
+    "density": "Number density is a scalar physical concentration in molecules/m^3; no coordinate Jacobian is applied to its ordinate. Jacobians enter integration measures.",
+    "gravity_convention": "US Standard Atmosphere effective spherical gravity; g0=9.80665 m/s^2 and R=6356766 m. The selected NOAA files do not establish this as the exact processing gravity convention.",
+    "latitude": "Retain native latitude and longitude for provenance. No local latitude gravity, ellipsoid, geoid, horizontal drift or GPS calibration is inferred.",
+    "launch_anchor": "Native headers state First Row Set to Launch Altitude. Treat the reported station elevation as geometric height z0 and preserve z(H_reported=z0)=z0; the station's geodetic vertical datum is not established.",
+    "mean_operator": "Treat the supplied 100-m bin mean as a top-hat mean in the reported geopotential coordinate H. Detailed sample weights and ascent-speed response are not supplied and remain unmatched.",
+    "model": "Use the verified archived 152-layer, 20-second AFGL-winter exterior experiment; geometric model edges, no new solver or parameter fit.",
+    "observed_geometric_column": "Reconstruct a constant concentration in each H-bin and multiply by the transformed geometric width. Also bound the exact geometric integral using nonnegativity and minimum/maximum dz/dH, conditional on the top-hat interpretation.",
+    "primary_mapping": "H_abs=R*z0/(R+z0)+(H_reported-z0); z=R*H_abs/(R-H_abs). Derived from the cited standard relation and the declared launch-anchor assumption."
+  },
+  "constants": {
+    "effective_radius_m": 6356766.0,
+    "standard_gravity_m_s2": 9.80665
+  },
+  "created_at_utc": "2026-12-11T09:58:22.668615+00:00",
+  "modes": [
+    "launch_anchored_standard",
+    "absolute_standard_sensitivity",
+    "reported_height_identity_control"
+  ],
+  "parent_inputs_sha256": {
+    "data/atmosphere_ozonesonde_2026-12-11/acquisition.json": "37cc9c4caa1c06904d3b88ad9fd3b9d2195cb5fe5e50a1790f3ef4a3d421e760",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/bu809_2020_01_09_fleout.dat.prefix.txt": "cde769677453a4428da6d9a1ffe7f505a1bf05032154e3512f98046390a4f206",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/bu821_2020_04_01_fleout.dat.prefix.txt": "294000bbfb53361713dc7036d4f7944b2864bb5c946d3ccbb03df945f98059d8",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/bu842_2020_07_01_fleout.dat.prefix.txt": "6daf544512187cfe44ad66fbb6ac575be03674b94810d65844583ebe27746d31",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/bu856_2020_10_07_fleout.dat.prefix.txt": "e2260384fa681f1fd6ebca1b2e3a71e6b11587546ff9ad2f48f26bc9e186a227",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/plan.json": "2c4799ab620ff3ba3c39e0d158ca5854e7f7400354b1b887831de467bca82c7f",
+    "data/atmosphere_ozonesonde_2026-12-11/native-header-audit/receipt.json": "060641e68d22e98f777b3944ffcd807e2363b3451ceaac976a3d33ac87e387d3",
+    "data/atmosphere_ozonesonde_2026-12-11/plan.json": "cf30308d8e46afff37d3d28ed41294ab4da6ce5c347672b747fe4e6df906751f",
+    "data/atmosphere_ozonesonde_2026-12-11/raw/bu809_2020_01_09_17.l100": "1fc5d10b9dc605e1b155108ceb264dbcfdc8b1fa1f69736a0c0cdbf1188b3f1c",
+    "data/atmosphere_ozonesonde_2026-12-11/raw/bu821_2020_04_01_21.l100": "a0bbade7066981ae4eff7480c64db8d43d86d0ece626c41fa82f00a4df9f037d",
+    "data/atmosphere_ozonesonde_2026-12-11/raw/bu842_2020_07_01_17.l100": "e70a9d99853481beb921e2535dcb9373ada85df1fefe9612300993d2a147599f",
+    "data/atmosphere_ozonesonde_2026-12-11/raw/bu856_2020_10_07_18.l100": "eca9a1bfbb639a0279bac14b2490bfad2952c84d8d82b038007cde6a89de0a8f",
+    "data/atmosphere_ozonesonde_2026-12-11/report.json": "74cc482eb765051f3faf6ccb3cbd2721d12d0a84c00e7bac328a943a4cbc87d6",
+    "data/atmosphere_ozonesonde_2026-12-11/verification.json": "73d6854739b2a1fa3ac0432128eac01e5b69e6030eec2004a2a0b3dc2bbeaba4"
+  },
+  "references": [
+    {
+      "location": "Annex 1, printed pages 1-2, equations (1a) and (1b)",
+      "supports": "H=R*z/(R+z), z=R*H/(R-H), effective radius R=6356.766 km; standard-atmosphere convention, not a local geoid model",
+      "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.835-6-201712-S!!PDF-E.pdf"
+    },
+    {
+      "location": "Earth Observation Mission CFI Software Conventions, issue 4.28, printed page 61",
+      "supports": "g(z)=g0*(R/(R+z))^2, R=6356766 m, g0=9.80665 m/s^2; geopotential-height definition",
+      "url": "https://eop-cfi.esa.int/REPO/PUBLIC/DOCUMENTATION/SYSTEM_SUPPORT_DOCS/Mission%20Convention%20Documents/MCD_conventions_v4_28.pdf"
+    },
+    {
+      "location": "Version 1.9 July 2016, PDF pages 4-5",
+      "supports": "Selectable pressure/altitude sources and user-supplied station altitude; the manual does not establish a local vertical datum or exact averaging response for these files",
+      "url": "https://gml.noaa.gov/aftp/user/fritz/SkySonde%20User%20Manual.pdf"
+    }
+  ],
+  "registration": "Supplementary operator specified after the original pilot data and mismatches were known; not a blind or independently preregistered experiment.",
+  "schema": "keum.ozonesonde-coordinate-operator.v2",
+  "source_files_sha256": {
+    "research_tools/atmosphere_ozonesonde.py": "6e853101f1bda96d7b6d51e545aee6b782ab6e2e8ca7760fb794e132117117b1",
+    "research_tools/atmosphere_ozonesonde_coordinates.py": "1867fbefeca7ca15df7fae325b29210eaec3207e4670ec1323eda71b0d4facdf"
+  }
+}

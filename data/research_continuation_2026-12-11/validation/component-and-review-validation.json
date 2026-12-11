@@ -1,0 +1,234 @@
+{
+  "schema": "keum.research-continuation-validation.v1",
+  "checks": [
+    {
+      "name": "component-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "research_tools.test_atmosphere_carbon_chamber",
+        "research_tools.test_atmosphere_transport_benchmarks",
+        "research_tools.test_atmosphere_ozonesonde",
+        "research_tools.test_atmosphere_ozonesonde_coordinates",
+        "research_tools.test_large_evidence",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-11T10:24:11.572814+00:00",
+      "elapsed_seconds": 4.398614816999725,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/component-tests.log",
+      "log_sha256": "e79743cbb50908d9608b2bd078e197e143114524b54318601e6e84dbf1fae180"
+    },
+    {
+      "name": "carbon-archive",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_carbon_chamber",
+        "verify",
+        "--directory",
+        "data/atmosphere_carbon_chamber_2026-12-11/campaign"
+      ],
+      "started_at_utc": "2026-12-11T10:24:15.971615+00:00",
+      "elapsed_seconds": 0.5930271699999139,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/carbon-archive.log",
+      "log_sha256": "56c30e38427aa4c1e174d65d026b249ae8ae0f8dbc78bede6c80ea7a1ffbf67d"
+    },
+    {
+      "name": "transport-restore",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.large_evidence",
+        "restore",
+        "--manifest",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended-storage/advection_n256-parts.json",
+        "--output",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended/advection_n256.json.gz"
+      ],
+      "started_at_utc": "2026-12-11T10:24:16.564835+00:00",
+      "elapsed_seconds": 0.2493094680003196,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/transport-restore.log",
+      "log_sha256": "d48e7f807622d1aa9e44a2dac92e7e343194d8779e8b19ba6d17e299ba6d91f1"
+    },
+    {
+      "name": "transport-archive",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_transport_benchmarks",
+        "verify",
+        "--directory",
+        "data/atmosphere_transport_benchmarks_2026-12-11/extended"
+      ],
+      "started_at_utc": "2026-12-11T10:24:16.814313+00:00",
+      "elapsed_seconds": 2.853973860000224,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/transport-archive.log",
+      "log_sha256": "6e4a07b5a67abd6166fd768b9f83234526e3de094541a092c6bf1f8ddcce2483"
+    },
+    {
+      "name": "noaa-pilot",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T10:24:19.668465+00:00",
+      "elapsed_seconds": 1.770155015000455,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/noaa-pilot.log",
+      "log_sha256": "73d6854739b2a1fa3ac0432128eac01e5b69e6030eec2004a2a0b3dc2bbeaba4"
+    },
+    {
+      "name": "noaa-native-headers",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde_report",
+        "audit",
+        "--directory",
+        "data/atmosphere_ozonesonde_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T10:24:21.438760+00:00",
+      "elapsed_seconds": 0.06089780799993605,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/noaa-native-headers.log",
+      "log_sha256": "060641e68d22e98f777b3944ffcd807e2363b3451ceaac976a3d33ac87e387d3"
+    },
+    {
+      "name": "noaa-coordinates",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.atmosphere_ozonesonde_coordinates",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_coordinate_v2_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T10:24:21.499845+00:00",
+      "elapsed_seconds": 2.1400844520003375,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/noaa-coordinates.log",
+      "log_sha256": "d2980fa1102a214dea28bcaf2b9874bf1ff5cc264340913325271d129a6a9e09"
+    },
+    {
+      "name": "noaa-figures",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.plot_ozonesonde_coordinates",
+        "verify",
+        "--directory",
+        "data/atmosphere_ozonesonde_coordinate_v2_2026-12-11"
+      ],
+      "started_at_utc": "2026-12-11T10:24:23.640076+00:00",
+      "elapsed_seconds": 0.1302046490000066,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/noaa-figures.log",
+      "log_sha256": "2de3c64021dfcb63145f34331710b5107d50b4803b6fb4f2757d3c11ecec1a12"
+    },
+    {
+      "name": "review-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "bibliography_tools.test_source_review_plan",
+        "reconstruction.test_review_corpus",
+        "research_tools.test_selector_literal_relations",
+        "research_tools.test_selector_referent_matching",
+        "research_tools.test_keum_v22_selector",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-11T10:24:23.770513+00:00",
+      "elapsed_seconds": 0.22698715299975447,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/review-tests.log",
+      "log_sha256": "3278b701758bb7ff0511e327c53d4f063a311da8df1603b8050a89b15fd52be0"
+    },
+    {
+      "name": "external-review",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.external_review_audit",
+        "verify"
+      ],
+      "started_at_utc": "2026-12-11T10:24:23.997718+00:00",
+      "elapsed_seconds": 0.44143982700006745,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/external-review.log",
+      "log_sha256": "9a3b08a366032f0d84992cb1f5138e7573f90134ba1c2a52870aea3eaea3dc2c"
+    },
+    {
+      "name": "strict-selector",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.selector_relation_replay",
+        "verify",
+        "--directory",
+        "data/selector_relation_candidate_2026-12-11/final"
+      ],
+      "started_at_utc": "2026-12-11T10:24:24.439365+00:00",
+      "elapsed_seconds": 21.076173969000592,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/strict-selector.log",
+      "log_sha256": "ff2608d8cbd780b1fc8d4a2b13fd2794d534b0b25ec01e092abccdcbc4ba6ebd"
+    },
+    {
+      "name": "referent-selector",
+      "command": [
+        "python",
+        "-m",
+        "research_tools.selector_referent_replay",
+        "verify",
+        "--directory",
+        "data/selector_relation_candidate_2026-12-11/referent-v2"
+      ],
+      "started_at_utc": "2026-12-11T10:24:45.515688+00:00",
+      "elapsed_seconds": 22.435669143999803,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/referent-selector.log",
+      "log_sha256": "8a0b0e5e2657e83b3f1cb33c665e041b69b14b18f1ea5091baa5256d3e942fb7"
+    },
+    {
+      "name": "storage-tests",
+      "command": [
+        "python",
+        "-S",
+        "-m",
+        "unittest",
+        "research_tools.test_ozone_evidence_storage",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-11T10:25:07.951505+00:00",
+      "elapsed_seconds": 0.4815617249996649,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/storage-tests.log",
+      "log_sha256": "189c78d0f47bacefa601b13f3bc22cd8f06333ac8e2205e23adb0bd2baa47314"
+    },
+    {
+      "name": "operator-review",
+      "command": [
+        "python",
+        "data/ozone_continuous_profile_2026-12-11/validation/operator-review/review_operators.py",
+        "verify"
+      ],
+      "started_at_utc": "2026-12-11T10:25:08.433190+00:00",
+      "elapsed_seconds": 0.7768860159994802,
+      "returncode": 0,
+      "log": "data/research_continuation_2026-12-11/validation/operator-review.log",
+      "log_sha256": "8feed7699eea5c0ff0a930b52b68b22391c8850cdea9c7681666ced9ea787a2b"
+    }
+  ],
+  "all_passed": true,
+  "scope": "Local component and saved-evidence checks; production ozone solvers run separately and are not represented by this report."
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "keum.clean-selector-continuation-verification.v1",
+  "completed_at_utc": "2026-12-11T19:14:41.497419+00:00",
+  "checkout_sha": "e834ee5413c31dda032d7729e6898d3c2685e1b1",
+  "git_status_porcelain": "",
+  "exit_codes": {
+    "v4_replay": 0,
+    "second_challenge_verify_seal": 0,
+    "v4_boundary_recorded_outcomes": 0
+  },
+  "commands": {
+    "v4_replay": "PYTHONDONTWRITEBYTECODE=1 python scripts/selector_explicit_constraints_replay.py --directory build/clean-verification-selector/v4",
+    "second_challenge_verify_seal": "PYTHONDONTWRITEBYTECODE=1 python data/research_followup_2026-12-11/selector-second-challenge/evaluate.py --verify-seal",
+    "v4_boundary_recorded_outcomes": "PYTHONDONTWRITEBYTECODE=1 python data/research_followup_2026-12-11/reviews/selector-v4-boundaries/probe.py verify"
+  },
+  "second_challenge_seal": {
+    "suite_sha256": "432fad271301b29d3058152cd6d1f087ed8a1451f8ee9ac8d247611d391073a3",
+    "case_count": 40,
+    "language_pair_count": 20,
+    "candidate_count": 172,
+    "positive_candidate_count": 36
+  },
+  "replay_metrics": {
+    "first_challenge": 64,
+    "first_cases": 64,
+    "second_v3_contract_pass": 0,
+    "second_v4_contract_pass": 40,
+    "second_v4_after_synthetic_retrieval_contract_pass": 40,
+    "second_cases": 40,
+    "retained_cases": 1824,
+    "retained_exact": 1824,
+    "retained_regressions": 0,
+    "synthetic_contrasts": {
+      "cases": 62,
+      "passed": 62
+    },
+    "original_v3_negative_result_reproduced": true
+  },
+  "retained_summary_semantically_identical": {
+    "version": true,
+    "first_exposed_challenge": true,
+    "second_exposed_challenge": true,
+    "retained_cohorts": true,
+    "retained_synthetic_contrasts": true,
+    "original_v3_negative_result_reproduced": true,
+    "no_regressions_on_retained_inputs": true,
+    "acceptance": true,
+    "scope": true
+  },
+  "new_replay_artifact_index": {
+    "files": 27,
+    "mismatches": []
+  },
+  "boundary_outcomes": {
+    "status": "recorded_outcomes_reproduced",
+    "contract_counterexamples": 3,
+    "counterexamples_failing_contract": 3,
+    "control_cases": 2,
+    "control_cases_passing": 2,
+    "informational_scope_probes": 1,
+    "selector_contract_acceptance": false,
+    "scientific_validation": false,
+    "verification_success_does_not_mean_contract_success": true
+  },
+  "unit_tests_repeated": false,
+  "new_model_calls": 0,
+  "science_or_production_promotion": false,
+  "verification_success_does_not_mean_contract_success": true
+}

@@ -1,0 +1,183 @@
+﻿2026-12-11T20:06:24.3490918Z Current runner version: '2.338.2'
+2026-12-11T20:06:24.3516033Z ##[group]Runner Image Provisioner
+2026-12-11T20:06:24.3516967Z Hosted Compute Agent
+2026-12-11T20:06:24.3517600Z Version: 20261111.635
+2026-12-11T20:06:24.3518496Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T20:06:24.3519258Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T20:06:24.3519979Z Worker ID: {44674c29-c536-4074-9ea6-1bc5ec7647fc}
+2026-12-11T20:06:24.3520746Z Region: westus3
+2026-12-11T20:06:24.3521316Z Cloud: Azure
+2026-12-11T20:06:24.3521892Z ##[endgroup]
+2026-12-11T20:06:24.3523225Z ##[group]Operating System
+2026-12-11T20:06:24.3523850Z Ubuntu
+2026-12-11T20:06:24.3524355Z 26.04.1
+2026-12-11T20:06:24.3524838Z LTS
+2026-12-11T20:06:24.3525402Z ##[endgroup]
+2026-12-11T20:06:24.3525974Z ##[group]Runner Image
+2026-12-11T20:06:24.3526571Z Image: ubuntu-26.04
+2026-12-11T20:06:24.3527111Z Version: 20261129.15.1
+2026-12-11T20:06:24.3528747Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T20:06:24.3530240Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T20:06:24.3531167Z ##[endgroup]
+2026-12-11T20:06:24.3532114Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T20:06:24.3534414Z Metadata: read
+2026-12-11T20:06:24.3534997Z ##[endgroup]
+2026-12-11T20:06:24.3536934Z Secret source: Actions
+2026-12-11T20:06:24.3537873Z Cache mode: write
+2026-12-11T20:06:24.3538709Z Prepare workflow directory
+2026-12-11T20:06:24.3836763Z Prepare all required actions
+2026-12-11T20:06:24.3942201Z Complete job name: source-access
+2026-12-11T20:06:24.4948765Z ##[group]Run python3 - <<'PY'
+2026-12-11T20:06:24.4950305Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T20:06:24.4950955Z [36;1mfrom datetime import datetime, timezone[0m
+2026-12-11T20:06:24.4951668Z [36;1mimport hashlib[0m
+2026-12-11T20:06:24.4952323Z [36;1mimport json[0m
+2026-12-11T20:06:24.4952849Z [36;1mimport re[0m
+2026-12-11T20:06:24.4953401Z [36;1mimport ssl[0m
+2026-12-11T20:06:24.4953938Z [36;1mimport sys[0m
+2026-12-11T20:06:24.4954454Z [36;1mimport time[0m
+2026-12-11T20:06:24.4955031Z [36;1mimport urllib.error[0m
+2026-12-11T20:06:24.4955593Z [36;1mimport urllib.request[0m
+2026-12-11T20:06:24.4956345Z [36;1mfrom urllib.parse import urlsplit, urlunsplit[0m
+2026-12-11T20:06:24.4957007Z [36;1m[0m
+2026-12-11T20:06:24.4957541Z [36;1mURLS = ([0m
+2026-12-11T20:06:24.4958392Z [36;1m    "https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf",[0m
+2026-12-11T20:06:24.4959329Z [36;1m    "https://algorithmicbotany.org/papers/abop/abop.pdf",[0m
+2026-12-11T20:06:24.4960285Z [36;1m    "https://algorithmicbotany.org/papers/GoldenAngle2026.pdf",[0m
+2026-12-11T20:06:24.4961066Z [36;1m)[0m
+2026-12-11T20:06:24.4961581Z [36;1mHEADERS = {[0m
+2026-12-11T20:06:24.4962450Z [36;1m    "User-Agent": "KEUM-Source-Reproducibility/1.0 (github.com/kotenev/keum-3d-vr)",[0m
+2026-12-11T20:06:24.4963463Z [36;1m    "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.1",[0m
+2026-12-11T20:06:24.4964189Z [36;1m}[0m
+2026-12-11T20:06:24.4964709Z [36;1mTIMEOUT_SECONDS = 60[0m
+2026-12-11T20:06:24.4965325Z [36;1mMAX_SOURCE_BYTES = 64 * 1024 * 1024[0m
+2026-12-11T20:06:24.4966103Z [36;1m[0m
+2026-12-11T20:06:24.4966600Z [36;1mdef utc_now():[0m
+2026-12-11T20:06:24.4967256Z [36;1m    return datetime.now(timezone.utc).isoformat()[0m
+2026-12-11T20:06:24.4968086Z [36;1m[0m
+2026-12-11T20:06:24.4968637Z [36;1mdef require_https(url):[0m
+2026-12-11T20:06:24.4969229Z [36;1m    parts = urlsplit(url)[0m
+2026-12-11T20:06:24.4970094Z [36;1m    if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:[0m
+2026-12-11T20:06:24.4971041Z [36;1m        raise ValueError("invalid_source_url")[0m
+2026-12-11T20:06:24.4971699Z [36;1m    return url[0m
+2026-12-11T20:06:24.4972251Z [36;1m[0m
+2026-12-11T20:06:24.4972737Z [36;1mdef public_url(url):[0m
+2026-12-11T20:06:24.4973569Z [36;1m    """Keep diagnostic location, excluding credentials, query and fragment."""[0m
+2026-12-11T20:06:24.4974636Z [36;1m    try:[0m
+2026-12-11T20:06:24.4975195Z [36;1m        parts = urlsplit(url)[0m
+2026-12-11T20:06:24.4975831Z [36;1m        host = parts.hostname or ""[0m
+2026-12-11T20:06:24.4976491Z [36;1m        if parts.port is not None:[0m
+2026-12-11T20:06:24.4977165Z [36;1m            host += ":" + str(parts.port)[0m
+2026-12-11T20:06:24.4978107Z [36;1m        return urlunsplit((parts.scheme, host, parts.path, "", ""))[0m
+2026-12-11T20:06:24.4978952Z [36;1m    except ValueError:[0m
+2026-12-11T20:06:24.4979554Z [36;1m        return "<invalid-url>"[0m
+2026-12-11T20:06:24.4980517Z [36;1m[0m
+2026-12-11T20:06:24.4981016Z [36;1mdef safe_exception_text(value):[0m
+2026-12-11T20:06:24.4981783Z [36;1m    # These requests have no credentials. Strip any credentials/query[0m
+2026-12-11T20:06:24.4982720Z [36;1m    # introduced by a remote redirect before printing exception text.[0m
+2026-12-11T20:06:24.4983710Z [36;1m    return re.sub(r"https?://[^\s\"'<>]+", lambda match: public_url(match.group()), str(value))[0m
+2026-12-11T20:06:24.4984542Z [36;1m[0m
+2026-12-11T20:06:24.4985053Z [36;1mdef error_record(error):[0m
+2026-12-11T20:06:24.4985672Z [36;1m    reason = getattr(error, "reason", None)[0m
+2026-12-11T20:06:24.4986369Z [36;1m    return {[0m
+2026-12-11T20:06:24.4987121Z [36;1m        "exception_type": type(error).__module__ + "." + type(error).__qualname__,[0m
+2026-12-11T20:06:24.4988297Z [36;1m        "exception_str": safe_exception_text(str(error)),[0m
+2026-12-11T20:06:24.4989478Z [36;1m        "reason_type": None if reason is None else type(reason).__module__ + "." + type(reason).__qualname__,[0m
+2026-12-11T20:06:24.4990594Z [36;1m        "reason_str": None if reason is None else safe_exception_text(str(reason)),[0m
+2026-12-11T20:06:24.4991694Z [36;1m        "reason_repr": None if reason is None else safe_exception_text(repr(reason)),[0m
+2026-12-11T20:06:24.4992569Z [36;1m        "http_status": getattr(error, "code", None),[0m
+2026-12-11T20:06:24.4993239Z [36;1m    }[0m
+2026-12-11T20:06:24.4993702Z [36;1m[0m
+2026-12-11T20:06:24.4994355Z [36;1mclass HttpsRedirects(urllib.request.HTTPRedirectHandler):[0m
+2026-12-11T20:06:24.4995095Z [36;1m    def __init__(self):[0m
+2026-12-11T20:06:24.4995645Z [36;1m        super().__init__()[0m
+2026-12-11T20:06:24.4996280Z [36;1m        self.receipts = [][0m
+2026-12-11T20:06:24.4996826Z [36;1m[0m
+2026-12-11T20:06:24.4997481Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-12-11T20:06:24.4998537Z [36;1m        require_https(newurl)[0m
+2026-12-11T20:06:24.4999241Z [36;1m        self.receipts.append({[0m
+2026-12-11T20:06:24.4999847Z [36;1m            "http_status": code,[0m
+2026-12-11T20:06:24.5000540Z [36;1m            "from_url": public_url(req.full_url),[0m
+2026-12-11T20:06:24.5001255Z [36;1m            "to_url": public_url(newurl),[0m
+2026-12-11T20:06:24.5001847Z [36;1m        })[0m
+2026-12-11T20:06:24.5002550Z [36;1m        return super().redirect_request(req, fp, code, msg, headers, newurl)[0m
+2026-12-11T20:06:24.5003317Z [36;1m[0m
+2026-12-11T20:06:24.5003800Z [36;1mprint(json.dumps({[0m
+2026-12-11T20:06:24.5004432Z [36;1m    "schema": "keum.source-access-diagnostic.v1",[0m
+2026-12-11T20:06:24.5005115Z [36;1m    "started_at_utc": utc_now(),[0m
+2026-12-11T20:06:24.5005757Z [36;1m    "source_count": len(URLS),[0m
+2026-12-11T20:06:24.5006353Z [36;1m    "attempts_per_source": 1,[0m
+2026-12-11T20:06:24.5006974Z [36;1m    "timeout_seconds": TIMEOUT_SECONDS,[0m
+2026-12-11T20:06:24.5007654Z [36;1m    "max_source_bytes": MAX_SOURCE_BYTES,[0m
+2026-12-11T20:06:24.5008445Z [36;1m    "python_version": sys.version.split()[0],[0m
+2026-12-11T20:06:24.5009135Z [36;1m    "openssl_version": ssl.OPENSSL_VERSION,[0m
+2026-12-11T20:06:24.5009782Z [36;1m    "request_headers": HEADERS,[0m
+2026-12-11T20:06:24.5010721Z [36;1m    "purpose": "Transport diagnostics only; no source-locator acceptance or CI gate replacement.",[0m
+2026-12-11T20:06:24.5011667Z [36;1m}, sort_keys=True), flush=True)[0m
+2026-12-11T20:06:24.5012348Z [36;1m[0m
+2026-12-11T20:06:24.5012797Z [36;1mfailures = 0[0m
+2026-12-11T20:06:24.5013330Z [36;1mfor url in URLS:[0m
+2026-12-11T20:06:24.5013866Z [36;1m    started = time.monotonic()[0m
+2026-12-11T20:06:24.5014523Z [36;1m    redirects = HttpsRedirects()[0m
+2026-12-11T20:06:24.5015257Z [36;1m    record = {"url": url, "attempt": 1, "started_at_utc": utc_now()}[0m
+2026-12-11T20:06:24.5016020Z [36;1m    try:[0m
+2026-12-11T20:06:24.5016575Z [36;1m        context = ssl.create_default_context()[0m
+2026-12-11T20:06:24.5017283Z [36;1m        opener = urllib.request.build_opener([0m
+2026-12-11T20:06:24.5018169Z [36;1m            redirects, urllib.request.HTTPSHandler(context=context)[0m
+2026-12-11T20:06:24.5018886Z [36;1m        )[0m
+2026-12-11T20:06:24.5019689Z [36;1m        request = urllib.request.Request(require_https(url), headers=HEADERS, method="GET")[0m
+2026-12-11T20:06:24.5020698Z [36;1m        with opener.open(request, timeout=TIMEOUT_SECONDS) as response:[0m
+2026-12-11T20:06:24.5021772Z [36;1m            require_https(response.geturl())[0m
+2026-12-11T20:06:24.5022426Z [36;1m            record.update({[0m
+2026-12-11T20:06:24.5023072Z [36;1m                "http_status": response.status,[0m
+2026-12-11T20:06:24.5023835Z [36;1m                "final_url": public_url(response.geturl()),[0m
+2026-12-11T20:06:24.5024722Z [36;1m                "content_type": response.headers.get("Content-Type"),[0m
+2026-12-11T20:06:24.5025420Z [36;1m            })[0m
+2026-12-11T20:06:24.5026111Z [36;1m            raw = response.read(MAX_SOURCE_BYTES + 1)[0m
+2026-12-11T20:06:24.5026808Z [36;1m        if len(raw) > MAX_SOURCE_BYTES:[0m
+2026-12-11T20:06:24.5027500Z [36;1m            raise ValueError("source_exceeds_size_limit")[0m
+2026-12-11T20:06:24.5028301Z [36;1m        if not raw:[0m
+2026-12-11T20:06:24.5028911Z [36;1m            raise ValueError("source_empty")[0m
+2026-12-11T20:06:24.5029572Z [36;1m        record.update({[0m
+2026-12-11T20:06:24.5030144Z [36;1m            "outcome": "downloaded",[0m
+2026-12-11T20:06:24.5030758Z [36;1m            "bytes": len(raw),[0m
+2026-12-11T20:06:24.5031443Z [36;1m            "sha256": hashlib.sha256(raw).hexdigest(),[0m
+2026-12-11T20:06:24.5032205Z [36;1m            "looks_like_pdf": raw.lstrip().startswith(b"%PDF-"),[0m
+2026-12-11T20:06:24.5032897Z [36;1m        })[0m
+2026-12-11T20:06:24.5033380Z [36;1m        del raw[0m
+2026-12-11T20:06:24.5033941Z [36;1m    except Exception as error:[0m
+2026-12-11T20:06:24.5034604Z [36;1m        failures += 1[0m
+2026-12-11T20:06:24.5035259Z [36;1m        observed_status = record.get("http_status")[0m
+2026-12-11T20:06:24.5035961Z [36;1m        record.update(error_record(error))[0m
+2026-12-11T20:06:24.5036629Z [36;1m        if record["http_status"] is None:[0m
+2026-12-11T20:06:24.5037322Z [36;1m            record["http_status"] = observed_status[0m
+2026-12-11T20:06:24.5038182Z [36;1m        record["outcome"] = "failed"[0m
+2026-12-11T20:06:24.5039091Z [36;1m        if isinstance(error, urllib.error.HTTPError):[0m
+2026-12-11T20:06:24.5040015Z [36;1m            record["retry_after"] = error.headers.get("Retry-After") if error.headers else None[0m
+2026-12-11T20:06:24.5040910Z [36;1m            error.close()[0m
+2026-12-11T20:06:24.5041480Z [36;1m    record.update({[0m
+2026-12-11T20:06:24.5042073Z [36;1m        "redirects": redirects.receipts,[0m
+2026-12-11T20:06:24.5042842Z [36;1m        "elapsed_seconds": round(time.monotonic() - started, 3),[0m
+2026-12-11T20:06:24.5043574Z [36;1m        "finished_at_utc": utc_now(),[0m
+2026-12-11T20:06:24.5044190Z [36;1m    })[0m
+2026-12-11T20:06:24.5044766Z [36;1m    print(json.dumps(record, sort_keys=True), flush=True)[0m
+2026-12-11T20:06:24.5045578Z [36;1m[0m
+2026-12-11T20:06:24.5046052Z [36;1mprint(json.dumps({[0m
+2026-12-11T20:06:24.5046734Z [36;1m    "schema": "keum.source-access-diagnostic-summary.v1",[0m
+2026-12-11T20:06:24.5047461Z [36;1m    "sources_attempted": len(URLS),[0m
+2026-12-11T20:06:24.5048568Z [36;1m    "sources_downloaded": len(URLS) - failures,[0m
+2026-12-11T20:06:24.5049239Z [36;1m    "sources_failed": failures,[0m
+2026-12-11T20:06:24.5049875Z [36;1m    "finished_at_utc": utc_now(),[0m
+2026-12-11T20:06:24.5050493Z [36;1m}, sort_keys=True), flush=True)[0m
+2026-12-11T20:06:24.5051107Z [36;1msys.exit(1 if failures else 0)[0m
+2026-12-11T20:06:24.5051686Z [36;1mPY[0m
+2026-12-11T20:06:24.5334800Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T20:06:24.5335797Z ##[endgroup]
+2026-12-11T20:06:24.5915259Z {"attempts_per_source": 1, "max_source_bytes": 67108864, "openssl_version": "OpenSSL 3.5.5 27 Jan 2026", "purpose": "Transport diagnostics only; no source-locator acceptance or CI gate replacement.", "python_version": "3.14.4", "request_headers": {"Accept": "application/pdf,text/html;q=0.9,*/*;q=0.1", "User-Agent": "KEUM-Source-Reproducibility/1.0 (github.com/kotenev/keum-3d-vr)"}, "schema": "keum.source-access-diagnostic.v1", "source_count": 3, "started_at_utc": "2026-12-11T20:06:24.589098+00:00", "timeout_seconds": 60}
+2026-12-11T20:06:34.6584219Z {"attempt": 1, "elapsed_seconds": 10.068, "exception_str": "<urlopen error [Errno -3] Temporary failure in name resolution>", "exception_type": "urllib.error.URLError", "finished_at_utc": "2026-12-11T20:06:34.657633+00:00", "http_status": null, "outcome": "failed", "reason_repr": "gaierror(-3, 'Temporary failure in name resolution')", "reason_str": "[Errno -3] Temporary failure in name resolution", "reason_type": "socket.gaierror", "redirects": [], "started_at_utc": "2026-12-11T20:06:24.589173+00:00", "url": "https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf"}
+2026-12-11T20:06:44.6833774Z {"attempt": 1, "elapsed_seconds": 10.025, "exception_str": "<urlopen error [Errno -3] Temporary failure in name resolution>", "exception_type": "urllib.error.URLError", "finished_at_utc": "2026-12-11T20:06:44.682773+00:00", "http_status": null, "outcome": "failed", "reason_repr": "gaierror(-3, 'Temporary failure in name resolution')", "reason_str": "[Errno -3] Temporary failure in name resolution", "reason_type": "socket.gaierror", "redirects": [], "started_at_utc": "2026-12-11T20:06:34.657715+00:00", "url": "https://algorithmicbotany.org/papers/abop/abop.pdf"}
+2026-12-11T20:06:54.7003265Z {"attempt": 1, "elapsed_seconds": 10.017, "exception_str": "<urlopen error [Errno -3] Temporary failure in name resolution>", "exception_type": "urllib.error.URLError", "finished_at_utc": "2026-12-11T20:06:54.699516+00:00", "http_status": null, "outcome": "failed", "reason_repr": "gaierror(-3, 'Temporary failure in name resolution')", "reason_str": "[Errno -3] Temporary failure in name resolution", "reason_type": "socket.gaierror", "redirects": [], "started_at_utc": "2026-12-11T20:06:44.682894+00:00", "url": "https://algorithmicbotany.org/papers/GoldenAngle2026.pdf"}
+2026-12-11T20:06:54.7009031Z {"finished_at_utc": "2026-12-11T20:06:54.699593+00:00", "schema": "keum.source-access-diagnostic-summary.v1", "sources_attempted": 3, "sources_downloaded": 0, "sources_failed": 3}
+2026-12-11T20:06:54.7134666Z ##[error]Process completed with exit code 1.
+2026-12-11T20:06:54.7292094Z Cleaning up orphan processes
+

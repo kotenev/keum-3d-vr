@@ -1,0 +1,166 @@
+name: Diagnose declared source access
+
+on:
+  push:
+    branches:
+      - transfer/research-archive-2026-12-11
+    paths:
+      - .github/workflows/materialize-research-archive.yml
+
+permissions: {}
+
+jobs:
+  source-access:
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'kotenev/keum-3d-vr' &&
+      github.ref == 'refs/heads/transfer/research-archive-2026-12-11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Fetch each declared source once and report transport diagnostics
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import re
+          import ssl
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit, urlunsplit
+
+          URLS = (
+              "https://algorithmicbotany.org/papers/phyllo.pnas2006.pdf",
+              "https://algorithmicbotany.org/papers/abop/abop.pdf",
+              "https://algorithmicbotany.org/papers/GoldenAngle2026.pdf",
+          )
+          HEADERS = {
+              "User-Agent": "KEUM-Source-Reproducibility/1.0 (github.com/kotenev/keum-3d-vr)",
+              "Accept": "application/pdf,text/html;q=0.9,*/*;q=0.1",
+          }
+          TIMEOUT_SECONDS = 60
+          MAX_SOURCE_BYTES = 64 * 1024 * 1024
+
+          def utc_now():
+              return datetime.now(timezone.utc).isoformat()
+
+          def require_https(url):
+              parts = urlsplit(url)
+              if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+                  raise ValueError("invalid_source_url")
+              return url
+
+          def public_url(url):
+              """Keep diagnostic location, excluding credentials, query and fragment."""
+              try:
+                  parts = urlsplit(url)
+                  host = parts.hostname or ""
+                  if parts.port is not None:
+                      host += ":" + str(parts.port)
+                  return urlunsplit((parts.scheme, host, parts.path, "", ""))
+              except ValueError:
+                  return "<invalid-url>"
+
+          def safe_exception_text(value):
+              # These requests have no credentials. Strip any credentials/query
+              # introduced by a remote redirect before printing exception text.
+              return re.sub(r"https?://[^\s\"'<>]+", lambda match: public_url(match.group()), str(value))
+
+          def error_record(error):
+              reason = getattr(error, "reason", None)
+              return {
+                  "exception_type": type(error).__module__ + "." + type(error).__qualname__,
+                  "exception_str": safe_exception_text(str(error)),
+                  "reason_type": None if reason is None else type(reason).__module__ + "." + type(reason).__qualname__,
+                  "reason_str": None if reason is None else safe_exception_text(str(reason)),
+                  "reason_repr": None if reason is None else safe_exception_text(repr(reason)),
+                  "http_status": getattr(error, "code", None),
+              }
+
+          class HttpsRedirects(urllib.request.HTTPRedirectHandler):
+              def __init__(self):
+                  super().__init__()
+                  self.receipts = []
+
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  require_https(newurl)
+                  self.receipts.append({
+                      "http_status": code,
+                      "from_url": public_url(req.full_url),
+                      "to_url": public_url(newurl),
+                  })
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          print(json.dumps({
+              "schema": "keum.source-access-diagnostic.v1",
+              "started_at_utc": utc_now(),
+              "source_count": len(URLS),
+              "attempts_per_source": 1,
+              "timeout_seconds": TIMEOUT_SECONDS,
+              "max_source_bytes": MAX_SOURCE_BYTES,
+              "python_version": sys.version.split()[0],
+              "openssl_version": ssl.OPENSSL_VERSION,
+              "request_headers": HEADERS,
+              "purpose": "Transport diagnostics only; no source-locator acceptance or CI gate replacement.",
+          }, sort_keys=True), flush=True)
+
+          failures = 0
+          for url in URLS:
+              started = time.monotonic()
+              redirects = HttpsRedirects()
+              record = {"url": url, "attempt": 1, "started_at_utc": utc_now()}
+              try:
+                  context = ssl.create_default_context()
+                  opener = urllib.request.build_opener(
+                      redirects, urllib.request.HTTPSHandler(context=context)
+                  )
+                  request = urllib.request.Request(require_https(url), headers=HEADERS, method="GET")
+                  with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
+                      require_https(response.geturl())
+                      record.update({
+                          "http_status": response.status,
+                          "final_url": public_url(response.geturl()),
+                          "content_type": response.headers.get("Content-Type"),
+                      })
+                      raw = response.read(MAX_SOURCE_BYTES + 1)
+                  if len(raw) > MAX_SOURCE_BYTES:
+                      raise ValueError("source_exceeds_size_limit")
+                  if not raw:
+                      raise ValueError("source_empty")
+                  record.update({
+                      "outcome": "downloaded",
+                      "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest(),
+                      "looks_like_pdf": raw.lstrip().startswith(b"%PDF-"),
+                  })
+                  del raw
+              except Exception as error:
+                  failures += 1
+                  observed_status = record.get("http_status")
+                  record.update(error_record(error))
+                  if record["http_status"] is None:
+                      record["http_status"] = observed_status
+                  record["outcome"] = "failed"
+                  if isinstance(error, urllib.error.HTTPError):
+                      record["retry_after"] = error.headers.get("Retry-After") if error.headers else None
+                      error.close()
+              record.update({
+                  "redirects": redirects.receipts,
+                  "elapsed_seconds": round(time.monotonic() - started, 3),
+                  "finished_at_utc": utc_now(),
+              })
+              print(json.dumps(record, sort_keys=True), flush=True)
+
+          print(json.dumps({
+              "schema": "keum.source-access-diagnostic-summary.v1",
+              "sources_attempted": len(URLS),
+              "sources_downloaded": len(URLS) - failures,
+              "sources_failed": failures,
+              "finished_at_utc": utc_now(),
+          }, sort_keys=True), flush=True)
+          sys.exit(1 if failures else 0)
+          PY

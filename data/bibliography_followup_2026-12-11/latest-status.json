@@ -1,0 +1,133 @@
+{
+  "schema": "keum.bibliography.followup-latest-status.v1",
+  "artifact_date": "2026-12-11",
+  "reviewed_at": "2026-12-10T21:10:06.508965+00:00",
+  "baseline_report": {
+    "path": "data/bibliography_remediation_2026-12-10/metadata/after.json.gz",
+    "sha256": "617b5abac8be392d86249ea917aab7ae2b4af46b33d5946e5690a1d36e5cb282",
+    "decompressed": true
+  },
+  "after_report": {
+    "path": "data/bibliography_followup_2026-12-11/after.json.gz",
+    "sha256": "c8bce1e9d8ee4f40947cb3a8f3e286267175b5badfdb215fa1ded306714d2b9e",
+    "decompressed": true
+  },
+  "prior_remediation_audit_sha256": "6b5dc6ddeb4eb183f5da5a862c65ab33bafabac57c6d372a5f0b64a2cd437307",
+  "status": "verified_bibliographic_progress_with_pending_reviews",
+  "counts": {
+    "before": 734,
+    "after": 587,
+    "applied": 147,
+    "stale": 0,
+    "reopened": 0,
+    "blocked": 587,
+    "field_decisions_applied": 144,
+    "container_decisions_applied": 3
+  },
+  "resolved_by_field": {
+    "author": 143,
+    "doi": 3,
+    "title": 1
+  },
+  "remaining_by_field": {
+    "author": 520,
+    "doi": 66,
+    "type": 1
+  },
+  "remaining_by_classification": {
+    "conflict": 1,
+    "identity_review": 66,
+    "possible_variant": 520
+  },
+  "remaining_by_blocker": {
+    "author_editor_roles": 22,
+    "container_edition_or_extent_unverified": 12,
+    "doi_alias_reprint_or_version_unverified": 27,
+    "exact_primary_byline_required": 390,
+    "exact_publication_unit_required": 1,
+    "non_doi_source_identity": 97,
+    "primary_byline_access_blocked": 11,
+    "publication_forms_need_primary_crosswalk": 27
+  },
+  "acquisition": {
+    "counts": {
+      "attempted": 568,
+      "metadata_candidates": 118,
+      "blocked": 450,
+      "editorial_decisions": 0,
+      "human_reviews_added": 0
+    },
+    "blocked_reasons": {
+      "TimeoutError": 3,
+      "URLError": 8,
+      "conflicting_typed_bylines": 1,
+      "exact_doi_metadata_missing": 94,
+      "http_error": 316,
+      "incomplete_or_duplicate_byline": 2,
+      "publisher_html_utf8_required": 6,
+      "publisher_https_url_required": 6,
+      "publisher_title_identity_not_confirmed": 8,
+      "typed_author_byline_missing": 4,
+      "typed_title_metadata_missing": 2
+    },
+    "http_status_counts": {
+      "200": 228,
+      "202": 13,
+      "302": 2,
+      "403": 297,
+      "404": 8,
+      "406": 1,
+      "429": 2,
+      "503": 6,
+      "None": 11
+    }
+  },
+  "source_evidence": {
+    "raw_html_verified_at_review": 116,
+    "retrieved_publisher_metadata_excerpts": 31,
+    "parent_books": 3,
+    "container_chapters": 3,
+    "raw_html_redistributed": 0,
+    "fulltext_reviews": 0
+  },
+  "invariants": {
+    "observations_preserved": true,
+    "finding_ids_preserved": true,
+    "canonical_records_changed": 0,
+    "doi_merges": 0,
+    "human_reviews_added": 0,
+    "scientific_claims_approved": 0,
+    "independent_work_count": null,
+    "raw_sources_revalidated_during_replay": false
+  },
+  "remaining_contradiction": {
+    "doi": "10.1163/1873-8338_dgwe_dgwe_164",
+    "title": "Hermeticism and Hermetic Societies",
+    "field": "type",
+    "reason": "Exact digital-unit primary type remains unverified. DOI publisher access is blocked; a printed dictionary chapter is not substituted for the digital unit."
+  },
+  "replay_command": "python -m bibliography_tools.primary_metadata_followup verify",
+  "artifacts": {
+    "audit.json": {
+      "path": "data/bibliography_followup_2026-12-11/audit.json",
+      "sha256": "eb94792450eed5c95661db3b6feb98d243232686cb4b55a155034fde2b435194"
+    },
+    "publisher-evidence.json": {
+      "path": "data/bibliography_followup_2026-12-11/publisher-evidence.json",
+      "sha256": "96e4d4c59d7b10f76cea8b7e6cb6f0d9d62911912f474fa9885da75d5b1aa856"
+    },
+    "container-evidence.json": {
+      "path": "data/bibliography_followup_2026-12-11/container-evidence.json",
+      "sha256": "2ca333ac035655b8fbe22e05370bcf39df0efdb269b500212314825fcd9b415d"
+    },
+    "remaining-review-queue.json.gz": {
+      "path": "data/bibliography_followup_2026-12-11/remaining-review-queue.json.gz",
+      "sha256": "a9048354092b891e54f41d84a6f60063f1ad7d4ed88f6d8ea9f5663e4507b6a3",
+      "decompressed": true
+    },
+    "conflict-reviews.json": {
+      "path": "data/bibliography_followup_2026-12-11/conflict-reviews.json",
+      "sha256": "70890e0d9c5d018125a304238c66d8398fb07403b9611b65ced645cecdb8fd96"
+    }
+  }
+}

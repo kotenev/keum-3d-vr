@@ -13,6 +13,7 @@ import math
 import os
 from pathlib import Path
 import statistics
+import sys
 import time
 
 from grounded_answer import evidence, grounded_answer, select_evidence
@@ -27,6 +28,8 @@ SCHEMA = "keum.rag_selection_evaluation.v1"
 VALID_SELECTION = {"accepted", "abstained"}
 IMPLEMENTATION_FILES = ("grounded_answer.py", "knowledge_platform.py", "knowledge_graph.py",
                         "lexical_retrieval.py", "selection_policy.py", "evaluate_selection.py")
+QUALITY_GATES = {"min_exact_match", "max_invalid_rate", "max_fallback_rate", "max_unavailable_rate",
+                 "min_correct_abstention_rate", "max_false_abstention_rate", "min_end_to_end_exact_match"}
 
 
 def digest(value):
@@ -104,6 +107,87 @@ def validate_benchmark(benchmark, graph):
 
 def load_benchmark(path, graph):
     return validate_benchmark(json.loads(Path(path).read_text(encoding="utf-8")), graph)
+
+
+def governed_benchmark(benchmark):
+    registration = benchmark.get("pre_registration") or {}
+    return (str(benchmark.get("version", "")).startswith("v11-prospective-bilingual") or
+            bool(registration.get("required_before_first_use")) or
+            any((case.get("gold_review") or {}).get("requires_blinded_independent_review")
+                for case in benchmark.get("cases", [])))
+
+
+def authorize_benchmark_evaluation(benchmark, authorization=None):
+    """Keep proposed prospective labels out of scoring, including offline use.
+
+    Static schema validation is deliberately separate. A governed reviewed
+    successor must carry the bound result of the gold/freeze/exposure preflight;
+    changing one status string does not turn its proposed labels into gold.
+    The authorization records attestations, not authenticated human identities.
+    """
+    status = benchmark.get("evaluation_status", "")
+    registration = benchmark.get("pre_registration") or {}
+    cases = benchmark.get("cases", [])
+    if str(status).startswith("blocked"):
+        raise ValueError("Prospective holdout is blocked pending independent gold review and implementation freeze")
+    if not governed_benchmark(benchmark):
+        return False
+    annotations = [benchmark.get("annotation_status", "")] + [case.get("annotation_status", "") for case in cases]
+    pending = any(any(marker in str(value).casefold() for marker in ("draft", "pending", "proposed"))
+                  for value in annotations)
+    pending |= any((case.get("gold_review") or {}).get("status") not in {"reviewed", "adjudicated"} for case in cases)
+    if pending or status != "reviewed_frozen_for_first_use" or \
+            benchmark.get("annotation_status") != "independently_human_reviewed_registry_relevance" or \
+            benchmark.get("independent_human_validation") is not True:
+        raise ValueError("Prospective holdout is blocked: publish a separately reviewed successor")
+    if not isinstance(authorization, dict) or \
+            authorization.get("status") != "eligible_for_first_scoring_by_attestation" or \
+            authorization.get("benchmark_sha256") != digest(benchmark) or \
+            authorization.get("review_result_sha256") != benchmark.get("gold_review_result_sha256") or \
+            authorization.get("implementation_digest_sha256") != registration.get("implementation_digest_sha256"):
+        raise ValueError("A bound check-holdout authorization is required before prospective scoring")
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from validation.current_rag import verify
+    frozen = verify(ROOT)
+    if authorization["implementation_digest_sha256"] != frozen["implementation_digest_sha256"]:
+        raise ValueError("Holdout authorization differs from the current frozen implementation")
+    return True
+
+
+def governed_evaluation_controls(benchmark, mode, retrieval, k, suite, limit, timeout, request_timeout, metadata):
+    registration = benchmark["pre_registration"]
+    if suite != "full" or limit is not None or len(benchmark["cases"]) != registration.get("case_count") or \
+            any("full" not in case.get("suites", ["full"]) for case in benchmark["cases"]) or \
+            retrieval != registration.get("retrieval") or k != registration.get("k") or \
+            timeout != registration.get("evaluation_timeout_seconds") or \
+            request_timeout != registration.get("request_timeout_seconds"):
+        raise ValueError("Prospective scoring requires the complete preregistered cohort, retrieval and budgets")
+    gates = registration.get("thresholds")
+    if not isinstance(gates, dict) or set(gates) != QUALITY_GATES or \
+            any(type(value) not in {int, float} or not math.isfinite(value) or not 0 <= value <= 1
+                for value in gates.values()):
+        raise ValueError("Prospective scoring requires all original preregistered quality gates")
+    if mode == "live":
+        model = os.getenv("KEUM_LLM_MODEL")
+        identity = model_identity(metadata, model)
+        if model != registration.get("model") or not identity or identity["digest"] != registration.get("model_digest") or \
+                os.getenv("KEUM_LLM_RETRIES", "1") != "0" or \
+                os.getenv("KEUM_LLM_RESPONSE_FORMAT", "json_schema") != "json_schema":
+            raise ValueError("Prospective scoring requires the pinned model digest, JSON schema and zero retries")
+
+
+def new_evaluation_output(path):
+    """Reject protected locations and old reports before retrieval or inference."""
+    path = Path(path).resolve()
+    if path.is_relative_to(ROOT) and not path.is_relative_to(ROOT / "build"):
+        raise ValueError("Evaluation outputs inside the repository must use build/, preserving frozen inputs and history")
+    for output in (path, path.with_suffix(".md")):
+        if output.exists():
+            raise ValueError("Preserve existing evaluation output; use a new path: " + str(output))
+    if path == path.with_suffix(".md"):
+        raise ValueError("Evaluation JSON output must differ from its Markdown report path")
+    return path
 
 
 def score_ids(predicted, expected):
@@ -203,8 +287,13 @@ def replay_responses(payload, graph, benchmark, retrieval, k):
 
 def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
              suite="full", selector=None, responses=None, limit=None, timeout=None, request_timeout=None,
-             model_metadata=None):
+             model_metadata=None, holdout_authorization=None):
     validate_benchmark(benchmark, graph)
+    governed = authorize_benchmark_evaluation(benchmark, holdout_authorization)
+    if governed:
+        governed_evaluation_controls(benchmark, mode, retrieval, k, suite, limit, timeout, request_timeout, model_metadata)
+        if mode == "live" and selector is not None:
+            raise ValueError("Governed live evaluation requires the configured endpoint, not a custom selector")
     if mode not in {"offline", "live", "replay"}:
         raise ValueError("Unknown evaluation mode")
     if retrieval not in {"lexical", "fixture"}:
@@ -362,7 +451,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "partial_model_unavailable" if counts["unavailable"] else
         "no_model_calls" if not attempts else "evaluated")
     registry_sha = digest(registry_text(graph))
-    return {
+    report = {
         "schema": SCHEMA, "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": mode, "status": status, "retrieval_mode": retrieval, "k": k,
         "suite": suite, "case_count": len(per_case), "answerable_cases": len(answerable),
@@ -405,6 +494,7 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "no_context_cases": sum(not r["visible_ids"] for r in per_case),
         "registry_binding_policy": benchmark.get("registry_policy", "historical_drift_reported"),
         "benchmark_independent_human_validation": benchmark.get("independent_human_validation", False),
+        "holdout_authorization": holdout_authorization,
         "evaluation_timeout_seconds": timeout,
         "budget_exhausted_cases": counts["budget_exhausted"],
         "fallback_count": sum(r["answer_status"] == "registry_fallback" for r in per_case),
@@ -416,6 +506,11 @@ def evaluate(graph, benchmark, *, mode="offline", retrieval="lexical", k=8,
         "metric_policy": "Retrieval averages use answerable cases. LLM quality averages raw completed model selections before deterministic policy: invalid outputs count as zero, unavailable responses are reported separately. Exact-name scope completion and dimensional-calibration refusals never improve a raw model metric or its existing gate. They are logged separately and affect end-to-end quality only after a valid model response. End-to-end quality uses every case: positive retrieval misses and model/transport/budget failures score zero; an empty retrieved context can correctly abstain at the pipeline level but never counts as a model abstention. Fallback evidence never enters LLM or end-to-end quality. Offline mode has no end-to-end LLM score. Conditional quality requires all relevant IDs in visible context. Empty gold with nonempty context requires explicit model abstention for the LLM metric; policy abstention is a distinct pipeline result. Fixture metrics concern the fixed candidate pool, not retrieval performance. Replay scores recorded model responses with the current pipeline policy, retaining the source report and implementation digests; it is not a new inference or a rewrite of a historical report.",
         "cases": per_case,
     }
+    if governed:
+        report["configured_gates"] = dict(benchmark["pre_registration"]["thresholds"])
+        report["gate_failures"] = check_gates(report, **report["configured_gates"])
+        report["gates_passed"] = not report["gate_failures"] and report["status"] in {"evaluated", "partial_model_unavailable"}
+    return report
 
 
 def check_gates(report, *, min_exact_match=None, max_invalid_rate=None,
@@ -500,6 +595,8 @@ def main(argv=None):
     parser.add_argument("--responses", type=Path, help="Replay a captured live/replay report or a JSON map of case IDs to raw responses/statuses")
     parser.add_argument("--model-metadata", type=Path,
                         help="Captured Ollama /api/tags JSON; bind the report to the configured model digest")
+    parser.add_argument("--holdout-authorization", type=Path,
+                        help="Bound check-holdout result required for a reviewed prospective successor")
     parser.add_argument("--preregistered-gates", action="store_true",
                         help="Use the frozen benchmark gate/retrieval contract; reject overrides and subsets")
     parser.add_argument("--out", type=Path, default=ROOT / "build/rag-evaluation/report.json")
@@ -514,8 +611,11 @@ def main(argv=None):
                         help="Maximum explicit abstention rate on completed answerable cases")
     args = parser.parse_args(argv)
     try:
+        args.out = new_evaluation_output(args.out)
         graph = build()
         benchmark = load_benchmark(args.benchmark, graph)
+        if governed_benchmark(benchmark) and not args.preregistered_gates:
+            raise ValueError("Prospective scoring requires --preregistered-gates")
         if args.preregistered_gates:
             registration = benchmark.get("pre_registration", {})
             thresholds = registration.get("thresholds")
@@ -532,9 +632,11 @@ def main(argv=None):
                 setattr(args, name, value)
         responses = json.loads(args.responses.read_text(encoding="utf-8")) if args.responses else None
         metadata = json.loads(args.model_metadata.read_text(encoding="utf-8")) if args.model_metadata else None
+        authorization = json.loads(args.holdout_authorization.read_text(encoding="utf-8")) if args.holdout_authorization else None
         report = evaluate(graph, benchmark, mode=args.mode, retrieval=args.retrieval, k=args.k,
                           suite=args.suite, responses=responses, limit=args.limit,
-                          timeout=args.timeout, request_timeout=args.request_timeout, model_metadata=metadata)
+                          timeout=args.timeout, request_timeout=args.request_timeout, model_metadata=metadata,
+                          holdout_authorization=authorization)
         report["input_files_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                          for name in ("data/catalog.json", "data/references.json")}
         report["benchmark_file_sha256"] = hashlib.sha256(args.benchmark.read_bytes()).hexdigest()
@@ -555,8 +657,10 @@ def main(argv=None):
     except (ValueError, KeyError, OSError) as exc:
         parser.error(str(exc))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    args.out.with_suffix(".md").write_text(markdown_report(report), encoding="utf-8")
+    with args.out.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    with args.out.with_suffix(".md").open("x", encoding="utf-8") as output:
+        output.write(markdown_report(report))
     print(json.dumps({key: report[key] for key in ("mode", "status", "case_count", "fallback_rate", "selection_quality", "gate_failures")}, ensure_ascii=False))
     if report["status"] in {"model_unavailable", "no_model_calls", "budget_exhausted"} and args.mode != "offline":
         return 2

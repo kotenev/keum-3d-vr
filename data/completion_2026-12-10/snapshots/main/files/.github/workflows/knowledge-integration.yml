@@ -1,0 +1,278 @@
+name: KEUM knowledge integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NEO4J_PASSWORD: ci-local-test-password
+      PYTHONPATH: concept_engine
+      KEUM_LLM_MODEL: qwen2.5:3b
+      KEUM_LLM_DIGEST: 357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install PDF tools required by source-verification tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          command -v pdfinfo
+          command -v pdftotext
+      - name: Verify immutable selector v10 and explicit bibliography CI extension
+        id: selector-preflight
+        env:
+          SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python -m bibliography_tools.ci_extension --historical-tests integration
+          python -m unittest bibliography_tools.test_ci_extension -v
+          python -m bibliography_tools.ci_extension --output build/rag-evaluation/challenge-preflight.json
+      - name: Graph and claim unit tests
+        id: graph-unit
+        run: |
+          python -m pip install fastapi==0.115.12 httpx==0.28.1
+          python -m unittest discover -s concept_engine -p 'test_*.py' -v
+          python -m unittest discover -s knowledge_service -p 'test_*.py' -v
+          mkdir -p build/research
+          python -m bibliography_tools.replay > build/research/source-review-replay.json
+          python concept_engine/knowledge_platform.py
+          python knowledge_service/extract_claims.py
+          python -m knowledge_service.claims --output build/research/claim-opposition-audit.json
+          python -m knowledge_service.research --statement-id MATH-FIB-BINET > build/research/research-query.json
+      - name: Validate RDF structure
+        id: rdf
+        run: |
+          pip install rdflib==7.1.4 pyshacl==0.30.1
+          python knowledge_service/validate_ontology.py
+      - name: Build stack and verify the actual immutable model runtime
+        run: |
+          docker compose -f compose.knowledge.yml up -d --build
+          mkdir -p build/runtime
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/runtime/ollama-version.json
+          runtime_container=$(docker compose -f compose.knowledge.yml ps -q ollama)
+          docker inspect --type container "$runtime_container" > build/runtime/runtime-container.json
+          runtime_image=$(docker inspect --format '{{.Image}}' "$runtime_container")
+          docker image inspect "$runtime_image" > build/runtime/runtime-image.json
+          python -m knowledge_service.runtime_state audit-ollama --container build/runtime/runtime-container.json --image build/runtime/runtime-image.json --version build/runtime/ollama-version.json --output build/runtime/runtime-audit.json
+      - name: API and Neo4j smoke tests
+        id: api-smoke
+        run: |
+          curl --retry 30 --retry-all-errors --retry-delay 4 -fsS http://localhost:8000/health
+          curl -fsS http://localhost:8000/graph > /tmp/graph.json
+          python -c "import json; g=json.load(open('/tmp/graph.json')); assert sum(n['kind']=='concept' for n in g['nodes'])==581"
+          curl -fsS 'http://localhost:8000/search?q=Merkaba'
+          curl -fsS http://localhost:8000/xr
+          curl -fsS http://localhost:8000/claims/conflicts
+          curl --retry 12 --retry-all-errors --retry-delay 5 -fsS -X POST http://localhost:8000/neo4j/import > /tmp/neo4j-sync.json
+          curl -fsS http://localhost:8000/neo4j/audit > /tmp/neo4j-audit.json
+          python -c "import json; assert json.load(open('/tmp/neo4j-audit.json'))['current'] is True"
+          docker compose -f compose.knowledge.yml exec -T -e KEUM_SYNC_SMOKE_DISPOSABLE=1 api python -m knowledge_service.smoke_managed_graph > /tmp/neo4j-sync-smoke.json
+      - name: Qdrant semantic retrieval smoke test
+        id: index-smoke
+        run: |
+          curl --max-time 600 -fsS -X POST http://localhost:8000/index > /tmp/index.json
+          python -c "import json; assert json.load(open('/tmp/index.json'))['indexed']==581"
+          curl -fsS http://localhost:8000/index/status > /tmp/index-status.json
+          python -c "import json; assert json.load(open('/tmp/index-status.json'))['current'] is True"
+          curl --max-time 120 -fsS 'http://localhost:8000/search?q=Merkaba&semantic=true&k=3' > /tmp/semantic.json
+          python -c "import json; r=json.load(open('/tmp/semantic.json')); assert len(r['results'])==3; assert r['results'][0]['concept']['id']=='concept:41'"
+      - name: Local LLM smoke test
+        id: llm-smoke
+        env:
+          KEUM_LLM_MODEL: qwen2.5:3b
+        run: |
+          docker compose -f compose.knowledge.yml up -d --no-deps api
+          docker compose -f compose.knowledge.yml exec -T ollama ollama pull qwen2.5:3b
+          curl -fsS http://localhost:11434/api/tags > /tmp/ollama-models.json
+          cp /tmp/ollama-models.json build/runtime/observed-model-metadata.json
+          curl -fsS http://localhost:11434/api/show -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b"}' > /tmp/ollama-model-info.json
+          curl --retry 3 --retry-delay 4 --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"10m","options":{"num_predict":4}}' > /tmp/llm-warmup.json
+          python -c "import json; assert json.load(open('/tmp/llm-warmup.json'))['done'] is True"
+          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/ready > /tmp/ready.json
+          python -c "import json; r=json.load(open('/tmp/ready.json')); assert r['ready'] is True and all(r['checks'].values())"
+          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS http://localhost:8000/health
+          curl --max-time 180 -sS 'http://localhost:8000/search?q=Merkaba&llm=true&k=1' > /tmp/llm.json
+          python - <<'PY'
+          import json
+          r = json.load(open('/tmp/llm.json'))
+          assert r['selection_status'] in ('accepted', 'abstained'), "API model error is not successful selection"
+          assert r['answer_status'] in ('grounded_selection', 'policy_grounded_selection')
+          assert r['effective_concept_ids'] == ['concept:41']
+          assert r['evidence'][0]['concept_id'] == 'concept:41'
+          assert r['evidence'][0]['excerpt'] in r['answer']
+          assert 'merkaba' in r['answer'].lower()
+          print(r['answer_status'], r['selection_status'])
+          PY
+      - name: Measure LLM evidence-selection quality independently of fallback
+        id: established-selection
+        timeout-minutes: 13
+        env:
+          KEUM_LLM_BASE_URL: http://localhost:11434/v1
+          KEUM_LLM_MODEL: qwen2.5:3b
+          KEUM_LLM_RETRIES: '0'
+        run: |
+          python concept_engine/evaluate_selection.py --mode offline --retrieval lexical --out build/rag-evaluation/offline.json
+          python concept_engine/evaluate_selection.py --mode live --retrieval fixture --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --min-exact-match 0.50 --max-invalid-rate 0.10 --max-unavailable-rate 0.10 --max-fallback-rate 0.10 --min-correct-abstention-rate 0.75 --max-false-abstention-rate 0.10 --out build/rag-evaluation/live.json
+      - name: Regress exposed former holdout with live lexical retrieval and selection
+        id: holdout-diagnostic
+        if: always() && steps.llm-smoke.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 13
+        env:
+          KEUM_LLM_BASE_URL: http://localhost:11434/v1
+          KEUM_LLM_MODEL: qwen2.5:3b
+          KEUM_LLM_RETRIES: '0'
+        run: |
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/holdout-offline.json
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_holdout_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/holdout-live.json
+      - name: Regress exposed challenge after versioned attribution and quote grammar
+        id: challenge-diagnostic
+        if: always() && steps.llm-smoke.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 13
+        env:
+          KEUM_LLM_BASE_URL: http://localhost:11434/v1
+          KEUM_LLM_MODEL: qwen2.5:3b
+          KEUM_LLM_RETRIES: '0'
+        run: |
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_challenge_2026-12-03.json --mode offline --retrieval lexical --out build/rag-evaluation/challenge-offline.json
+          python concept_engine/evaluate_selection.py --benchmark data/rag_selection_challenge_2026-12-03.json --mode live --retrieval lexical --preregistered-gates --model-metadata /tmp/ollama-models.json --timeout 720 --request-timeout 60 --out build/rag-evaluation/challenge-live.json
+      - name: Report raw model, pipeline, regression and challenge outcomes separately
+        if: always()
+        env:
+          PREFLIGHT_OUTCOME: ${{ steps.selector-preflight.outcome }}
+          UNIT_OUTCOME: ${{ steps.graph-unit.outcome }}
+          RDF_OUTCOME: ${{ steps.rdf.outcome }}
+          API_OUTCOME: ${{ steps.api-smoke.outcome }}
+          INDEX_OUTCOME: ${{ steps.index-smoke.outcome }}
+          MODEL_OUTCOME: ${{ steps.llm-smoke.outcome }}
+          FIXTURE_OUTCOME: ${{ steps.established-selection.outcome }}
+          HOLDOUT_OUTCOME: ${{ steps.holdout-diagnostic.outcome }}
+          CHALLENGE_OUTCOME: ${{ steps.challenge-diagnostic.outcome }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          results = {"preflight_step": os.environ["PREFLIGHT_OUTCOME"],
+                     "unit_tests_step": os.environ["UNIT_OUTCOME"],
+                     "rdf_step": os.environ["RDF_OUTCOME"],
+                     "api_smoke_step": os.environ["API_OUTCOME"],
+                     "index_smoke_step": os.environ["INDEX_OUTCOME"],
+                     "model_smoke_step": os.environ["MODEL_OUTCOME"],
+                     "established_fixture_step": os.environ["FIXTURE_OUTCOME"],
+                     "holdout_diagnostic_step": os.environ["HOLDOUT_OUTCOME"],
+                     "challenge_diagnostic_step": os.environ["CHALLENGE_OUTCOME"],
+                     "holdout_role": "Exposed AI-authored regression after implementation tuning; not a new independent holdout",
+                     "challenge_role": "Exposed AI-authored regression after quote-grammar correction; original pre-run failure is archived; not a new independent challenge or human validation"}
+          for name, filename in (("fixture", "live.json"), ("holdout", "holdout-live.json"), ("challenge", "challenge-live.json")):
+              path = Path("build/rag-evaluation") / filename
+              results[name] = {"status": "not_produced"}
+              if path.exists():
+                  report = json.loads(path.read_text())
+                  results[name] = {key: report.get(key) for key in (
+                      "status", "gates_passed", "gate_failures", "registry_drift", "case_count",
+                      "retrieval", "selection_quality", "end_to_end_quality", "pipeline_policy",
+                      "benchmark_sha256", "benchmark_file_sha256", "model_identity", "implementation_sha256")}
+                  provenance = {key: report.get(key) for key in (
+                      "benchmark_sha256", "benchmark_file_sha256", "registry_text_sha256",
+                      "model_identity", "implementation_sha256", "mode", "model_execution")}
+                  provenance["source_complete_report_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                  raw_view = {"schema": "keum.rag_raw_model_view.v1", **provenance,
+                              "selection_quality": report.get("selection_quality"),
+                              "scope": "Raw model responses before deterministic policy; replay uses the complete report",
+                              "cases": [{key: row.get(key) for key in (
+                                  "id", "expected_ids", "selected_ids", "selection_status", "selector_response",
+                                  "selection_scores", "selector_context_sha256", "selector_request_analysis_sha256")}
+                                  for row in report.get("cases", [])]}
+                  pipeline_view = {"schema": "keum.rag_pipeline_view.v1", **provenance,
+                                   "end_to_end_quality": report.get("end_to_end_quality"),
+                                   "pipeline_policy": report.get("pipeline_policy"),
+                                   "scope": "System outcome after valid model response and explicit policy; not raw model quality",
+                                   "cases": [{key: row.get(key) for key in (
+                                       "id", "expected_ids", "effective_selected_ids", "returned_ids", "answer_status",
+                                       "fallback_reason", "end_to_end_scores", "selection_policy")}
+                                       for row in report.get("cases", [])]}
+                  path.with_name(path.stem + "-raw-model.json").write_text(json.dumps(raw_view, ensure_ascii=False, indent=2) + "\n")
+                  path.with_name(path.stem + "-pipeline.json").write_text(json.dumps(pipeline_view, ensure_ascii=False, indent=2) + "\n")
+          out = Path("build/rag-evaluation/workflow-outcomes.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("## RAG evaluations\n\n")
+              summary.write("Established fixture: **" + results["established_fixture_step"] + "**.\n\n")
+              summary.write("Exposed former holdout regression: **" + results["holdout_diagnostic_step"] + "**.\n\n")
+              summary.write("Exposed former challenge regression: **" + results["challenge_diagnostic_step"] + "**.\n\n")
+              summary.write("All labels are AI-authored, not independently human validated. Both former holdout and challenge are exposed regression data; the original failed challenge remains preserved. After upload, a mandatory acceptance gate checks actual step outcomes, raw gates and exact recorded-response replay. A diagnostic failure makes the job fail while retaining its artifacts.\n\n")
+              summary.write("| Set | Raw model exact match | End-to-end exact match | Policy corrections |\n| --- | ---: | ---: | ---: |\n")
+              for name in ("fixture", "holdout", "challenge"):
+                  row = results[name]
+                  raw = ((row.get("selection_quality") or {}).get("quality") or {}).get("exact_match")
+                  effective = (row.get("end_to_end_quality") or {}).get("exact_match")
+                  corrections = (row.get("pipeline_policy") or {}).get("corrected_cases")
+                  fmt = lambda value: "not measured" if value is None else str(value)
+                  summary.write("| " + name + " | " + fmt(raw) + " | " + fmt(effective) + " | " + fmt(corrections) + " |\n")
+              summary.write("\nRaw model gates remain unchanged; deterministic corrections do not improve their score.\n\n")
+              for name in ("fixture", "holdout", "challenge"):
+                  for failure in results[name].get("gate_failures") or []:
+                      summary.write("- " + name + ": " + failure + "\n")
+          if results["holdout_diagnostic_step"] != "success":
+              print("::warning::Exposed holdout regression did not pass; inspect workflow-outcomes.json and holdout-live.json.")
+          if results["challenge_diagnostic_step"] != "success":
+              print("::warning::Exposed challenge regression did not pass; inspect workflow-outcomes.json and challenge-live.json.")
+          PY
+      - name: Save strict acceptance result before artifact upload
+        if: always()
+        run: |
+          python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('build/rag-evaluation/acceptance.json').read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\n## Strict acceptance\n\nStatus: **' + r['status'] + '**. See `acceptance.json` for independently recounted raw/pipeline metrics and actual execution failures.\n')
+          PY
+      - name: Logs
+        if: always()
+        run: docker compose -f compose.knowledge.yml logs --no-color > /tmp/keum-compose.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: keum-integration
+          path: |
+            build/knowledge/
+            build/research/
+            build/runtime/
+            build/rag-evaluation/
+            data/rag_selection_benchmark_current.json
+            data/rag_selection_holdout_2026-12-03.json
+            data/rag_selection_challenge_2026-12-03.json
+            data/rag_selection_policy_freeze_2026-12-03.json
+            data/rag_selection_policy_freeze_2026-12-04.json
+            data/rag_selection_policy_freeze_2026-12-07-selector-v10.json
+            data/atmosphere_ci_2026-12-08/rag-workflow-extension.json
+            ci_support/
+            /tmp/keum-compose.log
+            /tmp/index.json
+            /tmp/semantic.json
+            /tmp/llm.json
+            /tmp/llm-warmup.json
+            /tmp/ollama-models.json
+            /tmp/ollama-model-info.json
+            /tmp/ready.json
+            /tmp/index-status.json
+            /tmp/neo4j-sync.json
+            /tmp/neo4j-audit.json
+            /tmp/neo4j-sync-smoke.json
+      - name: Enforce acceptance after preserving diagnostics
+        if: always()
+        run: python -m knowledge_service.evaluation_acceptance --directory build/rag-evaluation --runtime-dir build/runtime --strict
+      - name: Stop stack
+        if: always()
+        run: docker compose -f compose.knowledge.yml down -v

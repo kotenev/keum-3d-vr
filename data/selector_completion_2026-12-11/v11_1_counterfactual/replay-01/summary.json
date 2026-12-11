@@ -1,0 +1,1901 @@
+{
+  "schema": "keum.selector-v11.1-repeat-counterfactual.v1",
+  "status": "reproduced",
+  "generated_at": "2026-12-10T21:18:29.123681+00:00",
+  "role": "posthoc_counterfactual_policy_only_replay",
+  "scope": "All 30 original candidate reports; six repeated evaluations of the same exposed 216 cases.",
+  "source_commit": "5a5f6669fe5ba3d8bc3863e3b6b0cf1716715359",
+  "source_tree": "a8a466297a249f16a8ab294445ce05328e5c1175",
+  "policy_version": "subject_first_registry_selection.v11.1",
+  "original_candidate_commit": "2c006819d2adb93c87b1c84e4ff1c40c4566c1c9",
+  "original_workflow_run_id": 48053434229,
+  "original_harness_commit": "500ebbebc2f14ddde4db50c5eb7ec9fc1e74aeff",
+  "freeze_manifest_sha256": "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e",
+  "implementation_sha256": {
+    "grounded_answer.py": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724",
+    "knowledge_platform.py": "f3dbec2c47af52947ac5530084dbcee217ad68c9a383792a635e62d508c7a556",
+    "knowledge_graph.py": "08d361d3b0ccf1d21ac59b92c65d863d656b988f04d21a3889f4a119c303682a",
+    "lexical_retrieval.py": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19",
+    "selection_policy.py": "f3d37ec69eeed643361abb1bdad41c4d4b395a3299e711165cb498ba400dcb39",
+    "evaluate_selection.py": "159d91e3f08d6c14a3925574de44f05919f9fffa3b33821415faf28d001744f7"
+  },
+  "imported_modules": {
+    "evaluate_selection": {
+      "path": "concept_engine/evaluate_selection.py",
+      "sha256": "159d91e3f08d6c14a3925574de44f05919f9fffa3b33821415faf28d001744f7"
+    },
+    "selection_policy": {
+      "path": "concept_engine/selection_policy.py",
+      "sha256": "f3d37ec69eeed643361abb1bdad41c4d4b395a3299e711165cb498ba400dcb39"
+    },
+    "grounded_answer": {
+      "path": "concept_engine/grounded_answer.py",
+      "sha256": "161dba8cb04ca01e9e6d1d5bbef5dc27a21f3c292fbdfc337d0d33e36f8d1724"
+    },
+    "knowledge_graph": {
+      "path": "concept_engine/knowledge_graph.py",
+      "sha256": "08d361d3b0ccf1d21ac59b92c65d863d656b988f04d21a3889f4a119c303682a"
+    },
+    "knowledge_platform": {
+      "path": "concept_engine/knowledge_platform.py",
+      "sha256": "f3dbec2c47af52947ac5530084dbcee217ad68c9a383792a635e62d508c7a556"
+    },
+    "lexical_retrieval": {
+      "path": "concept_engine/lexical_retrieval.py",
+      "sha256": "34261fa3d2e1ab8d9c6995f968317d2206d95b265f805d129533a3f63a5c3a19"
+    },
+    "evidence_tools.selector_policy_replay": {
+      "path": "evidence_tools/selector_policy_replay.py",
+      "sha256": "956f0eaddd0e647269cddea690fde903f814f1814b4f641ec60479fc704ba6b8"
+    },
+    "validation.current_rag": {
+      "path": "validation/current_rag.py",
+      "sha256": "4c760e29b603bdb7122c49e1c5a6d2142e489105935c8abd2c5eefb10c14e4e0"
+    }
+  },
+  "input_plan_sha256": "6e5567939c6d6ab1b9ad16fe75570a89c37f3b255b6af654f296ae5e3b04409d",
+  "analysis_script_sha256": "69a3fecaa4323e526ad7f45c4b121e234bd1845126b1f2f191236fe785ee5e0e",
+  "original_audit_sha256": "3d7a159262cba33bb633434bfb69db828c7e22d319a8281238fd61163b5c0daa",
+  "reports_replayed": 30,
+  "counts": {
+    "case_count": 1296,
+    "raw_completed": 1290,
+    "raw_exact": 1260,
+    "pipeline_exact_before": 1290,
+    "pipeline_exact_after": 1292
+  },
+  "all_original_gates_passed": true,
+  "raw_responses_unchanged": true,
+  "raw_aggregate_metrics_unchanged_except_replay_latency": true,
+  "gold_changed": false,
+  "retrieval_changed": false,
+  "visible_text_changed": false,
+  "thresholds_changed": false,
+  "original_evidence_modified": false,
+  "source_snapshots_modified": false,
+  "production_policy_modified": false,
+  "immutable_case_fields": [
+    "id",
+    "query",
+    "expected_ids",
+    "retrieved_ids",
+    "visible_ids",
+    "selector_context_sha256",
+    "selector_response",
+    "selected_ids",
+    "selection_attempted",
+    "selection_status",
+    "selection_scores",
+    "kind",
+    "retrieval_recall",
+    "retrieval_precision",
+    "reciprocal_rank",
+    "visible_recall",
+    "context_complete"
+  ],
+  "request_analysis_hints_allowed_to_change": true,
+  "network_and_process_audit_guard": "enabled throughout source verification and all policy replay",
+  "source_verified_before_and_after": true,
+  "new_model_inference": false,
+  "new_independent_observations": 0,
+  "independent_holdout": false,
+  "independent_human_validation": false,
+  "analyst_exposed_to_original_residuals_and_gold": true,
+  "causal_prompt_effect_established": false,
+  "generalization_established": false,
+  "original_same_host_experiment_fulfilled": false,
+  "significance_testing_performed": false,
+  "fixes": 2,
+  "new_pipeline_regressions": 0,
+  "changed_outputs": 2,
+  "remaining_error_occurrences": 4,
+  "remaining_unique_question_ids": 1,
+  "residuals_by_id": {
+    "isolated-20261206-002": 4
+  },
+  "fixed_by_id": {
+    "isolated-ai-20261204-050": 2
+  },
+  "sensitivity_excluding_ambiguous_040": {
+    "case_count": 1290,
+    "pipeline_exact_before": 1284,
+    "pipeline_exact_after": 1286,
+    "acceptance_gates_applied": false
+  },
+  "by_block": [
+    {
+      "block": 1,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 216,
+      "all_original_gates_passed": true
+    },
+    {
+      "block": 2,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 215,
+      "all_original_gates_passed": true
+    },
+    {
+      "block": 3,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 215,
+      "all_original_gates_passed": true
+    },
+    {
+      "block": 4,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 215,
+      "all_original_gates_passed": true
+    },
+    {
+      "block": 5,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 215,
+      "all_original_gates_passed": true
+    },
+    {
+      "block": 6,
+      "report_count": 5,
+      "case_count": 216,
+      "raw_completed": 215,
+      "raw_exact": 210,
+      "pipeline_exact_before": 215,
+      "pipeline_exact_after": 216,
+      "all_original_gates_passed": true
+    }
+  ],
+  "by_suite": [
+    {
+      "suite": "bilingual_2026_12_04",
+      "report_count": 6,
+      "case_count": 360,
+      "raw_completed": 360,
+      "raw_exact": 352,
+      "pipeline_exact_before": 358,
+      "pipeline_exact_after": 360,
+      "all_original_gates_passed": true
+    },
+    {
+      "suite": "challenge",
+      "report_count": 6,
+      "case_count": 216,
+      "raw_completed": 210,
+      "raw_exact": 210,
+      "pipeline_exact_before": 216,
+      "pipeline_exact_after": 216,
+      "all_original_gates_passed": true
+    },
+    {
+      "suite": "fixture",
+      "report_count": 6,
+      "case_count": 192,
+      "raw_completed": 192,
+      "raw_exact": 192,
+      "pipeline_exact_before": 192,
+      "pipeline_exact_after": 192,
+      "all_original_gates_passed": true
+    },
+    {
+      "suite": "holdout",
+      "report_count": 6,
+      "case_count": 168,
+      "raw_completed": 168,
+      "raw_exact": 156,
+      "pipeline_exact_before": 168,
+      "pipeline_exact_after": 168,
+      "all_original_gates_passed": true
+    },
+    {
+      "suite": "isolated_2026_12_06",
+      "report_count": 6,
+      "case_count": 360,
+      "raw_completed": 360,
+      "raw_exact": 350,
+      "pipeline_exact_before": 356,
+      "pipeline_exact_after": 356,
+      "all_original_gates_passed": true
+    }
+  ],
+  "reports": [
+    {
+      "run_id": "r01-holdout-candidate",
+      "block": 1,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "b6bf63d0434bd38f789e56f8c2c65edc36c85f4e61c5a19c79a85b046fa18c43",
+      "counterfactual_report": {
+        "path": "reports/r01-holdout-candidate.json.gz",
+        "sha256": "a384bfc44d2599efa7a0d30e25ec4888e7673db33a7d1988a4c4f24b722e0be4",
+        "size_bytes": 11708,
+        "decoded_sha256": "b796257691a17df0d139dbcfd97c988adf7ed653fdc14340ad2800852a87f63a",
+        "decoded_size_bytes": 135659
+      }
+    },
+    {
+      "run_id": "r01-challenge-candidate",
+      "block": 1,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "d88ca0e0aae76c19a489a103f400088e88f345f1b8470d3cee9cf47a2cbdf56e",
+      "counterfactual_report": {
+        "path": "reports/r01-challenge-candidate.json.gz",
+        "sha256": "866f62c2778da250cd4af1a543c52d9d7acf6c3ae074fb5282c4f49cb46d23f6",
+        "size_bytes": 13002,
+        "decoded_sha256": "02613a4d60c30421cd74cc776f36a733c526c4009260e6efd3a6c8205e08a676",
+        "decoded_size_bytes": 162201
+      }
+    },
+    {
+      "run_id": "r01-isolated_2026_12_06-candidate",
+      "block": 1,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "b31e2ef947944c2dbcd8d05705e09fffcf74854b8950ab1e6a2b1548ea4dd2ab",
+      "counterfactual_report": {
+        "path": "reports/r01-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "ba370cf6d3bba26956e7ed7b493abd84c031b40f227af3f19ad43331b961ec2d",
+        "size_bytes": 23024,
+        "decoded_sha256": "bc85caeb9f3e2f7190766d580d9ff8e274e4cdb2aa403be2f93338e0edc1ba2d",
+        "decoded_size_bytes": 296347
+      }
+    },
+    {
+      "run_id": "r01-bilingual_2026_12_04-candidate",
+      "block": 1,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "abd299ff411c332fd8e2c3c02f3e71e8e4820084911f856458fc9b0f92a0a11e",
+      "counterfactual_report": {
+        "path": "reports/r01-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "6ef03c28a7db0edd632dd2059773e6889a58845fa4f8dd198526470970d7bbf1",
+        "size_bytes": 21539,
+        "decoded_sha256": "2288444c967a119fdc94ea0bf13d6c7d2f57dbcdd6085a33f2f568ff7cd8c6d8",
+        "decoded_size_bytes": 286861
+      }
+    },
+    {
+      "run_id": "r01-fixture-candidate",
+      "block": 1,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "bbd6096fa07a437f1f79871174c971781155c59b80557889bb32479984aadd85",
+      "counterfactual_report": {
+        "path": "reports/r01-fixture-candidate.json.gz",
+        "sha256": "120673fa0fd96a442336cca04eb86c800645819934dc4a96cf393e7b9e832fd0",
+        "size_bytes": 11437,
+        "decoded_sha256": "70f445bbccb8dde5469a6f8ac96d36ad79518d5428c388f4b47ff573b9c1015e",
+        "decoded_size_bytes": 135115
+      }
+    },
+    {
+      "run_id": "r02-bilingual_2026_12_04-candidate",
+      "block": 2,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "5e2ad3bbcfb7afa7ae69332f361c5ddab141338a83791a41c2f44ac7cb972de8",
+      "counterfactual_report": {
+        "path": "reports/r02-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "9ac7bcdeb34eeee04bd954add615ebaf7ce2366f3e5d875cdea48fa272836c3b",
+        "size_bytes": 21474,
+        "decoded_sha256": "0c026de8438d1ea23c6cb9f51e4a7c8c20654a31542a2047411a62395e431f90",
+        "decoded_size_bytes": 286867
+      }
+    },
+    {
+      "run_id": "r02-isolated_2026_12_06-candidate",
+      "block": 2,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 59,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "11a3089999ddb1c7c3870b2c92ccf5929e9b73e72f52e16125bd27456e34646a",
+      "counterfactual_report": {
+        "path": "reports/r02-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "e2fd41fe26306f552ae5838d47aec8ee975584d94044610231857d3d94a80ffe",
+        "size_bytes": 23068,
+        "decoded_sha256": "96a6fddbc701028e78c283b1dfa9d39db224cd93cfe0b750072b798628f96228",
+        "decoded_size_bytes": 296470
+      }
+    },
+    {
+      "run_id": "r02-holdout-candidate",
+      "block": 2,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "93049d3b4900e63707f13fb311a1076a1ac3d77ab7c2e55fbe373c03541504d3",
+      "counterfactual_report": {
+        "path": "reports/r02-holdout-candidate.json.gz",
+        "sha256": "b1c29c0c65d9bf200cfe86155b33744820dc894294b15e920b621b96838741ac",
+        "size_bytes": 11697,
+        "decoded_sha256": "ada5ec53b484d4500a6ec40d1d2d8056ee68a16ab3de8c831eaf171eca536b33",
+        "decoded_size_bytes": 135657
+      }
+    },
+    {
+      "run_id": "r02-fixture-candidate",
+      "block": 2,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "5e69fb5fb817b9646455c53a5e0df14e0fa2dac648c3526d1fca8b66416d911b",
+      "counterfactual_report": {
+        "path": "reports/r02-fixture-candidate.json.gz",
+        "sha256": "93ae0938210c4e185c2656c8f05eadc6c1f6d36bd551a642f07051d3d37d0cbd",
+        "size_bytes": 11433,
+        "decoded_sha256": "bcb09445cefe500b2f713343fa53344be9663648db501747fd72d094a6c45b83",
+        "decoded_size_bytes": 135094
+      }
+    },
+    {
+      "run_id": "r02-challenge-candidate",
+      "block": 2,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "59bd6ebe67e6e377017e0495a80a282efc123e493bcaf0852b4acb0cdf9b7e1f",
+      "counterfactual_report": {
+        "path": "reports/r02-challenge-candidate.json.gz",
+        "sha256": "46103f0a50d3b7afbaba10e4d4d678436e848c48fb7e73fd399bc7afdf9815d5",
+        "size_bytes": 13004,
+        "decoded_sha256": "aab1ebf45d431dff6b3f8a8ae2fa08e475bdf1ebd223125e2c9f35063d614c44",
+        "decoded_size_bytes": 162205
+      }
+    },
+    {
+      "run_id": "r03-fixture-candidate",
+      "block": 3,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "3c5b475fccdb240373fff3c32a7225b5e6ca08fed62d6ef61353683d83617219",
+      "counterfactual_report": {
+        "path": "reports/r03-fixture-candidate.json.gz",
+        "sha256": "e7dfe0f6b8f92729ef861ae3493158abb615f71ce75e4fd609e28a3eb5b861f1",
+        "size_bytes": 11439,
+        "decoded_sha256": "73c10a9aa0e76d0792f70347ec71d196f90563d1c54c508be0eb8b3c1b94e194",
+        "decoded_size_bytes": 135096
+      }
+    },
+    {
+      "run_id": "r03-bilingual_2026_12_04-candidate",
+      "block": 3,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "92224b02c34cc0a3a96e1af63f1cbcb2baa3f16a145975e8c46a8caa1d9cbd1b",
+      "counterfactual_report": {
+        "path": "reports/r03-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "0e9d4f308daaf544d382ff23e7f8d2e7be2349d46d05c01e1f6fcea958924aa9",
+        "size_bytes": 21475,
+        "decoded_sha256": "ca31efa5c12fed87ea44595118e4a772f16dc31baca88d15dc934b035024812f",
+        "decoded_size_bytes": 286864
+      }
+    },
+    {
+      "run_id": "r03-challenge-candidate",
+      "block": 3,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "c32e0a95dbc824914233d659567564b208022e4056aa846113cbf840d3cb3495",
+      "counterfactual_report": {
+        "path": "reports/r03-challenge-candidate.json.gz",
+        "sha256": "fbc9b0f4454750d2ca30a29a0048116bd598fb7f031e92a6d8cf74e68e30b2b1",
+        "size_bytes": 13004,
+        "decoded_sha256": "1541e89c561dc6791a3c6c9c3807433aa440b8f09763bc8f4ef0090d2b33389e",
+        "decoded_size_bytes": 162206
+      }
+    },
+    {
+      "run_id": "r03-holdout-candidate",
+      "block": 3,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "5f98a62799e489e15b219c8a9a482cb128f8a51b973941f83bfa8013cd20763d",
+      "counterfactual_report": {
+        "path": "reports/r03-holdout-candidate.json.gz",
+        "sha256": "e8c06e9b132451326a0228ca6abc6e37c87d33fe3b7b835de73d47abbaba8499",
+        "size_bytes": 11697,
+        "decoded_sha256": "761e7aae818a446f3e2457d4af6cc42007206815cfb47eefc037fa96659fe86c",
+        "decoded_size_bytes": 135658
+      }
+    },
+    {
+      "run_id": "r03-isolated_2026_12_06-candidate",
+      "block": 3,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 59,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "f743a7b08818e35850cc8826632d6fc2133dba0ccc5af7a63a17558d50958d94",
+      "counterfactual_report": {
+        "path": "reports/r03-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "8cc05972dcacda38109601784edac8081ba9203062ff78ac354b9983fd0af6ca",
+        "size_bytes": 23066,
+        "decoded_sha256": "6233c1b59b52dd45e63fac4bf70345ded6e1517cab6cea3528402eaafe720d29",
+        "decoded_size_bytes": 296474
+      }
+    },
+    {
+      "run_id": "r04-fixture-candidate",
+      "block": 4,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "20c57b03fb85e32bc4f731ea4a3b5737790991169cb24aeca11580a3476d3183",
+      "counterfactual_report": {
+        "path": "reports/r04-fixture-candidate.json.gz",
+        "sha256": "8e5a32eb873d12d94aa1be0a726781608c298331c7131ac834eb66f6546ce87c",
+        "size_bytes": 11433,
+        "decoded_sha256": "7c86adeae67e273f37aa9a453c81ac8b0d343cac9846254975e5cd72f1a122cd",
+        "decoded_size_bytes": 135101
+      }
+    },
+    {
+      "run_id": "r04-isolated_2026_12_06-candidate",
+      "block": 4,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 59,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "dcd9b19b495e7bea09435a4281c8af42165feefb5975c23a1cada16b900167a0",
+      "counterfactual_report": {
+        "path": "reports/r04-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "cf516645d2da30db38109efb3ca132b92890012e43922865137efaa4c113a476",
+        "size_bytes": 23063,
+        "decoded_sha256": "de7c0fd891adb879565973407f14f056764d94b3e8f51ec434b5ce8e68eac199",
+        "decoded_size_bytes": 296471
+      }
+    },
+    {
+      "run_id": "r04-holdout-candidate",
+      "block": 4,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "b9411aa9d660af2e815523569eecf989be2b6461e54540d7c33279a4fa346bbd",
+      "counterfactual_report": {
+        "path": "reports/r04-holdout-candidate.json.gz",
+        "sha256": "ee830938e7520452a5ddad01f3112c837d69880d5323e2cca985e4fb6b5e8bed",
+        "size_bytes": 11696,
+        "decoded_sha256": "f9c35cac86e23d99a52455df71d56eec5ef6e96f98519b4a2b79e7a5e7d6c8c5",
+        "decoded_size_bytes": 135658
+      }
+    },
+    {
+      "run_id": "r04-challenge-candidate",
+      "block": 4,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "4ce98c6b7f46e5292df95baf67875be4ca49a24c49c28bf370b5bbb83ce5d3cb",
+      "counterfactual_report": {
+        "path": "reports/r04-challenge-candidate.json.gz",
+        "sha256": "3a66c63a05c659fc798102b084ba7f2111af9ddfd0408da6f3f8b6dae03f83d3",
+        "size_bytes": 12992,
+        "decoded_sha256": "0f355798d216800dc3bc2ffffc4e6cc50a5fbabd98b4e7d59de66568c3f1f530",
+        "decoded_size_bytes": 162201
+      }
+    },
+    {
+      "run_id": "r04-bilingual_2026_12_04-candidate",
+      "block": 4,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "82dbd2a140d6dbb0d77b9fd614484cf2ddf23a6d0775becd2ad6883f9821c1f7",
+      "counterfactual_report": {
+        "path": "reports/r04-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "7641ce4f8976c09ba0074f446e0dff7f29d9381de323de3310bb7e8bfd3ab498",
+        "size_bytes": 21475,
+        "decoded_sha256": "555873aa51c0f9ede3901cc681bded13605dad3b014c385671344e017627d2b0",
+        "decoded_size_bytes": 286868
+      }
+    },
+    {
+      "run_id": "r05-challenge-candidate",
+      "block": 5,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "55c981b4f392edd6f9d8439165498fa79c5bb2f8c053f383281bac3335750cd0",
+      "counterfactual_report": {
+        "path": "reports/r05-challenge-candidate.json.gz",
+        "sha256": "f60421bb4bae246c7400949741e4ee5d9ab739d706cbf3e9173129036ad9ff4c",
+        "size_bytes": 12987,
+        "decoded_sha256": "2c1a08776bf3a7b66b58d595283de67fe2e6333a47e51356cb225b6fb072c2f6",
+        "decoded_size_bytes": 162205
+      }
+    },
+    {
+      "run_id": "r05-holdout-candidate",
+      "block": 5,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "d905c07dbde6be19d7e2466ea0c660e4c1d019c66b8766233d65e46ad9300969",
+      "counterfactual_report": {
+        "path": "reports/r05-holdout-candidate.json.gz",
+        "sha256": "060f5308c4f0ec57b7048abe73c777c69367aae10468874f2e1268ca080735d9",
+        "size_bytes": 11699,
+        "decoded_sha256": "d638a9826759f3bf5a17e4ae3705f06dc8d693525f8fc1e207ba4c440d7caa13",
+        "decoded_size_bytes": 135657
+      }
+    },
+    {
+      "run_id": "r05-isolated_2026_12_06-candidate",
+      "block": 5,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 59,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "17007f5ec35e5386b6457ba27e940b5b848cc2b25cd1f4cf6bac480e35d49050",
+      "counterfactual_report": {
+        "path": "reports/r05-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "4b5ee7ab7bbcfebcfb8bc1226ac3a9a7afe3d845556ed05c9bb867728b5492f9",
+        "size_bytes": 23068,
+        "decoded_sha256": "ea90dbeb7a43b58ef670643041a47551b900200255d5799743c6977e9428c2eb",
+        "decoded_size_bytes": 296485
+      }
+    },
+    {
+      "run_id": "r05-bilingual_2026_12_04-candidate",
+      "block": 5,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "a1b7af4b93bb83856c57652e6e25bce8ca44abeda5c8e5421469da2e734f403f",
+      "counterfactual_report": {
+        "path": "reports/r05-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "cd9286e31e92c31c6f26e810a65f179c1c807330eda24fc6a7ca6c9077978c1a",
+        "size_bytes": 21483,
+        "decoded_sha256": "3672b7b3153898ea2d9f7ff1871a32492f526e17382e58ec98ffe9bbd36ef1f6",
+        "decoded_size_bytes": 286867
+      }
+    },
+    {
+      "run_id": "r05-fixture-candidate",
+      "block": 5,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "f897e31b69f5a1ea7a173030434cc8b4e158150cb360aefd05418284f503fd57",
+      "counterfactual_report": {
+        "path": "reports/r05-fixture-candidate.json.gz",
+        "sha256": "8c3bf9a80a7ca2ac0e1c1250ee4e0ca73eb22b44404c9f52e33b330362104be8",
+        "size_bytes": 11437,
+        "decoded_sha256": "53521bc23eeb472dce2aed322a8abb24ff0f5ca41444445f92953d3da3de4e10",
+        "decoded_size_bytes": 135096
+      }
+    },
+    {
+      "run_id": "r06-challenge-candidate",
+      "block": 6,
+      "suite": "challenge",
+      "case_count": 36,
+      "raw_completed": 35,
+      "raw_exact": 35,
+      "pipeline_exact_before": 36,
+      "pipeline_exact_after": 36,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "8fad4ca770777786b99e1863fa9f68a605b18ea74e7cec3f5b782deab2f21501",
+      "counterfactual_report": {
+        "path": "reports/r06-challenge-candidate.json.gz",
+        "sha256": "f3fe0f107544931ed12ed7f833f467a312939240a46f4c939e6bf12b57ca1905",
+        "size_bytes": 12993,
+        "decoded_sha256": "4d36d4899f4888d5f6b471f3b9aa9eaef2ecc479137bf034fc1ed1214adfd90f",
+        "decoded_size_bytes": 162199
+      }
+    },
+    {
+      "run_id": "r06-bilingual_2026_12_04-candidate",
+      "block": 6,
+      "suite": "bilingual_2026_12_04",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 58,
+      "pipeline_exact_before": 59,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "982150b74986ed3d35fea07f81b2d318586073b1c377df6bfc6f233c34406735",
+      "counterfactual_report": {
+        "path": "reports/r06-bilingual_2026_12_04-candidate.json.gz",
+        "sha256": "4ea6c3ccd63e2876b5382a70c0cdc530d33f929008e8e4d4504ac92a0c8c89da",
+        "size_bytes": 21529,
+        "decoded_sha256": "55ab8f2911b89095f7d4c8e2aef601f058b4fc95cb25deb8c54805d85760fb72",
+        "decoded_size_bytes": 286859
+      }
+    },
+    {
+      "run_id": "r06-isolated_2026_12_06-candidate",
+      "block": 6,
+      "suite": "isolated_2026_12_06",
+      "case_count": 60,
+      "raw_completed": 60,
+      "raw_exact": 59,
+      "pipeline_exact_before": 60,
+      "pipeline_exact_after": 60,
+      "configured_gates": {
+        "min_exact_match": 0.75,
+        "max_invalid_rate": 0.02,
+        "max_fallback_rate": 0.0,
+        "max_unavailable_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.85
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "23e2a157ed490ccd0bf9fef6a78e5cfcf29375ac36fbf8039f412b8c16d6311d",
+      "counterfactual_report": {
+        "path": "reports/r06-isolated_2026_12_06-candidate.json.gz",
+        "sha256": "ccc53065cecae8b0444502365d9a15763b86b2d66a8fb9fbfbc40773cf62229d",
+        "size_bytes": 23027,
+        "decoded_sha256": "7cd1a0b52f5180360647fa918a43182b9ea9340abbc61732965ff384be763cf3",
+        "decoded_size_bytes": 296357
+      }
+    },
+    {
+      "run_id": "r06-fixture-candidate",
+      "block": 6,
+      "suite": "fixture",
+      "case_count": 32,
+      "raw_completed": 32,
+      "raw_exact": 32,
+      "pipeline_exact_before": 32,
+      "pipeline_exact_after": 32,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": null
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "521b600850a5f0d5dfe3459b5ec9d5a0d740af3dc9cedba73913cd9b8c810cdd",
+      "counterfactual_report": {
+        "path": "reports/r06-fixture-candidate.json.gz",
+        "sha256": "f8e6fcc537071e2e1a21ea1a7f19ab0838935f3d088df06e3d92fb52e03584fd",
+        "size_bytes": 11441,
+        "decoded_sha256": "197e1464945b5e44a4d40bed39de21c576354788426938ad594f2550cee198d7",
+        "decoded_size_bytes": 135100
+      }
+    },
+    {
+      "run_id": "r06-holdout-candidate",
+      "block": 6,
+      "suite": "holdout",
+      "case_count": 28,
+      "raw_completed": 28,
+      "raw_exact": 26,
+      "pipeline_exact_before": 28,
+      "pipeline_exact_after": 28,
+      "configured_gates": {
+        "min_exact_match": 0.5,
+        "max_invalid_rate": 0.1,
+        "max_fallback_rate": 0.1,
+        "max_unavailable_rate": 0.1,
+        "min_correct_abstention_rate": 0.75,
+        "max_false_abstention_rate": 0.1,
+        "min_end_to_end_exact_match": 0.5
+      },
+      "gates_passed": true,
+      "gate_failures": [],
+      "original_report_sha256": "d64af3597d5a943522500e9af5929c10508189eb99ec53d8ff17192fd8f3b700",
+      "counterfactual_report": {
+        "path": "reports/r06-holdout-candidate.json.gz",
+        "sha256": "1901fb5bdc144a40660b7e3af02b87b75a7a53bb9941f3c73c7714867bd153ae",
+        "size_bytes": 11702,
+        "decoded_sha256": "d498ba352099145043386d60d3e1d07e22dfbcedd3c936874556543dfdee8ea7",
+        "decoded_size_bytes": 135661
+      }
+    }
+  ],
+  "changed_cases": [
+    {
+      "id": "isolated-ai-20261204-050",
+      "query": "Какие две словарные позиции отдельно называют проявление и деманифестацию в разделе символических циклов?",
+      "expected_ids": [
+        "concept:68",
+        "concept:69"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[]}"
+      },
+      "raw_selected_ids": [],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "visible_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "selector_context_sha256": "371bc0cf4d1408120f487692182643e431ee5fb9297659972901bfe025187dd7",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "42bb18c877e88b6bdaaa6f3b4bad1a3d9e864be28d6ca0cf2e362def8f85d9cf",
+      "effective_ids_before": [],
+      "effective_ids_after": [
+        "concept:68",
+        "concept:69"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": true,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_supported_separate_glossary_entries",
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:69",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:68",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:94",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:71",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:400",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:355",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:446",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:440",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": {
+            "kind": "separate_glossary_entries",
+            "required_ids": [
+              "concept:68",
+              "concept:69"
+            ],
+            "requested_category": "символических циклов",
+            "literal_matches": [
+              {
+                "concept_id": "concept:68",
+                "requested_title": "проявление",
+                "matched_title": "Manifestation",
+                "recorded_category": "Символические циклы проявления, вдоха, выдоха и переходов."
+              },
+              {
+                "concept_id": "concept:69",
+                "requested_title": "деманифестацию",
+                "matched_title": "De-manifestation",
+                "recorded_category": "Символические циклы проявления, вдоха, выдоха и переходов."
+              }
+            ],
+            "complete_raw_abstention": true,
+            "scope": "two_separately_named_registry_entries_not_a_physical_relation"
+          },
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:68",
+          "concept:69"
+        ]
+      },
+      "run_id": "r01-bilingual_2026_12_04-candidate",
+      "block": 1,
+      "suite": "bilingual_2026_12_04"
+    },
+    {
+      "id": "isolated-ai-20261204-050",
+      "query": "Какие две словарные позиции отдельно называют проявление и деманифестацию в разделе символических циклов?",
+      "expected_ids": [
+        "concept:68",
+        "concept:69"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[]}"
+      },
+      "raw_selected_ids": [],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "visible_ids": [
+        "concept:69",
+        "concept:68",
+        "concept:94",
+        "concept:71",
+        "concept:400",
+        "concept:355",
+        "concept:446",
+        "concept:440"
+      ],
+      "selector_context_sha256": "371bc0cf4d1408120f487692182643e431ee5fb9297659972901bfe025187dd7",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "42bb18c877e88b6bdaaa6f3b4bad1a3d9e864be28d6ca0cf2e362def8f85d9cf",
+      "effective_ids_before": [],
+      "effective_ids_after": [
+        "concept:68",
+        "concept:69"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": true,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": true,
+        "reason": "complete_supported_separate_glossary_entries",
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:69",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:68",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:94",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:71",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:400",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:355",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:446",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:440",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": {
+            "kind": "separate_glossary_entries",
+            "required_ids": [
+              "concept:68",
+              "concept:69"
+            ],
+            "requested_category": "символических циклов",
+            "literal_matches": [
+              {
+                "concept_id": "concept:68",
+                "requested_title": "проявление",
+                "matched_title": "Manifestation",
+                "recorded_category": "Символические циклы проявления, вдоха, выдоха и переходов."
+              },
+              {
+                "concept_id": "concept:69",
+                "requested_title": "деманифестацию",
+                "matched_title": "De-manifestation",
+                "recorded_category": "Символические циклы проявления, вдоха, выдоха и переходов."
+              }
+            ],
+            "complete_raw_abstention": true,
+            "scope": "two_separately_named_registry_entries_not_a_physical_relation"
+          },
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [],
+        "effective_ids": [
+          "concept:68",
+          "concept:69"
+        ]
+      },
+      "run_id": "r06-bilingual_2026_12_04-candidate",
+      "block": 6,
+      "suite": "bilingual_2026_12_04"
+    }
+  ],
+  "regressions": [],
+  "remaining_pipeline_errors": [
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "raw_selected_ids": [
+        "concept:416"
+      ],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "22097b660d98b7988692c1c9795d7b722b1f018075bdbc307908cb232c4b1162",
+      "effective_ids_before": [
+        "concept:416"
+      ],
+      "effective_ids_after": [
+        "concept:416"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": false,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "run_id": "r02-isolated_2026_12_06-candidate",
+      "block": 2,
+      "suite": "isolated_2026_12_06"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "raw_selected_ids": [
+        "concept:416"
+      ],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "22097b660d98b7988692c1c9795d7b722b1f018075bdbc307908cb232c4b1162",
+      "effective_ids_before": [
+        "concept:416"
+      ],
+      "effective_ids_after": [
+        "concept:416"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": false,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "run_id": "r03-isolated_2026_12_06-candidate",
+      "block": 3,
+      "suite": "isolated_2026_12_06"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "raw_selected_ids": [
+        "concept:416"
+      ],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "22097b660d98b7988692c1c9795d7b722b1f018075bdbc307908cb232c4b1162",
+      "effective_ids_before": [
+        "concept:416"
+      ],
+      "effective_ids_after": [
+        "concept:416"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": false,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "run_id": "r04-isolated_2026_12_06-candidate",
+      "block": 4,
+      "suite": "isolated_2026_12_06"
+    },
+    {
+      "id": "isolated-20261206-002",
+      "query": "Ищу центральный знак композиции: глаз находится внутри треугольника. Какая запись описывает этот знак?",
+      "expected_ids": [
+        "concept:465"
+      ],
+      "raw_response": {
+        "status": "response",
+        "response": "{\"concept_ids\":[\"concept:416\"]}"
+      },
+      "raw_selected_ids": [
+        "concept:416"
+      ],
+      "raw_completed": true,
+      "raw_exact": false,
+      "retrieved_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "visible_ids": [
+        "concept:465",
+        "concept:421",
+        "concept:472",
+        "concept:415",
+        "concept:448",
+        "concept:458",
+        "concept:491",
+        "concept:416"
+      ],
+      "selector_context_sha256": "0e497244b3e4600b3bb764fc5821adb0f4d557f596f88409a813703bd736c534",
+      "request_analysis_sha256_before": "2c30dba13d4fee969b74da6b97e2fb61dafd562d118ab92c720d07d348157892",
+      "request_analysis_sha256_after": "22097b660d98b7988692c1c9795d7b722b1f018075bdbc307908cb232c4b1162",
+      "effective_ids_before": [
+        "concept:416"
+      ],
+      "effective_ids_after": [
+        "concept:416"
+      ],
+      "pipeline_exact_before": false,
+      "pipeline_exact_after": false,
+      "selection_policy_after": {
+        "version": "subject_first_registry_selection.v11.1",
+        "applied": true,
+        "changed": false,
+        "reason": null,
+        "contract": {
+          "version": "subject_first_registry_selection.v11.1",
+          "intent": "other",
+          "named_records": [],
+          "ambiguous_names": false,
+          "required_named_ids": [],
+          "missing_visible_named_ids": [],
+          "calibration_requirements": [],
+          "calibration_scope": "candidate_checks_not_all_required",
+          "calibration_evidence": [],
+          "missing_calibration": [],
+          "attribution_limitations": [],
+          "missing_attribution_limitations": [],
+          "requested_fields": [],
+          "descriptive_goal": "descriptive_or_relational",
+          "record_field_support": [
+            {
+              "concept_id": "concept:465",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:421",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:472",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:415",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:448",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:458",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:491",
+              "literal_field_cues": {},
+              "missing_fields": []
+            },
+            {
+              "concept_id": "concept:416",
+              "literal_field_cues": {},
+              "missing_fields": []
+            }
+          ],
+          "field_check_scope": "necessary_literal_cues_not_semantic_entailment_or_scientific_validation",
+          "subject_scope": null,
+          "scope": "registry_text_selection_not_scientific_validation"
+        },
+        "model_selected_ids": [
+          "concept:416"
+        ],
+        "effective_ids": [
+          "concept:416"
+        ]
+      },
+      "run_id": "r05-isolated_2026_12_06-candidate",
+      "block": 5,
+      "suite": "isolated_2026_12_06"
+    }
+  ],
+  "full_case_comparisons": {
+    "path": "case-comparisons.json.gz",
+    "sha256": "6a71ed98c24cfaebc6e78f845c25527f674d16a758d54bbe310d3be549a3888b",
+    "size_bytes": 398468,
+    "decoded_sha256": "6d0f7caa9c74869cc1b0d87968a8dd48ebb3d549a3190a3f875aea6b520d7c58",
+    "decoded_size_bytes": 4919959
+  }
+}

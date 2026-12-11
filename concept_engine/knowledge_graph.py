@@ -2,7 +2,7 @@
 import argparse, json, re
 from pathlib import Path
 from collections import Counter, defaultdict
-from selection_policy import named_entities
+from selection_policy import named_entities, glossary_name_scope
 from lexical_retrieval import PARAMETERS as LEXICAL_PARAMETERS, VERSION as LEXICAL_VERSION, rank
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding="utf-8"))
@@ -66,9 +66,12 @@ def preserve_named_results(graph, context, k=8):
             hit["exact_name_match"] = True
             exact.append(hit)
     exact_ids = {hit["concept"]["id"] for hit in exact}
+    glossary_scope = glossary_name_scope(context.get("query", ""),
+                                         [node for node in nodes.values() if node["kind"] == "concept"])
     return {**context, "results": (exact + [hit for hit in ranked if hit["concept"]["id"] not in exact_ids])[:k],
             "entity_scope": {"records": scope["records"], "ambiguous": scope["ambiguous"],
-                             "matching": "normalized_complete_label_tokens_maximal_spans"}}
+                             "matching": "normalized_complete_label_tokens_maximal_spans"},
+            **({"glossary_name_scope": glossary_scope} if glossary_scope is not None else {})}
 
 
 def retrieve(graph,query,k=8):

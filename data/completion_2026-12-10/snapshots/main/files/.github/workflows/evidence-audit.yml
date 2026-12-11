@@ -1,0 +1,79 @@
+name: KEUM preserved evidence integrity and replay
+on:
+  pull_request:
+    paths:
+      - 'validation/ci_evidence.py'
+      - 'validation/test_ci_evidence.py'
+      - 'validation/frozen_rag_archive.py'
+      - 'validation/test_frozen_rag_archive.py'
+      - 'web_support/xr_evidence.py'
+      - 'web_support/test_xr_evidence.py'
+      - 'data/ci_validation_2026-12-06/**'
+      - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'data/xr_evidence_followup_2026-12-06/**'
+      - '.github/workflows/evidence-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'validation/ci_evidence.py'
+      - 'validation/test_ci_evidence.py'
+      - 'validation/frozen_rag_archive.py'
+      - 'validation/test_frozen_rag_archive.py'
+      - 'web_support/xr_evidence.py'
+      - 'web_support/test_xr_evidence.py'
+      - 'data/ci_validation_2026-12-06/**'
+      - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'data/xr_evidence_followup_2026-12-06/**'
+      - '.github/workflows/evidence-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Check out the exact pre-authoring implementation for replay
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 552de37a0c26fb2d666c5a82ea12a2b01dc13461
+          path: build/evidence-baseline
+      - name: Test tampering rejection and hardware-attestation boundaries
+        run: python -m unittest validation.test_ci_evidence validation.test_frozen_rag_archive web_support.test_xr_evidence -v
+      - name: Recount complete historical CI model responses and retained browser evidence
+        run: python -m validation.ci_evidence --output build/evidence-audit/historical-ci.json
+      - name: Replay the first isolated evaluation without a model endpoint
+        run: >-
+          python -m validation.frozen_rag_archive verify
+          --package data/isolated_rag_first_run_2026-12-06
+          --baseline build/evidence-baseline
+          --output build/evidence-audit/first-isolated-replay.json
+      - name: Reproduce the two-scene XR review packet with every manual result unrecorded
+        run: |
+          python -m web_support.xr_evidence packet \
+            --capture data/ci_validation_2026-12-06/offline-webxr/atlas-diagnostics.json \
+            --capture data/ci_validation_2026-12-06/offline-webxr/knowledge-diagnostics.json \
+            --source-root build/evidence-baseline \
+            --source-commit 552de37a0c26fb2d666c5a82ea12a2b01dc13461 \
+            --output build/evidence-audit/emulator-review-packet
+          python - <<'PY'
+          from pathlib import Path
+          expected = Path('data/xr_evidence_followup_2026-12-06/emulator-review-packet')
+          actual = Path('build/evidence-audit/emulator-review-packet')
+          original = {p.name: p.read_bytes() for p in expected.iterdir() if p.is_file()}
+          replayed = {p.name: p.read_bytes() for p in actual.iterdir() if p.is_file()}
+          assert original == replayed, 'Recorded XR review packet does not reproduce'
+          PY
+      - name: Preserve integrity reports and explicit historical quality outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: keum-evidence-integrity-replay
+          path: build/evidence-audit/
+          retention-days: 30

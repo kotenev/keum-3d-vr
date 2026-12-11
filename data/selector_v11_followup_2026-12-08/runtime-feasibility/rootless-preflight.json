@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-08T09:18:32.028069+00:00",
+  "command": [
+    "/workspace/scratch/1938810f7b42/keum-3d-vr/build/selector-v11-max/runtime-investigation/bin/dockerd-rootless-setuptool.sh",
+    "check"
+  ],
+  "exit_code": 1,
+  "output": "\u001b[101m\u001b[97m[ERROR]\u001b[49m\u001b[39m Missing system requirements. Run the following commands to\n\u001b[101m\u001b[97m[ERROR]\u001b[49m\u001b[39m install the requirements and run this tool again.\n\u001b[101m\u001b[97m[ERROR]\u001b[49m\u001b[39m Alternatively iptables checks can be disabled with --skip-iptables .\n\n########## BEGIN ##########\nsudo sh -eux <<EOF\n# Install newuidmap & newgidmap binaries\napt-get install -y uidmap\n# Install iptables\napt-get install -y iptables\n# Load ip_tables module\nmodprobe ip_tables\nEOF\n########## END ##########\n\n",
+  "model_inference_performed": false,
+  "daemon_started": false
+}

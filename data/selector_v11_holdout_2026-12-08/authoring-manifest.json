@@ -1,0 +1,92 @@
+{
+  "schema": "keum.selector_v11.holdout_authoring_manifest.v1",
+  "created": "2026-12-08",
+  "benchmark_path": "data/rag_selection_holdout_v11_2026-12-08.json",
+  "benchmark_file_sha256": "843f815f1e87239556120807b08daccd4e4c19d02f0ecca1806ba1d0a6a81c7e",
+  "benchmark_content_sha256": "78c30bd59a742bc7146eda197cf4895650047e1bb42c75e04925fd5e7698db2e",
+  "annotation_packet_file_sha256": "f63ea4cb409b54efb0cc37d7b67453e6b375798c70f8b98410305ed4bb014d1b",
+  "registry_text_sha256": "b5165138408908d93e5af9be6c7b523dc44797ba90c1df371f929ddd13c43eb6",
+  "baseline_commit": "e90c0a56e6daa9a2fa85a425b5a1e7f2262c0936",
+  "historical_input_files_sha256": {
+    "data/rag_selection_benchmark_current.json": "f4c84fbcdfcd420718af99338402cc9a983ec5580658021d6bd47f46a817cd1d",
+    "data/rag_selection_holdout_2026-12-03.json": "63292429092607af132c52a7ce05b6a102241852f31f2249974c7fa4713dcc5f",
+    "data/rag_selection_challenge_2026-12-03.json": "ae6f32f2020757467e76efa2bdf6ade635e112b185c1bcfef8d9651cbbc60450",
+    "data/isolated_rag_2026-12-04/benchmark.json": "e51ebe1925d786d3af4480a734ad49cbdf0735e675a53477f3ea10879e51b788",
+    "data/isolated_rag_2026-12-06/benchmark.json": "85916a78553e790a3fe7f896d6613b868785b230ba6464218bba58d8e6e02103"
+  },
+  "historical_threshold_source_sha256": "b9e17540389767dcbfa23dfe30aca1dc47255fc0d913a726d9673fdad9e52025",
+  "case_count": 60,
+  "semantic_pair_count": 30,
+  "language_counts": {
+    "ru": 30,
+    "en": 30
+  },
+  "kind_counts": {
+    "single": 30,
+    "multi": 10,
+    "abstain": 20
+  },
+  "family_counts": {
+    "ambiguous_scope": 4,
+    "available_source_metadata": 4,
+    "comparison": 4,
+    "comparison_context": 2,
+    "description_evidence": 4,
+    "exact_title": 6,
+    "excluded_related_record": 2,
+    "missing_causal_mechanism": 2,
+    "missing_dataset": 2,
+    "missing_experiment": 2,
+    "missing_formula": 2,
+    "missing_measurement": 4,
+    "missing_procedure": 2,
+    "missing_relation": 2,
+    "missing_source_metadata": 2,
+    "missing_source_quotation": 2,
+    "nested_title": 4,
+    "subject_scope": 8,
+    "title_numbers": 2
+  },
+  "ambiguity_review_case_ids": [
+    "v11-holdout-10-ru",
+    "v11-holdout-10-en",
+    "v11-holdout-20-ru",
+    "v11-holdout-20-en"
+  ],
+  "deduplication": {
+    "normalization": "Unicode NFKC, casefold, alphanumeric token sequence",
+    "historical_query_count": 216,
+    "duplicate_query_count": 0,
+    "historical_candidate_concept_count": 479,
+    "new_candidate_concept_count": 58,
+    "candidate_concept_overlap_with_five_historical_suites": [],
+    "scope": "Exact normalized query and concept-ID disjointness only; semantic novelty is not proven."
+  },
+  "exposure_ledger": [
+    {
+      "event": "authoring",
+      "actor": "AI collaborator /root/new_holdout",
+      "date": "2026-12-08",
+      "disclosed_inputs": "Inherited parent conversation including v10 residual summary and partial selector excerpt; current registry text; prior benchmark schemas, gate metadata and candidate/query sets for deduplication.",
+      "selector_run": false,
+      "retrieval_run": false,
+      "new_model_outputs_seen": false
+    },
+    {
+      "event": "published_draft",
+      "actor": "AI collaborator /root/new_holdout",
+      "date": "2026-12-08",
+      "scope": "The benchmark and proposed gold are visible to maintainers. Strict future blindness requires access separation or an externally authored sealed set. This suite is not certified independent human evaluation."
+    }
+  ],
+  "release_status": "draft_pending_review_not_sealed_for_inference",
+  "first_use_policy": {
+    "run_before_gold_review": false,
+    "model_calls_made": 0,
+    "raw_or_pipeline_scores_available": false,
+    "preserve_first_attempt_including_failures": true,
+    "append_only_output_directories": true,
+    "after_exposure": "Relabel as exposed regression; never claim it is a fresh holdout in subsequent experiments.",
+    "gold_changes": "New version with reviewer evidence and original gold preserved; no retrospective editing of this draft or historical scores."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "keum.selector-counterfactual-reproduction.v1",
+  "source_commit": "5a5f6669fe5ba3d8bc3863e3b6b0cf1716715359",
+  "source_tree": "a8a466297a249f16a8ab294445ce05328e5c1175",
+  "original_source_is_immutable": true,
+  "analysis_script": {
+    "path": "replay.py",
+    "sha256": "69a3fecaa4323e526ad7f45c4b121e234bd1845126b1f2f191236fe785ee5e0e"
+  },
+  "input_plan": {
+    "path": "input-plan.json",
+    "sha256": "6e5567939c6d6ab1b9ad16fe75570a89c37f3b255b6af654f296ae5e3b04409d"
+  },
+  "original_audit": {
+    "path": "original-completion-audit.json",
+    "sha256": "3d7a159262cba33bb633434bfb69db828c7e22d319a8281238fd61163b5c0daa"
+  },
+  "original_zip_receipts": "Six artifact IDs, byte lengths and SHA256 values are pinned in replay.py and input-plan.json; each ZIP member is independently checked.",
+  "command_template": [
+    "python",
+    "-I",
+    "-B",
+    "data/selector_completion_2026-12-11/v11_1_counterfactual/replay.py",
+    "--source",
+    "<CLEAN_GIT_WORKTREE_AT_SOURCE_COMMIT>",
+    "--evidence-root",
+    "<REPOSITORY_ROOT>",
+    "--plan",
+    "<REPOSITORY_ROOT>/data/selector_completion_2026-12-11/v11_1_counterfactual/input-plan.json",
+    "--out-dir",
+    "<NEW_OUTPUT_DIRECTORY_OUTSIDE_SOURCE>"
+  ],
+  "required_controls": [
+    "Python isolated import mode and disabled bytecode writes",
+    "Clean exact Git HEAD and tree before execution",
+    "Original v11.1 source verifier before and after all30 reports",
+    "No socket or subprocess operations during replay",
+    "All30 reports, all1296 cases, all1290 completed raw responses",
+    "Immutable benchmark, gold, query, raw response, raw selected IDs, retrieved/visible IDs and context SHA",
+    "Original per-report gate thresholds and no new gate exclusions",
+    "No overwriting existing output directories"
+  ],
+  "scope": "Posthoc counterfactual policy replay, no fresh inference or independent validation"
+}

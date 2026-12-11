@@ -1,0 +1,89 @@
+name: KEUM current exposed RAG regressions
+on:
+  pull_request:
+    paths:
+      - 'concept_engine/**'
+      - 'knowledge_service/**'
+      - 'validation/current_rag.py'
+      - 'validation/test_current_rag.py'
+      - 'ci_support/**'
+      - 'bibliography_tools/**'
+      - 'data/bibliography_remediation_2026-12-10/**'
+      - 'data/atmosphere_ci_2026-12-08/rag-workflow-extension*.json'
+      - 'data/rag_selection_policy_freeze_2026-12-07-selector-v10.json'
+      - 'data/isolated_rag_2026-12-04/**'
+      - 'data/isolated_rag_2026-12-06/**'
+      - 'data/isolated_rag_first_run_2026-12-06/**'
+      - 'data/current_rag_ci_2026-12-06/**'
+      - '.github/workflows/rag-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exposed-regression:
+    name: Exposed ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [bilingual_2026_12_04, isolated_2026_12_06]
+    env:
+      KEUM_LLM_BASE_URL: http://localhost:11434/v1
+      KEUM_LLM_MODEL: qwen2.5:3b
+      KEUM_LLM_RETRIES: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Verify frozen selector v10 with explicit bibliography CI extension
+        run: |
+          python -m bibliography_tools.ci_extension --historical-tests regression
+          python -m unittest bibliography_tools.test_ci_extension -v
+          python -m bibliography_tools.ci_extension --output build/current-rag/preflight.json
+          python -m bibliography_tools.rag_runner offline --suite ${{ matrix.suite }} --output build/current-rag/offline.json
+      - name: Start exact runtime and observe its installed model
+        run: |
+          runtime_image=$(python -c 'from knowledge_service.runtime_state import DEFAULT_OLLAMA_IMAGE; print(DEFAULT_OLLAMA_IMAGE)')
+          docker run -d --name keum-current-ollama -p 127.0.0.1:11434:11434 "$runtime_image"
+          curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:11434/api/version > build/current-rag/ollama-version.json
+          docker inspect --type container keum-current-ollama > build/current-rag/runtime-container.json
+          runtime_image_id=$(docker inspect --format '{{.Image}}' keum-current-ollama)
+          docker image inspect "$runtime_image_id" > build/current-rag/runtime-image.json
+          python -m knowledge_service.runtime_state audit-ollama --container build/current-rag/runtime-container.json --image build/current-rag/runtime-image.json --version build/current-rag/ollama-version.json --output build/current-rag/runtime-audit.json
+          docker exec keum-current-ollama ollama pull qwen2.5:3b
+          curl -fsS http://localhost:11434/api/tags > build/current-rag/observed-model-metadata.json
+          curl --max-time 180 -fsS http://localhost:11434/api/generate -H 'Content-Type: application/json' -d '{"model":"qwen2.5:3b","prompt":"Ready","stream":false,"keep_alive":"40m","options":{"num_predict":4}}' > build/current-rag/warmup.json
+      - name: Evaluate every case with its original strict thresholds
+        run: >-
+          python -m bibliography_tools.rag_runner run
+          --suite ${{ matrix.suite }}
+          --output build/current-rag/inference
+          --observed-metadata build/current-rag/observed-model-metadata.json
+          --runtime-dir build/current-rag
+      - name: Capture actual runtime evidence including failures
+        if: always()
+        run: |
+          mkdir -p build/current-rag
+          docker inspect keum-current-ollama > build/current-rag/container.json || true
+          docker logs keum-current-ollama > build/current-rag/ollama.log 2>&1 || true
+      - name: Preserve complete responses, original questions and the current freeze
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: exposed-rag-${{ matrix.suite }}
+          path: |
+            data/isolated_rag_2026-12-04/
+            data/isolated_rag_2026-12-06/
+            data/rag_selection_policy_freeze_2026-12-07-selector-v10.json
+            data/atmosphere_ci_2026-12-08/rag-workflow-extension.json
+            data/atmosphere_ci_2026-12-08/rag-workflow-extension-v2.json
+            ci_support/
+            bibliography_tools/
+            data/bibliography_remediation_2026-12-10/ci-extension.json
+            build/current-rag/
+          retention-days: 30
+      - name: Stop disposable runtime
+        if: always()
+        run: docker rm -f keum-current-ollama || true

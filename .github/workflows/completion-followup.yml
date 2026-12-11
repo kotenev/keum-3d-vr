@@ -1,0 +1,184 @@
+name: KEUM completion evidence and research follow-up
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  preserved-v11-1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Audit the thirteen original ZIPs and exact historical v11.1 source
+        run: >-
+          python -m evidence_tools.bundle
+          --package data/selector_completion_2026-12-11/v11_1
+          --require-model-quality
+          --output build/completion-followup/v11-1/audit.json
+      - name: Retain the complete audit including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completion-preserved-v11-1
+          path: build/completion-followup/v11-1/
+          retention-days: 30
+
+  original-paired-repeats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the original job intervals and fixed GitHub digests
+        run: python -m unittest evidence_tools.test_paired_repeats -v
+      - name: Prepare the exact original experiment sources
+        run: |
+          git fetch --no-tags origin 500ebbebc2f14ddde4db50c5eb7ec9fc1e74aeff
+          git worktree add --detach "$RUNNER_TEMP/keum-paired-v10" 9cc4f8b27161720d45e0638bfa0546e776990767
+          git worktree add --detach "$RUNNER_TEMP/keum-paired-v11" 2c006819d2adb93c87b1c84e4ff1c40c4566c1c9
+      - name: Replay all sixty original reports without inference
+        run: >-
+          python -m evidence_tools.paired_repeats
+          --baseline "$RUNNER_TEMP/keum-paired-v10"
+          --candidate "$RUNNER_TEMP/keum-paired-v11"
+          --output build/completion-followup/repeats
+      - name: Retain all attempts and diagnostics including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completion-original-paired-repeats
+          path: build/completion-followup/repeats/
+          retention-days: 30
+
+  v11-1-counterfactual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the retained counterfactual package before execution
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('data/selector_completion_2026-12-11/v11_1_counterfactual')
+          raw = (root / 'package-manifest.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == '320650c216f17005aa6cc5a496f7e44bb2d5acce8d4ea7993a44d1e3f1ac48ba'
+          for name, binding in json.loads(raw)['files'].items():
+              content = (root / name).read_bytes()
+              assert len(content) == binding['size_bytes'] and hashlib.sha256(content).hexdigest() == binding['sha256'], name
+          PY
+          git worktree add --detach "$RUNNER_TEMP/keum-counterfactual-v11-1" 5a5f6669fe5ba3d8bc3863e3b6b0cf1716715359
+      - name: Replay all thirty retained candidate reports with unchanged raw responses
+        run: >-
+          python -I -B data/selector_completion_2026-12-11/v11_1_counterfactual/replay.py
+          --source "$RUNNER_TEMP/keum-counterfactual-v11-1"
+          --evidence-root "$PWD"
+          --plan data/selector_completion_2026-12-11/v11_1_counterfactual/input-plan.json
+          --out-dir build/completion-followup/counterfactual
+      - name: Retain every counterfactual report and remaining error
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completion-v11-1-counterfactual
+          path: build/completion-followup/counterfactual/
+          retention-days: 30
+
+  bibliography-followup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify primary metadata, contributor roles and container identity
+        run: |
+          python -m unittest bibliography_tools.test_primary_metadata_followup bibliography_tools.test_primary_container_followup -v
+          python -m bibliography_tools.primary_metadata_followup verify --output-dir build/completion-followup/bibliography
+      - name: Retain the saved-source audit including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completion-bibliography-followup
+          path: build/completion-followup/bibliography/
+          retention-days: 30
+
+  atmosphere-followup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install the pinned numerical dependencies
+        run: python -m pip install -r labs/concave/advanced/requirements.txt
+      - name: Check bounds, conservation and adversarial evidence changes
+        run: |
+          mkdir -p build/completion-followup/atmosphere
+          python -m unittest research_tools.test_atmosphere_ode_controls research_tools.test_independent_ode_control_audit research_tools.test_atmosphere_carbon_followup research_tools.test_atmosphere_transport_controls research_tools.test_atmosphere_ode_height_extension research_tools.test_atmosphere_mc_repeats -v 2>&1 | tee build/completion-followup/atmosphere/unit-tests.log
+      - name: Recompute diagnostics from all archived fields
+        run: |
+          mkdir -p build/completion-followup/atmosphere
+          python -m research_tools.atmosphere_ode_controls verify --directory data/atmosphere_followup_2026-12-11/ode-controls > build/completion-followup/atmosphere/ode-audit.json
+          python -S -m research_tools.independent_ode_control_audit --directory data/atmosphere_followup_2026-12-11/ode-controls > build/completion-followup/atmosphere/independent-decimal-audit.json
+          python -m research_tools.atmosphere_carbon_followup verify --directory data/atmosphere_followup_2026-12-11/carbon > build/completion-followup/atmosphere/carbon-audit.json
+          python -m research_tools.atmosphere_transport_controls verify --directory data/atmosphere_followup_2026-12-11/transport-controls > build/completion-followup/atmosphere/transport-audit.json
+          python -m research_tools.atmosphere_ode_height_extension verify --directory data/atmosphere_followup_2026-12-11/ode-height-extension > build/completion-followup/atmosphere/height-audit.json
+          python -m research_tools.atmosphere_mc_repeats verify --directory data/atmosphere_mc_repeats_2026-12-11 > build/completion-followup/atmosphere/monte-carlo-audit.json
+          python -S data/atmosphere_mc_repeats_2026-12-11/validation/independent-statistical-review.py > build/completion-followup/atmosphere/independent-monte-carlo-audit.json
+      - name: Bind published tables, figures and document to verified reports
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('data/atmosphere_followup_2026-12-11')
+          figures = root / 'figures'
+          manifest = json.loads((figures / 'manifest.json').read_bytes())
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert manifest['generator_sha256'] == digest(pathlib.Path('research_tools/document_atmosphere_followup.py'))
+          assert manifest['document_sha256'] == digest(pathlib.Path('mkdocs/models/atmosphere-followup-2026-12-11.md'))
+          assert {p.name for p in figures.iterdir() if p.is_file()} == set(manifest['files_sha256']) | {'manifest.json'}
+          for name, expected in manifest['files_sha256'].items():
+              assert pathlib.PurePosixPath(name).name == name and digest(figures / name) == expected, name
+          for name, path in {'ode': root / 'ode-controls/report.json', 'carbon': root / 'carbon/report.json',
+                             'transport': root / 'transport-controls/report.json', 'height': root / 'ode-height-extension/report.json',
+                             'monte_carlo': pathlib.Path('data/atmosphere_mc_repeats_2026-12-11/report.json')}.items():
+              assert manifest['source_reports'][name] == json.loads(path.read_bytes())['report_sha256'], name
+          pathlib.Path('build/completion-followup/atmosphere/figure-audit.json').write_text(
+              json.dumps({'verified': True, 'file_count': len(manifest['files_sha256']),
+                          'new_solver_calls': 0, 'source_reports': manifest['source_reports']}, indent=2) + '\n')
+          PY
+      - name: Retain numerical diagnostics including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: completion-atmosphere-followup
+          path: build/completion-followup/atmosphere/
+          retention-days: 30

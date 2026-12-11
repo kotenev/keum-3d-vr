@@ -1,0 +1,124 @@
+name: KEUM complete preserved CI evidence
+on:
+  pull_request:
+    paths:
+      - 'evidence_tools/**'
+      - 'data/selector_v5_ci_2026-12-06/**'
+      - 'data/selector_v5_bundle_audit_2026-12-06.json'
+      - 'data/selector_v6_ci_2026-12-06/**'
+      - 'data/selector_v6_bundle_audit_2026-12-06.json'
+      - 'data/selector_v7_ci_2026-12-06/**'
+      - 'data/selector_v7_bundle_audit_2026-12-06.json'
+      - 'data/selector_v8_ci_2026-12-06/**'
+      - 'data/selector_v8_bundle_audit_2026-12-06.json'
+      - 'data/selector_v9_ci_2026-12-07/**'
+      - 'data/selector_v9_bundle_audit_2026-12-07.json'
+      - 'data/selector_v10_ci_2026-12-07/**'
+      - 'data/selector_v10_bundle_audit_2026-12-07.json'
+      - '.github/workflows/evidence-bundle.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'evidence_tools/**'
+      - 'data/selector_v5_ci_2026-12-06/**'
+      - 'data/selector_v5_bundle_audit_2026-12-06.json'
+      - 'data/selector_v6_ci_2026-12-06/**'
+      - 'data/selector_v6_bundle_audit_2026-12-06.json'
+      - 'data/selector_v7_ci_2026-12-06/**'
+      - 'data/selector_v7_bundle_audit_2026-12-06.json'
+      - 'data/selector_v8_ci_2026-12-06/**'
+      - 'data/selector_v8_bundle_audit_2026-12-06.json'
+      - 'data/selector_v9_ci_2026-12-07/**'
+      - 'data/selector_v9_bundle_audit_2026-12-07.json'
+      - 'data/selector_v10_ci_2026-12-07/**'
+      - 'data/selector_v10_bundle_audit_2026-12-07.json'
+      - '.github/workflows/evidence-bundle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preserved-evidence:
+    name: Preserved ${{ matrix.version }} evidence
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: v5, date: '2026-12-06', quality: failed}
+          - {version: v6, date: '2026-12-06', quality: failed}
+          - {version: v7, date: '2026-12-06', quality: failed}
+          - {version: v8, date: '2026-12-06', quality: failed}
+          - {version: v9, date: '2026-12-07', quality: passed}
+          - {version: v10, date: '2026-12-07', quality: passed}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EVIDENCE_VERSION: ${{ matrix.version }}
+      EVIDENCE_DATE: ${{ matrix.date }}
+      EXPECTED_QUALITY: ${{ matrix.quality }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Test complete-set acceptance and immutable Git source replay
+        run: |
+          set -euo pipefail
+          mkdir -p build/complete-evidence
+          python -m unittest evidence_tools.test_bundle -v 2>&1 | tee build/complete-evidence/tests.log
+      - name: Audit the complete preserved snapshot and its original quality outcome
+        run: >-
+          python -m evidence_tools.bundle
+          --package data/selector_${{ matrix.version }}_ci_${{ matrix.date }}
+          --output build/complete-evidence/replay.json
+      - name: Keep historical passing and failing outcomes explicit
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          version = os.environ['EVIDENCE_VERSION']
+          date = os.environ['EVIDENCE_DATE']
+          expected_quality = os.environ['EXPECTED_QUALITY']
+          result = json.loads(Path('build/complete-evidence/replay.json').read_text())
+          recorded = json.loads(Path(f'data/selector_{version}_bundle_audit_{date}.json').read_text())
+          for field in ('head_sha', 'head_tree_sha', 'checkout_sha', 'ci_workflow_status',
+                        'model_quality_status', 'model_quality_failures', 'failed_model_sources',
+                        'complete_model_report_coverage', 'results'):
+              assert result[field] == recorded[field], field
+          assert result['status'] == 'retained_evidence_verified'
+          assert result['ci_workflow_status'] == result['model_quality_status'] == expected_quality
+          assert result['complete_model_report_coverage'] is True
+          if expected_quality == 'failed':
+              assert result['model_quality_failures'] and result['failed_model_sources']
+          else:
+              assert expected_quality == 'passed'
+              assert not result['model_quality_failures'] and not result['failed_model_sources']
+          for field in ('new_model_inference', 'new_browser_execution', 'new_kernel_execution'):
+              assert result[field] is False, field
+          diagnostics = {
+              name: (recorded['results'][name].get('diagnostic_failures') or recorded['results'][name].get('gate_failures'))
+              for name in recorded['model_quality_failures']
+          }
+          if expected_quality == 'failed':
+              assert diagnostics and all(diagnostics.values()), 'Historical failure details are required'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write(f'## Preserved {version} evidence\n\n')
+              summary.write('All retained artifacts and exact-source report replays verified.\n\n')
+              summary.write(f"Evaluated source commit: `{recorded['head_sha']}`.\n\n")
+              summary.write(f'**Historical {version} quality thresholds: {expected_quality.upper()}.**\n\n')
+              if expected_quality == 'passed':
+                  summary.write('Passing thresholds do not imply error-free answers or independent validation.\n\n')
+              for name, failures in diagnostics.items():
+                  for failure in failures:
+                      summary.write(f'- **{name}:** {failure}\n')
+              summary.write('\n')
+              summary.write('This successful job checks evidence integrity. Current model quality is checked independently by the live regression and knowledge integration workflows.\n')
+          PY
+      - name: Preserve audit and test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: keum-complete-preserved-evidence-${{ matrix.version }}
+          path: build/complete-evidence/
+          retention-days: 30

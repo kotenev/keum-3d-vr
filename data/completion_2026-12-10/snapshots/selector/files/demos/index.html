@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEUM · Математические модели</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><a href="../">← Атлас KEUM</a><h1>Математические модели</h1>
+<p>Здесь заданы уравнения, предпосылки и проверяемые величины. Графовые веса и параметры выбираются как условия модели; измерения физических полей не заявлены.</p></header>
+<main><p id="error" role="alert" hidden></p>
+<section><h2>Диффузия на конечном графе</h2>
+<p>x(k+1) = (I − hL)x(k), L = D − W. Веса симметричны и неотрицательны. При 0 ≤ h ≤ 1/d<sub>max</sub> массы остаются неотрицательными, их сумма сохраняется.</p>
+<label>Граф<select id="graph"></select></label>
+<label>Начальные массы, JSON<input id="initial" spellcheck="false"></label>
+<div class="row"><label>Шаг h<input id="step" type="number" step="any" min="0"></label>
+<label>Число шагов<input id="iterations" type="number" value="60" min="0" max="2000"></label>
+<button id="diffuse">Рассчитать</button><button id="export-diffusion">Скачать расчёт</button></div>
+<p id="diffusion-bound"></p><p id="diffusion-metrics" aria-live="polite"></p>
+<svg id="diffusion-chart" viewBox="0 0 760 220" role="img" aria-label="Энергия xᵀLx по шагам"></svg>
+<details><summary>Матрица L и точный сертификат ранга</summary><pre id="matrix"></pre><a href="./examples.json">Исходные сертификаты и привязки файлов</a></details>
+</section>
+<section><h2>Проекция из 15 координат в 3</h2><p>Явная матрица P = [I₃ | 0]. Ранг 3, размерность ядра 12. Прибавление вектора из ядра сохраняет наблюдение Px.</p>
+<label>Четвёртая координата λ<input id="hidden-coordinate" type="range" min="-10" max="10" step=".1" value="0"></label>
+<p id="projection-result"></p><p>Пример показывает потерю информации линейной проекцией. Он не устанавливает число физических измерений.</p>
+</section>
+<section><h2>Разность фаз двух осцилляторов</h2><p>δ′ = Δω − K sin δ. Время и параметры нормированы. Интегрирование RK4 с шагом не более 0,01.</p>
+<div class="row"><label>Δω<input id="omega" type="number" value="1" step=".1" min="-10" max="10"></label>
+<label>K<input id="coupling" type="number" value="2" step=".1" min="0" max="10"></label>
+<label>Начальная δ<input id="phase" type="number" value=".4" step=".1"></label>
+<button id="evolve">Рассчитать 12 единиц времени</button></div>
+<p id="phase-regime"></p><svg id="phase-chart" viewBox="0 0 760 220" role="img" aria-label="Разность фаз по времени"></svg>
+<p>При |Δω| &lt; K существует устойчивая относительная фаза; равенство — критический полуустойчивый случай. Совпадение графика с моделью не является экспериментом.</p>
+</section></main><script type="module" src="./demo.js"></script></body></html>

@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'bibliography_tools/**'
+      - 'completion_tools/**'
+      - 'data/completion_2026-12-10/**'
       - 'data/bibliography_remediation_2026-12-10/**'
       - 'data/page_attributions.json'
       - 'mkdocs/current-status.md'
@@ -13,6 +15,8 @@ on:
     branches: [main, 'feat/bibliography-remediation-*']
     paths:
       - 'bibliography_tools/**'
+      - 'completion_tools/**'
+      - 'data/completion_2026-12-10/**'
       - 'data/bibliography_remediation_2026-12-10/**'
       - 'data/page_attributions.json'
       - 'mkdocs/current-status.md'
@@ -40,9 +44,9 @@ jobs:
       - name: Verify the current scope and preserved research contracts
         env:
           SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: python -m bibliography_tools.ci_extension --output build/bibliography-remediation/preflight.json
+        run: python -m completion_tools.scope verify --output build/bibliography-remediation/preflight.json
       - name: Test provenance, supersession, identity and human review boundaries
-        run: python -m unittest discover -s bibliography_tools -t . -v
+        run: python -m completion_tools.scope bibliography-tests --output build/bibliography-remediation/scoped-tests.json
       - name: Replay every new decision and source attribution
         run: python -m bibliography_tools.pipeline verify --output build/bibliography-remediation/verification.json
       - name: Reject stale published status

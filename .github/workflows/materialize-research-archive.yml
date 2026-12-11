@@ -1,50 +1,78 @@
-name: Materialize reviewed bibliography archive
+name: Preserve exact reviewed research commits
 on:
   push:
     branches: [transfer/research-archive-2026-12-11]
 permissions:
   contents: write
-  actions: read
 jobs:
-  materialize:
+  preserve-exact-commits:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch the exact existing artifact and create its verified Git blob
+      - name: Recreate and verify only the three reviewed commit objects
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import base64, hashlib, json, os
-          from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
-          from urllib.error import HTTPError
-          from urllib.parse import urlsplit
-          api = 'https://api.github.com/repos/kotenev/keum-3d-vr'
-          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          import datetime, hashlib, json, os, re
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+          repository = 'kotenev/keum-3d-vr'
+          base = '4ad37c4a14ba2058318814f457070ff275093cb4'
+          expected_head = '677b42a32a7fc2d414eba67e219a8dec7b1d3207'
+          api = 'https://api.github.com/repos/' + repository
+          assert os.environ['GITHUB_REPOSITORY'] == repository
+          assert os.environ['GITHUB_REF'] == 'refs/heads/transfer/research-archive-2026-12-11'
+          assert os.environ['GITHUB_EVENT_NAME'] == 'push'
+          commits = json.loads('[{"sha":"e834ee5413c31dda032d7729e6898d3c2685e1b1","payload":{"tree":"37c3c15ed7b13a2352d5c69d1383628e218c2ee1","parents":["4ad37c4a14ba2058318814f457070ff275093cb4"],"message":"Complete eight-run ozone campaign and preserve reviewed failure evidence\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:11:38+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:11:38+03:00"}}},{"sha":"d4f5cdbf92504511c0870f4ddb8da3a4c6bd594c","payload":{"tree":"8fd29f7ccef909ce8f0848026291f45b6c815a11","parents":["e834ee5413c31dda032d7729e6898d3c2685e1b1"],"message":"Retain final prepublication composition and documentation checks\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:13:30+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:13:30+03:00"}}},{"sha":"677b42a32a7fc2d414eba67e219a8dec7b1d3207","payload":{"tree":"0178b2ae0d71c310e865806706d9898da50b6022","parents":["d4f5cdbf92504511c0870f4ddb8da3a4c6bd594c"],"message":"Record clean checkout reproduction of ozone, selector and bibliography evidence\\n","author":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:16:18+03:00"},"committer":{"name":"Codex","email":"codex@openai.com","date":"2026-12-11T22:16:18+03:00"}}}]')
+
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, hdrs, newurl):
                   return None
+
           opener = build_opener(NoRedirect())
-          request = Request(api + '/actions/artifacts/16551676275/zip', headers=headers)
-          try:
-              with opener.open(request, timeout=60) as response:
-                  payload = response.read(20000000)
-          except HTTPError as exc:
-              if exc.code not in (301, 302, 303, 307, 308):
-                  raise
-              location = exc.headers['Location']
-              assert urlsplit(location).scheme == 'https'
-              # The signed artifact URL is fetched without the GitHub token.
-              with urlopen(location, timeout=90) as response:
-                  payload = response.read(20000000)
-          assert len(payload) == 18251017
-          assert hashlib.sha256(payload).hexdigest() == 'e356993a8895d1a02853181e60134588706536fd710d268e7aa999ea42bd43af'
-          expected = '6e79ddfa5afc7606819284b5262b78db8e3da5e7'
-          assert hashlib.sha1(b'blob ' + str(len(payload)).encode() + b'\0' + payload).hexdigest() == expected
-          body = json.dumps({'encoding': 'base64', 'content': base64.b64encode(payload).decode('ascii')}).encode()
-          request = Request(api + '/git/blobs', data=body, headers={**headers, 'Content-Type': 'application/json'}, method='POST')
-          with opener.open(request, timeout=120) as response:
-              created = json.load(response)
-          assert created['sha'] == expected
-          print(json.dumps({'status': 'verified', 'artifact_id': 16551676275, 'bytes': len(payload), 'git_blob_sha': expected}))
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28',
+                     'Content-Type': 'application/json'}
+
+          def request(path, payload=None):
+              assert path.startswith('/git/')
+              data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode('utf-8')
+              req = Request(api + path, data=data, headers=headers,
+                            method='GET' if payload is None else 'POST')
+              with opener.open(req, timeout=90) as response:
+                  return json.load(response)
+
+          # Validate the complete local chain before creating any objects.
+          parent = base
+          for entry in commits:
+              payload = entry['payload']
+              assert re.fullmatch('[0-9a-f]{40}', entry['sha'])
+              assert re.fullmatch('[0-9a-f]{40}', payload['tree'])
+              assert payload['parents'] == [parent]
+              lines = ['tree ' + payload['tree'], 'parent ' + parent]
+              for role in ['author', 'committer']:
+                  identity = payload[role]
+                  date = datetime.datetime.fromisoformat(identity['date'])
+                  assert date.tzinfo is not None
+                  lines.append(f"{role} {identity['name']} <{identity['email']}> {int(date.timestamp())} {date.strftime('%z')}")
+              raw = ('\n'.join(lines) + '\n\n' + payload['message']).encode('utf-8')
+              calculated = hashlib.sha1(b'commit ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+              assert calculated == entry['sha'], (calculated, entry['sha'])
+              parent = entry['sha']
+          assert parent == expected_head
+          assert request('/git/commits/' + base)['sha'] == base
+
+          for entry in commits:
+              created = request('/git/commits', entry['payload'])
+              assert created['sha'] == entry['sha'], {'expected': entry['sha'], 'actual': created['sha']}
+              readback = request('/git/commits/' + entry['sha'])
+              assert readback['tree']['sha'] == entry['payload']['tree']
+              assert [p['sha'] for p in readback['parents']] == entry['payload']['parents']
+              print(json.dumps({'status': 'verified', 'commit': entry['sha'],
+                                'tree': entry['payload']['tree'],
+                                'parents': entry['payload']['parents']}))
+          print(json.dumps({'status': 'all_exact_commit_objects_verified',
+                            'head': expected_head, 'branch_refs_changed': False}))
           PY

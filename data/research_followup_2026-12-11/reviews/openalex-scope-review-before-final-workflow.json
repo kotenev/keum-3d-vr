@@ -1,0 +1,75 @@
+{
+  "schema": "keum.failure-followup.agent-scope-review.v1",
+  "reviewed_at_utc": "2026-12-11T15:47:19.352262+00:00",
+  "reviewer": "OpenAI assistant sub-agent openalex_resilience",
+  "independent_human_review": false,
+  "review_scope": "Read-only inspection of successor source/input preservation and workflow coverage. No solver execution or full CI result is asserted.",
+  "reviewed_files_sha256": {
+    "completion_tools/failure_followup_transition.py": "af6158c84bb05fc49709550b69fd0e08e4c76e265d4fd59e535d50b32240a41c",
+    "completion_tools/scope.py": "d935f021c96cfb8dd7e5f4a5ea189f2002607474e49d7af7329ef0b5df82beaf",
+    "completion_tools/test_portability_scope_transition.py": "15c4f39ebceddd60b12c60de690c354f9991267d3456f7cbcffd54dae7e1458a",
+    "completion_tools/snapshots.py": "f5dea83cbf378afacdb9611bb4fc5944a013f0136e7e6c9f0b9a8d2de4bbc01e",
+    ".github/workflows/research-evidence-2026-12-11.yml": "27f685e1b4d0ba04ec1a0ce27db9f9fb9fd205bdb2781a1d7175a1cc2733c27e"
+  },
+  "findings": [
+    {
+      "id": "shared-pinned-source-reconstruction",
+      "severity": "P1",
+      "status": "resolved_and_rechecked",
+      "description": "The three updated HTTP bibliography sources had retained=false in both immutable historical inventories. Original reconstruction initially failed on the live changed bytes.",
+      "resolution": "Explicit LATER_RETAINED_FILES mapping to exact PR18 archived bytes; original size, SHA-256 and Git blob checks stay active; inventories unchanged.",
+      "validation": [
+        {
+          "snapshot": "main",
+          "path": "concept_engine/audit_online_bibliography.py",
+          "sha256": "9915e8d778fe8e87390b911b63c5fa90551bb8ed3ce1e80d1c99f2bcbaa5a740",
+          "bytes": 20505,
+          "matches_original_sha256_and_blob": true
+        },
+        {
+          "snapshot": "main",
+          "path": "concept_engine/discover_bibliography.py",
+          "sha256": "55fa2387149611e140c67439b87af479450394521bcd05b572c1f6fc74e6b6c6",
+          "bytes": 18513,
+          "matches_original_sha256_and_blob": true
+        },
+        {
+          "snapshot": "main",
+          "path": "concept_engine/reconcile_sources.py",
+          "sha256": "e4c4b0c2b1453d9faf2bbed1ca565ee5e8a6664fd197b3ede11e577da0956094",
+          "bytes": 6977,
+          "matches_original_sha256_and_blob": true
+        },
+        {
+          "snapshot": "selector",
+          "path": "concept_engine/audit_online_bibliography.py",
+          "sha256": "9915e8d778fe8e87390b911b63c5fa90551bb8ed3ce1e80d1c99f2bcbaa5a740",
+          "bytes": 20505,
+          "matches_original_sha256_and_blob": true
+        },
+        {
+          "snapshot": "selector",
+          "path": "concept_engine/discover_bibliography.py",
+          "sha256": "55fa2387149611e140c67439b87af479450394521bcd05b572c1f6fc74e6b6c6",
+          "bytes": 18513,
+          "matches_original_sha256_and_blob": true
+        },
+        {
+          "snapshot": "selector",
+          "path": "concept_engine/reconcile_sources.py",
+          "sha256": "e4c4b0c2b1453d9faf2bbed1ca565ee5e8a6664fd197b3ede11e577da0956094",
+          "bytes": 6977,
+          "matches_original_sha256_and_blob": true
+        }
+      ]
+    },
+    {
+      "id": "new-retained-series-ci-coverage",
+      "severity": "P2",
+      "status": "follow_up_in_workflow_draft",
+      "description": "Current workflow draft runs previous archived ozone checks and general research unit tests, but does not yet invoke independent_ozone_knot_audit against the new retained series or reproduce all new selector reports. Parent is adding these commands before final freeze.",
+      "required_follow_up": "Run exact new archive/selector verification commands in research-evidence and preserve outputs; review this item against the final workflow."
+    }
+  ],
+  "other_findings": "No other concrete preservation gap found. Every original input binding is carried forward, allowed replacements/additions are explicit, archived source mutations and symlinks are rejected. Shared-file inventory inspection found exactly the three now-repaired source changes and no missing shared files in either snapshot."
+}

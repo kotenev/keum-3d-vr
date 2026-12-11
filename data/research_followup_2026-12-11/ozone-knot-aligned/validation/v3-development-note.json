@@ -1,0 +1,22 @@
+{
+  "schema": "keum.ozone-auditor-development-note.v1",
+  "recorded_at_utc": "2026-12-11T18:51:43.606166+00:00",
+  "failed_log": "unit-tests-v3-development.log",
+  "failed_test": "test_failed_order_diagnostic_prefix_is_validated_without_rejecting_honest_failure",
+  "initial_fixture": [
+    1000000.0,
+    1.00001,
+    1.000001,
+    1.0
+  ],
+  "initial_expectation": "one failed order triplet",
+  "actual_reason": "differences_unresolved_above_declared_noise_floor",
+  "explanation": "The fixture scale made the unchanged relative noise floor 0.01, larger than its fine differences. Production correctly stopped before creating a triplet. The unit test expectation was invalid for its intended out-of-range-order branch.",
+  "corrected_fixture_expression": "[100 + 1/r**12 for r in (1, 2, 3, 4)]",
+  "corrected_expected_reason": "no_root_in_declared_order_interval",
+  "final_test_log": "unit-tests-v3-final.log",
+  "final_tests_passed": 20,
+  "production_estimator_changed": false,
+  "scientific_thresholds_changed": false,
+  "physical_results_used_as_test_gold": false
+}

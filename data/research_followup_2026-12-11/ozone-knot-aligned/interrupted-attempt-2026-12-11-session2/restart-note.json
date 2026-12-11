@@ -1,0 +1,78 @@
+{
+  "schema": "keum.ozone-knot-restart.v1",
+  "recorded_at_utc": "2026-12-11T18:15:16.140764+00:00",
+  "plan_sha256": "6546f059701c735d98054861fc6944fc40e36deabb94c8dbbf390f983f823a8d",
+  "verified_completed_tasks": [
+    "r1_height",
+    "r2_height",
+    "r3_ode-control"
+  ],
+  "restart_tasks": [
+    "r3_height",
+    "r4_height",
+    "r3_time-control",
+    "r4_time-control",
+    "r4_ode-control"
+  ],
+  "archived_incomplete_logs": {
+    "r3_height": {
+      "sha256": "ce49b4e3fca8ce45387f3086b9413c87793257b9f673979f5bf8184722b72f9e",
+      "bytes": 290,
+      "last_event": {
+        "elapsed_seconds": 0.1125190489999568,
+        "phase": "radiation",
+        "fraction": 0.0,
+        "message": "Пересчёт спектра по текущему составу"
+      }
+    },
+    "r4_height": {
+      "sha256": "6dc0f7a1529e171595824e880b1c0f697fbb242edf8c88db1e67d74f2fbb9e9a",
+      "bytes": 3725,
+      "last_event": {
+        "elapsed_seconds": 1174.172386248,
+        "phase": "radiation",
+        "fraction": 0.75,
+        "message": "Пересчёт спектра по текущему составу"
+      }
+    },
+    "r3_time-control": {
+      "sha256": "9c5f818bcb322fc889cfc39af72bcb7594eb1b83e5c0717db89c937c80ea4219",
+      "bytes": 5729,
+      "last_event": {
+        "elapsed_seconds": 1156.0989312000002,
+        "phase": "chemistry",
+        "fraction": 0.5625,
+        "message": "Перенос, спектр и химические реакции"
+      }
+    },
+    "r4_time-control": {
+      "sha256": "6e3b5e1727837bd265d9002f0d78ad83bd98da7b71ccf7e4649ea0f378d8186a",
+      "bytes": 3726,
+      "last_event": {
+        "elapsed_seconds": 1159.5843857179998,
+        "phase": "radiation",
+        "fraction": 0.375,
+        "message": "Пересчёт спектра по текущему составу"
+      }
+    },
+    "r4_ode-control": {
+      "sha256": "140b9ce346a2e1c00c138638dba7477937be6e30e78f75cd6894b4723879925d",
+      "bytes": 3438,
+      "last_event": {
+        "elapsed_seconds": 1102.1980972239999,
+        "phase": "chemistry",
+        "fraction": 0.625,
+        "message": "Перенос, спектр и химические реакции"
+      }
+    }
+  },
+  "reason": "Previous execution processes did not survive the session environment. Preserved partial logs have no restartable physical state; rerun missing tasks from the unchanged fixed plan. Completed results are preserved byte for byte.",
+  "scientific_plan_changed": false,
+  "implementation_changed": false,
+  "completed_results_overwritten": false,
+  "jobs": 5,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

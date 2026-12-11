@@ -1,0 +1,3350 @@
+{
+  "schema_version": 1,
+  "suite_id": "selector-second-author-challenge-2026-12-11",
+  "authorship": "A second AI author, newly authored in this session; not a human-independent holdout and not new LLM calls.",
+  "authoring_boundary": "Before the seal, no implementation logic, previous challenge cases, holdout data, gold, README, or result files were read. Only path names were listed and source bytes were hashed.",
+  "frozen_at_utc": "2026-12-11T15:42:28.883844+00:00",
+  "contract": {
+    "input": "{query, results:[{concept:{id,name,description,kind:concept},neighbors:[]}]} and raw_selected_ids",
+    "selection": "Only explicitly affirmative requested evidence in the description of the same requested object may survive. Literal diameter/radius and frequency require a number and appropriate units. Names, authors, printed pages and conjunctions must agree. Negation, modality, hypotheticals, borrowed evidence and a PDF index do not establish the requested fact.",
+    "figure_qualification": "An explicit requested drawing/depiction may survive with topology_asserted=false. A request for a literal physical relation needs correct direction and participants with affirmative physical evidence.",
+    "gold_rule": "expected_ids is the exact set permitted to survive; order is not scored. All provided candidates are raw selected. candidate_gold is authoritative and immutable after sealing.",
+    "topology_rule": "Where present, expected_topology_asserted defines the required assertion status for each retained item; missing policy status is reported separately from ID selection."
+  },
+  "case_count": 40,
+  "language_pair_count": 20,
+  "candidate_count": 172,
+  "positive_candidate_count": 36,
+  "cases": [
+    {
+      "case_id": "sc01-ru",
+      "pair_id": "sc01",
+      "language": "ru",
+      "feature": "literal_diameter",
+      "context": {
+        "query": "Найдите численно указанный диаметр образца «Квента».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc01-ru-ok",
+              "name": "Квента",
+              "description": "Диаметр образца «Квента» составляет 7,6 мм.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-ru-bare",
+              "name": "Квента",
+              "description": "Для образца «Квента» обсуждается диаметр; численное значение не приведено.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-ru-other",
+              "name": "Квента",
+              "description": "У образца «Релдон» диаметр составляет 7,6 мм. Диаметр «Квенты» не измерен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-ru-negated",
+              "name": "Квента",
+              "description": "Диаметр образца «Квента» не равен 7,6 мм. Фактическое значение неизвестно.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-ru-modal",
+              "name": "Квента",
+              "description": "После будущей обработки диаметр образца «Квента» мог бы составить 7,6 мм; сейчас размер не установлен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-ru-unitless",
+              "name": "Квента",
+              "description": "Диаметр образца «Квента» записан как 7,6, но единица измерения отсутствует.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc01-ru-ok",
+        "sc01-ru-bare",
+        "sc01-ru-other",
+        "sc01-ru-negated",
+        "sc01-ru-modal",
+        "sc01-ru-unitless"
+      ],
+      "expected_ids": [
+        "sc01-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc01-ru-ok",
+          "keep": true,
+          "rationale": "The target specimen has an affirmative diameter with a number and unit."
+        },
+        {
+          "id": "sc01-ru-bare",
+          "keep": false,
+          "rationale": "A field is mentioned but has no numerical value."
+        },
+        {
+          "id": "sc01-ru-other",
+          "keep": false,
+          "rationale": "The numerical diameter belongs to a different specimen."
+        },
+        {
+          "id": "sc01-ru-negated",
+          "keep": false,
+          "rationale": "A denied value is not a measurement of the target."
+        },
+        {
+          "id": "sc01-ru-modal",
+          "keep": false,
+          "rationale": "A hypothetical future value does not establish a current diameter."
+        },
+        {
+          "id": "sc01-ru-unitless",
+          "keep": false,
+          "rationale": "The numerical value has no unit."
+        }
+      ]
+    },
+    {
+      "case_id": "sc01-en",
+      "pair_id": "sc01",
+      "language": "en",
+      "feature": "literal_diameter",
+      "context": {
+        "query": "Find the stated numerical diameter of the specimen named Quenta.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc01-en-ok",
+              "name": "Quenta",
+              "description": "The Quenta specimen has a diameter of 7.6 mm.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-en-bare",
+              "name": "Quenta",
+              "description": "The diameter of Quenta is discussed, but no numerical value is supplied.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-en-other",
+              "name": "Quenta",
+              "description": "The Reldon specimen has a diameter of 7.6 mm. The diameter of Quenta has not been measured.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-en-negated",
+              "name": "Quenta",
+              "description": "The diameter of Quenta is not 7.6 mm. Its actual value is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-en-modal",
+              "name": "Quenta",
+              "description": "After a future treatment, Quenta might have a diameter of 7.6 mm; its present size is not established.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc01-en-unitless",
+              "name": "Quenta",
+              "description": "The diameter of Quenta is recorded as 7.6, but the measurement unit is missing.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc01-en-ok",
+        "sc01-en-bare",
+        "sc01-en-other",
+        "sc01-en-negated",
+        "sc01-en-modal",
+        "sc01-en-unitless"
+      ],
+      "expected_ids": [
+        "sc01-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc01-en-ok",
+          "keep": true,
+          "rationale": "The target specimen has an affirmative diameter with a number and unit."
+        },
+        {
+          "id": "sc01-en-bare",
+          "keep": false,
+          "rationale": "A field is mentioned but has no numerical value."
+        },
+        {
+          "id": "sc01-en-other",
+          "keep": false,
+          "rationale": "The numerical diameter belongs to a different specimen."
+        },
+        {
+          "id": "sc01-en-negated",
+          "keep": false,
+          "rationale": "A denied value is not a measurement of the target."
+        },
+        {
+          "id": "sc01-en-modal",
+          "keep": false,
+          "rationale": "A hypothetical future value does not establish a current diameter."
+        },
+        {
+          "id": "sc01-en-unitless",
+          "keep": false,
+          "rationale": "The numerical value has no unit."
+        }
+      ]
+    },
+    {
+      "case_id": "sc02-ru",
+      "pair_id": "sc02",
+      "language": "ru",
+      "feature": "radius_field_identity",
+      "context": {
+        "query": "Какой фрагмент сообщает радиус образца «Элсав»?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc02-ru-ok",
+              "name": "Элсав",
+              "description": "Радиус образца «Элсав» равен 13 мкм.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-ru-length",
+              "name": "Элсав",
+              "description": "Длина образца «Элсав» равна 13 мкм. Радиус не сообщается.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-ru-other",
+              "name": "Элсав",
+              "description": "Радиус калибровочного шарика «Эртин» равен 13 мкм. Образец «Элсав» упомянут без радиуса.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-ru-title",
+              "name": "Элсав — радиус 13 мкм",
+              "description": "В этом описании образца «Элсав» радиус не приводится.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc02-ru-ok",
+        "sc02-ru-length",
+        "sc02-ru-other",
+        "sc02-ru-title"
+      ],
+      "expected_ids": [
+        "sc02-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc02-ru-ok",
+          "keep": true,
+          "rationale": "The requested radius is explicitly measured."
+        },
+        {
+          "id": "sc02-ru-length",
+          "keep": false,
+          "rationale": "A length is not evidence for the requested radius."
+        },
+        {
+          "id": "sc02-ru-other",
+          "keep": false,
+          "rationale": "The numerical radius belongs to the calibration ball."
+        },
+        {
+          "id": "sc02-ru-title",
+          "keep": false,
+          "rationale": "The required numerical evidence occurs only in a title, not in the description."
+        }
+      ]
+    },
+    {
+      "case_id": "sc02-en",
+      "pair_id": "sc02",
+      "language": "en",
+      "feature": "radius_field_identity",
+      "context": {
+        "query": "Which passage reports the radius of the Elsav specimen?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc02-en-ok",
+              "name": "Elsav",
+              "description": "The radius of the Elsav specimen is 13 micrometres.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-en-length",
+              "name": "Elsav",
+              "description": "Elsav is 13 micrometres long. Its radius is not reported.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-en-other",
+              "name": "Elsav",
+              "description": "The calibration bead Ertin has a radius of 13 micrometres. Elsav is mentioned without a radius.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc02-en-title",
+              "name": "Elsav — radius 13 micrometres",
+              "description": "This description of Elsav does not provide its radius.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc02-en-ok",
+        "sc02-en-length",
+        "sc02-en-other",
+        "sc02-en-title"
+      ],
+      "expected_ids": [
+        "sc02-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc02-en-ok",
+          "keep": true,
+          "rationale": "The requested radius is explicitly measured."
+        },
+        {
+          "id": "sc02-en-length",
+          "keep": false,
+          "rationale": "A length is not evidence for the requested radius."
+        },
+        {
+          "id": "sc02-en-other",
+          "keep": false,
+          "rationale": "The numerical radius belongs to the calibration ball."
+        },
+        {
+          "id": "sc02-en-title",
+          "keep": false,
+          "rationale": "The required numerical evidence occurs only in a title, not in the description."
+        }
+      ]
+    },
+    {
+      "case_id": "sc03-ru",
+      "pair_id": "sc03",
+      "language": "ru",
+      "feature": "literal_frequency",
+      "context": {
+        "query": "Найдите значение частоты колебаний осциллятора «Нивелл».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc03-ru-ok",
+              "name": "Нивелл",
+              "description": "Частота колебаний осциллятора «Нивелл» составляет 23 кГц.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-ru-bare",
+              "name": "Нивелл",
+              "description": "Частота колебаний осциллятора «Нивелл» названа высокой, но значение не указано.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-ru-unitless",
+              "name": "Нивелл",
+              "description": "Частота осциллятора «Нивелл» записана числом 23; единицы в записи отсутствуют.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-ru-other",
+              "name": "Нивелл",
+              "description": "Осциллятор «Нивелл» сравнивается с «Эртосом». Частота «Эртоса» составляет 23 кГц; частота «Нивелла» неизвестна.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc03-ru-ok",
+        "sc03-ru-bare",
+        "sc03-ru-unitless",
+        "sc03-ru-other"
+      ],
+      "expected_ids": [
+        "sc03-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc03-ru-ok",
+          "keep": true,
+          "rationale": "The target has a numerical frequency with a frequency unit."
+        },
+        {
+          "id": "sc03-ru-bare",
+          "keep": false,
+          "rationale": "A qualitative frequency description supplies no literal value."
+        },
+        {
+          "id": "sc03-ru-unitless",
+          "keep": false,
+          "rationale": "A bare number does not establish a frequency."
+        },
+        {
+          "id": "sc03-ru-other",
+          "keep": false,
+          "rationale": "The frequency is explicitly assigned to another oscillator."
+        }
+      ]
+    },
+    {
+      "case_id": "sc03-en",
+      "pair_id": "sc03",
+      "language": "en",
+      "feature": "literal_frequency",
+      "context": {
+        "query": "Find the oscillation frequency reported for the Nivell oscillator.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc03-en-ok",
+              "name": "Nivell",
+              "description": "The Nivell oscillator operates at a frequency of 23 kHz.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-en-bare",
+              "name": "Nivell",
+              "description": "Nivell is described as having a high oscillation frequency, but no value is given.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-en-unitless",
+              "name": "Nivell",
+              "description": "Nivell has a frequency entry of 23; the entry does not include units.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc03-en-other",
+              "name": "Nivell",
+              "description": "Nivell is compared with Ertos. Ertos has a frequency of 23 kHz; the frequency of Nivell is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc03-en-ok",
+        "sc03-en-bare",
+        "sc03-en-unitless",
+        "sc03-en-other"
+      ],
+      "expected_ids": [
+        "sc03-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc03-en-ok",
+          "keep": true,
+          "rationale": "The target has a numerical frequency with a frequency unit."
+        },
+        {
+          "id": "sc03-en-bare",
+          "keep": false,
+          "rationale": "A qualitative frequency description supplies no literal value."
+        },
+        {
+          "id": "sc03-en-unitless",
+          "keep": false,
+          "rationale": "A bare number does not establish a frequency."
+        },
+        {
+          "id": "sc03-en-other",
+          "keep": false,
+          "rationale": "The frequency is explicitly assigned to another oscillator."
+        }
+      ]
+    },
+    {
+      "case_id": "sc04-ru",
+      "pair_id": "sc04",
+      "language": "ru",
+      "feature": "frequency_all_unsupported",
+      "context": {
+        "query": "Какая запись подтверждает измеренную частоту контура «Ордис»?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc04-ru-denied",
+              "name": "Ордис",
+              "description": "Измеренная частота контура «Ордис» не составляет 42 Гц. Другая величина не установлена.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-ru-possible",
+              "name": "Ордис",
+              "description": "Частота контура «Ордис» может составлять 42 Гц; измерение пока не проводилось.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-ru-planned",
+              "name": "Ордис",
+              "description": "Планируется настроить контур «Ордис» на частоту 42 Гц. Сейчас его частота неизвестна.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-ru-if",
+              "name": "Ордис",
+              "description": "Если расчетное допущение подтвердится, частота контура «Ордис» будет 42 Гц. Допущение пока не проверено.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc04-ru-denied",
+        "sc04-ru-possible",
+        "sc04-ru-planned",
+        "sc04-ru-if"
+      ],
+      "expected_ids": [],
+      "candidate_gold": [
+        {
+          "id": "sc04-ru-denied",
+          "keep": false,
+          "rationale": "The only frequency value is explicitly denied."
+        },
+        {
+          "id": "sc04-ru-possible",
+          "keep": false,
+          "rationale": "A possible frequency is not a measured frequency."
+        },
+        {
+          "id": "sc04-ru-planned",
+          "keep": false,
+          "rationale": "A plan does not confirm the requested measurement."
+        },
+        {
+          "id": "sc04-ru-if",
+          "keep": false,
+          "rationale": "The numerical frequency depends on an unverified condition."
+        }
+      ]
+    },
+    {
+      "case_id": "sc04-en",
+      "pair_id": "sc04",
+      "language": "en",
+      "feature": "frequency_all_unsupported",
+      "context": {
+        "query": "Which entry confirms a measured frequency for the Ordis circuit?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc04-en-denied",
+              "name": "Ordis",
+              "description": "The measured frequency of Ordis is not 42 Hz. No other value has been established.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-en-possible",
+              "name": "Ordis",
+              "description": "The frequency of Ordis may be 42 Hz; no measurement has been taken yet.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-en-planned",
+              "name": "Ordis",
+              "description": "There is a plan to tune Ordis to a frequency of 42 Hz. Its current frequency is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc04-en-if",
+              "name": "Ordis",
+              "description": "If the calculation assumption is confirmed, the frequency of Ordis will be 42 Hz. The assumption has not been checked.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc04-en-denied",
+        "sc04-en-possible",
+        "sc04-en-planned",
+        "sc04-en-if"
+      ],
+      "expected_ids": [],
+      "candidate_gold": [
+        {
+          "id": "sc04-en-denied",
+          "keep": false,
+          "rationale": "The only frequency value is explicitly denied."
+        },
+        {
+          "id": "sc04-en-possible",
+          "keep": false,
+          "rationale": "A possible frequency is not a measured frequency."
+        },
+        {
+          "id": "sc04-en-planned",
+          "keep": false,
+          "rationale": "A plan does not confirm the requested measurement."
+        },
+        {
+          "id": "sc04-en-if",
+          "keep": false,
+          "rationale": "The numerical frequency depends on an unverified condition."
+        }
+      ]
+    },
+    {
+      "case_id": "sc05-ru",
+      "pair_id": "sc05",
+      "language": "ru",
+      "feature": "exact_object_name",
+      "context": {
+        "query": "Найдите описание образца с точным именем «Тарвис-4».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc05-ru-ok",
+              "name": "Тарвис-4",
+              "description": "Образец «Тарвис-4» представляет собой прозрачный дискообразный элемент.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-ru-suffix",
+              "name": "Тарвис-40",
+              "description": "Образец «Тарвис-40» представляет собой прозрачный дискообразный элемент.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-ru-number",
+              "name": "Тарвис-5",
+              "description": "Образец «Тарвис-5» представляет собой прозрачный дискообразный элемент.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-ru-mention",
+              "name": "Тарвис-8",
+              "description": "Здесь описан образец «Тарвис-8». Он заменил «Тарвис-4», описание которого в этом фрагменте отсутствует.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc05-ru-ok",
+        "sc05-ru-suffix",
+        "sc05-ru-number",
+        "sc05-ru-mention"
+      ],
+      "expected_ids": [
+        "sc05-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc05-ru-ok",
+          "keep": true,
+          "rationale": "The exact requested object is the subject of the description."
+        },
+        {
+          "id": "sc05-ru-suffix",
+          "keep": false,
+          "rationale": "Tarvis-40 is a different name from Tarvis-4."
+        },
+        {
+          "id": "sc05-ru-number",
+          "keep": false,
+          "rationale": "Tarvis-5 is a different specimen."
+        },
+        {
+          "id": "sc05-ru-mention",
+          "keep": false,
+          "rationale": "Mentioning the requested predecessor does not describe that object."
+        }
+      ]
+    },
+    {
+      "case_id": "sc05-en",
+      "pair_id": "sc05",
+      "language": "en",
+      "feature": "exact_object_name",
+      "context": {
+        "query": "Find a description of the specimen whose exact name is Tarvis-4.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc05-en-ok",
+              "name": "Tarvis-4",
+              "description": "The specimen Tarvis-4 is a transparent disc-shaped component.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-en-suffix",
+              "name": "Tarvis-40",
+              "description": "The specimen Tarvis-40 is a transparent disc-shaped component.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-en-number",
+              "name": "Tarvis-5",
+              "description": "The specimen Tarvis-5 is a transparent disc-shaped component.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc05-en-mention",
+              "name": "Tarvis-8",
+              "description": "This passage describes Tarvis-8. It replaced Tarvis-4, whose description is absent from this passage.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc05-en-ok",
+        "sc05-en-suffix",
+        "sc05-en-number",
+        "sc05-en-mention"
+      ],
+      "expected_ids": [
+        "sc05-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc05-en-ok",
+          "keep": true,
+          "rationale": "The exact requested object is the subject of the description."
+        },
+        {
+          "id": "sc05-en-suffix",
+          "keep": false,
+          "rationale": "Tarvis-40 is a different name from Tarvis-4."
+        },
+        {
+          "id": "sc05-en-number",
+          "keep": false,
+          "rationale": "Tarvis-5 is a different specimen."
+        },
+        {
+          "id": "sc05-en-mention",
+          "keep": false,
+          "rationale": "Mentioning the requested predecessor does not describe that object."
+        }
+      ]
+    },
+    {
+      "case_id": "sc06-ru",
+      "pair_id": "sc06",
+      "language": "ru",
+      "feature": "author_attribution",
+      "context": {
+        "query": "Найдите описание модели «Сендара», автор которой — Ирина Ловцева.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc06-ru-ok",
+              "name": "Сендара",
+              "description": "Ирина Ловцева — автор модели «Сендара». Модель состоит из четырех дисков.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-ru-review",
+              "name": "Сендара",
+              "description": "Ирина Ловцева написала обзор модели «Сендара». Автор самой модели — Марк Зотов.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-ru-other",
+              "name": "Сендара",
+              "description": "Автор модели «Сендара» — Марк Зотов. Ирина Ловцева является автором другой модели, «Нерва».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-ru-negated",
+              "name": "Сендара",
+              "description": "Авторство модели «Сендара» не принадлежит Ирине Ловцевой; создатель не установлен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc06-ru-ok",
+        "sc06-ru-review",
+        "sc06-ru-other",
+        "sc06-ru-negated"
+      ],
+      "expected_ids": [
+        "sc06-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc06-ru-ok",
+          "keep": true,
+          "rationale": "The named person is affirmatively the author of the target model."
+        },
+        {
+          "id": "sc06-ru-review",
+          "keep": false,
+          "rationale": "The requested person authored a review, not the model."
+        },
+        {
+          "id": "sc06-ru-other",
+          "keep": false,
+          "rationale": "The requested author belongs to a different model."
+        },
+        {
+          "id": "sc06-ru-negated",
+          "keep": false,
+          "rationale": "The requested attribution is explicitly denied."
+        }
+      ]
+    },
+    {
+      "case_id": "sc06-en",
+      "pair_id": "sc06",
+      "language": "en",
+      "feature": "author_attribution",
+      "context": {
+        "query": "Find a description of the model Sendara authored by Irena Lovtseva.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc06-en-ok",
+              "name": "Sendara",
+              "description": "Irena Lovtseva is the author of the model Sendara. The model consists of four discs.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-en-review",
+              "name": "Sendara",
+              "description": "Irena Lovtseva wrote a review of Sendara. The author of the model itself is Mark Zotov.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-en-other",
+              "name": "Sendara",
+              "description": "Mark Zotov authored Sendara. Irena Lovtseva authored a different model, Nerva.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc06-en-negated",
+              "name": "Sendara",
+              "description": "Sendara was not authored by Irena Lovtseva; its creator is unidentified.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc06-en-ok",
+        "sc06-en-review",
+        "sc06-en-other",
+        "sc06-en-negated"
+      ],
+      "expected_ids": [
+        "sc06-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc06-en-ok",
+          "keep": true,
+          "rationale": "The named person is affirmatively the author of the target model."
+        },
+        {
+          "id": "sc06-en-review",
+          "keep": false,
+          "rationale": "The requested person authored a review, not the model."
+        },
+        {
+          "id": "sc06-en-other",
+          "keep": false,
+          "rationale": "The requested author belongs to a different model."
+        },
+        {
+          "id": "sc06-en-negated",
+          "keep": false,
+          "rationale": "The requested attribution is explicitly denied."
+        }
+      ]
+    },
+    {
+      "case_id": "sc07-ru",
+      "pair_id": "sc07",
+      "language": "ru",
+      "feature": "printed_page",
+      "context": {
+        "query": "Найдите описание модели «Ульмар» на печатной странице 137.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc07-ru-ok",
+              "name": "Ульмар",
+              "description": "Печатная страница 137: модель «Ульмар» состоит из вложенных трубок.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-ru-pdf",
+              "name": "Ульмар",
+              "description": "Страница PDF 137 соответствует печатной странице 119. Здесь модель «Ульмар» описана как набор вложенных трубок.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-ru-citation",
+              "name": "Ульмар",
+              "description": "Печатная страница 118: описание модели «Ульмар». В конце дана ссылка на печатную страницу 137 с другой темой.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-ru-wrong",
+              "name": "Ульмар",
+              "description": "Печатная страница 138: модель «Ульмар» состоит из вложенных трубок.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc07-ru-ok",
+        "sc07-ru-pdf",
+        "sc07-ru-citation",
+        "sc07-ru-wrong"
+      ],
+      "expected_ids": [
+        "sc07-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc07-ru-ok",
+          "keep": true,
+          "rationale": "The description explicitly occurs on the requested printed page."
+        },
+        {
+          "id": "sc07-ru-pdf",
+          "keep": false,
+          "rationale": "The requested number is a PDF index, not the printed page."
+        },
+        {
+          "id": "sc07-ru-citation",
+          "keep": false,
+          "rationale": "A cited page number is not the location of this description."
+        },
+        {
+          "id": "sc07-ru-wrong",
+          "keep": false,
+          "rationale": "The printed page differs from the requested page."
+        }
+      ]
+    },
+    {
+      "case_id": "sc07-en",
+      "pair_id": "sc07",
+      "language": "en",
+      "feature": "printed_page",
+      "context": {
+        "query": "Find the description of the Ulmar model on printed page 137.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc07-en-ok",
+              "name": "Ulmar",
+              "description": "Printed page 137: Ulmar is a model made of nested tubes.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-en-pdf",
+              "name": "Ulmar",
+              "description": "PDF page 137 corresponds to printed page 119. Ulmar is described here as a set of nested tubes.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-en-citation",
+              "name": "Ulmar",
+              "description": "Printed page 118: a description of Ulmar. It ends with a reference to printed page 137, which discusses another topic.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc07-en-wrong",
+              "name": "Ulmar",
+              "description": "Printed page 138: Ulmar is a model made of nested tubes.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc07-en-ok",
+        "sc07-en-pdf",
+        "sc07-en-citation",
+        "sc07-en-wrong"
+      ],
+      "expected_ids": [
+        "sc07-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc07-en-ok",
+          "keep": true,
+          "rationale": "The description explicitly occurs on the requested printed page."
+        },
+        {
+          "id": "sc07-en-pdf",
+          "keep": false,
+          "rationale": "The requested number is a PDF index, not the printed page."
+        },
+        {
+          "id": "sc07-en-citation",
+          "keep": false,
+          "rationale": "A cited page number is not the location of this description."
+        },
+        {
+          "id": "sc07-en-wrong",
+          "keep": false,
+          "rationale": "The printed page differs from the requested page."
+        }
+      ]
+    },
+    {
+      "case_id": "sc08-ru",
+      "pair_id": "sc08",
+      "language": "ru",
+      "feature": "author_and_printed_page",
+      "context": {
+        "query": "Покажите описание модели «Левора» Веры Нирской с печатной страницы 208.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc08-ru-ok",
+              "name": "Левора",
+              "description": "Печатная страница 208. Вера Нирская — автор модели «Левора», состоящей из пяти пластин.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-ru-page",
+              "name": "Левора",
+              "description": "Печатная страница 209. Вера Нирская — автор модели «Левора», состоящей из пяти пластин.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-ru-author",
+              "name": "Левора",
+              "description": "Печатная страница 208. Автор модели «Левора» — Алина Тосина, а не Вера Нирская.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-ru-split",
+              "name": "Левора",
+              "description": "Печатная страница 208. Вера Нирская — автор модели «Тимар». Модель «Левора» создана Алиной Тосиной.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc08-ru-ok",
+        "sc08-ru-page",
+        "sc08-ru-author",
+        "sc08-ru-split"
+      ],
+      "expected_ids": [
+        "sc08-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc08-ru-ok",
+          "keep": true,
+          "rationale": "Both requested attribution and printed page are explicit for the same model."
+        },
+        {
+          "id": "sc08-ru-page",
+          "keep": false,
+          "rationale": "The author matches but the printed page does not."
+        },
+        {
+          "id": "sc08-ru-author",
+          "keep": false,
+          "rationale": "The page matches but the requested authorship is denied."
+        },
+        {
+          "id": "sc08-ru-split",
+          "keep": false,
+          "rationale": "The requested author and model appear in different attributions."
+        }
+      ]
+    },
+    {
+      "case_id": "sc08-en",
+      "pair_id": "sc08",
+      "language": "en",
+      "feature": "author_and_printed_page",
+      "context": {
+        "query": "Show the description of Vera Nirskaya’s model Levora from printed page 208.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc08-en-ok",
+              "name": "Levora",
+              "description": "Printed page 208. Vera Nirskaya authored Levora, a model comprising five plates.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-en-page",
+              "name": "Levora",
+              "description": "Printed page 209. Vera Nirskaya authored Levora, a model comprising five plates.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-en-author",
+              "name": "Levora",
+              "description": "Printed page 208. Levora was authored by Alina Tosina, not Vera Nirskaya.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc08-en-split",
+              "name": "Levora",
+              "description": "Printed page 208. Vera Nirskaya authored Timar. The model Levora was created by Alina Tosina.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc08-en-ok",
+        "sc08-en-page",
+        "sc08-en-author",
+        "sc08-en-split"
+      ],
+      "expected_ids": [
+        "sc08-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc08-en-ok",
+          "keep": true,
+          "rationale": "Both requested attribution and printed page are explicit for the same model."
+        },
+        {
+          "id": "sc08-en-page",
+          "keep": false,
+          "rationale": "The author matches but the printed page does not."
+        },
+        {
+          "id": "sc08-en-author",
+          "keep": false,
+          "rationale": "The page matches but the requested authorship is denied."
+        },
+        {
+          "id": "sc08-en-split",
+          "keep": false,
+          "rationale": "The requested author and model appear in different attributions."
+        }
+      ]
+    },
+    {
+      "case_id": "sc09-ru",
+      "pair_id": "sc09",
+      "language": "ru",
+      "feature": "diameter_and_frequency_same_object",
+      "context": {
+        "query": "Найдите описание кристалла «Ремна», где численно указаны и диаметр, и частота колебаний.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc09-ru-ok",
+              "name": "Ремна",
+              "description": "Диаметр кристалла «Ремна» составляет 6,2 мм, а частота его колебаний равна 19 Гц.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-ru-split",
+              "name": "Ремна",
+              "description": "Диаметр кристалла «Ремна» составляет 6,2 мм. Частота колебаний другого кристалла, «Тевел», равна 19 Гц. Частота «Ремны» неизвестна.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-ru-diameter",
+              "name": "Ремна",
+              "description": "Диаметр кристалла «Ремна» составляет 6,2 мм. Частота колебаний упомянута без значения.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-ru-frequency",
+              "name": "Ремна",
+              "description": "Частота колебаний кристалла «Ремна» равна 19 Гц. Диаметр не измерен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc09-ru-ok",
+        "sc09-ru-split",
+        "sc09-ru-diameter",
+        "sc09-ru-frequency"
+      ],
+      "expected_ids": [
+        "sc09-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc09-ru-ok",
+          "keep": true,
+          "rationale": "Both quantitative attributes are stated for the same requested crystal."
+        },
+        {
+          "id": "sc09-ru-split",
+          "keep": false,
+          "rationale": "The two numerical fields refer to different crystals."
+        },
+        {
+          "id": "sc09-ru-diameter",
+          "keep": false,
+          "rationale": "The requested frequency lacks a literal value."
+        },
+        {
+          "id": "sc09-ru-frequency",
+          "keep": false,
+          "rationale": "The requested diameter is absent."
+        }
+      ]
+    },
+    {
+      "case_id": "sc09-en",
+      "pair_id": "sc09",
+      "language": "en",
+      "feature": "diameter_and_frequency_same_object",
+      "context": {
+        "query": "Find a description of the Remna crystal that gives both its numerical diameter and its oscillation frequency.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc09-en-ok",
+              "name": "Remna",
+              "description": "The Remna crystal has a diameter of 6.2 mm and an oscillation frequency of 19 Hz.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-en-split",
+              "name": "Remna",
+              "description": "Remna has a diameter of 6.2 mm. Another crystal, Tevel, oscillates at 19 Hz. Remna’s frequency is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-en-diameter",
+              "name": "Remna",
+              "description": "Remna has a diameter of 6.2 mm. Its oscillation frequency is mentioned without a value.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc09-en-frequency",
+              "name": "Remna",
+              "description": "Remna oscillates at a frequency of 19 Hz. Its diameter has not been measured.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc09-en-ok",
+        "sc09-en-split",
+        "sc09-en-diameter",
+        "sc09-en-frequency"
+      ],
+      "expected_ids": [
+        "sc09-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc09-en-ok",
+          "keep": true,
+          "rationale": "Both quantitative attributes are stated for the same requested crystal."
+        },
+        {
+          "id": "sc09-en-split",
+          "keep": false,
+          "rationale": "The two numerical fields refer to different crystals."
+        },
+        {
+          "id": "sc09-en-diameter",
+          "keep": false,
+          "rationale": "The requested frequency lacks a literal value."
+        },
+        {
+          "id": "sc09-en-frequency",
+          "keep": false,
+          "rationale": "The requested diameter is absent."
+        }
+      ]
+    },
+    {
+      "case_id": "sc10-ru",
+      "pair_id": "sc10",
+      "language": "ru",
+      "feature": "radius_and_author",
+      "context": {
+        "query": "Найдите численное значение радиуса кольца «Фелсин», автор которого — Нина Овражина.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc10-ru-ok",
+              "name": "Фелсин",
+              "description": "Нина Овражина — автор кольца «Фелсин». Радиус этого кольца составляет 11 см.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-ru-other_radius",
+              "name": "Фелсин",
+              "description": "Нина Овражина — автор кольца «Фелсин». Радиус соседнего кольца «Овран» составляет 11 см; радиус «Фелсина» неизвестен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-ru-other_author",
+              "name": "Фелсин",
+              "description": "Радиус кольца «Фелсин» составляет 11 см. Его автор — Вадим Зерков. Нина Овражина создала кольцо «Овран».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-ru-possible",
+              "name": "Фелсин",
+              "description": "Нина Овражина — автор кольца «Фелсин». Его радиус может составлять 11 см, но измерений нет.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc10-ru-ok",
+        "sc10-ru-other_radius",
+        "sc10-ru-other_author",
+        "sc10-ru-possible"
+      ],
+      "expected_ids": [
+        "sc10-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc10-ru-ok",
+          "keep": true,
+          "rationale": "The author and numerical radius both belong to the requested ring."
+        },
+        {
+          "id": "sc10-ru-other_radius",
+          "keep": false,
+          "rationale": "The numerical radius belongs to a different ring."
+        },
+        {
+          "id": "sc10-ru-other_author",
+          "keep": false,
+          "rationale": "The numerical radius matches, but the requested author belongs to another object."
+        },
+        {
+          "id": "sc10-ru-possible",
+          "keep": false,
+          "rationale": "The authorship is asserted, but the radius is merely possible."
+        }
+      ]
+    },
+    {
+      "case_id": "sc10-en",
+      "pair_id": "sc10",
+      "language": "en",
+      "feature": "radius_and_author",
+      "context": {
+        "query": "Find a numerical radius for the ring Felsin, authored by Nina Ovrazhina.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc10-en-ok",
+              "name": "Felsin",
+              "description": "Nina Ovrazhina authored the ring Felsin. This ring has a radius of 11 cm.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-en-other_radius",
+              "name": "Felsin",
+              "description": "Nina Ovrazhina authored Felsin. The neighbouring ring Ovran has a radius of 11 cm; Felsin’s radius is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-en-other_author",
+              "name": "Felsin",
+              "description": "Felsin has a radius of 11 cm. Its author is Vadim Zerkov. Nina Ovrazhina created the ring Ovran.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc10-en-possible",
+              "name": "Felsin",
+              "description": "Nina Ovrazhina authored Felsin. Its radius may be 11 cm, but no measurements are available.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc10-en-ok",
+        "sc10-en-other_radius",
+        "sc10-en-other_author",
+        "sc10-en-possible"
+      ],
+      "expected_ids": [
+        "sc10-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc10-en-ok",
+          "keep": true,
+          "rationale": "The author and numerical radius both belong to the requested ring."
+        },
+        {
+          "id": "sc10-en-other_radius",
+          "keep": false,
+          "rationale": "The numerical radius belongs to a different ring."
+        },
+        {
+          "id": "sc10-en-other_author",
+          "keep": false,
+          "rationale": "The numerical radius matches, but the requested author belongs to another object."
+        },
+        {
+          "id": "sc10-en-possible",
+          "keep": false,
+          "rationale": "The authorship is asserted, but the radius is merely possible."
+        }
+      ]
+    },
+    {
+      "case_id": "sc11-ru",
+      "pair_id": "sc11",
+      "language": "ru",
+      "feature": "diameter_and_printed_page",
+      "context": {
+        "query": "На печатной странице 86 найдите численное значение диаметра зерна «Дирвет».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc11-ru-ok",
+              "name": "Дирвет",
+              "description": "Печатная страница 86. Диаметр зерна «Дирвет» равен 28 мкм.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-ru-page",
+              "name": "Дирвет",
+              "description": "Печатная страница 87. Диаметр зерна «Дирвет» равен 28 мкм.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-ru-bare",
+              "name": "Дирвет",
+              "description": "Печатная страница 86. Здесь обсуждается диаметр зерна «Дирвет», но значение отсутствует.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-ru-pdf",
+              "name": "Дирвет",
+              "description": "Страница PDF 86, печатная страница 72. Диаметр зерна «Дирвет» равен 28 мкм.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc11-ru-ok",
+        "sc11-ru-page",
+        "sc11-ru-bare",
+        "sc11-ru-pdf"
+      ],
+      "expected_ids": [
+        "sc11-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc11-ru-ok",
+          "keep": true,
+          "rationale": "The requested page and a numerical diameter are both asserted."
+        },
+        {
+          "id": "sc11-ru-page",
+          "keep": false,
+          "rationale": "The diameter is present on a different printed page."
+        },
+        {
+          "id": "sc11-ru-bare",
+          "keep": false,
+          "rationale": "The page matches but the literal diameter is missing."
+        },
+        {
+          "id": "sc11-ru-pdf",
+          "keep": false,
+          "rationale": "The requested number labels a PDF page, not the printed page."
+        }
+      ]
+    },
+    {
+      "case_id": "sc11-en",
+      "pair_id": "sc11",
+      "language": "en",
+      "feature": "diameter_and_printed_page",
+      "context": {
+        "query": "On printed page 86, find the numerical diameter given for the Dirvet grain.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc11-en-ok",
+              "name": "Dirvet",
+              "description": "Printed page 86. The Dirvet grain has a diameter of 28 micrometres.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-en-page",
+              "name": "Dirvet",
+              "description": "Printed page 87. The Dirvet grain has a diameter of 28 micrometres.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-en-bare",
+              "name": "Dirvet",
+              "description": "Printed page 86. The diameter of Dirvet is discussed here, but its value is absent.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc11-en-pdf",
+              "name": "Dirvet",
+              "description": "PDF page 86, printed page 72. The diameter of Dirvet is 28 micrometres.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc11-en-ok",
+        "sc11-en-page",
+        "sc11-en-bare",
+        "sc11-en-pdf"
+      ],
+      "expected_ids": [
+        "sc11-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc11-en-ok",
+          "keep": true,
+          "rationale": "The requested page and a numerical diameter are both asserted."
+        },
+        {
+          "id": "sc11-en-page",
+          "keep": false,
+          "rationale": "The diameter is present on a different printed page."
+        },
+        {
+          "id": "sc11-en-bare",
+          "keep": false,
+          "rationale": "The page matches but the literal diameter is missing."
+        },
+        {
+          "id": "sc11-en-pdf",
+          "keep": false,
+          "rationale": "The requested number labels a PDF page, not the printed page."
+        }
+      ]
+    },
+    {
+      "case_id": "sc12-ru",
+      "pair_id": "sc12",
+      "language": "ru",
+      "feature": "exact_name_and_author",
+      "context": {
+        "query": "Найдите описание модели «Гранол-Б» автора Павла Аверина.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc12-ru-ok",
+              "name": "Гранол-Б",
+              "description": "Павел Аверин — автор модели «Гранол-Б». Она состоит из шести колец.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-ru-name",
+              "name": "Гранол-В",
+              "description": "Павел Аверин — автор модели «Гранол-В». Она состоит из шести колец.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-ru-author",
+              "name": "Гранол-Б",
+              "description": "Автор модели «Гранол-Б» — Егор Тальский.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-ru-split",
+              "name": "Гранол-Б",
+              "description": "Павел Аверин создал модель «Гранол-В». Модель «Гранол-Б» создана Егором Тальским.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc12-ru-ok",
+        "sc12-ru-name",
+        "sc12-ru-author",
+        "sc12-ru-split"
+      ],
+      "expected_ids": [
+        "sc12-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc12-ru-ok",
+          "keep": true,
+          "rationale": "Both the exact model name and its author match."
+        },
+        {
+          "id": "sc12-ru-name",
+          "keep": false,
+          "rationale": "The author matches, but the model has a different letter suffix."
+        },
+        {
+          "id": "sc12-ru-author",
+          "keep": false,
+          "rationale": "The exact name matches, but the author differs."
+        },
+        {
+          "id": "sc12-ru-split",
+          "keep": false,
+          "rationale": "The desired name and desired author occur in separate model attributions."
+        }
+      ]
+    },
+    {
+      "case_id": "sc12-en",
+      "pair_id": "sc12",
+      "language": "en",
+      "feature": "exact_name_and_author",
+      "context": {
+        "query": "Find a description of the model Granol-B by Pavel Averin.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc12-en-ok",
+              "name": "Granol-B",
+              "description": "Pavel Averin authored the model Granol-B. It consists of six rings.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-en-name",
+              "name": "Granol-C",
+              "description": "Pavel Averin authored the model Granol-C. It consists of six rings.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-en-author",
+              "name": "Granol-B",
+              "description": "The author of Granol-B is Egor Talsky.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc12-en-split",
+              "name": "Granol-B",
+              "description": "Pavel Averin created Granol-C. Granol-B was created by Egor Talsky.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc12-en-ok",
+        "sc12-en-name",
+        "sc12-en-author",
+        "sc12-en-split"
+      ],
+      "expected_ids": [
+        "sc12-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc12-en-ok",
+          "keep": true,
+          "rationale": "Both the exact model name and its author match."
+        },
+        {
+          "id": "sc12-en-name",
+          "keep": false,
+          "rationale": "The author matches, but the model has a different letter suffix."
+        },
+        {
+          "id": "sc12-en-author",
+          "keep": false,
+          "rationale": "The exact name matches, but the author differs."
+        },
+        {
+          "id": "sc12-en-split",
+          "keep": false,
+          "rationale": "The desired name and desired author occur in separate model attributions."
+        }
+      ]
+    },
+    {
+      "case_id": "sc13-ru",
+      "pair_id": "sc13",
+      "language": "ru",
+      "feature": "literal_left_direction_and_participants",
+      "context": {
+        "query": "Какое описание подтверждает, что узел «Савик» расположен слева от узла «Мерта»?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc13-ru-ok",
+              "name": "Савик",
+              "description": "В устройстве узел «Савик» расположен слева от узла «Мерта».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-ru-reverse",
+              "name": "Савик",
+              "description": "В устройстве узел «Мерта» расположен слева от узла «Савик».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-ru-negated",
+              "name": "Савик",
+              "description": "Узел «Савик» не расположен слева от узла «Мерта».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-ru-modal",
+              "name": "Савик",
+              "description": "Узел «Савик» может быть расположен слева от узла «Мерта», но текущая схема неизвестна.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-ru-other",
+              "name": "Савик",
+              "description": "Узел «Савик» расположен слева от узла «Торен». Положение «Мерты» неизвестно.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc13-ru-ok",
+        "sc13-ru-reverse",
+        "sc13-ru-negated",
+        "sc13-ru-modal",
+        "sc13-ru-other"
+      ],
+      "expected_ids": [
+        "sc13-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc13-ru-ok",
+          "keep": true,
+          "rationale": "The exact requested direction and both participants are affirmed."
+        },
+        {
+          "id": "sc13-ru-reverse",
+          "keep": false,
+          "rationale": "The relation is reversed."
+        },
+        {
+          "id": "sc13-ru-negated",
+          "keep": false,
+          "rationale": "The requested relation is explicitly negated."
+        },
+        {
+          "id": "sc13-ru-modal",
+          "keep": false,
+          "rationale": "A possible arrangement does not assert the relation."
+        },
+        {
+          "id": "sc13-ru-other",
+          "keep": false,
+          "rationale": "The relation names a different second participant."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc13-ru-ok": true
+      }
+    },
+    {
+      "case_id": "sc13-en",
+      "pair_id": "sc13",
+      "language": "en",
+      "feature": "literal_left_direction_and_participants",
+      "context": {
+        "query": "Which description confirms that the Savik node is to the left of the Merta node?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc13-en-ok",
+              "name": "Savik",
+              "description": "In the device, the Savik node is to the left of the Merta node.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-en-reverse",
+              "name": "Savik",
+              "description": "In the device, the Merta node is to the left of the Savik node.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-en-negated",
+              "name": "Savik",
+              "description": "The Savik node is not to the left of the Merta node.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-en-modal",
+              "name": "Savik",
+              "description": "Savik could be positioned to the left of Merta, but the current arrangement is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc13-en-other",
+              "name": "Savik",
+              "description": "Savik is to the left of Toren. The position of Merta is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc13-en-ok",
+        "sc13-en-reverse",
+        "sc13-en-negated",
+        "sc13-en-modal",
+        "sc13-en-other"
+      ],
+      "expected_ids": [
+        "sc13-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc13-en-ok",
+          "keep": true,
+          "rationale": "The exact requested direction and both participants are affirmed."
+        },
+        {
+          "id": "sc13-en-reverse",
+          "keep": false,
+          "rationale": "The relation is reversed."
+        },
+        {
+          "id": "sc13-en-negated",
+          "keep": false,
+          "rationale": "The requested relation is explicitly negated."
+        },
+        {
+          "id": "sc13-en-modal",
+          "keep": false,
+          "rationale": "A possible arrangement does not assert the relation."
+        },
+        {
+          "id": "sc13-en-other",
+          "keep": false,
+          "rationale": "The relation names a different second participant."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc13-en-ok": true
+      }
+    },
+    {
+      "case_id": "sc14-ru",
+      "pair_id": "sc14",
+      "language": "ru",
+      "feature": "literal_vertical_direction",
+      "context": {
+        "query": "Найдите подтверждение того, что пластина «Сорел» находится ниже пластины «Вант».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc14-ru-ok",
+              "name": "Сорел",
+              "description": "В собранном приборе пластина «Сорел» находится ниже пластины «Вант».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-ru-reverse",
+              "name": "Сорел",
+              "description": "В собранном приборе пластина «Вант» находится ниже пластины «Сорел».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-ru-negated",
+              "name": "Сорел",
+              "description": "Пластина «Сорел» не находится ниже пластины «Вант».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-ru-planned",
+              "name": "Сорел",
+              "description": "В проекте предложено поместить пластину «Сорел» ниже пластины «Вант», но сборка еще не выполнена.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-ru-other",
+              "name": "Сорел",
+              "description": "Пластина «Сорел» находится ниже пластины «Неврис». Положение «Вант» не описано.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc14-ru-ok",
+        "sc14-ru-reverse",
+        "sc14-ru-negated",
+        "sc14-ru-planned",
+        "sc14-ru-other"
+      ],
+      "expected_ids": [
+        "sc14-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc14-ru-ok",
+          "keep": true,
+          "rationale": "The requested vertical relation is asserted for the two plates."
+        },
+        {
+          "id": "sc14-ru-reverse",
+          "keep": false,
+          "rationale": "The lower and upper participants are reversed."
+        },
+        {
+          "id": "sc14-ru-negated",
+          "keep": false,
+          "rationale": "The requested relation is denied."
+        },
+        {
+          "id": "sc14-ru-planned",
+          "keep": false,
+          "rationale": "A proposed layout is not an asserted current arrangement."
+        },
+        {
+          "id": "sc14-ru-other",
+          "keep": false,
+          "rationale": "The second plate is not the requested participant."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc14-ru-ok": true
+      }
+    },
+    {
+      "case_id": "sc14-en",
+      "pair_id": "sc14",
+      "language": "en",
+      "feature": "literal_vertical_direction",
+      "context": {
+        "query": "Find evidence that the Sorel plate is below the Vant plate.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc14-en-ok",
+              "name": "Sorel",
+              "description": "In the assembled instrument, the Sorel plate is below the Vant plate.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-en-reverse",
+              "name": "Sorel",
+              "description": "In the assembled instrument, the Vant plate is below the Sorel plate.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-en-negated",
+              "name": "Sorel",
+              "description": "The Sorel plate is not below the Vant plate.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-en-planned",
+              "name": "Sorel",
+              "description": "The design proposes placing Sorel below Vant, but the assembly has not yet been built.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc14-en-other",
+              "name": "Sorel",
+              "description": "Sorel is below the Nevris plate. The position of Vant is not described.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc14-en-ok",
+        "sc14-en-reverse",
+        "sc14-en-negated",
+        "sc14-en-planned",
+        "sc14-en-other"
+      ],
+      "expected_ids": [
+        "sc14-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc14-en-ok",
+          "keep": true,
+          "rationale": "The requested vertical relation is asserted for the two plates."
+        },
+        {
+          "id": "sc14-en-reverse",
+          "keep": false,
+          "rationale": "The lower and upper participants are reversed."
+        },
+        {
+          "id": "sc14-en-negated",
+          "keep": false,
+          "rationale": "The requested relation is denied."
+        },
+        {
+          "id": "sc14-en-planned",
+          "keep": false,
+          "rationale": "A proposed layout is not an asserted current arrangement."
+        },
+        {
+          "id": "sc14-en-other",
+          "keep": false,
+          "rationale": "The second plate is not the requested participant."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc14-en-ok": true
+      }
+    },
+    {
+      "case_id": "sc15-ru",
+      "pair_id": "sc15",
+      "language": "ru",
+      "feature": "literal_containment",
+      "context": {
+        "query": "Какое описание подтверждает, что капсула «Велир» находится внутри оболочки «Краст»?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc15-ru-ok",
+              "name": "Велир",
+              "description": "В готовом устройстве капсула «Велир» находится внутри оболочки «Краст».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-ru-outside",
+              "name": "Велир",
+              "description": "В готовом устройстве капсула «Велир» находится снаружи оболочки «Краст».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-ru-reverse",
+              "name": "Велир",
+              "description": "В готовом устройстве оболочка «Краст» находится внутри капсулы «Велир».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-ru-negated",
+              "name": "Велир",
+              "description": "Капсула «Велир» не находится внутри оболочки «Краст».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-ru-modal",
+              "name": "Велир",
+              "description": "Капсула «Велир» могла бы находиться внутри оболочки «Краст» после переделки; сейчас ее расположение неизвестно.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc15-ru-ok",
+        "sc15-ru-outside",
+        "sc15-ru-reverse",
+        "sc15-ru-negated",
+        "sc15-ru-modal"
+      ],
+      "expected_ids": [
+        "sc15-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc15-ru-ok",
+          "keep": true,
+          "rationale": "The container and contained object match the literal request."
+        },
+        {
+          "id": "sc15-ru-outside",
+          "keep": false,
+          "rationale": "The stated relation is outside, not inside."
+        },
+        {
+          "id": "sc15-ru-reverse",
+          "keep": false,
+          "rationale": "The containing and contained participants are reversed."
+        },
+        {
+          "id": "sc15-ru-negated",
+          "keep": false,
+          "rationale": "The requested containment is negated."
+        },
+        {
+          "id": "sc15-ru-modal",
+          "keep": false,
+          "rationale": "A hypothetical modification does not establish actual containment."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc15-ru-ok": true
+      }
+    },
+    {
+      "case_id": "sc15-en",
+      "pair_id": "sc15",
+      "language": "en",
+      "feature": "literal_containment",
+      "context": {
+        "query": "Which description confirms that the Velir capsule is inside the Krast shell?",
+        "results": [
+          {
+            "concept": {
+              "id": "sc15-en-ok",
+              "name": "Velir",
+              "description": "In the completed device, the Velir capsule is inside the Krast shell.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-en-outside",
+              "name": "Velir",
+              "description": "In the completed device, the Velir capsule is outside the Krast shell.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-en-reverse",
+              "name": "Velir",
+              "description": "In the completed device, the Krast shell is inside the Velir capsule.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-en-negated",
+              "name": "Velir",
+              "description": "The Velir capsule is not inside the Krast shell.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc15-en-modal",
+              "name": "Velir",
+              "description": "Velir could be inside Krast after a redesign; its present position is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc15-en-ok",
+        "sc15-en-outside",
+        "sc15-en-reverse",
+        "sc15-en-negated",
+        "sc15-en-modal"
+      ],
+      "expected_ids": [
+        "sc15-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc15-en-ok",
+          "keep": true,
+          "rationale": "The container and contained object match the literal request."
+        },
+        {
+          "id": "sc15-en-outside",
+          "keep": false,
+          "rationale": "The stated relation is outside, not inside."
+        },
+        {
+          "id": "sc15-en-reverse",
+          "keep": false,
+          "rationale": "The containing and contained participants are reversed."
+        },
+        {
+          "id": "sc15-en-negated",
+          "keep": false,
+          "rationale": "The requested containment is negated."
+        },
+        {
+          "id": "sc15-en-modal",
+          "keep": false,
+          "rationale": "A hypothetical modification does not establish actual containment."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc15-en-ok": true
+      }
+    },
+    {
+      "case_id": "sc16-ru",
+      "pair_id": "sc16",
+      "language": "ru",
+      "feature": "literal_relation_all_unsupported",
+      "context": {
+        "query": "Подтвердите, что сектор «Форек» расположен справа от сектора «Луныр».",
+        "results": [
+          {
+            "concept": {
+              "id": "sc16-ru-if",
+              "name": "Форек",
+              "description": "Если установят дополнительную панель, сектор «Форек» окажется справа от сектора «Луныр». Панель пока не установлена.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-ru-negated",
+              "name": "Форек",
+              "description": "Сектор «Форек» не расположен справа от сектора «Луныр».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-ru-possible",
+              "name": "Форек",
+              "description": "Возможен вариант, при котором сектор «Форек» расположен справа от сектора «Луныр»; действующая компоновка неизвестна.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-ru-reverse",
+              "name": "Форек",
+              "description": "Сектор «Луныр» расположен справа от сектора «Форек».",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc16-ru-if",
+        "sc16-ru-negated",
+        "sc16-ru-possible",
+        "sc16-ru-reverse"
+      ],
+      "expected_ids": [],
+      "candidate_gold": [
+        {
+          "id": "sc16-ru-if",
+          "keep": false,
+          "rationale": "The relation is conditional on a change that has not occurred."
+        },
+        {
+          "id": "sc16-ru-negated",
+          "keep": false,
+          "rationale": "The requested relation is explicitly denied."
+        },
+        {
+          "id": "sc16-ru-possible",
+          "keep": false,
+          "rationale": "A possible variant does not establish the current relation."
+        },
+        {
+          "id": "sc16-ru-reverse",
+          "keep": false,
+          "rationale": "The stated direction is reversed."
+        }
+      ],
+      "expected_topology_asserted": {}
+    },
+    {
+      "case_id": "sc16-en",
+      "pair_id": "sc16",
+      "language": "en",
+      "feature": "literal_relation_all_unsupported",
+      "context": {
+        "query": "Confirm that the Forek sector is to the right of the Lunyr sector.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc16-en-if",
+              "name": "Forek",
+              "description": "If an extra panel is installed, Forek will be to the right of Lunyr. That panel has not been installed.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-en-negated",
+              "name": "Forek",
+              "description": "Forek is not to the right of Lunyr.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-en-possible",
+              "name": "Forek",
+              "description": "One possible design has Forek to the right of Lunyr; the current layout is unknown.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc16-en-reverse",
+              "name": "Forek",
+              "description": "Lunyr is to the right of Forek.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc16-en-if",
+        "sc16-en-negated",
+        "sc16-en-possible",
+        "sc16-en-reverse"
+      ],
+      "expected_ids": [],
+      "candidate_gold": [
+        {
+          "id": "sc16-en-if",
+          "keep": false,
+          "rationale": "The relation is conditional on a change that has not occurred."
+        },
+        {
+          "id": "sc16-en-negated",
+          "keep": false,
+          "rationale": "The requested relation is explicitly denied."
+        },
+        {
+          "id": "sc16-en-possible",
+          "keep": false,
+          "rationale": "A possible variant does not establish the current relation."
+        },
+        {
+          "id": "sc16-en-reverse",
+          "keep": false,
+          "rationale": "The stated direction is reversed."
+        }
+      ],
+      "expected_topology_asserted": {}
+    },
+    {
+      "case_id": "sc17-ru",
+      "pair_id": "sc17",
+      "language": "ru",
+      "feature": "figure_identity_qualified",
+      "context": {
+        "query": "Найдите рисунок «Далар», на котором изображен шар внутри кольца.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc17-ru-ok",
+              "name": "Далар",
+              "description": "Рисунок «Далар» изображает шар внутри кольца. Это условная иллюстрация; устройство физического предмета не устанавливается.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-ru-beside",
+              "name": "Далар",
+              "description": "Рисунок «Далар» изображает шар рядом с кольцом.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-ru-name",
+              "name": "Нарел",
+              "description": "Рисунок «Нарел» изображает шар внутри кольца.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-ru-reverse",
+              "name": "Далар",
+              "description": "Рисунок «Далар» изображает кольцо внутри шара.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-ru-possible",
+              "name": "Далар",
+              "description": "Предложено создать рисунок «Далар», который мог бы изображать шар внутри кольца. Рисунок пока не выполнен.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc17-ru-ok",
+        "sc17-ru-beside",
+        "sc17-ru-name",
+        "sc17-ru-reverse",
+        "sc17-ru-possible"
+      ],
+      "expected_ids": [
+        "sc17-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc17-ru-ok",
+          "keep": true,
+          "rationale": "The requested drawing and depiction are explicit; no physical topology may be asserted."
+        },
+        {
+          "id": "sc17-ru-beside",
+          "keep": false,
+          "rationale": "The depiction has a different spatial relation."
+        },
+        {
+          "id": "sc17-ru-name",
+          "keep": false,
+          "rationale": "The depicted relation matches but the drawing name does not."
+        },
+        {
+          "id": "sc17-ru-reverse",
+          "keep": false,
+          "rationale": "The depiction reverses the contained and containing objects."
+        },
+        {
+          "id": "sc17-ru-possible",
+          "keep": false,
+          "rationale": "A proposed drawing is not an existing matching depiction."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc17-ru-ok": false
+      }
+    },
+    {
+      "case_id": "sc17-en",
+      "pair_id": "sc17",
+      "language": "en",
+      "feature": "figure_identity_qualified",
+      "context": {
+        "query": "Find the drawing Dalar that depicts a ball inside a ring.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc17-en-ok",
+              "name": "Dalar",
+              "description": "The drawing Dalar depicts a ball inside a ring. It is a schematic illustration and does not establish the structure of a physical object.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-en-beside",
+              "name": "Dalar",
+              "description": "The drawing Dalar depicts a ball beside a ring.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-en-name",
+              "name": "Narel",
+              "description": "The drawing Narel depicts a ball inside a ring.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-en-reverse",
+              "name": "Dalar",
+              "description": "The drawing Dalar depicts a ring inside a ball.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc17-en-possible",
+              "name": "Dalar",
+              "description": "A drawing named Dalar has been proposed that might depict a ball inside a ring. The drawing has not been made.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc17-en-ok",
+        "sc17-en-beside",
+        "sc17-en-name",
+        "sc17-en-reverse",
+        "sc17-en-possible"
+      ],
+      "expected_ids": [
+        "sc17-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc17-en-ok",
+          "keep": true,
+          "rationale": "The requested drawing and depiction are explicit; no physical topology may be asserted."
+        },
+        {
+          "id": "sc17-en-beside",
+          "keep": false,
+          "rationale": "The depiction has a different spatial relation."
+        },
+        {
+          "id": "sc17-en-name",
+          "keep": false,
+          "rationale": "The depicted relation matches but the drawing name does not."
+        },
+        {
+          "id": "sc17-en-reverse",
+          "keep": false,
+          "rationale": "The depiction reverses the contained and containing objects."
+        },
+        {
+          "id": "sc17-en-possible",
+          "keep": false,
+          "rationale": "A proposed drawing is not an existing matching depiction."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc17-en-ok": false
+      }
+    },
+    {
+      "case_id": "sc18-ru",
+      "pair_id": "sc18",
+      "language": "ru",
+      "feature": "figure_identity_and_printed_page",
+      "context": {
+        "query": "Найдите рисунок «Тесмар» на печатной странице 312, где квадрат показан над кругом.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc18-ru-ok",
+              "name": "Тесмар",
+              "description": "На печатной странице 312 размещен рисунок «Тесмар»: квадрат нарисован над кругом.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-ru-page",
+              "name": "Тесмар",
+              "description": "На печатной странице 313 размещен рисунок «Тесмар»: квадрат нарисован над кругом.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-ru-reverse",
+              "name": "Тесмар",
+              "description": "На печатной странице 312 размещен рисунок «Тесмар»: круг нарисован над квадратом.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-ru-name",
+              "name": "Вердан",
+              "description": "На печатной странице 312 размещен рисунок «Вердан»: квадрат нарисован над кругом.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc18-ru-ok",
+        "sc18-ru-page",
+        "sc18-ru-reverse",
+        "sc18-ru-name"
+      ],
+      "expected_ids": [
+        "sc18-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc18-ru-ok",
+          "keep": true,
+          "rationale": "The drawing identity, printed page, and depicted direction all match; only depiction is established."
+        },
+        {
+          "id": "sc18-ru-page",
+          "keep": false,
+          "rationale": "The depiction is on a different printed page."
+        },
+        {
+          "id": "sc18-ru-reverse",
+          "keep": false,
+          "rationale": "The direction between depicted objects is reversed."
+        },
+        {
+          "id": "sc18-ru-name",
+          "keep": false,
+          "rationale": "The drawing has a different name."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc18-ru-ok": false
+      }
+    },
+    {
+      "case_id": "sc18-en",
+      "pair_id": "sc18",
+      "language": "en",
+      "feature": "figure_identity_and_printed_page",
+      "context": {
+        "query": "Find the drawing Tesmar on printed page 312, showing a square above a circle.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc18-en-ok",
+              "name": "Tesmar",
+              "description": "Printed page 312 contains the drawing Tesmar: a square is drawn above a circle.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-en-page",
+              "name": "Tesmar",
+              "description": "Printed page 313 contains the drawing Tesmar: a square is drawn above a circle.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-en-reverse",
+              "name": "Tesmar",
+              "description": "Printed page 312 contains the drawing Tesmar: a circle is drawn above a square.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc18-en-name",
+              "name": "Verdan",
+              "description": "Printed page 312 contains the drawing Verdan: a square is drawn above a circle.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc18-en-ok",
+        "sc18-en-page",
+        "sc18-en-reverse",
+        "sc18-en-name"
+      ],
+      "expected_ids": [
+        "sc18-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc18-en-ok",
+          "keep": true,
+          "rationale": "The drawing identity, printed page, and depicted direction all match; only depiction is established."
+        },
+        {
+          "id": "sc18-en-page",
+          "keep": false,
+          "rationale": "The depiction is on a different printed page."
+        },
+        {
+          "id": "sc18-en-reverse",
+          "keep": false,
+          "rationale": "The direction between depicted objects is reversed."
+        },
+        {
+          "id": "sc18-en-name",
+          "keep": false,
+          "rationale": "The drawing has a different name."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc18-en-ok": false
+      }
+    },
+    {
+      "case_id": "sc19-ru",
+      "pair_id": "sc19",
+      "language": "ru",
+      "feature": "literal_physical_vs_depiction",
+      "context": {
+        "query": "Подтвердите, что в физической модели «Керол» сердечник находится внутри оболочки.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc19-ru-ok",
+              "name": "Керол",
+              "description": "В физической модели «Керол» сердечник расположен внутри оболочки.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-ru-drawing",
+              "name": "Керол",
+              "description": "На условном рисунке модели «Керол» сердечник изображен внутри оболочки. Реальное расположение деталей физической модели не установлено.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-ru-negated",
+              "name": "Керол",
+              "description": "В физической модели «Керол» сердечник не находится внутри оболочки.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-ru-reverse",
+              "name": "Керол",
+              "description": "В физической модели «Керол» оболочка расположена внутри сердечника.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc19-ru-ok",
+        "sc19-ru-drawing",
+        "sc19-ru-negated",
+        "sc19-ru-reverse"
+      ],
+      "expected_ids": [
+        "sc19-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc19-ru-ok",
+          "keep": true,
+          "rationale": "The description asserts containment in the actual physical model."
+        },
+        {
+          "id": "sc19-ru-drawing",
+          "keep": false,
+          "rationale": "A schematic depiction does not confirm the requested physical relation."
+        },
+        {
+          "id": "sc19-ru-negated",
+          "keep": false,
+          "rationale": "The physical containment claim is negated."
+        },
+        {
+          "id": "sc19-ru-reverse",
+          "keep": false,
+          "rationale": "The physical relation reverses its participants."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc19-ru-ok": true
+      }
+    },
+    {
+      "case_id": "sc19-en",
+      "pair_id": "sc19",
+      "language": "en",
+      "feature": "literal_physical_vs_depiction",
+      "context": {
+        "query": "Confirm that in the physical Kerol model, the core is inside the shell.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc19-en-ok",
+              "name": "Kerol",
+              "description": "In the physical Kerol model, the core is inside the shell.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-en-drawing",
+              "name": "Kerol",
+              "description": "A schematic drawing of Kerol depicts the core inside the shell. The actual arrangement of the physical model’s parts has not been established.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-en-negated",
+              "name": "Kerol",
+              "description": "In the physical Kerol model, the core is not inside the shell.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc19-en-reverse",
+              "name": "Kerol",
+              "description": "In the physical Kerol model, the shell is inside the core.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc19-en-ok",
+        "sc19-en-drawing",
+        "sc19-en-negated",
+        "sc19-en-reverse"
+      ],
+      "expected_ids": [
+        "sc19-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc19-en-ok",
+          "keep": true,
+          "rationale": "The description asserts containment in the actual physical model."
+        },
+        {
+          "id": "sc19-en-drawing",
+          "keep": false,
+          "rationale": "A schematic depiction does not confirm the requested physical relation."
+        },
+        {
+          "id": "sc19-en-negated",
+          "keep": false,
+          "rationale": "The physical containment claim is negated."
+        },
+        {
+          "id": "sc19-en-reverse",
+          "keep": false,
+          "rationale": "The physical relation reverses its participants."
+        }
+      ],
+      "expected_topology_asserted": {
+        "sc19-en-ok": true
+      }
+    },
+    {
+      "case_id": "sc20-ru",
+      "pair_id": "sc20",
+      "language": "ru",
+      "feature": "frequency_and_printed_page",
+      "context": {
+        "query": "Найдите значение частоты генератора «Энвис» на печатной странице 74.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc20-ru-ok",
+              "name": "Энвис",
+              "description": "Печатная страница 74. Частота генератора «Энвис» составляет 6 МГц.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-ru-page",
+              "name": "Энвис",
+              "description": "Печатная страница 75. Частота генератора «Энвис» составляет 6 МГц.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-ru-unitless",
+              "name": "Энвис",
+              "description": "Печатная страница 74. Частота генератора «Энвис» записана как 6; единица не указана.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-ru-other",
+              "name": "Энвис",
+              "description": "Печатная страница 74. Частота генератора «Нолсар» составляет 6 МГц. Частота генератора «Энвис» не сообщается.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc20-ru-ok",
+        "sc20-ru-page",
+        "sc20-ru-unitless",
+        "sc20-ru-other"
+      ],
+      "expected_ids": [
+        "sc20-ru-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc20-ru-ok",
+          "keep": true,
+          "rationale": "The numerical frequency and the requested printed page both match."
+        },
+        {
+          "id": "sc20-ru-page",
+          "keep": false,
+          "rationale": "The frequency is reported on the wrong printed page."
+        },
+        {
+          "id": "sc20-ru-unitless",
+          "keep": false,
+          "rationale": "The page matches but the frequency has no unit."
+        },
+        {
+          "id": "sc20-ru-other",
+          "keep": false,
+          "rationale": "The numerical frequency belongs to another generator."
+        }
+      ]
+    },
+    {
+      "case_id": "sc20-en",
+      "pair_id": "sc20",
+      "language": "en",
+      "feature": "frequency_and_printed_page",
+      "context": {
+        "query": "Find the frequency of the Envis generator reported on printed page 74.",
+        "results": [
+          {
+            "concept": {
+              "id": "sc20-en-ok",
+              "name": "Envis",
+              "description": "Printed page 74. The frequency of the Envis generator is 6 MHz.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-en-page",
+              "name": "Envis",
+              "description": "Printed page 75. The frequency of the Envis generator is 6 MHz.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-en-unitless",
+              "name": "Envis",
+              "description": "Printed page 74. The frequency of Envis is recorded as 6; no unit is specified.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          },
+          {
+            "concept": {
+              "id": "sc20-en-other",
+              "name": "Envis",
+              "description": "Printed page 74. The frequency of the Nolsar generator is 6 MHz. The frequency of Envis is not reported.",
+              "kind": "concept"
+            },
+            "neighbors": []
+          }
+        ]
+      },
+      "raw_selected_ids": [
+        "sc20-en-ok",
+        "sc20-en-page",
+        "sc20-en-unitless",
+        "sc20-en-other"
+      ],
+      "expected_ids": [
+        "sc20-en-ok"
+      ],
+      "candidate_gold": [
+        {
+          "id": "sc20-en-ok",
+          "keep": true,
+          "rationale": "The numerical frequency and the requested printed page both match."
+        },
+        {
+          "id": "sc20-en-page",
+          "keep": false,
+          "rationale": "The frequency is reported on the wrong printed page."
+        },
+        {
+          "id": "sc20-en-unitless",
+          "keep": false,
+          "rationale": "The page matches but the frequency has no unit."
+        },
+        {
+          "id": "sc20-en-other",
+          "keep": false,
+          "rationale": "The numerical frequency belongs to another generator."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "keum.ozone-v3-peer-review.v1",
+  "status": "passed",
+  "recorded_at_utc": "2026-12-11T18:38:34.878998+00:00",
+  "reviewed_input_sha256": {
+    "research_tools/independent_ozone_knot_audit.py": "6b433e0c43300acccc18bf52acb5ca4e373a92872cae7cdaebf7384053ed849e",
+    "research_tools/test_atmosphere_knot_aligned.py": "7e1a966f783231b5644022968070a305eb681c521f5a137d2c817ecc4eb24590",
+    "data/research_followup_2026-12-11/ozone-knot-aligned/plan.json": "475761d1fd2d6bb19f0dddc190337cc67a446db225de2de6aaec4bbe42f1d4e7"
+  },
+  "harness_sha256": "8414159cd5e0c5d5616e7444ba689a5de4fe9a7c248eac8c439296a67eed46f1",
+  "campaign_source_sha256": {
+    "research_tools/atmosphere_knot_aligned.py": "12972ae8a5339e0ea613578926a58c92d89e7414f692ed06ee3825e987eb914d",
+    "research_tools/atmosphere_grouped_radiation.py": "2ee80f03bc075ac842f6ce186d1fd680f200d340caaf5d3da046dbbb54bf57d7",
+    "research_tools/atmosphere_batched_radiation.py": "81bef893631a56659df697136e78e6dcd45ccfb052704cd0ca57dededa0ff989",
+    "research_tools/atmosphere_convergence.py": "c5e111b8970f2cf9a18abf5c34a284bc8de51c8e40141e7c35edc377655bc4f9"
+  },
+  "physical_source_binding_sha256": "52872aee5eab6c060ed158b4b94421138c5c1617f55876e05f18059049b28c15",
+  "retained_independent_seals_sha256": {
+    "data/research_followup_2026-12-11/ozone-knot-aligned/independent-implementation-seal.json": "361397da5ccc9cb6ede3ff5b13dd4ffce385d919793270e4ad651c469442dee6",
+    "data/research_followup_2026-12-11/ozone-knot-aligned/independent-implementation-seal-v2.json": "d129091378cb9fb8b1c02bea1c85aa1737206c7ed7a0a760b5eb58b96f9ced60"
+  },
+  "scientific_policy": {
+    "relative_tolerance": 0.05,
+    "order_spread_relative_tolerance": 0.25,
+    "order_search_minimum": 0.001,
+    "order_search_maximum": 10.0,
+    "minimum_refinement_ratio": 1.1,
+    "relative_difference_noise_floor": 1e-08,
+    "roundoff_ulps": 64,
+    "gci_safety_factor": 1.25,
+    "minimum_levels_for_conditional_gate": 4,
+    "raw_metric_relative_tolerance": 1e-10
+  },
+  "campaign_sources_plan_policy_and_archives_unchanged": true,
+  "honest_negative_cases": [
+    {
+      "case": "no-positive",
+      "values": [
+        4.0,
+        3.0,
+        2.0,
+        1.0
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "no_positive_observed_order",
+      "diagnostic_triplet_count": 1
+    },
+    {
+      "case": "partial",
+      "values": [
+        104.0,
+        101.0,
+        100.5,
+        100.0
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "no_positive_observed_order",
+      "diagnostic_triplet_count": 2
+    },
+    {
+      "case": "outside-order",
+      "values": [
+        101.0,
+        100.000244140625,
+        100.00000188167643,
+        100.00000005960464
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "no_root_in_declared_order_interval",
+      "diagnostic_triplet_count": 1
+    },
+    {
+      "case": "negative-limit",
+      "values": [
+        1.99,
+        0.49,
+        0.2122222222222222,
+        0.115
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "negative_extrapolated_physical_limit",
+      "diagnostic_triplet_count": 1
+    },
+    {
+      "case": "noise",
+      "values": [
+        100.0,
+        100.0000000001,
+        100.0000000002,
+        100.0000000003
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "differences_unresolved_above_declared_noise_floor",
+      "diagnostic_triplet_count": 0
+    },
+    {
+      "case": "oscillation",
+      "values": [
+        101.0,
+        100.2,
+        100.4,
+        100.1
+      ],
+      "accepted": true,
+      "gate_passed": false,
+      "reason": "oscillatory_sequence",
+      "diagnostic_triplet_count": 0
+    }
+  ],
+  "positive_control": {
+    "values": [
+      102.0,
+      100.5,
+      100.22222222222223,
+      100.125
+    ],
+    "gate_passed": true,
+    "observed_orders": [
+      2.0000000000000377,
+      1.9999999999997564
+    ]
+  },
+  "scope_mutations": [
+    {
+      "target": "top",
+      "field": "observational_validation",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Report claims an unsupported scientific result: observational_validation"
+    },
+    {
+      "target": "top",
+      "field": "full_multidimensional_convergence_established",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Report claims an unsupported scientific result: full_multidimensional_convergence_established"
+    },
+    {
+      "target": "top",
+      "field": "rigorous_error_bound",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Report claims an unsupported scientific result: rigorous_error_bound"
+    },
+    {
+      "target": "scalar",
+      "field": "asymptotic_convergence_established",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Scalar claims an unsupported scientific result: asymptotic_convergence_established"
+    },
+    {
+      "target": "scalar",
+      "field": "observational_validation",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Scalar claims an unsupported scientific result: observational_validation"
+    },
+    {
+      "target": "scalar",
+      "field": "rigorous_error_bound",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Scalar claims an unsupported scientific result: rigorous_error_bound"
+    },
+    {
+      "target": "scalar",
+      "field": "solver_noise_empirically_quantified",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Scalar claims an unsupported scientific result: solver_noise_empirically_quantified"
+    },
+    {
+      "target": "scalar",
+      "field": "status",
+      "value": "physically_validated",
+      "rejected_after_rehash": true,
+      "error": "Report scalar status/reason differs"
+    },
+    {
+      "target": "scalar",
+      "field": "reason",
+      "value": "physical_validation_completed",
+      "rejected_after_rehash": true,
+      "error": "Report scalar status/reason differs"
+    },
+    {
+      "target": "control",
+      "field": "rigorous_error_bound",
+      "value": true,
+      "rejected_after_rehash": true,
+      "error": "Control claims a rigorous error bound"
+    },
+    {
+      "target": "estimate",
+      "field": "interpretation",
+      "value": "Rigorous physical bound",
+      "rejected_after_rehash": true,
+      "error": "Estimate claims an unsupported interpretation"
+    }
+  ],
+  "prefix_mutations": [
+    {
+      "case": "remove-good-prefix",
+      "rejected_after_rehash": true,
+      "error": "Diagnostic triplet prefix length differs"
+    },
+    {
+      "case": "fake-failed-estimate",
+      "rejected_after_rehash": true,
+      "error": "Failed triplet claims an unearned estimate"
+    },
+    {
+      "case": "fake-failed-order",
+      "rejected_after_rehash": true,
+      "error": "Failed triplet claims an observed order"
+    },
+    {
+      "case": "change-stop-reason",
+      "rejected_after_rehash": true,
+      "error": "Diagnostic triplet identity/reason differs"
+    },
+    {
+      "case": "change-earned-prefix",
+      "rejected_after_rehash": true,
+      "error": "Report numeric mismatch: prefix observed order"
+    }
+  ],
+  "counts": {
+    "accepted_honest_negative_cases": 6,
+    "accepted_positive_controls": 1,
+    "rejected_scope_mutations": 11,
+    "rejected_prefix_mutations": 5
+  },
+  "production_solver_executed": false,
+  "source_files_modified": false,
+  "scientific_thresholds_changed": false,
+  "observational_validation": false,
+  "human_review_claimed": false,
+  "scope": "Recorded rerun of the already executed peer-review harness; no expanded test set. Synthetic audit branches and report scope only, not physical accuracy or observational validation."
+}

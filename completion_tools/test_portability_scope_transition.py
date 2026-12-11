@@ -11,7 +11,7 @@ from unittest import mock
 
 from completion_tools import portability_scope_transition as transition
 from completion_tools import portability_revision_transition as revision
-from completion_tools import scope
+from completion_tools import scope, failure_followup_transition
 
 
 class PortabilityScopeTransitionTests(unittest.TestCase):
@@ -120,7 +120,7 @@ class PortabilityScopeTransitionTests(unittest.TestCase):
         actual = scope.original_input_files(transition.ROOT)
         for name, expected in transition.IMMUTABLE_FILES_SHA256.items():
             self.assertEqual(actual[name], expected)
-        self.assertEqual(scope.EXTENSION.as_posix(), transition.NEW_SCOPE)
+        self.assertEqual(scope.EXTENSION.as_posix(), failure_followup_transition.NEW_SCOPE)
         self.assertNotEqual(scope.EXTENSION.as_posix(), transition.PREVIOUS_SCOPE)
 
     def frozen_manifest_fixture(self):
@@ -128,7 +128,7 @@ class PortabilityScopeTransitionTests(unittest.TestCase):
                     "source_digest_sha256": transition.digest(self.current),
                     "original_inputs_sha256": dict(transition.IMMUTABLE_FILES_SHA256),
                     "new_source_files": [self.added]}
-        target = self.root / scope.EXTENSION
+        target = self.root / transition.NEW_SCOPE
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(manifest), encoding="utf-8")
         return manifest
@@ -136,7 +136,8 @@ class PortabilityScopeTransitionTests(unittest.TestCase):
     def verify_with_scope_fixture(self, manifest):
         # The existing scope verifier has separate byte-scope tests. This fixture
         # exercises the additional binding to the exact 438-source composition.
-        with mock.patch.object(scope, "verify_byte_scope", return_value=(manifest, {})), \
+        with mock.patch.object(scope, "EXTENSION", Path(transition.NEW_SCOPE)), \
+                mock.patch.object(scope, "verify_byte_scope", return_value=(manifest, {})), \
                 mock.patch.object(scope, "source_files", return_value=self.current):
             return transition.verify(self.root)
 
@@ -312,7 +313,7 @@ class PortabilityRevisionTransitionTests(unittest.TestCase):
         for name, expected in {**self.previous["original_inputs_sha256"],
                                **revision.IMMUTABLE_FILES_SHA256}.items():
             self.assertEqual(actual[name], expected)
-        self.assertEqual(scope.EXTENSION.as_posix(), revision.NEW_SCOPE)
+        self.assertEqual(scope.EXTENSION.as_posix(), failure_followup_transition.NEW_SCOPE)
         self.assertEqual(transition.NEW_SCOPE, revision.NEW_SCOPE)
         self.assertNotEqual(revision.NEW_SCOPE, revision.PREVIOUS_SCOPE)
 
@@ -321,13 +322,14 @@ class PortabilityRevisionTransitionTests(unittest.TestCase):
                     "source_digest_sha256": revision.digest(self.current),
                     "original_inputs_sha256": revision.original_input_bindings(self.root, self.current),
                     "new_source_files": [self.added]}
-        target = self.root / scope.EXTENSION
+        target = self.root / revision.NEW_SCOPE
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(manifest), encoding="utf-8")
         return manifest
 
     def verify_with_scope_fixture(self, manifest):
-        with mock.patch.object(scope, "verify_byte_scope", return_value=(manifest, {})), \
+        with mock.patch.object(scope, "EXTENSION", Path(revision.NEW_SCOPE)), \
+                mock.patch.object(scope, "verify_byte_scope", return_value=(manifest, {})), \
                 mock.patch.object(scope, "source_files", return_value=self.current):
             return revision.verify(self.root)
 

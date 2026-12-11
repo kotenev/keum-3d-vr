@@ -1,0 +1,71 @@
+{
+  "schema": "keum.ozone-interrupted-execution-recovery.v1",
+  "recorded_at_utc": "2026-12-11T16:58:13.560041+00:00",
+  "reason": "Prior task session ended before these calculations emitted receipts. Incomplete progress logs had not changed for approximately one hour; no resumable numerical checkpoint was produced. Logs preserved byte-for-byte; completed r1/r2 full fields verified and retained. Remaining planned calculations restart from unchanged declared initial conditions.",
+  "plan_sha256": "6546f059701c735d98054861fc6944fc40e36deabb94c8dbbf390f983f823a8d",
+  "sources_unchanged": true,
+  "scientific_criteria_unchanged": true,
+  "archived_progress": [
+    {
+      "task": "r3_height",
+      "sha256": "580f4d5ad502cd4f94043a45f5ef3d1de07d6e13f09b45ba8fd14d078c9ff781",
+      "bytes": 3161,
+      "source_mtime_epoch": 1797004675.1828282,
+      "last_event": {
+        "elapsed_seconds": 658.837327106,
+        "phase": "radiation",
+        "fraction": 0.625,
+        "message": "Пересчёт спектра по текущему составу"
+      },
+      "archived_path": "interrupted-attempt-2026-12-11/progress/r3_height.jsonl"
+    },
+    {
+      "task": "r3_ode-control",
+      "sha256": "dca24f1d3b40e9c7c484da4d78ec4ced94fdc4d27e4d95c0dde108e836654356",
+      "bytes": 1719,
+      "source_mtime_epoch": 1797004683.4229698,
+      "last_event": {
+        "elapsed_seconds": 377.7805873550001,
+        "phase": "chemistry",
+        "fraction": 0.25,
+        "message": "Перенос, спектр и химические реакции"
+      },
+      "archived_path": "interrupted-attempt-2026-12-11/progress/r3_ode-control.jsonl"
+    },
+    {
+      "task": "r4_height",
+      "sha256": "d77b2900b132cd57f884937dccec50fc0fc1429ae29b78362b9507dadbc8e16b",
+      "bytes": 4011,
+      "source_mtime_epoch": 1797004647.6103563,
+      "last_event": {
+        "elapsed_seconds": 1215.353805123,
+        "phase": "chemistry",
+        "fraction": 0.75,
+        "message": "Перенос, спектр и химические реакции"
+      },
+      "archived_path": "interrupted-attempt-2026-12-11/progress/r4_height.jsonl"
+    },
+    {
+      "task": "r4_time-control",
+      "sha256": "32663208e2d0bc9f2209a757986a8de7a3535247aabbbc0bb0a58ccf34825cad",
+      "bytes": 4022,
+      "source_mtime_epoch": 1797004638.0301948,
+      "last_event": {
+        "elapsed_seconds": 1205.774509366,
+        "phase": "chemistry",
+        "fraction": 0.375,
+        "message": "Перенос, спектр и химические реакции"
+      },
+      "archived_path": "interrupted-attempt-2026-12-11/progress/r4_time-control.jsonl"
+    }
+  ],
+  "worker_count": 5,
+  "pending_tasks": [
+    "r4_time-control",
+    "r3_time-control",
+    "r4_ode-control",
+    "r4_height",
+    "r3_ode-control",
+    "r3_height"
+  ]
+}

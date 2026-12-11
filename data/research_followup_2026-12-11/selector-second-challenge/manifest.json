@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-11T15:47:46.778440+00:00",
+  "suite_id": "selector-second-author-challenge-2026-12-11",
+  "authorship": "second AI author; not a human-independent holdout; zero new LLM calls",
+  "suite_sha256": "432fad271301b29d3058152cd6d1f087ed8a1451f8ee9ac8d247611d391073a3",
+  "primary_result": "results-compatible.json",
+  "technical_failure_result_excluded_from_scores": "results.json",
+  "case_count": 40,
+  "language_pairs": 20,
+  "candidates": 172,
+  "positives": 36,
+  "negatives": 136,
+  "summary": {
+    "v2_exact": 0,
+    "v3_exact": 0,
+    "v3_after_synthetic_retrieval_exact": 0,
+    "strict_acceptance": false,
+    "runtime_exceptions_on_compatible_input": 0,
+    "synthetic_positive_retrieval": {
+      "retrieved": 36,
+      "total": 36
+    }
+  },
+  "scope": "Only the original sealed synthetic cases. Once disclosed, use as regression evidence, not as a fresh hidden holdout.",
+  "source_policy": "No production source edits. Runtime dependency byte identity preserved; unrelated concurrent bibliography changes are disclosed in the per-run amendment.",
+  "verification_command": "PYTHONDONTWRITEBYTECODE=1 python data/research_followup_2026-12-11/selector-second-challenge/evaluate.py --verify-seal",
+  "reproduction_command": "PYTHONDONTWRITEBYTECODE=1 python data/research_followup_2026-12-11/selector-second-challenge/evaluate.py --output data/research_followup_2026-12-11/selector-second-challenge/results-rerun.json --require-pass",
+  "expected_reproduction_exit_code_for_frozen_source": 2,
+  "files": {
+    "REPORT.md": {
+      "sha256": "b9cc9a8f73d35bfd123efe62e795e3edec16ffa4de6f817185267dcf9ed4c950",
+      "bytes": 19889,
+      "role": "Methodology, outcomes, limitations and reproduction commands"
+    },
+    "artifact-validation.json": {
+      "sha256": "e04859fe05a8879da563d1a90605b8d7bac77ed730c27b373e3da872cf4f7f54",
+      "bytes": 980,
+      "role": "Checks that semantics and gold were unchanged by schema normalization"
+    },
+    "evaluate.py": {
+      "sha256": "e54a3e109fd90d72a8db67bba570e4699983c28162595e34dcfc49756ac76469",
+      "bytes": 12976,
+      "role": "Standalone compatible-input evaluator; label=name alias only"
+    },
+    "evaluate_initial.py": {
+      "sha256": "0743b5063b332d24d23ee6bc2cddb2ea4c5d35d180ebd88a8d4b02a5aae45b2f",
+      "bytes": 12623,
+      "role": "Exact bytes of the initial schema-incompatible evaluator"
+    },
+    "input-compatibility-amendment.json": {
+      "sha256": "34db0566dc45d3acbf19c3e1c3cd907251f35cdecef4c0b34b58667d26523aba",
+      "bytes": 868,
+      "role": "Recorded schema-only change before compatible execution"
+    },
+    "output-diagnostics.json": {
+      "sha256": "b8200caa0196e5bc2875c4cf65ecbdb27d5c815b1365554978e5dd4a5e03d3d8",
+      "bytes": 56487,
+      "role": "Compact extraction of returned policy fields; no implementation analysis"
+    },
+    "results-compatible-pre-execution-amendment.json": {
+      "sha256": "eca556b45900c76777d736dd485b51ff920aa0bbb246d852f60f82bfbbf15a13",
+      "bytes": 3466,
+      "role": "Compatible run runtime source inventory and concurrent-change disclosure before policy execution"
+    },
+    "results-compatible.json": {
+      "sha256": "e3a9363ce536cbdb8b276b8f46235555e0c57f817163892adfea5f7b7ba66999",
+      "bytes": 1183453,
+      "role": "Primary raw policy outputs, retrieval outputs and sealed-gold scores"
+    },
+    "results-pre-execution-amendment.json": {
+      "sha256": "a93a4971e98411cff6efacd25807bbc094863c480115f73fb655f3418f62f403",
+      "bytes": 2800,
+      "role": "Initial run source-boundary amendment before policy execution"
+    },
+    "results.json": {
+      "sha256": "2ff882160c0f6be2133859e1bfe22dc7197ae8b0e419f15833f0f2c1eab7121f",
+      "bytes": 489221,
+      "role": "Preserved technical failure, excluded from selector-quality scores"
+    },
+    "run-compatible.stdout.json": {
+      "sha256": "554d47114f82fc8ad70ab5acff3d97eda21ab3cc1a4b2ddc3feaef932073701d",
+      "bytes": 13360,
+      "role": "Console summary from the primary compatible execution"
+    },
+    "runtime_source_hashes_after.json": {
+      "sha256": "eb1d592684c6735332a2eea3a8bdc398ace36056496c2963d350a8e50f3dcca8",
+      "bytes": 1798,
+      "role": "Observed executed project modules after compatible execution"
+    },
+    "runtime_source_hashes_before.json": {
+      "sha256": "eb1d592684c6735332a2eea3a8bdc398ace36056496c2963d350a8e50f3dcca8",
+      "bytes": 1798,
+      "role": "Observed executed project modules before compatible execution"
+    },
+    "seal.json": {
+      "sha256": "370d6419c19ab2afae6096c86174187cb90851077358ab490d2e2bed0cca7d7c",
+      "bytes": 717,
+      "role": "Original pre-execution seal"
+    },
+    "source_hashes_after.json": {
+      "sha256": "b6067b3c74792af308a1304ebf7e4c2224f7a82d77ff8b66e5627a3ff4d2ed2a",
+      "bytes": 34889,
+      "role": "Post-compatible-execution inventory for the same 223 paths"
+    },
+    "source_hashes_before.json": {
+      "sha256": "58cbd74b205ab55661415379c9b417eaab6be35bdfaa8e82a6de991e3987de15",
+      "bytes": 34889,
+      "role": "Original 223-file context inventory"
+    },
+    "suite.json": {
+      "sha256": "432fad271301b29d3058152cd6d1f087ed8a1451f8ee9ac8d247611d391073a3",
+      "bytes": 110212,
+      "role": "Immutable original authored text, labels and rationales"
+    },
+    "suite.sha256": {
+      "sha256": "8ec249cb4edc904a4fe6df2b7e906390513f8ce60957282c637b11184a9843fd",
+      "bytes": 77,
+      "role": "Original suite digest"
+    }
+  },
+  "manifest_note": "This manifest intentionally does not recursively hash itself. manifest.sha256 seals these manifest bytes."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "keum.input-seal-implementation-review.v1",
+  "reviewer_kind": "AI_assisted_separate_review",
+  "human_review": false,
+  "found_gap": "new research inputs and the executable evaluator under data were not included in the successor scope",
+  "remediation": "append-only manifest binds complete follow-up inputs and publication figures before source freeze",
+  "historical_input_bindings_preserved": 1791,
+  "current_source_count": 468,
+  "source_sha256": {
+    "completion_tools/failure_followup_transition.py": "2c04f0382be8dda0d8637416eb124f5a523039d796b9527faa9e13a673f1be4d",
+    "completion_tools/test_failure_followup_transition.py": "66b55c617e8fd0278da7be0e280ca937a09c9d0fcd98a76d46e5db1e70221dce",
+    "completion_tools/scope.py": "5440199ec22c36b91630f0bc6c7d1a1d472e75ebf526939d49aecc5dce364104"
+  },
+  "targeted_transition_tests": {
+    "tests": 26,
+    "passed": 26
+  },
+  "before_seal_combined_tests": {
+    "tests": 53,
+    "passed": 52,
+    "errors": 1,
+    "reason": "required final input manifest not yet created while O3 writes are active"
+  },
+  "acceptance_gate_not_skipped": true,
+  "required_next_step": "after all O3 results and figures: seal-inputs, source freeze, repeat every full scope test and verify",
+  "new_human_approvals": 0
+}

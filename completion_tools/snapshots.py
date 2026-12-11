@@ -30,6 +30,19 @@ INVENTORY_SHA256 = {
     "main": "d86db5c646fc0f5878fba7d702a85d692d61b940a501fdda780e9e00b58641a2",
     "selector": "409d2e1e2eec1cfac7289d8f9f5d885dfef49bd8da639c103abbc34c98219dd5",
 }
+# These files were originally shared with the live tree. The published
+# inventories remain byte-exact after the explicitly scoped HTTP repairs;
+# read their original bytes from the append-only PR18 archive instead.
+LATER_RETAINED_FILES = {
+    name: "data/research_followup_2026-12-11/baseline/source/" + name
+    for name in (
+        "bibliography_tools/pipeline.py",
+        "bibliography_tools/test_pipeline.py",
+        "concept_engine/audit_online_bibliography.py",
+        "concept_engine/discover_bibliography.py",
+        "concept_engine/reconcile_sources.py",
+    )
+}
 
 
 def require(condition, message):
@@ -122,6 +135,8 @@ def original_bytes(scope, row, root=ROOT):
     name = row["path"]
     if row["retained"]:
         name = (PACKAGE / "snapshots" / scope / "files" / name).as_posix()
+    elif name in LATER_RETAINED_FILES:
+        name = LATER_RETAINED_FILES[name]
     raw = safe_file(root, name).read_bytes()
     require(len(raw) == row["size"] and sha256(raw) == row["sha256"] and
             git_hash("blob", raw) == row["blob"], "historical file bytes changed: " + row["path"])

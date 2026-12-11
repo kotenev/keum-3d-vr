@@ -16,12 +16,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-from completion_tools import portability_revision_transition, portability_scope_transition, research_scope_transition, snapshots, workflows
+from completion_tools import failure_followup_transition, snapshots, workflows
 
 ROOT = snapshots.ROOT
 # Keep the published 390-, 438- and 444-source compositions exact.
 # Each portability revision receives a separate append-only composition freeze.
-EXTENSION = snapshots.PACKAGE / "research-scope-2026-12-11-portability-v2.json"
+EXTENSION = Path(failure_followup_transition.NEW_SCOPE)
 SELECTOR_MANIFEST = Path("data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json")
 SELECTOR_MANIFEST_SHA = "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e"
 MAIN_FIXTURE = "concept_engine/test_replay_source_review.py"
@@ -98,6 +98,10 @@ def protected_source_files(root=ROOT):
         expected[name] = tables["selector"][name]["sha256"]
     for name in workflows.CHANGED:
         expected[name] = snapshots.sha256(workflows.transformed(name, root).encode())
+    # Exact old bytes for these explicitly named repairs are retained and checked
+    # by failure_followup_transition; current bytes receive their own new freeze.
+    for name in failure_followup_transition.ALLOWED_REPLACEMENTS:
+        expected.pop(name, None)
     return expected
 
 
@@ -120,11 +124,14 @@ def original_input_files(root=ROOT):
     # This check lives with the input contract so byte-scope unit fixtures that
     # explicitly replace original_input_files keep their synthetic scope.
     current_sources = source_files(root)
-    for transition in (research_scope_transition, portability_scope_transition, portability_revision_transition):
+    for transition in (failure_followup_transition,):
         transition_inputs = transition.original_input_bindings(root, current_sources)
         for name, expected in transition_inputs.items():
             require(name not in files or files[name] == expected, "conflicting prior composition binding")
             files[name] = expected
+    for name, expected in failure_followup_transition.followup_input_bindings(root).items():
+        require(name not in files or files[name] == expected, "conflicting successor input binding")
+        files[name] = expected
     return dict(sorted(files.items()))
 
 

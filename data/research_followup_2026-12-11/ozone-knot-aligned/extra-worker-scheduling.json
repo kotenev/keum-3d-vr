@@ -1,0 +1,13 @@
+{
+  "schema": "keum.ozone-knot-scheduling-note.v1",
+  "recorded_at_utc": "2026-12-11T15:51:51.708064+00:00",
+  "additional_worker_task": "r3_ode-control",
+  "reason": "Parent approved spare CPU use to complete the last queued task ahead of the main executor. Its progress and receipt were absent before launch. The main executor verifies a completed existing receipt without rewriting it.",
+  "scientific_plan_changed": false,
+  "implementation_changed": false,
+  "required_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research_tools.atmosphere_knot_aligned run --directory data/research_followup_2026-12-11/ozone-knot-aligned --jobs 1 --tasks r3_ode-control"
+}

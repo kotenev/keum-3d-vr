@@ -1,0 +1,66 @@
+{
+  "schema": "keum.bibliography.online-run-receipt.v1",
+  "recorded_at_utc": "2026-12-11T15:34:37.006308+00:00",
+  "status": "blocked_by_openalex_daily_budget",
+  "base_commit": "db03a1751dad9d577c416131dfd8ae49ea2f6205",
+  "source_sha256": {
+    "concept_engine/bibliography_http.py": "b784fdbe24887f116e10ad83615f89df199df79f16d4ef37981ed4064e345fdf",
+    "concept_engine/reconcile_sources.py": "e782b1cbdcbf692851e079f11ebc75ff89f859a5ccefa88536da1aaee6900ba1",
+    "concept_engine/discover_bibliography.py": "6f912efe401b96c1c3e25074986aa2747f41f46e9f541f31e6dad4b79ae6ed88",
+    "concept_engine/audit_online_bibliography.py": "4f8e77a6fbe74e4df14bb973002d27d70834af998d1642f4afea13a7242f2f51",
+    ".github/workflows/bibliography-online.yml": "ea69ceefabb192e6d978fcab4a34303d46544579671115cd3d684b77c4208199",
+    "concept_engine/test_bibliography_http.py": "eca74c5febee397f536b4f086641aa3ea289bd7b0e0a1c9b3af273f5bdc9ebf8"
+  },
+  "command": "python -u concept_engine/discover_bibliography.py --online --size 50 --checkpoint-directory data/research_followup_2026-12-11/bibliography/online-run/http-checkpoint --checkpoint-max-age 21600 --max-seconds 1800 --fail-on-provider-error --output data/research_followup_2026-12-11/bibliography/online-run/discovery.json",
+  "policy": "Fresh network acquisition or exact query checkpoints at most six hours old. No provider failure can be counted as success.",
+  "exit_code": 2,
+  "completed_at_unix": 1797003479.351418,
+  "result_sha256": "3a26275026201a3e0cfa6f6492556ea4d968b210d25c37240a11e258706bd0bf",
+  "log_sha256": "dff3475a688242eec78b6ce71743f85eeaa4f6c1423386bb8cd6e7c5b5262d0b",
+  "candidate_count": 2086,
+  "provider_errors": 48,
+  "request_summary": {
+    "provider_calls": {
+      "crossref": 48,
+      "openalex": 48
+    },
+    "provider_returned_rows": {
+      "crossref": 2400,
+      "openalex": 0
+    },
+    "failed_calls": 48,
+    "discarded_incomplete_rows": 6,
+    "transport": {
+      "network_attempts": 49,
+      "network_successes": 48,
+      "checkpoint_hits": 0,
+      "deferred_calls": 47,
+      "checkpoint_max_age_seconds": 21600.0
+    },
+    "provider_calls_definition": "logical queries; network attempts and checkpoint hits are reported separately"
+  },
+  "first_openalex_failure": {
+    "http_status": 429,
+    "reason": "daily_budget",
+    "retry_after_seconds": 30334.0,
+    "reset_after_seconds": 30334.0,
+    "daily_remaining": 0.0,
+    "retryable": false,
+    "error_type": "http_error",
+    "url": "https://api.openalex.org/works?per_page=50&search=Hermeticism&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cauthorships%2Cprimary_location",
+    "source": "network_error",
+    "network_attempts": 1,
+    "attempt_errors": [
+      {
+        "http_status": 429,
+        "reason": "daily_budget",
+        "retry_after_seconds": 30334.0,
+        "reset_after_seconds": 30334.0,
+        "daily_remaining": 0.0,
+        "retryable": false,
+        "error_type": "http_error"
+      }
+    ],
+    "stop_reason": "daily_budget_exhausted"
+  }
+}

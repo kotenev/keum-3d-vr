@@ -1,0 +1,99 @@
+{
+  "status": "verified",
+  "manifest": "data/rag_selection_policy_freeze_2026-12-08-selector-v11-1.json",
+  "manifest_sha256": "b543184e4e1c38e692b48fcaaf6ff2109b5ed5db5edc0bdde2b055a575a2e36e",
+  "implementation_digest_sha256": "8399128e276c2125e071ec323d1aae2a2439e0433b3539ea52fca5e6fd1e9c5f",
+  "evaluation_role": "exposed_regression_after_two_isolated_failures",
+  "suites": {
+    "bilingual_2026_12_04": {
+      "suite": "bilingual_2026_12_04",
+      "package": "data/isolated_rag_2026-12-04",
+      "benchmark": "data/isolated_rag_2026-12-04/benchmark.json",
+      "protocol": "data/isolated_rag_2026-12-04/protocol.json",
+      "model_metadata": "data/isolated_rag_2026-12-04/model-metadata.json",
+      "case_count": 60,
+      "files_sha256": {
+        "data/isolated_rag_2026-12-04/author-catalog.json": "80582a62f14583bc763d947ba0025e6ca02ac4883b1b1d3f77744c775a8a6aa5",
+        "data/isolated_rag_2026-12-04/benchmark.json": "e51ebe1925d786d3af4480a734ad49cbdf0735e675a53477f3ea10879e51b788",
+        "data/isolated_rag_2026-12-04/declaration.json": "3d6538b596639875bca3f541528d606b8573e43f009b850194ceb7586707b969",
+        "data/isolated_rag_2026-12-04/intake.json": "867391bf824a51b037b176053b8dff8d299955197edafe816de58207c171e81f",
+        "data/isolated_rag_2026-12-04/model-metadata.json": "85be954ace6d37ef30ddbc220d1488465b9e751e89e997bfc521de6d9f8051ff",
+        "data/isolated_rag_2026-12-04/protocol.json": "c2893abc515b686b4f4d63edb041a665df30a12e169a213b113eb7ec3a534a51",
+        "data/isolated_rag_2026-12-04/seal.json": "20e198dda9aa040caeb472904b5d5e06caf9847fee535cccb5725b47a30bd229"
+      },
+      "thresholds": {
+        "min_exact_match": 0.75,
+        "min_end_to_end_exact_match": 0.85,
+        "max_invalid_rate": 0.02,
+        "max_unavailable_rate": 0.0,
+        "max_fallback_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1
+      },
+      "retrieval": "lexical",
+      "k": 8,
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "evaluation_timeout_seconds": 1800,
+      "request_timeout_seconds": 60,
+      "original_run_id": 47375147256,
+      "original_archive": "data/rag_evaluation_runs/2026-12-04-isolated-original/artifact.zip",
+      "original_archive_sha256": "9e3f2e79f9e7e28c3edb3d88abe96c5ba05aa84d83172652f87244e4efa516b6",
+      "original_quality_status": "failed",
+      "original_gate_failures": [
+        "selection exact match = 0.6833, required min 0.7500",
+        "false abstention rate = 0.4000, required max 0.1000",
+        "end-to-end exact match = 0.6833, required min 0.8500"
+      ],
+      "evaluation_role": "exposed_regression_after_two_isolated_failures",
+      "independent_holdout": false,
+      "independent_human_validation": false
+    },
+    "isolated_2026_12_06": {
+      "suite": "isolated_2026_12_06",
+      "package": "data/isolated_rag_2026-12-06",
+      "benchmark": "data/isolated_rag_2026-12-06/benchmark.json",
+      "protocol": "data/isolated_rag_2026-12-06/protocol.json",
+      "model_metadata": "data/isolated_rag_2026-12-06/model-metadata.json",
+      "case_count": 60,
+      "files_sha256": {
+        "data/isolated_rag_2026-12-06/author-catalog.json": "90cfac202e85752d286cf90a1265632f9dfce2ba13c7149af10dd2c4812369fc",
+        "data/isolated_rag_2026-12-06/benchmark.json": "85916a78553e790a3fe7f896d6613b868785b230ba6464218bba58d8e6e02103",
+        "data/isolated_rag_2026-12-06/declaration.json": "ac5c5152b50ead964b6d7bdc99890dbb4f15b1751c718371699184a6a1c0a317",
+        "data/isolated_rag_2026-12-06/intake.json": "9e9f9659069fd7679af6e6a88ab8c49ba94cbb10421d51915cdf7b50df6d3ff0",
+        "data/isolated_rag_2026-12-06/model-metadata.json": "c9ae8477bb322614b249c1fd5081415d04350c826833e934f585e674653765e6",
+        "data/isolated_rag_2026-12-06/protocol.json": "b9e17540389767dcbfa23dfe30aca1dc47255fc0d913a726d9673fdad9e52025",
+        "data/isolated_rag_2026-12-06/seal.json": "a43a1ab862f2befb608d84a6ff936ab1f22beb20d262daecdab8732217b1af50"
+      },
+      "thresholds": {
+        "min_exact_match": 0.75,
+        "min_end_to_end_exact_match": 0.85,
+        "max_invalid_rate": 0.02,
+        "max_unavailable_rate": 0.0,
+        "max_fallback_rate": 0.0,
+        "min_correct_abstention_rate": 0.85,
+        "max_false_abstention_rate": 0.1
+      },
+      "retrieval": "lexical",
+      "k": 8,
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "evaluation_timeout_seconds": 1800,
+      "request_timeout_seconds": 60,
+      "original_run_id": 47672911019,
+      "original_archive": "data/isolated_rag_first_run_2026-12-06/artifact.zip",
+      "original_archive_sha256": "4c85421b06e8d8814ef6c072292e63780471779e12cef1d60018375cc62e16ec",
+      "original_quality_status": "failed",
+      "original_gate_failures": [
+        "correct abstention rate = 0.6500, required min 0.8500",
+        "end-to-end exact match = 0.7667, required min 0.8500"
+      ],
+      "evaluation_role": "exposed_regression_after_two_isolated_failures",
+      "independent_holdout": false,
+      "independent_human_validation": false
+    }
+  },
+  "independent_holdout": false,
+  "independent_human_validation": false
+}
+{"schema": "keum.historical-source-execution.v1", "scope": "selector", "source": {"commit": "5a5f6669fe5ba3d8bc3863e3b6b0cf1716715359", "tree": "a8a466297a249f16a8ab294445ce05328e5c1175"}, "file_count": 3085, "status": "passed", "current_workspace_execution": false, "new_model_inference": false, "independent_human_validation": false}

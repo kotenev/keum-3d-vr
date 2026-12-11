@@ -1,0 +1,53 @@
+{
+  "schema": "keum.selector-v4-continuation-validation.v1",
+  "completed_at_utc": "2026-12-11T18:15:35.611122+00:00",
+  "source_sha256": "a9bb7055378a9da3e73bfc9abdb33e1c41911707c7d136bb94bca8018f429ee1",
+  "source_matches_retained_execution": true,
+  "targeted_unit_tests": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "log": "tests.log",
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=concept_engine python -m unittest research_tools.test_selector_independent_challenge research_tools.test_selector_literal_fields research_tools.test_selector_explicit_constraints research_tools.test_selector_literal_relations research_tools.test_selector_referent_matching -v"
+  },
+  "replay_command": "PYTHONDONTWRITEBYTECODE=1 python scripts/selector_explicit_constraints_replay.py --directory data/research_followup_2026-12-11/selector-v4-development/continuation-reproduction",
+  "artifact_indexes": {
+    "final": {
+      "files": 27,
+      "mismatches": [],
+      "index_sha256": "8e5b1e42c5df6b40ce84207dcbcf93e417de30820388a429d610d3945f386568"
+    },
+    "continuation-reproduction": {
+      "files": 27,
+      "mismatches": [],
+      "index_sha256": "ae861b52f6296f422ac24f73d3090a3a3d89e833acb8dfd73fe6f61f13d4f1bd"
+    }
+  },
+  "summary_fields_semantically_identical": {
+    "version": true,
+    "first_exposed_challenge": true,
+    "second_exposed_challenge": true,
+    "retained_cohorts": true,
+    "retained_synthetic_contrasts": true,
+    "original_v3_negative_result_reproduced": true,
+    "no_regressions_on_retained_inputs": true,
+    "acceptance": true,
+    "scope": true
+  },
+  "original_negative_v3_contract_cases": 0,
+  "corrected_v4_contract_cases": 40,
+  "second_challenge_cases": 40,
+  "earlier_challenge_contract_cases": 64,
+  "retained_cases": 1824,
+  "retained_exact": 1824,
+  "synthetic_contrasts": {
+    "cases": 62,
+    "passed": 62
+  },
+  "production_policy_promoted": false,
+  "new_model_calls": 0,
+  "hidden_holdout": false,
+  "independent_human_validation": false,
+  "code_changes_required": false,
+  "acceptance": true
+}

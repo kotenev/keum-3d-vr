@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атмосфера · 300 лет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f37;background:#edf3f1;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,48px)}
+small{color:#386362;letter-spacing:.08em;font-weight:650}h1{font-size:clamp(24px,4.4vw,44px);line-height:1.13;margin:.3em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:14px}
+section{margin:18px 0;padding:clamp(12px,2.4vw,25px);background:white;border-radius:16px}
+select,input{font:inherit;width:100%;accent-color:#00736c}select{color:inherit;border:1px solid #acc6c2;background:#fff;border-radius:8px;padding:8px;margin-top:4px}
+canvas{display:block;width:100%;height:330px;cursor:crosshair}#legend{display:flex;flex-wrap:wrap;gap:14px;font-weight:600}
+#point{font-weight:600}a{color:#006361}label{min-width:0}output{display:block}#regime{font-size:.92em;color:#3e535c}
+</style>
+<main>
+<small>CONCAVE EARTH &nbsp; / &nbsp; ЧИСЛЕННЫЙ ЭКСПЕРИМЕНТ</small>
+<h1>Три столетия эволюции атмосферы</h1>
+<p>Климат и 22 нейтральных компонента. Выделены первые 100 лет с нагревом +4 Вт/м². Затем добавочный нагрев выключен.</p>
+<div class="grid">
+<label>Серия<select id="run">
+<option value="ir48">ИК и осадки · 48 шагов</option><option value="ir24">ИК и осадки · 24 шага</option>
+<option value="wet48">Осадки · 48 шагов</option><option value="wet24">Осадки · 24 шага</option>
+<option value="t12">Без осадков · 12 шагов</option><option value="t24">Без осадков · 24 шага</option>
+<option value="t48">Без осадков · 48 шагов</option><option value="t96">Без осадков · 96 шагов</option>
+<option value="s4">Спектр · 301 узел</option><option value="s1">Спектр · 1 201 узел</option>
+<option value="z40">Высота · 40 слоёв</option><option value="h6">Карта · 6 × 12</option>
+</select></label>
+<label>Освещение<select id="kind"><option>Инверсия</option><option>Внешнее Солнце</option></select></label>
+<label>Среднее за год<select id="field"><option>Столб озона, DU</option><option>Отклонение O₃, DU</option>
+<option>Потепление, K</option><option>Вклад O₃, мК</option><option>Потоки O₃, мВт/м²</option></select></label>
+</div>
+<section>
+<output id="legend"></output>
+<canvas aria-label="График выбранных годовых величин"></canvas>
+<label><output id="point" aria-live="polite"></output><input type="range" min="1" max="300" value="100" id="year" aria-label="Год"></label>
+<p id="regime"></p>
+</section>
+<p>Контрольная атмосфера проходит все 300 лет без дополнительного нагрева. Вклад O₃ равен разности температур при включённой и отключённой озоновой обратной связи. В сериях «ИК и осадки» инфракрасный перенос учитывает текущий состав и шесть направлений.</p>
+<p>Расчёты чувствительны к переносу воды. Это исследование модели. Физического подтверждения геометрии нет.</p>
+<a download href="persistent-2026-12-12.csv">Скачать все годовые ряды CSV</a>
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const colors=['#006965','#ac4425','#454294'];
+function draw(){
+  const h=data[get('run').value][get('kind').selectedIndex];
+  const field=get('field').selectedIndex, tick=Number(get('year').value)-1;
+  const scale=v=>v.map(t=>t*1000);
+  const fields=[
+    [['С нагревом',h[7]],['Контроль',h[6]]],
+    [['Разность',h[7].map((t,i)=>t-h[6][i])]],
+    [['С откликом',h[1]],['Без отклика',h[2]]],
+    [['Озоновая обратная связь',scale(h[3])]],
+    [['Коротковолновый',scale(h[4])],['ИК',scale(h[5])],['Сумма',scale(h[5].map((t,i)=>t+h[4][i]))]]
+  ][field];
+  const numbers=fields.flatMap(f=>f[1]), low=Math.min(0,...numbers), high=Math.max(0,...numbers);
+  const w=canvas.clientWidth,H=canvas.clientHeight, dpr=window.devicePixelRatio||1;
+  canvas.width=w*dpr;canvas.height=H*dpr;ctx.scale(dpr,dpr);
+  const x=i=>64+(w-81)*i/299, y=v=>H-36-(H-60)*(v-low)/(high-low||1);
+  ctx.fillStyle='#fff3dd';ctx.fillRect(64,20,x(99.5)-64,H-56);
+  ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#35555b';
+  for(let i=0;i<5;i++){
+    const v=low+(high-low)*i/4;
+    ctx.fillText(Number(v.toPrecision(3)).toString().replace('.',','),57,y(v)+4);
+    ctx.strokeStyle='#d5dfdf';ctx.beginPath();ctx.moveTo(64,y(v));ctx.lineTo(w-17,y(v));ctx.stroke();
+  }
+  ctx.textAlign='center';
+  for(const i of [0,99,199,299]) ctx.fillText(i+1,x(i),H-12);
+  ctx.strokeStyle='#576e73';ctx.beginPath();ctx.moveTo(x(tick),16);ctx.lineTo(x(tick),H-36);ctx.stroke();
+  get('legend').replaceChildren();
+  fields.forEach(([label,series],j)=>{
+    ctx.strokeStyle=colors[j];ctx.lineWidth=2;ctx.setLineDash(j===1?[5,4]:[]);
+    ctx.beginPath();series.forEach((v,i)=>ctx.lineTo(x(i),y(v)));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(x(tick),y(series[tick]),4,0,Math.PI*2);ctx.fill();
+    const item=document.createElement('span');item.style.color=colors[j];
+    item.textContent=label+' '+series[tick].toFixed(5).replace('.',',');get('legend').append(item);
+  });
+  get('point').textContent=(tick+1)+'-й год · '+(tick<100?'нагрев включён':'восстановление');
+  get('regime').textContent='Код серии '+get('run').value+' · Шаги указаны на один год. Нажмите на график или перемещайте ползунок.';
+}
+canvas.onclick=e=>{get('year').value=1+Math.round((e.offsetX-64)*299/(canvas.clientWidth-81));draw()};
+for(const el of document.querySelectorAll('select,input')) el.oninput=draw;
+window.onresize=draw;draw();
+</script>
+</html>

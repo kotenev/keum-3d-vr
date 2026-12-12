@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Озон в Боулдере · Сравнение профилей</title>
+<style>
+  body{max-width:900px;margin:3vw auto;padding:0 20px;font:17px/1.5 system-ui;color:#162739;background:#f6f7fa}
+  h1{font-size:clamp(23px,4vw,36px);margin-bottom:0}
+  svg{display:block;width:100%;background:white;border:1px solid #d5dfe6;margin:1em 0}
+  button,select,textarea{font:inherit;padding:.45em;border-radius:6px;border:1px solid #8a9baa;background:white}
+  textarea{box-sizing:border-box;width:100%;margin:.5em 0}
+  button{background:#16385a;color:white;cursor:pointer}
+  label{margin-right:1em} small{color:#536070}
+</style>
+<h1>Озон в Боулдере · 2025</h1>
+<p>Сравните два расчёта с наблюдаемым профилем. Учитывайте высоту и ширину максимума,
+расхождения в нижних слоях и пропуски. Метки A и B меняются между полётами.</p>
+<label>Полёт <select id="date"></select></label> <span id="counter"></span>
+<svg id="chart" viewBox="0 0 820 430" role="img" aria-label="Содержание озона в слоях по высоте"></svg>
+<label>Ближе к наблюдениям <select id="vote"><option value="">Не оценено</option>
+<option>A</option><option>B</option><option>Равноценны</option><option>Недостаточно данных</option></select></label>
+<textarea id="notes" rows="2" placeholder="Укажите диапазон высот и причину оценки" aria-label="Обоснование"></textarea>
+<button id="save">Скачать оценки</button>
+<p><small>Данные NOAA GML, Boulder. Вертикальные интервалы зонда 100 м.
+Оценки остаются в памяти вкладки до закрытия. Скачайте их перед выходом.
+Заполнение формы не подтверждает личность проверяющего.</small></p>
+<script>
+const data = /*DATA*/[];
+const byId = id => document.getElementById(id);
+const date = byId("date"), vote = byId("vote"), notes = byId("notes");
+const answers = data.map(d => ({flight:d.name, choice:"", reason:""}));
+data.forEach((d,i) => date.add(new Option(d.date, i)));
+function update() {
+  const a = answers[+date.value];
+  a.choice = vote.value;
+  a.reason = notes.value;
+  byId("counter").textContent = "С обоснованием " + answers.filter(r => r.choice && r.reason.trim()).length + " из " + data.length;
+}
+function draw() {
+  const points = data[+date.value].points, a = answers[+date.value];
+  const top = Math.ceil(Math.max(...points.flatMap(p => p.slice(1))));
+  const x = z => 64+z*18, y = q => 365-300*q/top;
+  let svg = "";
+  for(let i=0;i<=40;i+=5) svg += `<path d="M${x(i)} 65V365" stroke="#dee4e8"/><text x="${x(i)}" y="389" text-anchor="middle">${i}</text>`;
+  for(let i=0;i<=top;i++) svg += `<path d="M64 ${y(i)}H784" stroke="#dee4e8"/><text x="54" y="${y(i)+5}" text-anchor="end">${i}</text>`;
+  svg += '<text x="65" y="33">10²⁰ молекул/м² на слой</text><text x="690" y="419">Высота, км</text>';
+  ["#172739","#0c7282","#bd451d"].forEach((color,i) => {
+    const path = points.map((p,j) => (j && p[0]-points[j-1][0]<.16 ? "L":"M")+x(p[0])+","+y(p[i+1])).join("");
+    const style = `stroke="${color}" stroke-width="2.6" fill="none" stroke-dasharray="${["none","10 4","4 3"][i]}"`;
+    const start = [350,580,690][i];
+    svg += `<path d="${path}" ${style}/><path d="M${start} 28h36" ${style}/><text x="${start+46}" y="33">${["Наблюдения","A","B"][i]}</text>`;
+  });
+  byId("chart").innerHTML=svg;
+  vote.value=a.choice;
+  notes.value=a.reason;
+  update();
+}
+date.onchange=draw;
+notes.oninput=vote.onchange=update;
+byId("save").onclick=()=>{
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:"application/json"}));
+  link.download="boulder-review.json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+if(data.length) draw();
+</script></html>

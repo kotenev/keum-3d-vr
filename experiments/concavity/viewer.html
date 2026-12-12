@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Высота источника · SURFRAD</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#142e36;font:16px/1.5 system-ui;margin:0}
+main{width:min(1120px,94%);margin:2em auto}h1{font-size:clamp(24px,4vw,48px);line-height:1.15;letter-spacing:-.03em}
+h2{font-size:19px;margin:0 0 .6em}p{margin:.65em 0}article{background:white;border:1px solid #d6ddd9;padding:clamp(14px,2vw,26px);border-radius:12px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:15px;margin-top:18px}select,button{padding:.5em;border:1px solid #aebdbc;border-radius:6px;color:inherit;background:white;font:inherit}
+input{width:100%;accent-color:#97401a}svg{display:block;width:100%}text{font:14px system-ui;fill:#33505b}
+#count{display:block;font-size:23px;font-weight:650;color:#a34118}.track{background:#edf1ef;height:12px;border-radius:3px;margin:6px 0 15px}
+.track div{background:#17665e;height:100%;border-radius:3px}.num{float:right;font-variant-numeric:tabular-nums}small{color:#385963}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<small>KEUM &nbsp; / &nbsp; NOAA SURFRAD &nbsp; / &nbsp; 2024–2025</small>
+<h1>На какой высоте виден источник?</h1>
+<label>Станция <select id="station"><option value="all">Все станции</option></select></label>
+<div class="grid">
+<article>
+<h2>Прямые лучи · 2024</h2>
+<p>По вертикали — синус высоты по трём радиометрам. По горизонтали — расчёт по эфемеридам.</p>
+<svg viewBox="0 0 490 360" role="img" aria-label="Наблюдения, диагональ точного совпадения и полоса допустимых значений">
+<g id="axes"></g><rect id="band" x="48" width="420" fill="#fed9ae" opacity=".8"/>
+<path d="M48 320 L468 20" fill="none" stroke="#264952" stroke-dasharray="6 4"/>
+<g id="dots"></g></svg>
+<label for="radius">Радиус орбиты, доля радиуса Земли <b id="val"></b></label>
+<input id="radius" type="range" min="0" max="0.99999" step="any" value="0.33413793103448275">
+<button id="reset">Орбита симулятора</button>
+<p id="count" aria-live="polite"></p>
+<small>Персиковая полоса допускает любые фазы и ориентации. Красные точки остаются ниже даже с учётом допусков. Совместимость отдельной точки не означает общей траектории.</small>
+</article>
+<article>
+<h2>Проверка прогноза · 2025</h2>
+<p>Средняя абсолютная ошибка глобального потока, Вт/м². Чем короче полоса, тем меньше ошибка.</p>
+<div id="bars"></div>
+<p>Для каждой модели сравниваем измеренный поток с суммой рассеянного потока и прямого потока, умноженного на синус высоты.</p>
+<p>Все поправки зафиксированы по данным 2024 года. Ползунок меняет только график прямых лучей.</p>
+<small>При искривлении лучей используется направление из внешних эфемерид. Оптическая инверсия допускает эквивалентное внешнее описание.</small>
+</article>
+</div>
+</main>
+<script>
+const [cloud,scores] = /*DATA*/null;
+const el = id => document.getElementById(id);
+const fmt = (n,k=2) => n.toFixed(k).replace('.',',');
+const station = el('station'), radius = el('radius');
+for(const s of Object.keys(scores).sort()) if(s!=='all') station.add(new Option(s.toUpperCase(),s));
+for(let i=0;i<=5;i++){
+  const x=48+84*i,y=320-60*i,label=fmt(i/5,1);
+  el('axes').innerHTML+=`<path d="M48 ${y}H468 M${x} 20V320" stroke="#e2e8e4"/><text x="10" y="${y+5}">${label}</text><text x="${x-10}" y="345">${label}</text>`;
+}
+function draw(){
+  const q=Number(radius.value)*6371/6370.998, limit=Math.sqrt(1-q*q);
+  el('val').textContent=fmt(Number(radius.value),5);
+  el('band').setAttribute('y',20);
+  el('band').setAttribute('height',300*(1-limit));
+  let n=0, below=0, dots='';
+  for(const [s,x,y,hi] of cloud){
+    if(station.value!=='all' && station.value!==s) continue;
+    n++;
+    if(hi<limit) below++;
+    dots+=`<circle cx="${48+420*x}" cy="${320-300*y}" r="1.85" fill="${hi<limit?'#b84820':'#00675d'}" opacity=".55"/>`;
+  }
+  el('dots').innerHTML=dots;
+  el('count').textContent=`${below} из ${n} ниже границы ${fmt(Math.asin(limit)*180/Math.PI)}°`;
+}
+function update(){
+  draw();
+  const names={exterior:'Эфемериды',offset:'Сдвиг',curved:'Искривление лучей',quadratic:'Поправка по 1 − μ²',affine:'Линейная поправка'};
+  const data=scores[station.value], max=Math.max(...Object.values(data).map(d=>d.mae_W_m2));
+  el('bars').innerHTML=Object.entries(names).map(([k,label])=>{
+    const v=data[k].mae_W_m2;
+    return `<div><b class="num">${fmt(v)}</b>${label}</div><div class="track"><div style="width:${100*v/max}%"></div></div>`;
+  }).join('');
+}
+station.onchange=update;
+radius.oninput=draw;
+el('reset').onclick=()=>{radius.value=String(.57*17/29);draw()};
+update();
+</script>
+</html>

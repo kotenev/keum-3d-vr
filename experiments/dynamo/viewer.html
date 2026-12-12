@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ионосфера · тепловой отклик · волновод</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1f3;color:#193347;font:16px/1.45 system-ui;margin:0}
+main{width:min(94%,1150px);margin:2rem auto}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;margin:.5rem 0}
+h2{font-size:1.2rem;margin:0 0 .55rem}small,label{font-size:.87rem;font-weight:600;color:#47627a}
+p{color:#405a6b;margin:.5rem 0}form,section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+section{grid-template-columns:2fr 1fr}.pair{grid-template-columns:1fr 1fr}article{padding:1.15rem;border-radius:.85rem;min-width:0;background:#fff}
+select,input{font:inherit;width:100%;margin-top:.4rem;padding:.5rem;color:inherit;accent-color:#076c76}
+select{background:white;border:1px solid #aebcb6;border-radius:.45rem}svg{display:block;width:100%}
+#map{display:grid;gap:1px;aspect-ratio:2;margin:.6rem 0;background:#e6edef}
+button{border:none;cursor:pointer;padding:0;min-width:0}button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff;outline:2px solid #161e26;z-index:1}
+button:hover,button:focus-visible{outline:2px solid black;z-index:2}
+.legend{display:flex;align-items:center;gap:.7rem;font-size:.85rem;margin:.5rem 0}
+#bar{height:.6rem;flex:1;background:linear-gradient(to right,#1a3155,#16828c,#95c897,#ffda7c)}
+strong{color:#076c76;font-size:1.16rem}output{display:block;margin:.5rem 0}#point{font-size:1.65rem;overflow-wrap:anywhere}
+@media(max-width:760px){form{grid-template-columns:repeat(2,minmax(0,1fr))}section,.pair{grid-template-columns:1fr}article{padding:.75rem}main{margin:1rem auto}}
+</style>
+<main><small>KEUM · ЧИСЛЕННЫЙ ЭКСПЕРИМЕНТ</small>
+<h1>Токи и нагрев ионосферы</h1>
+<p>Мартовские условия. Три шага по 20 секунд. Сопоставьте карты при разных сетках и схемах освещения.</p>
+<form>
+<label>Освещение<select id="kind"><option value="inverse">Инверсия</option><option value="outside">Внешнее</option></select></label>
+<label>Широта × долгота<select id="n"><option value="4">4 × 8</option><option value="6">6 × 12</option><option value="8">8 × 16</option><option value="10">10 × 20</option><option value="12" selected>12 × 24</option></select></label>
+<label>Величина<select id="field"><option>Потенциал</option><option selected>Нагрев</option><option>Педерсен</option><option>Холл</option><option>Электроны</option><option>Убыль озона</option></select></label>
+<label>Конец шага<select id="step"><option>20 с</option><option>40 с</option><option selected>60 с</option></select></label>
+</form>
+<section><article>
+<h2 id="title"></h2><div id="map"></div>
+<div class="legend"><span id="lo"></span><span id="bar"></span><span id="hi"></span></div>
+<small>Север вверху. Шкала меняется вместе с картой. Выберите ячейку.</small>
+</article><article>
+<h2 id="position"></h2><strong id="point"></strong><p id="description"></p>
+<p>Поле рассчитано перед последним полушагом переноса. На тёмной стороне потенциал в ячейках без носителей зависит от способа задания нуля.</p>
+<p>Карта показывает модельные значения. Фоновое магнитное поле и частоты столкновений приняты для численного опыта.</p>
+</article></section>
+<section class="pair"><article>
+<h2>Климатический отклик озона</h2>
+<p>Разность температур с обратной связью и без неё, мкК. Нагрев +4 Вт/м² действует первые 100 лет. Климатическая сетка фиксирована, 12 × 24.</p>
+<svg viewBox="0 0 400 160" aria-label="Разница температур по годам" role="img">
+<rect x="30" y="12" width="116" height="120" fill="#fff1d2"/>
+<path d="M30 12V132H378M30 72H378M30 12H378" fill="none" stroke="#bfd0d9"/>
+<g fill="#47627a" font-size="12"><text x="12" y="136">0</text><text x="6" y="76">10</text><text x="6" y="16">20</text>
+<text x="26" y="151">0</text><text x="134" y="151">100</text><text x="250" y="151">200</text><text x="358" y="151">300</text></g>
+<polyline id="curve" fill="none" stroke="#076c76" stroke-width="2.5"/><circle id="dot" r="4" fill="#b64619"/>
+</svg><label>Год<input type="range" min="1" max="300" id="year" value="100"></label>
+<strong id="change"></strong><p>Оценка получена интерполяцией коротких трёхмерных опытов. Она охватывает только один канал обратной связи.</p>
+</article><article>
+<h2>Волновод · расчёт стенда</h2>
+<p>Разрез кольцевых пластин. Вертикальный масштаб зазора увеличен. Стрелка указывает радиальное направление.</p>
+<svg viewBox="0 0 400 148" role="img" aria-label="Зазор между пластинами с переменной высотой">
+<path id="roof" fill="#305572"/><path d="M25 104H375V118H25Z" fill="#305572"/>
+<path d="M60 84H340l-9 -6m9 6l-9 6" fill="none" stroke="#b64619" stroke-width="2.5"/>
+<g font-size="13" fill="#193347"><text x="25" y="137">480 мм</text><text x="325" y="137">600 мм</text><text x="34" y="68">4,002 мм</text><text x="303" y="78">2,885 мм</text></g>
+</svg>
+<label>Частота<input type="range" id="freq" min="0" max="24" value="12"></label>
+<strong id="delay"></strong><p id="flat"></p>
+<p>Расчёт групповой задержки осесимметричной моды. Измерений физического образца пока нет.</p>
+</article></section></main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const units=['В','мкВт/м²','См','См','TECU','10¹⁹ молекул/м²'];
+const descriptions=['Ноль выбран посередине диапазона потенциала.','Джоулев нагрев, интеграл по высоте.','Интегральная проводимость Педерсена.','Знаковая недиагональная проводимость в принятой ориентации поля.','Число электронов в столбе. 1 TECU равен 10¹⁶ электронов на м².','Изменение столба O₃ с начала опыта.'];
+const palette=[[26,49,85],[22,130,140],[149,200,151],[255,218,124]];
+const fmt=v=>v.toLocaleString('ru',{maximumSignificantDigits:5});
+let pick=0;
+function draw(){
+  const n=+el('n').value,i=el('field').selectedIndex;
+  const values=data.maps[el('kind').value+n][i][el('step').selectedIndex].flat();
+  const low=Math.min(...values),high=Math.max(...values);
+  el('lo').textContent=fmt(low);el('hi').textContent=fmt(high);
+  el('title').textContent=el('field').value+', '+units[i];el('description').textContent=descriptions[i];
+  const map=el('map'); map.replaceChildren();map.style.gridTemplateColumns='repeat('+2*n+',1fr)';
+  function select(index){
+    pick=index;
+    const label=map.children[index].title;
+    el('position').textContent=label.split(' · ')[0];el('point').textContent=label.split(' · ')[1];
+    Array.from(map.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+  }
+  values.forEach((v,j)=>{
+    const b=document.createElement('button'), t=3*(v-low)/(high-low||1), k=Math.min(2,Math.floor(t));
+    const rgb=palette[k].map((c,p)=>Math.round(c*(1+k-t)+palette[k+1][p]*(t-k)));
+    b.style.background='rgb('+rgb.join(',')+')';
+    b.title=fmt(90-180*(Math.floor(j/(2*n))+.5)/n)+'°, '+fmt(180*((j%(2*n)+.5)/n-1))+'° · '+fmt(v)+' '+units[i];
+    b.setAttribute('aria-label',b.title);b.onclick=()=>select(j);map.append(b);
+  });
+  select(Math.min(pick,values.length-1));update();
+}
+function update(){
+  const y=+el('year').value,s=data.response[el('kind').selectedIndex],v=s[y-1];
+  el('curve').setAttribute('points',s.map((a,i)=>[30+1.16*(i+1),132-6*a]).join(' '));
+  el('dot').setAttribute('cx',30+y*1.16);el('dot').setAttribute('cy',132-6*v);
+  el('change').textContent=y+'-й год · '+fmt(v)+' мкК';
+  const f=+el('freq').value,[a,b]=data.delay[f];
+  el('delay').textContent=fmt(59.4+.05*f)+' ГГц · '+fmt(a)+' пс';
+  el('flat').textContent='С плоской пластиной '+fmt(b)+' пс. Разность '+fmt(a-b)+' пс.';
+}
+const points=Array.from({length:121},(_,i)=>[375-350*i/120,104-14*2.49827048/Math.sqrt(1-.25/(1-i/600)**4)]);
+el('roof').setAttribute('d','M25 18H375L'+points.join(' ')+'Z');
+document.querySelectorAll('select').forEach(x=>x.onchange=draw);
+document.querySelectorAll('input').forEach(x=>x.oninput=update);draw();
+</script></html>

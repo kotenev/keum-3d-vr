@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атмосфера · парные расчёты</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:980px;padding:3vw;background:#091b2b;color:#eff8ff;font:16px/1.5 system-ui,sans-serif}
+header,section,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(23px,3vw,34px);font-weight:550;margin:.45em 0}
+small,p,label{color:#b4cfdf}small{letter-spacing:.13em}strong{font-variant-numeric:tabular-nums;color:#7fe8cf}
+select{background:#173449;color:#fff;border:1px solid #477088;border-radius:6px;padding:.6em;font:inherit;width:100%;display:block}
+label{flex:1 1 220px;font-size:.92em}section{margin:22px 0;align-items:flex-start}
+article{flex:1 1 320px;min-width:0}canvas,input{width:100%;display:block;margin:10px 0;accent-color:#7fe8cf}
+#band{height:6px;background:linear-gradient(to right,#328bc8,#e6eff1,#e65c36)}
+p{font-size:14px}output{color:#ffd2a8}
+</style>
+<main>
+<small>KEUM　/　АТМОСФЕРА　·　12.12.2026</small>
+<h1>Суточная динамика атмосферы</h1>
+<header>
+<label>Опыт<select id="run"></select></label>
+<label>Величина<select id="field">
+<option>Озон · DU</option><option>Электроны · 10¹⁶ м⁻²</option><option>Солнце · Вт/м²</option>
+<option>Фотолиз O₃ · 10⁻³ с⁻¹</option><option>Пар · кг/м²</option><option>Жидкость · кг/м²</option>
+<option>Лёд · кг/м²</option><option>Дождь в воздухе · кг/м²</option><option>Баланс сверху · Вт/м²</option></select></label>
+<label>Геометрия<select id="kind"><option>Инверсия − внешняя</option><option>Инверсия</option><option>Внешняя</option></select></label>
+</header>
+<section>
+<article>Карта <span id="size"></span>
+<canvas id="grid" width="960" height="480" aria-label="Поле по широте и долготе"></canvas>
+<div id="band"></div><div class="row"><span id="lo"></span><span id="hi"></span></div>
+<p>Север сверху. Западная граница 180° з. д. Шкала постоянна для всей серии. Наведите указатель на ячейку.</p>
+<output id="cell"></output></article>
+<article>Среднее по площади　<strong id="value"></strong>
+<canvas id="line" width="960" height="480" aria-label="Временной ряд среднего по площади"></canvas>
+<div class="row"><span id="first"></span><span id="last"></span></div>
+<p id="range"></p></article>
+</section>
+<label>Время от начала　<strong id="hour"></strong><input type="range" min="0" max="47" value="47" id="step"></label>
+<p>Кадры каждые 30 минут или 2 часа в недельном опыте. Состав дан на конец шага, потоки и частоты относятся к самому шагу. Фотолиз показан в слое над отметкой 25 км. Положительный баланс означает приток энергии. Карты показывают расчётные поля.</p>
+</main>
+<script>
+const runs=/*PACK*/;
+const el=id=>document.getElementById(id);
+const fmt=x=>Number(x.toPrecision(6)).toLocaleString('ru',{maximumSignificantDigits:6});
+const slider=el('step');
+runs.forEach(r=>el('run').add(new Option(r.title)));
+let r,values,cells,t;
+function load(){
+  r=runs[el('run').selectedIndex];
+  const bytes=Uint8Array.from(atob(r.data),s=>s.charCodeAt(0));
+  r.all=new Float32Array(bytes.buffer);
+  slider.max=r.count-1;
+  slider.value=slider.max;
+  draw();
+}
+function draw(){
+  const k=el('kind').selectedIndex, f=el('field').selectedIndex;
+  t=Number(slider.value);
+  cells=2*r.n*r.n;
+  values=Array.from({length:r.count},(_,i)=>{
+    const start=((k*r.count+i)*9+f)*(cells+1);
+    return r.all.subarray(start,start+cells+1);
+  });
+  const series=values.map(v=>v[cells]);
+  const a=Math.min(...series),b=Math.max(...series);
+  let min=Math.min(...values.map(v=>Math.min(...v))),max=Math.max(...values.map(v=>Math.max(...v)));
+  if(!k){max=Math.max(max,-min);min=-max;}
+  const grid=el('grid').getContext('2d'), w=480/r.n;
+  for(let i=0;i<cells;i++){
+    const u=max===min?0.5:(values[t][i]-min)/(max-min);
+    const end=u<.5?[50,139,200]:[230,92,54];
+    grid.fillStyle='rgb('+[230,239,241].map((c,j)=>Math.round(c+(end[j]-c)*Math.abs(2*u-1))).join(',')+')';
+    grid.fillRect(i%(2*r.n)*w,480-w*(1+Math.floor(i/(2*r.n))),w,w);
+  }
+  const ctx=el('line').getContext('2d');
+  ctx.fillStyle='#102c40';ctx.fillRect(0,0,960,480);
+  const x=i=>8+944*i/(r.count-1),y=i=>a===b?240:456-432*(series[i]-a)/(b-a);
+  ctx.strokeStyle='#7fe8cf';ctx.lineWidth=5;ctx.beginPath();
+  series.forEach((v,i)=>ctx.lineTo(x(i),y(i)));ctx.stroke();
+  ctx.strokeStyle='#ffc38c';ctx.beginPath();ctx.moveTo(x(t),0);ctx.lineTo(x(t),480);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x(t),y(t),9,0,Math.PI*2);ctx.fill();
+  const hours=r.hours/r.count;
+  const labels={lo:fmt(min),hi:fmt(max),first:fmt(hours)+' ч',last:r.hours+' ч',hour:fmt(hours*(t+1))+' ч',
+    value:fmt(series[t]),size:r.n+' × '+2*r.n,range:'Диапазон среднего от '+fmt(a)+' до '+fmt(b),cell:''};
+  Object.entries(labels).forEach(([id,s])=>el(id).textContent=s);
+}
+el('grid').onpointermove=e=>{
+  const box=e.target.getBoundingClientRect();
+  const i=Math.floor((e.clientX-box.left)*2*r.n/box.width),j=r.n-1-Math.floor((e.clientY-box.top)*r.n/box.height);
+  if(i>=0&&i<2*r.n&&j>=0&&j<r.n) el('cell').textContent=fmt((j+.5)*180/r.n-90)+'°, '+fmt((i+.5)*180/r.n-180)+'°　'+fmt(values[t][j*2*r.n+i]);
+};
+el('run').onchange=load;
+el('field').onchange=el('kind').onchange=slider.oninput=draw;
+load();
+</script>
+</html>

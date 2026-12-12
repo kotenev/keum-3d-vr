@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Озон и солнечный свет · KEUM</title>
+<style>
+*{box-sizing:border-box}body{background:#071d2b;color:#eff8ff;max-width:980px;margin:auto;padding:3vw;font:16px/1.5 system-ui,sans-serif}
+header,section,.row{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+small,label,p{color:#b4cfdf}small{letter-spacing:.13em}h1{font-size:clamp(23px,3vw,34px);font-weight:550;margin:.45em 0}
+h2{font-size:21px;margin:26px 0 12px;font-weight:550}p{font-size:14px}
+article{flex:1 1 270px;background:#102d40;padding:16px;border-radius:8px;min-width:0}
+select,button{background:#153952;color:#fff;border:1px solid #477088;border-radius:6px;padding:.5em;font:inherit;max-width:100%}
+button{cursor:pointer}button:hover,button:focus{border-color:#7fe8cf}
+strong,output{color:#7fe8cf;font-variant-numeric:tabular-nums}strong{font-size:20px;display:block}
+input,canvas{width:100%;display:block;accent-color:#7fe8cf;margin:12px 0}canvas{touch-action:pan-y}
+section{align-items:stretch}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:.32em 0;border-bottom:1px solid #315065;text-align:right}td:first-child,th:first-child{text-align:left}
+.neg{color:#ffb786}.pos{color:#7fe8cf}.caption{font-size:14px}hr{border:0;border-bottom:1px solid #315065;margin:26px 0}
+</style>
+<main>
+<small>KEUM　/　АТМОСФЕРА　·　12.12.2026</small>
+<h1>Почему меняется знак разности озона</h1>
+<p>456 модельных суток с общего исходного состояния. Δ — инверсия минус внешняя геометрия. Столб O₃ усреднён по площади. Все значения озона приведены в единицах Добсона (DU).</p>
+<header>
+<label>Период <select id="duration"><option value="456">456 суток</option><option value="365">Первые 365 суток</option></select></label>
+<label>Момент измерения <select id="mode"><option>Конец суток</option><option>Среднее за сутки</option></select></label>
+<span class="caption"><span class="pos">● Инверсия выше</span>　<span class="neg">● Внешняя выше</span></span>
+</header>
+<canvas id="graph" width="1440" height="370" aria-label="Динамика разности озоновых столбов"></canvas>
+<div class="row"><span>1-е сутки</span><output id="axis"></output><span id="last"></span></div>
+<label>Выбранные сутки　<output id="which"></output><input type="range" min="1" max="456" value="91" id="day"></label>
+<div class="row"><button id="prev">← Смена знака</button><button id="next">Смена знака →</button></div>
+<p id="values"></p>
+<section><article>Разность в выбранные сутки<strong id="delta"></strong></article><article>Среднее за период<strong id="mean"></strong></article><article>Сутки с положительной Δ<strong id="count"></strong></article></section>
+<hr>
+<h2>Смена освещения на копиях атмосферы</h2>
+<p>Для двух исходных состояний вычислены оба варианта освещения. Эффект света усредняет разницу при неизменном начальном состоянии. Второй вклад учитывает всё, что накопилось к началу опыта, включая предыдущее действие света.</p>
+<header>
+<label>Сутки <select id="branch"><option>90</option><option selected>91</option><option>92</option><option>129</option><option>257</option><option>457</option></select></label>
+<label>Шаг, с <select id="dt"><option>900</option><option>450</option><option>225</option></select></label>
+</header>
+<section style="margin-top:14px"><article>Вклад исходного состояния<strong id="state"></strong></article><article>Текущее освещение<strong id="light"></strong></article><article>Итоговая Δ через сутки<strong id="total"></strong></article></section>
+<p id="initial"></p>
+<p id="phase"></p>
+<h2>Первые переходы без суточного перезапуска</h2>
+<p>Все три траектории начинаются в конце 89-х суток. Таблица показывает Δ на конец каждых суток при непрерывном пересчёте. В опытах выше каждые сутки начинаются со снимка основной траектории с шагом 900 с.</p>
+<table><thead><tr><th>Шаг, с</th><th>90</th><th>91</th><th>92</th></tr></thead><tbody id="window"></tbody></table>
+<h2>Вклады пяти групп в итоговую Δ</h2>
+<section><article>
+<label>Сутки <select id="factor"><option>129</option><option>257</option></select></label>
+<table><thead><tr><th>Группа</th><th>Вклад, DU</th></tr></thead><tbody id="shapley"></tbody></table>
+</article><article>
+<p>Усреднение по Шепли охватывает все 32 сочетания пяти групп при шаге 900 с. Смешанные состояния — расчётные вмешательства. Взаимодействия распределяются иначе, чем при разбиении на две группы выше.</p>
+<label>Часы после переключения　<output id="time"></output><input id="hour" type="range" min="0" max="24" value="24"></label>
+</article></section>
+<hr>
+<h2>Проверка по измерениям NOAA SURFRAD</h2>
+<p>Ранее отложенный 2022 год, 9 532 пятиминутных блока. Меньшая ошибка лучше. У горизонта приведена отдельная проверка на 306 станционных сутках 2022, 2023 и 2025 годов. Требуются три минуты подряд с прямым потоком не ниже 100 Вт/м², проверка трёх датчиков и запас времени ±1 мин.</p>
+<section><article>
+<table><thead><tr><th>Проекция</th><th>Ошибка, Вт/м²</th></tr></thead><tbody id="flux"></tbody></table>
+<p id="interval"></p></article><article>
+<label>Угловой допуск　<output id="angle"></output><input type="range" id="allow" min="0" max="4" value="2"></label>
+<table><thead><tr><th>Закон горизонта</th><th>Расхождения</th></tr></thead><tbody id="conflicts"></tbody></table>
+<p id="fit"></p></article></section>
+<p>Квадратичная поправка предсказывает радиометрическую проекцию, собственного закона видимости у неё нет. Сравнение не устанавливает форму Земли. Модельный озон и измерения солнечной радиации относятся к разным задачам.</p>
+</main>
+<script>
+const data=/*RESULTS*/;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=6)=>x.toLocaleString('ru',{minimumFractionDigits:n,maximumFractionDigits:n});
+const write=(id,v)=>el(id).textContent=v;
+const color=x=>x>=0?'#7fe8cf':'#ffb786';
+const stat=(id,x)=>{write(id,fmt(x)+' DU');el(id).style.color=color(x)};
+const table=(id,rows)=>el(id).innerHTML=rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+const series=()=>data.days.slice(0,Number(el("duration").value)).map(v=>v[2+el('mode').selectedIndex]);
+function graph(){
+  el('day').max=el('duration').value;
+  write('last',el('duration').value+'-е сутки');
+  const s=series(),i=Number(el('day').value)-1,g=el('graph').getContext('2d');
+  const bound=Math.ceil(Math.max(...s.map(Math.abs))*10)/10;
+  const x=k=>5+1430*k/(s.length-1),y=v=>185-172*v/bound;
+  g.fillStyle='#102d40';g.fillRect(0,0,1440,370);
+  g.fillStyle='#7994a6';g.fillRect(0,184,1440,2);
+  s.forEach((v,k)=>{g.fillStyle=color(v);g.fillRect(x(k)-1.5,Math.min(y(v),185),3,Math.max(1,Math.abs(y(v)-185)))});
+  g.fillStyle='#fff';g.fillRect(x(i)-1.5,0,3,370);g.beginPath();g.arc(x(i),y(s[i]),8,0,Math.PI*2);g.fill();
+  write('which',i+1);write('axis','Шкала ±'+fmt(bound,1)+' DU');
+  stat('delta',s[i]);stat('mean',s.reduce((a,b)=>a+b)/s.length);
+  write('count',s.filter(v=>v>0).length+' из '+s.length);
+  write('values',el('mode').selectedIndex?'Суточное среднее рассчитано по 96 шагам.':
+        'Инверсия '+fmt(data.days[i][0])+' DU　·　Внешняя '+fmt(data.days[i][1])+' DU');
+}
+function jump(forward){
+  const s=series(),v=Number(el('day').value);
+  const hits=s.map((x,k)=>k&&x*s[k-1]<0?k+1:0).filter(Boolean);
+  if(!forward)hits.reverse();
+  if(hits.length)el('day').value=hits.find(x=>forward?x>v:x<v)||hits[0];
+  graph();
+}
+function branch(){
+  const d=Number(el('branch').value),dt=el('dt').value;
+  let a,initial;
+  if(d<100){
+    const row=data.flip[d+'-'+dt];a=row.end;initial=row.start;
+  }else{
+    const key=(d===129?'base':d===257?'late':'annual')+({'900':'','450':'_half','225':'_quarter'}[dt]);
+    const row=data.switches[key.replace('base_','')];
+    a=Object.fromEntries(Object.entries(row.daily).map(([k,v])=>[k,v[0]]));initial=row.start[0]-row.start[3];
+  }
+  for(const name of ['state','light','total'])stat(name,a[name]);
+  write('phase', d===457?'При шаге 900 с и календарной фазе 92-х суток вклад света на 457-е сутки равен '+fmt(data.switches.annual_matched.daily.light[0])+' DU.':'');
+  write('initial','Δ в начале '+fmt(initial)+' DU. Изменение за сутки '+fmt(a.total-initial)+' DU.');
+}
+function factors(){
+  const row=data.effects[el('factor').value],i=Number(el('hour').value);
+  const labels={ozone:'Исходный озон',other_neutrals:'Другие газы',weather_and_water:'Погода и вода',upper:'Верхняя атмосфера',light:'Свет'};
+  write('time',i);
+  const rows=Object.entries(labels).map(([k,v])=>[v,fmt(row[k].hourly[i],8)]);
+  rows.push(['Сумма',fmt(Object.values(row).reduce((a,r)=>a+r.hourly[i],0),8)]);
+  table('shapley',rows);
+}
+function solar(){
+  const m=data.solar.mae,alpha=(Number(el('allow').value)/2).toFixed(1),joint=data.joint.constraints[alpha];
+  write('angle',fmt(Number(alpha),1)+'°');
+  table('flux',[['Линейная',fmt(m.affine,5)],['Исходное q',fmt(m.fixed,5)],['Подбор q',fmt(m.inverse,5)],['Квадратичная',fmt(m.quadratic,5)]]);
+  const s=data.solar.primary;
+  write('interval','Ошибка подбора q минус ошибка квадратичной поправки '+fmt(s.mean_W_m2,5)+' Вт/м². Интервал по датам от '+fmt(s.interval_W_m2[0],5)+' до '+fmt(s.interval_W_m2[1],5)+'.');
+  const sum=k=>Object.values(data.twilight).reduce((a,r)=>a+r[k+'_'+alpha].site_days,0);
+  table('conflicts',[['Внешняя',sum('outside')],['Исходное q',sum('fixed')],['Подбор q',sum('refit')],['С ограничением',joint.horizon_conflicts]]);
+  write('fit','При ограничении q по видимости Солнца на обучающих данных ошибка на 2022 год составляет '+fmt(joint.mae_2022,5)+' Вт/м².');
+}
+el('duration').onchange=el('mode').onchange=el('day').oninput=graph;
+el('next').onclick=()=>jump(true);el('prev').onclick=()=>jump(false);
+el('graph').onclick=e=>{const b=e.target.getBoundingClientRect();el('day').value=1+Math.round((series().length-1)*(e.clientX-b.left)/b.width);graph()};
+el('branch').onchange=el('dt').onchange=branch;
+el('factor').onchange=el('hour').oninput=factors;
+el('allow').oninput=solar;
+table('window',[900,450,225].map(t=>[t,...data.window[t].end.map(x=>fmt(x,5))]));
+graph();branch();factors();solar();
+</script>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Третий год · озон и облака</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153237;background:#f2f5f4;font:16px/1.5 system-ui,sans-serif}
+main{max-width:836px;margin:auto;padding:16px}article{padding:18px;background:white;border-radius:12px;margin:12px 0}
+h1,h2{line-height:1.15;margin:6px 0 12px}h2{font-size:21px}p{margin:8px 0}small{color:#455c68}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #dfe7e5;padding:6px 2px}
+th:first-child,td:first-child{text-align:left}select,input{font:inherit;max-width:100%;accent-color:#14665c}input{width:100%;margin:12px 0}
+svg{display:block;width:100%;margin:8px 0}svg text{fill:#294858;font-size:12px}
+@media(max-width:520px){table{font-size:13px}h1{font-size:27px}article{padding:10px}main{padding:10px}}
+</style>
+<main>
+<small>CONCAVE EARTH · 12.12.2026 · ЧИСЛЕННЫЙ ОПЫТ</small>
+<h1>Третий год атмосферы</h1>
+<label>Геометрия <select id="kind"><option value="inverse">Внутренняя</option><option value="outside">Внешняя</option></select></label>
+<article>
+<h2>Столб озона, DU</h2>
+<p>Осаждение действует с 731-х суток, новая схема переноса озона включена с 822-х суток.</p>
+<svg id="chart" role="img" aria-label="Столбы озона в конце каждых суток для трёх схем" viewBox="0 0 390 176"></svg>
+<label>Сутки <strong id="when"></strong><input type="range" min="731" max="1095" id="day" value="1095"></label>
+<table><thead><tr><th>Схема</th><th>Конец суток</th><th>Среднее за сутки</th></tr></thead><tbody id="levels"></tbody></table>
+</article>
+<article>
+<h2>Ошибка профиля по полётам NOAA</h2>
+<label>Выборка <select id="date"><option value="pooled">Все сроки</option><option>858</option><option>986</option><option>1095</option></select></label>
+<p id="n"></p>
+<table><thead><tr><th>Осаждение</th><th>+ Перенос</th><th>Разность, п. п.</th></tr></thead>
+<tbody><tr><td id="base"></td><td id="result"></td><td id="diff"></td></tr></tbody></table>
+<p id="sites"></p>
+<small>В каждом полёте суммируются абсолютные ошибки по слоям 5–25 км и делятся на измеренный частичный столб. Ошибка может превысить 100%.</small>
+</article>
+<article>
+<h2>Облачные поля</h2>
+<label>Уточнение <select id="axis"><option value="without">Высота без перемешивания</option><option value="mixed" selected>Высота с перемешиванием</option>
+<option value="joint">Совместное</option><option value="horizontal">Горизонталь</option><option value="vertical">Высота</option><option value="time">Время</option></select></label>
+<p id="mesh"></p>
+<table><thead><tr><th>Пара</th><th>Вода, кг/м²</th><th>Поток, Вт/м²</th></tr></thead><tbody id="gaps"></tbody></table>
+<small>Средние модули разностей карт на общей сетке. Вода включает жидкость и лёд. Малое расхождение не гарантирует физическую точность.</small>
+</article>
+<article>
+<h2>Изменения оптического градиента</h2>
+<p>Разность между ночью и днём по рисунку 4 из <a href="https://doi.org/10.1117/1.OE.55.9.090503">Basu и соавт.</a> на трассе 12,8 км. Исходный уровень неизвестен.</p>
+<label>Порог яркости <select id="threshold"><option>32</option><option selected>48</option><option>64</option></select></label>
+<p id="counts"></p>
+<table><thead><tr><th>Дата</th><th>Сдвиг, м</th><th>Δ, ppm/км</th></tr></thead><tbody id="optical"></tbody></table>
+</article>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=3)=>x.toFixed(n).replace(".",",");
+const lines=[["original","Контроль","#9a441e"],["deposition","Осаждение","#076259"],["limited","+ Перенос","#59479c"]];
+function draw(){
+ const kind=el("kind").value, day=Number(el("day").value), i=day-731;
+ const series=data.rows.filter(r=>r.kind===kind);
+ el("when").textContent=day;
+ const x=i=>36+0.94*i, y=v=>150-1.30*(v-340);
+ let chart=[340,370,400,430].map(v=>'<text x="4" y="'+(y(v)+4)+'">'+v+'</text><path stroke="#d7e3de" d="M36 '+y(v)+'h342"/>').join("");
+ for(const [k,,color] of lines){
+  const pts=series.map((r,j)=>x(j)+","+y(r[k+"_end"])).join(" ");
+  chart+='<polyline fill="none" stroke-width="1.7" stroke="'+color+'" points="'+pts+'"/>';
+ }
+ el("chart").innerHTML=chart+'<path stroke="#153237" stroke-dasharray="3 2" d="M'+x(i)+' 6v145"/><text x="35" y="169">731</text><text x="348" y="169">1095</text>';
+ el("levels").innerHTML=lines.map(([k,label,c])=>'<tr><th style="color:'+c+'">'+label+'</th><td>'+fmt(series[i][k+"_end"])+'</td><td>'+fmt(series[i][k+"_mean"])+'</td></tr>').join("");
+ const r=data.scores[el("date").value][kind];
+ el("n").textContent="Улучшение в "+r.wins+" из "+r.n+" полётов. Станций — "+r.sites+".";
+ el("base").textContent=fmt(100*r.baseline,2)+"%";
+ el("result").textContent=fmt(100*r.result,2)+"%";
+ el("diff").textContent=fmt(100*r.delta,2);
+ el("sites").textContent="При равном весе станций изменение ошибки составляет "+fmt(r.station_mean*100,2)+" п. п.";
+ const axis=el("axis").value, daily=["mixed","without"].includes(axis);
+ const rows=daily?data.mix[kind][axis]:data.joint[kind][axis];
+ const labels={joint:["4×8×20","8×16×40","16×32×80"],horizontal:["4×8","8×16","16×32"],vertical:[20,40,80],time:[900,450,225]};
+ const levels=daily?[80,160,320,640]:labels[axis];
+ el("mesh").textContent=daily?"24 часа, число слоёв":({"time":"3 часа, шаг в секундах","vertical":"3 часа, число слоёв","horizontal":"3 часа, сетка","joint":"3 часа, сетка при шагах 900, 450 и 225 с"})[axis];
+ el("gaps").innerHTML=rows.map((r,j)=>"<tr><td>"+levels[j]+" → "+levels[j+1]+"</td><td>"+fmt(r.cloud_l1,5)+"</td><td>"+fmt(r.toa_l1)+"</td></tr>").join("");
+ const opt=data.optics[el("threshold").value];
+ el("counts").textContent="Часовых интервалов с данными — "+opt.hours+" из 240. Медиана "+fmt(opt.median,2)+" ppm/км.";
+ el("optical").innerHTML=opt.daily.map(r=>"<tr><td>"+r.date+"</td><td>"+fmt(r.shift_m,2)+"</td><td>"+fmt(r.delta_ppm_km,2)+"</td></tr>").join("");
+}
+for(const id of ["kind","axis","date","threshold"])el(id).onchange=draw;
+el("day").oninput=draw;draw();
+</script></html>

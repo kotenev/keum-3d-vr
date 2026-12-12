@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Солнечная проекция · полевой журнал</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1120px;padding:24px;color:#142c42;background:#f1f5f4;font:16px/1.48 system-ui,sans-serif}
+header{margin:12px 0 24px} h1{font-size:clamp(28px,5vw,44px);line-height:1.06;letter-spacing:-.04em;margin:10px 0}
+h2{font-size:21px;margin:0 0 14px} h3{margin:20px 0 5px}p{margin:8px 0}
+small,summary{color:#006e68;font-weight:650}summary{cursor:pointer}
+main{display:grid;grid-template-columns:1fr 1.16fr;gap:16px;align-items:start}
+section{padding:20px;background:white;border-radius:14px;min-width:0;margin-bottom:16px}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;color:#415c6e;font-size:14px}input{display:block;width:100%;margin-top:5px;border:1px solid #96aab6;border-radius:6px;padding:9px;color:#142c42;background:#fff;font-size:16px;min-width:0}
+button{color:white;background:#006e68;border:none;cursor:pointer;font:inherit;font-weight:600;padding:10px 14px;margin:12px 6px 0 0;border-radius:7px}
+button.alt{color:#006e68;background:#e8f4f2}button:disabled{opacity:.5;cursor:default}
+strong{font-variant-numeric:tabular-nums}output{display:block}details{margin-top:12px}
+.warning{color:#874014;background:#ffefdc;padding:10px 14px;border-radius:8px}
+#error{color:#9e3519;font-weight:600} .note{color:#415c6e;font-size:14px}
+canvas{width:100%;height:auto;cursor:crosshair;margin-top:12px}canvas[hidden]{display:none}
+svg{display:block;max-width:100%}#results{border-left:4px solid #006e68}
+@media(max-width:800px){main{display:block}body{padding:12px}section{padding:15px}}
+@media print{body{background:white}button,input[type=file]{display:none}section{break-inside:avoid}}
+</style>
+<header><small>KEUM &nbsp; / &nbsp; ПОЛЕВОЙ ЖУРНАЛ &nbsp; • &nbsp; БЕЗ СЕТИ</small>
+<h1>Солнечная проекция</h1>
+<p>Измерьте два края светового пятна и сравните зенитный угол с двумя заданными моделями.</p>
+<p class="warning">Стойте спиной к Солнцу. Смотрите и наводите камеру только на экран. Не смотрите через отверстие.</p></header>
+<main>
+<div>
+<section>
+<h2>1 &nbsp; Площадка и время</h2>
+<label>Дата и время UTC, включая секунды<input type="datetime-local" id="utc" step="1"></label>
+<div class="fields">
+<label>Широта, °<input type="number" step="any" id="lat"></label>
+<label>Долгота, ° вост.<input type="number" step="any" id="lon"></label>
+<label>Высота Н, мм<input type="number" step="any" id="height" value="1000"></label>
+<label>Код наблюдения<input id="code" placeholder="site-01"></label>
+</div>
+<button class="alt" id="example">Пример прогноза</button><button id="forecast">Прогноз</button>
+<p class="note">Зенитное расстояние от 30 до 60°. Пример заполняет только место, время и высоту. Для слепого опыта сначала зафиксируйте замер.</p>
+</section>
+<section>
+<h2>2 &nbsp; Отсчёты и погрешности</h2>
+<div class="fields">
+<label>Ближний край, мм<input id="near" type="number" step="any"></label>
+<label>Дальний край, мм<input id="far" type="number" step="any"></label>
+</div>
+<p class="note">Все расстояния от точки отвеса О. Укажите абсолютные границы погрешностей с учётом калибровки.</p>
+<div class="fields">
+<label>Высота, мм<input id="dh" type="number" step="any"></label>
+<label>Край и отвес, мм<input id="dr" type="number" step="any"></label>
+<label>Уровень, угл. мин<input id="level" type="number" step="any"></label>
+<label>Время, с<input id="clock" type="number" step="any"></label>
+<label>Небо, угл. мин<input id="sky" type="number" step="any"></label>
+<label>Код калибровки<input id="cal" placeholder="cal-01"></label>
+</div>
+<p class="note">«Небо» включает погрешности эфемерид, координат, местной вертикали, центровки и остаточной рефракции.</p>
+<button id="compare">Проверить</button><button id="save" class="alt" disabled>Скачать CSV</button>
+<output id="error" role="alert"></output>
+</section>
+</div>
+<div>
+<section id="results" aria-live="polite">
+<h2>Результат</h2>
+<output id="out">Введите координаты и дату или откройте пример прогноза. Наблюдений пока нет.</output>
+</section>
+<section>
+<h2>Фото мишени</h2>
+<p class="note">Необязательно. Снимите сверху всю сетку 180 × 80 мм с листа 2. Проверьте масштаб по линейке. Нулевая кромка слева, ось проходит через О и середину пятна. Фото остаётся в браузере.</p>
+<label>Файл с изображением<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>
+<label>Расстояние от О до нулевой кромки, мм<input type="number" step="any" id="offset"></label>
+<canvas hidden id="image"></canvas>
+<output id="prompt"></output>
+<button id="undo" class="alt" disabled>Отменить точку</button>
+<button id="use" disabled>Взять отсчёты</button>
+<p class="note">Щёлкните четыре угла сетки по часовой стрелке, контрольный центр сетки и оба края пятна. Проверка центра выявляет часть ошибок разметки. Учитывайте дисторсию камеры и повторяемость кликов.</p>
+</section>
+<section>
+<details><summary>Как читать результат</summary>
+<p>Угол центра — полусумма углов на оба края. Для прогноза взяты эфемериды проекта и приближённая рефракция. Параметр инверсии q = 0,021778434 зафиксирован заранее.</p>
+<p>Совместимость означает пересечение интервалов при указанных погрешностях. Сравнение относится к этим двум моделям освещения. Оно не устанавливает форму Земли и свойства воздуха.</p></details>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const rad = Math.PI / 180;
+const modelQ = [0,0.021778433966211132];
+const names = ["Внешняя","Инверсия"];
+const cols = "id,time_utc,latitude_deg,longitude_deg,height_mm,near_mm,far_mm,height_bound_mm,radial_bound_mm,level_bound_arcmin,clock_bound_s,sky_bound_arcmin,calibration";
+const number = id => {
+  const x = el(id).valueAsNumber;
+  if (!Number.isFinite(x)) throw Error("Заполните все числовые поля выбранного опыта.");
+  return x;
+};
+function zenith(ms,lat,lon) {
+  const days = ms / 86400000 + 2440587.5 - 2451545;
+  const t = days / 36525;
+  const L = 280.46646 + t*(36000.76983 + .0003032*t);
+  const M = rad*(357.52911 + t*(35999.05029-.0001537*t));
+  const C = (1.914602-t*(.004817+.000014*t))*Math.sin(M)
+    +(.019993-.000101*t)*Math.sin(2*M)+.000289*Math.sin(3*M);
+  const omega = rad*(125.04-1934.136*t);
+  const lam = rad*(L+C-.00569-.00478*Math.sin(omega));
+  const eps = rad*(23.439291-.0130042*t+.00256*Math.cos(omega));
+  const dec = Math.asin(Math.sin(eps)*Math.sin(lam));
+  const ra = Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));
+  const H = rad*(280.46061837+360.98564736629*days+.000387933*t*t-t**3/38710000+lon)-ra;
+  return Math.acos(Math.sin(lat*rad)*Math.sin(dec)+Math.cos(lat*rad)*Math.cos(dec)*Math.cos(H))/rad;
+}
+function sight(z,q,scale=1) {
+  const target = Math.atan2(Math.sin(z*rad),Math.cos(z*rad)-q)/rad;
+  let v = target;
+  for (let j=0;j<10;j++) v = target-scale*60.6/3600*Math.tan(v*rad);
+  return v;
+}
+const fmt = x => x.toFixed(2).replace(".",",");
+let csv = "";
+function clear() {
+  csv = "";
+  el("out").textContent = "После изменения данных повторите расчёт.";
+  el("save").disabled = true;
+  el("error").textContent = "";
+}
+function calculate(withData) {
+  clear();
+  try {
+    const ms = el("utc").valueAsNumber;
+    const [lat,lon,h] = ["lat","lon","height"].map(number);
+    if (!Number.isFinite(ms) || Math.abs(lat)>90 || Math.abs(lon)>180 || h<=0) throw Error("Проверьте время, координаты и высоту.");
+    const z = zenith(ms,lat,lon);
+    if (!(z>=30 && z<=60)) throw Error("Для этого времени нет подходящего угла. Выберите другую дату или время.");
+    const lengths = modelQ.map(q => h*Math.tan(sight(z,q)*rad));
+    let html = '<small>РАСЧЁТ · ЦЕНТР ПЯТНА</small>';
+    html += '<h3>Разность '+fmt(lengths[1]-lengths[0])+' мм</h3>';
+    let extent = [...lengths];
+    let obs,lo,hi,du;
+    if (withData) {
+      const values = ["near","far","dh","dr","level","clock","sky"].map(number);
+      const [a,b,dh,dr,level,clock,sky] = values;
+      du = (sky+.26*clock)/60;
+      const codes = ["code","cal"].map(id => el(id).value.trim());
+      if (codes.some(v=>!/^([\p{L}\p{N}])[\p{L}\p{N}_.-]*$/u.test(v))) throw Error("Укажите коды записи и калибровки. Начните с буквы или цифры.");
+      if (!(Math.min(...values)>0 && h>dh && b-a>2*dr && a>dr && du<5)) throw Error("Проверьте высоту, края пятна и погрешности.");
+      const diam = d => 60/rad*(Math.atan((b+d*dr)/(h-d*dh))-Math.atan((a-d*dr)/(h+d*dh)));
+      if (diam(-1)>34 || diam(1)<30) throw Error("Угловой диаметр вне ожидаемого диапазона. Проверьте края и масштаб.");
+      const center = d => 30/rad*(Math.atan((a+d*dr)/(h-d*dh))+Math.atan((b+d*dr)/(h-d*dh)))+d*level;
+      lo = center(-1); hi = center(1);
+      obs = h*Math.tan(center(0)*rad/60);
+      extent.push(obs);
+      csv = cols+"\n"+[codes[0],new Date(ms).toISOString(),lat,lon,h,...values,codes[1]].join(",")+"\n";
+      el("save").disabled = false;
+    }
+    const min = Math.min(...extent), span = Math.max(...extent)-min;
+    html += '<svg viewBox="0 0 420 '+(extent.length*42+8)+'">';
+    extent.forEach((v,i)=>{
+      const x = 138+172*(v-min)/span, y = 24+42*i;
+      html += '<text x="0" y="'+y+'" font-size="15" fill="#142c42">'+(names[i]||"Отсчёт")+'</text><path d="M130 '+(y-5)+'h190" stroke="#bccbcf"/><circle cx="'+x+'" cy="'+(y-5)+'" r="6" fill="'+["#006e68","#b0561b","#142c42"][i]+'"/><text x="418" y="'+y+'" text-anchor="end" font-size="15">'+fmt(v)+' мм</text>';
+    });
+    html += '</svg><p class="note">Шкала между крайними значениями. Зенитный угол без поправок '+fmt(z)+'°.</p>';
+    if (withData) {
+      html += '<strong>Измеренный угол '+fmt(lo/60)+'…'+fmt(hi/60)+'°</strong>';
+      modelQ.forEach((q,i)=>{
+        const lower = 60*sight(z-du,q,2), upper = 60*sight(z+du,q,0);
+        html += '<p>'+names[i]+' · '+(Math.max(lo,lower)<=Math.min(hi,upper)?"совместима":"вне интервала")+'<br>Остаток '+fmt(lo-upper)+'…'+fmt(hi-lower)+' угл. мин</p>';
+      });
+      html += '<p class="note">Пересечение интервалов не является доказательством. Сохраните CSV и исходное фото до следующего замера.</p>';
+    } else html += '<p class="note">Только прогноз. Измерения не использованы.</p>';
+    el("out").innerHTML = html;
+  } catch (e) {
+    el("error").textContent = e.message;
+    el("out").textContent = e.message;
+  }
+}
+el("forecast").onclick = () => calculate(false);
+el("compare").onclick = () => calculate(true);
+el("example").onclick = () => {
+  if (["near","far","code","cal","photo"].some(id => el(id).value)) {
+    el("error").textContent = "Откройте пример в пустом журнале, чтобы не смешать его с наблюдением.";
+    return;
+  }
+  el("lat").value = 55.7558;
+  el("lon").value = 37.6173;
+  el("utc").value = "2027-06-21T09:30:00";
+  el("height").value = 1000;
+  calculate(false);
+};
+el("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download = "sun-"+el("code").value+".csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.querySelectorAll("input").forEach(field=>field.oninput=clear);
+</script>
+<script>
+// Inverse perspective map, four measured image corners to paper millimetres.
+function rectify(points) {
+  const dst = [[0,-40],[180,-40],[180,40],[0,40]];
+  const rows = [];
+  let orientation;
+  dst.forEach(([u,v],i) => {
+    const [x,y] = points[i];
+    const [a,b] = points[(i+1)%4];
+    const [d,e] = points[(i+2)%4];
+    const cross = (a-x)*(e-y)-(b-y)*(d-x);
+    if (!cross || (i && Math.sign(cross)!==orientation)) throw Error("Проверьте порядок углов.");
+    orientation = Math.sign(cross);
+    rows.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);
+  });
+  for (let j=0;j<8;j++) {
+    let k=j;
+    for (let i=j+1;i<8;i++) if (Math.abs(rows[i][j])>Math.abs(rows[k][j])) k=i;
+    [rows[j],rows[k]]=[rows[k],rows[j]];
+    const p=rows[j][j];
+    if (Math.abs(p)<1e-10) throw Error("Не удалось восстановить плоскость сетки.");
+    rows[j]=rows[j].map(v=>v/p);
+    rows.forEach((row,i)=>{
+      if (i!==j) rows[i]=row.map((v,m)=>v-row[j]*rows[j][m]);
+    });
+  }
+  const h=rows.map(row=>row[8]);
+  return ([x,y])=>{
+    const f=h[6]*x+h[7]*y+1;
+    const r=[0,3].map(i=>(h[i]*x+h[i+1]*y+h[i+2])/f);
+    if (!r.every(Number.isFinite) || r[0]<0 || r[0]>180 || Math.abs(r[1])>40) throw Error("Точка вне мишени.");
+    return r;
+  };
+}
+let photo, points=[], readings;
+const canvas=el("image"), ctx=canvas.getContext("2d");
+const labels=["верхний левый угол","верхний правый угол","нижний правый угол","нижний левый угол","центр сетки (90 мм на оси)","ближний край на оси","дальний край на оси"];
+function redraw() {
+  el("use").disabled = true;
+  el("undo").disabled = !points.length;
+  if (!photo) return;
+  ctx.drawImage(photo,0,0,canvas.width,canvas.height);
+  points.forEach(([x,y],i)=>{
+    ctx.strokeStyle = i<5?"#dc4225":"#006468";
+    ctx.lineWidth = canvas.width/420;
+    ctx.beginPath();
+    ctx.arc(x,y,canvas.width/110,0,Math.PI*2);
+    ctx.stroke();
+  });
+  if (points.length<7) {
+    el("prompt").textContent = "Отметьте "+labels[points.length]+".";
+    return;
+  }
+  try {
+    const apply=rectify(points);
+    const [x,y]=apply(points[4]);
+    const residual=Math.hypot(x-90,y);
+    if (residual>1) throw Error("Ошибка центра "+fmt(residual)+" мм. Уточните разметку или сделайте новый снимок.");
+    const off=number("offset");
+    const edges=points.slice(5).map(apply);
+    if (off<0 || edges.some(p=>Math.abs(p[1])>1.5) || edges[0][0]>=edges[1][0]) throw Error("Проверьте ось, края и смещение.");
+    readings=edges.map(p=>off+p[0]);
+    el("prompt").textContent="Края "+readings.map(fmt).join(" и ")+" мм. Ошибка центра "+fmt(residual)+" мм.";
+    el("use").disabled=false;
+  } catch (e) {el("prompt").textContent=e.message;}
+}
+el("offset").oninput=()=>{clear();redraw();};
+el("photo").onchange=async()=>{
+  points=[];
+  el("use").disabled=true;
+  el("undo").disabled=true;
+  if (photo) photo.close();
+  photo=null;
+  canvas.hidden=true;
+  el("prompt").textContent="";
+  el("near").value=el("far").value="";
+  if (!el("photo").files.length) return;
+  const file=el("photo").files[0];
+  try {
+    const bitmap=await createImageBitmap(file);
+    if (file!==el("photo").files[0]) {bitmap.close();return;}
+    photo=bitmap;
+    canvas.width=Math.min(3000,photo.width);
+    canvas.height=Math.round(photo.height*canvas.width/photo.width);
+    canvas.hidden=false;
+    redraw();
+  } catch {el("prompt").textContent="Не удаётся открыть снимок. Попробуйте JPEG или PNG.";}
+};
+canvas.onclick=e=>{
+  if (points.length>=7) return;
+  const r=canvas.getBoundingClientRect();
+  points.push([(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]);
+  redraw();
+};
+el("undo").onclick=()=>{points.pop();redraw();};
+el("use").onclick=()=>{
+  clear();
+  el("near").value=readings[0].toFixed(3);
+  el("far").value=readings[1].toFixed(3);
+};
+</script>
+</html>

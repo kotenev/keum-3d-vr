@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Боулдер · Озон по высоте</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:26px 4vw 50px;max-width:1160px;font:16px/1.5 system-ui,sans-serif;background:#f3f6f7;color:#152f3b}
+  h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0}
+  header{letter-spacing:.13em;color:#126560;font-size:.81em;font-weight:700}
+  nav,section,.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+  button,select{border:1px solid #b2c5cc;padding:.55em;background:white;color:#152f3b;border-radius:6px;font:inherit;max-width:100%}
+  button{cursor:pointer} button:hover{background:#d6e8ed}
+  section>div{background:white;border-top:4px solid;padding:12px 16px;flex:1;min-width:175px}
+  strong{display:block;font-size:1.65rem;letter-spacing:-.03em}
+  small,footer{font-size:.87rem;color:#43606a}
+  article{background:white;margin:16px 0;padding:16px 18px;border:1px solid #d6e3e7}
+  svg{display:block;width:100%;font-size:15px;touch-action:pan-y}
+  .legend{margin-top:0;font-size:.94rem}
+  #flight{font-weight:bold;margin-right:auto}
+  output{display:block;color:#193f4e;font-size:14px;min-height:1.6em}
+  #groupInfo{margin:10px 0}
+  @media(max-width:600px){body{padding:18px 12px}section>div{min-width:115px;padding:8px;font-size:13px} strong{font-size:1.22rem}article{padding:8px}svg{font-size:22px}}
+</style>
+<header>NOAA GML · БОУЛДЕР · 2025–2026</header>
+<h1>Профили озона по высоте</h1>
+<nav>
+  <select id="group" aria-label="Выборка">
+    <option value="old">Исходные 12 полётов</option>
+    <option value="2025">Все полёты 2025 года</option>
+    <option value="2026">Новая выборка 2026 года</option>
+    <option value="loss">Где метеомодель хуже прежней</option>
+  </select>
+  <button id="back" aria-label="Предыдущий полёт">←</button>
+  <select id="date" aria-label="Дата и номер полёта"></select>
+  <button id="next" aria-label="Следующий полёт">→</button>
+</nav>
+<div id="groupInfo"></div>
+<section id="cards"></section>
+<article>
+  <div class="legend"><span id="flight"></span> <span>10²⁰ молекул O₃ на м² за слой 100 м</span></div>
+  <svg id="plot" viewBox="0 0 960 420" role="img" aria-label="Профили над Боулдером"></svg>
+  <output id="detail">Проведите по графику, чтобы сравнить значения в одном слое.</output>
+</article>
+<footer>В карточках указана относительная ошибка L1 за выбранный полёт и средняя по группе. Для каждого полёта сумма абсолютных расхождений делится на сумму измеренного содержания озона. У всех полётов один вес. Линии прерываются там, где нет наблюдений. Метеомодель использует температуру, давление и влажность того же зондирования. Это восстановление профиля по сопутствующим данным. Числа графика округлены, ошибки вычислены до округления для показа.</footer>
+<script>
+const data=/*DATA*/[];
+const el=id=>document.getElementById(id);
+const fmt=x=>(100*x).toFixed(2).replace(".",",")+"%";
+const color=["#102531","#ae4d21","#6059a5","#008372"];
+const label=["NOAA","Прежняя модель","Дата и высота","С метеоданными"];
+let subset=[], selected, cursor;
+function changeGroup(){
+  const g=el("group").value;
+  subset=data.filter(r=>g==="old" ? r.old : g==="loss" ? r.error[2]>=r.error[0] : r.date.startsWith(g));
+  el("date").replaceChildren(...subset.map((r,i)=>new Option(r.date+" · "+r.id,i)));
+  draw();
+}
+function draw(){
+  const r=selected=subset[+el("date").value];
+  el("groupInfo").textContent="Полётов в группе — "+subset.length+". Метеомодель точнее прежней в "+subset.filter(p=>p.error[2]<p.error[0]).length+" из "+subset.length+".";
+  el("cards").innerHTML=r.error.map((value,i)=>{
+    const mean=subset.reduce((s,p)=>s+p.error[i],0)/subset.length;
+    return `<div style="border-color:${color[i+1]}">${label[i+1]}<strong style="color:${color[i+1]}">${fmt(value)}</strong><small>По группе ${fmt(mean)}</small></div>`;
+  }).join("");
+  el("flight").textContent="Чёрная линия — измерения · "+r.id;
+  const maxY=Math.ceil(Math.max(...r.y.flat()));
+  const x=z=>46+22*z, y=v=>364-335*v/maxY;
+  let svg="";
+  for(let i=0;i<=40;i+=5) svg+=`<path d="M${x(i)} 29V364" stroke="#e0e9ed"/><text x="${x(i)}" y="389" text-anchor="middle">${i}</text>`;
+  for(let i=0;i<=maxY;i++) svg+=`<path d="M46 ${y(i)}H926" stroke="#e0e9ed"/><text x="35" y="${y(i)+5}" text-anchor="end">${i}</text>`;
+  svg+='<text x="820" y="415">Высота, км</text>';
+  for(const k of [1,2,0,3]){
+    const path=r.y[k].map((v,i)=>(i && r.z[i]-r.z[i-1]<.16 ? "L":"M")+x(r.z[i])+","+y(v)).join("");
+    svg+=`<path d="${path}" fill="none" stroke="${color[k]}" stroke-width="${[2.2,2,2,2.7][k]}" stroke-dasharray="${["none","9 4","4 3","none"][k]}"/>`;
+  }
+  el("plot").innerHTML=svg+'<path id="cursor" stroke="#546e78" stroke-dasharray="3 4"/>';
+  cursor=el("cursor");
+  el("detail").textContent="Проведите по графику, чтобы сравнить значения в одном слое.";
+}
+el("plot").onpointermove=e=>{
+  const z=(new DOMPoint(e.clientX,e.clientY).matrixTransform(el("plot").getScreenCTM().inverse()).x-46)/22;
+  const i=selected.z.findIndex(h=>Math.abs(h-z)<.051);
+  if(i<0){cursor.removeAttribute("d");el("detail").textContent="В этой точке нет измерения.";return;}
+  cursor.setAttribute("d","M"+(46+22*selected.z[i])+" 29V364");
+  el("detail").textContent=selected.z[i].toFixed(2)+" км · "+label.map((name,k)=>name+" "+selected.y[k][i].toFixed(3)).join(" · ");
+};
+function move(n){
+  el("date").selectedIndex=(el("date").selectedIndex+n+subset.length)%subset.length;
+  draw();
+}
+el("group").onchange=changeGroup;
+el("date").onchange=draw;
+el("back").onclick=()=>move(-1);
+el("next").onclick=()=>move(1);
+if(data.length) changeGroup();
+</script></html>

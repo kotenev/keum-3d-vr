@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Атмосфера · первые 60 секунд</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#112e3c;font:16px/1.5 system-ui}
+main{width:min(94%,1170px);margin:2rem auto}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.1;margin:.5rem 0}
+h2{font-size:1.15rem;margin:0 0 .4rem}small,label{font-size:.87rem;font-weight:600;color:#426070}
+.controls,section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
+select,input{font:inherit;width:100%;margin-top:.4rem;padding:.65rem;accent-color:#14766c}
+select{background:white;border:1px solid #aebfc6;border-radius:.45rem;color:inherit}
+section{grid-template-columns:2fr 1fr}article{background:white;border:1px solid #dfe5e7;padding:1.2rem;border-radius:.85rem;min-width:0}
+#map{display:grid;gap:2px;aspect-ratio:2;margin:.8rem 0}
+button{border:none;cursor:pointer;padding:0;min-width:0;font:600 clamp(.55rem,1vw,.88rem) system-ui}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff;outline:3px solid #102937;z-index:1}
+button:hover,button:focus-visible{outline:2px solid #162f42;z-index:2}
+.scale{display:flex;align-items:center;gap:.65rem;font-size:.88rem}
+#legend{height:.65rem;flex:1;background:linear-gradient(to right,#163653,#177c87,#6bb49a,#f8e394)}
+#value{font-size:1.3rem;font-weight:650;margin-top:1rem;color:#126a68}
+svg{width:100%;display:block}footer,p{color:#426070}footer{font-size:.9rem}
+@media(max-width:760px){.controls,section{grid-template-columns:minmax(0,1fr)}article{padding:.8rem}#map{aspect-ratio:1.6}main{margin:1rem auto}.dense button{font-size:0}}
+</style>
+<main>
+<small>KEUM · ЧИСЛЕННЫЙ ЭКСПЕРИМЕНТ</small>
+<h1>Атмосфера за 60 секунд</h1>
+<p>Выберите режим освещения и ячейку карты. График показывает профиль озона в выбранном столбе.</p>
+<div class="controls">
+<label>Опыт<select id="case">
+<option value="inverse">Инверсия</option><option value="outside">Внешний источник</option>
+<option value="inside">Внутренний источник</option><option value="isolated">Инверсия без связи с ионами</option>
+<option value="half">Инверсия · шаг 10 с</option><option value="fine">Инверсия · 12 × 6</option>
+<option value="outside_half">Внешний · шаг 10 с</option>
+<option value="outside_fine">Внешний · 12 × 6</option>
+<option value="inverse_8">Инверсия · 16 × 8</option>
+<option value="outside_8">Внешний · 16 × 8</option>
+</select></label>
+<label>Поле<select id="field"><option>Солнечный поток внизу</option><option>Исходящий ИК</option>
+<option>Убыль озона</option><option>Вода и лёд в облаке</option><option>Электроны</option><option>Ветер в нижнем слое</option></select></label>
+<label>Время от старта · <output id="sec"></output><input id="time" type="range" min="1" max="3" value="3"></label>
+</div>
+<section><article>
+<h2 id="heading"></h2>
+<small>Север сверху · долготы от −180° до 180°</small>
+<div id="map"></div>
+<div class="scale"><span id="lo"></span><div id="legend"></div><span id="hi"></span></div>
+<div id="value" aria-live="polite"></div><small id="pos"></small>
+</article><article>
+<h2>Вертикальный профиль O₃</h2>
+<small>Высота, км · 10¹⁸ молекул/м³</small>
+<svg viewBox="0 0 320 360" id="chart" role="img" aria-label="Концентрация озона по слоям"></svg>
+<small id="peak"></small>
+</article></section>
+<footer>Каждая плитка соответствует одной ячейке. Цветовая шкала общая для всех опытов по выбранному полю. Потоки относятся к середине последнего шага, запасы — к его концу. Убыль учитывает перенос между ячейками. Это расчёт с заданными начальными условиями и одинаковым средним притоком света, без привязки к дате наблюдения.</footer>
+</main>
+<script>
+const data=/*FIELDS*/null
+const el=id=>document.getElementById(id)
+const units=['Вт/м²','Вт/м²','10¹⁹ м⁻²','кг/м²','10¹⁶ м⁻²','м/с']
+const fmt=(x,n=2)=>x.toLocaleString('ru-RU',{maximumFractionDigits:n})
+const stops=[[22,54,83],[23,124,135],[107,180,154],[248,227,148]]
+let i=2,j=4
+function render(){
+  const state=data.cases[el('case').value],n=state.n,k=el('field').selectedIndex
+  const time=el('time').value-1, map=el('map'), field=state.frames[k][time]
+  el('sec').textContent=(time+1)*state.dt+' с'
+  const all=Object.values(data.cases).flatMap(d=>d.frames[k].flat(2))
+  const low=Math.min(...all),high=Math.max(...all)
+  el('lo').textContent=fmt(low)
+  el('hi').textContent=fmt(high)
+  el('heading').textContent=el('field').selectedOptions[0].text+' · '+units[k]
+  map.style.gridTemplateColumns='repeat('+2*n+',1fr)'
+  map.className=n>4?'dense':''
+  map.replaceChildren()
+  function pick(){
+    for(const b of map.children)b.setAttribute('aria-pressed',String(b.id==='c'+i+'-'+j))
+    el('value').textContent=fmt(field[i][j],5)+' '+units[k]
+    el('pos').textContent='Широта '+fmt((i+.5)*180/n-90)+'° · долгота '+fmt((j+.5)*180/n-180)+'°'
+    const prof=state.profile[time].map(z=>z[i][j]), peak=prof.indexOf(Math.max(...prof))
+    const y=z=>320-3*z,x=q=>41+q*42
+    let s='<g font-size="12" fill="#355263">'
+    for(let z=0;z<=100;z+=20){
+      s+='<path stroke="#d4dfe3" d="M41 '+y(z)+'h252"/><text x="32" y="'+(y(z)+4)+'" text-anchor="end">'+z+'</text>'
+    }
+    for(let u=0;u<=6;u++)s+='<text x="'+x(u)+'" y="338" text-anchor="middle">'+u+'</text>'
+    prof.forEach((v,a)=>{
+      s+='<rect x="41" y="'+y(data.edges[a+1])+'" width="'+42*v+'" height="'+3*(data.edges[a+1]-data.edges[a])+'" fill="'+(a===peak?'#ca6428':'#177c87')+'"/>'
+    })
+    el('chart').innerHTML=s+'</g>'
+    el('peak').textContent='Максимум '+fmt(prof[peak],4)+' в слое '+data.edges[peak]+'–'+data.edges[peak+1]+' км'
+  }
+  for(let r=n-1;r>=0;r--)field[r].forEach((value,c)=>{
+    const b=document.createElement('button'),v=3*(value-low)/(high-low),a=Math.min(2,Math.floor(v))
+    const color=stops[a].map((p,l)=>Math.round(p+(v-a)*(stops[a+1][l]-p)))
+    b.style.background='rgb('+color.join(',')+')'
+    b.style.color=v<1.38?'#fff':'#102938'
+    b.textContent=fmt(value,high>50?0:1)
+    b.id='c'+r+'-'+c
+    b.title=fmt((r+.5)*180/n-90)+'°, '+fmt((c+.5)*180/n-180)+'° · '+fmt(value,5)+' '+units[k]
+    b.setAttribute('aria-label',b.title)
+    b.onclick=()=>{i=r;j=c;pick()}
+    map.appendChild(b)
+  })
+  pick()
+}
+el('case').onchange=()=>{
+  const st=data.cases[el('case').value]
+  i=st.n/2;j=st.n
+  el('time').max=60/st.dt
+  el('time').value=60/st.dt
+  render()
+}
+el('field').onchange=el('time').oninput=render
+render()
+</script></html>

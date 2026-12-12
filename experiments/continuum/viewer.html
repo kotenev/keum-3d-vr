@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атмосфера · циркуляция и облака</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#122934;font:16px/1.45 system-ui}
+main{width:min(1240px,95%);margin:32px auto}
+h1{font-size:clamp(26px,4.2vw,52px);letter-spacing:-.04em;margin:.2em 0}
+h2{font-size:21px;margin:0 0 .6em}article{padding:clamp(12px,2vw,24px);background:white;border:1px solid #d5e0e6;border-radius:12px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+select{max-width:100%;padding:8px;background:#fff;color:inherit;font:inherit;border:1px solid #96aeb7;border-radius:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px}canvas{width:100%;display:block;border-radius:5px;margin-top:8px}
+input{width:100%;accent-color:#036b73}small{color:#496773}.axis,.bar{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums}
+.bar{margin:12px 0;color:#17333d;align-items:center;gap:8px}
+i{height:11px;flex:1;background:linear-gradient(to right,#134575,#eff5ef,#b22f1e);border-radius:8px}
+output{font-weight:700;color:#046b70}b{font-variant-numeric:tabular-nums}p{margin:8px 0}label{display:block;margin-top:18px}
+@media(max-width:850px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<small>KEUM &nbsp; / &nbsp; ЧИСЛЕННЫЕ ЭКСПЕРИМЕНТЫ &nbsp; / &nbsp; 12.12.2026</small>
+<h1>Циркуляция и облака</h1>
+<p>Две модели с разными масштабами. Измените время, чтобы сравнить сохранённые состояния.</p>
+<section><article>
+<h2>Вся сфера · нижний слой</h2>
+<nav><select id="geo" aria-label="Геометрия">
+<option value="exterior">Внешний источник</option><option value="interior">Внутренний источник</option><option value="inverse">Инверсия</option></select>
+<select id="field" aria-label="Поле на сфере"><option value="temp">Изменение температуры</option><option value="wind">Скорость ветра</option></select></nav>
+<label for="time">После старта <output id="hour"></output></label>
+<input id="time" type="range" min="0" max="16" value="16">
+<small>Север вверху · долгота по горизонтали</small>
+<canvas id="earth" width="640" height="320" aria-label="Поля на сфере"></canvas>
+<div class="axis"><span>180° з. д.</span><span>0°</span><span>180° в. д.</span></div>
+<div class="bar"><span id="lo"></span><i id="palette"></i><span id="hi"></span></div>
+<p>Среднеквадратичная скорость по всем слоям <b id="rms"></b></p>
+<small>Два дня от состояния покоя. Общая шкала и одинаковая средняя мощность освещения для трёх схем. Берега и рельеф не заданы.</small>
+</article><article>
+<h2>Вертикальный разрез · 12 × 8 км</h2>
+<nav><select id="cells" aria-label="Горизонтальная сетка"><option value="half_dt">16 × 16</option><option value="step24">24 × 24</option><option value="horizontal32">32 × 32</option><option value="horizontal48" selected>48 × 48</option></select>
+<select id="local" aria-label="Поле в разрезе"><option value="condensate">Капли и лёд</option><option value="w">Вертикальная скорость</option></select></nav>
+<label for="step">После старта <output id="minute"></output></label>
+<input id="step" type="range" min="0" max="10" value="5">
+<small>Высота от 0 до 8 км · сечение при x = <b id="cut"></b></small>
+<canvas id="box" width="640" height="320" aria-label="Облачное поле"></canvas>
+<div class="axis"><span>0 км</span><span>6 км</span><span>12 км</span></div>
+<div class="bar"><span id="min"></span><i id="shade"></i><span id="max"></span></div>
+<p>Осадки <b id="rain"></b> · Уходящий ИК-поток <b id="olr"></b></p>
+<small>Средние по всей области. Разрез перемещается к сечению с наибольшей суммой концентраций капель и льда. Размер ячейки по вертикали 400 м, шаг времени 2 с.</small>
+</article></section>
+<small>Значения вне цветового диапазона показаны крайними цветами. Ячейки представлены без пространственной интерполяции. Результаты симуляций не являются метеорологическим прогнозом.</small>
+</main>
+<script>
+const data=/*FIELDS*/null;
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:4});
+function paint(canvas,field,low,high,unit,ids){
+  const ctx=el(canvas).getContext('2d'),h=field.length,w=field[0].length;
+  const colors=low<0?[[19,69,117],[239,245,239],[178,47,30]]:[[239,245,239],[12,143,161],[10,36,82]];
+  const rgb=a=>'rgb('+a.join(',')+')';
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const u=Math.min(2,Math.max(0,2*(field[j][i]-low)/(high-low))),k=Math.min(1,Math.floor(u));
+    ctx.fillStyle=rgb(colors[k].map((x,n)=>Math.round(x+(colors[k+1][n]-x)*(u-k))));
+    ctx.fillRect(Math.floor(640*i/w),Math.floor(320*(h-1-j)/h),Math.ceil(640/w)+1,Math.ceil(320/h)+1);
+  }
+  el(ids[0]).textContent=fmt(low)+' '+unit;
+  el(ids[1]).style.background='linear-gradient(to right,'+colors.map(rgb).join(',')+')';
+  el(ids[2]).textContent=fmt(high)+' '+unit;
+}
+function draw(){
+  const planet=data.globe[el('geo').value],i=+el('time').value,f=el('field').value;
+  el('hour').textContent=3*i+' ч';
+  el('rms').textContent=fmt(planet.rms[i])+' м/с';
+  paint('earth',planet[f][i],...(f==='temp'?[-12,12,'K']:[0,2.5,'м/с']),['lo','palette','hi']);
+  const cloud=data.cloud[el('cells').value],j=+el('step').value,k=el('local').value;
+  el('cut').textContent=fmt(cloud.x[j])+' км';
+  el('minute').textContent=2*j+' мин';
+  el('olr').textContent=fmt(cloud.olr[j])+' Вт/м²';
+  el('rain').textContent=fmt(cloud.rain[j])+' мм';
+  paint('box',cloud[k][j],...(k==='w'?[-20,20,'м/с']:[0,4,'г/кг']),['min','shade','max']);
+}
+document.querySelectorAll('select,input').forEach(x=>x.oninput=draw);
+draw();
+</script>
+</html>

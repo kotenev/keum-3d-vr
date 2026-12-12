@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Климат · сезонный цикл</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ed;color:#173b3d;margin:0;font:16px/1.45 system-ui}
+main{width:min(94%,1120px);margin:2rem auto}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.35rem 0}
+h2{font-size:1.15rem;margin:0 0 .75rem}p,small{color:#4d6566}small{font-weight:600;letter-spacing:.055em}
+form,section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+section{grid-template-columns:1.9fr 1fr}article{padding:1.15rem;background:white;border-radius:.7rem;min-width:0}
+label{font-size:.92rem;font-weight:600}select,input{font:inherit;width:100%;margin-top:.4rem;padding:.5rem;color:inherit;accent-color:#136760}
+select{background:white;border:1px solid #aebcb6;border-radius:.4rem}canvas,svg{display:block;width:100%}canvas{image-rendering:pixelated;cursor:crosshair}
+.legend{display:flex;align-items:center;gap:.7rem;font-size:.85rem;margin:.5rem 0}#bar{height:.65rem;flex:1;background:linear-gradient(to right,#183354,#2f89aa,#f8f2de,#e48145,#932c2c)}
+strong{color:#006d65}svg{margin:1rem 0}output{display:block;margin:.5rem 0}
+@media(max-width:780px){form,section{grid-template-columns:minmax(0,1fr)}article{padding:.8rem}main{margin:1rem auto}}
+</style>
+<main>
+<small>KEUM · ЧИСЛЕННЫЙ ЭКСПЕРИМЕНТ</small>
+<h1>Сезоны и тепловая инерция</h1>
+<p>Двумерная модель с сушей, океаном и льдом. Сравнение с реанализом NCEP/NCAR за 1991–2020 годы на сетке 72 × 144.</p>
+<form>
+<label>Освещение<select id="kind"><option>Внешний источник</option><option selected>Инверсия</option><option>Внутренний источник</option></select></label>
+<label>Месяц<select id="month"></select></label>
+<label>Карта<select id="mode"><option>Модель</option><option>Реанализ</option><option selected>Модель минус реанализ</option><option>Инверсия минус внешнее</option></select></label>
+</form>
+<section>
+<article><h2 id="title"></h2>
+<canvas id="map" width="144" height="72" tabindex="0" aria-label="Температура по широте и долготе. Для выбора ячейки используйте стрелки"></canvas>
+<div class="legend"><span id="low"></span><div id="bar"></div><span id="high"></span></div>
+<output id="cell"></output><small>Выберите точку мышью, касанием или стрелками. Север вверху.</small>
+<p id="error"></p></article>
+<article><h2>Отклик на дополнительный нагрев</h2>
+<p>Первые 100 лет поступает ещё 4 Вт/м². Затем 200 лет система остывает. По вертикали показано изменение средней температуры в К.</p>
+<svg viewBox="0 0 320 178" role="img" aria-label="Отклик за 300 лет">
+<rect x="30" y="12" width="92" height="140" fill="#fbe8cd"/>
+<path d="M30 12V152H306M30 96H306M30 40H306" fill="none" stroke="#bccbc6"/>
+<g fill="#4d6566" font-size="12"><text x="12" y="156">0</text><text x="12" y="100">1</text><text x="12" y="44">2</text>
+<text x="26" y="170">0</text><text x="111" y="170">100</text><text x="204" y="170">200</text><text x="288" y="170">300</text></g>
+<polyline id="curve" fill="none" stroke="#006d65" stroke-width="2.5"/><circle id="point" r="4" fill="#932c2c"/>
+</svg>
+<label>Год воздействия и восстановления<input type="range" min="1" max="300" id="year" value="100"></label>
+<strong id="value"></strong>
+<p>Сезонная карта показывает исходное состояние до воздействия. Это модельный опыт при равном среднем притоке энергии во всех трёх схемах.</p></article>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+const bytes=new DataView(Uint8Array.from(atob(data.maps),c=>c.charCodeAt(0)).buffer);
+const map=get('map'), ctx=map.getContext('2d');
+const palette=[[24,51,84],[47,137,170],[248,242,222],[228,129,69],[147,44,44]];
+const fmt=v=>v.toFixed(2).replace('.',',');
+for (let m=0;m<12;m++) get('month').add(new Option(new Date(2020,m,1).toLocaleString('ru',{month:'long'})));
+let x=72,y=35;
+function field(i) {
+  const pos=(get('month').selectedIndex*10368+i)*8;
+  const temp=k=>bytes.getInt16(pos+2*k,true)/100;
+  const t=temp(get('kind').selectedIndex);
+  return [t,temp(3),t-temp(3),temp(1)-temp(0)][get('mode').selectedIndex];
+}
+function inspect() {
+  get('cell').textContent=fmt(88.75-2.5*y)+'° широты · '+fmt(2.5*x-180)+'° долготы · '+fmt(field(y*144+x))+' °C';
+}
+function draw() {
+  const k=get('kind').selectedIndex, mode=get('mode').selectedIndex, limit=[50,50,20,2][mode];
+  const img=ctx.createImageData(144,72);
+  for(let i=0;i<10368;i++) {
+    const t=Math.max(0,Math.min(4,2+2*field(i)/limit)), j=Math.min(3,Math.floor(t));
+    for(let c=0;c<3;c++) img.data[4*i+c]=palette[j][c]*(j+1-t)+palette[j+1][c]*(t-j);
+    img.data[4*i+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  get('low').textContent='≤ −'+limit+' °C';
+  get('high').textContent='≥ '+limit+' °C';
+  get('title').textContent=get('mode').selectedOptions[0].text+' · '+get('month').value;
+  get('error').textContent='Среднеквадратичная ошибка за все месяцы для схемы «'+get('kind').value+'» равна '+fmt(data.errors[k])+' К.';
+  const series=data.curves[k], yr=+get('year').value;
+  const coord=(v,i)=>[30+.92*i,152-56*v];
+  get('curve').setAttribute('points',[0,...series].map(coord).join(' '));
+  const [a,b]=coord(series[yr-1],yr);
+  get('point').setAttribute('cx',a);
+  get('point').setAttribute('cy',b);
+  get('value').textContent=yr+'-й год · +'+fmt(series[yr-1])+' К';
+  inspect();
+}
+map.onpointermove=map.onclick=e=>{
+  const r=map.getBoundingClientRect();
+  x=Math.min(143,Math.max(0,Math.floor(144*(e.clientX-r.left)/r.width)));
+  y=Math.min(71,Math.max(0,Math.floor(72*(e.clientY-r.top)/r.height)));
+  inspect();
+};
+map.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow')) return;
+  e.preventDefault();
+  x=(x+144+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))%144;
+  y=Math.min(71,Math.max(0,y+(e.key==='ArrowDown')-(e.key==='ArrowUp')));
+  inspect();
+};
+document.querySelectorAll('select,input').forEach(el=>el.oninput=draw);
+draw();
+</script></html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка модели атмосферы · KEUM</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:980px;background:#0a1c29;color:#e5f4fb;font:16px/1.5 system-ui,sans-serif}
+header,section,.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+article{flex:1 1 270px;background:#112f40;border-radius:10px;padding:16px;min-width:0}section{align-items:stretch}
+h1,h2{font-weight:550;line-height:1.25}h1{font-size:clamp(25px,3.8vw,36px)}h2{font-size:22px;margin-top:1.7em}
+p,small,label{color:#bbd4e4;font-size:15px}small{letter-spacing:.13em}select{font:inherit;background:#173951;border:1px solid #6792ac;color:white;max-width:100%;padding:6px;border-radius:6px}
+input{display:block;width:100%;accent-color:#7fe8cf;margin:15px 0}output,strong,.a{color:#7fe8cf;font-variant-numeric:tabular-nums}.b{color:#ffb786}
+strong{font-size:21px;display:block}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #355262;padding:.45em 0}th:first-child,td:first-child{text-align:left}
+canvas{display:block;width:100%;margin:12px 0}hr{border:0;border-bottom:1px solid #456478;margin:32px 0}
+#flightName{overflow-wrap:anywhere} @media(max-width:500px){table{font-size:13px}article{padding:12px}}
+</style>
+<main>
+<small>KEUM　/　АТМОСФЕРА　·　12.12.2026</small>
+<h1>Сетка, озон и преломление света</h1>
+<p>Архив расчётов с влажным импульсом. Сравнение за первые сутки. Δ — средний по площади столб озона при инверсии минус столб при внешнем освещении. Осадки и облака приведены для инверсии.</p>
+<header>
+<label>Уточнение <select id="axis"><option value="h">Широта и долгота</option><option value="v4">Высота на сетке 4 × 8</option><option value="v8">Высота на сетке 8 × 16</option></select></label>
+<label>Величина <select id="metric"><option value="end_DU">Δ озона, DU</option><option value="precip">Осадки, кг/м²</option><option value="cloud">Вода и лёд, кг/м²</option></select></label>
+</header>
+<p><span class="a">● 900 с</span>　　 <span class="b">● 450 с</span>　　 <span style="color:#ccaaff">● 225 с</span></p>
+<canvas id="chart" width="1200" height="360" aria-label="Сравнение пространственных сеток и шагов времени"></canvas>
+<table><thead><tr><th id="axisTitle"></th><th>900 с</th><th>450 с</th><th>225 с</th></tr></thead><tbody id="grid"></tbody></table>
+<p id="diff"></p>
+<h2>Одинаковый шаг облачной схемы</h2>
+<p>Сетка 16 × 32 × 20. Модуль изменения суточных осадков при уменьшении общего шага с 450 до 225 с.</p>
+<section><article>Исходная схема<strong id="original"></strong></article><article>Внутренний шаг 112,5 с<strong id="matched"></strong></article></section>
+<p>Общее уменьшение расхождения по одному полю не устанавливает сходимость всей модели.</p>
+<hr>
+<h2>Два периода по 365 суток</h2>
+<p>Суточные средние глобального столба в длинном расчёте без искусственного импульса влаги. Сетка 4 × 8 × 20. Модельный год длится 365,2422 суток.</p>
+<label>Ряд <select id="trend"><option>Инверсия</option><option>Внешняя геометрия</option><option selected>Разность Δ</option></select></label>
+<p><span class="a">● Сутки 1–365</span>　　 <span class="b">● Сутки 366–730</span></p>
+<canvas id="annualChart" width="1200" height="360" aria-label="Годовой ход озона"></canvas>
+<label>Сутки периода　<output id="pairId"></output><input type="range" id="pair" min="1" max="365" value="365"></label>
+<section><article>Первый период<strong id="y1"></strong></article><article>Второй период<strong class="b" id="y2"></strong></article></section>
+<hr>
+<h2>Проверка по независимым профилям NOAA</h2>
+<p>5–25 км, ближайший из четырёх модельных дней в пределах 10 суток. Ошибка — сумма модулей расхождений по слоям, делённая на наблюдаемый частичный столб. Меньшее значение лучше.</p>
+<label>Станция <select id="site"><option value="">Все полёты</option></select></label>
+<p id="sample"></p>
+<section><article>Инверсия<strong id="inv"></strong></article><article>Внешняя геометрия<strong id="ext"></strong></article></section>
+<p id="weighting"></p>
+<h2>Повтор через модельный год</h2>
+<p>Средние частичные столбы в DU для одних и тех же полётов на всех подходящих станциях. Выбор станции выше относится только к сравнению ошибок.</p>
+<label>Модельные сутки <select id="when"><option>256</option><option>621</option><option>91</option><option>456</option></select></label>
+<p id="nFlights"></p>
+<table><thead><tr><th>Слой, км</th><th>NOAA</th><th>Инверсия</th><th>Внешняя</th></tr></thead><tbody id="layers"></tbody></table>
+<hr>
+<h2>Оптический профиль нижнего километра</h2>
+<p>Изменение отношения показателей преломления выражено в миллионных долях (ppm). Воздух оценён по метеорологии зондов и формуле NIST для 633 нм. Прямых измерений показателя преломления в этих полётах нет.</p>
+<label>Полёт по возрастанию изменения　<output id="flightId"></output><input id="flight" type="range" min="1"></label>
+<p id="flightName"></p>
+<section><article>Оценка для воздуха<strong id="air"></strong></article><article>Максимум в тесте чувствительности<strong id="worst"></strong></article><article>Требование инверсии<strong id="target" class="b"></strong></article></section>
+<h2>Проверка по лабораторной изотерме NIST</h2>
+<p>Какое абсолютное давление сухого воздуха при 20 °C даёт нужный показатель преломления? Начальное давление 101,325 кПа. Интерполяция измерений для каждой длины волны отдельно.</p>
+<label>Эквивалент высоты　<output id="height"></output><input type="range" id="level" min="0" max="6" value="4"></label>
+<section><article>633 нм<strong id="red"></strong></article><article>1542 нм<strong id="ir"></strong></article></section>
+<p id="dispersion"></p>
+<p>Лабораторные точки при разных давлениях не подтверждают существование такого вертикального профиля в атмосфере.</p>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=5)=>x.toLocaleString('ru',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+const write=(id,v)=>el(id).textContent=v;
+const steps=[900,450,225],colors=['#7fe8cf','#ffb786','#ccaaff'];
+function chart(){
+  const axis=el('axis').value,field=el('metric').value,h=axis==='h';
+  const levels=h?[4,8,12,16]:[20,40,80];
+  const values=levels.map(n=>steps.map(dt=>data.resolution.rows.find(r=>r.hours===24&&r.dt===dt&&
+    r.layers===(h?20:n)&&r.n===(h?n:Number(axis[1])))[field]));
+  const label=i=>h?levels[i]+' × '+2*levels[i]:levels[i];
+  write('axisTitle',h?'20 слоёв':'Слоёв');
+  el('grid').innerHTML=values.map((row,i)=>'<tr><td>'+label(i)+'</td>'+row.map(x=>'<td>'+fmt(x,6)+'</td>').join('')+'</tr>').join('');
+  const g=el('chart').getContext('2d'),lo=Math.min(...values.flat()),hi=Math.max(...values.flat());
+  const x=i=>196+920*i/(levels.length-1),y=v=>290-250*(v-lo)/(hi-lo||1);
+  g.fillStyle='#102939';g.fillRect(0,0,1200,360);g.font='30px system-ui';g.strokeStyle='#426578';g.lineWidth=2;g.fillStyle='#b9ccdf';
+  for(let i=0;i<3;i++){
+    const v=lo+i*(hi-lo)/2;
+    g.textAlign='left';g.fillText(fmt(v,4),12,y(v)+10);g.beginPath();g.moveTo(176,y(v));g.lineTo(1170,y(v));g.stroke();
+  }
+  g.textAlign='center';levels.forEach((v,i)=>g.fillText(label(i),x(i),337));
+  steps.forEach((dt,j)=>{
+    g.strokeStyle=g.fillStyle=colors[j];g.lineWidth=4;g.beginPath();
+    values.forEach((r,i)=>g.lineTo(x(i),y(r[j])));g.stroke();
+    values.forEach((r,i)=>{g.beginPath();g.arc(x(i),y(r[j]),10-2*j,0,Math.PI*2);g.fill()});
+  });
+  const a=values.at(-1),b=values.at(-2),unit=field==='end_DU'?' DU':' кг/м²';
+  write('diff','На шаге 225 с различие двух последних сеток равно '+fmt(Math.abs(a[2]-b[2]),6)+unit+
+    '. На самой подробной из показанных сеток различие двух последних шагов равно '+fmt(Math.abs(a[2]-a[1]),6)+unit+'.');
+}
+function years(){
+  const s=data.annual.map(row=>row[el('trend').selectedIndex]),i=Number(el('pair').value)-1;
+  const lo=Math.min(...s),hi=Math.max(...s),g=el('annualChart').getContext('2d');
+  const x=k=>163+999*k/364,y=v=>295-258*(v-lo)/(hi-lo);
+  g.fillStyle='#102939';g.fillRect(0,0,1200,360);g.font='31px system-ui';g.fillStyle='#bbd4e4';
+  g.textAlign='left';g.fillText(fmt(hi,2),9,45);g.fillText(fmt(lo,2),9,294);
+  if(lo<0&&hi>0)g.fillRect(x(0),y(0),1000,2);
+  g.fillRect(x(i),20,2,290);g.fillText('1',155,341);g.fillText('365',1100,341);
+  for(let j=0;j<2;j++){
+    const a=s.slice(365*j,365*(j+1));
+    g.strokeStyle=g.fillStyle=colors[j];g.lineWidth=4;g.beginPath();
+    a.forEach((v,k)=>g.lineTo(x(k),y(v)));g.stroke();
+    g.beginPath();g.arc(x(i),y(a[i]),9,0,Math.PI*2);g.fill();
+    write('y'+(j+1),fmt(a[i],5)+' DU');
+  }
+  write('pairId',(i+1)+' и '+(i+366));
+}
+function site(){
+  const id=el('site').value,r=id?data.sondes.by_site[id]:data.sondes.ozone;
+  write('sample','Полётов в сравнении — '+r.flights+'. Меньшая ошибка у инверсии в '+r.wins+' из '+r.flights+'.');
+  write('inv',fmt(100*r.inverse_loss,2)+' %');write('ext',fmt(100*r.outside_loss,2)+' %');
+  const s=data.replication.sensitivity;
+  write('weighting','По всей выборке разность ошибок при равном весе полётов равна '+fmt(100*s.flight_balanced,2)+
+    ' п. п., при равном весе станций — '+fmt(100*s.site_balanced,2)+' п. п.');
+}
+function layers(){
+  const r=data.layers[el('when').value];
+  write('nFlights','Число полётов — '+r.flights+'.');
+  el('layers').innerHTML=r.observed.map((obs,i)=>'<tr><td>'+fmt(5+i*2.5,1)+'–'+fmt(7.5+i*2.5,1)+'</td><td>'+
+    fmt(obs,2)+'</td><td>'+fmt(r.inverse[i],2)+'</td><td>'+fmt(r.outside[i],2)+'</td></tr>').reverse().join('');
+}
+function flight(){
+  const i=el('flight').value,r=data.air[i-1];
+  write('flightId',i+' / '+data.air.length);write('flightName',r.site+' · '+r.file);
+  write('air',fmt(r.actual,2)+' ppm');write('worst',fmt(r.upper,2)+' ppm');write('target',fmt(r.target,2)+' ppm');
+}
+function pressure(){
+  const r=data.laboratory.targets[el('level').value];
+  write('height',r.height_m+' м');write('red',fmt(r.red_kPa,3)+' кПа');write('ir',fmt(r.ir_kPa,3)+' кПа');
+  write('dispersion','Если давление выбрано для 633 нм, отклонение от требуемого отношения показателей на 1542 нм равно '+fmt(r.ir_mismatch_ppm,4)+' ppm.');
+}
+for(const k of Object.keys(data.sondes.by_site))el('site').add(new Option(k.replace('Antartica','Antarctica'),k));
+el('flight').max=data.air.length;el('flight').value=Math.ceil(data.air.length/2);
+write('original',fmt(data.cloud_limit.old_gap,6)+' кг/м²');write('matched',fmt(data.cloud_limit.matched_gap,6)+' кг/м²');
+el('axis').onchange=el('metric').onchange=chart;el('site').onchange=site;el('flight').oninput=flight;el('level').oninput=pressure;
+el('when').onchange=layers;
+el('pair').oninput=el('trend').onchange=years;
+chart();years();site();layers();flight();pressure();
+</script>
+</html>

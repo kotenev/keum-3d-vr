@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Озон и солнечный диск · KEUM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f5;color:#182f3b;font:16px/1.5 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:28px 14px}section{border:1px solid #d6e0e5;border-radius:14px;background:white;padding:clamp(14px,3vw,28px);margin:18px 0}
+h1,h2,p{margin:0 0 .7em}h1{font-size:clamp(27px,4vw,36px)}h2{font-size:21px}
+small,.note{color:#4b606c}small{font-weight:650;letter-spacing:.1em}select,input{font:inherit;max-width:100%;accent-color:#14766c}select{border:1px solid #9cacb5;background:white;padding:6px;border-radius:6px;color:inherit}
+input{display:block;width:100%;margin:12px 0}output,b{font-variant-numeric:tabular-nums;font-weight:650}label{display:inline-block;margin:3px 8px 8px 0;max-width:100%}svg{width:100%;display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dae1e2;padding:6px 2px}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#425563}
+.i{color:#006e68}.o{color:#ae4717}.row{display:flex;flex-wrap:wrap;gap:4px 20px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:510px){table{font-size:14px}th{font-size:13px}}
+</style>
+<main>
+<small>KEUM · 12.12.2026</small>
+<h1>Озон и солнечный диск</h1>
+<p>Шесть расчётов атмосферы, пять станций NOAA и 379 дат наблюдений в Сантьяго. Устойчивого преимущества инверсии не выявлено.</p>
+<section>
+<h2>01 · Как менялся столб озона</h2>
+<label>Условия <select id="mode"><option value="full">Исходный свет</option><option value="cross">Свет другой геометрии</option><option value="half">Половина поправки переноса</option></select></label>
+<p class="note">Цвет показывает происхождение начального состояния. Каждая точка — конец суток, среднее по площади, DU.</p>
+<svg id="plot" role="img" aria-label="Столбы озона за 91 день" viewBox="0 0 600 184"></svg>
+Сутки <output id="when"></output>
+<input id="day" type="range" min="1096" max="1186" value="1186" aria-label="Сутки">
+<div class="row"><b class="i">Инверсия <output id="inv"></output></b><b class="o">Внешняя <output id="out"></output></b><b>Разность <output id="gap"></output> DU</b></div>
+</section>
+<section>
+<h2>02 · В какой мере важен свет</h2>
+<label>Выборка <select id="sample"><option value="cell">33 поздних · ячейка</option><option value="bilinear">33 поздних · интерполяция</option><option value="early">88 ранних · ячейка</option></select></label>
+<label>Сравнение <select id="part"><option value="total">Общая разность</option><option value="light">Смена света</option><option value="state">Начальное состояние</option></select></label>
+<p class="note">Разность ошибок в процентных пунктах. Минус означает меньшую ошибку при инверсии. Каждая станция имеет одинаковый вес.</p>
+<div class="grid"><table><thead><tr><th>Станция</th><th>Разность</th></tr></thead><tbody id="sites"></tbody></table>
+<div><p>Среднее <output id="mean"></output> п. п.<br>95% интервал по станциям <output id="interval"></output><br>Перестановочный тест p = <output id="sign"></output></p>
+<div id="validation"><b>Поздние годы · ошибка 5–25 км</b>
+<table><thead><tr><th>Прогноз</th><th>Инверсия</th><th>Внешняя</th></tr></thead><tbody id="methods"></tbody></table>
+Средний профиль станции <output id="base"></output></div></div></div>
+</section>
+<section>
+<h2>03 · Как измерен солнечный радиус</h2>
+<label>Пересчёт <select id="method"><option value="direct">Прямое угловое измерение</option><option value="rate">Через скорость прохождения</option></select></label>
+<p>Доля исходного параметра q <output id="fraction"></output></p>
+<input type="range" min="0" max="100" value="100" id="q" aria-label="Доля параметра q">
+<p>Разность радиусов при 30° и 60° от зенита<br>Модель <output id="pred"></output>″ · каталог <output id="obs"></output>″</p>
+<p class="note">Два условных способа трактовать данные астролябии. Совпадение радиуса само по себе не подтверждает положение центра или физику распространения света.</p>
+</section>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=3)=>x.toFixed(n).replace(".",",");
+const write=(id,v)=>{el(id).textContent=v};
+function chart(){
+  const m=el("mode").value, a=data.curves[m+"_inverse"], b=data.curves[m+"_outside"];
+  const t=+el("day").value-1096, x=i=>58+5.88*i;
+  const lo=Math.floor(Math.min(...a,...b)),hi=Math.ceil(Math.max(...a,...b));
+  const y=v=>158-137*(v-lo)/(hi-lo);
+  let svg="";
+  for(let i=0;i<3;i++){
+    const v=lo+i*(hi-lo)/2;
+    svg+='<path stroke="#d4dfe2" d="M58 '+y(v)+'h530"/><text x="1" y="'+(y(v)+6)+'" font-size="18" fill="#435863">'+fmt(v,1)+'</text>';
+  }
+  for(const [v,c] of [[a,"#006e68"],[b,"#ae4717"]]){
+    svg+='<polyline stroke="'+c+'" stroke-width="2.6" fill="none" points="'+v.map((w,i)=>x(i)+","+y(w)).join(" ")+'"/><circle fill="'+c+'" cx="'+x(t)+'" cy="'+y(v[t])+'" r="4"/>';
+  }
+  el("plot").innerHTML=svg+'<path stroke="#53616a" stroke-dasharray="3 4" d="M'+x(t)+' 9v157"/>';
+  write("when",1096+t); write("inv",fmt(a[t])); write("out",fmt(b[t])); write("gap",fmt(a[t]-b[t]));
+}
+function profiles(){
+  const mode=el("sample").value, v=data.late[mode];
+  const s=(v?v.contrasts:data.scores)[el("part").value];
+  el("sites").innerHTML=Object.entries(s.by_site).map(([k,z])=>'<tr><td>'+k.split(",")[0]+'</td><td class="'+(z<0?'i':'o')+'">'+fmt(100*z)+'</td></tr>').join("");
+  write("mean",fmt(100*s.stations)); write("interval",s.interval.map(x=>fmt(x*100)).join(" … ")); write("sign",fmt(s.sign_p,4));
+  el("validation").hidden=!v;
+  if(v){
+    const val=k=>fmt(v.means[k].stations*100,2)+"%";
+    write("base",val("base"));
+    el("methods").innerHTML=[["Модель","ii","oo"],["Поправка","cal_i","cal_o"],["Смесь","blend_i","blend_o"]].map(([label,a,b])=>'<tr><td>'+label+'</td><td>'+val(a)+'</td><td>'+val(b)+'</td></tr>').join("");
+  }
+}
+function optics(){
+  const q=data.disk.q*el("q").value/100;
+  const size=z=>{
+    const a=z*Math.PI/180, w=Math.sqrt(1-(q*Math.sin(a))**2);
+    return 1/(el("method").value==="direct"?w-q*Math.cos(a):w);
+  };
+  write("fraction",el("q").value+"%");write("pred",fmt(data.radius*(size(30)/size(60)-1)));write("obs",fmt(data.disk.observed));
+}
+for(const [f,keys] of [[chart,["mode","day"]],[profiles,["sample","part"]],[optics,["method","q"]]]){
+  keys.forEach(id=>el(id).addEventListener("input",f));f();
+}
+</script>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Четвёртый год · озон и оптика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e3d;background:#f1f5f8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:24px 12px}section{border:1px solid #d6e0e5;border-radius:16px;background:white;padding:clamp(13px,3vw,26px);margin:16px 0}
+h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:20px}
+small,.note{color:#425a69}small{font-weight:650;letter-spacing:.1em}select,input{font:inherit;max-width:100%;accent-color:#14766c}select{border:1px solid #9cacb5;background:white;padding:6px;border-radius:6px;color:inherit}
+input{display:block;width:100%;margin:12px 0}output,b{font-variant-numeric:tabular-nums;font-weight:650}label{display:inline-block;margin:3px 8px 8px 0;max-width:100%}svg{width:100%;display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dae1e2;padding:6px 2px}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#425563}
+.i{color:#006e68}.o{color:#ae4717}.row{display:flex;flex-wrap:wrap;gap:4px 20px}
+@media(min-width:700px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}}
+@media(max-width:510px){table{font-size:13px}th{font-size:12px}}
+</style>
+<main>
+<small>KEUM · ЧЕТВЁРТЫЙ ГОД</small>
+<h1>Озон, сходимость и оптика</h1>
+<p>Сравнение с глобальным реанализом KNMI и наземными измерениями. Физического подтверждения инверсии нет.</p>
+<label>Геометрия <select id="kind"><option value="inverse">Инверсия</option><option value="outside">Внешняя</option></select></label>
+<section>
+<h2>01 · Среднемесячный столб озона</h2>
+<p class="note">Значения в единицах Добсона (DU). KNMI MSR-2 усреднён за три полных года с 2022 по 2024. В новой ветви действуют осаждение и ограничение переноса.</p>
+<svg id="chart" role="img" aria-label="Годовой цикл озона по месяцам" viewBox="0 0 640 215"></svg>
+<label for="month">Месяц <output id="label"></output></label>
+<input id="month" type="range" min="1" max="12" value="1">
+<div class="row"><b>KNMI <output id="obs"></output></b><b class="i">Новая ветвь <output id="model"></output></b><b class="o">Исходная <output id="old"></output></b></div>
+<p>Средняя абсолютная ошибка по 12 месяцам снизилась с <output id="before"></output> до <output id="after"></output> DU.</p>
+</section>
+<section>
+<h2>02 · Различия между сетками</h2>
+<label>Уточнение <select id="path"><option value="joint">Совместное</option><option value="time">Шаг времени</option><option value="vertical">Высота</option><option value="horizontal">Горизонталь</option><option value="spectral">Спектр</option><option value="angles">Углы</option></select></label>
+<label>Период <select id="hours"><option>24</option><option>12</option><option>6</option><option>3</option></select> ч</label>
+<table><thead><tr><th>Пара</th><th>Столб<br>DU</th><th>Карта O₃<br>DU</th><th>Облака<br>кг/м²</th><th>Поток<br>Вт/м²</th></tr></thead><tbody id="results"></tbody></table>
+<p class="note" id="legend"></p>
+<p class="note">Столб сравнивается по площади в конце периода. Для карт показано среднее абсолютное расхождение на пересечениях ячеек. Поток приведён к общей временной шкале.</p>
+</section>
+<div class="grid">
+<section>
+<h2>03 · Память об изменении озона</h2>
+<p>В двух ветвях начальный озон изменён на ±5% с сохранением числа атомов кислорода.</p>
+<table><thead><tr><th>Сутки</th><th>Разность, DU</th><th>Осталось</th></tr></thead><tbody id="memory"></tbody></table>
+<p class="note">Доля начальной разности глобальных столбов. Проверка охватывает 45 суток.</p>
+</section>
+<section>
+<h2>04 · Тень и волновод</h2>
+<p>Средняя абсолютная ошибка по четырём полуденным теням для выбранной геометрии равна <output id="shadow"></output> мм.</p>
+<p class="note">Ниже — отдельный лабораторный расчёт волновода на 30 ГГц. Предполагается идеализированный профиль зазора.</p>
+<label>Угол входа <select id="angle"><option>60</option><option>30</option><option>0</option></select>°</label>
+<p>Поворот радиуса <output id="turn"></output>°<br>Время прохождения <output id="delay"></output> нс<br>Оценка потерь <output id="loss"></output> дБ</p>
+<p class="note">Физический образец не изготовлен.</p>
+</section>
+</div>
+</main>
+<script>
+const data=DATA_HERE;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toFixed(n).replace(".",",");
+const write=(k,v)=>{el(k).textContent=v};
+const tr=values=>"<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+const paths={joint:"4×8×20 → 8×16×40 → 12×24×60 → 16×32×80",time:"900 → 450 → 225 с",vertical:"20 → 40 → 80 слоёв",horizontal:"4×8 → 8×16 → 16×32",spectral:"Шаг спектральной выборки 12 → 6 → 3 → 1",angles:"ИК / Солнце · 3/6 → 6/12 → 12/24"};
+function draw(){
+ const kind=el("kind").value, months=data.comparison,old=months[kind+"_original"],model=months[kind+"_limited"];
+ const i=+el("month").value-1, x=j=>58+j*51, y=v=>183-(v-270)*.9;
+ let svg="";
+ for(let v=280;v<=460;v+=45){
+   svg+='<path d="M56 '+y(v)+'h565" stroke="#d4dfe2"/><text x="4" y="'+(y(v)+6)+'" font-size="18" fill="#435863">'+v+'</text>';
+ }
+ for(let j=0;j<12;j++)svg+='<text x="'+x(j)+'" y="207" font-size="18" fill="#435863" text-anchor="middle">'+(j+1)+'</text>';
+ svg+='<path stroke="#8495a0" stroke-dasharray="3 4" d="M'+x(i)+' 8v177"/>';
+ for(const [key,a,c] of [["obs",months.reference.mean,"#162f42"],["model",model.monthly,"#006e68"],["old",old.monthly,"#ae4717"]]){
+   svg+='<polyline stroke="'+c+'" stroke-width="3" fill="none" points="'+a.map((v,j)=>x(j)+","+y(v)).join(" ")+'"/><circle fill="'+c+'" cx="'+x(i)+'" cy="'+y(a[i])+'" r="5"/>';
+   write(key,fmt(a[i]));
+ }
+ el("chart").innerHTML=svg;
+ write("label",i+1);write("after",fmt(model.mae));write("before",fmt(old.mae));
+ const path=el("path").value,h=el("hours");
+ h.disabled=["spectral","angles"].includes(path);
+ if(h.disabled)h.value="24";
+ const rows=data.trials.filter(r=>r.kind===kind&&r.hours===+h.value&&r.path===path);
+ el("results").innerHTML=rows.map(r=>tr([r.pair,fmt(r.ozone_end,6),fmt(r.ozone_l1,4),fmt(r.cloud_l1,6),fmt(r.toa_aligned,4)])).join("");
+ write("legend",paths[path]+(path==="joint"&&+h.value===3?" → 24×48×120":""));
+ el("memory").innerHTML=data.pulse[kind].map(r=>tr([r.day,fmt(r.plus-r.minus),fmt(r.signed*100,1)+"%"])).join("");
+ write("shadow",fmt(data.shadows[kind].mae_mm));
+ const r=data.guide.nominal.find(v=>v.angle===+el("angle").value);
+ write("turn",fmt(r.rotation_deg,3));write("delay",fmt(r.delay_ns,3));write("loss",fmt(r.loss_dB,3));
+}
+document.querySelectorAll("input,select").forEach(v=>v.addEventListener("input",draw));draw();
+</script>
+</html>

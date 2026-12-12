@@ -1,0 +1,6474 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Формальная математическая и программная архитектура символической Kathara–Eckasha модели">
+      
+      
+      
+        <link rel="canonical" href="https://kotenev.github.io/keum-3d-vr/models/atmosphere-photochemistry/">
+      
+      
+        <link rel="prev" href="../concave-laboratory/">
+      
+      
+        <link rel="next" href="../atmosphere-upper-boundary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Спектральный перенос и фотохимия атмосферы - KEUM — Mathematical & Architecture Reference</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="KEUM — Mathematical &amp; Architecture Reference" class="md-header__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KEUM — Mathematical & Architecture Reference
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Спектральный перенос и фотохимия атмосферы
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Обзор
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../persistent-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · 300 лет непрерывной химии
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../dynamo-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · электродинамика и климат
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../horizons-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · оптика, ионы и климат
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../coupled-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · тепловая фотохимия и 3D-модель
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../continuum-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · сходимость, циркуляция и оптика
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../concavity-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concave Earth · геометрия по NOAA и баланс энергии
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ozone-profiles-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Озон · 624 зондирования и Lean
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ozone-adaptive-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Озон · фотолиз и проверка NOAA
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ozone-joint-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Озон · шаг времени и высота
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../review-2026-12-12/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Проверка отложенных задач 12.12.2026
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../research-failures-2026-12-11/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Исправления OpenAlex, O₃ и селектора
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../research-continuation-2026-12-11/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Продолжение: озон и проверяемые результаты
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../completion-followup-2026-12-11/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Результаты и открытые задачи 11.12.2026
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../selector-completion-2026-12-11/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  RAG: полный архив и шесть парных блоков
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../selector-main-composition/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Интеграция селектора с атмосферой и библиографией
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../bibliography-followup-2026-12-11/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Библиография: 147 новых решений 11.12.2026
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../current-status/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Срез проверок предыдущего этапа
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../bibliography-remediation-2026-12-10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Библиография: решения и новые источники 10.12.2026
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../labs/bibliography-review.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Независимая проверка фрагментов
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../methodology/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Методология
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mindmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Карта теорий
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../knowledge-platform/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Платформа знаний
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/system/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Архитектура
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../mathematics/foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Математика
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Семейства моделей
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../implementation/rendering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Реализация
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../encyclopedia/cosmology/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Энциклопедия KEUM
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../bibliography-expanded/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Литература и источники
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../research-foundations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Исследование оснований
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../glossary/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Глоссарий
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KEUM — Mathematical &amp; Architecture Reference" class="md-nav__button md-logo" aria-label="KEUM — Mathematical & Architecture Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    KEUM — Mathematical & Architecture Reference
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kotenev/keum-3d-vr" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kotenev/keum-3d-vr
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../persistent-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · 300 лет непрерывной химии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dynamo-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · электродинамика и климат
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../horizons-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · оптика, ионы и климат
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coupled-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · тепловая фотохимия и 3D-модель
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../continuum-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · сходимость, циркуляция и оптика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concavity-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth · геометрия по NOAA и баланс энергии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ozone-profiles-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон · 624 зондирования и Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ozone-adaptive-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон · фотолиз и проверка NOAA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ozone-joint-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон · шаг времени и высота
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка отложенных задач 12.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-failures-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исправления OpenAlex, O₃ и селектора
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-continuation-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Продолжение: озон и проверяемые результаты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../completion-followup-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты и открытые задачи 11.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-completion-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG: полный архив и шесть парных блоков
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-main-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Интеграция селектора с атмосферой и библиографией
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-followup-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Библиография: 147 новых решений 11.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../current-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Срез проверок предыдущего этапа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-remediation-2026-12-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Библиография: решения и новые источники 10.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../labs/bibliography-review.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Независимая проверка фрагментов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Методология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mindmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Карта теорий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../knowledge-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Платформа знаний
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_24" >
+        
+          
+          <label class="md-nav__link" for="__nav_24" id="__nav_24_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Архитектура
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Системный контекст
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/components/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Компоненты и данные
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/contracts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Контракты и форматы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <label class="md-nav__link" for="__nav_25" id="__nav_25_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Математика
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Математика
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аксиомы и пространства
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/graphs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графы и потоки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Динамика и резонанс
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Геометрия и проекции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Топология и численные методы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mathematics/mathml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TeX и MathML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_26" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_26" id="__nav_26_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Семейства моделей
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_26_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Семейства моделей
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология и плотности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concave-earth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth и Звёздный глобус
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concave-astronomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concave Earth Astronomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concave-laboratory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Свет, атмосфера и лаборатория Concave Earth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Спектральный перенос и фотохимия атмосферы
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Спектральный перенос и фотохимия атмосферы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение и научный статус
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что связано в одном расчёте
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Установка и запуск
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Установка и запуск">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Основные настройки
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Единицы и спектральный контракт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Единицы и спектральный контракт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lyman-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Спектр Солнца и Lyman-α
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нейтральная химическая сеть
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Нейтральная химическая сеть">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Интегрирование и сохранение вещества
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Собственное свечение газов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Собственное свечение газов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        День, Солнце за облаками, закат и ночь
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенос излучения, капли и цвет
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#euv-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отдельная EUV-ионосфера
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Трёхмерное поле, поляризация и рефракция
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенос вещества и облачная вода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#afgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Происхождение данных и исправление AFGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки и что они устанавливают
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Границы следующего расширения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-upper-boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Поглощение над верхней границей колонки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-studies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка разрешения атмосферного опыта
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-observations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сравнение атмосферных спектров с наблюдениями
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-surfrad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реальное измерение NOAA SURFRAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-limits-2026-12-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализованные расширения и оставшиеся границы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-residual-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диагностика спектрального и наблюдательного расхождений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-v22-2026-12-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    КЕУМ 2.2: новые вычисления и границы проверки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-vertical-followup-2026-12-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Высотная проекция: исправление и независимые контроли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-time-height-2026-12-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Временные и высотные контроли: 12 расчётных точек
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-followup-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Химические допуски, порядок переноса и углеродная химия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-ozone-refinement-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон: расширенная сетка и независимая проверка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-carbon-chamber-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Углерод: химия, свет и вертикальная диффузия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-transport-benchmarks-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Перенос: стратификация, адвекция и реакция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-ozone-observations-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон: сравнение с четырьмя профилями NOAA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atmosphere-ozone-coordinates-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Озон NOAA: геопотенциальная и геометрическая высота
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kathara-lotus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kathara, Lotus, Reuche
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merkaba, PCM и PKA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hova-dna/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hova, DNA, Fire Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_27" >
+        
+          
+          <label class="md-nav__link" for="__nav_27" id="__nav_27_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализация
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Реализация
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SVG и glTF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/concept-runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исполняемый движок 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/source-aware-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Индивидуальные модели и проверка точности
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/image-reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реконструкция 49 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual-review-v2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка изображений и моделей v2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source-recovery-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Восстановление источников 49 и 33
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реализованные дополнения 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deferred-implementation-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Офлайн и отложенные инструменты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation-update-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Продолжение реализации 06.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-evidence-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сохранённые свидетельства CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v5-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты CI селектора v5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v6-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты CI селектора v6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v11-2026-12-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Селектор v11 и регрессии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v11-protocol-2026-12-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка gold и повторные эксперименты v11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v11-followup-2026-12-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дополнительная проверка v11 и готовность экспериментов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v11-1-2026-12-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Свежая проверка v11 и исправление v11.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-main-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Интеграция селектора с атмосферой и библиографией
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-literal-relations-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Буквальные отношения: кандидат и все регрессии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../external-review-followup-2026-12-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Очереди источников и независимых рецензий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webxr-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка WebXR и границы эмуляции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дополнительные 10 изображений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тестирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../implementation/traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Прослеживаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_28" >
+        
+          
+          <label class="md-nav__link" for="__nav_28" id="__nav_28_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энциклопедия KEUM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Энциклопедия KEUM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/cosmology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Космология
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сакральная геометрия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/merkaba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Меркаба и поля
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дыхание и циклы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/anatomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Энергетическая анатомия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/planetary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Планетарные модели
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/hova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тела Hova
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/dna-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ДНК и коды
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Кристаллическое тело
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/flames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пламена и Eukatharista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/vortices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Спирали и вихри
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/projection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проекции и голография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/radiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Матрицы излучения
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/christos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Коды и Christos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/additional-ten-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 новых изображений и 81 концепция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/babbitt-critical-edition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Бэббитт: 31 страница и 2 алхимические композиции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../encyclopedia/fibonacci-sacred-geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи: математика и символика
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Литература и источники
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_29">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Литература и источники
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-expanded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Расширенная библиография
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-coverage-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Аудит покрытия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source-verification-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Протокол верификации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../automated-bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Автоматическая сверка
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../page-attribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Постраничная атрибуция
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Тождество произведений
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata-conflicts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоречия в метаданных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata-audit-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Повторный аудит метаданных 04.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-phyllotaxis-followup-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверенный импорт по филлотаксису
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-primary-review-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проверка метаданных и реальных отрывков
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deferred-source-review-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дополнительное чтение и уточнение года
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source-review-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Первичные источники и DOI alias 06.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../private-source-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Локальный кеш первичных источников
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../claim-oppositions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Противоположные утверждения и источники
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-pointer-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Уточнение изданий и указателей
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editorial-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Пакет содержательной рецензии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Оценка качества RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag-regression-update-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v2 и история исправления
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isolated-rag-2026-12-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Новый набор с изолированным ИИ-автором
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rag-update-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Поиск RAG и повторная проверка 06.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v6-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v6 и запрос сохранённого текста
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v7-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v7, требования и runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v7-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фактический CI v7 и полный разбор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v8-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v8, приёмка и полный граф
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v8-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фактический CI v8, модель и полный граф
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v9-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v9, обязательная проверка данных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v9-2026-12-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фактический CI v9 и смешанные результаты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../selector-v10-2026-12-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG v10, угловая скорость и история
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ci-validation-v10-2026-12-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фактический CI v10 и семь оставшихся ошибок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata-audit-followup-2026-12-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Новое наблюдение авторов и аудит 07.12.2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography-research-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследовательское дополнение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references-by-concept/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Указатель по 581 концепции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Библиография первой редакции
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_30" >
+        
+          
+          <label class="md-nav__link" for="__nav_30" id="__nav_30_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Исследование оснований
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_30_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_30">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Исследование оснований
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Результаты и границы доказательств
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../formal-proofs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Формальная проверка Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-mathematical-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Фибоначчи и золотое сечение
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-dynamics-and-phyllotaxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Синхронизация и филлотаксис
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-smith-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложение Smith 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-jonsson-supplement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Приложения Jönsson 2006
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../empirical-execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Регистрация и анализ эксперимента
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../empirical-data-entry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV и проверка данных до раскрытия
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../published-phyllotaxis-2026-12-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Опубликованный филлотаксис и аудит чисел
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-genetic-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Генетический код
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-graph-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Графовая динамика и наблюдаемость
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доступ к доказательствам через CLI и API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Глоссарий
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Назначение и научный статус
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что связано в одном расчёте
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Установка и запуск
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Установка и запуск">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Основные настройки
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Единицы и спектральный контракт
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Единицы и спектральный контракт">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lyman-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Спектр Солнца и Lyman-α
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Нейтральная химическая сеть
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Нейтральная химическая сеть">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Интегрирование и сохранение вещества
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Собственное свечение газов
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Собственное свечение газов">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        День, Солнце за облаками, закат и ночь
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенос излучения, капли и цвет
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#euv-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отдельная EUV-ионосфера
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Трёхмерное поле, поляризация и рефракция
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Перенос вещества и облачная вода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#afgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Происхождение данных и исправление AFGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Проверки и что они устанавливают
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Границы следующего расширения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">Атмосферная фотохимия, перенос света и свечение<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><a href="../../labs/atmosphere.html">Открыть атмосферную лабораторию</a> — просмотр рассчитанных сценариев, спектров и химических профилей.</p>
+<h2 id="_2">Назначение и научный статус<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><code>labs/concave/advanced</code> — самостоятельная численная лаборатория, в которой солнечный спектр, поглощение, многократное рассеяние, химические реакции, возбуждённые состояния и вертикальный перенос связаны через величины с определёнными единицами. Она расширяет <a href="../concave-laboratory/">отдельную лабораторию геометрии и атмосферы</a>. Исторические RAG v10/v11 не являются её вычислительным ядром.</p>
+<p>В связанной модели действительно рассчитывается последовательность «спектр → актинный поток → фотолиз → состав → поглощение и собственное излучение». Дополнительные модули рассчитывают первичную EUV-ионизацию, трёхмерный перенос фотонных пакетов с поляризацией, рефракцию и простые процессы переноса облачной воды. У этих модулей разные области применимости и разные степени связи между собой. Существование всех модулей в одном каталоге не означает, что решена единая глобальная модель климата, ионосферы и электродинамики.</p>
+<p><strong>Универсальная «полная фотохимия атмосферы» здесь не заявляется.</strong> Решаются явно перечисленные сети: 22 вида и 75 реакций в нейтральной модели; отдельная сокращённая N/O-ионосфера содержит 12 видов и 33 реакции. Состав сети, источники коэффициентов, неизученные зависимости и отсутствующие процессы доступны в данных и диагностике. Численная устойчивость и сохранение вещества проверяются отдельно от согласия с наблюдениями.</p>
+<p>Параметр <code>geometry="inversion"</code> относится к представлению той же внешней физической задачи в обращённых координатах. В интерфейсе физической высоте h соответствует глубина <code>d = R − R²/(R+h)</code>; значения плотности и других физических полей остаются значениями исходного профиля. Это изменение координаты графика не вводит новое ускорение тяжести, источник энергии или закон распространения света. Физическая полая оболочка требует самостоятельных проверяемых предположений; в ньютоновской сферически симметричной пустой оболочке нет собственного направленного к стенке поля, удерживающего такую атмосферу. Поэтому связанная атмосферная колонка принимает <code>exterior</code> и <code>inversion</code>, а запрос неподдерживаемой геометрии отклоняет. Обсуждение геометрических предположений находится на страницах <a href="../concave-earth/">Concave Earth</a> и <a href="../concave-astronomy/">астрономических проверок</a>.</p>
+<h2 id="_3">Что связано в одном расчёте<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Процесс</th>
+<th>Реализация</th>
+<th>Роль в основном опыте</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Поглощение газами</td>
+<td>Табличные σ и температурные параметризации NCAR TUV-x</td>
+<td>Пересчитывается по текущему составу</td>
+</tr>
+<tr>
+<td>Молекулярное рассеяние</td>
+<td>Формула Nicolet; явное продолжение ниже 200 нм</td>
+<td>Участвует в каждом решении переноса</td>
+</tr>
+<tr>
+<td>Аэрозоль</td>
+<td>Заданные AOD, показатель Ангстрема, SSA и асимметрия HG</td>
+<td>Управляемое оптическое условие</td>
+</tr>
+<tr>
+<td>Жидкое облако</td>
+<td>Сферы Lorenz–Mie и измеренный комплексный показатель воды</td>
+<td>Включается при ненулевой заданной жидкой воде</td>
+</tr>
+<tr>
+<td>Многократное рассеяние</td>
+<td>Скалярный метод дискретных направлений в колонке</td>
+<td>Рассчитывает направленные интенсивности; возвращает потоки и актинный поток</td>
+</tr>
+<tr>
+<td>Нейтральная химия</td>
+<td>Жёсткая сеть Ox/HOx/NOx и возбуждённый кислород</td>
+<td>Продвигается во времени методом BDF</td>
+</tr>
+<tr>
+<td>Собственное излучение</td>
+<td>Пять линий O(¹S)/O(¹D)</td>
+<td>Возвращается в радиационный источник</td>
+</tr>
+<tr>
+<td>Вертикальная диффузия</td>
+<td>Неявный конечный объём для отношений смешения</td>
+<td>Два полушага вокруг химического шага</td>
+</tr>
+<tr>
+<td>Цвет</td>
+<td>CIE 1931, затем отображение XYZ → sRGB</td>
+<td>Только представление рассчитанного спектра</td>
+</tr>
+<tr>
+<td>EUV-ионизация и рекомбинация</td>
+<td>Отдельный модуль <code>ionosphere.py</code></td>
+<td>Самостоятельный опыт; не скрытое продолжение нейтральной колонки</td>
+</tr>
+<tr>
+<td>3D-перенос и поляризация</td>
+<td><code>monte_carlo.py</code></td>
+<td>Самостоятельный стохастический опыт с пространственным детектором</td>
+</tr>
+<tr>
+<td>Рефракция</td>
+<td><code>refraction.py</code>, интегрирование эйконала</td>
+<td>Самостоятельные траектории; не включена автоматически в перенос фотонных пакетов</td>
+</tr>
+<tr>
+<td>Конденсация и движение облачной воды</td>
+<td><code>dynamics.py</code></td>
+<td>Отдельные консервативные процессы; основная колонка использует заданный конденсат</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TD
+    S["Солнечный спектр"] --&gt; R["Перенос излучения"]
+    N["Концентрации газов"] --&gt; B["Поглощение σn"]
+    B --&gt; R
+    R --&gt; F["Актинный поток"]
+    F --&gt; J["Фотолиз J"]
+    J --&gt; K["Химические реакции"]
+    K --&gt; N
+    K --&gt; E["Излучение возбуждённых состояний"]
+    E --&gt; R
+    D["Вертикальная диффузия"] --&gt; N
+    R --&gt; V["Спектр и цвет для просмотра"]</code></pre>
+<p>В <code>coupled.py</code> радиация пересчитывается после изменения состава. Внутри одного химического интервала фотолиз фиксирован, поэтому уменьшение допуска BDF не устраняет ошибку интервала связи. Для неё требуется отдельно уменьшать <code>coupling_step_s</code>. Название схемы и значение шага сохраняются в результате.</p>
+<p><strong>Верхняя граница нейтрального опыта находится на 100 км.</strong> Начиная с версии 2.1, опция <a href="../atmosphere-upper-boundary/"><code>upper_boundary_screen="reference_o2"</code></a> добавляет поглощение O₂ в предписанном профиле NRLMSISE-00 на 100–500 км. Экран применяется к каждому прямому лучу с его высотой и солнечным углом, включая ещё освещённые сумеречные слои. Он меняет фотолиз и связанную химию нижней колонки. Значение <code>none</code> сохраняет условие без внешнего поглощения; выбор всегда записывается в результат.</p>
+<p>Это односторонняя связь с фиксированным верхним профилем. Она не включает все термосферные поглотители, разрешённые полосы Schumann–Runge, обратную связь, обмен веществом или энергией между областями. Верхний equatorial-equinox профиль и нижний AFGL midlatitude-winter профиль не согласованы по месту и сезону, поэтому экран используется как объявленный опыт чувствительности. Температура и фоновая плотность основной колонки остаются предписанными. Точные возможности и оставшиеся задачи перечислены в <a href="../atmosphere-limits-2026-12-08/">реестре расширений</a>.</p>
+<h2 id="_4">Установка и запуск<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>Команды выполняются из корня репозитория. Для обычного расчёта достаточно закреплённых NumPy и SciPy; NetCDF, NRLMSISE и PythonicDISORT не нужны при запуске готовых численных данных.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>labs/concave/advanced/requirements.txt
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>serve<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
+</code></pre></div>
+<p>Локальная страница: <code>http://127.0.0.1:8000/demos/atmosphere-lab.html</code>. Сервис слушает loopback. Одновременно выполняется один интерактивный расчёт; следующий запрос во время работы получает HTTP 429. Записи завершённых опытов хранятся в ограниченной памяти процесса.</p>
+<p>Расчёт из командной строки:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--case<span class="w"> </span>clear<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/clear.json
+
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>gallery<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cases<span class="w"> </span>clear<span class="w"> </span>overcast<span class="w"> </span>sunset<span class="w"> </span>twilight<span class="w"> </span>airglow<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--quick<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/gallery.json
+
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>build/advanced-atmosphere/gallery.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/atmosphere-laboratory-v2.html
+</code></pre></div>
+<p><code>--quick</code> явно выбирает грубую демонстрационную сетку и короткую эволюцию. Этот режим не означает достижения сходимости. Существующий выходной файл заменяется только при явном <code>--force</code>; CLI сохраняет результаты внутри <code>build/</code>.</p>
+<p>Чтобы добавить пространственные процессы, ионосферу и измеренное уточнение сетки в одну галерею:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>components<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--packets<span class="w"> </span><span class="m">20000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/components.json
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced.validate_coupled<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/convergence.json
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>gallery<span class="w"> </span>--quick<span class="w"> </span>--resume<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cases<span class="w"> </span>clear<span class="w"> </span>overcast<span class="w"> </span>sunset<span class="w"> </span>twilight<span class="w"> </span>night<span class="w"> </span>airglow<span class="w"> </span>chemistry<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--components<span class="w"> </span>build/advanced-atmosphere/components.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--convergence<span class="w"> </span>build/advanced-atmosphere/convergence.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/gallery.json
+</code></pre></div>
+<p>Сохранённые отдельные сценарии переиспользуются при <code>--resume</code> только при совпадении всех параметров и исходных SHA-256. Новое вычисление на подробной сетке может занимать несколько минут. Экспортируемый из интерфейса JSON содержит весь результат; для <code>run --config</code> нужен именно его объект <code>parameters</code>, сохранённый в отдельный JSON.</p>
+<p>Для короткого собственного опыта можно создать JSON следующего вида и передать его через <code>--config</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"case"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clear"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"duration_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"coupling_step_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"uv_step_nm"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"visible_step_nm"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"n_streams"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"temperature_policy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clip"</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>build/advanced-atmosphere/short-case.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/short-result.json
+</code></pre></div>
+<p>Файл конфигурации CLI содержит непосредственно параметры. HTTP API, напротив, принимает оболочку <code>{"parameters": {...}}</code>.</p>
+<h3 id="_5">Основные настройки<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Настройка</th>
+<th>Значение и границы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>case</code></td>
+<td><code>clear</code>, <code>overcast</code>, <code>sunset</code>, <code>twilight</code>, <code>night</code>, <code>airglow</code>, <code>chemistry</code></td>
+</tr>
+<tr>
+<td><code>solar_elevation_deg</code></td>
+<td>Высота Солнца −90…90°</td>
+</tr>
+<tr>
+<td><code>end_solar_elevation_deg</code></td>
+<td>Конечная высота для линейного изменения в течение опыта либо <code>null</code></td>
+</tr>
+<tr>
+<td><code>duration_s</code>, <code>preillumination_s</code></td>
+<td>По 0…3600 с; предварительное освещение задаёт историю возбуждения</td>
+</tr>
+<tr>
+<td><code>coupling_step_s</code></td>
+<td>0.25…600 с; общее число интервалов ограничено</td>
+</tr>
+<tr>
+<td><code>uv_step_nm</code>, <code>visible_step_nm</code></td>
+<td>Фоновый спектральный шаг 0.5…20 и 1…25 нм; специальные узлы добавляются независимо</td>
+</tr>
+<tr>
+<td><code>vertical_refinement</code></td>
+<td>Целое 1…8; по умолчанию 2; равномерное подразделение базовых высотных слоёв</td>
+</tr>
+<tr>
+<td><code>surface_altitude_m</code></td>
+<td>Высота нижней границы 0…5000 м; верхняя граница остаётся 100 км</td>
+</tr>
+<tr>
+<td><code>upper_boundary_screen</code></td>
+<td><code>none</code> по умолчанию либо <code>reference_o2</code>; поглощение над 100 км</td>
+</tr>
+<tr>
+<td><code>n_streams</code></td>
+<td>В пользовательской колонке 2, 4, 8, 16 или 32 направления</td>
+</tr>
+<tr>
+<td><code>direct_geometry</code></td>
+<td>Сферическая геометрия прямого луча либо плоскопараллельная</td>
+</tr>
+<tr>
+<td><code>solar_scale</code></td>
+<td>0…3; масштаб входного спектра, не источник дополнительной энергии внутри атмосферы</td>
+</tr>
+<tr>
+<td><code>eddy_diffusivity_m2_s</code></td>
+<td>Заданная вихревая диффузия 0…10⁵ м²/с</td>
+</tr>
+<tr>
+<td><code>cloud_liquid_water_g_m3</code></td>
+<td>Заданный конденсат 0…1 г/м³; отдельно задаются основание, толщина и радиус капли</td>
+</tr>
+<tr>
+<td><code>temperature_policy</code></td>
+<td><code>raise</code> — отказ вне диапазона данных; <code>clip</code> — явное использование границы с диагностикой</td>
+</tr>
+<tr>
+<td><code>display_exposure</code></td>
+<td>Только отображение; не меняет химические скорости или радиационную энергию</td>
+</tr>
+</tbody>
+</table>
+<p>Интерактивный API дополнительно ограничивает произведение числа слоёв, спектральных точек, направлений и шагов. Для подробных сеточных исследований используется CLI с осознанно выбранными параметрами. Уровень высотного уточнения 2 выбран новым стандартным значением после зафиксированной чувствительности прежней грубой сетки; это не автоматическое утверждение сходимости. Исторический JSON с явно указанным уровнем 1 сохраняет этот уровень.</p>
+<p>Интерфейс различает начальную и конечную высоту Солнца. При ненулевой длительности заданный конечный угол меняет освещение во времени; отображаемый итоговый спектр относится к конечному состоянию. Высота поверхности определяет нижнюю границу сетки и позволяет сопоставить поток с высотой реальной станции, не меняя остальной предписанный профиль.</p>
+<h2 id="_6">Единицы и спектральный контракт<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>Высотные границы <code>z_edges_m</code> возрастают снизу вверх. <code>T_K</code> имеет длину <code>Nz</code>. Концентрации задаются словарём <code>species → array[Nz]</code> в молекулах·м⁻³. Спектральные поля имеют форму <code>[Nz, Nλ]</code>; длины волн заданы в нм.</p>
+<table>
+<thead>
+<tr>
+<th>Величина</th>
+<th>Единицы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сечение поглощения σ</td>
+<td>м² на молекулу</td>
+</tr>
+<tr>
+<td>Коэффициент поглощения β = Σnσ</td>
+<td>м⁻¹</td>
+</tr>
+<tr>
+<td>Спектральная энергетическая интенсивность Iλ</td>
+<td>Вт·м⁻²·ср⁻¹·нм⁻¹</td>
+</tr>
+<tr>
+<td>Спектральная освещённость поверхности</td>
+<td>Вт·м⁻²·нм⁻¹</td>
+</tr>
+<tr>
+<td>Актинный поток фотонов</td>
+<td>фотоны·м⁻²·с⁻¹·нм⁻¹</td>
+</tr>
+<tr>
+<td>Частота фотолиза J</td>
+<td>с⁻¹</td>
+</tr>
+<tr>
+<td>Объёмная скорость реакции</td>
+<td>событий·м⁻³·с⁻¹</td>
+</tr>
+<tr>
+<td>Объёмная эмиссия линии</td>
+<td>фотоны·м⁻³·с⁻¹ или Вт·м⁻³</td>
+</tr>
+</tbody>
+</table>
+<p>Актинный поток — интеграл интенсивности по телесному углу. При переходе от энергетической интенсивности к числу фотонов используется энергия <code>hc/λ</code>. В отличие от потока через горизонтальную поверхность, актинный поток не содержит дополнительного множителя <code>cos θ</code>. Канал фотолиза вычисляется как</p>
+<div class="arithmatex">\[
+J_r(z)=\int\sigma_s(\lambda,T)\,\Phi_r(\lambda,T)\,
+F_{\rm act}(z,\lambda)\,d\lambda_{\rm nm}.
+\]</div>
+<p>В интеграле длина волны остаётся в нм, поскольку спектральная плотность задана на нм. Переход <code>nm → m</code> требуется при вычислении энергии фотона, а не вторым множителем в квадратуре J. Эти соглашения проверены аналитическим тестом постоянного интегранда.</p>
+<h3 id="lyman-">Спектр Солнца и Lyman-α<a class="headerlink" href="#lyman-" title="Permanent link">&para;</a></h3>
+<p>Нейтральная лаборатория использует исторический композит из закреплённого <a href="https://github.com/NCAR/tuv-x/tree/2b4367ea88aebf3234f3cdaac741e930f61946ad">NCAR TUV-x</a>: SUSIM SL2 от 120.5 до 150.01 нм, ATLAS3-SUSIM от 150.01 до 330.5 нм и Neckel–Labs от 330.5 до 1247.5 нм. Основной опыт заканчивает сетку на 830 нм, чтобы покрыть таблицу CIE. Между историческими наборами не выполняется подгонка масштаба. Это опорное солнечное излучение на 1 а.е., а не измеренный спектр для выбранной сегодняшней даты.</p>
+<p>Линия Lyman-α около 121.6 нм имеет узкую инструментальную ширину. Одна высокая точка на сетке с шагом 5–20 нм искусственно размазывает её энергию при линейной интерполяции. Поэтому пользовательская сетка всегда дополнена узлами с шагом 0.05 нм около линии и опорными точками соседнего континуума. Отдельная регрессия сравнивает интеграл 120.5–130 нм с мелкой сеткой исходного SUSIM, а не просто проверяет наличие числа <code>121.6</code> в массиве.</p>
+<p>Внутренняя квадратура фотолиза дополнительно уточняет σ и Φ. Её диагностика сравнивает J на исходной и уточнённой квадратуре при том же линейно интерполированном актинном потоке. Это оценка квадратуры, а не доказательство разрешения всех солнечных и молекулярных линий.</p>
+<p>Отдельно защищён диапазон <strong>130–181 нм</strong>: шаг переноса не крупнее 0.5 нм, с точными границами ветвей O₂. Причина — быстро меняющееся экранирование кислородом. На грубой сетке интерполяция уже ослабленного потока между 160.5 и 180.5 нм переносила свет из прозрачного участка внутрь поглощающего диапазона и завышала источник O(¹D). Мелкая квадратура σΦ сама по себе этого не исправляет: необходимо разрешать спектр именно при переносе. Регрессия сравнивает прямой источник с независимым интегрированием на сетке 0.05 нм; её область проверки не распространяется на все полосы Schumann–Runge или весь связанный расчёт.</p>
+<h2 id="_7">Нейтральная химическая сеть<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>Численная сеть хранится в <code>data/mechanism_neutral.json</code>; <code>data/build_mechanism.py</code> позволяет воспроизвести её из читаемой транскрипции коэффициентов. Большая часть термических скоростей взята из конкретной исторической оценки <a href="https://doi.org/10.5194/acp-4-1461-2004">IUPAC 2004</a>. Для H + O₃ используется явно указанная таблица JPL 2015. Спектральные данные и алгоритмы имеют собственные версии NCAR/JPL и лабораторные ссылки. Эти наборы не названы автоматически последней редакцией всех рекомендаций NASA/IUPAC.</p>
+<table>
+<thead>
+<tr>
+<th>Группа</th>
+<th>Виды</th>
+<th>Основные процессы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кислород</td>
+<td>O, O₂, O₃, O(¹D), O(¹S), O₂*</td>
+<td>Фотодиссоциация, образование и разрушение озона, возбуждение, тушение, каскады</td>
+</tr>
+<tr>
+<td>Водородные радикалы и резервуары</td>
+<td>H, H₂, OH, HO₂, H₂O, H₂O₂</td>
+<td>Фотолиз воды/перекиси, циклы HOx, образование резервуаров, влияние воды на HO₂ + HO₂</td>
+</tr>
+<tr>
+<td>Азотные виды</td>
+<td>NO, NO₂, NO₃, HONO, HNO₃, HO₂NO₂, N₂O₅, N₂O</td>
+<td>Циклы NOx, фотолиз резервуаров, ассоциация и термическая диссоциация</td>
+</tr>
+<tr>
+<td>Фон</td>
+<td>N₂, CO₂</td>
+<td>N₂ участвует как явно учитываемый третий участник; CO₂ сохраняется как инертный углеродный вид</td>
+</tr>
+</tbody>
+</table>
+<p>O₂* — эффективный прекурсор параметризации Барта, а не утверждение, что вся колебательная и электронная структура O₂ разрешена. Его образование, тушение и доля переходов в O(¹S) происходят по опубликованной эмпирической схеме <a href="https://doi.org/10.1029/2009JA015236">Snively et al.</a>. Неопределённые спектры быстрых каскадов не заменяются придуманной длиной волны.</p>
+<p>У O₂ различаются выходы двух основных каналов: два атома O и O + O(¹D). Единственный выход O(¹D) на большей части континуума подтверждён <a href="https://doi.org/10.1021/jp970439m">Nee &amp; Lee</a>; интервальные выходы в дальней УФ-области и слабые температурные ветви вблизи 175–180 нм взяты из опубликованной <a href="https://doi.org/10.1029/2023JD040610">таблицы 2</a>. Для неизвестных участков ниже 130 нм не создаётся произвольная ветвь O(¹S). Поглощение в таком участке и наличие моделируемого химического выхода различаются в диагностике.</p>
+<p>Квантовый выход O₃ → O₂ + O(¹D) использует параметризацию <a href="https://doi.org/10.1029/2001JD000510">Matsumi et al.</a>. Дополнительная ветвь даёт O(³P). Спектры и выходы NO₂/NO₃, H₂O/H₂O₂, HONO/HNO₃ и других включённых резервуаров читаются из конкретных преобразованных таблиц NCAR.</p>
+<h3 id="_8">Интегрирование и сохранение вещества<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>Компилятор строит матрицу стехиометрии S и матрицу атомного состава A. Перед запуском требуется <code>A S = 0</code>, включая строку электрического заряда. Опечатка в формуле вещества или заряде реакции приводит к отказу до интегрирования. Скорости в исходных см³/см⁶ один раз переводятся в SI; запись <code>A_SI</code> отделена от исходного численного коэффициента и порядка реакции.</p>
+<p>Решается система <code>dn/dt = S·r(n,T,J)</code>. Метод BDF использует масштабированные переменные и аналитический разреженный Jacobian. Во внутренних итерациях Newton используется аналитическое полиномиальное продолжение кинетических выражений на знаковые пробные концентрации; такие пробные скорости не интерпретируются как физические потоки. Это сохраняет восстанавливающую производную быстрого распада <code>dn/dt = −kn</code> при пробном <code>n &lt; 0</code>. Допустимость физических состояний проверяется отдельно; отрицательная плотность третьего участника в falloff-реакции отклоняет попытку, поскольку её логарифмическая параметризация туда не продолжается. Проверяется каждый возвращённый решателем узел времени, включая интегралы событий. Значение ниже <code>−10·atol_m3</code> отклоняет весь пробный интервал: расчёт повторяется с исходного состояния методом BDF с допусками в десять раз строже и максимальным шагом <code>Δt/10</code>, затем при необходимости Radau с ограничениями <code>Δt/20</code> и <code>Δt/100</code>. Порог приемлемости отрицательных значений при повторении не расширяется. Все отклонённые попытки, компоненты и моменты нарушения сохраняются в диагностике; четыре неуспешные попытки завершаются явной ошибкой. Ни BDF, ни Radau не объявляются безусловно сохраняющими положительность. Допускается только малая финальная проекция в пределах того же порога; её объём записывается и проверяется через атомный бюджет.</p>
+<p>Одинаковые реагенты имеют обычный кинетический смысл: для реакции 2OH → продукты <code>r = k[OH]²</code>, а исчезновение OH равно <code>2r</code>. Отдельный аналитический тест защищает от скрытого удвоения или деления коэффициента на два.</p>
+<p>Falloff-реакции имеют низко- и высокобарические пределы и соглашение IUPAC о факторе уширения. Неопределённости k₀ и k∞ записаны отдельно. Если доступна оценка только для N₂ как третьего участника либо только низкобарический предел, это явно указано; неизвестная эффективность воды или O₂ не придумывается.</p>
+<h2 id="_9">Собственное свечение газов<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>Объёмная эмиссия линии вычисляется из рассчитанной населённости верхнего состояния:</p>
+<div class="arithmatex">\[
+\varepsilon_\gamma=A_{ul}n_u,
+\qquad
+\varepsilon_E=\varepsilon_\gamma\frac{hc}{\lambda}.
+\]</div>
+<p>Учтены O(¹S) → O(¹D) при 557.734 нм, O(¹S) → O(³P) при 297.229 нм и три перехода O(¹D) → O(³P) при 630.0304, 636.3776 и 639.1733 нм. Коэффициенты и указанные неопределённости приведены в <a href="https://doi.org/10.1029/2011JA017308">Gronoff et al., таблицы 2 и 5</a>. Атомные данные используются как атомные параметры; рассмотренная в статье марсианская атмосфера не является валидацией земного сценария.</p>
+<p>Столкновительное тушение конкурирует с радиативным распадом. Поэтому нельзя назначить одному возбужденному атому обязательный видимый фотон без учёта плотности газа. Тест сравнивает одинаковое начальное O(¹S) при разных концентрациях тушителя и проверяет уменьшение числа испущенных фотонов при сохранении кислорода.</p>
+<p>При внесении узкой линии в спектральную сетку сохраняются одновременно число фотонов и их энергия. Если длина волны лежит между λ₁ и λ₂, доля в левом узле определяется через <code>1/λ</code>, а не обычную линейную интерполяцию λ. Спектральные плотности делятся на реальные трапецеидальные веса сетки. Линия вне диапазона перечисляется в <code>emission_outside_grid</code>; она не переносится к ближайшему видимому краю.</p>
+<p>Для вертикального оптически тонкого столба в отчёте используются <code>vertical_R</code> и невозмущённая радиансность. Сумма ε по высоте сама по себе не учитывает поглощение вдоль произвольного луча наблюдателя; пересчитанный перенос находится отдельно в разделе <code>radiation</code>.</p>
+<h3 id="_10">День, Солнце за облаками, закат и ночь<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>При Солнце за облаком прямой поток может ослабнуть, а рассеянный поток остаётся: фотоны многократно меняют направление в каплях, молекулах и аэрозоле. Основная колонка рассчитывает эту причинную цепь и отдельно рассчитывает собственное излучение возбуждённых газов. Она позволяет сравнить их энергетические вклады, не приписывая весь дневной свет химическому свечению.</p>
+<p>Красный закат связан с зависимым от длины волны переносом вдоль длинного пути. Видимые сумеречные лучи дополнительно требуют пространственной неоднородности освещения и облачных теней. Одномерная колонка не может предсказать форму таких лучей на небе. Для проверки пространственного светового поля существует отдельный 3D-опыт с облаком и фотонными пакетами; его воксельный детектор возвращает локальный актинный поток, а не готовую камерную фотографию.</p>
+<p>Сферическая геометрия прямого луча учитывает непрозрачную Землю и высотную границу тени. После исчезновения внешнего возбуждения ранее накопленные радикалы и метастабильные состояния продолжают реагировать. Поэтому для опыта <code>airglow</code> предусмотрено предварительное освещение. Его длительность — часть начального условия, а не подгонка наблюдаемой яркости ночного неба. При нулевом солнечном потоке и отсутствии исходных собственных источников тест получает нулевой актинный поток и нулевой фотолиз.</p>
+<h2 id="_11">Перенос излучения, капли и цвет<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p><code>radiation.solve_column</code> — самостоятельная реализация скалярного метода дискретных направлений, с двойной квадратурой Гаусса, экспоненциальным формальным переносом, источниками в конечных слоях и разреженным глобальным решением. Это не переименованный DISORT. Общие методы дискретных направлений и атмосферного переноса описаны в <a href="https://doi.org/10.1364/AO.27.002502">Stamnes et al.</a> и <a href="https://doi.org/10.5194/gmd-9-1647-2016">Emde et al.</a>.</p>
+<p>В сферическом варианте прямой луч пересекает концентрические оболочки; учитываются земная тень и частично освещённые слои. Рассеянная часть сохраняет геометрию одномерной плоскопараллельной колонки. Поэтому в этом режиме замыкается бюджет заданных источников рассеянного поля. Глобальный энергетический баланс всей сферической Земли ему не приписывается. Плоскопараллельные проверочные задачи имеют отдельный полный потоковый бюджет.</p>
+<p>Молекулярное сечение использует <a href="https://doi.org/10.1016/0032-0633(84)90089-8">Nicolet</a> в предусмотренном диапазоне 200–1000 нм. Продолжение по λ⁻⁴ ниже 200 нм явно отражено в диагностике; резонансная ультрафиолетовая структура этой формулой не разрешается.</p>
+<p>Модуль Mie рассчитывает Qext, Qsca, Qabs, обратное рассеяние, асимметрию, угловые амплитуды и матрицу Мюллера однородной сферической частицы. Используются независимая реализация сферических функций Бесселя и соглашение о пассивной среде <code>n + ik</code>; численные ограничения и малый размерный предел проверены отдельно. Методы и ориентиры расчёта приведены у <a href="https://doi.org/10.1364/AO.19.001505">Wiscombe</a>. Таблица комплексного показателя воды соответствует <a href="https://doi.org/10.1364/AO.12.000555">Hale &amp; Querry</a>, хранится с provenance и исходной лицензией; диапазон 200–200000 нм относится к измеренному набору при 25 °C. Продолжение к более коротким волнам в колонке явно обозначено как <code>nearest</code>, а не как дополнительные измерения.</p>
+<p>Расчёт частицы ограничен размерным параметром <code>x = 2πr/λ ≤ 4000</code> и <code>Im(mx) ≤ 500</code>; при <code>x &lt; 10⁻³</code> применяется релеевский предел. Это ограничения численного метода и выбранной модели частицы, а не диапазон применимости к несферическим кристаллам, неоднородным каплям или произвольному распределению размеров.</p>
+<p>Очень узкий прямой пик Mie требует углового разрешения. Малый остаток линейной системы или точное замыкание дискретного бюджета не доказывают, что пик разрешён. Набор из двух или четырёх направлений подходит для демонстрации интерфейса и грубых сравнений; его нельзя автоматически считать точной облачной радиацией.</p>
+<p>Для цвета сохранена официальная <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">таблица CIE 1931 2°</a> с шагом 1 нм на 360–830 нм и исходной лицензией. Интеграл XYZ вычисляется в физических единицах с фотометрической нормировкой 683. Экспозиция и тональное преобразование применяются после него. Основная картинка представляет полусферическую рассеянную освещённость, делённую на π по ламбертовскому соглашению; это не направленный цвет конкретного участка неба и не калиброванная фотография.</p>
+<h2 id="euv-">Отдельная EUV-ионосфера<a class="headerlink" href="#euv-" title="Permanent link">&para;</a></h2>
+<p><code>ionosphere.py</code> связывает 37 спектральных элементов EUVAC на 5–105 нм, поглощение O/O₂/N₂/NO, первичную фотоионизацию, обмен зарядом, диссоциативную и радиативную рекомбинацию, населённости O(¹D)/O(¹S) и те же линии кислорода. EUVAC описан у <a href="https://doi.org/10.1029/94JA00518">Richards et al.</a>; закреплённые таблицы EUVpy и их MIT-лицензия сохранены вместе с точными исходными SHA256.</p>
+<p>Здесь спектральная величина уже интегрирована по каждому элементу спектра. Некоторые элементы — отдельные линии с нулевой геометрической шириной. Их поток нельзя делить на эту ширину. Поглощение и ионизация имеют разные сечения; проверяется, что ионизация не расходует больше первичных фотонов, чем поглощено.</p>
+<p>Сеть включает O, O₂, N₂, NO, N, O(¹D), O(¹S), O⁺, O₂⁺, N₂⁺, NO⁺ и e⁻. Источники и температурные зависимости основаны на конкретных реакциях <a href="https://doi.org/10.3390/atmos12060748">AIM-E</a>, <a href="https://doi.org/10.1063/1.1349079">Peverall et al.</a>, <a href="https://doi.org/10.1126/science.276.5318.1530">Kella et al.</a>, уточнении <a href="https://doi.org/10.1029/2004JA010380">Fox</a> и <a href="https://doi.org/10.1002/2017JA025026">Grubbs et al.</a>. Это сокращённая сеть, а не вся AIM-E. Границы температур ионных коэффициентов: <code>300 ≤ Ti &lt; 6000 K</code>, <code>200 &lt; Te ≤ 6000 K</code>. Нейтральные коэффициенты тушения имеют собственные более узкие диапазоны и свою явную политику выхода за пределы данных.</p>
+<p>Исходный профиль 100–500 км реально сгенерирован NRLMSISE-00 через внешнюю offline-обёртку. В runtime читается готовый JSON. Нейтральные температуры и плотности имеют модельный provenance; Ti и Te задаются отдельно. По умолчанию это объявленные условия <code>Ti=max(Tn,300 K)</code> и <code>Te=max(Tn,500 K)</code>, а не предсказание температуры плазмы NRLMSISE. Модель NRLMSISE описана у <a href="https://doi.org/10.1029/2002JA009430">Picone et al.</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">labs.concave.advanced.ionosphere</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_reference_ionosphere</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">run_reference_ionosphere</span><span class="p">(</span>
+    <span class="n">solar_zenith_deg</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
+    <span class="n">duration_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+    <span class="n">chemistry_step_s</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">f107_sfu</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
+    <span class="n">f107a_sfu</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
+    <span class="n">temperature_policy</span><span class="o">=</span><span class="s2">"clip"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>При изменении F10.7 в этом вызове меняется солнечный источник, но сохранённая нейтральная термосфера остаётся той же. Несоответствие модельных входов отмечается. Для согласованного другого фона нужно повторно сгенерировать профиль, а не считать, что радиопоток автоматически перестроил плотности.</p>
+<p>Диапазон 105–120.5 нм между двумя спектральными наборами не заполнен вымышленным спектром. Не учтены вторичные фотоэлектроны, их транспорт и ударная ионизация, авроральные частицы, космические лучи, отрицательные и кластерные ионы, возбуждённые ионные состояния, амбиполярный перенос, электрические токи и энергетика плазмы. Выходы продуктов O₂⁺-рекомбинации заданы явно и допускают чувствительный анализ; колебательная эволюция иона не решается.</p>
+<p>Этот ионосферный опыт остаётся самостоятельным. Новый <a href="../atmosphere-upper-boundary/">верхний экран и EUVAC-интерфейс</a> предоставляют соответственно поглощение O₂ для нейтрального прямого луча и исходные 37 интегральных EUV-элементов на границе 100 км. EUVAC-элементы не превращаются в вымышленный непрерывный спектр и не подменяют источник нейтральной колонки. Для совместного расчёта 0–500 км по-прежнему потребуются согласованные фоновые профили, полный необходимый спектр и двусторонний обмен потоками вещества и энергии.</p>
+<h2 id="_12">Трёхмерное поле, поляризация и рефракция<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p><code>monte_carlo.simulate_spherical</code> переносит пакеты по действительной трёхмерной сферической области. Поддерживаются неоднородные коэффициенты как функции декартовых координат, непрозрачная поверхность, ламбертовское отражение, повторное рассеяние, статистические оценки погрешности и учёт веса пакетов, не завершивших историю. Для выборки неоднородной среды используются null collisions с проверкой заданной верхней границы коэффициента экстинкции.</p>
+<p>Stokes-перенос реализован для идеального релеевского рассеяния и табличной матрицы Mie; HG в этом модуле является явно деполяризующим приближением. Независимые методы векторного Monte Carlo представлены, например, в <a href="https://doi.org/10.5194/acp-10-383-2010">описании MYSTIC</a>. Наш код не объявлен MYSTIC и не прошёл межмодельную валидацию против MYSTIC.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">labs.concave.advanced.monte_carlo</span><span class="w"> </span><span class="kn">import</span> <span class="n">simulate_spherical</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">simulate_spherical</span><span class="p">(</span>
+    <span class="n">z_edges_m</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">],</span>
+    <span class="n">wavelength_nm</span><span class="o">=</span><span class="mi">550</span><span class="p">,</span>
+    <span class="n">solar_irradiance_W_m2_nm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">absorption_m_inv</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">rayleigh_m_inv</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span>
+    <span class="n">n_packets</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">91</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Этот вызов монохроматический. Детектор средней длины пути по сферическим слоям даёт пространственно усреднённое поле; декартов <code>voxel_detector</code> даёт поле в заданных объёмах с пакетной статистикой. Ни одно из этих полей не является автоматически локальной интенсивностью камеры. Малое число попавших в воксель пакетов означает большую или неопределённую статистическую погрешность, а не надёжный тёмный участок изображения.</p>
+<p>Рефракция реализована отдельно через <code>dr/ds=p/n</code>, <code>dp/ds=∇n</code>, <code>dL/ds=n</code>. Среда задаёт действительный скалярный показатель и его градиент. Методическое описание эйкональных траекторий приведено у <a href="https://doi.org/10.1051/0004-6361/201834962">Bourgoin et al.</a>. Вспомогательная дисперсия стандартного сухого воздуха использует коэффициенты Ciddor, опубликованные <a href="https://emtoolbox.nist.gov/Wavelength/Documentation.asp">NIST</a>, и ограничена 300–1690 нм. Масштабирование по плотности не заменяет полную формулу влажного воздуха. Дисперсионные лучи сейчас не меняют пути пакетов Monte Carlo или прямого луча основной колонки.</p>
+<h2 id="_13">Перенос вещества и облачная вода<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>Вертикальная диффузия использует поток <code>−K n_air ∂(n_species/n_air)/∂z</code>. При закрытых границах конечные объёмы сохраняют столб каждого вида; при заданных потоках изменение сравнивается с притоком/оттоком на границах. Граничный отток, который исчерпал бы слой, вызывает отказ вместо молчаливого обнуления и потери вещества.</p>
+<p>Гидростатика интегрирует уравнение идеального газа с заданной температурой и внешней гравитацией либо явно заданным эффективным ускорением. Фон основной нейтральной колонки берётся из AFGL; отдельный гидростатический расчёт не выдаётся за глобальную перестройку климата. Опорное описание стандартной атмосферы — <a href="https://ntrs.nasa.gov/citations/19770009539">US Standard Atmosphere 1976</a>.</p>
+<p>Сатурационная подстройка сохраняет общее содержание воды и учитываемую скрытую теплоту в рамках своего закрытого локального опыта. Давление насыщения рассчитывается по <a href="https://doi.org/10.1256/qj.04.94">Murphy &amp; Koop</a>: жидкая вода 123–332 K, лёд 110–273.16 K. Модель переноса облачной воды использует консервативную адвекцию с заданным ветром. Не решаются уравнения движения воздуха, зарождение частиц, столкновения и коалесценция капель, осадки и глобальная погодная циркуляция.</p>
+<h2 id="afgl">Происхождение данных и исправление AFGL<a class="headerlink" href="#afgl" title="Permanent link">&para;</a></h2>
+<p>Основная атмосферная колонка использует AFGL midlatitude winter на 0–100 км в поставке NCAR. Температура интерполируется линейно, положительные плотности — логарифмически. Это климатический опорный профиль для начального состояния, а не измерения конкретного места и времени. Начальные радикалы и возбуждённые состояния, отсутствующие в таблице, не заполняются предполагаемыми наблюдениями.</p>
+<p>При независимой проверке найдена ошибка заголовка исходного NCAR-файла: девятый столбец подписан <code>no2(cm-3)</code>, но его значения воспроизводят профиль <strong>N₂O</strong> из AFGL Table 1c. У поверхности отношение к воздуху составляет примерно 0.32 ppmv. Столбец исправлен на N₂O; NO₂ первоначально задан нулём. В дальнейшем NO и NO₂ могут образовываться через включённые химические реакции.</p>
+<p>В <code>source-provenance.json</code> сохранены исходный ошибочный заголовок, проверочные значения, ссылка на оригинальный <a href="https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/ADA175173.xhtml">отчёт AFGL</a> и закреплённую <a href="https://github.com/rayference/afgl1986/blob/9d170bb3e52bbebf8341e6682c12dd611ddc08da/tables/1c.csv">независимую оцифровку Table 1c</a>. Проверочная таблица и её MIT-лицензия включены. Регрессия защищает от возвращения ошибочного начального состояния с 320 ppb NO₂.</p>
+<p>NCAR закреплён на ревизии <code>2b4367ea88aebf3234f3cdaac741e930f61946ad</code>. Преобразование 38 исходных файлов сопровождается SHA256 каждого файла, сохранёнными лабораторными заголовками, Apache 2.0 LICENSE и NOTICE. Высокое разрешение O₃ сокращено в средние по узким интервалам; эта операция и размеры интервалов описаны в данных. Скрипт <code>data/extract_ncar.py</code> требует NumPy/NetCDF4 только при повторном преобразовании и проверяет точную ревизию исходного checkout.</p>
+<p>Для результата рассчитывается отдельная <code>source_binding</code>: хеши физического кода, данных, закреплённых проверочных материалов и файлов интерфейса. Записывается состояние в начале опыта и проверяется неизменность в конце. Изменение исходных файлов во время расчёта помечает результат; CLI/API не публикуют такой опыт как завершённый воспроизводимый расчёт. Временные выходы в <code>build/</code> не входят в эту привязку.</p>
+<h2 id="_14">Проверки и что они устанавливают<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>labs/concave/advanced<span class="w"> </span>-t<span class="w"> </span>.<span class="w"> </span>-v
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Устанавливаемое свойство</th>
+<th>Чего она не устанавливает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аналитический распад и реакция второго порядка</td>
+<td>Размерности и стехиометрия скоростей</td>
+<td>Полноту химической сети</td>
+</tr>
+<tr>
+<td>Компиляция и бюджеты атомов/заряда</td>
+<td>Сохранение вещества и заряда</td>
+<td>Сохранение полного теплового баланса</td>
+</tr>
+<tr>
+<td>Каскад O(¹S)/O(¹D), тушение</td>
+<td>Населённости, ветвление и интегральные фотоны</td>
+<td>Точность эмпирического прекурсора в любой атмосфере</td>
+</tr>
+<tr>
+<td>σn, постоянный интеграл фотолиза, нулевой источник</td>
+<td>Контракты единиц и отсутствие лишнего косинуса</td>
+<td>Достаточное разрешение всех спектральных полос</td>
+</tr>
+<tr>
+<td>Сравнение Lyman-α с мелким SUSIM</td>
+<td>Отсутствие искусственного растягивания узкой линии</td>
+<td>Текущую солнечную активность</td>
+</tr>
+<tr>
+<td>Короткая связанная колонка</td>
+<td>Совместную работу переноса, радиации и химии</td>
+<td>Сходимость по высоте и длительность выхода на климатическое равновесие</td>
+</tr>
+<tr>
+<td>Конкурентные HTTP-запросы и строгий JSON</td>
+<td>Границы API, ограничение работы, отказ NaN/Infinity/дубликатам</td>
+<td>Внешнюю многопользовательскую инфраструктуру</td>
+</tr>
+<tr>
+<td>Аналитические пределы Monte Carlo</td>
+<td>Геометрию, фотонный бюджет и статистическую выборку</td>
+<td>Межмодельную валидацию против MYSTIC</td>
+</tr>
+<tr>
+<td>Рефракционные инварианты</td>
+<td>Корректность траекторий в заданной среде</td>
+<td>Наличие именно такой среды в природе</td>
+</tr>
+</tbody>
+</table>
+<p>Для переноса выполнено отдельное сравнение с <a href="https://doi.org/10.21105/joss.06442">PythonicDISORT 1.9</a>. Оно требует дополнительной зависимости и не запускается скрытно вместе с веб-опытом:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>labs/concave/advanced/requirements-validation.txt
+python<span class="w"> </span>-m<span class="w"> </span>labs.concave.advanced.validate_disort<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>build/advanced-atmosphere/disort-comparison.json
+</code></pre></div>
+<p>Закреплённый отчёт <code>validation/disort-comparison.json</code> содержит пять задач: поглощение, изотропное рассеяние, консервативное Rayleigh с поверхностью, несколько слоёв и HG при g=0.6. Для эталона проверено изменение 32 → 64 направлений; собственное решение уточнено до 32 направлений и малого оптического шага. В этих задачах ошибка потока, нормированная на падающий горизонтальный поток, не превышает примерно 9.8×10⁻⁶; максимальная относительная ошибка актинного потока около 1.21×10⁻⁵. Эти числа относятся к записанным задачам и параметрам. Они не переносятся автоматически на демонстрационную колонку с четырьмя направлениями и узким прямым пиком реальной капли.</p>
+<p>В результатах основного опыта поля <code>observational_validation</code> и <code>resolution_convergence_tested</code> остаются <code>false</code>, пока для конкретного опыта не проведены соответствующие проверки. Малый дискретный бюджетный остаток — полезный инвариант, но он не заменяет независимую проверку сеточной ошибки или наблюдения.</p>
+<p>Для высотных исследований добавлен <a href="../atmosphere-studies/">анализ последовательностей из четырёх и более сеток</a>: проверяются сравнимость физических условий, наблюдаемый порядок на последовательных тройках и условная оценка Richardson/GCI. Оценка для наиболее подробной сетки относится именно к её результату и не переносится на более грубый пример в галерее.</p>
+<p>Первое <a href="../atmosphere-surfrad/">описательное сравнение с реальным NOAA SURFRAD</a> использует фотонный поток PAR на 400–700 нм. Оно сохраняет полные наблюдения, параметры, результат и расхождение. Критерий наблюдательной приёмки для этого снимка не задан: отсутствуют измеренные атмосферные профили и полная неопределённость, поэтому результат не обозначается ни как успешная валидация, ни как проверка заранее заданного эмпирического порога. Несовместимое широкополосное сравнение с 280–3000 нм отклоняется явно.</p>
+<h2 id="_15">Границы следующего расширения<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p>Для перехода к более полной атмосферной задаче потребуются дополнительные данные и связанные уравнения: разрешённые полосы Schumann–Runge, согласованный спектр в оставшихся EUV-интервалах, расширенная газовая/гетерогенная/водная химия, разрешённые состояния O₂ и OH(v), энергия нейтрального газа и плазмы, вторичные электроны, транспорт зарядов, пространственная динамика облаков и совместный векторный перенос с рефракцией. Каждый такой шаг должен иметь конкретный механизм, область применимости, источники и собственную проверку.</p>
+<p>Текущая архитектура позволяет добавлять эти процессы и обнаруживать нарушенную стехиометрию, единицы, бюджеты или происхождение данных. Она не позволяет объявить отсутствующий процесс реализованным только потому, что интерфейс уже показывает соответствующее название.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закат и оптика оболочки · Проверка ограничений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8eff6;background:#0a1422;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:38px auto 80px}h1,h2,p{margin:0 0 .62em}h1{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.05em;line-height:1.04}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.2;letter-spacing:-.03em}p,small,td{color:#c3d1e2}small{display:block;font-size:14px}a{color:#9edbff}b,big{color:#ffcb90}
+header p{max-width:865px;font-size:18px}section{border-top:1px solid #384857;padding-top:24px;margin-top:27px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.panel{padding:18px;background:#142437;border:1px solid #30445e;border-radius:14px;min-width:0}
+.k{font-size:12px;color:#75d9d4;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin-bottom:12px}
+select,button{max-width:100%;border:1px solid #466078;background:#192b40;color:#ecf4fd;border-radius:7px;padding:8px;font:inherit;cursor:pointer}
+button:hover{background:#2d4966}svg{display:block;width:100%;margin:12px 0}text{fill:#bbd1df;font:13px system-ui}svg line{stroke:#31455b}
+label{color:#bccee0;font-size:14px}input{width:100%;accent-color:#ffc780}
+big{font-size:33px;letter-spacing:-.04em;font-weight:600;line-height:1.4}
+td,th{font-variant-numeric:tabular-nums;padding:.45em .35em;text-align:right;border-bottom:1px solid #314156}
+td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#a6bfd3}table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.bar{margin:9px 0 16px;height:13px;border-radius:4px;background:linear-gradient(to right,#30455c 49.8%,white 49.8% 50.2%,#30455c 50.2%);overflow:hidden}
+.bar div{height:100%;background:#ffbc75}footer{margin-top:24px}.aqua{color:#86ded9}.scroll{overflow:auto}
+@media(max-width:780px){.two{grid-template-columns:1fr}main{margin-top:20px}.panel{padding:13px}header p{font-size:16px}td{font-size:14px}section{margin-top:20px}}
+</style>
+<main>
+<header><div class="k">Concave Earth &nbsp; / &nbsp; Проверка ограничений</div>
+<h1>Закат и оптика оболочки</h1>
+<p>Широкополосное свечение можно вписать в спектр, если свободно менять мощность и состав излучения. Для физического объяснения нужно независимо подтвердить и мощность, и путь света.</p></header>
+<section><div class="k">01 &nbsp; Измерение и возможное разложение · 400–700 нм</div>
+<h2>Сколько света можно приписать газам?</h2>
+<p>Выберите один из 961 скана. Бирюзовая кривая показывает показания прибора. Оранжевая показывает допустимый вклад выбранного вида свечения, если остальная часть спектра может быть любой неотрицательной функцией.</p>
+<div class="two">
+<div class="panel"><div class="row"><select id="scan" aria-label="Измерение"></select><button id="next">Следующий</button></div>
+<svg id="plot" viewBox="0 0 500 225" role="img" aria-label="Измеренный спектр и расчётная составляющая"></svg>
+<small><span class="aqua">● Измерение</span> &nbsp; <b>● Расчёт</b> &nbsp; · &nbsp; мВт/(м²·нм), по горизонтали нм</small><small id="date"></small>
+</div>
+<div><select id="model" aria-label="Гипотеза"><option value="mix">Свободная смесь PALACE</option><option value="gas">Та же смесь, цель 50%</option><option value="smooth">Плавный континуум</option><option value="lines">Четыре линии, ±10 нм</option><option value="none">Нет добавочного свечения</option></select>
+<div><big id="fraction"></big> освещённости</div><div class="bar"><div id="fill"></div></div>
+<p id="note"></p><small>Белая черта соответствует половине света. Для сравнения в модели PALACE с фиксированными пропорциями и свободной общей яркостью максимум среди 961 скана составляет 11,1% при сглаживании σ = 1 нм.</small>
+</div></div>
+</section>
+<section><div class="k">02 &nbsp; Сравнение с Параналем</div>
+<div class="two"><div><h2>Цена свободной подгонки</h2>
+<p>В Пенсильвании при высотах Солнца от −6° до 0° можно выделить половину света в виде смеси восьми компонентов во всех 430 сканах. Но хотя бы один компонент приходится усиливать относительно ночного эталона как минимум в <b>4 946 раз</b>. Медиана требуемого усиления — 265 808 раз.</p>
+<small>Эти множители рассчитаны при равномерной яркости полусферы. Параналь — ночное сравнение из другого места. Оно не устанавливает максимальную мощность излучения в сумерках.</small></div>
+<div class="panel"><table><thead><tr><th>Модель добавки</th><th>Сканов с возможной долей ≥50%</th></tr></thead><tbody>
+<tr><td>Полосы четырёх линий</td><td>0 / 961</td></tr>
+<tr><td>PALACE, состав фиксирован</td><td>0 / 961</td></tr>
+<tr><td>Выбор из 10 633 форм континуума и свободный масштаб</td><td>935 / 961</td></tr>
+<tr><td>Свободные компоненты PALACE</td><td>948 / 961</td></tr>
+<tr><td>Плавный континуум, |Δ ln G| ≤ 0,01 на 1 нм</td><td>953 / 961</td></tr></tbody></table>
+<small>Это проверка совместимости с формой сигнала. В отсутствие ограничений на остаток решение с нулевой добавкой тоже всегда допустимо.</small></div></div>
+</section>
+<section><div class="k">03 &nbsp; Две независимые проверки</div>
+<div class="two"><div><h2>Если остаток похож на дневной свет</h2>
+<p>На 12 вечерах Пенсильвании сравниваем максимальную относительную ошибку по каналам. Для дневной части и плавной добавки допущено изменение формы с шагом 20 нм. Порог задаётся в расчёте.</p>
+<label>Допуск <select id="threshold"><option>5</option><option selected>10</option><option>20</option></select> %</label>
+<table><thead><tr><th>Вариант</th><th>Подходит</th></tr></thead><tbody id="counts"></tbody></table>
+<small>Взято по одному скану на дату ближе всего к −2°. Число свободных параметров различно. Это проверка достижимости, без ранжирования по вероятности.</small></div>
+<div class="panel"><h2>Что ограничивает поляризация</h2>
+<p>У зенита в пяти вечерних сериях доля линейной поляризации около захода составляла примерно 0,64–0,77. Для примера возьмём 0,60 с запасом на считывание графика.</p>
+<label for="pol">Допустимая поляризация свечения <b id="pval"></b></label><input id="pol" type="range" min="0" max="60" value="0">
+<big id="bound"></big><small>Верхняя граница вклада в этой полосе и этом направлении. Остальному свету разрешена полная поляризация. Измерения относятся к узкой части неба в зените, не ко всей полусфере.</small></div></div></section>
+<section><div class="k">04 &nbsp; Проверка лучей · 7 станций NOAA</div>
+<h2>Повторяется ли видимое направление через 24 часа?</h2>
+<p>Проверено 86 267 пятиминутных блоков. При фиксированной суточной орбите и оптике с тем же периодом одинаковое время на одной станции должно давать одинаковые минутные проекции. Вклад различий интенсивности внутри каждого блока учтён.</p>
+<div class="two"><div class="panel"><label>Допуски измерения &nbsp;<select id="errors"><option value="0">Исходные</option><option value="1">× 1,5</option><option value="2">× 2</option></select></label>
+<div><big id="pairs"></big> непересекающихся пар</div><p id="witness"></p><small>Каждая пара требует хотя бы одного отклонения от строгой повторяемости. Расширенные допуски показывают чувствительность вывода.</small></div>
+<div><p>Даже если разрешить сезонное движение Солнца, остаётся ограничение для прямого пути в радиально-симметричной среде, пропускающей луч от горизонта. <b>51 из 26 601</b> одновременных пар станций противоречат этому условию. При увеличении допусков в 1,5 раза таких пар нет.</p><small>Для 84 116 атмосферных профилей касательный луч не проходит до уровня 250 гПа в предложенной геометрии. Вывод сохраняется и при совместном изменении толщины слоя и преломления в пользу гипотезы.</small></div></div>
+</section>
+<section><div class="k">05 &nbsp; Условный пример анизотропной оптики</div>
+<h2>Можно ли математически получить такой изгиб?</h2>
+<div class="two"><div class="panel">
+<svg id="ray" viewBox="0 0 440 280" role="img" aria-label="Разрез внутренней сферы, луч и хорда"></svg>
+<label for="alt">Высота луча у наблюдателя <b id="aval"></b></label><input type="range" id="alt" min="0" max="90" value="0" step="1">
+<small>Оранжевый — путь в заданной оптической метрике, пунктир — прямая хорда. Рисунок в масштабе радиусов. Центр сферы внизу слева.</small></div>
+<div><div class="k">Отклонение от хорды</div><big id="bend"></big>
+<p>Движение взято из солнечных эфемерид. Математическое преобразование переносит источник с расстояния 1 а.е. на радиус 5 053 км и сохраняет локальные углы. Так воспроизводятся дневные направления в заданных допусках.</p>
+<p>Цена этого примера — средний радиальный масштаб оптического пути <b>113 487</b> и поперечный масштаб на орбите <b>29 607</b>. Это заданные свойства расчётной среды. Их существование не установлено.</p>
+<small>Модель меняет оптику и закон движения. Она не доказывает существование оболочки, не воспроизводит порядок орбит Луны и Солнца и не решает задачу лунной лазерной локации.</small></div></div></section>
+<footer><a href="https://doi.org/10.5281/zenodo.8335837">X-shooter</a> · <a href="https://gmd.copernicus.org/articles/18/4353/2025/">PALACE</a> · <a href="https://doi.org/10.1016/j.jqsrt.2003.12.033">Поляризация</a> · <a href="https://gml.noaa.gov/grad/surfrad/overview.html">NOAA</a> · <a href="https://doi.org/10.25039/CIE.DS.dktna2s3">CIE</a> · <a href="https://github.com/spitschan/IlluminationSpectraDataset">Пенсильвания</a> · <a href="https://zenodo.org/records/7328594">Делфт</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=(v,n=1)=>v.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const names={CSSP:'Черри-Спрингс',DRL:'Филадельфия'};
+data.scans.forEach((v,i)=>el('scan').add(new Option((i+1)+' · '+(names[v.site]||v.site)+' · '+v.key.replace('T',' '),i)));
+el('scan').value='678';
+function draw(){
+  const v=data.scans[+el('scan').value], mode=el('model').value;
+  const y=v.curve, g=Array(301).fill(0);
+  let frac=0,note='Весь сигнал отнесён к остатку. У такого разложения нет ограничений на форму остатка.';
+  if(mode==='mix'||mode==='gas'){
+    const scale=mode==='gas'?Math.min(1,.5/v.mix1):1;
+    frac=scale*v.mix1;
+    for(let i=0;i<301;i++)g[i]=v.x.reduce((s,a,j)=>s+a*data.basis[i][j],0)*v.lux*scale;
+    note=(mode==='gas'?'Максимальная смесь уменьшена до цели, если это возможно. ':'Максимум при независимом изменении восьми компонентов. ')+(v.gain?'Для половины света минимально необходимое усиление хотя бы одного компонента — в '+fmt(v.gain,0)+' раз.':'Половина света недостижима для этой смеси.');
+  }else if(mode==='smooth'){
+    frac=v['k0.01'];
+    for(let i=0;i<301;i++)g[i]=Math.min(...y.map((a,j)=>a*Math.exp(.01*Math.abs(i-j))));
+    note='Наибольший допустимый плавный фон при изменении логарифма сигнала не более чем на 0,01 за 1 нм. Происхождение фона не задано.';
+  }else if(mode==='lines'){
+    frac=v.windows;
+    for(let i=0;i<301;i++)if([427.8,557.7,630,636.4].some(w=>Math.abs(i+400-w)<=10))g[i]=y[i];
+    note='Весь свет в окнах ±10 нм зачтён в пользу четырёх линий. Пересечения посчитаны один раз.';
+  }
+  el('fraction').textContent=fmt(100*frac,2)+'%';
+  el('note').textContent=note;
+  el('fill').style.width=100*frac+'%';
+  el('date').textContent=v.date+' · '+(v.h?fmt(+v.h,2)+'° · ':'')+fmt(v.lux,2)+' лк · '+v.site;
+  const max=Math.max(...y)*1.06, x=i=>64+1.39*i, py=v=>185-161*v/max;
+  let svg='';
+  for(let i=0;i<5;i++){
+    const t=max*i/4;
+    svg+='<line x1="64" x2="481" y1="'+py(t)+'" y2="'+py(t)+'"/><text x="58" y="'+(5+py(t))+'" text-anchor="end">'+fmt(t*1e3,max<.0001?4:max<.01?2:0)+'</text>';
+  }
+  for(let i=0;i<=300;i+=50)svg+='<text x="'+x(i)+'" y="211" text-anchor="middle">'+(400+i)+'</text>';
+  for(const [a,c] of [[y,'#71e2dd'],[g,'#ffb465']])svg+='<path stroke="'+c+'" fill="none" stroke-width="2.1" d="'+a.map((v,i)=>(i?'L':'M')+x(i)+' '+py(v)).join('')+'"/>';
+  el('plot').innerHTML=svg;
+}
+function compare(){
+  const e='within'+el('threshold').value, fit=data.joint.fit;
+  el('counts').innerHTML=['Дневной спектр','≥50% плавного фона','≥50% смеси PALACE'].map((k,i)=>'<tr><td>'+k+'</td><td>'+(fit.CSSP20[e][i]+fit.DRL20[e][i])+' / 12</td></tr>').join('');
+  const p=+el('pol').value;
+  el('pval').textContent=p+'%';
+  el('bound').textContent='≤ '+fmt(40/(1-p/100))+'%';
+  const base=data.geometry.repeats;
+  const r=[base.base,...base.sensitivity][+el('errors').value], z=r.largest[0];
+  el('pairs').textContent=fmt(r.disjoint||0,0);
+  el('witness').textContent=z?z[0].toUpperCase()+', '+z[1]+' UTC · '+z[2]+' и '+z[3]+'. В одну из минут угол должен различаться хотя бы на '+fmt(z[8],2)+'°.':'Этот тест уже не обнаруживает противоречий. Согласие с полным набором условий не доказано.';
+}
+function ray(){
+  const h=+el('alt').value, a=h*Math.PI/180, R=6370.998,D=149597870.7,K=data.caps.mapping.k;
+  const end=Math.sqrt(D*D-(R*Math.cos(a))**2)-R*Math.sin(a);
+  const pts=[];
+  let angle=0;
+  for(let i=0;i<=700;i++){
+    const s=end*(i/700)**4, u=R+s*Math.sin(a), v=s*Math.cos(a), t=Math.hypot(u,v)-R;
+    const r=R-2*t/(1+Math.sqrt(1+4*K*t));
+    angle=Math.atan2(r*v/Math.hypot(u,v),R-r*u/Math.hypot(u,v));
+    pts.push([76+235*r*v/(R*Math.hypot(u,v)),263-235*r*u/(R*Math.hypot(u,v))]);
+  }
+  const last=pts[pts.length-1];
+  let svg='';
+  for(const [r,c] of [[235,'#85d5ce'],[235*5052.862/R,'#587493']])svg+='<circle cx="76" cy="263" r="'+r+'" stroke="'+c+'" stroke-width="1.5" fill="none"/>';
+  svg+='<path d="M76 28 L'+last.join(' ')+'" stroke="#b3c2d7" stroke-dasharray="5 5"/><path d="M'+pts.map(v=>v.join(' ')).join(' L')+'" fill="none" stroke-width="3" stroke="#ffb465"/>';
+  svg+='<circle cx="76" cy="28" r="5" fill="white"/><text x="83" y="17">Наблюдатель</text><circle cx="'+last[0]+'" cy="'+last[1]+'" r="7" fill="#ffcc72"/><text x="'+(last[0]+12)+'" y="'+last[1]+'">Солнце</text>';
+  el('ray').innerHTML=svg;
+  el('aval').textContent=h+'°';
+  el('bend').textContent=fmt(Math.abs(90-angle*180/Math.PI-h),2)+'°';
+}
+el('scan').onchange=el('model').onchange=draw;
+el('next').onclick=()=>{el('scan').selectedIndex=(el('scan').selectedIndex+1)%data.scans.length;draw()};
+el('pol').oninput=el('errors').onchange=el('threshold').onchange=compare;
+el('alt').oninput=ray;
+draw();compare();ray();
+</script></html>

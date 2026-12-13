@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свечение и закат · Проверка Concave Earth</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8eff6;background:#0b141f;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1080px,93%);margin:38px auto 72px}h1,h2,p{margin:0 0 .62em}h1{font-size:clamp(34px,6.1vw,64px);letter-spacing:-.05em;line-height:1.04}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.2;letter-spacing:-.03em}p,small,td{color:#c0cfdf}small{display:block;font-size:14px}a{color:#9edbff}b{color:#ffd39e}
+header p{max-width:820px;font-size:18px}section{border-top:1px solid #384857;padding-top:24px;margin-top:27px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row h2{margin-right:auto}.two{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;align-items:start}
+.panel{padding:18px;background:#152334;border:1px solid #2b3c4f;border-radius:14px;min-width:0}
+.k{font-size:12px;color:#75d9d4;letter-spacing:.13em;text-transform:uppercase;font-weight:650;margin-bottom:12px}
+select{max-width:100%;border:1px solid #466078;background:#192b40;color:#ecf4fd;border-radius:7px;padding:8px;font:inherit;cursor:pointer}
+svg{display:block;width:100%;margin:12px 0}text{fill:#bbd1df;font:13px system-ui}svg line{stroke:#31455b}
+label{color:#bccee0;font-size:14px}input{width:100%;accent-color:#ffc780}
+big{font-size:34px;letter-spacing:-.04em;color:#ffca88;font-weight:600;line-height:1.4}
+td,th{font-variant-numeric:tabular-nums;padding:.48em .4em;text-align:right;border-bottom:1px solid #314156}
+td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#a6bfd3}table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.bar{margin:9px 0 16px;height:13px;border-radius:4px;background:linear-gradient(to right,#30455c 49.8%,white 49.8% 50.2%,#30455c 50.2%);overflow:hidden}
+.bar div{height:100%;background:#ffbc75}footer{margin-top:24px}#source{color:#86ded9}
+@media(max-width:770px){.two{grid-template-columns:1fr}main{margin-top:20px}.panel{padding:13px}header p{font-size:16px}td{font-size:14px}section{margin-top:20px}}
+</style>
+<main><header><div class="k">Concave Earth &nbsp; / &nbsp; открытые наблюдения</div>
+<h1>Свечение и закат</h1>
+<p>Радиоволны могут заставить атмосферу светиться. Проверим, достаточно ли этого света для заката и может ли луч прийти от Солнца внутри вогнутой Земли.</p></header>
+<section><div class="k">01 &nbsp; Управляемое возбуждение</div>
+<div class="two"><div><h2>Свечение зарегистрировано</h2>
+<p>В эксперименте EISCAT яркость возрастала при 15 последовательных включениях радионагрева. Для двух импульсов приведены исправленные значения из таблицы 2. Независимый эксперимент «Сура» дал около 270 рэлеев в зелёной линии.</p>
+<small><a href="https://angeo.copernicus.org/articles/30/885/2012/angeo-30-885-2012.pdf#page=4">EISCAT</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13165956/">Сура</a> · <a href="https://doi.org/10.1029/2019JA026607">HAARP</a> · <a href="https://doi.org/10.1029/JA080i013p01832">Естественные сумерки в Уайт-Сэндс</a></small></div>
+<div class="panel"><table><thead><tr><th>Источник</th><th>427,8 нм</th><th>557,7 нм</th><th>630 нм</th></tr></thead><tbody>
+<tr><td>EISCAT 18:12</td><td>7</td><td>43</td><td>240</td></tr><tr><td>EISCAT 18:54</td><td>7</td><td>47</td><td>420</td></tr>
+<tr><td>Сура</td><td>—</td><td>≈270</td><td>—</td></tr></tbody></table>
+<small>Яркость линии в рэлеях. Прочерк означает, что значение здесь не приводится. У EISCAT неопределённость для красной и зелёной линий 25%, для синей 35%.</small></div></div></section>
+<section><div class="k">02 &nbsp; Проверка вклада линий · 7 432 спектра</div>
+<h2>Могут ли линии дать больше половины света?</h2>
+<p>Зачтём в пользу гипотезы весь свет в выделенных полосах, включая рассеянный солнечный. Порог в 50% отмечен белой чертой. Для Пенсильвании и Делфта доступен диапазон 400–700 нм. В Антарктике прибор заканчивает сканирование на 600 нм, поэтому красные линии там не проверяются.</p>
+<div class="two"><div class="panel">
+<div class="row"><select id="site" aria-label="Станция"></select><select id="width" aria-label="Полуширина полос"><option value="10">±10 нм</option><option value="5">±5 нм</option></select></div>
+<svg id="plot" viewBox="0 0 475 210" role="img" aria-label="Медианный спектр и проверяемые полосы"></svg>
+<small id="source"></small><small>Показана медианная спектральная облучённость по каналам. По горизонтали длина волны в нм. Проценты справа рассчитаны по отдельным сканам с весами дневного зрения CIE.</small>
+</div><div><div class="k" id="sample"></div>
+<big id="maximum"></big><p>Максимальная доля в выбранных полосах</p><div class="bar"><div id="fill"></div></div>
+<p id="spectrumNote"></p><small>Максимум среди всех 961 полных спектров составляет 26,90% при ±10 нм. Это ограничение для указанных полос. Сплошное излучение, другие линии и отдельный яркий участок горизонта требуют самостоятельной проверки.</small></div></div>
+</section>
+<section><div class="k">03 &nbsp; Масштаб и солнечный спектр</div>
+<div class="two"><div><h2>Сколько даёт одна линия</h2>
+<p>После захода в Пенсильвании медиана освещённости в диапазоне 400–700 нм составила <b>56,32 лк</b> по 430 сканам за 12 вечеров. Если бы линия 630 нм имела яркость 420 рэлеев по всему небу, она дала бы всего <b>0,000060 лк</b>.</p>
+<p>Для половины медианной освещённости одной этой линии понадобилось бы около 197 млн рэлеев. Это сопоставление масштаба для разных экспериментов, без оценки реальной яркости газа в Пенсильвании.</p></div>
+<div class="panel"><h2>Сохранились ли солнечные линии?</h2>
+<p>В Антарктике после захода сохранилось около 90% дневного контраста спектральных деталей, совпадающих с солнечным эталоном. При замене половины дневного излучения сглаженным спектром остаётся около 54%.</p>
+<small>Это проверка конкретной модели смешения. Контраст не равен доле энергии. В Пенсильвании контроль и наблюдения близки, поэтому там этот тест не различает механизмы уверенно. Антарктические сканы включают один сезонный заход на Южном полюсе.</small></div></div></section>
+<section><div class="k">04 &nbsp; Внутренняя орбита · 84 116 зондирований</div>
+<h2>Дойдёт ли луч до орбиты?</h2>
+<p>В сферически симметричной среде сохраняется произведение n · r · cos h. Проверим, хватит ли показателя преломления на пути к центру. Радиус наблюдателя 6 371 км, радиус орбиты 5 053 км. Высота h отсчитывается от местного горизонта.</p>
+<div class="two"><div class="panel"><label for="height">Угол у наблюдателя &nbsp; <b id="hval"></b></label><input type="range" min="0" max="60" step=".1" value="0" id="height">
+<table><tr><th>Уровень</th><th>Нужно n ≥</th><th>Оценка n</th></tr><tr><td>250 гПа</td><td id="n250"></td><td>1,000088</td></tr><tr><td>Орбита</td><td id="orbit"></td><td>нет замера</td></tr></table>
+<small id="verdict"></small></div>
+<div><p>При h = 0° ни один из проверенных профилей не пропускает касательный луч до уровня 250 гПа в этой модели. Показатель воздуха оценён по температуре и давлению. Для примера на ползунке использованы медианные параметры.</p>
+<p>Отдельно, по 4 698 измерениям потоков в Колорадо в 2024 году медианное требуемое отклонение от хорды равно <b>49,47°</b>. Это расчётное требование к орбите. Такой поворот света приборами не зарегистрирован.</p></div></div>
+<small>Условие проверяет радиально-симметричное изотропное преломление. Направленные неоднородности поля или свойства гипотетической оболочки потребовали бы их собственного закона распространения света и измерений.</small>
+</section>
+<footer><a href="https://gml.noaa.gov/grad/antuvdata/products/ver2/vol_30/">NOAA UV</a> · <a href="https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive">IGRA</a> · <a href="https://github.com/spitschan/IlluminationSpectraDataset">Пенсильвания</a> · <a href="https://zenodo.org/records/7328594">Делфт</a> · <a href="https://doi.org/10.25039/CIE.DS.dktna2s3">CIE</a> · <a href="https://emtoolbox.nist.gov/wavelength/Documentation.asp">NIST</a> · <a href="https://www.aanda.org/articles/aa/pdf/2019/04/aa34962-18.pdf#page=4">Инвариант Бугера</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=(v,n=1)=>v.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n});
+const names={CSSP:'Черри-Спрингс',DRL:'Филадельфия',PAL:'Палмер',MCM:'Мак-Мердо',SPO:'Южный полюс'};
+for(const site of Object.keys(data.spectra)) {
+  if(site.startsWith('Delft'))names[site]='Делфт · '+site.slice(6);
+}
+for(const [site,name] of Object.entries(names))el('site').add(new Option(name,site));
+function show(){
+  const site=el('site').value, width=+el('width').value, result=data.spectra[site];
+  const sample=result.after||result.all, curve=data.curves[site], end=399+curve.length;
+  const max=sample['max'+width];
+  el('sample').textContent=names[site]+' · '+sample.n+' сканов';
+  el('maximum').textContent=fmt(max*100,2)+' %';
+  el('fill').style.width=max*100+'%';
+  el('spectrumNote').textContent='Медианная доля во всех сканах этой выборки '+fmt(100*sample['f'+width][1])+'%. Порог в 50% достигнут в '+sample['over'+width]+' сканах.';
+  el('source').textContent=(result.after?'Солнце ниже горизонта':'Конец серии, точный угол неизвестен')+' · мВт/(м²·нм)';
+  const hi=Math.max(...curve)*1000*1.08,x=w=>55+(w-400)*403/(end-400),y=v=>170-140*v/hi;
+  let svg='';
+  for(let i=0;i<5;i++){
+    const v=i*hi/4, yy=y(v);
+    svg+='<line x1="55" x2="458" y1="'+yy+'" y2="'+yy+'"/><text x="49" y="'+(yy+4)+'" text-anchor="end">'+fmt(v,hi<10?2:1)+'</text>';
+  }
+  for(let w=400;w<=end;w+=50)svg+='<text x="'+x(w)+'" y="194" text-anchor="middle">'+w+'</text>';
+  for(const w of [427.8,557.7,630,636.4]){
+    if(w>end)continue;
+    svg+='<rect x="'+x(w-width)+'" y="30" width="'+(x(w+width)-x(w-width))+'" height="140" fill="#ffb772" opacity=".23"/>';
+    if(w!==636.4)svg+='<text x="'+x(w)+'" y="20" text-anchor="middle">'+(w===630?'630 / 636':fmt(w))+'</text>';
+  }
+  svg+='<path d="'+curve.map((v,i)=>(i?'L':'M')+x(400+i)+' '+y(v*1000)).join('')+'" fill="none" stroke="#7ee1d8" stroke-width="2"/>';
+  el('plot').innerHTML=svg;
+}
+function geometry(){
+  const h=+el('height').value, g=data.geometry.all;
+  const k=g.n0[1]*6370.998*Math.cos(h*Math.PI/180);
+  const mid=k/(6370.998-g.dz[1]/1000), orbit=k/(6371*23/29);
+  el('hval').textContent=fmt(h)+'°';
+  el('n250').textContent=fmt(mid,6);
+  el('orbit').textContent=fmt(orbit,6);
+  el('verdict').textContent=mid>g.n250[1]?'До уровня 250 гПа луч пройти не может.':orbit>1?'До уровня 250 гПа условие выполнено. На орбите потребуется показатель выше единицы.':'Оба условия допускают прохождение, если на орбите показатель равен единице. Это ещё не определяет форму траектории.';
+}
+el('site').onchange=el('width').onchange=show;
+el('height').oninput=geometry;
+show();geometry();
+</script></html>

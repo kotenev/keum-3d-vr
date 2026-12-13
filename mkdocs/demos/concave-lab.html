@@ -266,7 +266,7 @@ body[data-ready="false"] .world-frame { opacity: .6; }
 
 </style>
 <meta name="keum-standalone-schema" content="keum.concave-lab-export.v1">
-<meta name="keum-input-binding-sha256" content="2df83529897e783eff2da7eb4b8a047edb98dc6b37ce778ad0bba02039e04c59">
+<meta name="keum-input-binding-sha256" content="dde2ec5fbdc5e3c8c206e9e532a3940f39ce7ff840fe74bdf4239d92e26d8e9c">
 </head>
 <body data-ready="false">
   <a class="skip-link" href="#laboratory">К модели</a>
@@ -588,8 +588,14 @@ const G_NEWTON = 6.67430e-11;
 const BETA_R = [0.005802339381712381, 0.01355776244792022, 0.033100005976367735];
 const BETA_M_EXT = 0.00444;
 const MIE_ALBEDO = 0.9;
-const SOLAR_ANGULAR_RADIUS = 0.00465;
-const SOLAR_SOLID_ANGLE = 2 * PI * (1 - Math.cos(SOLAR_ANGULAR_RADIUS));
+// IAU 2015 B3 nominal solar radius and 2012 B2 astronomical unit, in km.
+// Reference angular size for the exterior and inverted geometries.
+const SOLAR_ANGULAR_RADIUS = Math.asin(695700 / 149597870.7);
+const SCENE_RADII = Object.freeze({earth: 29, stars: 17});
+const SOLAR_TILT_RAD = 0.08;
+// Least-squares fit to the mean DSun in VizieR J/A+A/375/614, default orbit.
+// Reproduce with python -m labs.concave.solar_check --check.
+const SOLAR_FIT = Object.freeze({radiusKm: 37.7883067403, semidiameterArcsec: 960.370390903});
 const NORMALIZATION = 'radiance / reference solar irradiance [sr^-1]';
 const normalizedObjects = new WeakSet();
 const contexts = new WeakMap();
@@ -673,18 +679,26 @@ function worldToLocalDirection(v, input = {}) {
   return localToWorldDirection(v, input);
 }
 
-function sourceGeometry(input = {}) {
+// Mid-gap is a modelling choice. Scaling the shell scales both inner radii.
+function concaveOrbit(earthRadiusKm, starRadiusKm = earthRadiusKm * SCENE_RADII.stars / SCENE_RADII.earth) {
+  if (!(Number.isFinite(earthRadiusKm) && Number.isFinite(starRadiusKm) && starRadiusKm > 0 && starRadiusKm < earthRadiusKm)) {
+    throw new RangeError('The star globe must fit inside the shell');
+  }
+  return {starRadiusKm, orbitRadiusKm: (earthRadiusKm + starRadiusKm) / 2};
+}
+
+function sourceGeometry(input = {}, starRadiusKm) {
   const p = input.parameters || normalizeParameters(input);
   const concave = p.geometry === 'concave';
   const observer = [0, p.earthRadiusKm + (concave ? -1 : 1) * p.observerAltitudeKm, 0];
-  const orbitRadiusKm = p.earthRadiusKm * 0.57 * 17 / 29;
+  const {orbitRadiusKm} = concaveOrbit(p.earthRadiusKm, starRadiusKm);
   let position = null;
   let directionWorld;
   let distanceKm = Infinity;
   if (concave) {
     const f = p.orbitalPhaseDeg * DEG;
-    position = [orbitRadiusKm * Math.cos(f), orbitRadiusKm * Math.sin(f) * Math.sin(0.08),
-      orbitRadiusKm * Math.sin(f) * Math.cos(0.08)];
+    position = [orbitRadiusKm * Math.cos(f), orbitRadiusKm * Math.sin(f) * Math.sin(SOLAR_TILT_RAD),
+      orbitRadiusKm * Math.sin(f) * Math.cos(SOLAR_TILT_RAD)];
     const delta = subtract(position, observer);
     distanceKm = length(delta);
     directionWorld = delta.map(x => x / distanceKm);
@@ -701,7 +715,8 @@ function sourceGeometry(input = {}) {
     azimuthDeg: Math.atan2(direction[0], direction[2]) / DEG,
     distanceKm: Number.isFinite(distanceKm) ? distanceKm : null,
     orbitRadiusKm: concave ? orbitRadiusKm : null,
-    angularRadiusRad: SOLAR_ANGULAR_RADIUS,
+    diskRadiusKm: concave ? SOLAR_FIT.radiusKm : null,
+    angularRadiusRad: concave ? Math.asin(SOLAR_FIT.radiusKm / distanceKm) : SOLAR_ANGULAR_RADIUS,
     angularRadiusIsProxy: concave,
     aboveHorizon: direction[1] > 0,
   };
@@ -903,7 +918,7 @@ function createModelContext(input = {}) {
     cloudInner: concave ? r - p.cloudBaseKm - p.cloudThicknessKm : r + p.cloudBaseKm,
     cloudOuter: concave ? r - p.cloudBaseKm : r + p.cloudBaseKm + p.cloudThicknessKm,
     // A reference distance fixes the conditional internal source luminosity.
-    sourceReferenceDistanceKm: Math.hypot(r, r * 0.57 * 17 / 29),
+    sourceReferenceDistanceKm: Math.hypot(r, source.orbitRadiusKm ?? 0),
     emissionLines: [
       { ...rayleighBrightness(p.airglowRayleigh * 0.7, 557.7), heightKm: 90, sigmaKm: 7, displayColor: [0.04, 1, 0.1] },
       { ...rayleighBrightness(p.airglowRayleigh * 0.3, 630), heightKm: 250, sigmaKm: 25, displayColor: [1, 0.04, 0.015] },
@@ -926,7 +941,8 @@ function occultorFactorAt(point, input = {}) {
   const axis = [Math.sin(f), Math.cos(f), 0];
   const angle = Math.acos(clamp(dot(axis, toPoint), -1, 1));
   const halfWidth = p.occultorWidthDeg * DEG / 2;
-  const covered = 1 - smoothstep(halfWidth - SOLAR_ANGULAR_RADIUS, halfWidth + SOLAR_ANGULAR_RADIUS, angle);
+  const diskAngle = Math.asin(Math.min(1, ctx.source.diskRadiusKm / length(delta)));
+  const covered = 1 - smoothstep(halfWidth - diskAngle, halfWidth + diskAngle, angle);
   return 1 - covered * (1 - p.occultorTransmission);
 }
 
@@ -1098,9 +1114,11 @@ function sampleSky(directionLocal, input = {}, quality = {}) {
   }
   const cloudDiffuse = cloudBoundaryRadiance(origin, direction, end.distance, ctx, nSun);
   for (let c = 0; c < 3; c++) scattered[c] += cloudDiffuse[c];
-  if (p.sunEnabled && dot(dirLocal, ctx.source.direction) >= Math.cos(SOLAR_ANGULAR_RADIUS)) {
+  const limb = Math.cos(ctx.source.angularRadiusRad);
+  if (p.sunEnabled && dot(dirLocal, ctx.source.direction) >= limb) {
+    const solidAngle = 2 * PI * (1 - limb);
     const solar = solarTransmittance(origin, ctx, nSun, true);
-    for (let c = 0; c < 3; c++) direct[c] = solar.rgb[c] / SOLAR_SOLID_ANGLE;
+    for (let c = 0; c < 3; c++) direct[c] = solar.rgb[c] / solidAngle;
   }
   return { rgb: direct.map((v, c) => v + scattered[c] + emission[c]), direct, scattered, emission,
     cloudDiffuse, normalization: NORMALIZATION };
@@ -1127,6 +1145,8 @@ function evaluateModel(input = {}) {
   if (ctx.concave && p.occultor) warnings.push('Угловой экран — дополнительная явно заданная гипотеза; он ослабляет каждый луч к источнику.');
   if (p.geometry === 'inversion') warnings.push('Инверсия меняет отображаемые координаты. Свет, метрика и препятствия сохраняют внешний физический расчёт.');
   if (mu < 0.15 && p.cloudOpticalDepth > 0) warnings.push('У горизонта плоскопараллельное облачное приближение имеет ограниченную точность; сумерки считаются сферическими лучами.');
+  const orbit = concaveOrbit(p.earthRadiusKm);
+  const observerRadius = p.earthRadiusKm - p.observerAltitudeKm;
   const centrifugal = centrifugalAcceleration(p.latitudeDeg, p.rotationPeriodHours, p.earthRadiusKm);
   return {
     parameters: p, geometry: p.geometry,
@@ -1153,9 +1173,10 @@ function evaluateModel(input = {}) {
       shellGravityMps2: shellGravity(Math.max(0, p.earthRadiusKm - p.observerAltitudeKm), p.earthRadiusKm, p.earthRadiusKm + 100),
       shellGravityAssumptions: 'own field of a spherically symmetric shell, empty cavity, Newton inverse-square law',
       centrifugal, latitudeDeg: p.latitudeDeg, rotationPeriodHours: p.rotationPeriodHours,
-      starCapHalfAngleDeg: Math.asin((17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      ...orbit,
+      starCapHalfAngleDeg: Math.asin(orbit.starRadiusKm / observerRadius) / DEG,
       starCapAtLegacyCameraDeg: Math.asin(17 / 23) / DEG,
-      concaveSunMinimumElevationDeg: Math.acos((0.57 * 17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      concaveSunMinimumElevationDeg: Math.acos(orbit.orbitRadiusKm / observerRadius) / DEG,
       inversionCentre: 'rho=0 corresponds to infinite physical distance; excluded singular coordinate',
       inverseMetricFormula: 'ds = R^2/rho^2 |dy|',
       airglow: { verticalRayleigh: p.airglowRayleigh,
@@ -1169,7 +1190,7 @@ function evaluateModel(input = {}) {
   };
 }
 
-return Object.freeze({DEFAULTS, normalizeVector, normalizeParameters, localToWorldDirection, worldToLocalDirection, sourceGeometry, sphereInversion, inverseMetricScale, rayleighPhase, hgPhase, cloudTransmission, excitationEvolution, excitationWithQuenching, emissionLine, rayleighBrightness, shellGravity, centrifugalAcceleration, raySphereInterval, cloudMaskAt, atmosphereDensity, createModelContext, occultorFactorAt, segmentOpticalDepth, solarTransmittance, sampleSky, evaluateModel});
+return Object.freeze({SCENE_RADII, SOLAR_TILT_RAD, SOLAR_FIT, DEFAULTS, normalizeVector, normalizeParameters, localToWorldDirection, worldToLocalDirection, concaveOrbit, sourceGeometry, sphereInversion, inverseMetricScale, rayleighPhase, hgPhase, cloudTransmission, excitationEvolution, excitationWithQuenching, emissionLine, rayleighBrightness, shellGravity, centrifugalAcceleration, raySphereInterval, cloudMaskAt, atmosphereDensity, createModelContext, occultorFactorAt, segmentOpticalDepth, solarTransmittance, sampleSky, evaluateModel});
 })();
 
 ;(() => {
@@ -1191,7 +1212,7 @@ const PRESETS = Object.freeze({
   twilight: { parameters: { geometry: 'exterior', sunElevationDeg: -3, cloudOpticalDepth: 0, cloudCoverage: 0, aerosolScale: .7, airglowRayleigh: 100 }, display: { viewElevationDeg: 15, exposure: 18 } },
   night: { parameters: { geometry: 'exterior', sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0 }, display: { viewElevationDeg: 25, exposure: 12 } },
   concave: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: false }, display: { viewElevationDeg: 55, exposure: 12 } },
-  screen: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: true, occultorWidthDeg: 70, occultorPhaseDeg: 0, occultorTransmission: 0 }, display: { viewElevationDeg: 55, exposure: 12 } },
+  screen: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: true, occultorWidthDeg: 90, occultorPhaseDeg: 0, occultorTransmission: 0 }, display: { viewElevationDeg: 55, exposure: 12 } },
   airglow: { parameters: { geometry: 'exterior', sunEnabled: false, sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 300 }, display: { viewElevationDeg: 35, exposure: 12, emissionGainLog: 9 } }
 });
 
@@ -1259,7 +1280,7 @@ function explain(model) {
   if (!p.sunEnabled) return 'Солнечный источник выключен: прямой и рассеянный солнечный свет исчезают. Остаётся только включённая эмиссия атмосферы.';
   if (p.geometry === 'concave') {
     if (p.occultor) return 'У внутреннего источника включён дополнительный угловой экран. Ослабление рассчитывается на путях к наблюдателю и к рассеивающему воздуху.';
-    return 'Внутреннее Солнце находится над местным горизонтом. Простая полая оболочка не создаёт ночную сторону; положение источника и плотность среды определяют освещение.';
+    return 'Солнце движется между звёздным глобусом и стенкой полости. Оно всегда выше местного горизонта. Простая полая оболочка не создаёт ночную сторону; положение источника и плотность среды определяют освещение.';
   }
   if (model.sun.elevationDeg < -12) return 'Земля закрывает прямое Солнце. В этой модели однократное рассеяние становится очень слабым; включённое собственное свечение считается отдельно.';
   if (model.sun.elevationDeg < 0) return 'Земля закрывает солнечный диск, но часть верхней атмосферы ещё освещена и рассеивает свет к наблюдателю.';
@@ -1296,7 +1317,13 @@ function updateMetrics() {
     ['Яркость неба в зените / E₀', `${illum.diffuseRGB.map(v => fmt(v, 5)).join(' · ')} ср⁻¹ (RGB)`],
     ['Собственное поле симметричной оболочки', '0 м/с² в её пустой полости'],
     ['Центробежное ускорение', `${fmt(acf, 5)} м/с², от оси вращения`],
-    ['Звёздный глобус legacy 17/29', `полуугол ${fmt(Math.asin((17 / 29) * r / (r - p.observerAltitudeKm)) / DEG, 2)}° с внутренней позиции`],
+    ['Звёздный глобус', `полуугол ${fmt(diagnostics.starCapHalfAngleDeg, 2)}° с внутренней позиции`],
+    ...(p.geometry === 'concave' ? [
+      ['Диаметр Солнца в полости', `${fmt(2 * result.sun.diskRadiusKm, 2)} км`],
+      ['Угловой диаметр', `${fmt(2 * result.sun.angularRadiusRad / DEG, 5)}°`],
+      ['Радиус солнечной орбиты', `${fmt(diagnostics.orbitRadiusKm, 1)} км`],
+      ['Нижняя граница высоты при любом наклоне', `${fmt(diagnostics.concaveSunMinimumElevationDeg, 2)}°`]
+    ] : []),
     ['Оптика изображения', 'однократное рассеяние + приближение диффузного облачного слоя'],
     ['Отсчёты спектра', '680, 550, 440 нм; приближённый цвет'],
     ['Инверсия', p.geometry === 'inversion' ? 'физика рассчитана в исходных координатах; карта лучей преобразована' : 'не применяется']
@@ -1369,7 +1396,7 @@ function drawWorld() {
   circle(radius, { fill: ground, 'fill-opacity': .25, stroke: 'var(--earth-color)', 'stroke-width': 2 });
   const atmosphereRadius = concave ? radius * (1 - p.atmosphereHeightKm / R) : inverse ? radius / (1 + p.atmosphereHeightKm / R) : radius * (1 + p.atmosphereHeightKm / R);
   circle(atmosphereRadius, { fill: 'none', stroke: 'var(--scatter-color)', 'stroke-width': 3, 'stroke-opacity': .65 });
-  if (concave) circle(radius * 17 / 29, { fill: 'none', stroke: 'var(--star-color)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
+  if (concave) circle(radius * result.diagnostics.starRadiusKm / R, { fill: 'none', stroke: 'var(--star-color)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
   const observer = [0, concave ? R - p.observerAltitudeKm : R + p.observerAltitudeKm, 0];
   const po = projection(observer);
   svgNode('circle', { cx: po[0], cy: po[1], r: 4, fill: 'var(--ink)' }, group);
@@ -1547,6 +1574,10 @@ async function importState(file) {
     const candidate = { parameters: normalizeParameters(value.parameters), display: validateDisplay(value.display), gas: validateGas(value.gas) };
     for (const key of Object.keys(DEFAULTS)) if (candidate.parameters[key] !== value.parameters[key]) throw new Error(`Параметр ${key} вне допустимой области; файл не изменил модель.`);
     state = candidate; markCustom(); await update();
+    if (state.parameters.geometry === 'concave' &&
+        value.results?.sun?.orbitRadiusKm !== result.sun.orbitRadiusKm) {
+      setText('explanation', 'Условия пересчитаны для новой орбиты за пределами звёздного глобуса. ' + explain(result));
+    }
   } catch (error) { document.body.dataset.rendering = 'false'; showError(error); }
 }
 

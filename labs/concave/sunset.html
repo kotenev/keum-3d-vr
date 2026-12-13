@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закат и поля · Атлас наблюдений</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1622;color:#edf2f7;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:38px auto 80px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.055em;line-height:1.04}
+h2{font-size:23px;line-height:1.22;letter-spacing:-.02em}header p{max-width:780px;font-size:18px}
+p,small,td{color:#c3d1df}small{display:block;font-size:14px}a{color:#94dbff}b{color:#ffbc83}
+section,article{border:1px solid #314156;background:#142131;border-radius:16px;padding:22px;margin-top:18px;min-width:0}
+label{color:#afc5d8;font-size:14px}select,button{background:#1e3045;border:1px solid #465d74;border-radius:7px;color:inherit;padding:9px;font:inherit;max-width:100%;cursor:pointer}button:hover{background:#34516d}
+.row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.row h2{margin-right:auto}.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#71dad4;margin-bottom:12px;font-weight:650}
+svg{display:block;width:100%;overflow:visible}text{fill:#b5c9d9;font:13px system-ui}svg line{stroke:#31455b}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 6px;text-align:right;border-bottom:1px solid #314156}td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:#8fb4cb}.overflow{overflow:auto}#readout{font-variant-numeric:tabular-nums;color:#e5f0ff;min-height:1.6em}
+footer{padding-top:24px}#slider{width:100%;accent-color:#ffb170}.legend{color:#6edbd9}
+@media(max-width:780px){.duo{grid-template-columns:1fr;gap:0}section,article{padding:14px}main{margin-top:22px}header p{font-size:16px}td{font-size:14px}}
+</style>
+<main>
+<header><div class="kicker">Concave Earth · открытые измерения / 2014–2024</div>
+<h1>Закат и поля</h1>
+<p>Может ли электрическое или магнитное поле объяснить свет у горизонта? В этих наблюдениях поле не даёт устойчивого улучшения прогноза. У газов есть собственное свечение, но его вклад нужно измерять отдельно.</p></header>
+<section>
+<div class="kicker">01 &nbsp; Колорадо · Table Mountain и Boulder</div>
+<div class="row"><h2>Один вечер по минутам</h2><label>Дата по UTC−7 &nbsp; <select id="date"></select></label><button id="storm">Максимум возмущений</button></div>
+<small>Выберите один из 1 047 вечеров с достаточным покрытием. Ноль по горизонтали соответствует расчётному горизонту. Шкалы по вертикали меняются с датой.</small>
+<div class="duo"><div><p><b>Рассеянный свет, Вт/м²</b></p><svg id="flux" viewBox="0 0 480 212"></svg></div>
+<div><p class="legend">Изменение поля |ΔF|, нТ за минуту</p><svg id="mag" viewBox="0 0 480 212"></svg></div></div>
+<input id="slider" type="range" min="0" aria-label="Минута наблюдения"><div id="readout"></div>
+<small>Всего 71 305 совпадений за 1 051 вечер. Слабые отрицательные сигналы у порога чувствительности оставлены как в архиве. Пропуски не заменены нулями.</small>
+</section>
+<section>
+<div class="kicker">02 &nbsp; Проверка на более поздних датах</div>
+<h2>Насколько поле уменьшает ошибку прогноза</h2>
+<p>Средняя абсолютная ошибка в Вт/м². Положительный выигрыш соответствует улучшению. Интервалы 95% рассчитаны повторной выборкой целых суток.</p>
+<div class="overflow"><table><thead><tr><th>Измерение</th><th>Дней</th><th>Без поля</th><th>С полем</th><th>Выигрыш</th><th>Интервал</th></tr></thead><tbody id="results"></tbody></table></div>
+<small>Колорадо, 2024 год. Учтены высота Солнца, сезон и метеоусловия. На судне SAIL в апреле и мае 2020 года учтены высота и видимость. Датчики E1 и E2 находились на разной высоте. После захода у SAIL слишком мало пар для проверки.</small>
+</section>
+<div class="duo"><article>
+<div class="kicker">03 &nbsp; Пенсильвания · июнь и июль 2014</div>
+<h2>Спектр света, падающего на землю</h2>
+<div class="row"><select aria-label="Площадка" id="site"><option value="CSSP">Черри-Спрингс</option><option value="DRL">Филадельфия</option></select><select id="band" aria-label="Высота Солнца"></select></div>
+<p><small id="sample"></small></p><svg id="spec" viewBox="0 0 480 212"></svg>
+<p>Метки показывают линии кислорода. Шаг 1 нм существенно шире узких линий в ночном атласе ESO. Изолировать их по одному каналу нельзя.</p>
+<small>Расчёт использует координаты площадок и летнее время UTC−4. Для Черри-Спрингс медианное расхождение с высотами исходного файла составляет 2,60°.</small>
+</article><article>
+<div class="kicker">04 &nbsp; Геометрия · 4 698 минут в 2024 году</div><h2>Какой изгиб нужен лучу</h2>
+<p>При высоте Солнца от 3° до 12° можно косвенно оценить направление прямого света по отношению потоков. Для внутренней орбиты требуется медианное отклонение от хорды <b>49,47°</b>.</p>
+<svg viewBox="0 0 480 136"><line x1="20" x2="460" y1="80" y2="80"/><path stroke="#72dad8" stroke-width="12" d="M296 80H401"/><path stroke="white" stroke-width="3" d="M355 66V94"/><path stroke="#ffb170" stroke-width="3" d="M244 50V94"/><text x="244" y="33" text-anchor="middle">Модель 33,071°</text><text x="353" y="120" text-anchor="middle">5–95% · 40,77–56,34°</text><text x="20" y="105">0°</text><text x="460" y="105" text-anchor="end">65°</text></svg>
+<p>Ошибка фиксированного изгиба составляет 16,04°. Для расчётной высоты по обычным эфемеридам она равна 1,66°. Восстановление по потокам имеет систематическое смещение.</p>
+<small>Это требование модели. Траекторию луча при таком измерении не наблюдают. Для сравнения, в Эдмонтоне по 124 закатам средняя астрономическая рефракция относительно эфемерид составила 0,576°.</small>
+</article></div>
+<section><h2>Что обнаружено в красной части спектра</h2>
+<p>Контраст около 630 нм и изменение поля в удалённой обсерватории Фредериксберга слабо связаны. В Черри-Спрингс корреляция −0,148, в Филадельфии −0,160. Для каждого места есть лишь шесть вечеров. После поправки на проверку трёх каналов в двух местах результат статистически неубедителен.</p>
+<p>Наблюдавшееся в Торах свечение кислорода порядка 300 рэлеев дало бы при равномерной яркости неба около 0,24 мкВт/м² в линии 630 нм. Медианы для всей полосы 600–700 нм в Пенсильвании при высотах от −6° до 0° составили 56 и 80 мВт/м². Это сравнение масштабов для разных мест, без оценки доли свечения в конкретном закате.</p>
+<small>Синхронных измерений спектра у горизонта, поля по всей трассе и угла в одной точке в этих данных нет.</small></section>
+<footer><a href="https://gml.noaa.gov/grad/surfrad/overview.html">NOAA</a> · <a href="https://www.usgs.gov/tools/web-service-geomagnetism-data">USGS</a> · <a href="https://imag-data.bgs.ac.uk/">INTERMAGNET</a> · <a href="https://essd.copernicus.org/articles/17/1393/2025/">SAIL</a> · <a href="https://www.nature.com/articles/srep26756">Spitschan et al.</a> · <a href="https://www.eso.org/observing/dfo/quality/UVES/pipeline/sky_spectrum.html">ESO</a> · <a href="https://doi.org/10.1186/s40562-024-00370-6">Наблюдения кислорода</a> · <a href="https://doi.org/10.1086/378214">Эдмонтон</a></footer>
+</main>
+<script>
+const data = /*DATA*/;
+const el = id => document.getElementById(id);
+const fmt = (v, n=3) => v == null ? 'нет данных' : v.toLocaleString('ru-RU',{maximumFractionDigits:n});
+const c = data.colorado, s = data.sail;
+for (const [label,v] of [['Рассеянный свет, ±6°',c.weather],['После захода, −6…0°',c.after],['SAIL · E1, 0…6°',s.evening.E1],['SAIL · E2, 0…6°',s.evening.E2],['SAIL · E1, отбор авторов',s.selected.E1]]) {
+  el('results').insertAdjacentHTML('beforeend','<tr>'+[label,v.test_days,fmt(v.baseline),fmt(v.extended),fmt(v.gain,4),fmt(v.low,4)+' … '+fmt(v.high,4)].map(t=>'<td>'+t+'</td>').join('')+'</tr>');
+}
+function plot(id,points,color,spec=false,marker=null){
+  const valid=points.filter(p=>p[1]!=null).map(p=>p[1]);
+  const top=Math.max(...valid,1e-10)*1.06, bot=Math.min(...valid,0);
+  const x=v=>spec?55+(v-400)*1.35:55+(6-v)*33.75, y=v=>172-145*(v-bot)/(top-bot);
+  let html='';
+  for(let i=0;i<5;i++){
+    const v=bot+i*(top-bot)/4;
+    html+='<line x1="55" x2="460" y1="'+y(v)+'" y2="'+y(v)+'"/><text text-anchor="end" x="48" y="'+(y(v)+4)+'">'+fmt(+v.toPrecision(3),6)+'</text>';
+  }
+  for(const v of (spec?[400,450,500,550,600,650,700]:[6,4,2,0,-2,-4,-6])){
+    html+='<text x="'+x(v)+'" y="196" text-anchor="middle">'+v+(spec?'':'°')+'</text>';
+  }
+  if(spec)for(const v of [557.7,630,636.4])html+='<line style="stroke:#91b5cc" stroke-dasharray="3 4" x1="'+x(v)+'" x2="'+x(v)+'" y1="23" y2="174"/>';
+  let path='',last=null;
+  for(const [a,b] of points){
+    if(b!=null)path+=(last==null||Math.abs(last-a)>(spec?1.1:.26)?'M':'L')+x(a)+' '+y(b);
+    last=b==null?null:a;
+  }
+  html+='<path d="'+path+'" stroke="'+color+'" stroke-width="2.3" fill="none"/>';
+  if(marker!=null)html+='<line style="stroke:white" x1="'+x(marker)+'" x2="'+x(marker)+'" y1="20" y2="174"/>';
+  el(id).innerHTML=html;
+}
+const dates=Object.keys(data.series);
+for(const day of dates)el('date').add(new Option(day,day));
+function display(){
+  const rows=data.series[el('date').value], row=rows[+el('slider').value];
+  plot('flux',rows.map(v=>[v[1],v[2]]),'#ffb170',false,row[1]);
+  plot('mag',rows.map(v=>[v[1],v[3]]),'#6edbd9',false,row[1]);
+  el('readout').textContent=row[0]+' UTC  ·  '+fmt(row[1])+'°  ·  '+fmt(row[2])+' Вт/м²  ·  '+fmt(row[3])+' нТ';
+}
+function selectDay(){
+  const rows=data.series[el('date').value];
+  el('slider').max=rows.length-1;
+  el('slider').value=rows.findIndex(v=>v[3]===Math.max(...rows.map(p=>p[3])));
+  display();
+}
+el('slider').oninput=display;
+el('date').onchange=selectDay;
+el('storm').onclick=()=>{el('date').value=c.top[0][0];selectDay()};
+el('storm').click();
+for(let i=9;i>=-12;i-=3)el('band').add(new Option(i+'…'+(i+3)+'°',i));
+el('band').value=-3;
+function spectrum(){
+  const site=el('site').value, bin=el('band').value, y=data.curves[site+bin];
+  const unit=Math.max(...y)<.001?1e6:1e3;
+  const n=data.spectra[site].find(b=>b[0]===+bin)[1];
+  el('sample').textContent='Медиана по '+n+' сканам · '+(unit===1e6?'мкВт':'мВт')+'/(м²·нм) · длина волны в нм';
+  plot('spec',y.map((v,i)=>[400+i,v*unit]),'#ffb170',true);
+}
+el('band').onchange=el('site').onchange=spectrum;
+spectrum();
+</script></html>

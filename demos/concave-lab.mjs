@@ -18,7 +18,7 @@ const PRESETS = Object.freeze({
   twilight: { parameters: { geometry: 'exterior', sunElevationDeg: -3, cloudOpticalDepth: 0, cloudCoverage: 0, aerosolScale: .7, airglowRayleigh: 100 }, display: { viewElevationDeg: 15, exposure: 18 } },
   night: { parameters: { geometry: 'exterior', sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0 }, display: { viewElevationDeg: 25, exposure: 12 } },
   concave: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: false }, display: { viewElevationDeg: 55, exposure: 12 } },
-  screen: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: true, occultorWidthDeg: 70, occultorPhaseDeg: 0, occultorTransmission: 0 }, display: { viewElevationDeg: 55, exposure: 12 } },
+  screen: { parameters: { geometry: 'concave', orbitalPhaseDeg: 20, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 0, occultor: true, occultorWidthDeg: 90, occultorPhaseDeg: 0, occultorTransmission: 0 }, display: { viewElevationDeg: 55, exposure: 12 } },
   airglow: { parameters: { geometry: 'exterior', sunEnabled: false, sunElevationDeg: -18, cloudOpticalDepth: 0, cloudCoverage: 0, airglowRayleigh: 300 }, display: { viewElevationDeg: 35, exposure: 12, emissionGainLog: 9 } }
 });
 
@@ -86,7 +86,7 @@ function explain(model) {
   if (!p.sunEnabled) return 'Солнечный источник выключен: прямой и рассеянный солнечный свет исчезают. Остаётся только включённая эмиссия атмосферы.';
   if (p.geometry === 'concave') {
     if (p.occultor) return 'У внутреннего источника включён дополнительный угловой экран. Ослабление рассчитывается на путях к наблюдателю и к рассеивающему воздуху.';
-    return 'Внутреннее Солнце находится над местным горизонтом. Простая полая оболочка не создаёт ночную сторону; положение источника и плотность среды определяют освещение.';
+    return 'Солнце движется между звёздным глобусом и стенкой полости. Оно всегда выше местного горизонта. Простая полая оболочка не создаёт ночную сторону; положение источника и плотность среды определяют освещение.';
   }
   if (model.sun.elevationDeg < -12) return 'Земля закрывает прямое Солнце. В этой модели однократное рассеяние становится очень слабым; включённое собственное свечение считается отдельно.';
   if (model.sun.elevationDeg < 0) return 'Земля закрывает солнечный диск, но часть верхней атмосферы ещё освещена и рассеивает свет к наблюдателю.';
@@ -123,7 +123,13 @@ function updateMetrics() {
     ['Яркость неба в зените / E₀', `${illum.diffuseRGB.map(v => fmt(v, 5)).join(' · ')} ср⁻¹ (RGB)`],
     ['Собственное поле симметричной оболочки', '0 м/с² в её пустой полости'],
     ['Центробежное ускорение', `${fmt(acf, 5)} м/с², от оси вращения`],
-    ['Звёздный глобус legacy 17/29', `полуугол ${fmt(Math.asin((17 / 29) * r / (r - p.observerAltitudeKm)) / DEG, 2)}° с внутренней позиции`],
+    ['Звёздный глобус', `полуугол ${fmt(diagnostics.starCapHalfAngleDeg, 2)}° с внутренней позиции`],
+    ...(p.geometry === 'concave' ? [
+      ['Диаметр Солнца в полости', `${fmt(2 * result.sun.diskRadiusKm, 2)} км`],
+      ['Угловой диаметр', `${fmt(2 * result.sun.angularRadiusRad / DEG, 5)}°`],
+      ['Радиус солнечной орбиты', `${fmt(diagnostics.orbitRadiusKm, 1)} км`],
+      ['Нижняя граница высоты при любом наклоне', `${fmt(diagnostics.concaveSunMinimumElevationDeg, 2)}°`]
+    ] : []),
     ['Оптика изображения', 'однократное рассеяние + приближение диффузного облачного слоя'],
     ['Отсчёты спектра', '680, 550, 440 нм; приближённый цвет'],
     ['Инверсия', p.geometry === 'inversion' ? 'физика рассчитана в исходных координатах; карта лучей преобразована' : 'не применяется']
@@ -196,7 +202,7 @@ function drawWorld() {
   circle(radius, { fill: ground, 'fill-opacity': .25, stroke: 'var(--earth-color)', 'stroke-width': 2 });
   const atmosphereRadius = concave ? radius * (1 - p.atmosphereHeightKm / R) : inverse ? radius / (1 + p.atmosphereHeightKm / R) : radius * (1 + p.atmosphereHeightKm / R);
   circle(atmosphereRadius, { fill: 'none', stroke: 'var(--scatter-color)', 'stroke-width': 3, 'stroke-opacity': .65 });
-  if (concave) circle(radius * 17 / 29, { fill: 'none', stroke: 'var(--star-color)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
+  if (concave) circle(radius * result.diagnostics.starRadiusKm / R, { fill: 'none', stroke: 'var(--star-color)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
   const observer = [0, concave ? R - p.observerAltitudeKm : R + p.observerAltitudeKm, 0];
   const po = projection(observer);
   svgNode('circle', { cx: po[0], cy: po[1], r: 4, fill: 'var(--ink)' }, group);
@@ -374,6 +380,10 @@ async function importState(file) {
     const candidate = { parameters: normalizeParameters(value.parameters), display: validateDisplay(value.display), gas: validateGas(value.gas) };
     for (const key of Object.keys(DEFAULTS)) if (candidate.parameters[key] !== value.parameters[key]) throw new Error(`Параметр ${key} вне допустимой области; файл не изменил модель.`);
     state = candidate; markCustom(); await update();
+    if (state.parameters.geometry === 'concave' &&
+        value.results?.sun?.orbitRadiusKm !== result.sun.orbitRadiusKm) {
+      setText('explanation', 'Условия пересчитаны для новой орбиты за пределами звёздного глобуса. ' + explain(result));
+    }
   } catch (error) { document.body.dataset.rendering = 'false'; showError(error); }
 }
 

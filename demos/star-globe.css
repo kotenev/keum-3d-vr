@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1017;
+  --panel: #121b25;
+  --line: #2a3845;
+  --muted: #a4b4c3;
+  --text: #e8eee9;
+  --accent: #e8bd87;
+  font: 16px/1.45 "Inter", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1540px; margin: auto; border-bottom: 1px solid var(--line); padding: 18px 4vw;
+}
+.brand { display: flex; align-items: center; gap: .75rem; font-weight: 680; letter-spacing: .06em; }
+.brand span:last-child, header a { color: var(--muted); font-weight: 450; letter-spacing: 0; font-size: .88rem; }
+.mark { color: var(--accent); font-size: 1.65rem; line-height: 1; }
+.divider { color: #536271; }
+header a { text-decoration: none; }
+header a:hover { color: var(--text); text-decoration: underline; }
+main { max-width: 1540px; padding: 2rem 4vw; margin: auto; }
+h1 { margin: 0; font: 400 clamp(2.4rem, 4vw, 4rem)/1.08 "PT Serif", Georgia, serif; letter-spacing: -.045em; }
+.intro { margin: .65rem 0 1.6rem; color: var(--muted); max-width: 65ch; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(265px, 23vw, 340px); gap: 16px; }
+.viewer, aside { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.viewer { display: flex; flex-direction: column; min-width: 0; }
+#viewport {
+  flex: 1; min-height: clamp(390px, 53vh, 640px); position: relative; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 45%, #152636 0%, #09121e 47%, #070c13 85%);
+}
+canvas { position: absolute; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+.view-label, .legend, .angle, output { font: 500 .78rem/1.4 "Inter", system-ui, sans-serif; }
+.angle, output { font-variant-numeric: tabular-nums; }
+.view-label { position: absolute; top: 16px; left: 18px; color: #c3d1db; pointer-events: none; }
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; position: absolute; bottom: 12px; left: 16px; right: 12px; color: #c3d1db; pointer-events: none; font-size: .72rem; }
+.legend span::before { content: ''; display: inline-block; vertical-align: middle; width: 12px; height: 2px; margin-right: 6px; background: #75bcb7; }
+.legend span:nth-child(2)::before { background: #a2bdef; }
+#orbit-key::before { background: var(--accent); }
+.playback { display: flex; gap: 20px; align-items: center; padding: 13px 18px; border-top: 1px solid var(--line); }
+button { font: inherit; cursor: pointer; }
+#play { background: var(--accent); border: 0; border-radius: 6px; color: #20180e; font-weight: 650; min-width: 96px; padding: 9px; }
+#play-icon { margin-right: 4px; }
+.phase { flex: 1; min-width: 0; font-size: .78rem; color: var(--muted); }
+input[type=range] { width: 100%; margin: 4px 0; display: block; accent-color: var(--accent); cursor: pointer; }
+.angle { color: var(--accent); min-width: 6ch; text-align: right; }
+aside { padding: clamp(16px, 2vw, 28px); }
+h2 { font-size: 1rem; margin: 0 0 .85rem; font-weight: 600; }
+aside p { font-size: .83rem; color: var(--muted); margin: .65rem 0 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.1rem 0; }
+.cameras { display: flex; padding: 3px; margin: 0; background: #0a1119; border: 1px solid var(--line); border-radius: 7px; }
+.cameras label { flex: 1; cursor: pointer; text-align: center; position: relative; }
+.cameras span { display: block; padding: 6px 2px; font-size: .82rem; border-radius: 4px; color: var(--muted); }
+.cameras input:checked + span { background: #2b3d48; color: #ecf5f1; }
+.cameras input:focus-visible + span { outline: 2px solid var(--accent); }
+.sr, .cameras input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.setting { display: grid; grid-template-columns: 1fr auto; gap: 2px; align-items: baseline; margin: .7rem 0; font-size: .86rem; }
+.setting input { grid-column: span 2; }
+output { color: var(--accent); }
+.layer { display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: .86rem; padding: 4px 0; }
+.layer input { margin: 0; accent-color: #9dcac4; width: 16px; height: 16px; }
+#error { position: absolute; top: 35%; left: 7%; right: 7%; background: var(--panel); padding: 1rem; border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  header { padding: 14px 4vw; }
+  main { padding-top: 1.25rem; }
+  .workspace { grid-template-columns: 1fr; }
+  #viewport { min-height: 0; height: clamp(290px, 88vw, 460px); flex: none; }
+  .playback { padding: 10px 12px; gap: 12px; }
+  .legend { gap: 4px 8px; font-size: .62rem; left: 10px; }
+  .view-label { top: 10px; left: 12px; }
+}
+
+.solar-values { margin: 0; }
+.solar-values div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin: .55rem 0; }
+.solar-values dt { color: var(--muted); font-size: .83rem; }
+.solar-values dd { margin: 0; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.solar-note { margin: 1.4rem 0 0; max-width: 90ch; }
+.solar-note h2 { margin: 0; }
+.solar-note p, .solar-note a { color: var(--muted); font-size: .88rem; }
+.solar-note p { margin: .4rem 0; }
+.solar-note strong { color: var(--text); font-weight: 500; }
+#zenith { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #b6dad7; pointer-events: none; }
+#zenith small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); }
+.solar #observer-key::before { width: 7px; height: 7px; border-radius: 50%; background: #81ded5; }
+.solar #ray-key::before { background: #8fded5; }
+:is(#sun-label, #moon-label) { position: absolute; transform: translate(10px, -100%); pointer-events: none; color: #ffda95;
+  font-size: .73rem; text-shadow: 0 1px 3px #000; }
+:is(#sun-label, #moon-label).leftward { transform: translate(calc(-100% - 10px), -100%); }
+#station { margin: .7rem .4rem; padding: .35rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 5px; }
+#comparison { width: 100%; text-align: right; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+#comparison th, #comparison td { padding: .55rem .2rem; border-bottom: 1px solid var(--line); }
+#comparison th { font-weight: 500; color: var(--muted); }
+#comparison :is(td, th):first-child { text-align: left; }
+#comparison td:nth-child(3) { color: var(--accent); }
+.solar-note details { margin-top: .8rem; }
+.solar-note summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 500px) {
+  #comparison { font-size: .72rem; }
+  #comparison th { overflow-wrap: anywhere; }
+}
+
+#equator-key::before { background: #92beff; }
+.solar.at-surface :is(#sun-label, #moon-label) { transform: translate(15px, -50%); }
+.solar.at-surface :is(#sun-label, #moon-label).leftward { transform: translate(calc(-100% - 15px), -50%); }
+.solar.at-surface :is(#sun-label, #moon-label)::before {
+  content: ''; position: absolute; top: 50%; left: -15px; width: 15px; height: 15px;
+  transform: translate(-50%, -50%); border: 1px solid currentColor; border-radius: 50%;
+}
+.solar.at-surface :is(#sun-label, #moon-label).leftward::before { left: calc(100% + 15px); }
+.solar-readings {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr; margin: 0;
+  padding: 14px 0; background: #101c28; border-bottom: 1px solid var(--line);
+}
+.solar-readings div { padding: 0 1.5vw; text-align: center; }
+.solar-readings div:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+.solar-readings dt { font-size: .79rem; color: var(--muted); }
+.solar-readings dd {
+  margin: 2px 0 0; font-size: clamp(.94rem, 2vw, 1.55rem); font-variant-numeric: tabular-nums;
+  color: var(--accent); white-space: nowrap;
+}
+.solar-readings #distance { color: #81ded5; }
+.solar-extremes { display: flex; gap: .5rem; margin-top: .9rem; }
+.solar-extremes button, #match-angle {
+  flex: 1; background: #192936; color: var(--text); border: 1px solid #354957;
+  border-radius: 6px; padding: 6px 2px; font-size: .78rem;
+}
+.solar-extremes span { color: var(--accent); display: block; }
+#match-angle { width: 100%; margin-top: .5rem; color: #81ded5; }
+.solar-extremes button:hover, #match-angle:hover { border-color: var(--accent); }
+.solar .intro { max-width: 90ch; }
+.solar main { padding-top: 1.2rem; }
+.solar h1 { font-size: clamp(2rem, 3vw, 3rem); }
+.solar .intro { margin-bottom: 1rem; }
+.solar .intro a { color: #b7d4ff; }
+.solar #moon-label, .lunar dd, .solar-readings div:nth-child(n+4) dd, #moon-phase-value { color: #bdd9ff; }
+.solar #moon-key::before { background: #b2c8e7; }
+.solar-readings { row-gap: 8px; padding: 10px 0; }
+.solar-readings svg { vertical-align: middle; margin-bottom: .15em; width: 1em; height: 1em; }
+.solar .playback { display: grid; grid-template-columns: auto 1fr auto; row-gap: 5px; }
+.solar #play { grid-row: span 2; }
+.solar .phase { display: grid; align-items: center; grid-template-columns: 58px 1fr; }
+.solar #moon-phase { accent-color: #b2c8e7; }
+.solar aside { padding: 18px; }
+.solar aside hr { margin: .75rem 0; }
+.solar aside h2 { margin-bottom: .45rem; }
+.lunar-result { display: flex; flex-wrap: wrap; gap: .75rem 3rem; padding: .8rem 1rem; margin: .8rem 0; background: var(--panel); border-radius: 8px; color: var(--muted); font-size: .82rem; }
+.lunar-result strong { display: block; font-size: 1.3rem; color: #bdd9ff; font-variant-numeric: tabular-nums; }
+@media (max-width: 500px) {
+  .solar-readings dt { font-size: .7rem; }
+  .solar .playback { column-gap: 6px; }
+  .solar #play { min-width: 72px; padding: 9px 5px; font-size: .85rem; }
+}
+@media (min-width: 761px) {
+  .solar header { padding-block: 9px; }
+  .solar main { padding-top: .75rem; }
+  .solar .intro { margin: .4rem 0 .75rem; }
+  .solar-readings { grid-template-columns: repeat(6, 1fr); align-items: end; }
+  .solar-readings div { padding: 0 .3vw; }
+  .solar-readings div:nth-child(4) { border-left: 1px solid var(--line); }
+  .solar-readings dd { font-size: clamp(.85rem, 1.4vw, 1.4rem); }
+  .solar-values div { margin: .25rem 0; }
+  .solar aside { padding: 14px; }
+  .solar aside hr { margin: .55rem 0; }
+  .solar aside p { margin-top: .4rem; }
+  .solar .setting { margin: .3rem 0; }
+  .solar .layer { padding-block: 2px; }
+  .solar .playback { padding-block: 9px; }
+  .solar .solar-extremes { margin-top: .5rem; }
+  .solar-extremes span { display: inline; }
+}
+@media (min-width: 761px) and (max-width: 1090px) {
+  .solar-readings { grid-template-columns: repeat(3, 1fr); }
+  .solar-readings div:nth-child(4) { border-left: 0; }
+}
+.solar .layers, .experiments, .landscape { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.solar .layers { gap: 2px 6px; margin-top: 6px; }
+.solar #crystal-key::before { background: #c3acff; }
+.experiments, .landscape { margin-top: 16px; }
+.study { padding: clamp(14px, 2vw, 26px); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.study h2 { font-size: 1.15rem; }
+.study p, .study summary { font-size: .88rem; line-height: 1.5; color: var(--muted); margin: .6rem 0; }
+.study a, .study summary { color: #b7d4ff; cursor: pointer; }
+.study strong { color: var(--text); font-weight: 500; }
+.study svg { display: block; width: 100%; margin: 12px 0; fill: #d7e3f0; font-size: 14px; }
+.preset-row, .chart-key { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-row button { padding: 8px 12px; border-radius: 8px; color: var(--text); font-size: .86rem; background: #192936; border: 1px solid #354957; }
+.preset-row button:hover { border-color: var(--accent); }
+#sunset { color: var(--accent); }
+#horizon { border-radius: 8px; }
+.chart-key { font-size: .82rem; color: #87e0cc; }
+.chart-key span:nth-child(2) { color: #ffab6b; }
+.chart-key span:last-child { color: #98acff; }
+.map-frame { position: relative; align-self: center; }
+#map { display: block; width: 100%; cursor: crosshair; border-radius: 6px; }
+#pin { position: absolute; transform: translate(-50%,-50%); width: 13px; height: 13px; pointer-events: none; border: 2px solid white; box-shadow: 0 0 4px #000; border-radius: 50%; }
+#location { color: #87e0cc; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .experiments, .landscape { grid-template-columns: 1fr; }
+  .solar .legend { bottom: 6px; }
+}
+#epoch-tag { position: absolute; top: 36px; left: 18px; font-size: .73rem; color: #87e0cc; pointer-events: none; }
+.study table, .audit-table { width: 100%; font-size: .84rem; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+:is(.study table,.audit-table) :is(td,th) { border-bottom: 1px solid var(--line); padding: .43rem .2rem; }
+:is(.study table,.audit-table) th { color: var(--muted); font-weight: 500; }
+:is(.study table,.audit-table) :is(td,th):first-child { text-align: left; }
+.study select { border: 1px solid var(--line); border-radius: 6px; padding: 6px; background: var(--bg); color: var(--text); font: inherit; }
+#site-observations td:last-child { color: #87e0cc; }
+#site-observations .miss td:last-child { color: #ffac87; }
+.metrics { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1rem 0; color: var(--muted); font-size: .79rem; }
+.metrics strong { display: block; color: #a7d8ff; font-weight: 500; font-size: 1.17rem; }
+#project-epoch { color: #87e0cc; }
+@media (max-width: 930px) {
+  .study table, .audit-table { font-size: .72rem; }
+  .study select { font-size: .8rem; }
+  .study th, .audit-table th { overflow-wrap: anywhere; }
+}

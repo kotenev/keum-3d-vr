@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <title>Солнце и Луна · Concave Earth · KEUM</title>
+  <link rel="stylesheet" href="./star-globe.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+</head>
+<body class="solar">
+  <header><div class="brand"><span class="mark" aria-hidden="true">☉</span> KEUM <span class="divider">/</span> <span>Concave Earth</span></div><a href="./star-globe.html">← К глобусу</a></header>
+  <main>
+    <h1>Солнце и Луна</h1>
+    <p class="intro">Оба светила между звёздным глобусом и хрустальной сферой. <a href="#joint">Единая орбита</a> · <a href="#fields">Поля и спектры</a> · <a href="#optics">Закат</a> · <a href="#relief">Карта высот</a> · <a href="#lunar-check">Лазерная проверка</a></p>
+    <div class="workspace">
+      <section class="viewer" aria-label="Орбиты Солнца и Луны">
+        <dl class="solar-readings" aria-label="Расчётные параметры светил в модели">
+          <div><dt>До Солнца</dt><dd id="distance">—</dd></div>
+          <div><dt>Диаметр Солнца</dt><dd id="diameter">—</dd></div>
+          <div><dt>Радиус Солнца</dt><dd id="disk-radius">—</dd></div>
+          <div><dt>До Луны</dt><dd id="moon-distance">—</dd></div>
+          <div><dt>Диаметр Луны</dt><dd id="moon-diameter">—</dd></div>
+          <div><dt>Освещено</dt><dd><svg width="24" height="24" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="#496381"/><path id="lit-disk" fill="#e6f1ff"/></svg> <span id="moon-lit">—</span></dd></div>
+        </dl>
+        <div id="viewport"><canvas id="scene" tabindex="0" aria-label="Обзор орбиты. Вращайте сцену мышью или касанием. Колесо меняет масштаб."></canvas>
+          <div class="view-label" id="view-label">Внешний обзор</div>
+          <div id="epoch-tag" hidden></div>
+          <div id="zenith" hidden aria-hidden="true">+<small>Зенит</small></div>
+          <span id="sun-label" aria-hidden="true">Солнце</span>
+          <span id="moon-label" aria-hidden="true">Луна</span>
+          <p id="error" role="alert" hidden></p>
+          <div class="legend"><span id="observer-key">Наблюдатель</span><span id="ray-key">Луч Солнца</span><span id="orbit-key">Орбита Солнца</span><span id="moon-key">Орбита Луны</span><span id="crystal-key">Хрустальная сфера</span></div>
+        </div>
+        <div class="playback">
+          <button type="button" id="play">Пауза</button>
+          <div class="phase"><label for="phase">Солнце</label><input id="phase" type="range" min="0" max="360" step="0.1" value="0" aria-label="Положение Солнца на орбите в градусах"></div>
+          <span class="angle" id="phase-value">0,0°</span>
+          <div class="phase"><label for="moon-phase">Луна</label><input id="moon-phase" type="range" min="0" max="360" step="0.1" value="143.2" aria-label="Положение Луны на орбите в градусах"></div>
+          <span class="angle" id="moon-phase-value">—</span>
+        </div>
+      </section>
+      <aside>
+        <h2>Точка наблюдения</h2>
+        <fieldset class="cameras"><legend class="sr">Ракурс</legend>
+          <label><input name="camera" type="radio" value="outside" checked><span>Вся орбита</span></label>
+          <label><input name="camera" type="radio" value="observer"><span>С поверхности</span></label>
+        </fieldset>
+        <p id="camera-hint">Бирюзовая точка отмечает наблюдателя. Оба светила увеличены.</p>
+        <hr>
+        <h2>Геометрия Луны</h2>
+        <dl class="solar-values lunar">
+          <div><dt>Высота над горизонтом</dt><dd id="moon-elevation">—</dd></div>
+          <div><dt>Угловой диаметр</dt><dd id="moon-angle">—</dd></div>
+        </dl>
+        <hr>
+        <h2>Геометрия Солнца</h2>
+        <dl class="solar-values">
+          <div><dt>Высота над горизонтом</dt><dd id="elevation">—</dd></div>
+          <div><dt>Азимут от севера</dt><dd id="azimuth">—</dd></div>
+          <div><dt>Угол в модели</dt><dd id="angular-diameter">—</dd></div>
+          <div><dt>Средний угол при 1 а.е.</dt><dd id="observed-angle">—</dd></div>
+          <div><dt>Разность</dt><dd id="angle-error">—</dd></div>
+          <div><dt>От центра полости</dt><dd id="center-distance">—</dd></div>
+        </dl>
+        <div class="solar-extremes">
+          <button type="button" id="nearest">Ближе всего <span>90°</span></button>
+          <button type="button" id="farthest">Дальше всего <span>270°</span></button>
+        </div>
+        <button type="button" id="match-angle">Совместить углы</button>
+        <hr>
+        <h2>Ход симуляции</h2>
+        <div class="setting"><label for="speed">Скорость Солнца</label><output for="speed" id="speed-value">6 °/с</output>
+          <input id="speed" type="range" min="1" max="10" value="6"></div>
+        <p>Периоды модели составляют 24 ч и 24 ч 50 мин.</p>
+        <div class="layers">
+        <label class="layer"><input type="checkbox" id="moon" checked> Луна</label>
+        <label class="layer"><input type="checkbox" id="track" checked> Траектории</label>
+        <label class="layer"><input type="checkbox" id="stars" checked> Звёзды</label>
+        <label class="layer"><input type="checkbox" id="patterns" checked> Созвездия</label>
+        <label class="layer"><input type="checkbox" id="crystal" checked> Хрусталь</label>
+        <label class="layer"><input type="checkbox" id="land" checked> Рельеф</label>
+        </div>
+      </aside>
+    </div>
+    <div class="experiments" id="joint">
+      <section class="study">
+        <h2>Одна орбита для семи станций</h2>
+        <p>Проверка по <a href="https://gml.noaa.gov/grad/surfrad/overview.html">NOAA SURFRAD</a> за 2025 год. Параметры зафиксированы по данным 2024 года. Ручные настройки сцены не меняют этот результат.</p>
+        <div class="metrics">
+          <div>Вне допуска<strong><span id="sim-rejected"></span> / 4 539</strong></div>
+          <div>Ошибка орбиты<strong><span id="model-mae"></span> Вт/м²</strong></div>
+          <div>По эфемеридам<strong><span id="external-mae"></span> Вт/м²</strong></div>
+        </div>
+        <p>При одновременных наблюдениях хотя бы одна станция вышла за допуски в <strong id="joint-failed"></strong> из <strong id="joint-count"></strong> моментов.</p>
+        <p>Даже при смене начальной фазы и общего изгиба суточное повторение не объясняет сезонные различия. В <strong id="daily-conflict"></strong> из <strong id="daily-repeat"></strong> групп для одной станции и одного времени UTC допуски разных дней не пересекаются.</p>
+        <details><summary>По станциям и методика</summary>
+          <table><thead><tr><th>Код</th><th>Вне допуска</th><th>Орбита</th><th>Эфемериды</th></tr></thead><tbody id="station-summary"></tbody></table>
+          <p>Сутки равны 24 ч, наклон 0,08 рад. По 3 215 интервалам 2024 года методом наименьших квадратов подобраны фаза на 00:00 UTC 2,1223° и отклонение 33,071°. У всех станций одно положение Солнца в каждую минуту. Для центра пятиминутки при проверке повторяемости учтён запас на неравные веса минут.</p>
+          <p>Сопоставляется горизонтальная составляющая прямого потока. Наблюдение равно разности общего и рассеянного потоков. Для прогноза берём измеренный прямой нормальный поток и умножаем на неотрицательную часть синуса высоты. Ошибки приведены как средние абсолютные в Вт/м².</p>
+        </details>
+        <p><a id="observations-download" download="observations.json">Скачать результаты и измерения JSON</a></p>
+      </section>
+      <section class="study">
+        <h2>Синхронный срез · 2025</h2>
+        <div class="setting"><label for="epoch">Время</label><output id="epoch-value" for="epoch"></output>
+          <input type="range" id="epoch" min="0" step="1"></div>
+        <div class="preset-row"><button id="previous-epoch" aria-label="Предыдущий срез">←</button><button id="next-epoch" aria-label="Следующий срез">→</button><button id="project-epoch">Показать в 3D</button></div>
+        <p>Фаза Солнца <strong id="utc-phase"></strong> · потоки в Вт/м²</p>
+        <table><thead><tr><th>Код</th><th>NOAA</th><th>Орбита</th><th>Эфем.</th><th>Проверка</th></tr></thead><tbody id="site-observations"></tbody></table>
+        <p>Ползунок проходит по 1 691 моменту UTC, для которых есть качественные данные. Время между срезами различается. В 3D показаны положения тел в середине интервала. Бирюзовая точка остаётся условным наблюдателем у полюса.</p>
+      </section>
+    </div>
+    <div class="experiments">
+      <section class="study" id="optics">
+        <h2>Изгиб света и свечение газов</h2>
+        <div class="setting"><label for="bend">Отклонение от прямой</label><output id="bend-value" for="bend"></output>
+          <input type="range" min="0" max="60" step="0.001" value="33.071" id="bend"></div>
+        <div class="preset-row"><button id="direct">Прямые лучи</button><button id="fit-bend">Подбор по NOAA</button><button id="sunset">Солнце на горизонт</button></div>
+        <svg id="horizon" viewBox="0 0 480 126" aria-label="Схема видимого положения Солнца вблизи горизонта, диск увеличен">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081222"/><stop offset="1" stop-color="#375479"/></linearGradient>
+            <radialGradient id="gas-gradient"><stop stop-color="#fff5c3"/><stop offset=".25" stop-color="#f89544"/><stop offset=".68" stop-color="#c2503f" stop-opacity=".55"/><stop offset="1" stop-color="#b44444" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="480" height="126" fill="url(#sky)"/>
+          <ellipse id="gas" cx="240" cy="95" rx="300" ry="98" fill="url(#gas-gradient)"/>
+          <circle id="sunset-disk" cx="240" cy="95" r="9" fill="#fff5ce"/>
+          <path d="M0 95H480V126H0Z" fill="#0c1a28"/>
+          <path d="M0 95H480" stroke="#a2c3dd" stroke-dasharray="4 4"/>
+          <text x="10" y="20">+12°</text><text x="10" y="89">0°</text>
+          <text id="horizon-status" x="240" y="116" text-anchor="middle"></text>
+        </svg>
+        <label class="layer"><input type="checkbox" id="emission" checked> Показать условное свечение</label>
+        <dl class="solar-values">
+          <div><dt>Видимая высота Солнца</dt><dd id="apparent"></dd></div>
+          <div><dt>Видимая высота Луны</dt><dd id="moon-apparent"></dd></div>
+          <div><dt>Длина солнечного луча</dt><dd id="arc-km"></dd></div>
+          <div><dt>Поток по гипотезе свечения</dt><dd id="glow-level"></dd></div>
+        </dl>
+        <p>Окно показывает область у горизонта, диск увеличен. Изгиб и свечение заданы как гипотезы. Электромагнитный механизм по этим измерениям установить нельзя. В основной сцене показаны геометрические положения. Дуги задают направление прихода света. Отрицательная высота означает заход центра за местный горизонт.</p>
+      </section>
+      <section class="study">
+        <h2>Вечерние измерения NOAA</h2>
+        <p>Рассеянный поток, Вт/м² · высота Солнца по эфемеридам</p>
+        <svg id="twilight-chart" viewBox="0 0 590 220" role="img" aria-label="По мере снижения Солнца рассеянный поток падает, пик у горизонта отсутствует"></svg>
+        <div class="chart-key"><span>● NOAA 2025</span><span>━ Свечение</span><span>━ Линейный спад</span></div>
+        <p>Средняя абсолютная ошибка на 5 746 минутах 2025 года составила <strong id="glow-error"></strong> Вт/м² для симметричного свечения и <strong id="trend-error"></strong> Вт/м² для линейного спада.</p>
+        <p>При единой орбите и выбранном изгибе несовместимы <strong id="bent-rejected"></strong> из 4 539 интервалов. Верхняя оценка времени лазерного возврата для таких дуг при скорости <i>c</i> равна <strong id="bent-limit"></strong>.</p>
+        <p>Подбор по дневным данным 2024 года дал <strong id="fit-deg"></strong>. На этой настройке несовместимы <strong id="fit-misses"></strong> интервалов 2025 года. У всех станций общая орбита. Ползунок меняет только изгиб, начальная фаза фиксирована.</p>
+        <details><summary>Что проверяет эксперимент</summary>
+          <p>Хрустальная сфера прозрачна, её показатель преломления неизвестен. Для обеих траекторий выбран одинаковый угол δ между касательной и прямой. Длина дуги равна dδ/sin δ, где δ в радианах. Модель не задаёт связь кривизны с напряжённостью поля. Это геометрический тест гипотезы.</p>
+          <p>Кнопка «Подбор по NOAA» восстанавливает отклонение общей орбиты, полученное на данных 2024 года. Для заката на выбранной орбите нужен изгиб от 49,83° до 53,37°. Кнопка «Солнце на горизонт» задаёт его вручную.</p>
+          <p>Вечером отобраны минутные измерения diffuse с флагом качества 0, западным азимутом и высотой h от −6° до +6°. По 3 907 минутам 2024 года подобраны амплитуды двух функций методом наименьших квадратов. Свечение задано как A exp(−h²/8), спад как B(h+6)/12. Точки показывают средние по градусным интервалам.</p>
+          <p>Широкополосные приборы <a href="https://gml.noaa.gov/grad/surfrad/overview.html">NOAA SURFRAD</a> не определяют состав газа и причину свечения. Для этого нужны спектры и измерения поля. <a href="https://www.weather.gov/fgz/SkyBlue">Окраску заката объясняет рассеяние</a>. <a href="https://svs.gsfc.nasa.gov/vis/a010000/a012900/a012902/script_26187_01.html">Собственное свечение атмосферы</a> также наблюдается.</p>
+        </details>
+      </section>
+    </div>
+    <div class="experiments" id="fields">
+      <section class="study">
+        <h2>Поле и свет · Колорадо</h2>
+        <p>Сопоставлены измерения <a href="https://www.usgs.gov/programs/geomagnetism/science/boulder-bou">USGS Boulder</a> и NOAA Table Mountain в 1,4 км друг от друга. Доступны <strong id="aligned"></strong> из <strong id="available"></strong> вечерних минут.</p>
+        <div class="metrics">
+          <div>Только высота<strong><span id="mag-simple"></span> Вт/м²</strong></div>
+          <div>Высота и |ΔB|<strong><span id="mag-added"></span> Вт/м²</strong></div>
+        </div>
+        <p>Средняя ошибка рассеянного потока выросла после добавления минутного изменения модуля магнитного поля. Контрольная выборка включает <strong id="mag-control"></strong> минуты за две даты января и февраля 2025 года.</p>
+        <details><summary>Дополнительные каналы и пропуски</summary>
+          <table><thead><tr><th>Канал</th><th>Минуты</th><th>Высота</th><th>С |ΔB|</th></tr></thead><tbody id="optical-bands"></tbody></table>
+          <p>Ошибки приведены в единицах соответствующего канала NOAA, их нельзя сравнивать между строками. Базовая регрессия использует высоту Солнца и её квадрат. Добавленный признак равен абсолютной разности F в нТ между границами минуты. Подбор только на данных 2024 года.</p>
+          <p>В запрошенных окнах USGS нет пригодных значений E-E и E-N. Наземные геоэлектрические каналы не измеряют электрическое поле вдоль луча. Пропуски исключены. Эта проверка не устанавливает причинную связь.</p>
+        </details>
+      </section>
+      <section class="study">
+        <h2>Спектры света · Делфт</h2>
+        <label for="sky-type">Серия</label>
+        <select id="sky-type"><option value="sunny">22 сентября 2021 · ясно</option><option value="cloudy">8 декабря 2021 · облачно</option></select>
+        <svg id="spectrum" viewBox="0 0 590 212" role="img" aria-label="Спектральная облучённость от 360 до 780 нм относительно максимума каждой серии"></svg>
+        <div class="chart-key"><span style="color:#99baff">━ Середина серии</span><span style="color:#ffb665">━ Последние 12 сканов</span></div>
+        <table><thead><tr><th>Канал</th><th>Середина</th><th>Вечер</th></tr></thead><tbody id="contrasts"></tbody></table>
+        <p>В таблице показан контраст относительно соседних каналов. Спектры Z+ измерены в Нидерландах отдельно от магнитного ряда. По этим данным нельзя приписать особенность спектра конкретной линии кислорода или действию поля.</p>
+        <details><summary>Обработка спектров</summary><p>Средние двух наборов по 12 сканов, шаг по времени 5 минут, по длине волны 1 нм. На графике каждый спектр разделён на собственный максимум. Контраст рассчитан до нормировки по трём центральным каналам относительно двух окон на расстоянии 5–7 нм. Данные <a href="https://zenodo.org/records/7328594">Cehao Yu, 2022</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+      </section>
+    </div>
+    <section class="study landscape" id="relief">
+      <div class="map-frame"><img id="map" alt="Рельеф и глубины океанов от 180° з. д. до 180° в. д."><i id="pin"></i></div>
+      <div>
+        <h2>Рельеф внутренней поверхности</h2>
+        <p>Выберите точку на карте. Широта, долгота и отметка ближайшего узла относительно уровня моря</p>
+        <strong id="location" aria-live="polite"></strong>
+        <p><a href="https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html">GMT · SRTM15+ v2.7</a> · шаг 0,25°. Цвет и тени используют всю сетку, вершины 3D-оболочки взяты через 1°. Горы выступают к центру, глубины направлены наружу. Фильтрация сглаживает вершины.</p>
+        <label class="layer"><input id="exaggerate" type="checkbox"> Увеличить перепад высот в 3D ×30</label>
+        <p>Радиусы от центра в километрах</p>
+        <p>Звёзды 3 734,7 · Луна 4 393,8 · Солнце 5 052,9 · хрустальная сфера 5 711,9 · Земля 6 371. Промежутки между слоями выбраны равными.</p>
+        <p>Координаты и величины 5 044 звёзд XHIP, линии 88 созвездий из <a href="https://github.com/ofrohn/d3-celestial">D3-Celestial</a>. Каталожные направления заданы из центра глобуса. Время и ориентация условны.</p>
+      </div>
+    </section>
+    <section class="solar-note" id="lunar-check">
+      <h2>Луна · проверка лазерной дальнометрией</h2>
+      <p>Время возврата импульса превышает предел для прямых лучей в <strong id="lunar-count">—</strong> записях
+      <a href="https://zenodo.org/records/7818557">APOLLO за 2006–2020 годы ↗</a>.
+      Даже самый быстрый возврат занял в <strong id="lunar-factor">—</strong> раза больше времени, чем допускает прямая траектория.</p>
+      <div class="lunar-result">
+        <div>Прямой луч<strong id="lunar-limit">—</strong></div>
+        <div>Измерения APOLLO<strong id="lunar-times">—</strong></div>
+      </div>
+      <p>Станция Apache Point измеряла время полёта света до пяти лунных отражателей и обратно.
+      Половина пути по формуле <i>ct/2</i> составляет <strong id="lunar-range">—</strong>.
+      Это оптическая дальность до отражателя. Вверху показано расстояние от наблюдателя до центра модельной Луны.</p>
+      <h2>Проверка всех возвратов по времени и отражателю</h2>
+      <p>При отклонении 33,071° верхняя граница времени в полости равна <strong id="joint-laser"></strong> с. Размах самих измерений равен <strong id="laser-spread"></strong> с. Постоянная добавка ко времени не изменит размах, поэтому и с ней нельзя согласовать все измерения.</p>
+      <p>Для дополнительного теста подобраны фаза Луны и общий множитель задержки <strong id="laser-multiplier"></strong> за 2006–2015 годы. На 1 530 точках 2016–2020 годов средняя абсолютная ошибка составила <strong id="laser-delay"></strong> мс. Это численный эксперимент, физическое замедление света из него не следует.</p>
+      <p>Для сравнения по JPL DE421 рассчитаны движение обсерватории и каждого из пяти отражателей за время полёта. Средняя абсолютная ошибка дальности по всем записям равна <strong id="laser-bias"></strong> м.</p>
+      <details><summary>Сравнение по годам</summary>
+        <table class="audit-table"><thead><tr><th>Год</th><th>Точек</th><th>JPL, м</th><th>95%, м</th><th>Полость × задержка, мс</th></tr></thead><tbody id="laser-years"></tbody></table>
+        <p>Две средние абсолютные ошибки указаны в разных единицах. Для JPL показан также 95-й процентиль модуля ошибки. Расчёт геометрический, без точной обработки атмосферы, приливов и релятивистских задержек. Лунные эфемериды используют данные дальнометрии. Это контроль масштаба, а не независимая миллиметровая проверка.</p>
+        <p>В тесте полости расстояние рассчитано до центра Луны при наклоне 0,34 рад. В верхней границе учтён радиус Луны. <a href="https://tmurphy.physics.ucsd.edu/papers/Icarus-211-1103.pdf">Координаты отражателей, таблица 4 ↗</a></p>
+      </details>
+      <details><summary>Как проверены расстояние и видимый размер</summary>
+        <p>При прямых лучах в вакууме длина одного пути не превышает суммы радиуса оболочки (6 371 км),
+        радиуса орбиты (<span id="moon-orbit">—</span>) и радиуса Луны. Для двойного пути делим удвоенную сумму на
+        299 792,458 км/с. Оценка допускает любую ориентацию орбиты. Атмосферную задержку и движение станции отдельно не моделируем.</p>
+        <p>Постоянный диаметр подобран так, чтобы средний угол по 3 600 положениям совпал со средним
+        по 8 784 почасовым геоцентрическим <a href="https://svs.gsfc.nasa.gov/4768/">эфемеридам NASA SVS за 2020 год ↗</a>
+        (<span id="moon-mean">—</span>). Это расчётный ориентир. Угол в симуляции меняется от <span id="moon-angles">—</span>,
+        у NASA — от <span id="nasa-angles">—</span>. Совпадение среднего не подтверждает расстояние.</p>
+        <p>Значок показывает долю освещённого диска для наблюдателя у поверхности при параллельном освещении.
+        Светлая сторона значка всегда справа. Расстояния и размеры в сцене условны.</p>
+        <p>Использованы все нормальные точки Colmenares и соавт. (2023),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        <a href="https://tmurphy.physics.ucsd.edu/apollo/norm_pts.html">Формат записей ↗</a> ·
+        <a id="lunar-download" download="lunar-check.json">Скачать расчёт JSON</a></p>
+      </details>
+    </section>
+    <section class="solar-note"><h2>Солнце · как подобран диаметр</h2>
+      <p>За ориентир взят средний угловой диаметр по 1 407 измерениям из
+      <a href="https://doi.org/10.26093/cds/vizier.33750614">каталога Ф. Ноэля, Сантьяго, 1990–2000 ↗</a>.
+      Каталог приводит измерения к расстоянию 1 а.е. Фазы анимации не привязаны к датам наблюдений.</p>
+      <p>Один постоянный диаметр подобран по 36 000 фазам методом наименьших квадратов.
+      При изменении расстояния от <strong id="min-distance">—</strong> до <strong id="max-distance">—</strong>
+      угол меняется. Кнопка «Совместить углы» останавливает орбиту в точке совпадения со средним.</p>
+      <p>При текущем расстоянии <i>d</i> для точного совпадения с углом <i>θ</i> нужен диаметр
+      <strong>2d sin(θ/2) = <span id="exact-diameter">—</span></strong>.
+      Эти размеры относятся только к условной полости. По одному углу без независимого расстояния определить размер реального Солнца нельзя.</p>
+      <p>В условном масштабе полости радиус звёздного глобуса равен <strong id="star-radius">—</strong>,
+      солнечной орбиты — <strong id="orbit-radius">—</strong>, земной оболочки — <strong id="earth-radius">—</strong>.
+      Орбита проходит посередине зазора. Это допущение модели.
+      Наблюдатель находится на два метра ближе к центру, чем условный уровень моря. Местный зенит направлен к центру полости.
+      В этой модели при прямолинейных лучах Солнце остаётся над горизонтом весь оборот.</p>
+      <p>За оборот высота меняется от <strong id="minimum">—</strong> до <strong id="maximum">—</strong>.</p>
+      <a href="./concave-lab.html">Лаборатория геометрии и света →</a>
+    </section>
+    <section class="solar-note" aria-labelledby="check-title">
+      <h2 id="check-title">Справочно · прежняя граница для прямых лучей</h2>
+      <p>Даже при свободном выборе наклона и фазы высота Солнца не может быть ниже <strong id="floor">—</strong>.
+      Измерения потока на семи станциях противоречат этому ограничению. В таблице показаны пятиминутные интервалы, несовместимые с моделью даже с учётом допусков.</p>
+      <label for="station">Станция</label>
+      <select id="station"><option value="all">Все станции</option></select>
+      <table id="comparison">
+        <thead><tr><th>Год</th><th>Не совпало</th><th>Доля</th><th>Орбита</th><th>Эфемериды</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>Последние два столбца показывают среднюю абсолютную ошибку потока в Вт/м². Для орбиты указана нижняя граница ошибки при подборе направления для каждого интервала. Эфемериды дают независимый расчёт по времени и координатам станции.</p>
+      <details><summary>Как выполнена проверка</summary>
+        <p>Синус высоты оценивается по отношению (глобальный поток − рассеянный поток) / прямой нормальный поток.
+        Использованы 20 дней за два года. В каждом блоке все флаги качества нулевые, прямой поток не ниже 300 Вт/м², размах не более 12% среднего.
+        Допуск для каждого потока составляет ±(20 Вт/м² + 5% показания), для отношения дополнительно ±sin(1°).
+        Это проверка согласованности, расстояние до Солнца она не определяет.</p>
+        <a href="https://gml.noaa.gov/grad/surfrad/overview.html">Методика NOAA ↗</a> ·
+        <a id="check-download" href="./solar-check.json" download="solar-check.json">Скачать результаты JSON</a>
+      </details>
+    </section>
+  </main>
+  <noscript>Для запуска симуляции включите JavaScript в браузере.</noscript>
+  <script id="solar-loader">
+    function loadBundle() {
+      const script = document.createElement('script');
+      script.src = './solar-orbit.bundle.js';
+      script.onerror = () => {
+        const error = document.getElementById('error');
+        error.hidden = false;
+        error.textContent = 'Не удалось загрузить симуляцию. Откройте автономный HTML или распакуйте архив целиком.';
+      };
+      document.body.appendChild(script);
+    }
+    if (location.protocol === 'file:' || !HTMLScriptElement.supports?.('importmap')) loadBundle();
+    else import('./solar-orbit.mjs').catch(loadBundle);
+  </script>
+</body>
+</html>

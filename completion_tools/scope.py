@@ -16,7 +16,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from completion_tools import failure_followup_transition, snapshots, workflows
+from completion_tools import concave_transition, failure_followup_transition, snapshots, workflows
 
 ROOT = snapshots.ROOT
 # Keep the published 390-, 438- and 444-source compositions exact.
@@ -102,6 +102,12 @@ def protected_source_files(root=ROOT):
     # by failure_followup_transition; current bytes receive their own new freeze.
     for name in failure_followup_transition.ALLOWED_REPLACEMENTS:
         expected.pop(name, None)
+    # Keep each protected demo bound to its exact successor bytes. The old
+    # bytes remain replayable against both independent Git inventories.
+    for name, row in concave_transition.delta(root)["replaced"].items():
+        if name in expected:
+            require(expected[name] == row["before"], "different historical demo: " + name)
+            expected[name] = row["after"]
     return expected
 
 
@@ -123,9 +129,8 @@ def original_input_files(root=ROOT):
     # to the older exact snapshots. Their source and evidence bytes stay exact.
     # This check lives with the input contract so byte-scope unit fixtures that
     # explicitly replace original_input_files keep their synthetic scope.
-    current_sources = source_files(root)
-    for transition in (failure_followup_transition,):
-        transition_inputs = transition.original_input_bindings(root, current_sources)
+    previous, archived = concave_transition.check(root, source_files(root))
+    for transition_inputs in (archived, failure_followup_transition.original_input_bindings(root, previous)):
         for name, expected in transition_inputs.items():
             require(name not in files or files[name] == expected, "conflicting prior composition binding")
             files[name] = expected

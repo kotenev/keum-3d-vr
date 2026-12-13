@@ -23,7 +23,8 @@ BASELINE_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-11-portabili
 BASELINE_SCOPE_SHA256 = "e77dd3a237d10969e0ccc269bb25ca8c87687d04e74a501aba71a1178325b71b"
 BASELINE_SOURCE_DIGEST = "e9359d043b462a5c0f3268fb7f39537695b5fa239323e720975a92f8fb1d47b1"
 ARCHIVE = "data/research_followup_2026-12-11/baseline"
-NEW_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-11-failure-followup.json"
+FOLLOWUP_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-11-failure-followup.json"
+NEW_SCOPE = "data/completion_2026-12-10/research-scope-2026-12-13-concave.json"
 FOLLOWUP_DIRECTORY = "data/research_followup_2026-12-11"
 INPUT_MANIFEST = "data/completion_2026-12-10/research-followup-inputs-2026-12-11.json"
 INPUT_SCHEMA = "keum.failure-followup-input-seal.v1"
@@ -283,7 +284,8 @@ def seal_inputs(root=ROOT):
     root = Path(root).resolve()
     target = root / INPUT_MANIFEST
     require(not target.exists(), "never overwrite a follow-up input seal")
-    require(not (root / NEW_SCOPE).exists(), "input seal must precede the successor source freeze")
+    require(not any((root / path).exists() for path in (FOLLOWUP_SCOPE, NEW_SCOPE)),
+            "input seal must precede the successor source freeze")
     files, required = followup_input_inventory(root)
     manifest = {"schema": INPUT_SCHEMA, "sealed_at_utc": datetime.now(timezone.utc).isoformat(),
                 "baseline_scope_sha256": BASELINE_SCOPE_SHA256, "input_roots": [FOLLOWUP_DIRECTORY],
@@ -387,13 +389,17 @@ def compare_current(root, current_sources):
 
 
 def verify(root=ROOT):
-    from completion_tools import scope
+    from completion_tools import concave_transition, scope
 
     require(scope.EXTENSION.as_posix() == NEW_SCOPE, "a separate successor freeze is required")
     manifest, _ = scope.verify_byte_scope(root)
     current = scope.source_files(root)
-    report = compare_current(root, current)
-    bindings = original_input_bindings(root, current)
+    previous, bindings = concave_transition.check(root, current)
+    report = compare_current(root, previous)
+    report["historical_transition_scope"] = FOLLOWUP_SCOPE
+    report["live_source_count"] = len(current)
+    report["live_source_digest_sha256"] = digest(current)
+    bindings.update(original_input_bindings(root, previous))
     followup = followup_input_bindings(root)
     for name, expected in followup.items():
         require(name not in bindings or bindings[name] == expected, "conflicting successor input binding")
@@ -420,8 +426,12 @@ def main(argv=None):
             report = {"status": "verified", "input_manifest": INPUT_MANIFEST,
                       "input_manifest_sha256": bindings[INPUT_MANIFEST], "new_input_count": len(bindings) - 1}
         elif args.action == "preflight":
-            from completion_tools import scope
-            report = compare_current(args.root, scope.source_files(args.root))
+            from completion_tools import concave_transition, scope
+            current = scope.source_files(args.root)
+            previous, _ = concave_transition.check(args.root, current)
+            report = compare_current(args.root, previous)
+            report.update(historical_transition_scope=FOLLOWUP_SCOPE, live_source_count=len(current),
+                          live_source_digest_sha256=digest(current))
         else:
             report = verify(args.root)
     except (OSError, ValueError, KeyError, TypeError) as error:

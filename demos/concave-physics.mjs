@@ -24,8 +24,14 @@ const G_NEWTON = 6.67430e-11;
 const BETA_R = [0.005802339381712381, 0.01355776244792022, 0.033100005976367735];
 const BETA_M_EXT = 0.00444;
 const MIE_ALBEDO = 0.9;
-const SOLAR_ANGULAR_RADIUS = 0.00465;
-const SOLAR_SOLID_ANGLE = 2 * PI * (1 - Math.cos(SOLAR_ANGULAR_RADIUS));
+// IAU 2015 B3 nominal solar radius and 2012 B2 astronomical unit, in km.
+// Reference angular size for the exterior and inverted geometries.
+const SOLAR_ANGULAR_RADIUS = Math.asin(695700 / 149597870.7);
+export const SCENE_RADII = Object.freeze({earth: 29, stars: 17});
+export const SOLAR_TILT_RAD = 0.08;
+// Least-squares fit to the mean DSun in VizieR J/A+A/375/614, default orbit.
+// Reproduce with python -m labs.concave.solar_check --check.
+export const SOLAR_FIT = Object.freeze({radiusKm: 37.7883067403, semidiameterArcsec: 960.370390903});
 const NORMALIZATION = 'radiance / reference solar irradiance [sr^-1]';
 const normalizedObjects = new WeakSet();
 const contexts = new WeakMap();
@@ -109,18 +115,26 @@ export function worldToLocalDirection(v, input = {}) {
   return localToWorldDirection(v, input);
 }
 
-export function sourceGeometry(input = {}) {
+// Mid-gap is a modelling choice. Scaling the shell scales both inner radii.
+export function concaveOrbit(earthRadiusKm, starRadiusKm = earthRadiusKm * SCENE_RADII.stars / SCENE_RADII.earth) {
+  if (!(Number.isFinite(earthRadiusKm) && Number.isFinite(starRadiusKm) && starRadiusKm > 0 && starRadiusKm < earthRadiusKm)) {
+    throw new RangeError('The star globe must fit inside the shell');
+  }
+  return {starRadiusKm, orbitRadiusKm: (earthRadiusKm + starRadiusKm) / 2};
+}
+
+export function sourceGeometry(input = {}, starRadiusKm) {
   const p = input.parameters || normalizeParameters(input);
   const concave = p.geometry === 'concave';
   const observer = [0, p.earthRadiusKm + (concave ? -1 : 1) * p.observerAltitudeKm, 0];
-  const orbitRadiusKm = p.earthRadiusKm * 0.57 * 17 / 29;
+  const {orbitRadiusKm} = concaveOrbit(p.earthRadiusKm, starRadiusKm);
   let position = null;
   let directionWorld;
   let distanceKm = Infinity;
   if (concave) {
     const f = p.orbitalPhaseDeg * DEG;
-    position = [orbitRadiusKm * Math.cos(f), orbitRadiusKm * Math.sin(f) * Math.sin(0.08),
-      orbitRadiusKm * Math.sin(f) * Math.cos(0.08)];
+    position = [orbitRadiusKm * Math.cos(f), orbitRadiusKm * Math.sin(f) * Math.sin(SOLAR_TILT_RAD),
+      orbitRadiusKm * Math.sin(f) * Math.cos(SOLAR_TILT_RAD)];
     const delta = subtract(position, observer);
     distanceKm = length(delta);
     directionWorld = delta.map(x => x / distanceKm);
@@ -137,7 +151,8 @@ export function sourceGeometry(input = {}) {
     azimuthDeg: Math.atan2(direction[0], direction[2]) / DEG,
     distanceKm: Number.isFinite(distanceKm) ? distanceKm : null,
     orbitRadiusKm: concave ? orbitRadiusKm : null,
-    angularRadiusRad: SOLAR_ANGULAR_RADIUS,
+    diskRadiusKm: concave ? SOLAR_FIT.radiusKm : null,
+    angularRadiusRad: concave ? Math.asin(SOLAR_FIT.radiusKm / distanceKm) : SOLAR_ANGULAR_RADIUS,
     angularRadiusIsProxy: concave,
     aboveHorizon: direction[1] > 0,
   };
@@ -339,7 +354,7 @@ export function createModelContext(input = {}) {
     cloudInner: concave ? r - p.cloudBaseKm - p.cloudThicknessKm : r + p.cloudBaseKm,
     cloudOuter: concave ? r - p.cloudBaseKm : r + p.cloudBaseKm + p.cloudThicknessKm,
     // A reference distance fixes the conditional internal source luminosity.
-    sourceReferenceDistanceKm: Math.hypot(r, r * 0.57 * 17 / 29),
+    sourceReferenceDistanceKm: Math.hypot(r, source.orbitRadiusKm ?? 0),
     emissionLines: [
       { ...rayleighBrightness(p.airglowRayleigh * 0.7, 557.7), heightKm: 90, sigmaKm: 7, displayColor: [0.04, 1, 0.1] },
       { ...rayleighBrightness(p.airglowRayleigh * 0.3, 630), heightKm: 250, sigmaKm: 25, displayColor: [1, 0.04, 0.015] },
@@ -362,7 +377,8 @@ export function occultorFactorAt(point, input = {}) {
   const axis = [Math.sin(f), Math.cos(f), 0];
   const angle = Math.acos(clamp(dot(axis, toPoint), -1, 1));
   const halfWidth = p.occultorWidthDeg * DEG / 2;
-  const covered = 1 - smoothstep(halfWidth - SOLAR_ANGULAR_RADIUS, halfWidth + SOLAR_ANGULAR_RADIUS, angle);
+  const diskAngle = Math.asin(Math.min(1, ctx.source.diskRadiusKm / length(delta)));
+  const covered = 1 - smoothstep(halfWidth - diskAngle, halfWidth + diskAngle, angle);
   return 1 - covered * (1 - p.occultorTransmission);
 }
 
@@ -534,9 +550,11 @@ export function sampleSky(directionLocal, input = {}, quality = {}) {
   }
   const cloudDiffuse = cloudBoundaryRadiance(origin, direction, end.distance, ctx, nSun);
   for (let c = 0; c < 3; c++) scattered[c] += cloudDiffuse[c];
-  if (p.sunEnabled && dot(dirLocal, ctx.source.direction) >= Math.cos(SOLAR_ANGULAR_RADIUS)) {
+  const limb = Math.cos(ctx.source.angularRadiusRad);
+  if (p.sunEnabled && dot(dirLocal, ctx.source.direction) >= limb) {
+    const solidAngle = 2 * PI * (1 - limb);
     const solar = solarTransmittance(origin, ctx, nSun, true);
-    for (let c = 0; c < 3; c++) direct[c] = solar.rgb[c] / SOLAR_SOLID_ANGLE;
+    for (let c = 0; c < 3; c++) direct[c] = solar.rgb[c] / solidAngle;
   }
   return { rgb: direct.map((v, c) => v + scattered[c] + emission[c]), direct, scattered, emission,
     cloudDiffuse, normalization: NORMALIZATION };
@@ -563,6 +581,8 @@ export function evaluateModel(input = {}) {
   if (ctx.concave && p.occultor) warnings.push('Угловой экран — дополнительная явно заданная гипотеза; он ослабляет каждый луч к источнику.');
   if (p.geometry === 'inversion') warnings.push('Инверсия меняет отображаемые координаты. Свет, метрика и препятствия сохраняют внешний физический расчёт.');
   if (mu < 0.15 && p.cloudOpticalDepth > 0) warnings.push('У горизонта плоскопараллельное облачное приближение имеет ограниченную точность; сумерки считаются сферическими лучами.');
+  const orbit = concaveOrbit(p.earthRadiusKm);
+  const observerRadius = p.earthRadiusKm - p.observerAltitudeKm;
   const centrifugal = centrifugalAcceleration(p.latitudeDeg, p.rotationPeriodHours, p.earthRadiusKm);
   return {
     parameters: p, geometry: p.geometry,
@@ -589,9 +609,10 @@ export function evaluateModel(input = {}) {
       shellGravityMps2: shellGravity(Math.max(0, p.earthRadiusKm - p.observerAltitudeKm), p.earthRadiusKm, p.earthRadiusKm + 100),
       shellGravityAssumptions: 'own field of a spherically symmetric shell, empty cavity, Newton inverse-square law',
       centrifugal, latitudeDeg: p.latitudeDeg, rotationPeriodHours: p.rotationPeriodHours,
-      starCapHalfAngleDeg: Math.asin((17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      ...orbit,
+      starCapHalfAngleDeg: Math.asin(orbit.starRadiusKm / observerRadius) / DEG,
       starCapAtLegacyCameraDeg: Math.asin(17 / 23) / DEG,
-      concaveSunMinimumElevationDeg: Math.acos((0.57 * 17 / 29 * p.earthRadiusKm) / (p.earthRadiusKm - p.observerAltitudeKm)) / DEG,
+      concaveSunMinimumElevationDeg: Math.acos(orbit.orbitRadiusKm / observerRadius) / DEG,
       inversionCentre: 'rho=0 corresponds to infinite physical distance; excluded singular coordinate',
       inverseMetricFormula: 'ds = R^2/rho^2 |dy|',
       airglow: { verticalRayleigh: p.airglowRayleigh,

@@ -11,7 +11,7 @@ const state={speed:1,coupling:.6,breath:.35,projection:.22,phase:0,paused:false,
 const layers={kathara:{name:'Kathara · 12 центров',color:0x66dcff},merkaba:{name:'PCM/PKA · встречные поля',color:0xffa65c},lotus:{name:'Lotus · 24 дуги',color:0xe8a5ff},density:{name:'15D · уровни плотности',color:0x80e6a1},grid:{name:'Crystal Light Grids',color:0xe7db84},flow:{name:'Потоки · динамика',color:0x7ef8eb},cosmos:{name:'Eckasha · оболочки',color:0x8a96ff}};
 const root=new THREE.Group();scene.add(root);const objects=[];const animated=[];
 // Symbolic inward-facing terrestrial shell enclosing a star globe.
-const concaveEarth=createConcaveEarth(scene,{radius:29,starRadius:17,starCount:1000});
+const concaveEarth=createConcaveEarth(scene);
 let earthView=false;
 function line(points,color,opacity=.65,parent=root){const g=new THREE.BufferGeometry().setFromPoints(points);const m=new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false});const o=new THREE.Line(g,m);parent.add(o);return o}
 function circle(radius,y,color,opacity=.35,parent=root,orientation='horizontal'){let pts=[];for(let i=0;i<=160;i++){let a=2*Math.PI*i/160;pts.push(orientation==='horizontal'?new THREE.Vector3(radius*Math.cos(a),y,radius*Math.sin(a)):new THREE.Vector3(radius*Math.cos(a),radius*Math.sin(a),y))}return line(pts,color,opacity,parent)}
@@ -42,15 +42,29 @@ for(let i=0;i<120;i++){let a=i*Math.PI*(3-Math.sqrt(5));let h=2*(i+.5)/120-1;let
 const axes=new THREE.AxesHelper(12);axes.visible=false;scene.add(axes);
 const layDiv=document.querySelector('#layers');Object.entries(layers).forEach(([key,v])=>{let el=document.createElement('label');el.className='switch';el.innerHTML=`<input type="checkbox" checked data-layer="${key}"><span>${v.name}</span>`;layDiv.appendChild(el);el.querySelector('input').onchange=e=>v.group.visible=e.target.checked});
 const paramDef=[['speed','Угловая скорость',0,3,.05],['coupling','Коэффициент связи',0,2,.05],['breath','Амплитуда дыхания',0,1,.02],['projection','Смешение 15D→3D',0,1,.02]];for(let [key,label,min,max,step] of paramDef){let el=document.createElement('div');el.className='field';el.innerHTML=`<label>${label}<b id="v-${key}">${state[key].toFixed(2)}</b></label><input type="range" min="${min}" max="${max}" step="${step}" value="${state[key]}">`;document.querySelector('#params').appendChild(el);el.querySelector('input').oninput=e=>{state[key]=+e.target.value;el.querySelector('b').textContent=state[key].toFixed(2)}}
-const presets={earth:[],all:['kathara','merkaba','lotus','density','grid','flow','cosmos'],kathara:['kathara'],merkaba:['kathara','merkaba','flow'],lotus:['kathara','lotus','flow'],cosmos:['density','cosmos','flow'],grid:['grid','kathara']};document.querySelector('#preset').onchange=e=>{let active=presets[e.target.value];Object.entries(layers).forEach(([k,v])=>{v.group.visible=active.includes(k);document.querySelector(`[data-layer="${k}"]`).checked=v.group.visible})};
+const presets={earth:[],all:['kathara','merkaba','lotus','density','grid','flow','cosmos'],kathara:['kathara'],merkaba:['kathara','merkaba','flow'],lotus:['kathara','lotus','flow'],cosmos:['density','cosmos','flow'],grid:['grid','kathara']};document.querySelector('#preset').onchange=e=>{let active=presets[e.target.value];setEarthCamera(false);Object.entries(layers).forEach(([k,v])=>{v.group.visible=active.includes(k);document.querySelector(`[data-layer="${k}"]`).checked=v.group.visible})};
 document.querySelector('#earth-toggle').onchange=e=>concaveEarth.setVisible(e.target.checked);
 document.querySelector('#earth-opacity').oninput=e=>concaveEarth.setShellOpacity(+e.target.value);
 document.querySelector('#star-speed').oninput=e=>concaveEarth.setStarRotationSpeed(+e.target.value);
 document.querySelector('#luminaries-toggle').onchange=e=>concaveEarth.setLuminariesVisible(e.target.checked);
 document.querySelector('#sun-speed').oninput=e=>concaveEarth.setSunSpeed(+e.target.value);
 document.querySelector('#moon-speed').oninput=e=>concaveEarth.setMoonSpeed(+e.target.value);
-document.querySelector('#earth-camera').onclick=()=>{earthView=!earthView;camera.position.set(earthView?0:20,earthView?0:13,earthView?23:24);controls.target.set(0,0,0);controls.update();document.querySelector('#earth-camera').textContent=earthView?'Внешний обзор':'Внутри Земли';};
-document.querySelector('#pause').onclick=e=>{state.paused=!state.paused;e.target.textContent=state.paused?'▶ Пуск':'⏸ Пауза'};document.querySelector('#axes').onclick=()=>axes.visible=!axes.visible;document.querySelector('#reset').onclick=()=>{camera.position.set(20,13,24);controls.target.set(0,0,0);controls.update();state.phase=0};
+function setEarthCamera(inside) {
+  earthView = inside;
+  const earthOnly = document.querySelector('#preset').value === 'earth';
+  camera.fov = inside ? 138 : 55;
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.minDistance = inside ? concaveEarth.solarEnvelope + .1 : 2;
+  controls.maxDistance = inside ? concaveEarth.radius - .15 : 100;
+  if (inside) camera.position.set(0, concaveEarth.radius * .96, .01);
+  else if (earthOnly) camera.position.set(.1, 1, .52).setLength(78);
+  else camera.position.set(20, 13, 24);
+  controls.update();
+  document.querySelector('#earth-camera').textContent = inside ? 'Внешний обзор' : 'Внутри Земли';
+}
+document.querySelector('#earth-camera').onclick = () => setEarthCamera(!earthView);
+document.querySelector('#pause').onclick=e=>{state.paused=!state.paused;e.target.textContent=state.paused?'▶ Пуск':'⏸ Пауза'};document.querySelector('#axes').onclick=()=>axes.visible=!axes.visible;document.querySelector('#reset').onclick=()=>{setEarthCamera(false);state.phase=0};
 let catalog=[], catalogLimit=80;
 fetch('./data/catalog.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
  if(!Array.isArray(data)||data.some(row=>!Number.isInteger(row.id)||typeof row.name!=='string'))throw Error('Некорректный каталог');

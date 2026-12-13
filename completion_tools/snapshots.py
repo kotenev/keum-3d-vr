@@ -43,6 +43,17 @@ LATER_RETAINED_FILES = {
         "concept_engine/reconcile_sources.py",
     )
 }
+CONCAVE_ARCHIVE = "data/completion_2026-12-10/snapshots/concave-2026-12-13"
+# These paths used to be byte-identical to the live checkout. An inventory's
+# own retained copy still takes precedence (notably selector's demos/index.html).
+CONCAVE_FILES = {
+    name: CONCAVE_ARCHIVE + "/files/" + name for name in (
+        "concave_earth.js", "index.html", "src.js", "demos/index.html",
+        "demos/concave-lab.mjs", "demos/concave-physics.mjs", "labs/concave/test_physics.py",
+        "mkdocs/demos/concave-lab.html", "mkdocs/models/concave-astronomy.md",
+        "mkdocs/models/concave-earth.md", "mkdocs/models/concave-laboratory.md",
+    )
+}
 
 
 def require(condition, message):
@@ -137,6 +148,8 @@ def original_bytes(scope, row, root=ROOT):
         name = (PACKAGE / "snapshots" / scope / "files" / name).as_posix()
     elif name in LATER_RETAINED_FILES:
         name = LATER_RETAINED_FILES[name]
+    elif name in CONCAVE_FILES:
+        name = CONCAVE_FILES[name]
     raw = safe_file(root, name).read_bytes()
     require(len(raw) == row["size"] and sha256(raw) == row["sha256"] and
             git_hash("blob", raw) == row["blob"], "historical file bytes changed: " + row["path"])

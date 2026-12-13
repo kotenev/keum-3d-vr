@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <title>Звёздный глобус · Concave Earth · KEUM</title>
+  <link rel="stylesheet" href="./star-globe.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark" aria-hidden="true">✧</span> KEUM <span class="divider">/</span> <span>Concave Earth</span></div><a href="../">← К атласу</a></header>
+  <main>
+    <h1>Звёздный глобус</h1>
+    <p class="intro">5 044 звезды XHIP и 88 созвездий. Луна и Солнце между звёздами и хрустальной сферой. Рельеф по SRTM15+.</p>
+    <div class="workspace">
+      <section class="viewer" aria-label="Трёхмерная сцена">
+        <div id="viewport"><canvas tabindex="0" aria-label="Вращайте вид перетаскиванием или стрелками. Колесо меняет масштаб."></canvas>
+          <div class="view-label" id="view-label">Внешний обзор</div>
+          <p id="error" role="alert" hidden></p>
+          <div class="legend"><span id="shell-key">Земная оболочка</span><span>Звёздная сфера</span><span id="equator-key">Экватор глобуса</span><span id="orbit-key">Орбита Солнца</span></div>
+        </div>
+        <div class="playback">
+          <button type="button" id="play" aria-label="Приостановить вращение"><span id="play-icon" aria-hidden="true">Ⅱ</span> <span id="play-text">Пауза</span></button>
+          <div class="phase"><label for="phase">Угол поворота</label><input id="phase" type="range" min="0" max="359.9" step="0.1" value="0" aria-label="Угол поворота в градусах"></div>
+          <span class="angle" id="phase-value">0,0°</span>
+        </div>
+      </section>
+      <aside>
+        <h2>Наблюдатель</h2>
+        <fieldset class="cameras"><legend class="sr">Положение наблюдателя</legend>
+          <label><input name="camera" type="radio" value="outside" checked><span>Снаружи</span></label>
+          <label><input name="camera" type="radio" value="inside"><span>У поверхности</span></label>
+        </fieldset>
+        <p id="camera-hint">Оболочка и глобус видны целиком. Вращайте сцену мышью или касанием.</p>
+        <hr>
+        <h2>Вращение</h2>
+        <div class="setting"><label for="tilt">Наклон оси</label><output for="tilt" id="tilt-value">20°</output>
+          <input id="tilt" type="range" min="-60" max="60" step="1" value="20"></div>
+        <div class="setting"><label for="speed">Скорость</label><output for="speed" id="speed-value">4 °/с</output>
+          <input id="speed" type="range" min="-16" max="16" step="1" value="4"></div>
+        <hr>
+        <h2>Слои глобуса</h2>
+        <label class="layer"><input type="checkbox" id="shell" checked> Земная оболочка</label>
+        <label class="layer"><input type="checkbox" id="grid" checked> Координатная сетка</label>
+        <label class="layer"><input type="checkbox" id="patterns" checked> Линии созвездий</label>
+        <label class="layer"><input type="checkbox" id="crystal" checked> Хрустальная сфера</label>
+        <label class="layer"><input type="checkbox" id="lights" checked> Солнце и Луна</label>
+        <p><a href="./solar-orbit.html" style="color: var(--accent)">Солнце и Луна · симуляция орбит →</a></p>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./star-globe.mjs"></script>
+</body>
+</html>

@@ -114,8 +114,46 @@ console.log(JSON.stringify(Array.from({length:73},(_,i)=>p.sourceGeometry({geome
 """)
         for sun in result:
             self.assertGreater(sun["direction"][1], 0)
-            self.assertGreater(sun["elevationDeg"], 70)
+            self.assertAlmostEqual(math.hypot(*sun["position"]), 6371 * 23 / 29)
+            self.assertAlmostEqual(sun["diskRadiusKm"], 37.7883067403)
+            self.assertAlmostEqual(math.sin(sun["angularRadiusRad"]) * sun["distanceKm"],
+                                   sun["diskRadiusKm"])
+            self.assertGreaterEqual(sun["elevationDeg"], math.degrees(math.acos(6371 * 23 / 29 / 6370.998)))
             self.assertTrue(sun["aboveHorizon"])
+
+    def test_orbit_diagnostics_and_vacuum_irradiance(self):
+        cases = self.run_kernel("""
+console.log(JSON.stringify([0,90,270].map(orbitalPhaseDeg=>p.evaluateModel({
+  geometry:'concave', orbitalPhaseDeg, earthRadiusKm:5000, observerAltitudeKm:3,
+  rayleighScale:0, aerosolScale:0, cloudOpticalDepth:0, airglowRayleigh:0
+}))));
+""")
+        a = 5000 * 23 / 29
+        for phase, case in zip((0, 90, 270), cases):
+            d2 = 4997**2 + a**2 - 2*4997*a*math.sin(math.radians(phase))*math.sin(.08)
+            self.assertAlmostEqual(case["sun"]["distanceKm"], math.sqrt(d2))
+            self.assertAlmostEqual(case["illumination"]["directBeamMean"], (5000**2+a**2)/d2)
+            self.assertAlmostEqual(case["diagnostics"]["concaveSunMinimumElevationDeg"],
+                                   math.degrees(math.acos(a / 4997)))
+
+    def test_fixed_disk_changes_limb_and_normalization(self):
+        cases = self.run_kernel("""
+const angles = [90, 270].map(orbitalPhaseDeg => {
+  const ctx = p.createModelContext({geometry:'concave', orbitalPhaseDeg,
+    rayleighScale:0, aerosolScale:0, cloudOpticalDepth:0, airglowRayleigh:0});
+  const [x,y,z] = ctx.source.direction;
+  const offset = .00465;
+  const edge = [Math.sin(offset), y*Math.cos(offset), z*Math.cos(offset)];
+  return {limb:p.sampleSky(edge,ctx).direct[0], center:p.sampleSky([x,y,z],ctx).direct[0],
+    angle:ctx.source.angularRadiusRad, beam:p.solarTransmittance(ctx.observer,ctx).rgb[0]};
+});
+console.log(JSON.stringify(angles));
+""")
+        self.assertGreater(cases[0]["limb"], 0)
+        self.assertEqual(cases[1]["limb"], 0)
+        for case in cases:
+            omega = 2 * math.pi * (1 - math.cos(case["angle"]))
+            self.assertAlmostEqual(case["center"] * omega, case["beam"], places=9)
 
     def test_explicit_occultor_changes_each_source_ray(self):
         result = self.run_kernel("""

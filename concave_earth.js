@@ -1,93 +1,293 @@
 import * as THREE from 'three';
+import {createTerrain} from './demos/terrain.mjs';
+import {stars, patterns} from './demos/atlas-data.mjs';
+import {lunarData} from './demos/lunar-data.mjs';
+import {DEFAULTS, SCENE_RADII, sourceGeometry} from './demos/concave-physics.mjs';
 
 /**
  * Symbolic concave-Earth visualization. NOT a geophysical model.
  * A globe of stars is placed INSIDE a hollow inward-facing terrestrial shell.
- * Deterministic seeded points and constellation connections.
+ * XHIP catalogue and D3-Celestial constellation segments in equatorial coordinates.
  */
-export function createConcaveEarth(scene,{radius=27,starRadius=12,starCount=850,seed=20261111}={}){
-  if(!(radius>starRadius+2))throw new Error('Earth shell must enclose star globe');
+export function createConcaveEarth(scene,{radius=SCENE_RADII.earth,starRadius=radius*SCENE_RADII.stars/SCENE_RADII.earth,starCount=stars.length}={}){
+  const kmToScene = radius / DEFAULTS.earthRadiusKm;
+  const sunRadius = 1.25, coronaRadius = 1.5 * sunRadius;
+  const moonRadius = .78;
+  const gap = (radius - starRadius) / 4;
+  const moonOrbit = starRadius + gap, crystalRadius = radius - gap;
+  const lunarDisk = lunarData.radiusKm * kmToScene;
+  function solarAt(degrees) {
+    return sourceGeometry({geometry: 'concave', orbitalPhaseDeg: degrees}, starRadius / kmToScene);
+  }
+  const initialSun = solarAt(0);
+  const sunOrbit = initialSun.orbitRadiusKm * kmToScene;
+  const envelope = Math.max(coronaRadius, initialSun.diskRadiusKm * kmToScene);
+  const moonEnvelope = Math.max(moonRadius, lunarDisk);
+  if (!(starRadius < moonOrbit - moonEnvelope && moonOrbit + moonEnvelope < sunOrbit - envelope &&
+        sunOrbit + envelope < crystalRadius && crystalRadius < radius)) {
+    throw new RangeError('Insufficient clearance between the stars, Moon, Sun and crystal sphere');
+  }
   const earth=new THREE.Group();earth.name='Concave Earth (symbolic)';scene.add(earth);
   const shell=new THREE.Group();earth.add(shell);
-  const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#0c304b';ctx.fillRect(0,0,2048,1024);
-  // Abstract land masses, deliberately NOT a geographically accurate Earth map.
-  const polygons=[
-    [[.06,.22],[.18,.16],[.26,.28],[.22,.43],[.16,.50],[.10,.42]],
-    [[.25,.53],[.33,.50],[.38,.62],[.33,.86],[.29,.91],[.26,.74]],
-    [[.43,.23],[.54,.18],[.61,.30],[.56,.47],[.50,.48],[.46,.38]],
-    [[.49,.50],[.57,.47],[.62,.62],[.57,.82],[.53,.88],[.49,.69]],
-    [[.62,.22],[.80,.19],[.89,.32],[.85,.46],[.73,.52],[.64,.42]],
-    [[.82,.66],[.92,.63],[.95,.76],[.88,.84],[.81,.75]]
-  ];
-  for(const poly of polygons){ctx.beginPath();poly.forEach(([u,v],i)=>i?ctx.lineTo(u*2048,v*1024):ctx.moveTo(u*2048,v*1024));ctx.closePath();ctx.fillStyle='#28635d';ctx.fill();ctx.strokeStyle='#76b09b';ctx.lineWidth=3;ctx.stroke();}
-  ctx.strokeStyle='#4e8ea0';ctx.lineWidth=1;
-  for(let lat=-75;lat<=75;lat+=15){let y=(90-lat)/180*1024;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(2048,y);ctx.stroke();}
-  for(let lon=0;lon<360;lon+=15){let x=lon/360*2048;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1024);ctx.stroke();}
-  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
-  const surface=new THREE.Mesh(new THREE.SphereGeometry(radius,96,64),new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide,transparent:true,opacity:.33,depthWrite:false}));shell.add(surface);
-  const wire=new THREE.Mesh(new THREE.SphereGeometry(radius-.06,48,24),new THREE.MeshBasicMaterial({color:0x54bed1,wireframe:true,side:THREE.BackSide,transparent:true,opacity:.08,depthWrite:false}));shell.add(wire);
-  const boundary=new THREE.Mesh(new THREE.SphereGeometry(radius,48,24),new THREE.MeshBasicMaterial({color:0x153d52,wireframe:true,transparent:true,opacity:.045,depthWrite:false}));shell.add(boundary);
-  // Inward-facing celestial globe; stars distributed on a spherical surface.
-  const sky=new THREE.Group();sky.name='Star Globe';earth.add(sky);
-  let s=seed>>>0;const rand=()=>{s=(1664525*s+1013904223)>>>0;return s/4294967296;};
-  const positions=new Float32Array(starCount*3),colors=new Float32Array(starCount*3),sizes=[];
-  const color=new THREE.Color();
-  for(let i=0;i<starCount;i++){
-    const z=2*(i+.5)/starCount-1,phi=(i*2.399963229728653+rand()*.12),r=Math.sqrt(1-z*z);
-    positions[3*i]=starRadius*r*Math.cos(phi);positions[3*i+1]=starRadius*z;positions[3*i+2]=starRadius*r*Math.sin(phi);
-    const temperature=rand();color.setHSL(temperature<.2?.08:.57,.25+rand()*.28,.62+rand()*.35);
-    colors[3*i]=color.r;colors[3*i+1]=color.g;colors[3*i+2]=color.b;
-    sizes.push(.035+rand()*.09);
+  const {surface, texture: tex, setReliefScale} = createTerrain(radius, kmToScene);
+  shell.add(surface);
+  // Edge light makes the two concentric surfaces legible through one another.
+  function rim(r, tint, opacity) {
+    return new THREE.Mesh(new THREE.SphereGeometry(r, 96, 64), new THREE.ShaderMaterial({
+      uniforms: {tint: {value: new THREE.Color(tint)}, opacity: {value: opacity}},
+      transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec3 normalView;
+        varying vec3 positionView;
+        void main() {
+          vec4 p = modelViewMatrix * vec4(position, 1.);
+          normalView = normalMatrix * normal;
+          positionView = p.xyz;
+          gl_Position = projectionMatrix * p;
+        }`,
+      fragmentShader: `
+        uniform vec3 tint;
+        uniform float opacity;
+        varying vec3 normalView;
+        varying vec3 positionView;
+        void main() {
+          float incidence = abs(dot(normalize(normalView), normalize(positionView)));
+          gl_FragColor = vec4(tint, opacity * pow(1. - incidence, 3.));
+          #include <colorspace_fragment>
+        }`
+    }));
   }
-  const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.BufferAttribute(positions,3));geom.setAttribute('color',new THREE.BufferAttribute(colors,3));
-  const points=new THREE.Points(geom,new THREE.PointsMaterial({size:.13,vertexColors:true,transparent:true,opacity:.96,sizeAttenuation:true,depthWrite:false}));sky.add(points);
-  // Constellation arcs: selected nearby stars are joined by short chords.
-  const segments=[];for(let i=0;i<Math.min(starCount-7,160);i+=2){
-    const j=i+3+(i%5),a=new THREE.Vector3(positions[i*3],positions[i*3+1],positions[i*3+2]),b=new THREE.Vector3(positions[j*3],positions[j*3+1],positions[j*3+2]);
-    if(a.distanceTo(b)<5.3)segments.push(a,b);
+  const shellRim = rim(radius, 0x5caeae, .33);
+  shell.add(shellRim);
+  const crystal = rim(crystalRadius, 0xc3acff, .78);
+  crystal.name = 'Crystal sphere (hypothesis)';
+  earth.add(crystal);
+  const sky = new THREE.Group();
+  sky.name = 'Star Globe';
+  sky.rotation.order = 'ZXY'; // Tilt the polar axis, then spin about local Y.
+  earth.add(sky);
+  sky.add(rim(starRadius, 0x85a9ed, .48));
+  function equatorial(ra, dec) {
+    const a = THREE.MathUtils.degToRad(ra), d = THREE.MathUtils.degToRad(dec);
+    return new THREE.Vector3(Math.cos(d)*Math.cos(a), Math.sin(d), -Math.cos(d)*Math.sin(a))
+      .multiplyScalar(starRadius);
   }
-  const constellations=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segments),new THREE.LineBasicMaterial({color:0x9eb7ff,transparent:true,opacity:.22,depthWrite:false}));sky.add(constellations);
-  const equator=new THREE.Group();sky.add(equator);
-  for(const theta of [Math.PI/2,Math.PI/3,2*Math.PI/3]){
-    const curve=[];for(let k=0;k<=180;k++){const p=k*Math.PI*2/180;curve.push(new THREE.Vector3(starRadius*Math.sin(theta)*Math.cos(p),starRadius*Math.cos(theta),starRadius*Math.sin(theta)*Math.sin(p)));}
-    equator.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve),new THREE.LineBasicMaterial({color:0xb6a4ff,transparent:true,opacity:.23,depthWrite:false})));
+  const groups = Array.from({length: 4}, () => ({positions: [], colors: []}));
+  const color = new THREE.Color();
+  for (const [, ra, dec, mag, bv] of stars.slice(0, starCount)) {
+    const star = equatorial(ra, dec);
+    const group = groups[mag < 1.6 ? 3 : mag < 3 ? 2 : mag < 4.5 ? 1 : 0];
+    color.set(0xa6c9ff).lerp(new THREE.Color(0xffffff), THREE.MathUtils.clamp((bv+.3)/.8, 0, 1));
+    color.lerp(new THREE.Color(0xffaf69), THREE.MathUtils.clamp((bv-.5)/1.3, 0, 1));
+    color.multiplyScalar(THREE.MathUtils.clamp(1.25 - .15*mag, .3, 1));
+    group.positions.push(star.x, star.y, star.z);
+    group.colors.push(color.r, color.g, color.b);
   }
+  const dot = document.createElement('canvas');
+  dot.width = dot.height = 32;
+  const brush = dot.getContext('2d');
+  const halo = brush.createRadialGradient(16, 16, 0, 16, 16, 16);
+  halo.addColorStop(0, 'white');
+  halo.addColorStop(.28, 'white');
+  halo.addColorStop(.50, 'rgba(255,255,255,.48)');
+  halo.addColorStop(1, 'rgba(255,255,255,0)');
+  brush.fillStyle = halo;
+  brush.fillRect(0, 0, 32, 32);
+  const sprite = new THREE.CanvasTexture(dot);
+  const starMaterials = [];
+  for (const [index, group] of groups.entries()) {
+    const size = [.34, .54, .82, 1.25][index];
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(group.positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(group.colors, 3));
+    const material = new THREE.PointsMaterial({
+      map: sprite, size, vertexColors: true, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    starMaterials.push({material, size});
+    sky.add(new THREE.Points(geometry, material));
+  }
+
+  const segments = [];
+  for (const [, lines] of patterns) {
+    for (const line of lines) {
+      for (let i = 1; i < line.length; i++) {
+        const a = equatorial(...line[i-1]), b = equatorial(...line[i]);
+        const parts = Math.ceil(a.angleTo(b) / .04);
+        let last = a;
+        for (let j = 1; j <= parts; j++) {
+          const next = a.clone().lerp(b, j / parts).setLength(starRadius);
+          segments.push(last, next);
+          last = next;
+        }
+      }
+    }
+  }
+  const constellations = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segments),
+    new THREE.LineBasicMaterial({color: 0xb5d2ff, transparent: true, opacity: .29, depthWrite: false}));
+  sky.add(constellations);
+
+  const grid = new THREE.Group();
+  sky.add(grid);
+  function guide(vertices, color, opacity) {
+    grid.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(vertices),
+      new THREE.LineBasicMaterial({color, transparent: true, opacity, depthWrite: false})));
+  }
+  for (const latitude of [-60, -30, 0, 30, 60]) {
+    const angle = THREE.MathUtils.degToRad(latitude);
+    const ring = starRadius * Math.cos(angle);
+    const vertices = [];
+    for (let k = 0; k <= 128; k++) {
+      const t = k * Math.PI / 64;
+      vertices.push(new THREE.Vector3(ring * Math.cos(t), starRadius * Math.sin(angle), ring * Math.sin(t)));
+    }
+    guide(vertices, latitude === 0 ? 0x92beff : 0x9bbafa, latitude === 0 ? .9 : .25);
+  }
+  for (let i = 0; i < 6; i++) {
+    const longitude = i * Math.PI / 6;
+    const vertices = [];
+    for (let k = 0; k <= 128; k++) {
+      const t = k * Math.PI / 64;
+      vertices.push(new THREE.Vector3(starRadius * Math.cos(t) * Math.cos(longitude),
+        starRadius * Math.sin(t), starRadius * Math.cos(t) * Math.sin(longitude)));
+    }
+    guide(vertices, 0x9bbafa, .22);
+  }
+  const pole = Math.min(starRadius * 1.16, (radius + starRadius) / 2);
+  guide([new THREE.Vector3(0, -pole, 0), new THREE.Vector3(0, pole, 0)], 0xf3bd7a, .60);
   const core=new THREE.Mesh(new THREE.SphereGeometry(.65,24,16),new THREE.MeshBasicMaterial({color:0xffdca4,transparent:true,opacity:.25,depthWrite:false}));sky.add(core);
   // Sun and Moon: symbolic local luminaries, both strictly INSIDE the concave shell.
-  // Their orbital radii are less than the star-globe radius, with a tilted lunar path.
+  // Both tracks lie outside the stars and inside the crystal sphere.
   const luminaries=new THREE.Group();luminaries.name='Sun and Moon';earth.add(luminaries);
-  const sunRadius=1.25,moonRadius=.78,sunOrbit=starRadius*.57,moonOrbit=starRadius*.79;
   const sun=new THREE.Group();sun.name='Sun';luminaries.add(sun);
-  const sunBody=new THREE.Mesh(new THREE.SphereGeometry(sunRadius,40,28),new THREE.MeshBasicMaterial({color:0xffd36a}));sun.add(sunBody);
-  const corona=new THREE.Mesh(new THREE.SphereGeometry(sunRadius*1.5,32,24),new THREE.MeshBasicMaterial({color:0xffae3b,transparent:true,opacity:.17,depthWrite:false}));sun.add(corona);
-  const sunlight=new THREE.PointLight(0xffd79a,15,starRadius*2,1.5);sun.add(sunlight);
+  const sunBody=new THREE.Mesh(new THREE.SphereGeometry(sunRadius,40,28),new THREE.MeshBasicMaterial({color:0xffd36a,fog:false}));sun.add(sunBody);
+  const corona=new THREE.Mesh(new THREE.SphereGeometry(coronaRadius,32,24),new THREE.MeshBasicMaterial({color:0xffae3b,fog:false,transparent:true,opacity:.17,depthWrite:false}));sun.add(corona);
+  const sunlight=new THREE.PointLight(0xffd79a,35,2*radius,1.5);sun.add(sunlight);
   const moon=new THREE.Group();moon.name='Moon';luminaries.add(moon);
-  const moonBody=new THREE.Mesh(new THREE.SphereGeometry(moonRadius,32,24),new THREE.MeshStandardMaterial({color:0xcbd2db,roughness:.95,metalness:0,emissive:0x202a40,emissiveIntensity:.12}));moon.add(moonBody);
-  // Explicit illumination: a terminator becomes visible as Sun and Moon move.
-  const moonFill=new THREE.AmbientLight(0x63718a,.16);moon.add(moonFill);
-  function orbitLine(r,tilt,color){
-    const pts=[];for(let k=0;k<=192;k++){const a=k*Math.PI*2/192;pts.push(new THREE.Vector3(r*Math.cos(a),r*Math.sin(a)*Math.sin(tilt),r*Math.sin(a)*Math.cos(tilt)));}
-    const obj=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:true,opacity:.32,depthWrite:false}));luminaries.add(obj);return obj;
+  // Keep the terminator legible through the transparent globe in both camera modes.
+  const toSun = new THREE.Vector3();
+  const moonBody = new THREE.Mesh(new THREE.SphereGeometry(moonRadius, 48, 32),
+    new THREE.ShaderMaterial({
+      uniforms: {toSun: {value: toSun}},
+      vertexShader: `
+        varying vec3 n;
+        void main() {
+          n = normal;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        }`,
+      fragmentShader: `
+        varying vec3 n;
+        uniform vec3 toSun;
+        void main() {
+          float day = smoothstep(-.012, .012, dot(normalize(n), toSun));
+          gl_FragColor = vec4(mix(vec3(.066,.123,.22), vec3(.79,.88,1.), day), 1.);
+          #include <colorspace_fragment>
+        }`
+    }));
+  moon.add(moonBody);
+  function orbitLine(points, color) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({color, transparent: true, opacity: .58, depthWrite: false}));
+    luminaries.add(line);
+    return line;
   }
-  const sunPath=orbitLine(sunOrbit,.08,0xffc66b),moonPath=orbitLine(moonOrbit,.34,0xb2c8e7);
-  let sunPhase=.4,moonPhase=2.5,sunSpeed=.035,moonSpeed=.065;
-  function positionLuminaries(){
-    sun.position.set(sunOrbit*Math.cos(sunPhase),sunOrbit*Math.sin(sunPhase)*Math.sin(.08),sunOrbit*Math.sin(sunPhase)*Math.cos(.08));
-    moon.position.set(moonOrbit*Math.cos(moonPhase),moonOrbit*Math.sin(moonPhase)*Math.sin(.34),moonOrbit*Math.sin(moonPhase)*Math.cos(.34));
+  const sunTrack = [], moonTrack = [];
+  function lunarPoint(phase, target) {
+    return target.set(moonOrbit * Math.cos(phase), moonOrbit * Math.sin(phase) * Math.sin(lunarData.tiltRad),
+      moonOrbit * Math.sin(phase) * Math.cos(lunarData.tiltRad));
   }
-  positionLuminaries();
+  for (let k = 0; k <= 192; k++) {
+    sunTrack.push(new THREE.Vector3().fromArray(solarAt(360 * k / 192).position).multiplyScalar(kmToScene));
+    moonTrack.push(lunarPoint(2 * Math.PI * k / 192, new THREE.Vector3()));
+  }
+  const sunPath = orbitLine(sunTrack, 0xffc66b);
+  sunPath.material.opacity = .92;
+  sunPath.material.fog = false;
+  const moonPath = orbitLine(moonTrack, 0xb2c8e7);
+  let sunPhase, solarGeometry, angularDisk = false;
+  let moonPhase = 2.5, sunSpeed = .035, moonSpeed = .065;
+  const observer = new THREE.Vector3().fromArray(initialSun.observer).multiplyScalar(kmToScene);
+  function setMoonPhase(radians) {
+    moonPhase = THREE.MathUtils.euclideanModulo(radians, 2 * Math.PI);
+    lunarPoint(moonPhase, moon.position);
+    toSun.subVectors(sun.position, moon.position).normalize();
+  }
+  function sizeSun() {
+    const diskRadius = solarGeometry.diskRadiusKm * kmToScene;
+    sunBody.scale.setScalar(angularDisk ? diskRadius / sunRadius : 1);
+    corona.visible = !angularDisk;
+  }
+  function setSunPhase(radians) {
+    sunPhase = THREE.MathUtils.euclideanModulo(radians, 2 * Math.PI);
+    solarGeometry = solarAt(THREE.MathUtils.radToDeg(sunPhase));
+    sun.position.fromArray(solarGeometry.position).multiplyScalar(kmToScene);
+    sizeSun();
+    toSun.subVectors(sun.position, moon.position).normalize();
+  }
+  setSunPhase(0);
+  setMoonPhase(moonPhase);
   let enabled=true,rotationSpeed=.012;
   return {
-    earth,shell,sky,sun,moon,luminaries,radius,starRadius,
+    earth,shell,sky,sun,sunBody,sunPath,moon,moonBody,moonPath,luminaries,radius,starRadius,kmToScene,
+    crystal, crystalRadius, moonOrbit, surface, constellations, setReliefScale,
+    solarEnvelope: crystalRadius,
+    get solarGeometry() { return solarGeometry; },
+    get solarDiskRadiusKm() { return solarGeometry.diskRadiusKm; },
+    get sunPhase() { return sunPhase; },
+    get moonPhase() { return moonPhase; },
+    get lunarGeometry() {
+      const toObserver = observer.clone().sub(moon.position);
+      const distanceKm = toObserver.length() / kmToScene;
+      toObserver.normalize();
+      return {
+        distanceKm,
+        angularRadiusRad: Math.asin(lunarData.radiusKm / distanceKm),
+        elevationDeg: THREE.MathUtils.radToDeg(Math.asin(toObserver.y)),
+        illuminated: THREE.MathUtils.clamp((1 + toObserver.dot(toSun)) / 2, 0, 1)
+      };
+    },
+    setSunPhase,
+    setMoonPhase,
+    setAngularDisks(value) {
+      angularDisk = value;
+      moonBody.scale.setScalar(value ? lunarDisk / moonRadius : 1);
+      sizeSun();
+      for (const {material, size} of starMaterials) material.size = size * (value ? .28 : 1);
+    },
+    setPathsVisible(value) {
+      sunPath.visible = value;
+      moonPath.visible = value && moon.visible;
+    },
+    setMoonVisible(value) {
+      moon.visible = value;
+      moonPath.visible = value && sunPath.visible;
+    },
     get visible(){return enabled;},
     setVisible(v){enabled=!!v;earth.visible=enabled;},
-    setShellOpacity(v){surface.material.opacity=THREE.MathUtils.clamp(v,0,.85);},
+    setShellOpacity(v){surface.material.opacity=THREE.MathUtils.clamp(v,0,.85);shellRim.material.uniforms.opacity.value=surface.material.opacity;},
     setStarRotationSpeed(v){rotationSpeed=Number(v)||0;},
+    get starPhase(){return sky.rotation.y;},
+    setStarPhase(radians){sky.rotation.y=THREE.MathUtils.euclideanModulo(radians,2*Math.PI);},
+    setAxialTilt(radians){sky.rotation.z=radians;},
+    setGridVisible(v){grid.visible=!!v;},
+    setConstellationsVisible(v){constellations.visible=!!v;},
     setLuminariesVisible(v){luminaries.visible=!!v;},
     setSunSpeed(v){sunSpeed=THREE.MathUtils.clamp(Number(v)||0,0,.2);},
-    setMoonSpeed(v){moonSpeed=THREE.MathUtils.clamp(Number(v)||0,0,.2);},
-    update(dt){if(enabled){sky.rotation.y+=rotationSpeed*dt;sunPhase+=sunSpeed*dt;moonPhase+=moonSpeed*dt;positionLuminaries();}},
-    dispose(){scene.remove(earth);tex.dispose();surface.geometry.dispose();surface.material.dispose();wire.geometry.dispose();wire.material.dispose();boundary.geometry.dispose();boundary.material.dispose();geom.dispose();points.material.dispose();constellations.geometry.dispose();constellations.material.dispose();sunBody.geometry.dispose();sunBody.material.dispose();corona.geometry.dispose();corona.material.dispose();moonBody.geometry.dispose();moonBody.material.dispose();sunPath.geometry.dispose();sunPath.material.dispose();moonPath.geometry.dispose();moonPath.material.dispose();}
+    setMoonSpeed(v){moonSpeed=THREE.MathUtils.clamp(Number(v)||0,0,.4);},
+    update(dt) {
+      if (!enabled || dt === 0) return;
+      sky.rotation.y = THREE.MathUtils.euclideanModulo(sky.rotation.y + rotationSpeed * dt, 2 * Math.PI);
+      if (sunSpeed) setSunPhase(sunPhase + sunSpeed * dt);
+      if (moonSpeed) setMoonPhase(moonPhase + moonSpeed * dt);
+    },
+    dispose(){
+      earth.removeFromParent();
+      earth.traverse(object => {
+        object.geometry?.dispose();
+        object.material?.dispose();
+      });
+      tex.dispose();
+      sprite.dispose();
+    }
   };
 }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEUM · Лазерная дальнометрия Луны</title>
+<style>
+:root{color-scheme:dark;--bg:#08111a;--panel:#0d1b28;--text:#f2f6f7;--faint:#a5bbcb;--line:#25394a;--mint:#74e5c4;--gold:#ffbf77;--blue:#85b9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1280px,96%);margin:0 auto 50px;padding:0 12px}header,.row,.tools,.legend,.bar,nav,.right,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.bar{justify-content:space-between}header{padding:21px 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:12px;letter-spacing:3.5px;font-weight:750}.logo svg{width:37px}.small,small,.over{font-size:12px;color:var(--faint)}.over{font-weight:600;letter-spacing:1.55px;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,39px);line-height:1.16;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.3px}h3{font-size:16px}
+h1+p,.sub{color:var(--faint);font-size:14px;margin:6px 0 0}.mint{color:var(--mint)}.gold{color:var(--gold)}
+button,select{font:inherit;font-size:13px;border:1px solid #33495b;border-radius:8px;color:var(--text);padding:9px 13px;background:#142637;cursor:pointer;min-height:36px}
+select{max-width:100%;padding-right:7px}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{border:0;background:var(--mint);color:#08241f;font-weight:700}.primary:hover{background:#aaf6da}
+nav{gap:2px;padding:4px;background:#091622;border:1px solid var(--line);border-radius:11px}nav button{background:transparent;border:none;color:var(--faint);padding:8px 13px}
+nav button.active{background:#214342;color:#a4f5d9}.workspace{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;margin:20px 0 16px}
+.panel{border-radius:16px;border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}
+.scene{padding:0;overflow:hidden;background:radial-gradient(ellipse at 42% 38%,#142c41 0,#091420 59%,#060f18 100%);display:flex;flex-direction:column}
+.scene .bar{padding:16px 19px 0}.space{position:relative;min-height:340px;flex:1}
+#orbit{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}#orbit:active{cursor:grabbing}
+.legend{gap:14px;font-size:12px;color:var(--faint)}.legend span:before{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;content:"";margin-right:6px}
+.legend span:nth-child(2):before{background:var(--gold)}
+.bottom{padding:0 18px 16px}.bottom p{margin:8px 0 13px;min-height:34px}.controls{gap:8px}input[type=range]{accent-color:var(--mint);flex:1;min-width:65px;cursor:pointer}
+#time{min-width:93px;text-align:right;font-size:13px;font-family:monospace}
+#date{margin:11px 0 2px;font-size:20px;font-weight:650}#site{font-size:13px;color:var(--mint)}#range{font-size:clamp(25px,2.1vw,33px);font-weight:600;letter-spacing:-.6px}
+.hero{margin:17px 0 12px;padding:12px 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metric{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;font-size:13px;color:var(--faint)}
+.metric b{color:var(--text);font-weight:550;text-align:right}.metric .mint{color:var(--mint);font-size:16px}details{margin-top:11px;color:var(--faint);font-size:13px}summary{cursor:pointer;color:var(--blue)}details p{margin:8px 0}
+#flag{color:var(--gold);font-size:13px}#id{font-family:monospace;letter-spacing:.5px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:12px;margin:15px 0}
+label{color:var(--faint);font-size:12px}label select{margin-top:5px;width:100%}
+#chart{display:block;width:100%;height:194px;cursor:crosshair;touch-action:pan-y}#stats{font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+#stats b{font-weight:600;color:var(--mint)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.pair p{margin:9px 0;color:var(--faint);font-size:14px}.pair select{margin-top:12px}.pair button{font-size:12px}
+a{color:var(--mint);text-underline-offset:3px}.foot{line-height:1.8;font-size:13px;margin:15px 0;color:var(--faint)}
+#comparison{margin-top:14px}.pale{color:var(--faint)}.compact{padding:6px 11px;font-size:12px;min-height:31px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr 320px}.panel:not(.scene){padding:15px}main{padding:0}.space{min-height:300px}nav button{padding:7px 10px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.workspace,.pair{grid-template-columns:minmax(0,1fr)}main{width:94%}header{margin-bottom:16px;padding:12px 0}.space{min-height:300px}.over{letter-spacing:1px;font-size:11px}.row nav{margin-top:4px}nav button{font-size:12px}.filters{gap:7px}#stats{font-size:12px;gap:10px}#date{font-size:18px}.bottom,.scene .bar{padding-left:12px;padding-right:12px}.controls button{font-size:12px;padding:7px}.scene .legend{gap:9px}#time{min-width:66px}.small{font-size:11.5px}h2{font-size:18px}button,select{padding:8px 9px}}
+</style></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 42 36" fill="none" stroke="#74e5c4" stroke-width="1.6"><circle cx="21" cy="18" r="13"/><ellipse cx="21" cy="18" rx="21" ry="6" transform="rotate(-32 21 18)"/><circle cx="33" cy="5" r="3" fill="#ffbf77" stroke="none"/></svg>KEUM <span class="over"> / &nbsp; LLR 02</span></div>
+<div class="tools"><span class="small">4 388 наблюдений · 2006–2026</span><button id="export" class="compact">↓ Выгрузить CSV</button></div></header>
+<div class="row"><div><h1>Лазерная дальнометрия Луны</h1><p>Отправка, отражение и приём сигнала по эфемериде DE421</p></div>
+<nav aria-label="Вид траектории"><button data-mode="space" class="active">Орбита</button><button data-mode="keum">Проекция KEUM</button><button data-mode="old">Круг 20/29</button></nav></div>
+<div class="workspace">
+<section class="panel scene"><div class="bar"><div class="legend"><span id="tracklabel">Траектория за 28 суток</span><span id="raylabel">Сигнал</span></div>
+<button id="reset" class="compact">Сбросить вид</button></div>
+<div class="space"><canvas id="orbit" aria-label="Трёхмерная схема орбиты. Поворот мышью или стрелками." tabindex="0"></canvas></div>
+<div class="bottom"><div class="controls"><button id="pulse" class="primary">▶ Импульс</button><input id="scrub" aria-label="Положение импульса на пути" type="range" min="0" max="1000" value="0"><span id="time"></span></div><p class="small" id="caption"></p>
+<div class="controls"><button id="prev" aria-label="Предыдущая точка">←</button><input id="event" aria-label="Номер наблюдения" type="range" min="0" max="1529" value="0"><button id="next" aria-label="Следующая точка">→</button><span id="counter" class="small"></span></div></div></section>
+<section class="panel" id="readout"><div class="row"><span class="over">Нормальная точка</span><span class="small" id="id"></span></div>
+<div id="date"></div><div id="site"></div><div id="flag"></div>
+<div class="hero"><span class="small">Наблюдаемая дальность до отражателя</span><div id="range"></div><div class="small" id="tof"></div></div>
+<div id="values"></div><details><summary>Из чего складывается время</summary><div id="terms"></div><p>Поправки даны в метрах эквивалентной дальности. В анимации показана геометрическая часть пути. Положение станции при приёме отличается от положения при отправке.</p></details>
+</section></div>
+<section class="panel"><div class="row"><h2>Измерение минус расчёт</h2><div id="stats"></div></div>
+<div class="filters">
+<label>Выборка<select id="subset"><option value="late">APOLLO · 2016–2020</option><option value="early">APOLLO · 2006–2015</option><option value="apollo">APOLLO · все годы</option><option value="edc">EDC · 2026 · основные</option><option value="flagged">EDC · отдельно</option></select></label>
+<label>Станция<select id="station"></select></label><label>Отражатель<select id="target"></select></label>
+<label>Модель на графике<select id="model"><option value="de421_m">DE421 с поправками</option><option value="de440_m">DE440 с поправками</option><option value="de421_light_m">DE421 без прилива</option><option value="de421_geometry_m">DE421 · геометрия</option><option value="analytic_m">Аналитическая</option><option value="ellipse_m">Эллиптический радиус</option><option value="fixed_m">Постоянный радиус</option></select></label>
+</div>
+<canvas id="chart" aria-label="График отклонений. Коснитесь точки для выбора."></canvas>
+<div class="row"><p id="chartHint" class="small">Выберите точку на графике или ползунком под орбитой.</p><button id="worst" class="compact">Наибольшее отклонение</button></div>
+</section>
+<div class="pair">
+<section class="panel"><div class="over mint">Проверка периода</div><h2>Та же фаза, другая дальность</h2>
+<p>В каждой из 32 пар станция и отражатель совпадают. Между наблюдениями проходит целое число циклов по 24 ч 50 мин. Прежняя модель даёт нулевую разность дальностей.</p>
+<select aria-label="Пара наблюдений" id="pair"></select><div id="comparison"></div><div class="controls"><button id="first"></button><button id="second"></button></div></section>
+<section class="panel"><div class="over gold">Границы вывода</div><h2>Геометрия и изображение</h2>
+<p>Круг радиуса 20/29 допускает прямой возврат максимум за 0,072044 с. У всех 4 296 точек APOLLO он занял от 2,328 до 2,680 с.</p>
+<p>В новой проекции радиус орбиты Луны меняется примерно от 25,485 до 25,541 при радиусе Земли 29 и солнечном уровне 23. Путь пересчитан в той же системе координат. Сама проекция не подтверждает существование физической полости.</p>
+<details><summary>Методика и ограничения</summary><p>Нормальная точка объединяет серию возвратов. Дальность равна cτ/2. График показывает отклонение в единицах дальности. MAE — среднее абсолютное отклонение. Отдельно показана 21 запись с предупреждением EDC или кодом H3 = 1.</p><p>Радиальные варианты используют одно и то же аналитическое направление. Их параметры подобраны на 2006–2015 годах. В численных расчётах учитываются вращение Земли, либрации, атмосфера, задержка Шапиро, шкалы времени и ведущие члены земного прилива. Полная геодезическая редукция не выполнена.</p></details>
+</section></div>
+<div class="foot">Данные и алгоритмы &nbsp; <a href="https://doi.org/10.5281/zenodo.7818557">APOLLO · Colmenares et al. · CC BY 4.0</a> &nbsp; / &nbsp; <a href="https://edc.dgfi.tum.de/en/satellites/apollo15/">EUROLAS</a> &nbsp; / &nbsp; <a href="https://ssd.jpl.nasa.gov/planets/eph_export.html">JPL</a> &nbsp; / &nbsp; <a href="https://github.com/kotenev/keum-3d-vr/tree/main/experiments/lunar">Расчёт KEUM</a></div>
+</main><script>
+"use strict";
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s;
+const ALL=D.data.map(a=>Object.fromEntries(D.cols.map((k,i)=>[k,a[i]]))), byId=new Map(ALL.map(a=>[a.uid,a]));
+const fmt=(x,n=2)=>Number(x).toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),signed=(x,n=3)=>(x>0?'+':'')+fmt(x,n);
+const metric=(name,value,em=false)=>'<div class="metric"><span>'+name+'</span><b class="'+(em?'mint':'')+'">'+value+'</b></div>';
+const sites={APOL:'Apache Point',GRSM:'Грасс',MATM:'Матера',WETL:'Веттцелль'},name=t=>t.replace('Lunokhod','Луноход');
+const R=6371,C=299792.458,angle=2*Math.PI, l=D.scale, scene=r=>r<R?2*R-r:R-l*Math.log1p((r-R)/l);
+const day=86400000,t0=Date.UTC(2006,0,1),vlen=a=>Math.hypot(...a),mix=(a,b,u)=>a.map((v,j)=>v+(b[j]-v)*u);
+const datestr=iso=>iso.slice(0,10).split('-').reverse().join('.');
+let rows=[],current,mode='space',mi=0,tilt=.99,turn=-.6,ray=0,running=false,frame=0,last=0,hitData=[];
+let path=[],tx,target,rx;
+function xy(r,k){return ['x','y','z'].map(a=>r[k+'_'+a])}
+function pos(g){
+ const i=Math.max(1,Math.min(D.grid.length-3,Math.floor(g))),s=g-i,[a,b,c,d]=D.grid.slice(i-1,i+3);
+ return a.map((v,k)=>b[k]+.5*s*((c[k]-v)+s*((2*v-5*b[k]+4*c[k]-d[k])+s*(3*b[k]-v-3*c[k]+d[k]))))
+}
+function choose(input,reset=false){
+ const r=rows[Math.max(0,Math.min(rows.length-1,Number(input)))];if(!r)return;
+ stop();current=r;mi=rows.indexOf(r);ray=0;$('scrub').value=0;
+ $('event').value=mi;txt('counter',fmt(mi+1,0)+' / '+fmt(rows.length,0));
+ txt('date',datestr(r.utc)+' · '+r.utc.slice(11,r.utc.indexOf('+'))+' UTC');
+ txt('id',r.uid);txt('site',sites[r.station]+'   /   '+name(r.target));txt('flag',r.flag?'Отдельная проверка · '+r.flag:'');
+ txt('range',fmt(r.range_km,4)+' км');txt('tof','Туда и обратно   '+r.observed_s.replace('.',',')+' с');
+ $('values').innerHTML=metric('Расчёт DE421',fmt(r.range_km-r.de421_m/1000,5)+' км')+
+ metric('Отклонение DE421',signed(r.de421_m)+' м',true)+metric('Отклонение DE440',signed(r.de440_m)+' м')+
+ metric('Между центрами',fmt(r.centre_km,1)+' км')+metric('Радиус проекции',fmt(scene(r.centre_km)*29/R,5)+' / 29')+
+ metric('Высота отражателя',fmt(r.alt_deg,2)+'°');
+ $('terms').innerHTML=metric('Туда, геометрия',fmt(r.out_s,9)+' с')+metric('Обратно, геометрия',fmt(r.back_s,9)+' с')+
+ [['Атмосфера','atmosphere_m'],['Задержка Шапиро','shapiro_m'],['Шкалы времени','clock_m'],['Земной прилив','solid_tide_m']].map(([n,k])=>metric(n,signed(r[k])+' м')).join('');
+ tx=xy(r,'tx');target=xy(r,'target');rx=xy(r,'rx');
+ // Keep the full 28 days and both flanking spline knots inside the grid.
+ const g=Math.max(29,Math.min(D.grid.length-31,(Date.parse(r.utc)-t0)*2/day));
+ path=Array.from({length:225},(_,i)=>pos(g+(i-112)/4));
+ if(reset)resetView();paint();chart()
+}
+function fill(id,items,labels,keep){
+ const el=$(id),before=el.value;
+ el.replaceChildren(new Option('Все',''),...items.map(v=>new Option(labels(v),v)));
+ if(keep&&items.includes(before))el.value=before
+}
+function filter(pick,change){
+ const v=$('subset').value;
+ let work=ALL.filter(r=>v=='apollo'?r.uid.startsWith('NP-'):r.subset==v);
+ fill('station',[...new Set(work.map(r=>r.station))],s=>sites[s],change!='subset');
+ work=work.filter(r=>!$('station').value||r.station==$('station').value);
+ fill('target',[...new Set(work.map(r=>r.target))].sort(),name,change=='target');
+ rows=work.filter(r=>!$('target').value||r.target==$('target').value).sort((a,b)=>a.utc.localeCompare(b.utc));
+ $('event').max=rows.length-1;choose(Math.max(0,rows.findIndex(r=>r.uid==pick)),true)
+}
+for(const k of ['station','subset','target'])$(k).onchange=()=>filter(current.uid,k);
+$('prev').onclick=()=>choose((mi+rows.length-1)%rows.length);$('next').onclick=()=>choose((mi+1)%rows.length);
+$('event').oninput=e=>choose(e.target.value);$('model').onchange=()=>{chart()};
+function canvas(id){
+ const cv=$(id),d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+ if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const b=cv.getContext('2d');b.setTransform(d,0,0,d,0,0);b.clearRect(0,0,w,h);return [b,w,h]
+}
+function dot(b,x,y,r,color){b.fillStyle=color;b.beginPath();b.arc(x,y,r,0,angle);b.fill()}
+function resetView(){turn=.28-Math.atan2(target[1],target[0]);tilt=.95}
+function paint(){
+ if(!current)return;
+ const [b,w,h]=canvas('orbit'),m=mode=='space'?Math.min(w*.402,h*.49):Math.min(w*.406,h*.446),cx=w/2,cy=h*.50;
+ const mint='#74e5c4',gold='#ffbf77',pale='#b2cadc',old=mode=='old',normal=mode=='space';
+ const pitch=tilt,co=Math.cos(turn),si=Math.sin(turn),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function project(q,raw=false){
+  let r=vlen(q),t=m/(normal?421000:R);
+  if(!normal&&!raw&&r>0)t*=scene(r)/r;
+  let x=(co*q[0]-si*q[1])*t,y=(si*q[0]+co*q[1])*t,z=q[2]*t;
+  return [cx+x,cy+cp*y-sp*z,sp*y+cp*z]
+ }
+ let seed=217,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<190;i++){const f=rand();dot(b,rand()*w,rand()*h,.2+f*.68,'rgba(189,224,255,'+(.11+f*.43)+')')}
+ function mark(v,s,color,dy=-15){
+  const [x,y]=v;b.font='12px system-ui';b.fillStyle=color;
+  b.textAlign='center';const hw=b.measureText(s).width/2+5;
+  b.fillText(s,Math.min(w-hw,Math.max(hw,x)),Math.max(14,Math.min(h-6,y+dy)))
+ }
+ function stroke(pts,color,width=1,dash=[]){
+  b.beginPath();b.strokeStyle=color;b.lineWidth=width;b.setLineDash(dash);pts.forEach(([x,y],i)=>i?b.lineTo(x,y):b.moveTo(x,y));b.stroke();b.setLineDash([])
+ }
+ const ring=(r,incl=0)=>Array.from({length:145},(_,i)=>{let a=angle*i/144;return project([r*Math.cos(a),r*Math.sin(a)*Math.cos(incl),r*Math.sin(a)*Math.sin(incl)],true)});
+ if(normal){
+  for(let r=1;r<5;r++)stroke(ring(r*1e5),'#233b50',.9,[2,5]);
+  for(let a=0;a<8;a++){let v=angle*a/8;stroke([[cx,cy],project([410000*Math.cos(v),410000*Math.sin(v),0])],'#1b3347',.7)}
+ }else{
+  b.strokeStyle='#4b7991';b.lineWidth=1;b.beginPath();b.arc(cx,cy,m,0,angle);b.stroke();
+  for(let i=0;i<6;i++)stroke(ring(R,i*Math.PI/6),'#254051',.8);
+  stroke(ring(R*23/29,.409),'#90714e',1,[4,5]);stroke(ring(R*26/29,.409),'#598096',.9,[2,4]);
+  mark([cx,cy-m],'Стенка · 29',pale,-4)
+ }
+ let q=project(target),start=project(tx),end=project(rx);
+ if(old){
+  // Parametric old illustration (observer on +Y). Not a fit to a station.
+  let f=angle*((Date.parse(current.utc)-Date.UTC(2000,0,1))/1000%89400)/89400;
+  const oldpos=a=>project([Math.cos(a)*R*20/29,Math.sin(a)*Math.sin(.34)*R*20/29,Math.sin(a)*Math.cos(.34)*R*20/29],true);
+  q=oldpos(f);start=end=project([0,R,0],true);
+  stroke(Array.from({length:181},(_,i)=>oldpos(angle*i/180)),mint,1.8);
+ }else{
+  stroke(path.map(v=>project(v)),'rgba(78,187,172,.24)',4);
+  stroke(path.map(v=>project(v)),mint,1.6);
+  path.forEach((v,i)=>{if(i%8===0){const pt=project(v);dot(b,pt[0],pt[1],1.9,mint)}})
+ }
+ function planet([x,y],r,earth){
+  const glow=b.createRadialGradient(x,y,0,x,y,2.4*r);
+  glow.addColorStop(0,earth?'#318cd5':'#84aab5');glow.addColorStop(1,'#0e203000');dot(b,x,y,2.4*r,glow);
+  const grad=b.createRadialGradient(x-r*.44,y-r*.42,0,x,y,r*1.1);
+  grad.addColorStop(0,earth?'#caf3f9':'#f8f2da');grad.addColorStop(.5,earth?'#4698c3':'#bfbeb1');grad.addColorStop(1,earth?'#103662':'#303e4d');
+  dot(b,x,y,r,grad);
+  if(earth){for(let i=0;i<3;i++){b.strokeStyle='#add7ef77';b.beginPath();b.ellipse(x,y,r*.92,r*(i+1)*.19,.3,0,angle);b.stroke()}}
+  else for(let i=0;i<9;i++){let a=angle*rand(),l=rand()*.78*r;dot(b,x+Math.cos(a)*l,y+Math.sin(a)*l,r*(.06+.14*rand()),'#484e5544')}
+ }
+ const out=current.out_s,back=current.back_s,dur=out+back;
+ const along=(f)=>project(f*dur<=out?mix(tx,target,f*dur/out):mix(target,rx,(f*dur-out)/back));
+ if(old)stroke([start,q],gold,1.6,[6,3]);
+ else{
+  // More samples near the compressed terrestrial end of the mapped path.
+  for(const a of [tx,rx])stroke(Array.from({length:90},(_,i)=>project(mix(a,target,(i/89)**3))),gold,1.25)
+ }
+ if(normal){planet([cx,cy],15,true);mark([cx,cy],'Земля',pale,31)}
+ else{dot(b,start[0],start[1],4,gold);mark(start,old?'Наблюдатель':sites[current.station],gold,start[1]<cy?-13:20)}
+ planet(q,normal?10:7,false);mark(q,'Луна',pale,q[1]<cy?-17:24);
+ if(!old){
+  const v=along(ray);dot(b,v[0],v[1],8,'#ffb85444');dot(b,v[0],v[1],3.7,'#fff2bb');
+  txt('time',fmt(ray*dur,3)+' с')
+ }else{txt('time','≤ 0,072044 с')}
+ for(const id of ['pulse','scrub'])$(id).disabled=old;
+ txt('tracklabel',old?'Круг радиуса 20':'Траектория за 28 суток');
+ txt('raylabel',old?'Условная хорда':'Сигнал');
+ txt('caption',normal?'Поверните схему мышью или пальцем. Метки на орбите даны через сутки. Значки тел увеличены. Лазер проходит путь в реальном времени.':old?'Архивная схема с условной фазой. Её максимальное время возврата в 32 раза меньше минимального измеренного. В карточке сохранено реальное наблюдение.':'Золотая дуга — тот же путь в координатах KEUM. Пунктиром показаны уровни 23 и 26. Радиус орбиты здесь меняется с расстоянием.')
+}
+function stop(){running=false;cancelAnimationFrame(frame);txt('pulse','▶ Импульс')}
+function tick(now){
+ if(!running)return;
+ ray=Math.min(1,ray+(now-last)/1000/(current.out_s+current.back_s));last=now;
+ $('scrub').value=ray*1000;paint();if(ray>=1)stop();else frame=requestAnimationFrame(tick)
+}
+$('pulse').onclick=()=>{if(running)return stop();if(ray>=1)ray=0;last=performance.now();running=true;txt('pulse','Ⅱ Пауза');frame=requestAnimationFrame(tick)};
+$('scrub').oninput=()=>{stop();ray=$('scrub').value/1000;paint()};
+$('reset').onclick=()=>{resetView();paint()};
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+ stop();mode=button.dataset.mode;ray=0;$('scrub').value=0;
+ document.querySelectorAll('nav button').forEach(z=>{z.classList.toggle('active',z===button);z.setAttribute('aria-pressed',String(z===button))});paint()
+});
+let drag=null;
+const orb=$('orbit');
+orb.onpointerdown=e=>{drag=[e.clientX,e.clientY,turn,tilt];orb.setPointerCapture(e.pointerId)};
+orb.onpointermove=e=>{if(!drag)return;turn=drag[2]+(e.clientX-drag[0])*.009;tilt=drag[3]+(e.clientY-drag[1])*.009;paint()};
+orb.onlostpointercapture=()=>drag=null;
+orb.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();turn+=e.key=='ArrowLeft'?-.1:e.key=='ArrowRight'?.1:0;tilt+=e.key=='ArrowDown'?.1:e.key=='ArrowUp'?-.1:0;paint()};
+function chart(){
+ if(!current)return;
+ const [b,w,h]=canvas('chart'),key=$('model').value,vals=rows.map(r=>r[key]),v=vals.map(Math.abs).sort((a,b)=>a-b);
+ const scale=v.at(-1)>500?1000:1,units=scale==1?'м':'км',n=rows.length,prec=v.at(-1)>100000?0:3;
+ const q=.95*(n-1),p95=v[Math.floor(q)]+(q%1)*(v[Math.ceil(q)]-v[Math.floor(q)]);
+ $('stats').innerHTML='<span>'+fmt(n,0)+' точек</span><span>MAE <b>'+fmt(v.reduce((a,t)=>a+t,0)/n/scale,prec)+' '+units+'</b></span><span>95-й процентиль <b>'+fmt(p95/scale,prec)+' '+units+'</b></span>';
+ const top=Math.max(.01,Math.max(...vals)*1.07/scale),bottom=Math.min(-.01,Math.min(...vals)*1.07/scale);
+ const times=rows.map(r=>Date.parse(r.utc)),min=times[0],max=times.at(-1),x=t=>max==min?w/2:58+(w-76)*(t-min)/(max-min),y=v=>12+(h-43)*(top-v)/(top-bottom);
+ b.font='11px system-ui';b.textAlign='right';
+ for(const z of [top,top/2,0,bottom/2,bottom]){
+   if(z&&Math.abs(z)<(top-bottom)*.092)continue;
+   b.fillStyle='#9fb6c8';b.fillText(fmt(z,Math.abs(z)>100?0:2),50,y(z)+4);
+   b.strokeStyle=z?'#243a49':'#547082';b.beginPath();b.moveTo(58,y(z));b.lineTo(w-15,y(z));b.stroke()
+ }
+ b.fillText(units,24,h-7);
+ for(let i=0;i<=(max==min?0:2);i++){
+   const t=min+(max-min)*i/2;b.textAlign=max==min?'center':['left','center','right'][i];
+   const s=new Date(t).toISOString();
+   b.fillText(max-min<day?s.slice(11,19):datestr(s),x(t),h-6)
+ }
+ hitData=rows.map((r,i)=>[x(times[i]),y(vals[i]/scale)]);
+ for(const [a,d] of hitData)dot(b,a,d,n<100?3.5:2,n<100?'#73dac5':'#74e5c494');
+ const [a,d]=hitData[mi];dot(b,a,d,6,'#08111a');dot(b,a,d,4.5,'#ffb96c');
+ txt('chartHint',current.uid+'   ·   '+datestr(current.utc)+'   ·   '+signed(current[key]/scale,prec)+' '+units+'   ·   Нажмите на точку, чтобы открыть наблюдение.')
+}
+$('chart').onclick=e=>{
+ const b=$('chart').getBoundingClientRect();let best=1e9,index=0;hitData.forEach(([x,y],i)=>{let z=Math.hypot(e.clientX-b.left-x,e.clientY-b.top-y);if(z<best){best=z;index=i}});choose(index,true)
+};
+$('worst').onclick=()=>{const k=$('model').value;choose(rows.reduce((i,x,j)=>Math.abs(x[k])>Math.abs(rows[i][k])?j:i,0),true)};
+$('export').onclick=()=>{
+ const data=[D.cols,...rows.map(r=>D.cols.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.download='KEUM_'+$('subset').value+'.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+D.pairs.forEach(([a,b,k],i)=>$('pair').add(new Option((i+1)+' · '+name(byId.get(a).target)+' · '+k+' циклов',i)));
+function pair(){
+ const [x,y]=D.pairs[+$('pair').value],a=byId.get(x),b=byId.get(y);
+ $('comparison').innerHTML=metric('Разница дальностей',fmt(Math.abs(a.range_km-b.range_km),3)+' км',true)+metric('Ошибка разницы DE421',fmt(Math.abs(a.de421_m-b.de421_m),3)+' м')+metric('Ошибка разницы DE440',fmt(Math.abs(a.de440_m-b.de440_m),3)+' м');
+ for(const [id,p] of [['first',a],['second',b]]){
+  txt(id,datestr(p.utc)+' ↗');$(id).onclick=()=>{$('subset').value='late';filter(p.uid,'subset');document.querySelector('[data-mode=space]').click();$('readout').scrollIntoView({block:'center'})}
+ }
+}
+$('pair').onchange=pair;pair();filter('NP-3258','subset');
+new ResizeObserver(()=>{paint();chart()}).observe(document.querySelector('main'));
+</script></body></html>

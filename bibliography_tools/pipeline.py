@@ -74,8 +74,8 @@ def metadata_replay(root=ROOT, report=None, *, reject_stale=True, live_revisions
     before = report if report is not None else read(root / BASELINE / "metadata-conflicts.json.gz")
     if live_revisions:
         require(report is not None, "live revisions require an explicit current report")
-        from . import live_metadata_revisions
-        after, audit = live_metadata_revisions.apply(before, root=root)
+        from . import metadata_review_104
+        after, audit = metadata_review_104.apply(before, root=root)
     else:
         after, audit = metadata_remediation.apply_remediation(before, root=root)
     old_ids = [r["conflict_id"] for r in before["findings"]]

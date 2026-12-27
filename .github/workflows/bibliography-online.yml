@@ -6,6 +6,7 @@ on:
       - main
       - bibliography/expanded-research-v2
       - fix/research-failures-2026-12-11
+      - fix/bibliography-metadata-104
   schedule:
     - cron: '20 5 * * 1'
 permissions:
@@ -65,6 +66,8 @@ jobs:
         with:
           path: build/bibliography/http-checkpoint
           key: bibliography-http-v2-${{ hashFiles('concept_engine/bibliography_http.py', 'concept_engine/discover_bibliography.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Rebuild the reviewed OpenAlex author decisions from pinned evidence
+        run: python3 -m bibliography_tools.metadata_review_104
       - name: Audit metadata contradictions and replay reviewed resolutions
         run: >-
           python3 -m concept_engine.metadata_conflicts
@@ -75,7 +78,7 @@ jobs:
           --review-evidence data/deferred_followup_2026-12-04/metadata-evidence.json
           --review-evidence data/bibliography_drift_2026-12-07/publisher-evidence.json
           --evidence-mode pinned_metadata_extraction
-          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions build/bibliography/review-104/followup.json
           --additional-resolutions data/bibliography_drift_2026-12-07/active-resolutions.json
           --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
           --fail-on-stale-resolutions
@@ -87,7 +90,7 @@ jobs:
         if: always()
         run: >-
           python3 concept_engine/audit_online_bibliography.py --fail-on-error --require-http-receipts
-          --additional-resolutions data/metadata_conflict_followup_resolutions_2026-12-03.json
+          --additional-resolutions build/bibliography/review-104/followup.json
           --additional-resolutions data/bibliography_drift_2026-12-07/active-resolutions.json
           --additional-resolutions data/source_review_2026-12-06/doi-alias-resolution.json
       - name: Apply reviewed bibliography decisions and report exact current scope

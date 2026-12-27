@@ -68,6 +68,8 @@ def transformed(name, root=snapshots.ROOT):
                             "python -m completion_tools.scope verify --output build/bibliography-remediation/preflight.json")
         text = replace_once(text, "run: python -m unittest discover -s bibliography_tools -t . -v",
                             "run: python -m completion_tools.scope bibliography-tests --output build/bibliography-remediation/scoped-tests.json")
+        text = replace_once(text, "python concept_engine/check_page_sources.py --online --fail-on-error",
+                            "python -m bibliography_tools.source_retry --online --fail-on-error")
     elif name.endswith("selector-v11.yml"):
         text = replace_once(text, "      - 'validation/**'\n",
                             "      - 'validation/**'\n      - 'completion_tools/**'\n"

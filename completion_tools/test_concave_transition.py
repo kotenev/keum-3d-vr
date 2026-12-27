@@ -32,6 +32,8 @@ class ConcaveTransitionTests(unittest.TestCase):
         for name in ("demos/concave-lab.mjs", "labs/concave/limits_caps.py",
                      "concept_engine/selection_policy.py", "demos/unlisted.mjs",
                      ".github/workflows/bibliography-online.yml", "bibliography_tools/pipeline.py",
-                     "bibliography_tools/metadata_review_104.py"):
+                     "bibliography_tools/metadata_review_104.py",
+                     ".github/workflows/bibliography-remediation.yml", "bibliography_tools/source_retry.py",
+                     "completion_tools/workflows.py"):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "inventory or bytes"):
                 concave_transition.check(scope.ROOT, {**current, name: "0" * 64})

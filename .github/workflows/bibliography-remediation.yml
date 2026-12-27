@@ -58,7 +58,7 @@ jobs:
           --output build/bibliography-remediation/human-review-ui-smoke.json
       - name: Recheck all located passages without scientific promotion
         run: >-
-          python concept_engine/check_page_sources.py --online --fail-on-error --timeout 60
+          python -m bibliography_tools.source_retry --online --fail-on-error --timeout 60
           --output build/bibliography-remediation/page-source-checks.json
       - name: Preserve complete diagnostics including failures
         if: always()

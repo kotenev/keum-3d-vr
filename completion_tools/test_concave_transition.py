@@ -19,9 +19,19 @@ class ConcaveTransitionTests(unittest.TestCase):
         for name, digests in concave_transition.delta(scope.ROOT)["replaced"].items():
             path = snapshots.CONCAVE_ARCHIVE + "/files/" + name
             self.assertEqual(files[path], previous[name])
-            self.assertEqual(current[name], digests["after"])
+            if name == "completion_tools/failure_followup_transition.py":
+                saved = concave_transition.REVIEW_ARCHIVE + "/files/" + name
+                self.assertEqual(files[saved], digests["after"])
+                archived = (scope.ROOT / saved).read_text()
+                self.assertEqual(archived.count(concave_transition.OPTICAL_SCOPE), 1)
+                self.assertEqual((scope.ROOT / name).read_text(), archived.replace(
+                    concave_transition.OPTICAL_SCOPE, scope.EXTENSION.as_posix()))
+            else:
+                self.assertEqual(current[name], digests["after"])
             self.assertNotEqual(current[name], previous[name])
         for name in ("demos/concave-lab.mjs", "labs/concave/limits_caps.py",
-                     "concept_engine/selection_policy.py", "demos/unlisted.mjs"):
+                     "concept_engine/selection_policy.py", "demos/unlisted.mjs",
+                     ".github/workflows/bibliography-online.yml", "bibliography_tools/pipeline.py",
+                     "bibliography_tools/metadata_review_104.py"):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "inventory or bytes"):
                 concave_transition.check(scope.ROOT, {**current, name: "0" * 64})
